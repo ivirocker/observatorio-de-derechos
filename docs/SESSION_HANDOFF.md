@@ -2,7 +2,7 @@
 
 **Actualizado el 2026-12-01.**
 
-La revisión que contiene este relevo recoge la fase inicial. Consulta [estado y evidencia](PROJECT_STATUS.md) y [decisiones](DECISIONS.md) para confirmar el punto de partida.
+La revisión que contiene este relevo completa el catálogo inicial de [skills](SKILLS.md). Consulta [estado y evidencia](PROJECT_STATUS.md) y [decisiones](DECISIONS.md) para confirmar el punto de partida. Activa una skill solo para el trabajo previsto en su ficha.
 
 ## Próximos pasos
 

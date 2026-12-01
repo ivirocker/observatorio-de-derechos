@@ -37,6 +37,7 @@ REQUIRED = {
 PROMPTS = PurePosixPath("prompts")
 PROMPT_NAME = re.compile(r"([0-9]{3,})-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
 INLINE_LINK = re.compile(r"\]\(\s*(?:<([^>\n]+)>|([^\s)]+))")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 CREDENTIAL = re.compile(
     r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
@@ -96,7 +97,8 @@ def check_document(path, targets):
                 fence = None
             continue
 
-        for link in INLINE_LINK.finditer(line):
+        prose = CODE_SPAN.sub("", line)
+        for link in INLINE_LINK.finditer(prose):
             try:
                 url = urlsplit(link[1] or link[2])
             except ValueError:

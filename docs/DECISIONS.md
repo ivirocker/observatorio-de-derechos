@@ -23,3 +23,15 @@
 **Justificación.** Se puede recuperar y comprobar el repositorio con dos herramientas comunes. La comprobación compartida evita mantener dos implementaciones y el permiso de lectura basta para inspeccionar el contenido.
 
 **Consecuencia.** Los resultados remotos dependen de la autorización y de las opciones de la cuenta. La revisión humana cubre la procedencia, la calidad de las decisiones y la presencia de datos que un patrón automático no reconoce.
+
+## ADR-003 · Skills versionadas con el proyecto
+
+**Aceptada el 2026-12-01.**
+
+**Contexto.** Los agentes necesitan los mismos procedimientos en cada copia del repositorio y deben cargar solo los necesarios para su tarea.
+
+**Decisión.** Instalar las skills en `.agents/skills/`, fijar las revisiones de terceros con sus licencias y usar descripciones específicas para orientar la activación. Resolver herramientas de ejecución según la tarea y la política de costes.
+
+**Justificación.** Una copia versionada hace reproducible el catálogo y permite revisar cambios antes de incorporarlos. Las referencias locales evitan descargas repetidas y permiten recuperar instrucciones desde Git.
+
+**Consecuencia.** Las actualizaciones de origen requieren una revisión deliberada. El [catálogo](SKILLS.md) conserva los criterios de activación, los requisitos de ejecución y las adaptaciones de cada procedencia.

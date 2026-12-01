@@ -16,6 +16,8 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 | Costes y servicios | [Política de costes](docs/COST_POLICY.md) |
 | Procedimientos de agente | [Skills](docs/SKILLS.md) |
 
+Activa una skill cuando la tarea coincida con su criterio en el catálogo y abre las referencias necesarias para ese caso.
+
 ## Fin de fase
 
 Aplica el [procedimiento de cierre](.agents/skills/cierre-de-fase/SKILL.md) y deja el resultado en Git. Consulta las [reglas del proyecto](docs/PROJECT_RULES.md) antes de usar credenciales, realizar operaciones externas o publicar.
