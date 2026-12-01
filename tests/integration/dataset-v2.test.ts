@@ -140,6 +140,15 @@ describe('esquemas y corte público', () => {
     expect(first(result.release.changes)).toMatchObject({
       publishedOn: '2024-02-17', effectiveOn: '2024-02-01', repealedOn: '2025-01-01',
     });
+
+    const separate = fixture();
+    const change = pilot(separate);
+    const original = first(separate.tables.laws.filter(({ id }) => id === change.lawId));
+    change.milestones = structuredClone(original.milestones);
+    change.milestones.repeal = { state: 'known', date: '2025-01-01', evidenceIds: ['boe-reforma'] };
+    const separateResult = first(projectDataset(validate(separate)).release.changes);
+    expect(original.status).toBe('in-force');
+    expect(separateResult).toMatchObject({ repealedOn: '2025-01-01', validity: 'Derogada en la fecha de revisión' });
   });
 });
 

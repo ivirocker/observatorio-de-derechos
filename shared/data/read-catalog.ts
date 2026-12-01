@@ -108,6 +108,16 @@ export function projectDataset(dataset: Dataset): Catalog {
         ...(analysis?.verification.evidenceIds ?? []), ...(analysis?.conclusion?.evidenceIds ?? []),
       ])];
 
+      const effectiveOn = known(dates.entryIntoForce);
+      const repealedOn = dates.repeal.state === 'known' ? dates.repeal.date : null;
+      const reviewedOn = change.verification.reviewedOn;
+      let validity = validityLabels[law.status];
+      if (change.milestones) {
+        validity = validityLabels['in-force'];
+        if (effectiveOn > reviewedOn) validity = validityLabels['not-yet-effective'];
+        if (repealedOn && repealedOn <= reviewedOn) validity = validityLabels.repealed;
+      }
+
       changes.push({
         id: change.id, title: change.title, summary: change.summary.text,
         category: get(categories, change.categoryId).name,
@@ -117,10 +127,8 @@ export function projectDataset(dataset: Dataset): Catalog {
         jurisdiction: law.jurisdiction === 'es' ? 'España' : law.jurisdiction,
         responsibleInstitution: law.authority,
         approvedOn: known(dates.approval), publishedOn: known(dates.publication),
-        effectiveOn: known(dates.entryIntoForce),
-        repealedOn: dates.repeal.state === 'known' ? dates.repeal.date : null,
-        reviewedOn: change.verification.reviewedOn,
-        verification: 'verificado-documentalmente', validity: validityLabels[law.status],
+        effectiveOn, repealedOn, reviewedOn,
+        verification: 'verificado-documentalmente', validity,
         before: statement(change.before), after: statement(change.after),
         impactEffects, scopedImpacts,
         impactAssessment: analysis?.verification.status === 'verified' &&
