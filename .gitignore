@@ -1,0 +1,22 @@
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+.netrc
+credentials.json
+secrets.*
+
+# Material de trabajo fuera de la memoria versionada
+/local/
+/private/
+/data/private/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
