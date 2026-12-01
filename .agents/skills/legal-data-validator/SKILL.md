@@ -7,7 +7,7 @@ description: Verifica afirmaciones sobre normas españolas, referencias BOE, vig
 
 ## Alcance
 
-Separa el material en afirmaciones verificables. Para cada una identifica jurisdicción, norma o expediente, artículo o acto concreto y fecha de referencia. Si la pregunta es sobre vigencia actual, anota la fecha de consulta. Si es histórica, trabaja con la versión aplicable al día de los hechos. Consulta las [fuentes jurídicas primarias](../../../docs/SOURCES.md#fuentes-juridicas-primarias).
+Separa el material en afirmaciones verificables. Para cada una identifica jurisdicción, norma o expediente, artículo o acto concreto y fecha de referencia. Si la pregunta es sobre vigencia actual, anota la fecha de consulta. Si es histórica, trabaja con la versión aplicable al día de los hechos. Consulta las [fuentes jurídicas primarias](../../../docs/SOURCES.md#fuentes-jurídicas-primarias).
 
 ## Normas y vigencia
 

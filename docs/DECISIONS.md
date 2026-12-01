@@ -35,3 +35,15 @@
 **Justificación.** Una copia versionada hace reproducible el catálogo y permite revisar cambios antes de incorporarlos. Las referencias locales evitan descargas repetidas y permiten recuperar instrucciones desde Git.
 
 **Consecuencia.** Las actualizaciones de origen requieren una revisión deliberada. El [catálogo](SKILLS.md) conserva los criterios de activación, los requisitos de ejecución y las adaptaciones de cada procedencia.
+
+## ADR-004 · Límites técnicos y aceptación funcional
+
+**Aceptada el 2026-12-01.**
+
+**Contexto.** El encargo de reglas permanentes fija estándares que se aplicarán antes de seleccionar una arquitectura detallada de producto.
+
+**Decisión.** Desarrollar con TypeScript estricto y mantener los [límites de responsabilidad](ARCHITECTURE.md). Toda fase requiere evidencia de los [criterios de aceptación](ROADMAP.md) aplicables.
+
+**Justificación.** Los contratos tipados y las reglas compartidas ayudan a evitar cálculos divergentes. La verificación desde el punto de entrada habitual comprueba resultados que el análisis de tipos y la compilación no cubren.
+
+**Consecuencia.** Los futuros cambios conservan los contratos vigentes. Los cambios de arquitectura se justifican antes de incorporarlos y su aceptación incluye los recorridos afectados.

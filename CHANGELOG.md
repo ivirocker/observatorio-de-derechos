@@ -5,3 +5,4 @@
 - Se crea la memoria inicial del proyecto, el archivo de encargos originales y el procedimiento de relevo entre agentes.
 - Se incorpora una comprobación compartida entre la copia local y GitHub Actions. La comprobación y el alcance de esta fase se documentan en el [estado del proyecto](docs/PROJECT_STATUS.md).
 - Se instala el [catálogo de skills de proyecto](docs/SKILLS.md) con siete skills de terceros y dos procedimientos propios para validar datos jurídicos y optimizar recursos.
+- Se incorporan las [reglas permanentes de desarrollo](docs/PROJECT_RULES.md), el objetivo de coste recurrente y los [criterios verificables de aceptación](docs/ROADMAP.md).

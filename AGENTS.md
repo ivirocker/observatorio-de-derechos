@@ -6,7 +6,7 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 
 1. Identifica la rama, el commit y los cambios locales si tienes acceso a Git. Si recibes una copia de lectura, identifica el commit o la rama que se te ha proporcionado.
 2. Lee el [contexto](docs/PROJECT_CONTEXT.md), las [reglas](docs/PROJECT_RULES.md), el [estado](docs/PROJECT_STATUS.md) y el [relevo](docs/SESSION_HANDOFF.md).
-3. Abre los documentos de la tabla que sean relevantes para tu tarea. Sigue sus referencias cuando necesites más detalle o evidencia.
+3. Antes de editar, delimita el cambio y comprueba el estado actual, las entradas afectadas y sus dependencias. Abre solo los documentos de la tabla pertinentes a la tarea y consulta sus referencias cuando necesites más detalle o evidencia.
 
 | Para trabajar en | Consulta |
 | --- | --- |
@@ -16,8 +16,10 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 | Costes y servicios | [Política de costes](docs/COST_POLICY.md) |
 | Procedimientos de agente | [Skills](docs/SKILLS.md) |
 
-Activa una skill cuando la tarea coincida con su criterio en el catálogo y abre las referencias necesarias para ese caso.
+## Durante el trabajo
+
+Haz cambios incrementales que respeten la arquitectura y verifica cada modificación conforme a las [reglas de desarrollo](docs/PROJECT_RULES.md). Activa una skill cuando la tarea coincida con su criterio en el catálogo y abre las referencias necesarias para ese caso. Resuelve de forma autónoma las decisiones menores y reversibles y aplica los [límites de autorización](docs/PROJECT_RULES.md#autonomía-y-autorización).
 
 ## Fin de fase
 
-Aplica el [procedimiento de cierre](.agents/skills/cierre-de-fase/SKILL.md) y deja el resultado en Git. Consulta las [reglas del proyecto](docs/PROJECT_RULES.md) antes de usar credenciales, realizar operaciones externas o publicar.
+Contrasta el resultado con los [criterios de aceptación](docs/ROADMAP.md) y registra las comprobaciones y los pendientes. Aplica el [procedimiento de cierre](.agents/skills/cierre-de-fase/SKILL.md) y deja el resultado en Git.

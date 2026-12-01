@@ -7,6 +7,7 @@
 | SRC-003 | [Release oficial de actions/checkout](https://github.com/actions/checkout/releases/tag/v7.0.1) | 2026-12-01 | Versión de la acción usada en la comprobación. |
 | SRC-004 | [Encargo de instalación y creación de skills](../prompts/002-skills-del-proyecto.md) | 2026-12-01 | Selección, activación y alcance de las skills. El [catálogo](SKILLS.md) registra las revisiones y licencias de terceros. |
 | SRC-005 | [Documentación de Agent Skills para Codex](https://developers.openai.com/codex/skills/) | 2026-12-01 | Descubrimiento, instalación local e invocación según la tarea. |
+| SRC-011 | [Encargo de reglas permanentes de desarrollo](../prompts/003-reglas-permanentes-de-desarrollo.md) | 2026-12-01 | Principios de trabajo, autorización, arquitectura, coste y aceptación por fase. |
 
 ## Fuentes jurídicas primarias
 

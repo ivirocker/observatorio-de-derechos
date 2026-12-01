@@ -2,13 +2,34 @@
 
 ## Trabajo con la memoria
 
-- Antes de trabajar, sigue la lectura de [AGENTS.md](../AGENTS.md) y comprueba el contenido y el historial de los archivos que vas a modificar. Integra los cambios existentes y evita sobrescribir trabajo ajeno.
+- Antes de trabajar, sigue la ruta de [AGENTS.md](../AGENTS.md). Analiza el comportamiento vigente, el alcance, el diff y los puntos de entrada afectados antes de editar. Consulta el historial pertinente e integra el trabajo previo. Usa búsquedas acotadas y vuelve a leer un archivo cuando haya cambiado o debas resolver una duda concreta.
 - Usa el documento que ya mantiene cada hecho y añade referencias relativas desde otros documentos. Consulta el [archivo de prompts](../prompts/README.md) para recuperar instrucciones originales. Si una instrucción cambia, registra la fuente y el cambio en el documento vigente.
 - Incorpora requisitos únicamente a partir de una fuente autorizada. Identifica dudas y pendientes como tales. Justifica las decisiones de arquitectura en el [registro de decisiones](DECISIONS.md).
 - Al cerrar una fase, revisa el estado, las decisiones, los problemas y los próximos pasos según el [procedimiento de cierre](../.agents/skills/cierre-de-fase/SKILL.md). Registra cambios coherentes en commits descriptivos. Conserva el historial y coordina cualquier reconciliación de ramas.
 
-## Datos y autorización
+## Desarrollo
+
+- Respeta la [arquitectura](ARCHITECTURE.md) y los contratos vigentes. Reutiliza sus módulos y haz cambios pequeños y comprobables. Una reescritura completa exige una necesidad demostrada. Documenta el alcance, las alternativas y las consecuencias antes de plantearla.
+- Consulta el [catálogo de skills](SKILLS.md) según la tarea. Antes de añadir una dependencia, justifica qué resuelve, qué alternativas existentes evaluaste y su impacto en mantenimiento, seguridad, compatibilidad o costes. Aplica la [política de costes](COST_POLICY.md).
+- Mantén ejecutables los flujos de desarrollo habituales en Windows desde la terminal integrada de Visual Studio Code con PowerShell. Usa rutas relativas o resueltas de forma portable. Si una instrucción requiere otro shell, documenta un equivalente viable en Windows y comprueba el recorrido afectado.
+
+## Evidencia jurídica y datos
+
+- Toda afirmación jurídica o parlamentaria presentada como hecho requiere evidencia oficial y fecha de referencia. Justifica por separado las interpretaciones con sus fuentes y razonamiento. Marca como pendiente lo que no puedas verificar. Consulta el [procedimiento de validación jurídica](../.agents/skills/legal-data-validator/SKILL.md).
+- Usa datos simulados únicamente en pruebas o demostraciones aisladas. Los datos de producción deben conservar su procedencia verificable. Si una fuente falla o falta información, muestra el estado real y evita sustituirlo por datos simulados o resultados de éxito.
+
+## Verificación y transparencia
+
+- Después de cada modificación, ejecuta las comprobaciones pertinentes al componente y al riesgo. Para cambios documentales usa el [validador de memoria](../README.md). En código, comprueba los tipos y la compilación cuando correspondan y verifica el comportamiento desde su punto de entrada habitual. Cubre los casos de error y las integraciones afectados por el cambio.
+- Una compilación correcta acredita que el código compila. La aceptación funcional requiere comprobar el resultado observable de los flujos afectados. Registra el entorno, los comandos o pasos, los resultados y los criterios pendientes. Haz visibles los errores y las funcionalidades incompletas en el estado del proyecto y, cuando afecten al usuario, en la interfaz correspondiente sin exponer información sensible.
+
+## Autonomía y autorización
+
+- Resuelve sin confirmación las decisiones técnicas menores y reversibles dentro del alcance autorizado. Ante un bloqueo, identifica la causa y prueba alternativas compatibles con los requisitos. Si persiste, documenta el impacto y los intentos y solicita solo la intervención imprescindible.
+- Solicita autorización expresa para obtener o usar credenciales fuera de los permisos vigentes, publicar o transferir contenido fuera del entorno autorizado, crear o vincular un remoto, contratar servicios, ejecutar operaciones destructivas o introducir cambios importantes de alcance. Comprueba el destino, su visibilidad y los permisos aplicables.
+
+## Credenciales y datos restringidos
 
 - Excluye del repositorio contraseñas, tokens, claves API, claves privadas y datos personales, incluidos los presentes en adjuntos, ejemplos, prompts o metadatos de autoría. Usa una identidad Git de proyecto o una identidad seudónima de autoría aprobada. Revisa el contenido que vas a confirmar, incluidos los archivos de ejemplo permitidos por [la configuración de exclusiones](../.gitignore).
+- Inyecta las credenciales mediante variables de entorno en los procesos autorizados. Para GitHub Actions, conserva los valores en [GitHub Secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) e inyéctalos solo en los pasos que los necesiten. Mantén fuera de Git los archivos locales con valores. Si se usa `.env.example`, incluye solo nombres y valores vacíos para las credenciales. Evita exponer los valores en código cliente, logs o chat.
 - Si un encargo incluye información prohibida, conserva solo una copia autorizada con las secciones retiradas explícitamente marcadas. Registra la limitación en [fuentes](SOURCES.md) sin incluir los valores ni una ruta privada. Si encuentras una exposición en Git, detén la sincronización y notifícala por un canal autorizado para coordinar su revocación y retirada.
-- Solicita autorización expresa antes de publicar, crear o vincular un remoto, transferir contenido a terceros o hacer operaciones externas que requieran credenciales. Comprueba el destino, su visibilidad y los permisos aplicables. Gestiona las credenciales fuera de Git y del chat.
