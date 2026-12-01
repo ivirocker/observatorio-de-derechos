@@ -40,3 +40,7 @@ La verificación distingue hechos **verificados**, **parcialmente verificados** 
 ## Cobertura y fuentes
 
 Para cada fuente registra periodos previstos, revisados, parciales y fallidos, junto con la metodología de selección, la última comprobación y el alcance de sus limitaciones. Publica el número de registros incluidos y el denominador cuando se conozca. Una falta de cobertura o de respuesta de una fuente no equivale a ausencia de cambios. Las [fuentes oficiales](SOURCES.md) describen las entradas iniciales y su autoridad.
+
+## Contrato implementado en F3
+
+[El manifiesto](../public/data/manifest.json) identifica la versión del esquema, el corte, el inicio del ámbito y la fecha de revisión. La aplicación deriva de ese corte la ruta de [su JSON de cambios](../public/data/releases/2026-12-01.1/changes.json) y rechaza discrepancias de versión, referencias huérfanas y URLs fuera de las fuentes admitidas. La ficha piloto ofrece comparación, vigencia y recuentos agregados con sus fuentes. La dirección del impacto queda pendiente. La ampliación del contrato a iniciativas, gobiernos, grupos y cobertura histórica corresponde a F4.

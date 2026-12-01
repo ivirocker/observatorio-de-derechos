@@ -2,6 +2,30 @@
 
 Memoria de trabajo del proyecto en Git. Abre [AGENTS.md](AGENTS.md) para recuperar el contexto y continuar desde la revisión vigente.
 
+## Ejecutar la aplicación en Windows
+
+Abre el repositorio en Visual Studio Code y ejecuta estos comandos desde su terminal PowerShell con Node.js 24 LTS y npm. La aplicación muestra el corte piloto y una ficha oficial. Consulta el [estado](docs/PROJECT_STATUS.md) para conocer el alcance.
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+Abre la URL local que imprime Vite. Con otro shell puedes usar `npm` en lugar de `npm.cmd`.
+
+| Comando npm | Acción |
+| --- | --- |
+| `run lint`, `run typecheck`, `run validate:data` | Revisan reglas de código, TypeScript estricto y el contrato de datos por separado. |
+| `run validate` | Ejecuta esas tres comprobaciones. |
+| `test` | Ejecuta pruebas unitarias y de integración con Vitest. |
+| `run e2e:install` y `run test:e2e` | Instala el Chromium de prueba una vez. Después valida y compila para Pages, inicia la vista previa y ejecuta Playwright. |
+| `run build` y `run preview` | Genera y sirve el artefacto con la ruta base local. |
+| `run deploy:prepare` y `run preview:pages` | Genera y sirve `dist/` bajo `/observatorio-de-derechos/` para probar la entrega estática. |
+| `run update:check` | Comprueba localmente el corte y el estado de configuración de IA. |
+| `run sources:boe -- 2024-02-17` | Lee el sumario oficial y enumera identificadores de disposiciones sin escribir datos públicos. Requiere acceso al BOE. |
+
+[.env.example](.env.example) muestra la configuración disponible. El frontend funciona sin credenciales. Para otra ruta base local, usa `OBSERVATORIO_BASE_PATH` con barras inicial y final y vuelve a compilar. El [workflow de Pages](.github/workflows/deploy-pages.yml) es manual y requiere la autorización de publicación descrita en las [reglas](docs/PROJECT_RULES.md). La [arquitectura](docs/ARCHITECTURE.md) describe la separación entre el sitio y la actualización.
+
 ## Recuperar el contexto
 
 En Codex u otro agente con acceso a archivos, abre la carpeta del repositorio. Con el acceso remoto autorizado, también puedes abrir un clon de GitHub. Si usas ChatGPT u otro cliente sin acceso al repositorio, comparte una copia autorizada de la revisión y especifica su identificador de commit. Entrega primero `AGENTS.md` y los documentos que indica para el inicio. Facilita los documentos de la tabla de lectura a medida que la tarea los requiera.

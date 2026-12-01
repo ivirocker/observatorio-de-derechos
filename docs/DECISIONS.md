@@ -71,3 +71,15 @@
 **Justificación.** La separación entre propuesta, evidencia y corte publicado reduce el riesgo de presentar una hipótesis o una tramitación como un derecho vigente. El historial y los pendientes permiten recuperar una ejecución sin alterar los hechos ya publicados.
 
 **Consecuencia.** La cobertura se comunica con límites por fuente y fecha. Las propuestas generadas para los casos dudosos conservan su condición de pendientes hasta contar con evidencia o revisión suficiente.
+
+## ADR-007 · Contrato compartido y navegación estática
+
+**Aceptada el 2026-12-01.**
+
+**Contexto.** F3 necesita comprobar una ficha documentada en local y bajo el subdirectorio previsto en Pages.
+
+**Decisión.** Usar navegación por fragmentos y la ruta base de Vite. Conservar un solo corte JSON versionado en `public/data/` y compartir su validación entre navegador y automatización. Ejecutar TypeScript del proceso de datos con Node y dejar las integraciones fuera del código cliente.
+
+**Justificación.** Los enlaces a fichas cargan con un único documento HTML estático. Un contrato compartido comprueba el mismo dato en origen y destino, y Node puede ejecutar los comandos de datos sin un compilador adicional o un servidor permanente.
+
+**Consecuencia.** El esquema piloto evolucionará con los requisitos históricos y deberá conservar la trazabilidad de sus datos. Los workflows y los scripts están preparados para validación local y para activarse con permisos de despliegue expresamente autorizados.

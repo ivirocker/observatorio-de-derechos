@@ -12,7 +12,7 @@ El [validador](../.github/workflows/check_memory.py) comprueba archivos obligato
 
 ## Aplicación estática
 
-La aplicación se construirá con React, Vite y [TypeScript en modo estricto](https://www.typescriptlang.org/tsconfig/strict.html) con `compilerOptions.strict` en `true`. La comprobación de tipos se ejecutará de forma explícita. Los JSON validados y versionados en Git constituyen el conjunto público. Pages servirá el artefacto estático tras autorización. GitHub Actions ejecutará validaciones, actualización y despliegue según la [especificación de automatización](UPDATE_PIPELINE.md).
+La base F3 usa React, Vite y [TypeScript en modo estricto](https://www.typescriptlang.org/tsconfig/strict.html) con `compilerOptions.strict` en `true`. La comprobación de tipos se ejecuta por separado. Los JSON versionados en Git constituyen el conjunto público. El mismo artefacto estático se comprueba localmente bajo la ruta de Pages. La actualización semanal posterior se rige por la [especificación de automatización](UPDATE_PIPELINE.md).
 
 | Responsabilidad | Límite |
 | --- | --- |
@@ -30,6 +30,20 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 - Carga primero el manifiesto y los datos necesarios para la vista. Carga fichas y segmentos adicionales según se consulten. Genera índices derivados de la misma versión para búsqueda, estadísticas y cronología. La navegación ordinaria usa datos validados del artefacto.
 - El asistente informativo consulta las fichas verificadas y cruza condiciones documentadas con elecciones temáticas. Resuelve la explicación con lógica y textos trazables en el navegador. Workers AI interviene en la actualización de datos como apoyo sujeto a disponibilidad y cuota.
 - La actualización se ejecuta en tareas de duración acotada. Mantén separados el registro operativo depurado, las propuestas pendientes y el JSON distribuido. Guarda la historia del conjunto en Git. La interfaz de comunicación de errores usará el canal aprobado en [KI-004](KNOWN_ISSUES.md).
-- Vitest comprobará unidades e integración, y Playwright la navegación. La PWA se añadirá después de validar la aplicación base. Consulta los [criterios de fase](ROADMAP.md).
+- Vitest comprueba unidades e integración y Playwright prueba la navegación sobre el artefacto de Pages. La PWA se añadirá después de validar la aplicación base. Consulta los [criterios de fase](ROADMAP.md).
+
+### Módulos de F3
+
+| Módulo | Responsabilidad actual |
+| --- | --- |
+| `src/components/`, `src/pages/` y `src/design-system/` | Componentes de catálogo y cabecera, páginas de inicio, catálogo, ficha y metodología. Sistema de diseño editorial, tipografía local, modo claro y oscuro y adaptación móvil. |
+| `src/navigation/` | Navegación por fragmentos, apta para acceso directo y recarga en alojamiento estático. |
+| `public/data/` y `src/data/` | Manifiesto y corte versionado. El adaptador de navegador lee ambos desde el mismo origen, usando la ruta base del sitio. |
+| `shared/model/`, `shared/analysis/` y `shared/validation/` | Modelo tipado, clasificación de efectos acreditados y validación de estructura, fechas, referencias y evidencias. La misma validación se reutiliza en navegador, tareas de datos y pruebas. |
+| `automation/sources/` y `automation/legislation/` | Cliente de solo lectura para el sumario BOE y normalización de identificadores. No se incluyen en el artefacto público. |
+| `automation/ai/` y `automation/cli.ts` | Detección del estado de configuración de Workers AI y comandos locales de datos. El transporte de IA y la actualización programada pertenecen a F6. |
+| `config/`, `.github/workflows/` y `tests/` | Configuración de ruta compartida, comprobaciones de aplicación, despliegue manual de Pages y pruebas de Vitest y Playwright. |
+
+El frontend solo importa contratos y lógica puros de `shared/`. ESLint rechaza dependencias del frontend hacia la automatización. Las credenciales previstas en [.env.example](../.env.example) se resuelven en procesos Node o Actions. React y React DOM son las dependencias de ejecución. Las demás dependencias corresponden a compilación, tipos, linting y pruebas.
 
 Las razones de diseño se documentan en [decisiones](DECISIONS.md).

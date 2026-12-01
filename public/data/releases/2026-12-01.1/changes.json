@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026-12-01.1",
+  "evidence": [
+    {
+      "id": "boe-reforma",
+      "institution": "Boletín Oficial del Estado",
+      "title": "Reforma del artículo 49 de la Constitución Española",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099",
+      "locator": "BOE núm. 43, artículo único y disposición final única"
+    },
+    {
+      "id": "boe-constitucion-original",
+      "institution": "Boletín Oficial del Estado",
+      "title": "Constitución Española, texto original",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229",
+      "locator": "Artículo 49, redacción original"
+    },
+    {
+      "id": "boe-constitucion-consolidada",
+      "institution": "Agencia Estatal Boletín Oficial del Estado",
+      "title": "Constitución Española, texto consolidado",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+      "locator": "Artículo 49 y nota de modificación (referencia informativa)"
+    },
+    {
+      "id": "congreso-pleno",
+      "institution": "Congreso de los Diputados",
+      "title": "Acta taquigráfica del Pleno del 18 de enero de 2024",
+      "url": "https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20240118.pdf#page=42",
+      "locator": "Página 42, resultado de la votación de la propuesta de reforma"
+    },
+    {
+      "id": "senado-pleno",
+      "institution": "Senado de España",
+      "title": "Diario de Sesiones del Pleno del 25 de enero de 2024",
+      "url": "https://www.senado.es/legis15/publicaciones/pdf/senado/ds/DS_P_15_13.PDF#page=25",
+      "locator": "Página 25, escrutinio y aprobación definitiva"
+    }
+  ],
+  "changes": [
+    {
+      "id": "reforma-articulo-49-2024",
+      "title": "Reforma del artículo 49 de la Constitución",
+      "summary": "La reforma actualiza el artículo sobre los derechos de las personas con discapacidad. La nueva redacción recoge el ejercicio de estos derechos en condiciones de libertad e igualdad, así como la autonomía personal y la inclusión social.",
+      "category": "Igualdad y no discriminación",
+      "collectives": [
+        "Personas con discapacidad"
+      ],
+      "legalReference": "BOE-A-2024-3099",
+      "affectedArticles": [
+        "Artículo 49 de la Constitución Española"
+      ],
+      "jurisdiction": "España",
+      "responsibleInstitution": "Cortes Generales",
+      "approvedOn": "2024-01-25",
+      "publishedOn": "2024-02-17",
+      "effectiveOn": "2024-02-17",
+      "reviewedOn": "2026-12-01",
+      "verification": "verificado-documentalmente",
+      "validity": "Vigente en la fecha de revisión",
+      "before": {
+        "text": "La redacción original se centraba en políticas públicas de previsión, tratamiento, rehabilitación e integración, y preveía amparo especial para el disfrute de los derechos constitucionales.",
+        "references": [
+          "boe-constitucion-original"
+        ]
+      },
+      "after": {
+        "text": "La nueva redacción reconoce el ejercicio de los derechos en condiciones de libertad e igualdad reales y efectivas. También recoge el impulso de la autonomía personal y la inclusión social en entornos accesibles.",
+        "references": [
+          "boe-reforma"
+        ]
+      },
+      "impactEffects": [],
+      "impactNote": "La ficha documenta el cambio de redacción. La dirección del impacto jurídico queda pendiente de evaluación.",
+      "votes": [
+        {
+          "chamber": "Congreso de los Diputados",
+          "date": "2024-01-18",
+          "total": 344,
+          "for": 312,
+          "against": 32,
+          "abstentions": null,
+          "reference": "congreso-pleno"
+        },
+        {
+          "chamber": "Senado",
+          "date": "2024-01-25",
+          "total": 257,
+          "for": 254,
+          "against": 3,
+          "abstentions": null,
+          "reference": "senado-pleno"
+        }
+      ],
+      "references": [
+        "boe-reforma",
+        "boe-constitucion-original",
+        "boe-constitucion-consolidada",
+        "congreso-pleno",
+        "senado-pleno"
+      ]
+    }
+  ]
+}

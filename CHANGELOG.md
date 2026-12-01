@@ -7,3 +7,4 @@
 - Se instala el [catálogo de skills de proyecto](docs/SKILLS.md) con siete skills de terceros y dos procedimientos propios para validar datos jurídicos y optimizar recursos.
 - Se incorporan las [reglas permanentes de desarrollo](docs/PROJECT_RULES.md), el objetivo de coste recurrente y los [criterios verificables de aceptación](docs/ROADMAP.md).
 - Se especifica el [producto](docs/REQUIREMENTS.md), el [contrato de datos](docs/DATA_SPEC.md), la [actualización semanal](docs/UPDATE_PIPELINE.md) y el plan de implementación por fases.
+- Se entrega la base local React y una ficha verificable del artículo 49, con validación compartida y preparación estática para Pages.

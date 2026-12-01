@@ -27,3 +27,7 @@ GitHub Actions ejecutará un trabajo semanal en la rama predeterminada, con una 
 - La rama, la cuenta y sus permisos se autorizan antes de cualquier conexión. Usa los [mecanismos de credenciales del proyecto](PROJECT_RULES.md). Separa adquisición y validación de los permisos de escritura y despliegue. Los secretos se exponen solo a las tareas autorizadas que los necesiten. Para Pages, usa un despliegue explícito desde el mismo flujo o una coordinación verificada. Un commit enviado por el token del workflow no dispara por sí mismo la compilación de Pages.
 
 Las referencias sobre sumarios, costes, programación y despliegue están en [fuentes](SOURCES.md).
+
+## Base implementada en F3
+
+Los [comandos locales](../README.md#ejecutar-la-aplicación-en-windows) pueden validar el corte versionado y leer el sumario del BOE mediante su API oficial. La normalización devuelve identificadores de disposiciones para un eventual análisis. La comprobación local de Workers AI comunica si la configuración está presente. La programación, las llamadas a IA, el análisis histórico y la publicación automática siguen pendientes en sus respectivas fases.
