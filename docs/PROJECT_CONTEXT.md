@@ -1,5 +1,5 @@
 # Contexto del proyecto
 
-**Observatorio de Derechos** es el nombre del proyecto. El encargo disponible establece una fase previa de gestión del conocimiento que permita retomar el trabajo desde Git sin el historial de conversaciones. El repositorio se denomina `observatorio-de-derechos`.
+**Observatorio de Derechos** se diseña como una plataforma pública, gratuita e independiente en español para consultar la evolución de los derechos en España mediante legislación y actividad parlamentaria. Su ventana comienza el 1 de enero de 2020. El [alcance confirmado](REQUIREMENTS.md) recoge los flujos previstos y el [estado](PROJECT_STATUS.md) indica cuáles se han entregado.
 
-Los destinatarios de esta memoria son las personas y los agentes autorizados, entre ellos Codex y ChatGPT. El alcance confirmado está en [requisitos](REQUIREMENTS.md) y su procedencia en [fuentes](SOURCES.md).
+El repositorio `observatorio-de-derechos` conserva la memoria para personas y agentes autorizados, entre ellos Codex y ChatGPT. El [registro de fuentes](SOURCES.md) recoge los encargos y las referencias institucionales.

@@ -47,3 +47,27 @@
 **Justificación.** Los contratos tipados y las reglas compartidas ayudan a evitar cálculos divergentes. La verificación desde el punto de entrada habitual comprueba resultados que el análisis de tipos y la compilación no cubren.
 
 **Consecuencia.** Los futuros cambios conservan los contratos vigentes. Los cambios de arquitectura se justifican antes de incorporarlos y su aceptación incluye los recorridos afectados.
+
+## ADR-005 · Sitio estático y datos versionados
+
+**Aceptada el 2026-12-01.**
+
+**Contexto.** El encargo fija React, Vite y GitHub Pages y exige acceso anónimo con objetivo de coste recurrente cero.
+
+**Decisión.** Servir un artefacto estático con JSON validados y un manifiesto de corte. Mantener el asistente informativo y las preferencias temáticas en el navegador. Usar ejecución acotada en Actions para actualización y despliegue.
+
+**Justificación.** Una revisión autocontenida facilita reproducir lo que el público consulta con el mismo historial que respalda los datos. Permite conservar funciones de consulta durante indisponibilidades de la IA y evita un servidor permanente para los flujos principales.
+
+**Consecuencia.** El alojamiento, el canal de errores y el acceso a Workers AI quedan sujetos a verificación de cuenta, coste y autorización. La propuesta inicial de repositorio privado de ADR-002 requerirá resolver la [compatibilidad con Pages](COST_POLICY.md) al decidir la visibilidad.
+
+## ADR-006 · Evidencias independientes para publicar
+
+**Aceptada el 2026-12-01.**
+
+**Contexto.** Las fuentes oficiales pueden tener huecos o revisiones. El impacto jurídico puede requerir interpretación y la IA puede fallar o exceder su cuota.
+
+**Decisión.** Aplicar el [contrato de datos](DATA_SPEC.md) y las [puertas de publicación](UPDATE_PIPELINE.md). Mantener el último corte válido cuando un fallo impida validar otro y reservar la revisión humana para los casos ambiguos.
+
+**Justificación.** La separación entre propuesta, evidencia y corte publicado reduce el riesgo de presentar una hipótesis o una tramitación como un derecho vigente. El historial y los pendientes permiten recuperar una ejecución sin alterar los hechos ya publicados.
+
+**Consecuencia.** La cobertura se comunica con límites por fuente y fecha. Las propuestas generadas para los casos dudosos conservan su condición de pendientes hasta contar con evidencia o revisión suficiente.

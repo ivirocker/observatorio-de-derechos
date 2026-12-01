@@ -5,3 +5,9 @@
 - La contratación, la activación de opciones facturables y cualquier gasto requieren autorización expresa. Documenta finalidad, unidad de cobro, estimación y límite propuesto. Evita configuraciones que generen cargos automáticamente al agotar la cuota gratuita.
 - Antes de activar GitHub Actions, comprueba las condiciones de la cuenta autorizada. La comprobación documental usa un único trabajo por ejecución, con un límite de cinco minutos.
 - Para reducir el consumo de contexto, sigue la ruta de [AGENTS.md](../AGENTS.md). Para decisiones concretas de optimización, consulta [Resource Optimizer](../.agents/skills/resource-optimizer/SKILL.md).
+
+## Condiciones de activación del producto
+
+- Según la documentación consultada, GitHub Pages en GitHub Free requiere un repositorio público. Antes de decidir visibilidad, comprueba el plan y sus condiciones. Si el repositorio debe ser privado y el alojamiento previsto exige un gasto, conserva la previsualización local hasta que se apruebe una alternativa compatible.
+- Cloudflare indica una cuota de Workers AI de 10 000 neuronas al día en la oferta gratuita consultada. Comprueba de nuevo la cuota, la modalidad de la cuenta y la elegibilidad del modelo al implementarlo. Estima consumo por lote y fija un tope interno que deje margen. Ante indisponibilidad o falta de margen se aplica la [recuperación prevista](UPDATE_PIPELINE.md).
+- En la revisión de salida considera alojamiento, consumo de Actions y almacenamiento de artefactos, uso de IA y canal de comunicación de errores. Registra fuentes y supuestos. La elegibilidad y el coste real de una cuenta se acreditan antes de activar el servicio. Véanse las [referencias de infraestructura](SOURCES.md).
