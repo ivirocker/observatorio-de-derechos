@@ -95,3 +95,15 @@
 **Justificación.** Los esquemas cerrados evitan que se publiquen campos imprevistos. Los IDs y las referencias eliminan repeticiones de las fuentes y permiten corregir o retirar fichas con evidencia. La separación de verificación documental y análisis preserva la incertidumbre jurídica.
 
 **Consecuencia.** Cada corte enlaza su predecesor y una actualización. La compilación comprueba el historial público. El acopio histórico y los adaptadores parlamentarios continúan en F4.
+
+## ADR-009 · Adquisición trazable por fuente
+
+**Aceptada el 2026-12-01.**
+
+**Contexto.** La AEBOE sirve el texto consolidado en XML. El Congreso ofrece ficheros y documentos por sesión, con disponibilidad diferente según el recurso y el entorno de consulta.
+
+**Decisión.** Consultar el BOE por sus interfaces documentadas y aceptar enlaces de votaciones y expedientes del catálogo parlamentario. Ante un fallo de acceso, admitir la descarga autorizada en el navegador o la transcripción del documento oficial con localizador y huella cuando esté disponible. La adquisición devuelve evidencia para revisión editorial.
+
+**Justificación.** Los identificadores y las huellas hacen reproducible cada comprobación. La separación entre publicación original, versión informativa y voto conserva el significado de cada dato. El análisis de XML utiliza una dependencia de desarrollo porque los endpoints de texto de la AEBOE requieren ese formato.
+
+**Consecuencia.** La caché persistente se limita a las respuestas del BOE en un directorio ignorado por Git. En el Congreso se conservan referencias, campos de actividad y totales, conforme al [procedimiento de adquisición](SOURCES.md#conectores-y-alternativas).

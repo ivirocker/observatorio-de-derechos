@@ -1,0 +1,249 @@
+import { readFile, stat } from 'node:fs/promises';
+import { count, date, object, text } from '../../shared/validation/fields.ts';
+import { createSourceClient, publicSourceUrl, referenceFor, SourceError, type SourceClient } from './http.ts';
+import { optionalText, readJson, records } from './records.ts';
+
+const congressHosts = ['www.congreso.es', 'congreso.es'];
+const voteOptions = { accept: 'application/json', maxBytes: 2_000_000 };
+const initiativeOptions = { ...voteOptions, maxBytes: 8_000_000 };
+const pdfOptions = { accept: 'application/pdf', maxBytes: 12_000_000 };
+
+function congressUrl(address: string): URL {
+  const url = publicSourceUrl(address);
+  if (!congressHosts.includes(url.hostname)) throw new SourceError('format', 'Se requiere una dirección oficial del Congreso.');
+  return url;
+}
+
+function voteLocation(address: string) {
+  const url = congressUrl(address);
+  const match = /^\/webpublica\/opendata\/votaciones\/Leg(\d+)\/Sesion(\d+)\/(\d{8})\/Votacion(\d+)\/VOT_\d+\.json$/i.exec(url.pathname);
+  if (!match || url.search || url.hash) {
+    throw new SourceError('format', 'Usa la URL original del fichero JSON enlazado desde Votaciones del Congreso.');
+  }
+  const [, legislature, session, day, number] = match;
+  const eventDate = date((day ?? '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), 'fecha de la ruta');
+  return { legislature: Number(legislature), session: Number(session), number: Number(number), date: eventDate };
+}
+
+function initiativeLocation(address: string) {
+  const url = congressUrl(address);
+  const match = /^\/webpublica\/opendata\/iniciativas\/(PropuestasDeReforma|ProyectosDeLey|ProposicionesDeLey)__\d{14}\.json$/.exec(url.pathname);
+  if (!match || url.search || url.hash) {
+    throw new SourceError('format', 'Usa el enlace JSON de propuestas de reforma, proyectos o proposiciones de ley del catálogo del Congreso.');
+  }
+  return match[1];
+}
+
+function congressLinks(value: unknown): string[] {
+  const links = optionalText(value)?.split(/\s+/) ?? [];
+  for (const link of links) congressUrl(link);
+  return [...new Set(links)];
+}
+
+function parseInitiatives(input: unknown) {
+  if (!Array.isArray(input)) throw new SourceError('format', 'La exportación oficial debe contener una lista de expedientes.');
+  return records(input.map((value) => {
+    const row = object(value, 'expediente parlamentario');
+    const legislature = Number(/^Leg\.(\d+)$/.exec(text(row.LEGISLATURA, 'legislatura oficial'))?.[1]);
+    const dossier = text(row.NUMEXPEDIENTE, 'número de expediente');
+    if (!Number.isSafeInteger(legislature) || legislature < 1 || !/^\d{3}\/\d{6}\/\d{4}$/.test(dossier)) {
+      throw new SourceError('format', 'Identificación de expediente parlamentario inválida.');
+    }
+    const filed = optionalText(row.FECHAPRESENTACION);
+    const qualified = optionalText(row.FECHACALIFICACION);
+    return {
+      id: 'congreso-' + legislature + '-' + dossier.replaceAll('/', '-'),
+      kind: 'initiative' as const,
+      legislature,
+      dossier,
+      type: text(row.TIPO, 'tipo de iniciativa'),
+      title: text(row.OBJETO, 'objeto de la iniciativa'),
+      filedOn: filed === null ? null : congressDate(filed),
+      qualifiedOn: qualified === null ? null : congressDate(qualified),
+      state: optionalText(row.SITUACIONACTUAL),
+      outcome: optionalText(row.RESULTADOTRAMITACION),
+      proceedings: optionalText(row.TRAMITACIONSEGUIDA),
+      references: { bocg: congressLinks(row.ENLACESBOCG), sessionRecords: congressLinks(row.ENLACESDS) },
+    };
+  }), (event) => event.id);
+}
+
+function congressDate(value: unknown): string {
+  const raw = text(value, 'fecha de votación');
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(raw);
+  if (!match) return date(raw, 'fecha de votación');
+  const [, day, month, year] = match;
+  return date([year, month?.padStart(2, '0'), day?.padStart(2, '0')].join('-'), 'fecha de votación');
+}
+
+function sourceNumber(value: unknown, field: string): number | null {
+  if (value === undefined || value === null || value === '') return null;
+  return count(typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value, field);
+}
+
+function totals(fields: { present?: unknown; cast: unknown; yes: unknown; against: unknown; abstentions: unknown; notVoting: unknown }) {
+  const result = {
+    present: sourceNumber(fields.present, 'presentes'),
+    cast: sourceNumber(fields.cast, 'votos emitidos'),
+    yes: sourceNumber(fields.yes, 'votos a favor'),
+    against: sourceNumber(fields.against, 'votos en contra'),
+    abstentions: sourceNumber(fields.abstentions, 'abstenciones'),
+    notVoting: sourceNumber(fields.notVoting, 'no votaron'),
+  };
+  if (Object.values(result).every((item) => item === null)) throw new SourceError('format', 'La fuente no aporta cifras de votación.');
+  const knownSum = (result.yes ?? 0) + (result.against ?? 0) + (result.abstentions ?? 0);
+  if (result.present !== null && knownSum > result.present) {
+    throw new SourceError('format', 'El desglose supera la cifra oficial de presentes.');
+  }
+  if (result.cast !== null) {
+    const complete = [result.yes, result.against, result.abstentions].every((item) => item !== null);
+    if (knownSum > result.cast || (complete && knownSum !== result.cast)) {
+      throw new SourceError('format', 'El desglose no concuerda con los votos emitidos.');
+    }
+  }
+  return result;
+}
+
+function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
+  const row = object(input, 'respuesta de votación');
+  const data = Object.hasOwn(row, 'data') ? object(row.data, 'datos de votación') : row;
+  const information = object(data.informacion, 'información de votación');
+  const official = object(data.totales, 'totales de votación');
+  const date = congressDate(information.fecha);
+  const session = sourceNumber(information.sesion, 'sesión');
+  const number = sourceNumber(information.numeroVotacion, 'número de votación');
+  if (date !== expected.date || session !== expected.session || number !== expected.number) {
+    throw new SourceError('format', 'La fecha, sesión o número de votación no coincide con la URL oficial.');
+  }
+  const heading = optionalText(information.titulo);
+  const subject = optionalText(information.textoExpediente);
+  const title = subject ?? text(heading, 'título de la votación');
+  const assent = optionalText(official.asentimiento);
+  const hasNumbers = [official.presentes, official.afavor, official.enContra, official.abstenciones, official.noVotan]
+    .some((value) => value !== undefined && value !== null && value !== '');
+  return {
+    id: 'congreso-' + expected.legislature + '-s' + session + '-v' + number,
+    kind: 'vote' as const,
+    date,
+    legislature: expected.legislature,
+    session,
+    number,
+    title,
+    heading,
+    subgroup: [optionalText(information.tituloSubGrupo), optionalText(information.textoSubGrupo)].filter((value) => value !== null),
+    assent,
+    totals: !hasNumbers && assent === 'Sí' ? null : totals({
+      present: official.presentes, cast: null, yes: official.afavor, against: official.enContra, abstentions: official.abstenciones, notVoting: official.noVotan,
+    }),
+  };
+}
+
+function pdfLocation(address: string): URL {
+  const url = congressUrl(address);
+  if (!/^\/(docu\/tramit|public_oficiales|webpublica\/opendata\/votaciones)\/.+\.pdf$/i.test(url.pathname) || url.search) {
+    throw new SourceError('format', 'Usa la URL de un acta, publicación oficial o ficha de votación PDF del Congreso.');
+  }
+  return url;
+}
+
+export function parseCongressActivity(input: unknown) {
+  const { entries } = object(input, 'lote de actividad');
+  if (!Array.isArray(entries) || !entries.length || entries.length > 200) {
+    throw new SourceError('format', 'El lote de actividad debe contener entre 1 y 200 registros.');
+  }
+  return records(entries.map((value) => {
+    const row = object(value, 'actividad parlamentaria');
+    const kind = row.kind;
+    if (kind !== 'initiative' && kind !== 'intervention' && kind !== 'session' && kind !== 'vote') {
+      throw new SourceError('format', 'Tipo de actividad parlamentaria inválido.');
+    }
+    const evidence = object(row.evidence, 'evidencia original');
+    const url = text(evidence.url, 'URL oficial de la evidencia');
+    congressUrl(url);
+    const locator = text(evidence.locator, 'localizador de la evidencia');
+    const sha256 = evidence.sha256 == null ? null : text(evidence.sha256, 'SHA-256 de la evidencia');
+    if (sha256 !== null && !/^[a-f0-9]{64}$/.test(sha256)) {
+      throw new SourceError('format', 'La huella de la evidencia debe ser un SHA-256 hexadecimal.');
+    }
+    const consultedOn = date(evidence.consultedOn, 'fecha de consulta oficial');
+    const eventDate = date(row.date, 'fecha de la actividad');
+    if (consultedOn < eventDate) throw new SourceError('format', 'La consulta de evidencia es anterior a la actividad.');
+    const legislature = count(row.legislature, 'legislatura');
+    const title = text(row.title, 'asunto de la actividad');
+    const reference = text(row.reference, 'referencia del acto');
+    if (!legislature || !/^[a-z0-9][a-z0-9./-]{0,119}$/i.test(reference)) {
+      throw new SourceError('format', 'Identifica la legislatura y el acto con una referencia estable.');
+    }
+    if (kind !== 'vote' && row.totals != null) {
+      throw new SourceError('format', 'Los resultados corresponden únicamente a votaciones.');
+    }
+    const supplied = row.totals == null ? null : object(row.totals, 'totales transcritos');
+    return {
+      id: ['congreso', legislature, eventDate, kind, reference.toLowerCase()].join(':'),
+      kind, date: eventDate, legislature, title, reference,
+      dossier: optionalText(row.dossier), stage: optionalText(row.stage),
+      totals: supplied && totals({ present: supplied.present, cast: supplied.cast, yes: supplied.yes, against: supplied.against,
+        abstentions: supplied.abstentions, notVoting: supplied.notVoting }),
+      evidence: { url, locator, consultedOn, sha256 },
+      status: 'pending-review' as const,
+    };
+  }), (event) => event.id);
+}
+
+async function localDocument(path: string, maxSize: number): Promise<Uint8Array> {
+  const file = await stat(path);
+  if (!file.isFile() || file.size === 0 || file.size > maxSize) {
+    throw new SourceError('limit', 'El fichero local está vacío o supera el límite de tamaño.');
+  }
+  const bytes = await readFile(path);
+  if (bytes.byteLength > maxSize) throw new SourceError('limit', 'El fichero local supera el límite de tamaño.');
+  return bytes;
+}
+
+export function createCongressConnector(client: SourceClient = createSourceClient()) {
+  async function load(address: string, options: { accept: string; maxBytes: number }, file?: string) {
+    const downloaded = file === undefined ? await client.get(address, options) : null;
+    const bytes = downloaded?.bytes ?? await localDocument(file ?? '', options.maxBytes);
+    return {
+      method: downloaded ? 'official-download' : 'local-import',
+      originalUrl: address,
+      source: downloaded?.source ?? referenceFor(address, options.accept, bytes),
+      bytes,
+    };
+  }
+  async function document(address: string, file?: string) {
+    pdfLocation(address);
+    const { bytes, ...provenance } = await load(address, pdfOptions, file);
+    if (Buffer.from(bytes.subarray(0, 5)).toString('ascii') !== '%PDF-') {
+      throw new SourceError('format', 'El recurso proporcionado no contiene un PDF.');
+    }
+    return { ...provenance, size: bytes.byteLength };
+  }
+
+  return {
+    async vote(address: string, file?: string) {
+      const expected = voteLocation(address);
+      const { bytes, ...provenance } = await load(address, voteOptions, file);
+      return { ...provenance, data: parseVote(readJson(bytes), expected) };
+    },
+    async initiatives(address: string, file?: string) {
+      const exportType = initiativeLocation(address);
+      const { bytes, ...provenance } = await load(address, initiativeOptions, file);
+      return { ...provenance, exportType, data: parseInitiatives(readJson(bytes)) };
+    },
+    async activity(path: string, checkPdfs = false) {
+      const bytes = await localDocument(path, voteOptions.maxBytes);
+      const data = parseCongressActivity(readJson(bytes));
+      if (!checkPdfs) return { method: 'editorial-transcription', data };
+      const addresses = [...new Set(data.filter((entry) => entry.evidence.sha256).map((entry) => entry.evidence.url))];
+      if (!addresses.length) throw new SourceError('format', 'Indica al menos una huella de PDF antes de solicitar el cotejo.');
+      const documents = await Promise.all(addresses.map((address) => document(address)));
+      const hashes = new Map(documents.map((result) => [result.originalUrl, result.source.sha256]));
+      if (data.some(({ evidence }) => evidence.sha256 && evidence.sha256 !== hashes.get(evidence.url))) {
+        throw new SourceError('format', 'Un PDF oficial difiere de la huella registrada en el lote.');
+      }
+      return { method: 'editorial-transcription', data, matchedDocuments: documents };
+    },
+    document,
+  };
+}

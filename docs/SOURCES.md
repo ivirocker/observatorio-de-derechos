@@ -11,6 +11,7 @@
 | SRC-012 | [Encargo de definición del Observatorio de Derechos](../prompts/004-definicion-observatorio-de-derechos.md) | 2026-12-01 | Alcance de producto, funcionalidades, stack, automatización, calidad y plan por fases. |
 | SRC-020 | [Encargo de arquitectura y base local](../prompts/005-arquitectura-y-base-local.md) | 2026-12-01 | Implementación y comprobación de F3. |
 | SRC-022 | [Encargo del modelo de datos completo](../prompts/006-modelo-de-datos.md) | 2026-12-01 | Esquemas, trazabilidad, publicación y pruebas de F4. |
+| SRC-025 | [Encargo de conectores oficiales](../prompts/007-conectores-oficiales.md) | 2026-12-01 | Consulta, trazabilidad y alternativas verificables. |
 
 ## Fuentes jurídicas primarias
 
@@ -26,6 +27,10 @@
 | SRC-021 | [Constitución Española original](https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229) y [consolidada por la AEBOE](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229) | 2026-12-01 | Redacción anterior y contraste de la vigente del artículo 49. |
 | SRC-023 | [Plenos del Congreso y del Senado en 1978](https://constitucion.congreso.es/plenos-congreso-senado) y [cronología constitucional del Senado](https://www.senado.es/web/conocersenado/normas/constitucion/index.html) | 2026-12-01 | Aprobación por las Cortes, separada de ratificación, sanción y publicación. |
 | SRC-024 | [Sumario oficial del 17 de febrero de 2024](https://www.boe.es/datosabiertos/api/boe/sumario/20240217) | 2026-12-01 | Evidencia del indicador de cobertura de la muestra piloto. |
+| SRC-026 | [Manual del sumario BOE](https://www.boe.es/datosabiertos/documentos/APIsumarioBOE.pdf), [manual de legislación consolidada](https://www.boe.es/datosabiertos/documentos/APIconsolidada.pdf) y [ayuda de legislación de la AEBOE](https://www.boe.es/buscar/ayudas/legislacion_ayuda.php) | 2026-12-01 | Operaciones oficiales, formatos y significado de las fechas. |
+| SRC-027 | [Datos abiertos de votaciones del Congreso](https://www.congreso.es/es/opendata/votaciones), [intervenciones](https://www.congreso.es/es/opendata/intervenciones) y [acceso a actividad parlamentaria](https://www.congreso.es/es/transparencia/actividad-parlamentaria) | 2026-12-01 | Descargas ofrecidas por la Cámara y vías de consulta por actividad. |
+| SRC-028 | [XML de la reforma](https://www.boe.es/diario_boe/xml.php?id=BOE-A-2024-3099) y [bloque consolidado del artículo 49](https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1978-31229/texto/bloque/a49) | 2026-12-01 | Prueba del enlace del sumario, las fechas y las redacciones oficiales. |
+| SRC-029 | [Iniciativas en datos abiertos](https://www.congreso.es/es/opendata/iniciativas), [descarga de proyectos de ley del 1 de diciembre](https://www.congreso.es/webpublica/opendata/iniciativas/ProyectosDeLey__20261201050025.json) y [votación 1 de la sesión 152](https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion152/20251209/Votacion001/VOT_20251209205650.json) | 2026-12-01 | Pruebas en vivo del expediente, la tramitación, el asunto de la votación y los resultados agregados. |
 
 ## Infraestructura y calidad
 
@@ -38,3 +43,79 @@
 | SRC-019 | [WCAG 2.2 del W3C](https://www.w3.org/TR/WCAG22/) | 2026-12-01 | Criterios de accesibilidad aplicables al objetivo de nivel AA. |
 
 Para cada fuente nueva, registra el origen, la fecha y el documento o decisión que respalda. Mantén las fuentes de acceso restringido fuera del repositorio si incluyen información prohibida por las [reglas](PROJECT_RULES.md).
+
+## Conectores y alternativas
+
+### BOE
+
+El [conector](../automation/sources/boe.ts) usa los manuales de SRC-026. El sumario devuelve referencias de la sección de disposiciones `BOE-A` y los enlaces XML, HTML y PDF que proporciona el diario. `original` sigue el enlace XML de ese sumario y comprueba la identidad y la fecha de publicación antes de extraer el texto.
+
+La lista consolidada usa el intervalo inclusivo de **última actualización** y admite desplazamiento y páginas de hasta 50 registros. Para una fecha de publicación, usa el sumario. Consulta los metadatos y las relaciones anteriores y posteriores por identificador. El índice permite localizar un bloque y recuperar sus redacciones sin descargar la norma completa. El texto y los bloques consolidados provienen de XML y conservan la norma que introduce cada redacción, las fechas disponibles y las notas editoriales por separado. La consolidación tiene carácter informativo. Para citar la publicación, utiliza el original.
+
+Se conservan por separado las fechas de disposición, publicación, vigencia, derogación y anulación cuando figuran en la fuente. La aprobación parlamentaria requiere su propia evidencia. Los estados de derogación y anulación que facilita la AEBOE se preservan como valores de origen. Cuando una fecha falta, se devuelve `null`.
+
+```powershell
+npm.cmd run sources:boe -- summary 2024-02-17
+npm.cmd run sources:boe -- list 2026-01-01 2026-12-01 0 2
+npm.cmd run sources:boe -- metadata BOE-A-1978-31229
+npm.cmd run sources:boe -- analysis BOE-A-1978-31229
+npm.cmd run sources:boe -- index BOE-A-1978-31229
+npm.cmd run sources:boe -- block BOE-A-1978-31229 a49
+npm.cmd run sources:boe -- text BOE-A-1978-31229
+npm.cmd run sources:boe -- original 2024-02-17 BOE-A-2024-3099
+```
+
+En la prueba en vivo, el sumario enlazó el XML de la reforma y el análisis de la Constitución identificó `BOE-A-2024-3099` como modificación del artículo 49. El bloque devolvió las redacciones de 1978 y 2024. El XML original confirmó la disposición del 15 de febrero y la publicación y entrada en vigor del 17 de febrero de 2024. También se probaron la paginación, la respuesta de lista vacía, los metadatos y el texto consolidado completo.
+
+### Congreso de los Diputados
+
+El [conector](../automation/sources/congress.ts) admite los JSON por votación enlazados en SRC-027 y documentos oficiales en PDF. Usa una URL de descarga copiada del portal. Comprueba fecha, sesión y número contra el fichero; devuelve el asunto y solo los resultados agregados que consten en la fuente. Si el fichero señala asentimiento sin cifras, el resultado numérico es `null`. Conserva la distinción entre descarga directa e importación local. El lector de PDF conserva la URL original con su localizador y registra la huella SHA-256 de los bytes.
+
+El catálogo ofrece exportaciones por legislatura, fecha y tipo de actividad. El conector procesa los JSON de propuestas de reforma constitucional, proyectos y proposiciones de ley. Conserva número de expediente, fechas de presentación y calificación, estado, tramitación y enlaces originales al Boletín Oficial de las Cortes Generales y al Diario de Sesiones cuando constan. Los enlaces de descarga incluyen una marca temporal que cambia cuando el Congreso regenera los ficheros. Copia el enlace vigente desde el catálogo.
+
+Las pruebas iniciales obtuvieron HTTP 403. El catálogo y las descargas se consultaron después con el cliente del proyecto. Se probaron tres votos de la sesión 152 y tres exportaciones de expedientes. En la votación 1 constan 344 presentes, 155 a favor, 33 en contra, 156 abstenciones y 6 que no votaron. La cifra de presentes se conserva como campo propio. La exportación de proyectos incluyó el expediente 121/000001/0000, presentado el 7 de diciembre de 2023 y calificado el 12 de diciembre.
+
+Las exportaciones de intervenciones disponibles en el catálogo superaron 20 MB en la prueba. Para intervenciones, otras actividades o votaciones cuya cobertura o descarga no esté confirmada, utiliza el procedimiento de abajo y registra los huecos por tipo de dato. El listado de iniciativas aprobadas tiene otro esquema. Usa el BOE para comprobar la publicación y vigencia de cualquier norma.
+
+1. Abre el [catálogo de votaciones](https://www.congreso.es/es/opendata/votaciones) o el [buscador de iniciativas](https://www.congreso.es/es/busqueda-de-iniciativas). Selecciona la legislatura, fecha, sesión o expediente y apunta el alcance que has revisado. Usa los botones y enlaces oficiales. Para un JSON compatible de votaciones o iniciativas, copia la URL exacta y, si el navegador permite descargarlo, conserva el fichero en `local/`.
+2. Para un JSON de votación ejecuta `npm.cmd run sources:congress -- vote "URL_JSON_OFICIAL"`. Para expedientes usa `npm.cmd run sources:congress -- initiatives "URL_JSON_OFICIAL"`. Ambos admiten `--file "local/descarga.json"` con el fichero descargado desde el portal cuando falla el acceso automático.
+3. Para una sesión, iniciativa, intervención o votación que no tenga exportación utilizable, consulta el expediente, el acta o el Diario de Sesiones. Guarda en un fichero UTF-8 fuera del corte público la fecha del acto, legislatura, referencia estable, fase o expediente cuando consten y la URL exacta, un localizador y la fecha de consulta. Transcribe únicamente los datos explícitos. Evita atribuir posturas de partidos o grupos a partir de totales. Si falta evidencia, marca el hueco; conserva `null` para cualquier cifra no publicada.
+4. Si hay un PDF, obtén su huella mediante `document URL`. También admite `--file "local/acta.pdf"` con el fichero oficial local. Para cotejar en línea las huellas suministradas en el lote usa `activity RUTA --check-pdfs`; comprueba la identidad documental y deja pendiente la revisión del contenido. Una fuente inaccesible por cualquier vía permanece pendiente.
+5. Contrasta cada transcripción con el localizador y con la fase de la tramitación antes de incorporarla al corte mediante las [puertas de publicación](UPDATE_PIPELINE.md#puertas-de-publicación). Las exportaciones brutas pueden incluir nombres y votos nominales. Mantenlas fuera de Git y de los datos públicos.
+
+Ejemplo reproducido con el [acta taquigráfica del 18 de enero de 2024](https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20240118.pdf#page=42):
+
+```powershell
+npm.cmd run sources:congress -- document 'https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20240118.pdf#page=42'
+npm.cmd run sources:congress -- activity local/actividad.json --check-pdfs
+```
+
+```json
+{
+  "entries": [
+    {
+      "kind": "vote",
+      "reference": "pleno-reforma-articulo-49",
+      "date": "2024-01-18",
+      "legislature": 15,
+      "title": "Votación de la propuesta de reforma del artículo 49 de la Constitución",
+      "stage": "Votación en el Pleno del Congreso",
+      "totals": { "cast": 344, "yes": 312, "against": 32, "abstentions": null, "notVoting": null },
+      "evidence": {
+        "url": "https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20240118.pdf#page=42",
+        "locator": "Página PDF 42, anuncio del resultado de la votación",
+        "consultedOn": "2026-12-01",
+        "sha256": "be2ed970fe0ee23d3cd1cbd4a1e8b22ea2e74eba470e4f8ca06ee4e1f8e231c0"
+      }
+    }
+  ]
+}
+```
+
+Para otros actos, el campo `kind` admite `session`, `initiative` o `intervention`. `dossier` es opcional y conserva la referencia del expediente cuando se comprueba. Los registros quedan con estado de revisión editorial pendiente.
+
+### Límites operativos
+
+Los conectores se ejecutan localmente con Node y operan sobre recursos públicos HTTPS. Cada ejecución admite hasta 24 solicitudes HTTP, con un mínimo de un segundo entre solicitudes al mismo origen y hasta tres intentos ante fallos transitorios. Se respeta `Retry-After` y se difiere la consulta si el plazo supera 15 segundos. Los fallos de acceso, redirecciones, formatos inesperados y respuestas que exceden el límite de tamaño se comunican como errores. Una respuesta vacía válida se distingue de un fallo.
+
+La caché de respuestas dura 24 horas. El BOE puede reutilizarla entre ejecuciones en `local/source-cache/`, que se ignora en Git. Las descargas del Congreso solo se reutilizan en memoria durante la ejecución. Las referencias descargadas conservan URL, fecha y hora de consulta, tipo de contenido y SHA-256. Se agrupan las consultas simultáneas idénticas y se detectan registros contradictorios con la misma identidad. Estos comandos preparan evidencias para el proceso editorial.
