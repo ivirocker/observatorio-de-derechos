@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-01.2",
+  "evidence": [
+    {
+      "id": "boe-reforma",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2024-3099",
+      "title": "Reforma del artículo 49 de la Constitución Española",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099",
+      "locator": "BOE núm. 43, artículo único y disposición final única",
+      "documentDate": "2024-02-17",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-constitucion-original",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-1978-31229",
+      "title": "Constitución Española, texto original",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229",
+      "locator": "Artículo 49, redacción original",
+      "documentDate": "1978-12-29",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-constitucion-consolidada",
+      "institution": "boe",
+      "kind": "consolidated",
+      "documentRef": "BOE-A-1978-31229",
+      "title": "Constitución Española, texto consolidado",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+      "locator": "Artículo 49 y nota de modificación (referencia informativa)",
+      "documentDate": null,
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "congreso-pleno",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "ATCD-15-PL-20240118",
+      "title": "Acta taquigráfica del Pleno del 18 de enero de 2024",
+      "url": "https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20240118.pdf#page=42",
+      "locator": "Página 42, resultado de la votación de la propuesta de reforma",
+      "documentDate": "2024-01-18",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "senado-pleno",
+      "institution": "senate",
+      "kind": "parliamentary-record",
+      "documentRef": "DS-P-15-13",
+      "title": "Diario de Sesiones del Pleno del 25 de enero de 2024",
+      "url": "https://www.senado.es/legis15/publicaciones/pdf/senado/ds/DS_P_15_13.PDF#page=25",
+      "locator": "Página 25, escrutinio y aprobación definitiva",
+      "documentDate": "2024-01-25",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-constitucion-datos",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-1978-31229",
+      "title": "Constitución Española, texto original",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229",
+      "locator": "Encabezamiento y disposición final",
+      "documentDate": "1978-12-29",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "cortes-aprobacion-1978",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "DS-CD-130-1978-DS-S-68",
+      "title": "Plenos del Congreso y del Senado sobre el dictamen constitucional",
+      "url": "https://constitucion.congreso.es/plenos-congreso-senado",
+      "locator": "Votación del dictamen de la Comisión Mixta, 31 de octubre de 1978",
+      "documentDate": "1978-10-31",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-sumario-20240217",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-S-2024-43",
+      "title": "Sumario oficial del 17 de febrero de 2024",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20240217",
+      "locator": "Disposiciones generales, referencia BOE-A-2024-3099",
+      "documentDate": "2024-02-17",
+      "consultedOn": "2026-12-01"
+    }
+  ],
+  "laws": [
+    {
+      "id": "es-boe-a-1978-31229",
+      "officialRef": "BOE-A-1978-31229",
+      "jurisdiction": "es",
+      "title": "Constitución Española",
+      "rank": "Constitución",
+      "authority": "Cortes Generales",
+      "status": "in-force",
+      "publicationEvidenceId": "boe-constitucion-datos",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-constitucion-datos",
+          "boe-constitucion-consolidada",
+          "cortes-aprobacion-1978"
+        ]
+      },
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "1978-10-31",
+          "evidenceIds": [
+            "cortes-aprobacion-1978"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "1978-12-29",
+          "evidenceIds": [
+            "boe-constitucion-datos"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "1978-12-29",
+          "evidenceIds": [
+            "boe-constitucion-datos"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "La Constitución sigue vigente en la fecha de revisión.",
+          "evidenceIds": [
+            "boe-constitucion-consolidada"
+          ]
+        }
+      }
+    },
+    {
+      "id": "es-boe-a-2024-3099",
+      "officialRef": "BOE-A-2024-3099",
+      "jurisdiction": "es",
+      "title": "Reforma del artículo 49 de la Constitución Española",
+      "rank": "Reforma constitucional",
+      "authority": "Cortes Generales",
+      "status": "in-force",
+      "publicationEvidenceId": "boe-reforma",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-reforma",
+          "senado-pleno",
+          "boe-constitucion-consolidada"
+        ]
+      },
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "2024-01-25",
+          "evidenceIds": [
+            "senado-pleno"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "2024-02-17",
+          "evidenceIds": [
+            "boe-reforma"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "2024-02-17",
+          "evidenceIds": [
+            "boe-reforma"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "La redacción introducida sigue vigente a la fecha de revisión.",
+          "evidenceIds": [
+            "boe-constitucion-consolidada"
+          ]
+        }
+      }
+    }
+  ],
+  "articles": [
+    {
+      "id": "constitucion-articulo-49",
+      "lawId": "es-boe-a-1978-31229",
+      "locator": "49",
+      "label": "Artículo 49 de la Constitución Española",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-constitucion-original",
+          "boe-reforma"
+        ]
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "constitucion-articulo-49-1978",
+      "articleId": "constitucion-articulo-49",
+      "sourceLawId": "es-boe-a-1978-31229",
+      "previousVersionId": null,
+      "scopeKey": "general",
+      "published": {
+        "state": "known",
+        "date": "1978-12-29",
+        "evidenceIds": [
+          "boe-constitucion-datos"
+        ]
+      },
+      "effectiveFrom": {
+        "state": "known",
+        "date": "1978-12-29",
+        "evidenceIds": [
+          "boe-constitucion-datos"
+        ]
+      },
+      "effectiveUntil": {
+        "state": "known",
+        "date": "2024-02-17",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "summary": "La redacción original se centraba en políticas públicas de previsión, tratamiento, rehabilitación e integración, y preveía amparo especial para el disfrute de los derechos constitucionales.",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-constitucion-original",
+          "boe-reforma"
+        ]
+      }
+    },
+    {
+      "id": "constitucion-articulo-49-2024",
+      "articleId": "constitucion-articulo-49",
+      "sourceLawId": "es-boe-a-2024-3099",
+      "previousVersionId": "constitucion-articulo-49-1978",
+      "scopeKey": "general",
+      "published": {
+        "state": "known",
+        "date": "2024-02-17",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "effectiveFrom": {
+        "state": "known",
+        "date": "2024-02-17",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "effectiveUntil": {
+        "state": "not-applicable",
+        "reason": "Sin fin de aplicación acreditado en la fecha de revisión.",
+        "evidenceIds": [
+          "boe-constitucion-consolidada"
+        ]
+      },
+      "summary": "La nueva redacción reconoce el ejercicio de los derechos en condiciones de libertad e igualdad reales y efectivas. También recoge el impulso de la autonomía personal y la inclusión social en entornos accesibles.",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-reforma",
+          "boe-constitucion-consolidada"
+        ]
+      }
+    }
+  ],
+  "votes": [
+    {
+      "id": "voto-congreso-2024-01-18-articulo-49",
+      "chamber": "congress",
+      "legislature": "xv",
+      "sessionKey": "pleno-2024-01-18",
+      "itemKey": "reforma-articulo-49",
+      "heldOn": "2024-01-18",
+      "stage": "final",
+      "outcome": "approved",
+      "subject": "Proposición de reforma del artículo 49",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "congreso-pleno"
+        ]
+      },
+      "breakdowns": [],
+      "tallies": {
+        "cast": 344,
+        "for": 312,
+        "against": 32,
+        "abstentions": null,
+        "other": null
+      }
+    },
+    {
+      "id": "voto-senado-2024-01-25-articulo-49",
+      "chamber": "senate",
+      "legislature": "xv",
+      "sessionKey": "pleno-2024-01-25",
+      "itemKey": "reforma-articulo-49",
+      "heldOn": "2024-01-25",
+      "stage": "final",
+      "outcome": "approved",
+      "subject": "Proposición de reforma del artículo 49",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "senado-pleno"
+        ]
+      },
+      "breakdowns": [],
+      "tallies": {
+        "cast": 257,
+        "for": 254,
+        "against": 3,
+        "abstentions": null,
+        "other": null
+      }
+    }
+  ],
+  "parties": [],
+  "groups": [],
+  "collectives": [
+    {
+      "id": "personas-con-discapacidad",
+      "name": "Personas con discapacidad",
+      "definition": "Colectivo al que se refiere la reforma del artículo 49.",
+      "definedIn": "boe-reforma"
+    }
+  ],
+  "categories": [
+    {
+      "id": "igualdad-y-no-discriminacion",
+      "name": "Igualdad y no discriminación",
+      "parentId": null,
+      "definition": "Igualdad en el ejercicio de derechos y protección frente a la discriminación.",
+      "definedIn": "DATA_SPEC.md"
+    }
+  ]
+}

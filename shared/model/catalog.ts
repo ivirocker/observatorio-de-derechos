@@ -1,3 +1,5 @@
+import type { DatasetManifest } from './dataset.ts';
+
 export interface Manifest {
   schemaVersion: 1;
   dataVersion: string;
@@ -53,19 +55,22 @@ export interface Change {
   after: Statement;
   impactEffects: Effect[];
   impactNote: string;
+  repealedOn?: string | null;
+  impactAssessment?: string;
+  scopedImpacts?: { id: string; collectives: string[]; status: string; direction: string; explanation: string; references: string[] }[];
   votes: Vote[];
   references: string[];
 }
 
 export interface Release {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   dataVersion: string;
   evidence: Evidence[];
   changes: Change[];
 }
 
 export interface Catalog {
-  manifest: Manifest;
+  manifest: Manifest | DatasetManifest;
   release: Release;
 }
 

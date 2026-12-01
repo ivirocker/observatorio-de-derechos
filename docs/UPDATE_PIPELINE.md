@@ -31,3 +31,5 @@ Las referencias sobre sumarios, costes, programación y despliegue están en [fu
 ## Base implementada en F3
 
 Los [comandos locales](../README.md#ejecutar-la-aplicación-en-windows) pueden validar el corte versionado y leer el sumario del BOE mediante su API oficial. La normalización devuelve identificadores de disposiciones para un eventual análisis. La comprobación local de Workers AI comunica si la configuración está presente. La programación, las llamadas a IA, el análisis histórico y la publicación automática siguen pendientes en sus respectivas fases.
+
+El esquema v2 incorpora dos modos de validación. Usa el modo editorial para candidatos conservados fuera de `public/data/` y el de publicación para el corte verificado. El comando de compilación pasa por la validación del inventario público, los cortes archivados y sus transiciones. Véase el [contrato v2](DATA_SPEC.md).

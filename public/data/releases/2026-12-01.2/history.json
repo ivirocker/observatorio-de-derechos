@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-01.2",
+  "corrections": [],
+  "updates": [
+    {
+      "id": "actualizacion-2026-12-01-2",
+      "dataVersion": "2026-12-01.2",
+      "previousDataVersion": "2026-12-01.1",
+      "recordedOn": "2026-12-01",
+      "summary": "Migración del piloto al esquema relacional JSON v2.",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "changeIds": [
+        "reforma-articulo-49-2024"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "cobertura-boe-piloto-2024-02-17",
+      "updateId": "actualizacion-2026-12-01-2",
+      "institution": "boe",
+      "categoryId": "igualdad-y-no-discriminacion",
+      "periodStart": "2024-02-17",
+      "periodEnd": "2024-02-17",
+      "status": "partial",
+      "includedChangeIds": [
+        "reforma-articulo-49-2024"
+      ],
+      "expectedCount": null,
+      "note": "La muestra del sumario acredita la ficha piloto. El resto de disposiciones y periodos queda fuera de esta medición.",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-sumario-20240217",
+          "boe-reforma"
+        ]
+      }
+    }
+  ]
+}

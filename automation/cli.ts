@@ -1,13 +1,7 @@
-import { readFile } from 'node:fs/promises';
 import { workersAiStatus } from './ai/workers-ai.ts';
 import { extractBoeCandidates } from './legislation/boe-summary.ts';
 import { fetchBoeSummary } from './sources/boe.ts';
-import { releasePath } from '../shared/model/catalog.ts';
-import { parseManifest, parseRelease } from '../shared/validation/catalog.ts';
-
-async function readJson(path: string): Promise<unknown> {
-  return JSON.parse(await readFile(new URL('../public/data/' + path, import.meta.url), 'utf8'));
-}
+import { validatePublicData } from './validation/public-data.ts';
 
 async function main() {
   const [command, argument] = process.argv.slice(2);
@@ -19,9 +13,9 @@ async function main() {
   }
   if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check o boe.');
 
-  const manifest = parseManifest(await readJson('manifest.json'));
-  const release = parseRelease(await readJson(releasePath(manifest)), manifest);
-  console.log('Corte ' + release.dataVersion + ' válido. Fichas: ' + release.changes.length + '.');
+  const { manifest, shards } = await validatePublicData();
+  const count = shards.reduce((sum, shard) => sum + shard.changes.length, 0);
+  console.log('Corte ' + manifest.dataVersion + ' válido. Fichas: ' + count + '.');
   if (command === 'check') {
     console.log('Workers AI: ' + workersAiStatus(process.env) + '. Comprobación local de solo lectura.');
   }

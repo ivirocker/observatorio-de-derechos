@@ -1,4 +1,4 @@
-import { classifyImpact } from '../../shared/analysis/impact.ts';
+import { impactLabel } from '../design-system/impact-label';
 import type { Change } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { detailPath } from '../navigation/routes';
@@ -14,7 +14,7 @@ export function ChangeCard({ change }: { change: Change }) {
       <p>{change.summary}</p>
       <dl className="card-facts">
         <div><dt>Referencia oficial</dt><dd>{change.legalReference}</dd></div>
-        <div><dt>Impacto jurídico</dt><dd>{classifyImpact(change.impactEffects)}</dd></div>
+        <div><dt>Impacto jurídico</dt><dd>{impactLabel(change)}</dd></div>
       </dl>
     </article>
   );

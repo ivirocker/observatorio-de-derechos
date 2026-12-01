@@ -8,3 +8,4 @@
 - Se incorporan las [reglas permanentes de desarrollo](docs/PROJECT_RULES.md), el objetivo de coste recurrente y los [criterios verificables de aceptación](docs/ROADMAP.md).
 - Se especifica el [producto](docs/REQUIREMENTS.md), el [contrato de datos](docs/DATA_SPEC.md), la [actualización semanal](docs/UPDATE_PIPELINE.md) y el plan de implementación por fases.
 - Se entrega la base local React y una ficha verificable del artículo 49, con validación compartida y preparación estática para Pages.
+- Se incorpora el [modelo JSON v2](docs/DATA_SPEC.md) con esquemas cerrados, historial de cortes y validación de publicación. La ficha piloto conserva su identificador.

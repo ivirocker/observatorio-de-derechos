@@ -1,3 +1,4 @@
+import type { ChangeShard } from '../../shared/model/dataset.ts';
 import { expect, test } from './fixtures';
 
 const record = 'Reforma del artículo 49 de la Constitución';
@@ -43,4 +44,21 @@ test('muestra el fallo del catálogo y permite reintentar', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Derechos en España, documentados.' })).toBeVisible();
   await page.goto('./#/cambios/desconocido');
   await expect(page.getByRole('heading', { name: 'Ficha no encontrada' })).toBeVisible();
+});
+
+test('un corte editorial no se muestra como publicado', async ({ page }) => {
+  await page.route('**/changes/2024.json', async (route) => {
+    const response = await route.fetch();
+    const shard: ChangeShard = await response.json();
+    const first = shard.changes[0];
+    if (!first) throw new Error('Falta la ficha de prueba.');
+    first.verification = {
+      status: 'ambiguous', reviewedOn: first.verification.reviewedOn,
+      reason: 'Evidencia contradictoria en el caso de prueba.', evidenceIds: [],
+    };
+    await route.fulfill({ response, json: shard });
+  });
+  await page.goto('./#/cambios/reforma-articulo-49-2024');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByText('Hechos verificados documentalmente')).toHaveCount(0);
 });

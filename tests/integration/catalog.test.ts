@@ -8,7 +8,7 @@ async function readJson(path: string): Promise<unknown> {
 }
 
 async function currentCatalog() {
-  const manifest = parseManifest(await readJson('manifest.json'));
+  const manifest = parseManifest(await readJson('releases/2026-12-01.1/manifest.json'));
   return { manifest, release: parseRelease(await readJson(releasePath(manifest)), manifest) };
 }
 

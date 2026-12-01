@@ -1,4 +1,4 @@
-import { classifyImpact } from '../../shared/analysis/impact.ts';
+import { impactLabel } from '../design-system/impact-label';
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { paths } from '../navigation/routes';
@@ -9,6 +9,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
     { label: 'Aprobación definitiva', value: change.approvedOn },
     { label: 'Publicación', value: change.publishedOn },
     { label: 'Entrada en vigor', value: change.effectiveOn },
+    ...(change.repealedOn ? [{ label: 'Derogación', value: change.repealedOn }] : []),
   ];
 
   return (
@@ -40,6 +41,23 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
               ))}
             </div>
           </section>
+          {change.scopedImpacts && change.scopedImpacts.length > 0 && (
+            <section aria-labelledby="impact-heading">
+              <h2 id="impact-heading">Impacto por colectivo</h2>
+              <ul className="evidence-list">
+                {change.scopedImpacts.map((impact) => (
+                  <li key={impact.id}>
+                    <strong>{impact.collectives.join(', ')}</strong>
+                    <span>{impact.status === 'Verificado' ? impact.direction : impact.status}</span>
+                    <p>{impact.explanation}</p>
+                    {sources.filter(({ id }) => impact.references.includes(id)).map((source) => (
+                      <a key={source.id} href={source.url}>{source.title}</a>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <section aria-labelledby="votes-heading">
             <h2 id="votes-heading">Votaciones parlamentarias</h2>
             <div className="votes">
@@ -81,7 +99,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
             <div><dt>Organismo</dt><dd>{change.responsibleInstitution}</dd></div>
             <div><dt>Alcance de la norma</dt><dd>{change.jurisdiction}</dd></div>
             <div><dt>Artículos afectados</dt><dd>{change.affectedArticles.join(', ')}</dd></div>
-            <div><dt>Impacto jurídico</dt><dd>{classifyImpact(change.impactEffects)}</dd></div>
+            <div><dt>Impacto jurídico</dt><dd>{impactLabel(change)}</dd></div>
           </dl>
           <p>{change.impactNote}</p>
         </aside>

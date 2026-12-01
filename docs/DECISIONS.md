@@ -83,3 +83,15 @@
 **Justificación.** Los enlaces a fichas cargan con un único documento HTML estático. Un contrato compartido comprueba el mismo dato en origen y destino, y Node puede ejecutar los comandos de datos sin un compilador adicional o un servidor permanente.
 
 **Consecuencia.** El esquema piloto evolucionará con los requisitos históricos y deberá conservar la trazabilidad de sus datos. Los workflows y los scripts están preparados para validación local y para activarse con permisos de despliegue expresamente autorizados.
+
+## ADR-008 · Esquemas cerrados y cortes enlazados
+
+**Aceptada el 2026-12-01.**
+
+**Contexto.** Una ficha puede estar documentada aunque su impacto siga abierto. El catálogo debe crecer por años, conservar el historial y evitar autoridades, recuentos e impactos atribuidos sin respaldo.
+
+**Decisión.** Derivar tipos de esquemas ejecutables, normalizar los datos por ID y separar los cambios por año. Validar todas las piezas antes de utilizarlas. Adoptar el [contrato v2](DATA_SPEC.md) y conservar el corte v1 como antecedente. El navegador proyecta ambos formatos a los mismos enlaces de ficha.
+
+**Justificación.** Los esquemas cerrados evitan que se publiquen campos imprevistos. Los IDs y las referencias eliminan repeticiones de las fuentes y permiten corregir o retirar fichas con evidencia. La separación de verificación documental y análisis preserva la incertidumbre jurídica.
+
+**Consecuencia.** Cada corte enlaza su predecesor y una actualización. La compilación comprueba el historial público. El acopio histórico y los adaptadores parlamentarios continúan en F4.

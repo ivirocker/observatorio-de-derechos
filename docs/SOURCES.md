@@ -10,6 +10,7 @@
 | SRC-011 | [Encargo de reglas permanentes de desarrollo](../prompts/003-reglas-permanentes-de-desarrollo.md) | 2026-12-01 | Principios de trabajo, autorización, arquitectura, coste y aceptación por fase. |
 | SRC-012 | [Encargo de definición del Observatorio de Derechos](../prompts/004-definicion-observatorio-de-derechos.md) | 2026-12-01 | Alcance de producto, funcionalidades, stack, automatización, calidad y plan por fases. |
 | SRC-020 | [Encargo de arquitectura y base local](../prompts/005-arquitectura-y-base-local.md) | 2026-12-01 | Implementación y comprobación de F3. |
+| SRC-022 | [Encargo del modelo de datos completo](../prompts/006-modelo-de-datos.md) | 2026-12-01 | Esquemas, trazabilidad, publicación y pruebas de F4. |
 
 ## Fuentes jurídicas primarias
 
@@ -23,6 +24,8 @@
 | SRC-013 | [API de datos abiertos de la AEBOE](https://www.boe.es/datosabiertos/api/api.php) | 2026-12-01 | Detección por sumario y versiones, documentación técnica y condiciones de reutilización. |
 | SRC-014 | [Datos abiertos del Congreso](https://www.congreso.es/es/datos-abiertos) | 2026-12-01 | Catálogo de descargas oficiales. Contrastar la cobertura por legislatura, expediente y tipo de votación. |
 | SRC-021 | [Constitución Española original](https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229) y [consolidada por la AEBOE](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229) | 2026-12-01 | Redacción anterior y contraste de la vigente del artículo 49. |
+| SRC-023 | [Plenos del Congreso y del Senado en 1978](https://constitucion.congreso.es/plenos-congreso-senado) y [cronología constitucional del Senado](https://www.senado.es/web/conocersenado/normas/constitucion/index.html) | 2026-12-01 | Aprobación por las Cortes, separada de ratificación, sanción y publicación. |
+| SRC-024 | [Sumario oficial del 17 de febrero de 2024](https://www.boe.es/datosabiertos/api/boe/sumario/20240217) | 2026-12-01 | Evidencia del indicador de cobertura de la muestra piloto. |
 
 ## Infraestructura y calidad
 

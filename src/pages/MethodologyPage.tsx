@@ -1,8 +1,8 @@
-import type { Manifest } from '../../shared/model/catalog.ts';
+import type { Catalog } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { paths } from '../navigation/routes';
 
-export function MethodologyPage({ manifest }: { manifest: Manifest }) {
+export function MethodologyPage({ manifest }: { manifest: Catalog['manifest'] }) {
   return (
     <section className="shell content-section page">
       <div className="prose">

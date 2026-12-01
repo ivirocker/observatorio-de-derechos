@@ -35,12 +35,44 @@ Taxonomía inicial. Derechos laborales, familiares, sociales, colectivos, econó
 
 Describe por separado los cambios observables, por ejemplo una duración o un requisito de acceso, y la interpretación jurídica. Declara población, versión comparada y fecha cuando afecten a la conclusión. No se atribuye mérito o perjuicio político en función del signo de un cambio o de una asociación temporal. La revisión aplica el mismo criterio a todos los actores.
 
-La verificación distingue hechos **verificados**, **parcialmente verificados** o **pendientes**. Un registro con evidencia parcial solo puede exponer las afirmaciones que sí están verificadas e identificar lo restante. Un impacto pendiente puede mostrarse como tal sobre un acto suficientemente acreditado. Los candidatos sin evidencia base se mantienen fuera del catálogo. Véase [flujo de publicación](UPDATE_PIPELINE.md).
+La verificación distingue **verificado**, **pendiente**, **ambiguo** y **no aplicable**. Una ficha pública exige verificación documental de sus hechos mínimos. La evaluación jurídica pertenece a otra entidad y conserva su propio estado. Un impacto pendiente puede mostrarse como tal sobre un acto suficientemente acreditado. Los candidatos sin evidencia base se mantienen fuera del catálogo. Véase el [flujo de publicación](UPDATE_PIPELINE.md).
 
 ## Cobertura y fuentes
 
 Para cada fuente registra periodos previstos, revisados, parciales y fallidos, junto con la metodología de selección, la última comprobación y el alcance de sus limitaciones. Publica el número de registros incluidos y el denominador cuando se conozca. Una falta de cobertura o de respuesta de una fuente no equivale a ausencia de cambios. Las [fuentes oficiales](SOURCES.md) describen las entradas iniciales y su autoridad.
 
-## Contrato implementado en F3
+## Esquema JSON v2
 
-[El manifiesto](../public/data/manifest.json) identifica la versión del esquema, el corte, el inicio del ámbito y la fecha de revisión. La aplicación deriva de ese corte la ruta de [su JSON de cambios](../public/data/releases/2026-12-01.1/changes.json) y rechaza discrepancias de versión, referencias huérfanas y URLs fuera de las fuentes admitidas. La ficha piloto ofrece comparación, vigencia y recuentos agregados con sus fuentes. La dirección del impacto queda pendiente. La ampliación del contrato a iniciativas, gobiernos, grupos y cobertura histórica corresponde a F4.
+El [manifiesto activo](../public/data/manifest.json) declara el esquema, el corte, su predecesor, la fecha de revisión y los años disponibles. El esquema deriva las rutas relativas de ese manifiesto. Las claves de entidad van en minúsculas con guiones y se conservan cuando cambia el texto descriptivo.
+
+| Archivo de cada corte | Contenido |
+| --- | --- |
+| `manifest.json` | Copia archivada del puntero del corte, con `schemaVersion`, `dataVersion`, `previousDataVersion`, `scopeStart`, `reviewedOn`, `coverage` y `changeYears`. |
+| `entities.json` | Evidencias, normas, artículos, versiones legislativas, votos, partidos, grupos, colectivos y categorías. Los documentos y definiciones se almacenan una vez y las fichas usan sus IDs. |
+| `changes/AAAA.json` | Fichas y análisis de un año. Se usa el año de publicación si entra en la ventana revisada. Para publicaciones anteriores al ámbito se puede usar un hito de entrada en vigor o derogación que sí pertenezca a esa ventana. |
+| `history.json` | Actualización del corte, correcciones del catálogo e indicadores de cobertura. |
+
+Cada pieza declara la misma `dataVersion` en formato `AAAA-MM-DD.N`. El lector actual comprueba en paralelo las piezas declaradas del corte activo. La partición por año permite seleccionar años al ampliar la interfaz sin rediseñar los archivos. Los cortes previos se conservan para trazabilidad. El navegador consulta el corte activo y los archivos previos se comprueban en la construcción del artefacto.
+
+### Registros e identidad
+
+| Registro | Relaciones y datos clave |
+| --- | --- |
+| Evidencia | `id`, institución, referencia del documento, URL oficial HTTPS, localizador, clase, fecha del documento cuando se conoce y fecha de consulta. La unicidad se verifica por institución, documento, clase y localizador. |
+| Norma | Referencia oficial única en su jurisdicción, autoridad, rango, estado, publicación primaria y las cuatro fechas jurídicas con su evidencia. Una referencia BOE exige que la URL de publicación identifique el mismo documento. |
+| Artículo y versión | El artículo usa norma y localizador. La versión enlaza el artículo, la norma de origen y su predecesora. Contiene su fecha de publicación, intervalo de efectos con fin exclusivo, resumen y ámbito. Las versiones verificadas de un mismo artículo y ámbito no se solapan. |
+| Votación | Cámara, legislatura, sesión, objeto, fase, fecha, resultado y acta de esa misma cámara y día. Los recuentos desconocidos son `null`. Comprueba los desgloses por cámara y grupo sin almacenar votos nominales. |
+| Partido y grupo | Identificador de registro para el partido y clave por cámara y legislatura para el grupo. La afiliación enlaza partido con grupo, intervalo y evidencia. Los periodos de un mismo partido en un grupo no se solapan. |
+| Colectivo y categoría | Definición y procedencia editorial u oficial. La categoría admite una jerarquía sin ciclos. |
+| Cambio | Clave estable dentro de la norma, categoría, colectivos, resumen, versiones que se comparan, votos y fechas heredadas o específicas. Cada afirmación declarada remite a evidencias. La ficha de una derogación puede conservar la versión anterior y documentar la ausencia de versión posterior. |
+| Análisis e impacto | Referencia al cambio, fecha de análisis, conclusión, razonamiento y evidencias. Cada impacto tiene ID, colectivos, dirección, afirmación y verificación propias. El resumen global queda pendiente mientras existan impactos sin verificar. |
+| Actualización y corrección | Enlace entre el corte y su predecesor, fecha, motivo y fichas que cambian. Una corrección puede enmendar, fusionar, dividir o retirar. Conserva el ID anterior y los sucesores aplicables. Una retirada requiere una corrección. |
+| Cobertura | Institución, categoría opcional, intervalo, actualización, estado, motivo, fichas incluidas y denominador opcional. Se comprueba que las fichas estén dentro del periodo y que el denominador, cuando consta, cubra todos los incluidos. |
+
+### Verificación y aceptación
+
+- `verification.status` acepta `verified`, `pending`, `ambiguous` y `not-applicable`. Un registro verificado exige evidencia y fecha de revisión. Cada otro estado exige un motivo. La validación editorial admite candidatos incompletos. El corte público exige fichas verificadas, comparables y con relaciones comprobadas. Un análisis o impacto sin verificar puede exponer el motivo y su ámbito sin difundir una conclusión ni una dirección provisional.
+- `milestones` distingue aprobación, publicación, entrada en vigor y derogación. Cada fecha conocida se valida como ISO y referencia su evidencia. Una fecha pendiente, ambigua o no aplicable conserva motivo. La entrada en vigor puede preceder a la publicación cuando los efectos sean retroactivos y estén documentados.
+- Los [esquemas ejecutables](../shared/model/dataset.ts) derivan los tipos TypeScript y rechazan campos ajenos. El [validador compartido](../shared/validation/dataset.ts) comprueba relaciones, duplicados, fechas y suficiencia estructural. La [validación de publicación](../automation/validation/public-data.ts) añade el linaje, la estabilidad de IDs, las correcciones y el inventario de archivos de datos. La revisión de que un documento respalda la afirmación sigue el [procedimiento jurídico](../.agents/skills/legal-data-validator/SKILL.md).
+
+El corte `2026-12-01.2` migra la ficha del artículo 49 con el mismo ID y conserva el [antecedente v1](../public/data/releases/2026-12-01.1/manifest.json). El [corte actual](../public/data/releases/2026-12-01.2/manifest.json) contiene dos versiones del artículo, dos votaciones, una evaluación pendiente y un indicador de cobertura parcial. El piloto aún carece de desglose por partido o grupo y de una carga histórica de las fuentes.
