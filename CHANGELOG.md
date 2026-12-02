@@ -15,3 +15,4 @@
 
 - Se incorpora la [reconstrucción histórica incremental](docs/HISTORICAL_BACKFILL.md) y se publica en el corte estático local la ficha de 2020 sobre el artículo 156 del Código Penal junto con los indicadores de cobertura y huecos.
 - Se completa la adquisición diaria del BOE hasta el 2 de diciembre de 2026 y se amplía el corte estático a 14 fichas verificadas. El calendario oficial acredita los días sin diario, el Senado aporta índices históricos por expediente y el catálogo incorpora una publicación originaria autonómica.
+- Se incorpora el [motor de análisis por colectivo](docs/ANALYSIS_METHOD.md), la metodología pública y el flujo local de borradores asistidos. Las fichas pueden distinguir iniciativa, aprobación, votación y ejecución con evidencia propia.

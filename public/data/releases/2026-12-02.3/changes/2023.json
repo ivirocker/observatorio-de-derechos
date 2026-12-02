@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-02.3",
+  "year": 2023,
+  "changes": [
+    {
+      "id": "gastos-agencia-arrendador-2023",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-vivienda-2023-original",
+          "boe-vivienda-2019-antecedente",
+          "boe-lau-articulo-20-historico",
+          "boe-vivienda-2026-redaccion-octubre"
+        ]
+      },
+      "changeKey": "articulo-20",
+      "lawId": "es-boe-a-2023-12203",
+      "year": 2023,
+      "title": "Gastos de gestión y formalización a cargo del arrendador de vivienda",
+      "summary": {
+        "text": "La reforma de 2023 atribuyó al arrendador los gastos de gestión inmobiliaria y formalización del contrato de vivienda con independencia de que fuera persona física o jurídica.",
+        "evidenceIds": [
+          "boe-vivienda-2023-original"
+        ]
+      },
+      "categoryId": "vivienda",
+      "collectiveIds": [
+        "arrendatarios-arrendador-persona-fisica",
+        "arrendadores-persona-fisica"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "gastos-agencia-arrendador-2023-articulo",
+          "beforeVersionId": "gastos-agencia-arrendador-2023-antes",
+          "afterVersionId": "gastos-agencia-arrendador-2023-despues"
+        }
+      ],
+      "voteIds": [
+        "congreso-xiv-vivienda-dictamen"
+      ],
+      "before": {
+        "text": "La redacción de 2019 imponía estos gastos al arrendador cuando fuera persona jurídica.",
+        "evidenceIds": [
+          "boe-vivienda-2019-antecedente",
+          "boe-lau-articulo-20-historico"
+        ]
+      },
+      "after": {
+        "text": "La redacción de 2023 eliminó esa condición. El histórico enlazado registra redacciones posteriores de 2026.",
+        "evidenceIds": [
+          "boe-vivienda-2023-original",
+          "boe-lau-articulo-20-historico",
+          "boe-vivienda-2026-redaccion-octubre"
+        ]
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "id": "gastos-agencia-arrendador-2023-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-vivienda-2023-original",
+          "boe-vivienda-2019-antecedente",
+          "boe-lau-articulo-20-historico"
+        ]
+      },
+      "changeId": "gastos-agencia-arrendador-2023",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La atribución legal de los gastos se amplió a los arrendamientos cuyo arrendador es persona física.",
+        "evidenceIds": [
+          "boe-vivienda-2023-original",
+          "boe-vivienda-2019-antecedente",
+          "boe-lau-articulo-20-historico"
+        ]
+      },
+      "reasoning": "El cambio se demuestra en la eliminación de la condición de persona jurídica, para estos gastos y en el ámbito del arrendamiento de vivienda.",
+      "impacts": [],
+      "comparisons": [
+        {
+          "id": "vivienda-2023-garantia-arrendatario",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-vivienda-2019-antecedente",
+              "boe-lau-articulo-20-historico",
+              "boe-vivienda-2023-original",
+              "boe-vivienda-2026-redaccion-octubre"
+            ]
+          },
+          "articleId": "gastos-agencia-arrendador-2023-articulo",
+          "collectiveIds": [
+            "arrendatarios-arrendador-persona-fisica"
+          ],
+          "dimension": "guarantees",
+          "scope": "Imputación legal de gastos de gestión inmobiliaria y formalización en contratos con arrendador persona física",
+          "justification": "La redacción de 2019 solo atribuía expresamente estos gastos al arrendador persona jurídica. La de 2023 extendió la garantía a contratos con arrendador persona física.",
+          "before": {
+            "value": {
+              "kind": "presence",
+              "state": "absent"
+            },
+            "evidenceIds": [
+              "boe-vivienda-2019-antecedente",
+              "boe-lau-articulo-20-historico"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "presence",
+              "state": "present"
+            },
+            "evidenceIds": [
+              "boe-vivienda-2023-original",
+              "boe-lau-articulo-20-historico",
+              "boe-vivienda-2026-redaccion-octubre"
+            ]
+          },
+          "rule": "presence-benefits",
+          "editorialDirection": null
+        },
+        {
+          "id": "vivienda-2023-obligacion-arrendador",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-vivienda-2019-antecedente",
+              "boe-lau-articulo-20-historico",
+              "boe-vivienda-2023-original",
+              "boe-vivienda-2026-redaccion-octubre"
+            ]
+          },
+          "articleId": "gastos-agencia-arrendador-2023-articulo",
+          "collectiveIds": [
+            "arrendadores-persona-fisica"
+          ],
+          "dimension": "obligations",
+          "scope": "Imputación legal de gastos de gestión inmobiliaria y formalización en contratos con arrendador persona física",
+          "justification": "La misma regla añade al arrendador persona física la obligación legal de asumir esos gastos. La comparación se refiere a su asignación normativa.",
+          "before": {
+            "value": {
+              "kind": "presence",
+              "state": "absent"
+            },
+            "evidenceIds": [
+              "boe-vivienda-2019-antecedente",
+              "boe-lau-articulo-20-historico"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "presence",
+              "state": "present"
+            },
+            "evidenceIds": [
+              "boe-vivienda-2023-original",
+              "boe-lau-articulo-20-historico",
+              "boe-vivienda-2026-redaccion-octubre"
+            ]
+          },
+          "rule": "absence-benefits",
+          "editorialDirection": null
+        }
+      ]
+    }
+  ]
+}

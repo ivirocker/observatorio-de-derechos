@@ -14,6 +14,7 @@
 | SRC-025 | [Encargo de conectores oficiales](../prompts/007-conectores-oficiales.md) | 2026-12-01 | Consulta, trazabilidad y alternativas verificables. |
 | SRC-030 | [Encargo de reconstrucción histórica](../prompts/008-reconstruccion-historica.md) y [reanudación de la fase](../prompts/009-reanudacion-historico.md) | 2026-12-02 | Alcance, reanudación y aceptación del trabajo histórico. |
 | SRC-033 | [Encargo de completar la reconstrucción](../prompts/010-completar-reconstruccion-historica.md) | 2026-12-02 | Adquisición histórica completa y exposición honesta de los huecos de revisión. |
+| SRC-037 | [Encargo del motor de análisis](../prompts/011-motor-de-analisis.md) | 2026-12-02 | Comparación por colectivos, clasificación y documentación de actuaciones. |
 
 ## Fuentes jurídicas primarias
 
@@ -38,6 +39,8 @@
 | SRC-034 | [Calendario anual del BOE de 2020](https://www.boe.es/diario_boe/calendarios.php?a=2020), [calendario vigente](https://www.boe.es/diario_boe/calendarios.php?a=2026) y [ayuda del diario](https://www.boe.es/diario_boe/ayuda.php?lang=es) | 2026-12-02 | Contraste de fechas sin diario y ediciones extraordinarias. |
 | SRC-035 | [Índices de votaciones del Senado, XIV legislatura](https://www.senado.es/web/relacionesciudadanos/datosabiertos/catalogodatos/votaciones/index.html?legis=14), [XV legislatura](https://www.senado.es/web/relacionesciudadanos/datosabiertos/catalogodatos/votaciones/index.html?legis=15) y [XML del expediente 622/000002](https://www.senado.es/web/ficopendataservlet?legis=14&numEx=000002&tipoEx=622&tipoFich=12) | 2026-12-02 | Inventario de expedientes y enlaces para cotejar con actas. |
 | SRC-036 | [Diarios oficiales autonómicos](https://www.boe.es/legislacion/otros_diarios_oficiales.php), [jurisdicciones ELI](https://www.boe.es/eli/) y [publicación originaria de la Ley vasca 14/2022](https://www.euskadi.eus/contenidos/informacion/inclusion/es_2284/adjuntos/Ley-14.2022-de-22-de-diciembre-del-Sistema-Vasco-de-Garantia-de-Ingresos-y-para-la-Inclusion.pdf#page=28) | 2026-12-02 | Inventario de fuentes territoriales y caso de renta de garantía de ingresos. |
+| SRC-038 | [Real Decreto-ley 7/2019](https://www.boe.es/buscar/doc.php?id=BOE-A-2019-3108) y [Ley 12/2023](https://www.boe.es/buscar/doc.php?id=BOE-A-2023-12203) | 2026-12-02 | Comparación de la obligación y la garantía ligadas a los gastos de intermediación según el artículo 20.1 de la LAU. |
+| SRC-039 | [Expediente 122/000122](https://www.congreso.es/es/web/guest/proposiciones-de-ley?_iniciativas_id=122%2F000122&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal) e [Instrucción 1/2023 de la Junta Electoral Central](https://www.boe.es/buscar/doc.php?id=BOE-A-2023-8463) | 2026-12-02 | Autoría de la iniciativa de reforma del voto exterior e instrucción posterior de ejecución. |
 
 ## Infraestructura y calidad
 

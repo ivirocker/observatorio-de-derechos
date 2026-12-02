@@ -9,7 +9,7 @@
 | F2 | Completada localmente | [Encargo 004](../prompts/004-definicion-observatorio-de-derechos.md) archivado. Requisitos, contrato de datos y automatización enlazados con sus fases de aceptación. Verificación de trazabilidad y del validador de memoria en Windows con PowerShell. |
 | F3 | Completada localmente | React, TypeScript estricto y Vite. Catálogo y ficha del artículo 49 con corte JSON y fuentes oficiales. Lint, tipos, compilación local y de Pages, 7 pruebas de Vitest y 3 recorridos Playwright verificados en Windows con PowerShell. |
 | F4 | En curso | Modelo v2, conectores y [reconstrucción incremental](HISTORICAL_BACKFILL.md) comprobados. El [corte vigente](../public/data/manifest.json) contiene fichas de 2020 a 2026 e indicadores públicos. Continúa la revisión jurídica, parlamentaria y territorial de [KI-002](KNOWN_ISSUES.md). |
-| F5 | Planificada | Flujos del producto y validación funcional. |
+| F5 | En curso | La ficha y la [metodología pública](ANALYSIS_METHOD.md) muestran comparación e impacto por colectivo. Los demás flujos se rigen por la [hoja de ruta](ROADMAP.md). |
 | F6 | Planificada | Actualización y artefacto verificables localmente. |
 | F7 | Pendiente de implementación y autorización | Publicación, cuota, permisos y canal real según [problemas abiertos](KNOWN_ISSUES.md). |
 | F8 | Adicional | PWA tras la aplicación base. |
@@ -29,3 +29,7 @@ El corte `2026-12-02.2` completa la adquisición del BOE entre el 1 de enero de 
 La ventana y los indicadores de APP-003 están comprobados para este corte. APP-004 y APP-005 tienen evidencia en las fichas incluidas, que muestran la comparación, la procedencia y el alcance de cada evaluación. APP-006 tiene evidencia de órganos y votaciones en las fichas enlazadas. Quedan la cobertura por materias, el resto de los diarios territoriales y la revisión parlamentaria y de atribuciones documentadas de [KI-002](KNOWN_ISSUES.md).
 
 En Windows pasaron 48 pruebas de Vitest y siete recorridos de Playwright. Se comprobaron lint, tipos estrictos, el catálogo v2, la compilación para Pages y la memoria Git. Los recorridos comprueban los indicadores, la convalidación del Congreso y la fecha originaria de la publicación autonómica.
+
+El corte `2026-12-02.3` conserva 14 fichas e incorpora 11 comparaciones estructuradas en ocho de ellas. La [metodología](ANALYSIS_METHOD.md) describe el cálculo, la justificación y las referencias por colectivo. El expediente de voto en el extranjero separa iniciativa, aprobación, recuentos parlamentarios y una instrucción posterior de ejecución. La evidencia de APP-005 y APP-006 se amplía al conjunto revisado. La cobertura de fuentes y el transporte autorizado de IA permanecen en [KI-002 y KI-003](KNOWN_ISSUES.md).
+
+En Windows pasaron 60 pruebas de Vitest y nueve recorridos de Playwright sobre el artefacto de Pages, con lint, TypeScript estricto y validación del catálogo. La terminal reprodujo el resultado mixto de vivienda, preparó una solicitud acotada y mantuvo la propuesta local en revisión editorial. También se comprobó la memoria Git.

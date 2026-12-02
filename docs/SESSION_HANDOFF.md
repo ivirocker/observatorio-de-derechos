@@ -4,8 +4,10 @@
 
 La reconstrucción histórica de F4 conserva los puntos de control locales del BOE en `local/historical/boe/` y las pruebas de cobertura en el nuevo corte. Se añadió el calendario oficial, el inventario de índices XML del Senado y el cotejo documental de cambios de 2020 a 2026. Véanse el [estado](PROJECT_STATUS.md), la [guía histórica](HISTORICAL_BACKFILL.md) y la [ADR-011](DECISIONS.md).
 
+El motor de comparación y sus casos reales están en el corte `2026-12-02.3`. Consulta la [metodología](ANALYSIS_METHOD.md) y la [ADR-012](DECISIONS.md) para añadir comparaciones y actos con sus referencias. El flujo asistido prepara y valida borradores locales pendientes.
+
 ## Próximos pasos
 
 1. Reanuda el cotejo jurídico en bloques por materia y trimestre. Empieza por las leyes reformadoras de 2020 sobre empleo y prestaciones. Usa `report` con `--theme`, fechas, `--limit` y `--offset`. Contrasta los originales y registra el motivo cuando una disposición resulte fuera del alcance o quede pendiente.
 2. Amplía la revisión parlamentaria y autonómica de [KI-002](KNOWN_ISSUES.md). Coteja los expedientes de la ficha con el Diario de Sesiones si falla el detalle electrónico. Consulta el boletín autonómico originario antes de registrar la fecha de publicación.
-3. En el siguiente corte, descarga solo las fechas nuevas y contrasta cualquier hueco con el calendario oficial. Usa el [contrato v2](DATA_SPEC.md) y la [guía histórica](HISTORICAL_BACKFILL.md) para ampliar el conjunto verificable. Tramita F1 cuando exista autorización para [KI-001](KNOWN_ISSUES.md).
+3. En el siguiente corte, descarga solo las fechas nuevas y contrasta cualquier hueco con el calendario oficial. Usa el [contrato v2](DATA_SPEC.md) y la [guía histórica](HISTORICAL_BACKFILL.md) para ampliar el conjunto verificable. Para el análisis, separa las observaciones que puedan compararse de los efectos que queden pendientes. Tramita F1 cuando exista autorización para [KI-001](KNOWN_ISSUES.md).

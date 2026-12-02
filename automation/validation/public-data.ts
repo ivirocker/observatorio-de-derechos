@@ -71,8 +71,13 @@ export function verifyTransition(current: Dataset, previous: Dataset | { dataVer
   }
   const noted = new Set(current.history.updates[0]?.changeIds ?? []);
   const previousEntries = new Map(oldChanges?.map((change) => [change.id, change]));
+  const previousAnalyses = new Map('manifest' in previous
+    ? previous.shards.flatMap(({ analyses }) => analyses.map((item) => [item.changeId, item] as const)) : []);
+  const newAnalyses = new Map(current.shards.flatMap(({ analyses }) => analyses.map((item) => [item.changeId, item] as const)));
   for (const [id, change] of newChanges) {
-    if ((!priorIds.has(id) || (oldChanges && !isDeepStrictEqual(change, previousEntries.get(id)))) && !noted.has(id)) {
+    const changed = oldChanges && (!isDeepStrictEqual(change, previousEntries.get(id)) ||
+      !isDeepStrictEqual(newAnalyses.get(id), previousAnalyses.get(id)));
+    if ((!priorIds.has(id) || changed) && !noted.has(id)) {
       throw new Error('Cambio sin constancia en la actualización: ' + id + '.');
     }
   }

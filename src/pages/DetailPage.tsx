@@ -2,6 +2,11 @@ import { impactLabel } from '../design-system/impact-label';
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { paths } from '../navigation/routes';
+import { EvidenceLinks, ImpactAssessment } from '../components/ImpactAssessment';
+
+const voteStages = { final: 'Votación final', partial: 'Votación parcial o de dictamen', procedural: 'Votación de trámite',
+  ratification: 'Convalidación del real decreto-ley' };
+const outcomes = { approved: 'Aprobada', rejected: 'Rechazada', other: 'Otro resultado', unknown: 'Resultado pendiente de documentar' };
 
 export function DetailPage({ change, evidence }: { change: Change; evidence: readonly Evidence[] }) {
   const sources = evidence.filter(({ id }) => change.references.includes(id));
@@ -41,18 +46,22 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
               ))}
             </div>
           </section>
-          {change.scopedImpacts && change.scopedImpacts.length > 0 && (
-            <section aria-labelledby="impact-heading">
-              <h2 id="impact-heading">Impacto por colectivo</h2>
+          <ImpactAssessment change={change} sources={sources} />
+          {change.approvalReferences && (
+            <section aria-labelledby="actions-heading">
+              <h2 id="actions-heading">Actuaciones documentadas</h2>
               <ul className="evidence-list">
-                {change.scopedImpacts.map((impact) => (
-                  <li key={impact.id}>
-                    <strong>{impact.collectives.join(', ')}</strong>
-                    <span>{impact.status === 'Verificado' ? impact.direction : impact.status}</span>
-                    <p>{impact.explanation}</p>
-                    {sources.filter(({ id }) => impact.references.includes(id)).map((source) => (
-                      <a key={source.id} href={source.url}>{source.title}</a>
-                    ))}
+                <li>
+                  <strong>Aprobación</strong>
+                  <p>{change.responsibleInstitution} · <time dateTime={change.approvedOn}>{formatDate(change.approvedOn)}</time></p>
+                  <EvidenceLinks sources={sources} ids={change.approvalReferences} />
+                </li>
+                {change.documentedActions?.map((action) => (
+                  <li key={action.id}>
+                    <strong>{action.role === 'initiative' ? 'Iniciativa legislativa' : 'Ejecución'}</strong>
+                    <p>{action.actor} · <time dateTime={action.eventOn}>{formatDate(action.eventOn)}</time></p>
+                    <p>{action.text}</p>
+                    <EvidenceLinks sources={sources} ids={action.references} />
                   </li>
                 ))}
               </ul>
@@ -65,9 +74,11 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
               {change.votes.map((vote) => {
                 const source = sources.find(({ id }) => id === vote.reference);
                 return (
-                  <article className="vote" key={vote.reference}>
+                  <article className="vote" key={vote.reference + (vote.subject ?? '')}>
                     <h3>{vote.chamber}</h3>
-                    {vote.stage === 'ratification' && <p>Convalidación del real decreto-ley</p>}
+                    {vote.stage && <p>{voteStages[vote.stage]}</p>}
+                    {vote.subject && <p>{vote.subject}</p>}
+                    {vote.outcome && <p>{outcomes[vote.outcome]}</p>}
                     <time dateTime={vote.date}>{formatDate(vote.date)}</time>
                     <dl>
                       <div><dt>A favor</dt><dd>{vote.for}</dd></div>
@@ -103,6 +114,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
             <div><dt>Artículos afectados</dt><dd>{change.affectedArticles.join(', ')}</dd></div>
             <div><dt>Impacto jurídico</dt><dd>{impactLabel(change)}</dd></div>
           </dl>
+          {change.assessment && <p>{change.assessment.justification}</p>}
           <p>{change.impactNote}</p>
         </aside>
       </div>

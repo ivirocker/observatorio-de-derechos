@@ -35,6 +35,8 @@ Taxonomía inicial. Derechos laborales, familiares, sociales, colectivos, econó
 
 Describe por separado los cambios observables, por ejemplo una duración o un requisito de acceso, y la interpretación jurídica. Declara población, versión comparada y fecha cuando afecten a la conclusión. No se atribuye mérito o perjuicio político en función del signo de un cambio o de una asociación temporal. La revisión aplica el mismo criterio a todos los actores.
 
+La [metodología de análisis](ANALYSIS_METHOD.md) define las dimensiones, las reglas comparativas y la agregación por colectivo. En v2, `analyses[].comparisons` es opcional y contiene el artículo, dimensión, ámbito, colectivos, regla, observaciones anterior y posterior con referencias, justificación y verificación. Si se usa, sustituye a los impactos editoriales previos del mismo análisis. `changes[].actions` admite actos verificados de iniciativa o ejecución con actor, fecha y evidencia propia. La aprobación conserva los hitos de la norma y el apoyo parlamentario sus votaciones enlazadas.
+
 La verificación distingue **verificado**, **pendiente**, **ambiguo** y **no aplicable**. Una ficha pública exige verificación documental de sus hechos mínimos. La evaluación jurídica pertenece a otra entidad y conserva su propio estado. Un impacto pendiente puede mostrarse como tal sobre un acto suficientemente acreditado. Los candidatos sin evidencia base se mantienen fuera del catálogo. Véase el [flujo de publicación](UPDATE_PIPELINE.md).
 
 ## Cobertura y fuentes

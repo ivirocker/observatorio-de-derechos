@@ -1,6 +1,7 @@
 import { count, date, identifier, text } from '../validation/fields.ts';
-import { arrayOf, distinct, invalid, nullable, objectOf, oneOf, tagged } from '../validation/schema.ts';
+import { arrayOf, distinct, invalid, nullable, objectOf, oneOf, optional, tagged } from '../validation/schema.ts';
 import type { Infer, Schema } from '../validation/schema.ts';
+import { comparisonValue, dimensions } from './comparison.ts';
 
 export const SCOPE_START = '2020-01-01';
 
@@ -148,20 +149,30 @@ export const categorySchema = objectOf({
 
 const statement = objectOf({ text, evidenceIds: evidenceRequired });
 const comparison = objectOf({ articleId: identifier, beforeVersionId: nullable(identifier), afterVersionId: nullable(identifier) });
+const institutionalAction = objectOf({
+  ...origin, role: oneOf('initiative', 'implementation'), actor: text, eventOn: date, statement,
+});
 export const rightsChangeSchema = objectOf({
   ...origin, changeKey: identifier, lawId: identifier, year, title: text,
   summary: nullable(statement), categoryId: identifier, collectiveIds: ids,
   milestones: nullable(milestones), affected: arrayOf(comparison), voteIds: ids,
-  before: nullable(statement), after: nullable(statement),
+  before: nullable(statement), after: nullable(statement), actions: optional(arrayOf(institutionalAction)),
 });
 
 const impact = objectOf({
   ...origin, collectiveIds: ids, direction: oneOf('expansion', 'restriction', 'unchanged', 'undetermined'),
   statement: nullable(statement),
 });
+const observation = objectOf({ value: comparisonValue, evidenceIds: evidenceRequired });
+const structuredComparison = objectOf({
+  ...origin, articleId: identifier, collectiveIds: ids, dimension: oneOf(...dimensions), scope: text, justification: text,
+  before: nullable(observation), after: nullable(observation),
+  rule: oneOf('higher-benefits', 'lower-benefits', 'presence-benefits', 'absence-benefits', 'editorial'),
+  editorialDirection: nullable(oneOf('expansion', 'restriction', 'unchanged')),
+});
 export const legalAnalysisSchema = objectOf({
   ...origin, changeId: identifier, assessedOn: date, conclusion: nullable(statement),
-  reasoning: nullable(text), impacts: arrayOf(impact),
+  reasoning: nullable(text), impacts: arrayOf(impact), comparisons: optional(arrayOf(structuredComparison)),
 });
 
 export const updateSchema = objectOf({
@@ -207,6 +218,7 @@ export type LegalNorm = Infer<typeof lawSchema>;
 export type ParliamentaryVote = Infer<typeof voteSchema>;
 export type RightsChange = Infer<typeof rightsChangeSchema>;
 export type LegalAnalysis = Infer<typeof legalAnalysisSchema>;
+export type StructuredComparison = Infer<typeof structuredComparison>;
 
 export interface Dataset {
   manifest: DatasetManifest;

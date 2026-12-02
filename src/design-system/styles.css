@@ -103,6 +103,10 @@ dd { font-weight: 600; }
 .comparison, .votes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
 .comparison-panel, .vote, .evidence-aside { padding: 1.05rem; background: var(--paper); border: 1px solid var(--line); overflow-wrap: anywhere; }
 .comparison-panel h3, .vote h3 { margin-bottom: .6rem; }
+.comparison-panel dt { font-weight: 700; }
+.comparison-panel dd { margin: 0; }
+.comparison-panel dd p { margin: 0; }
+.comparison-panel dd a, .evidence-list li > a { display: block; }
 .vote time { color: var(--muted); }
 .vote dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: .8rem; gap: .4rem; }
 .evidence-aside h2 { font-size: 1.65rem; }

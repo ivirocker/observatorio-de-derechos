@@ -1,4 +1,5 @@
 import type { DatasetManifest } from './dataset.ts';
+import type { ChangeAssessment } from '../analysis/assessment.ts';
 
 export interface Manifest {
   schemaVersion: 1;
@@ -28,6 +29,8 @@ export interface Effect extends Statement {
 export interface Vote {
   chamber: string;
   stage?: 'final' | 'partial' | 'procedural' | 'ratification';
+  subject?: string;
+  outcome?: 'approved' | 'rejected' | 'other' | 'unknown';
   date: string;
   total: number;
   for: number;
@@ -58,7 +61,18 @@ export interface Change {
   impactNote: string;
   repealedOn?: string | null;
   impactAssessment?: string;
-  scopedImpacts?: { id: string; collectives: string[]; status: string; direction: string; explanation: string; references: string[] }[];
+  scopedImpacts?: {
+    id: string; collectives: string[]; status: string; direction: string; explanation: string; references: string[];
+    method: ChangeAssessment['effects'][number]['method'];
+    comparison: (NonNullable<ChangeAssessment['effects'][number]['comparison']> & { article: string }) | null;
+  }[];
+  assessment?: Pick<ChangeAssessment, 'classification' | 'justification' | 'evidenceIds'> & {
+    byCollective: (ChangeAssessment['byCollective'][number] & { name: string })[];
+  };
+  approvalReferences?: string[];
+  documentedActions?: {
+    id: string; role: 'initiative' | 'implementation'; actor: string; eventOn: string; text: string; references: string[];
+  }[];
   votes: Vote[];
   references: string[];
 }

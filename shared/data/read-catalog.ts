@@ -1,7 +1,7 @@
 import type { Catalog, Change, Release, Statement } from '../model/catalog.ts';
 import { releasePath } from '../model/catalog.ts';
 import type { Dataset, LegalDate, LegalNorm, OfficialEvidence } from '../model/dataset.ts';
-import { classifyImpact } from '../analysis/impact.ts';
+import { assessChange } from '../analysis/assessment.ts';
 import { parseManifest, parseRelease } from '../validation/catalog.ts';
 import { changeDates, indexById, parseDatasetManifest, readDataset } from '../validation/dataset.ts';
 import type { ReadJson } from '../validation/dataset.ts';
@@ -22,7 +22,7 @@ const validityLabels: Record<LegalNorm['status'], string> = {
   'not-yet-effective': 'Pendiente de entrada en vigor',
   unknown: 'Vigencia pendiente de revisión',
 };
-const directionalLabels = { expansion: 'Ampliación', restriction: 'Restricción', unchanged: 'Sin cambio acreditado', undetermined: 'Sin determinar' };
+const directionalLabels = { expansion: 'Ampliación', restriction: 'Restricción', unchanged: 'Sin cambio acreditado' };
 const statusLabels = { verified: 'Verificado', pending: 'Pendiente de evaluación', ambiguous: 'Ambiguo', 'not-applicable': 'No aplicable' };
 
 function get<T>(index: ReadonlyMap<string, T>, id: string): T {
@@ -60,28 +60,22 @@ export function projectDataset(dataset: Dataset): Catalog {
       const law = get(laws, change.lawId);
       const dates = changeDates(change, law);
       const analysis = analyses.get(change.id);
-      const effectIds = new Set<string>();
-      const impactEffects: Change['impactEffects'] = [];
-      const scopedImpacts: NonNullable<Change['scopedImpacts']> = [];
-      for (const impact of analysis?.impacts ?? []) {
-        const { verification, direction } = impact;
-        scopedImpacts.push({
-          id: impact.id,
-          collectives: impact.collectiveIds.map((id) => get(collectives, id).name),
-          status: statusLabels[verification.status],
-          direction: directionalLabels[direction],
-          explanation: verification.status === 'verified' ? (impact.statement?.text ?? '') : verification.reason,
-          references: verification.status === 'verified'
-            ? [...new Set([...verification.evidenceIds, ...(impact.statement?.evidenceIds ?? [])])]
-            : verification.evidenceIds,
-        });
-        if (verification.status === 'verified' && impact.statement && (direction === 'expansion' || direction === 'restriction')) {
-          impactEffects.push({
-            ...statement(impact.statement), direction: direction === 'expansion' ? 'ampliación' : 'restricción',
-          });
-        }
-        for (const id of [...verification.evidenceIds, ...(impact.statement?.evidenceIds ?? [])]) effectIds.add(id);
-      }
+      const { effects, byCollective, ...overall } = assessChange(change, analysis);
+      const assessment = {
+        ...overall, byCollective: byCollective.map((item) => ({ ...item, name: get(collectives, item.collectiveId).name })),
+      };
+      const scopedImpacts: Change['scopedImpacts'] = effects.map((effect) => ({
+        id: effect.id, collectives: effect.collectiveIds.map((id) => get(collectives, id).name),
+        status: statusLabels[effect.status], direction: effect.direction ? directionalLabels[effect.direction] : 'Sin determinar',
+        explanation: effect.justification, references: effect.evidenceIds, method: effect.method,
+        comparison: effect.comparison ? { ...effect.comparison, article: get(articles, effect.comparison.articleId).label } : null,
+      }));
+      const impactEffects: Change['impactEffects'] = effects.flatMap(({ direction, justification, evidenceIds }) =>
+        direction === 'expansion' || direction === 'restriction'
+          ? [{ text: justification, references: evidenceIds, direction: direction === 'expansion' ? 'ampliación' : 'restricción' }] : []);
+      const documentedActions: Change['documentedActions'] = (change.actions ?? []).map(({ id, role, actor, eventOn, statement, verification }) => ({
+        id, role, actor, eventOn, text: statement.text, references: [...new Set([...statement.evidenceIds, ...verification.evidenceIds])],
+      }));
       const linkedVotes: Change['votes'] = change.voteIds.map((id) => {
         const vote = get(votes, id);
         const reference = vote.verification.evidenceIds.find((entry) => {
@@ -92,7 +86,7 @@ export function projectDataset(dataset: Dataset): Catalog {
           throw new Error('Votación sin acta o recuento verificado.');
         }
         return {
-          chamber: institutions[vote.chamber], stage: vote.stage,
+          chamber: institutions[vote.chamber], stage: vote.stage, subject: vote.subject, outcome: vote.outcome,
           date: vote.heldOn,
           total: vote.tallies.cast,
           for: vote.tallies.for,
@@ -106,7 +100,8 @@ export function projectDataset(dataset: Dataset): Catalog {
         ...law.verification.evidenceIds,
         ...change.summary.evidenceIds, ...change.before.evidenceIds, ...change.after.evidenceIds,
         ...Object.values(dates).flatMap(({ evidenceIds }) => evidenceIds),
-        ...linkedVotes.map(({ reference }) => reference), ...effectIds,
+        ...linkedVotes.map(({ reference }) => reference), ...effects.flatMap(({ evidenceIds }) => evidenceIds),
+        ...documentedActions.flatMap(({ references }) => references),
         ...(analysis?.verification.evidenceIds ?? []), ...(analysis?.conclusion?.evidenceIds ?? []),
       ])];
 
@@ -132,14 +127,11 @@ export function projectDataset(dataset: Dataset): Catalog {
         effectiveOn, repealedOn, reviewedOn,
         verification: 'verificado-documentalmente', validity,
         before: statement(change.before), after: statement(change.after),
-        impactEffects, scopedImpacts,
-        impactAssessment: analysis?.verification.status === 'verified' &&
-          (analysis.impacts.length > 0 && analysis.impacts.every(({ verification }) => verification.status === 'verified'))
-          ? (impactEffects.length ? classifyImpact(impactEffects) : 'Sin cambio direccional acreditado')
-          : undefined,
+        impactEffects, scopedImpacts, assessment,
+        impactAssessment: assessment.classification === 'Pendiente de evaluación' ? undefined : assessment.classification,
         impactNote: !analysis ? 'El impacto queda pendiente de evaluación.' :
           analysis.verification.status === 'verified' ? (analysis.conclusion?.text ?? '') : analysis.verification.reason,
-        votes: linkedVotes, references,
+        votes: linkedVotes, references, approvalReferences: dates.approval.evidenceIds, documentedActions,
       });
     }
   }

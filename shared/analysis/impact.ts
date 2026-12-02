@@ -1,10 +1,18 @@
 import type { Effect } from '../model/catalog.ts';
 
-export function classifyImpact(effects: readonly Effect[]): 'Ganancia' | 'Pérdida' | 'Mixto' | 'Pendiente de evaluación' {
-  const expands = effects.some(({ direction }) => direction === 'ampliación');
-  const restricts = effects.some(({ direction }) => direction === 'restricción');
+export type ImpactClass = 'Ganancia' | 'Pérdida' | 'Mixto' | 'Pendiente de evaluación';
+
+export function classifyDirections(expands: boolean, restricts: boolean, incomplete = false): ImpactClass {
   if (expands && restricts) return 'Mixto';
+  if (incomplete) return 'Pendiente de evaluación';
   if (expands) return 'Ganancia';
   if (restricts) return 'Pérdida';
   return 'Pendiente de evaluación';
+}
+
+export function classifyImpact(effects: readonly Effect[]): ImpactClass {
+  return classifyDirections(
+    effects.some(({ direction }) => direction === 'ampliación'),
+    effects.some(({ direction }) => direction === 'restricción'),
+  );
 }

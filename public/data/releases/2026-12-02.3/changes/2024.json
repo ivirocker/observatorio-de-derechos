@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-02.3",
+  "year": 2024,
+  "changes": [
+    {
+      "id": "reforma-articulo-49-2024",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-reforma",
+          "boe-constitucion-original",
+          "boe-constitucion-consolidada",
+          "congreso-pleno",
+          "senado-pleno"
+        ]
+      },
+      "changeKey": "articulo-49-redaccion",
+      "lawId": "es-boe-a-2024-3099",
+      "year": 2024,
+      "title": "Reforma del artículo 49 de la Constitución",
+      "summary": {
+        "text": "La reforma actualiza el artículo sobre los derechos de las personas con discapacidad. La nueva redacción recoge el ejercicio de estos derechos en condiciones de libertad e igualdad, así como la autonomía personal y la inclusión social.",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "categoryId": "igualdad-y-no-discriminacion",
+      "collectiveIds": [
+        "personas-con-discapacidad"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "constitucion-articulo-49",
+          "beforeVersionId": "constitucion-articulo-49-1978",
+          "afterVersionId": "constitucion-articulo-49-2024"
+        }
+      ],
+      "voteIds": [
+        "voto-congreso-2024-01-18-articulo-49",
+        "voto-senado-2024-01-25-articulo-49"
+      ],
+      "before": {
+        "text": "La redacción original se centraba en políticas públicas de previsión, tratamiento, rehabilitación e integración, y preveía amparo especial para el disfrute de los derechos constitucionales.",
+        "evidenceIds": [
+          "boe-constitucion-original"
+        ]
+      },
+      "after": {
+        "text": "La nueva redacción reconoce el ejercicio de los derechos en condiciones de libertad e igualdad reales y efectivas. También recoge el impulso de la autonomía personal y la inclusión social en entornos accesibles.",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "id": "evaluacion-articulo-49-2024",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-01",
+        "reason": "La ficha documenta el cambio de redacción. La dirección del impacto jurídico queda pendiente de evaluación.",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "changeId": "reforma-articulo-49-2024",
+      "assessedOn": "2026-12-01",
+      "conclusion": null,
+      "reasoning": null,
+      "impacts": []
+    }
+  ]
+}

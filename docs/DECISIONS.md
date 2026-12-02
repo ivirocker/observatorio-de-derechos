@@ -131,3 +131,15 @@
 **Justificación.** Los calendarios evitan solicitudes repetidas y reconocen ediciones extraordinarias. Un expediente o un sumario solo acredita lo que ofrece. La reconstrucción jurídica sigue requiriendo documentos que respalden cada comparación, fase y resultado.
 
 **Consecuencia.** La página de metodología expone la adquisición del BOE y los límites de la revisión jurídica, parlamentaria y territorial. El [procedimiento](HISTORICAL_BACKFILL.md) explica cómo reproducir cada verificación.
+
+## ADR-012 · Comparación jurídica por colectivo
+
+**Aceptada el 2026-12-02.**
+
+**Contexto.** Los efectos editoriales previos registraban una dirección con evidencia. Hacían falta observaciones explícitas anterior y posterior, reglas para magnitudes comparables y una clasificación reproducible por colectivo.
+
+**Decisión.** Incorporar comparaciones opcionales al contrato v2 y evaluarlas en un motor puro compartido. Agregar por direcciones y conservar la incertidumbre material. Mantener el formato anterior para cortes archivados y los casos aún sin comparaciones estructuradas. Registrar iniciativa y ejecución como actos con evidencia propia. Tratar las salidas asistidas como borradores pendientes.
+
+**Justificación.** La comparación permite reproducir las magnitudes sobre la misma base y ver efectos opuestos sin asignar pesos. Las fuentes y la justificación conservadas permiten revisar una valoración cualitativa y distinguir el papel de cada actor.
+
+**Consecuencia.** El navegador estático y la terminal pueden reproducir el resultado sin servicios externos. La [metodología](ANALYSIS_METHOD.md) describe cómo ampliar el análisis y comprobar un borrador.

@@ -19,7 +19,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
     .toHaveAttribute('href', 'https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099');
   await page.reload();
   await expect(page.getByRole('heading', { name: record, exact: true })).toBeVisible();
-  await expect(page.getByText('Pendiente de evaluación', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Estado y contexto de la ficha').getByText('Pendiente de evaluación', { exact: true })).toBeVisible();
 });
 
 test('la ficha móvil cabe en 360 px y el tema persiste', async ({ page }) => {
@@ -80,7 +80,7 @@ test('muestra la cobertura parcial y permite abrir la ficha histórica de 2020',
 test('distingue la convalidación parlamentaria de la publicación de la norma', async ({ page }) => {
   await page.goto('./#/cambios/creacion-ingreso-minimo-vital-2020');
   await expect(page.getByRole('heading', { name: 'Creación del ingreso mínimo vital' })).toBeVisible();
-  await expect(page.getByText('Convalidación del real decreto-ley')).toBeVisible();
+  await expect(page.getByText('Convalidación del real decreto-ley', { exact: true })).toBeVisible();
   await expect(page.getByText('297', { exact: true })).toBeVisible();
 });
 
@@ -90,4 +90,30 @@ test('muestra la publicación originaria autonómica y la evidencia parlamentari
   await expect(page.getByText('País Vasco', { exact: true })).toBeVisible();
   await expect(page.locator('time[datetime="2022-12-29"]').first()).toBeVisible();
   await expect(page.getByText('Sin votación documentada en este corte.')).toBeVisible();
+});
+
+test('muestra el resultado mixto y sus dos efectos con fuentes oficiales', async ({ page }) => {
+  await page.goto('./#/cambios/gastos-agencia-arrendador-2023');
+  await expect(page.getByLabel('Estado y contexto de la ficha').getByText('Mixto', { exact: true })).toBeVisible();
+  const section = page.getByRole('region', { name: 'Impacto por colectivo' });
+  await expect(section.getByText('Ganancia', { exact: true })).toBeVisible();
+  await expect(section.getByText('Pérdida', { exact: true })).toBeVisible();
+  await expect(section.getByText('Ausente', { exact: true }).first()).toBeVisible();
+  await expect(section.getByText('Presente', { exact: true }).first()).toBeVisible();
+  await expect(section.locator('a[href*="BOE-A-2023-12203"]').first()).toBeVisible();
+  await page.getByRole('link', { name: 'Metodología', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Evaluación del impacto' })).toBeVisible();
+  await expect(page.getByText(/La inteligencia artificial puede proponer observaciones/)).toBeVisible();
+});
+
+test('distingue la iniciativa y la ejecución de la aprobación y de los votos', async ({ page }) => {
+  await page.goto('./#/cambios/supresion-voto-rogado-2022');
+  const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });
+  await expect(acts.getByText('Iniciativa legislativa', { exact: true })).toBeVisible();
+  await expect(acts.getByText('Aprobación', { exact: true })).toBeVisible();
+  await expect(acts.getByText('Ejecución', { exact: true })).toBeVisible();
+  await expect(acts.getByText('Junta Electoral Central', { exact: false }).first()).toBeVisible();
+  await expect(acts.locator('a[href*="BOE-A-2023-8463"]')).toBeVisible();
+  const votes = page.getByRole('region', { name: 'Votaciones parlamentarias' });
+  await expect(votes.getByText('339', { exact: true })).toBeVisible();
 });

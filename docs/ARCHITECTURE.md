@@ -42,9 +42,9 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 | `shared/model/`, `shared/analysis/` y `shared/validation/` | Esquemas ejecutables de los que se derivan los tipos, clasificación de efectos acreditados y validación de fechas, referencias, deduplicación y evidencia. |
 | `shared/data/` y `automation/validation/` | Proyección de los dos formatos a la interfaz y comprobación del linaje y del inventario de datos antes de compilar o desplegar. |
 | `automation/sources/` y `automation/legislation/` | Cliente de solo lectura para el sumario BOE y normalización de identificadores. No se incluyen en el artefacto público. |
-| `automation/ai/` y `automation/cli.ts` | Detección del estado de configuración de Workers AI y comandos locales de datos. El transporte de IA y la actualización programada pertenecen a F6. |
+| `automation/ai/` y `automation/cli.ts` | Comandos locales de datos, preparación de solicitudes acotadas y validación de borradores asistidos. La integración externa y la actualización programada pertenecen a F6. |
 | `config/`, `.github/workflows/` y `tests/` | Configuración de ruta compartida, comprobaciones de aplicación, despliegue manual de Pages y pruebas de Vitest y Playwright. |
 
 El frontend solo importa contratos y lógica puros de `shared/`. ESLint rechaza dependencias del frontend hacia la automatización. Las credenciales previstas en [.env.example](../.env.example) se resuelven en procesos Node o Actions. React y React DOM son las dependencias de ejecución. Las demás dependencias corresponden a compilación, tipos, linting y pruebas.
 
-Las razones de diseño se documentan en [decisiones](DECISIONS.md).
+La [metodología de análisis](ANALYSIS_METHOD.md) documenta el motor puro compartido entre la terminal y la proyección pública. Las razones de diseño se documentan en [decisiones](DECISIONS.md).

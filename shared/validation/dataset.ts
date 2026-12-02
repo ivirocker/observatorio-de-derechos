@@ -3,7 +3,7 @@ import {
   tablesPath, tablesSchema,
 } from '../model/dataset.ts';
 import type {
-  Dataset, DatasetManifest, LegalDate, LegalNorm, OfficialEvidence, ParliamentaryVote, RightsChange, Verification,
+  Dataset, DatasetManifest, LegalAnalysis, LegalDate, LegalNorm, OfficialEvidence, ParliamentaryVote, RightsChange, Verification,
 } from '../model/dataset.ts';
 import { distinct, invalid } from './schema.ts';
 
@@ -311,6 +311,63 @@ export function changeDates(change: RightsChange, norm: LegalNorm): LegalNorm['m
   return change.milestones ?? norm.milestones;
 }
 
+function validateActions(change: RightsChange, dates: LegalNorm['milestones'], reviewedOn: string, ref: References) {
+  const actions = change.actions ?? [];
+  distinct(actions, ({ role, actor, eventOn, statement }) => key(role, actor, eventOn, statement.text), change.id + '.actions');
+  for (const action of actions) {
+    const { id, eventOn, role, verification, statement } = action;
+    requireVerified(verification, id);
+    chronology(eventOn, verification.reviewedOn, id);
+    chronology(verification.reviewedOn, reviewedOn, id);
+    if (role === 'initiative') chronology(eventOn, known(dates.approval), id);
+    else chronology(known(dates.approval), eventOn, id);
+    ref.review(verification, id);
+    const sources = ref.proofs(statement.evidenceIds, id, verification.reviewedOn);
+    if (!sources.some(({ kind, institution, documentDate }) => documentDate && documentDate >= eventOn &&
+      (role === 'initiative' ? (institution === 'congress' || institution === 'senate' || institution === 'regional') &&
+        (kind === 'parliamentary-record' || kind === 'official-register')
+        : kind === 'official-publication' || kind === 'official-register'))) {
+      invalid(id, 'falta un documento oficial que acredite el acto y su fecha.');
+    }
+  }
+}
+
+function validateComparisons(
+  analysis: LegalAnalysis, change: RightsChange, reviewedOn: string, ref: References, mode: ValidationMode,
+) {
+  const comparisons = analysis.comparisons ?? [];
+  if (analysis.comparisons && (!comparisons.length || analysis.impacts.length)) {
+    invalid(analysis.id, 'usa comparaciones estructuradas o impactos editoriales previos en un mismo análisis.');
+  }
+  distinct(comparisons.flatMap((entry) => entry.collectiveIds.map((id) => ({ id, entry }))),
+    ({ id, entry }) => key(entry.articleId, entry.dimension, entry.scope, id), analysis.id + '.comparisons');
+  for (const { id, articleId, collectiveIds, before, after, rule, editorialDirection, verification } of comparisons) {
+    if (!change.affected.some((entry) => entry.articleId === articleId) || !collectiveIds.length ||
+      collectiveIds.some((collective) => !change.collectiveIds.includes(collective))) {
+      invalid(id, 'la comparación exige un artículo y colectivos de la ficha.');
+    }
+    ref.review(verification, id);
+    chronology(verification.reviewedOn, reviewedOn, id);
+    if (verification.status === 'verified') {
+      requireVerified(analysis.verification, id);
+      if (!before || !after) invalid(id, 'la comparación verificada requiere observaciones anteriores y posteriores.');
+      if ((rule === 'editorial') !== (editorialDirection !== null)) invalid(id, 'dirección editorial incoherente con la regla.');
+      if (rule === 'editorial' && (before.value.kind !== 'description' || after.value.kind !== 'description')) {
+        invalid(id, 'la valoración cualitativa requiere dos descripciones jurídicas.');
+      }
+    } else if (mode === 'publication' && (before || after || editorialDirection !== null)) {
+      invalid(id, 'una comparación sin verificar solo puede exponer el motivo y su ámbito.');
+    }
+    for (const [observation, baseline] of [[before, change.before], [after, change.after]] as const) {
+      if (!observation) continue;
+      const legalSource = ref.proofs(observation.evidenceIds, id, verification.reviewedOn)
+        .some(({ id: sourceId, kind }) => (kind === 'official-publication' || kind === 'consolidated') &&
+          baseline?.evidenceIds.includes(sourceId));
+      if (!legalSource) invalid(id, 'cada observación exige respaldo del texto jurídico del lado correspondiente.');
+    }
+  }
+}
+
 function validateChanges(dataset: Dataset, tables: ReturnType<typeof validateTables>, ref: References, mode: ValidationMode) {
   const { manifest, shards } = dataset;
   const changes = indexById(shards.flatMap((shard) => shard.changes), 'cambios');
@@ -319,6 +376,8 @@ function validateChanges(dataset: Dataset, tables: ReturnType<typeof validateTab
   distinct([...analyses.values()], ({ changeId }) => changeId, 'análisis por cambio');
   const impacts = shards.flatMap((shard) => shard.analyses.flatMap((analysis) => analysis.impacts));
   indexById(impacts, 'impactos');
+  indexById([...changes.values()].flatMap(({ actions }) => actions ?? []), 'actos documentados');
+  indexById([...analyses.values()].flatMap(({ comparisons }) => comparisons ?? []), 'comparaciones jurídicas');
 
   for (const shard of shards) {
     const shardChangeIds = new Set(shard.changes.map(({ id }) => id));
@@ -333,6 +392,7 @@ function validateChanges(dataset: Dataset, tables: ReturnType<typeof validateTab
       for (const collectiveId of change.collectiveIds) mustFind(tables.collectives, collectiveId, id);
       const dates = changeDates(change, norm);
       validateDates(dates, verification.reviewedOn, ref, id);
+      validateActions(change, dates, manifest.reviewedOn, ref);
       if (manifest.reviewedOn < verification.reviewedOn) invalid(id, 'revisión posterior al corte.');
       if (verified) {
         requireVerified(norm.verification, id);
@@ -397,6 +457,7 @@ function validateChanges(dataset: Dataset, tables: ReturnType<typeof validateTab
         invalid(id, 'el análisis sin verificar solo puede exponer el motivo y su estado.');
       }
       if (analysis.conclusion) ref.proofs(analysis.conclusion.evidenceIds, id, verification.reviewedOn);
+      validateComparisons(analysis, change, manifest.reviewedOn, ref, mode);
       for (const impact of analysis.impacts) {
         ref.review(impact.verification, impact.id);
         for (const collectiveId of impact.collectiveIds) {
