@@ -4,7 +4,7 @@ Memoria de trabajo del proyecto en Git. Abre [AGENTS.md](AGENTS.md) para recuper
 
 ## Ejecutar la aplicación en Windows
 
-Abre el repositorio en Visual Studio Code y ejecuta estos comandos desde su terminal PowerShell con Node.js 24 LTS y npm. La aplicación muestra el corte piloto y una ficha oficial. Consulta el [estado](docs/PROJECT_STATUS.md) para conocer el alcance.
+Abre el repositorio en Visual Studio Code y ejecuta estos comandos desde su terminal PowerShell con Node.js 24 LTS y npm. La aplicación muestra el corte vigente, las fichas documentadas y sus indicadores de cobertura. Consulta el [estado](docs/PROJECT_STATUS.md) para conocer el alcance.
 
 ```powershell
 npm.cmd ci
@@ -25,7 +25,7 @@ Abre la URL local que imprime Vite. Con otro shell puedes usar `npm` en lugar de
 | `run sources:boe -- 2024-02-17` | Enumera disposiciones del sumario oficial. También consulta metadatos, publicaciones originales y consolidación. |
 | `run sources:congress -- document URL` | Registra la referencia y la huella de un PDF oficial. También consulta expedientes y votaciones e importa actividad documentada. |
 
-Los [comandos de fuentes oficiales](docs/SOURCES.md#conectores-y-alternativas) incluyen ejemplos reproducibles y el procedimiento del Congreso ante un fallo de acceso.
+Los [comandos de fuentes oficiales](docs/SOURCES.md#conectores-y-alternativas) incluyen ejemplos reproducibles y el procedimiento del Congreso ante un fallo de acceso. La [guía de reconstrucción histórica](docs/HISTORICAL_BACKFILL.md) explica cómo buscar y reanudar los lotes y preparar un corte con sus indicadores.
 
 [.env.example](.env.example) muestra la configuración disponible. El frontend funciona sin credenciales. Para otra ruta base local, usa `OBSERVATORIO_BASE_PATH` con barras inicial y final y vuelve a compilar. El [workflow de Pages](.github/workflows/deploy-pages.yml) es manual y requiere la autorización de publicación descrita en las [reglas](docs/PROJECT_RULES.md). La [arquitectura](docs/ARCHITECTURE.md) describe la separación entre el sitio y la actualización.
 

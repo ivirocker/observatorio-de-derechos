@@ -16,7 +16,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
             <a className="button button-primary" href={paths.catalog}>Consultar el catálogo</a>
           </div>
           <aside className="coverage" aria-label="Cobertura del catálogo">
-            <p className="eyebrow">Corte piloto</p>
+            <p className="eyebrow">{manifest.coverage === 'pilot' ? 'Corte piloto' : 'Cobertura parcial'}</p>
             <strong>{release.changes.length}</strong>
             <span>{release.changes.length === 1 ? 'ficha documentada' : 'fichas documentadas'}</span>
             <hr />

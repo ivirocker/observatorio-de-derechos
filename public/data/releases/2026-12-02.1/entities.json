@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-02.1",
+  "evidence": [
+    {
+      "id": "boe-reforma",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2024-3099",
+      "title": "Reforma del artículo 49 de la Constitución Española",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099",
+      "locator": "BOE núm. 43, artículo único y disposición final única",
+      "documentDate": "2024-02-17",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-constitucion-original",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-1978-31229",
+      "title": "Constitución Española, texto original",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229",
+      "locator": "Artículo 49, redacción original",
+      "documentDate": "1978-12-29",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-constitucion-consolidada",
+      "institution": "boe",
+      "kind": "consolidated",
+      "documentRef": "BOE-A-1978-31229",
+      "title": "Constitución Española, texto consolidado",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+      "locator": "Artículo 49 y nota de modificación (referencia informativa)",
+      "documentDate": null,
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "congreso-pleno",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "ATCD-15-PL-20240118",
+      "title": "Acta taquigráfica del Pleno del 18 de enero de 2024",
+      "url": "https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20240118.pdf#page=42",
+      "locator": "Página 42, resultado de la votación de la propuesta de reforma",
+      "documentDate": "2024-01-18",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "senado-pleno",
+      "institution": "senate",
+      "kind": "parliamentary-record",
+      "documentRef": "DS-P-15-13",
+      "title": "Diario de Sesiones del Pleno del 25 de enero de 2024",
+      "url": "https://www.senado.es/legis15/publicaciones/pdf/senado/ds/DS_P_15_13.PDF#page=25",
+      "locator": "Página 25, escrutinio y aprobación definitiva",
+      "documentDate": "2024-01-25",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-constitucion-datos",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-1978-31229",
+      "title": "Constitución Española, texto original",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229",
+      "locator": "Encabezamiento y disposición final",
+      "documentDate": "1978-12-29",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "cortes-aprobacion-1978",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "DS-CD-130-1978-DS-S-68",
+      "title": "Plenos del Congreso y del Senado sobre el dictamen constitucional",
+      "url": "https://constitucion.congreso.es/plenos-congreso-senado",
+      "locator": "Votación del dictamen de la Comisión Mixta, 31 de octubre de 1978",
+      "documentDate": "1978-10-31",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-sumario-20240217",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-S-2024-43",
+      "title": "Sumario oficial del 17 de febrero de 2024",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20240217",
+      "locator": "Disposiciones generales, referencia BOE-A-2024-3099",
+      "documentDate": "2024-02-17",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-boe-a-1995-25444",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-1995-25444",
+      "title": "Ley Orgánica 10/1995, del Código Penal",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1995-25444",
+      "locator": "Encabezamiento y disposición final séptima",
+      "documentDate": "1995-11-24",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "boe-boe-a-2015-3439",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2015-3439",
+      "title": "Ley Orgánica 1/2015 de modificación del Código Penal",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-3439",
+      "locator": "Artículo único, nueva redacción del artículo 156, disposición adicional primera y disposición final octava",
+      "documentDate": "2015-03-31",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "boe-boe-a-2020-16345",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2020-16345",
+      "title": "Ley Orgánica 2/2020 de modificación del Código Penal",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345",
+      "locator": "Artículo único, disposiciones finales primera, segunda y cuarta, y análisis de referencias",
+      "documentDate": "2020-12-17",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "codigo-penal-a156-consolidado",
+      "institution": "boe",
+      "kind": "consolidated",
+      "documentRef": "BOE-A-1995-25444",
+      "title": "Código Penal consolidado, histórico del artículo 156",
+      "url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1995-25444/texto/bloque/a156",
+      "locator": "Bloque a156, versiones de 2015 y 2020",
+      "documentDate": null,
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "congreso-cp-1995-aprobacion",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "DS-CD-PL-V-182",
+      "title": "Diario de Sesiones del Congreso del 8 de noviembre de 1995",
+      "url": "https://www.congreso.es/public_oficiales/L5/CONG/DS/PL/PL_182.PDF#page=3",
+      "locator": "Sumario, votación de conjunto del Código Penal tras las enmiendas del Senado",
+      "documentDate": "1995-11-08",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "congreso-cp-2015-aprobacion",
+      "institution": "congress",
+      "kind": "official-register",
+      "documentRef": "CD-REFORMA-CP-2015-03-26",
+      "title": "Aprobación definitiva de la reforma del Código Penal de 2015",
+      "url": "https://www.congreso.es/gl/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=16206&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Ratificación de las enmiendas del Senado y votación del texto definitivo",
+      "documentDate": "2015-03-26",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "senado-cp-2020-aprobacion",
+      "institution": "senate",
+      "kind": "parliamentary-record",
+      "documentRef": "DS-P-XIV-33",
+      "title": "Pleno del Senado del 2 de diciembre de 2020",
+      "url": "https://www.senado.es/legis14/publicaciones/pdf/senado/ds/DS_P_14_33.PDF#page=112",
+      "locator": "Página impresa 202, punto 8.1.1, aprobación definitiva, expediente 622/000002",
+      "documentDate": "2020-12-02",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "congreso-cp-2020-votacion",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "DSCD-14-PL-53",
+      "title": "Pleno del Congreso del 15 de octubre de 2020",
+      "url": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-53.PDF#page=128",
+      "locator": "Página 128, votación de conjunto de la proposición de ley orgánica",
+      "documentDate": "2020-10-15",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "congreso-cp-2020-recuento",
+      "institution": "congress",
+      "kind": "official-register",
+      "documentRef": "CONGRESO-XIV-50-16",
+      "title": "Resultado de la votación de conjunto, sesión 50, votación 16",
+      "url": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105252.json",
+      "locator": "Totales de la votación de conjunto",
+      "documentDate": "2020-10-15",
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "congreso-cp-2020-expediente",
+      "institution": "congress",
+      "kind": "official-register",
+      "documentRef": "CD-XIV-124-000001",
+      "title": "Expediente del Congreso sobre la reforma del artículo 156",
+      "url": "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=124%2F000001&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Expediente 124/000001, sección BOE y votaciones plenarias",
+      "documentDate": null,
+      "consultedOn": "2026-12-02"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-01",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-01",
+      "title": "Sumario del BOE del 2020-01-01",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200101",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-01",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-02",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-02",
+      "title": "Sumario del BOE del 2020-01-02",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200102",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-02",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-03",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-03",
+      "title": "Sumario del BOE del 2020-01-03",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200103",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-03",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-04",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-04",
+      "title": "Sumario del BOE del 2020-01-04",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200104",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-04",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-06",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-06",
+      "title": "Sumario del BOE del 2020-01-06",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200106",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-06",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-07",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-07",
+      "title": "Sumario del BOE del 2020-01-07",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200107",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-07",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-08",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-08",
+      "title": "Sumario del BOE del 2020-01-08",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200108",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-08",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-09",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-09",
+      "title": "Sumario del BOE del 2020-01-09",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200109",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-09",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-10",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-10",
+      "title": "Sumario del BOE del 2020-01-10",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200110",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-10",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-11",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-11",
+      "title": "Sumario del BOE del 2020-01-11",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200111",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-11",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-13",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-13",
+      "title": "Sumario del BOE del 2020-01-13",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200113",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-13",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-14",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-14",
+      "title": "Sumario del BOE del 2020-01-14",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200114",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-14",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-15",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-15",
+      "title": "Sumario del BOE del 2020-01-15",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200115",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-15",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-16",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-16",
+      "title": "Sumario del BOE del 2020-01-16",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200116",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-16",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-17",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-17",
+      "title": "Sumario del BOE del 2020-01-17",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200117",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-17",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-18",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-18",
+      "title": "Sumario del BOE del 2020-01-18",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200118",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-18",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-20",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-20",
+      "title": "Sumario del BOE del 2020-01-20",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200120",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-20",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-21",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-21",
+      "title": "Sumario del BOE del 2020-01-21",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200121",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-21",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-22",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-22",
+      "title": "Sumario del BOE del 2020-01-22",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200122",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-22",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-23",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-23",
+      "title": "Sumario del BOE del 2020-01-23",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200123",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-23",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-24",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-24",
+      "title": "Sumario del BOE del 2020-01-24",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200124",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-24",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-25",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-25",
+      "title": "Sumario del BOE del 2020-01-25",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200125",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-25",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-27",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-27",
+      "title": "Sumario del BOE del 2020-01-27",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200127",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-27",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-28",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-28",
+      "title": "Sumario del BOE del 2020-01-28",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200128",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-28",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-29",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-29",
+      "title": "Sumario del BOE del 2020-01-29",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200129",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-29",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-30",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-30",
+      "title": "Sumario del BOE del 2020-01-30",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200130",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-30",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-01-31",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-01-31",
+      "title": "Sumario del BOE del 2020-01-31",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200131",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-01-31",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-02-05",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-02-05",
+      "title": "Sumario del BOE del 2020-02-05",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20200205",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-02-05",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2020-12-17",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2020-12-17",
+      "title": "Sumario del BOE del 2020-12-17",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20201217",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2020-12-17",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2021-06-05",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2021-06-05",
+      "title": "Sumario del BOE del 2021-06-05",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20210605",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2021-06-05",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2022-09-07",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2022-09-07",
+      "title": "Sumario del BOE del 2022-09-07",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20220907",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2022-09-07",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2023-03-01",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2023-03-01",
+      "title": "Sumario del BOE del 2023-03-01",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20230301",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2023-03-01",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2024-02-17",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2024-02-17",
+      "title": "Sumario del BOE del 2024-02-17",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20240217",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2024-02-17",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2025-07-30",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2025-07-30",
+      "title": "Sumario del BOE del 2025-07-30",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20250730",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2025-07-30",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2026-11-25",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2026-11-25",
+      "title": "Sumario del BOE del 2026-11-25",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261125",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2026-11-25",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2026-11-26",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2026-11-26",
+      "title": "Sumario del BOE del 2026-11-26",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261126",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2026-11-26",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2026-11-27",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2026-11-27",
+      "title": "Sumario del BOE del 2026-11-27",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261127",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2026-11-27",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2026-11-28",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2026-11-28",
+      "title": "Sumario del BOE del 2026-11-28",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261128",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2026-11-28",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2026-11-30",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2026-11-30",
+      "title": "Sumario del BOE del 2026-11-30",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261130",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2026-11-30",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2026-12-01",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2026-12-01",
+      "title": "Sumario del BOE del 2026-12-01",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261201",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2026-12-01",
+      "consultedOn": "2026-12-01"
+    },
+    {
+      "id": "boe-adquisicion-2026-12-02",
+      "institution": "boe",
+      "kind": "official-register",
+      "documentRef": "BOE-SUMARIO-2026-12-02",
+      "title": "Sumario del BOE del 2026-12-02",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261202",
+      "locator": "Inventario de referencias BOE-A del sumario",
+      "documentDate": "2026-12-02",
+      "consultedOn": "2026-12-02"
+    }
+  ],
+  "laws": [
+    {
+      "id": "es-boe-a-1978-31229",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-constitucion-datos",
+          "boe-constitucion-consolidada",
+          "cortes-aprobacion-1978"
+        ]
+      },
+      "jurisdiction": "es",
+      "officialRef": "BOE-A-1978-31229",
+      "title": "Constitución Española",
+      "rank": "Constitución",
+      "authority": "Cortes Generales",
+      "status": "in-force",
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "1978-10-31",
+          "evidenceIds": [
+            "cortes-aprobacion-1978"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "1978-12-29",
+          "evidenceIds": [
+            "boe-constitucion-datos"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "1978-12-29",
+          "evidenceIds": [
+            "boe-constitucion-datos"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "La Constitución sigue vigente en la fecha de revisión.",
+          "evidenceIds": [
+            "boe-constitucion-consolidada"
+          ]
+        }
+      },
+      "publicationEvidenceId": "boe-constitucion-datos"
+    },
+    {
+      "id": "es-boe-a-2024-3099",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-reforma",
+          "senado-pleno",
+          "boe-constitucion-consolidada"
+        ]
+      },
+      "jurisdiction": "es",
+      "officialRef": "BOE-A-2024-3099",
+      "title": "Reforma del artículo 49 de la Constitución Española",
+      "rank": "Reforma constitucional",
+      "authority": "Cortes Generales",
+      "status": "in-force",
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "2024-01-25",
+          "evidenceIds": [
+            "senado-pleno"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "2024-02-17",
+          "evidenceIds": [
+            "boe-reforma"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "2024-02-17",
+          "evidenceIds": [
+            "boe-reforma"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "La redacción introducida sigue vigente a la fecha de revisión.",
+          "evidenceIds": [
+            "boe-constitucion-consolidada"
+          ]
+        }
+      },
+      "publicationEvidenceId": "boe-reforma"
+    },
+    {
+      "id": "es-boe-a-1995-25444",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-1995-25444",
+          "congreso-cp-1995-aprobacion",
+          "codigo-penal-a156-consolidado"
+        ]
+      },
+      "jurisdiction": "es",
+      "officialRef": "BOE-A-1995-25444",
+      "title": "Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal",
+      "rank": "Ley orgánica",
+      "authority": "Cortes Generales",
+      "status": "partly-in-force",
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "1995-11-08",
+          "evidenceIds": [
+            "congreso-cp-1995-aprobacion"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "1995-11-24",
+          "evidenceIds": [
+            "boe-boe-a-1995-25444"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "1996-05-24",
+          "evidenceIds": [
+            "boe-boe-a-1995-25444"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "El Código Penal sigue vigente con modificaciones y derogaciones parciales.",
+          "evidenceIds": [
+            "codigo-penal-a156-consolidado"
+          ]
+        }
+      },
+      "publicationEvidenceId": "boe-boe-a-1995-25444"
+    },
+    {
+      "id": "es-boe-a-2015-3439",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2015-3439",
+          "congreso-cp-2015-aprobacion",
+          "boe-boe-a-2020-16345"
+        ]
+      },
+      "jurisdiction": "es",
+      "officialRef": "BOE-A-2015-3439",
+      "title": "Ley Orgánica 1/2015, de 30 de marzo, de modificación del Código Penal",
+      "rank": "Ley orgánica",
+      "authority": "Cortes Generales",
+      "status": "partly-in-force",
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "2015-03-26",
+          "evidenceIds": [
+            "congreso-cp-2015-aprobacion"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "2015-03-31",
+          "evidenceIds": [
+            "boe-boe-a-2015-3439"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "2015-07-01",
+          "evidenceIds": [
+            "boe-boe-a-2015-3439"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "La Ley Orgánica 2/2020 deroga su disposición adicional primera. El BOE no acredita aquí una derogación total.",
+          "evidenceIds": [
+            "boe-boe-a-2020-16345"
+          ]
+        }
+      },
+      "publicationEvidenceId": "boe-boe-a-2015-3439"
+    },
+    {
+      "id": "es-boe-a-2020-16345",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345",
+          "senado-cp-2020-aprobacion",
+          "codigo-penal-a156-consolidado",
+          "congreso-cp-2020-expediente"
+        ]
+      },
+      "jurisdiction": "es",
+      "officialRef": "BOE-A-2020-16345",
+      "title": "Ley Orgánica 2/2020, de 16 de diciembre, de modificación del Código Penal",
+      "rank": "Ley orgánica",
+      "authority": "Cortes Generales",
+      "status": "in-force",
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "2020-12-02",
+          "evidenceIds": [
+            "senado-cp-2020-aprobacion"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "2020-12-17",
+          "evidenceIds": [
+            "boe-boe-a-2020-16345"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "2020-12-18",
+          "evidenceIds": [
+            "boe-boe-a-2020-16345"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "La redacción resultante figura en el histórico consolidado. La revisión no identificó una derogación de la Ley Orgánica 2/2020.",
+          "evidenceIds": [
+            "codigo-penal-a156-consolidado",
+            "boe-boe-a-2020-16345"
+          ]
+        }
+      },
+      "publicationEvidenceId": "boe-boe-a-2020-16345"
+    }
+  ],
+  "articles": [
+    {
+      "id": "constitucion-articulo-49",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-constitucion-original",
+          "boe-reforma"
+        ]
+      },
+      "lawId": "es-boe-a-1978-31229",
+      "locator": "49",
+      "label": "Artículo 49 de la Constitución Española"
+    },
+    {
+      "id": "codigo-penal-articulo-156",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-1995-25444",
+          "boe-boe-a-2020-16345",
+          "codigo-penal-a156-consolidado"
+        ]
+      },
+      "lawId": "es-boe-a-1995-25444",
+      "locator": "articulo-156",
+      "label": "Artículo 156 del Código Penal"
+    }
+  ],
+  "versions": [
+    {
+      "id": "constitucion-articulo-49-1978",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-constitucion-original",
+          "boe-reforma"
+        ]
+      },
+      "articleId": "constitucion-articulo-49",
+      "sourceLawId": "es-boe-a-1978-31229",
+      "scopeKey": "general",
+      "previousVersionId": null,
+      "published": {
+        "state": "known",
+        "date": "1978-12-29",
+        "evidenceIds": [
+          "boe-constitucion-datos"
+        ]
+      },
+      "effectiveFrom": {
+        "state": "known",
+        "date": "1978-12-29",
+        "evidenceIds": [
+          "boe-constitucion-datos"
+        ]
+      },
+      "effectiveUntil": {
+        "state": "known",
+        "date": "2024-02-17",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "summary": "La redacción original se centraba en políticas públicas de previsión, tratamiento, rehabilitación e integración, y preveía amparo especial para el disfrute de los derechos constitucionales."
+    },
+    {
+      "id": "constitucion-articulo-49-2024",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-reforma",
+          "boe-constitucion-consolidada"
+        ]
+      },
+      "articleId": "constitucion-articulo-49",
+      "sourceLawId": "es-boe-a-2024-3099",
+      "scopeKey": "general",
+      "previousVersionId": "constitucion-articulo-49-1978",
+      "published": {
+        "state": "known",
+        "date": "2024-02-17",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "effectiveFrom": {
+        "state": "known",
+        "date": "2024-02-17",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "effectiveUntil": {
+        "state": "not-applicable",
+        "reason": "Sin fin de aplicación acreditado en la fecha de revisión.",
+        "evidenceIds": [
+          "boe-constitucion-consolidada"
+        ]
+      },
+      "summary": "La nueva redacción reconoce el ejercicio de los derechos en condiciones de libertad e igualdad reales y efectivas. También recoge el impulso de la autonomía personal y la inclusión social en entornos accesibles."
+    },
+    {
+      "id": "articulo-156-codigo-penal-2015",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2015-3439",
+          "boe-boe-a-2020-16345",
+          "codigo-penal-a156-consolidado"
+        ]
+      },
+      "articleId": "codigo-penal-articulo-156",
+      "sourceLawId": "es-boe-a-2015-3439",
+      "scopeKey": "general",
+      "previousVersionId": null,
+      "published": {
+        "state": "known",
+        "date": "2015-03-31",
+        "evidenceIds": [
+          "boe-boe-a-2015-3439"
+        ]
+      },
+      "effectiveFrom": {
+        "state": "known",
+        "date": "2015-07-01",
+        "evidenceIds": [
+          "boe-boe-a-2015-3439"
+        ]
+      },
+      "effectiveUntil": {
+        "state": "known",
+        "date": "2020-12-18",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345"
+        ]
+      },
+      "summary": "Redacción que preveía la excepción para determinados supuestos de esterilización autorizada judicialmente."
+    },
+    {
+      "id": "articulo-156-codigo-penal-2020",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345",
+          "codigo-penal-a156-consolidado"
+        ]
+      },
+      "articleId": "codigo-penal-articulo-156",
+      "sourceLawId": "es-boe-a-2020-16345",
+      "scopeKey": "general",
+      "previousVersionId": "articulo-156-codigo-penal-2015",
+      "published": {
+        "state": "known",
+        "date": "2020-12-17",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345"
+        ]
+      },
+      "effectiveFrom": {
+        "state": "known",
+        "date": "2020-12-18",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345"
+        ]
+      },
+      "effectiveUntil": {
+        "state": "not-applicable",
+        "reason": "El histórico consultado conserva esta redacción como la más reciente del artículo 156.",
+        "evidenceIds": [
+          "codigo-penal-a156-consolidado"
+        ]
+      },
+      "summary": "El artículo 156 deja de contener el párrafo de excepción por autorización judicial."
+    }
+  ],
+  "votes": [
+    {
+      "id": "voto-congreso-2024-01-18-articulo-49",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "congreso-pleno"
+        ]
+      },
+      "chamber": "congress",
+      "legislature": "xv",
+      "sessionKey": "pleno-2024-01-18",
+      "itemKey": "reforma-articulo-49",
+      "heldOn": "2024-01-18",
+      "stage": "final",
+      "outcome": "approved",
+      "subject": "Proposición de reforma del artículo 49",
+      "tallies": {
+        "cast": 344,
+        "for": 312,
+        "against": 32,
+        "abstentions": null,
+        "other": null
+      },
+      "breakdowns": []
+    },
+    {
+      "id": "voto-senado-2024-01-25-articulo-49",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "senado-pleno"
+        ]
+      },
+      "chamber": "senate",
+      "legislature": "xv",
+      "sessionKey": "pleno-2024-01-25",
+      "itemKey": "reforma-articulo-49",
+      "heldOn": "2024-01-25",
+      "stage": "final",
+      "outcome": "approved",
+      "subject": "Proposición de reforma del artículo 49",
+      "tallies": {
+        "cast": 257,
+        "for": 254,
+        "against": 3,
+        "abstentions": null,
+        "other": null
+      },
+      "breakdowns": []
+    },
+    {
+      "id": "congreso-xiv-s50-v16",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "congreso-cp-2020-votacion",
+          "congreso-cp-2020-recuento",
+          "congreso-cp-2020-expediente"
+        ]
+      },
+      "chamber": "congress",
+      "legislature": "xiv",
+      "sessionKey": "sesion-50",
+      "itemKey": "votacion-16",
+      "heldOn": "2020-10-15",
+      "stage": "final",
+      "outcome": "approved",
+      "subject": "Votación de conjunto de la proposición de Ley Orgánica 2/2020",
+      "tallies": {
+        "cast": 348,
+        "for": 348,
+        "against": 0,
+        "abstentions": 0,
+        "other": null
+      },
+      "breakdowns": []
+    }
+  ],
+  "parties": [],
+  "groups": [],
+  "collectives": [
+    {
+      "id": "personas-con-discapacidad",
+      "name": "Personas con discapacidad",
+      "definition": "Colectivo al que se refiere la reforma del artículo 49.",
+      "definedIn": "boe-reforma"
+    }
+  ],
+  "categories": [
+    {
+      "id": "igualdad-y-no-discriminacion",
+      "name": "Igualdad y no discriminación",
+      "definition": "Igualdad en el ejercicio de derechos y protección frente a la discriminación.",
+      "definedIn": "DATA_SPEC.md",
+      "parentId": null
+    }
+  ]
+}

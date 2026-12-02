@@ -2,6 +2,7 @@ import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
+import { inspectHistoricalParliament } from '../../automation/history/evidence.ts';
 import { createBoeConnector } from '../../automation/sources/boe.ts';
 import { createCongressConnector, parseCongressActivity } from '../../automation/sources/congress.ts';
 import { createSourceClient, referenceFor } from '../../automation/sources/http.ts';
@@ -102,7 +103,7 @@ it('enlaza el original desde el sumario, deduplica referencias y conserva las fe
     url_xml: publishedXml,
   };
   const request = vi.fn<typeof fetch>()
-    .mockResolvedValueOnce(boeJson({ sumario: { diario: [{ seccion: { departamento: { epigrafe: {
+    .mockResolvedValueOnce(boeJson({ sumario: { metadatos: { publicacion: 'BOE', fecha_publicacion: '20240217' }, diario: [{ seccion: { departamento: { epigrafe: {
       item: [entry, entry, { identificador: 'BOE-B-2024-100', titulo: 'Anuncio' }],
     } } } }] } }))
     .mockResolvedValueOnce(xml(`<documento><metadatos><identificador>${reform}</identificador><titulo>Reforma del artículo 49</titulo>
@@ -265,4 +266,36 @@ it('coteja la huella de un expediente, mantiene la revisión pendiente y detecta
   } finally {
     await rm(folder, { recursive: true, force: true });
   }
+});
+
+it('relaciona una publicación y una votación histórica con el expediente oficial y deja pendiente el cotejo editorial', async () => {
+  const dossierUrl = 'https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=124%2F000001&_iniciativas_mode=mostrarDetalle';
+  const base = {
+    day: '2024-02-17', law: reform, dossier: '124/000001', dossierUrl,
+    voteUrl: 'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion001/20240118/Votacion001/VOT_20240118120000.json',
+  };
+  const title = 'Reforma del artículo 49 de la Constitución';
+  const request = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json({ status: { code: '200' }, data: { sumario: {
+      metadatos: { publicacion: 'BOE', fecha_publicacion: '20240217' },
+      diario: { item: { identificador: reform, titulo: title, url_xml: publishedXml } },
+    } } }))
+    .mockResolvedValueOnce(xml('<documento><metadatos><identificador>' + reform + '</identificador><titulo>' + title +
+      '</titulo><fecha_publicacion>20240217</fecha_publicacion></metadatos><texto><p>Texto de prueba.</p></texto></documento>'))
+    .mockResolvedValueOnce(new Response('<ul class="boes"><li>' + title + '</li></ul><a href="' + base.voteUrl + '">Votación</a>', {
+      headers: { 'Content-Type': 'text/html' },
+    }))
+    .mockResolvedValueOnce(Response.json({
+      informacion: { sesion: 1, numeroVotacion: 1, fecha: '18/01/2024', titulo: 'Votación' },
+      totales: { afavor: 312, enContra: 32, presentes: 344 },
+    }));
+  const { client } = timedClient(request);
+  const boe = createBoeConnector(client);
+  const congress = createCongressConnector(client);
+  await expect(inspectHistoricalParliament(boe, congress, client, base)).resolves.toMatchObject({
+    status: 'editorial-review-pending',
+    initiative: { publicationFound: true, voteFound: true, dossier: base.dossier },
+    vote: { data: { totals: { yes: 312 } } },
+  });
+  await expect(inspectHistoricalParliament(boe, congress, client, { ...base, dossier: '123/000001' })).rejects.toThrow('expediente indicado');
 });

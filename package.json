@@ -19,6 +19,7 @@
     "update:check": "node --env-file-if-exists=.env automation/cli.ts check",
     "sources:boe": "node --use-system-ca automation/cli.ts boe",
     "sources:congress": "node --use-system-ca automation/cli.ts congress",
+    "history": "node --use-system-ca automation/cli.ts history",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm run deploy:prepare && playwright test",

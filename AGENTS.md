@@ -13,7 +13,7 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 | Alcance y validación | [Requisitos](docs/REQUIREMENTS.md) y [fuentes](docs/SOURCES.md) |
 | Diseño y cambios técnicos | [Arquitectura](docs/ARCHITECTURE.md) y [decisiones](docs/DECISIONS.md) |
 | Datos, impacto y evidencia | [Contrato de datos y metodología](docs/DATA_SPEC.md) y [fuentes](docs/SOURCES.md) |
-| Actualización semanal y publicación | [Automatización](docs/UPDATE_PIPELINE.md) y [política de costes](docs/COST_POLICY.md) |
+| Actualización semanal y publicación | [Automatización](docs/UPDATE_PIPELINE.md), [reconstrucción histórica](docs/HISTORICAL_BACKFILL.md) y [política de costes](docs/COST_POLICY.md) |
 | Prioridades y bloqueos | [Hoja de ruta](docs/ROADMAP.md) y [problemas pendientes](docs/KNOWN_ISSUES.md) |
 | Costes y servicios | [Política de costes](docs/COST_POLICY.md) |
 | Procedimientos de agente | [Skills](docs/SKILLS.md) |

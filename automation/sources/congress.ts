@@ -129,6 +129,7 @@ function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
     session,
     number,
     title,
+    subject,
     heading,
     subgroup: [optionalText(information.tituloSubGrupo), optionalText(information.textoSubGrupo)].filter((value) => value !== null),
     assent,

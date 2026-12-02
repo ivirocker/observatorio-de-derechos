@@ -72,6 +72,17 @@ export interface Release {
 export interface Catalog {
   manifest: Manifest | DatasetManifest;
   release: Release;
+  coverage?: {
+    id: string;
+    institution: string;
+    category: string | null;
+    periodStart: string;
+    periodEnd: string;
+    status: 'reviewed' | 'partial' | 'unreviewed' | 'failed';
+    note: string;
+    includedCount: number;
+    source: Evidence | null;
+  }[];
 }
 
 export function releasePath(manifest: Manifest): string {

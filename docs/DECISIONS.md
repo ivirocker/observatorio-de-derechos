@@ -107,3 +107,15 @@
 **Justificación.** Los identificadores y las huellas hacen reproducible cada comprobación. La separación entre publicación original, versión informativa y voto conserva el significado de cada dato. El análisis de XML utiliza una dependencia de desarrollo porque los endpoints de texto de la AEBOE requieren ese formato.
 
 **Consecuencia.** La caché persistente se limita a las respuestas del BOE en un directorio ignorado por Git. En el Congreso se conservan referencias, campos de actividad y totales, conforme al [procedimiento de adquisición](SOURCES.md#conectores-y-alternativas).
+
+## ADR-010 · Adquisición diaria y revisión histórica
+
+**Aceptada el 2026-12-02.**
+
+**Contexto.** Una consulta por última actualización del consolidado no determina qué se publicó en un día histórico. La fecha de consulta, el periodo cubierto y la suficiencia de la evidencia son conceptos distintos.
+
+**Decisión.** Los [lotes históricos](HISTORICAL_BACKFILL.md) usan el sumario por fecha de publicación y guardan un punto de control local por día. La comprobación de antecedentes combina versiones del consolidado, originales y documentos parlamentarios. Los indicadores del contrato público se calculan a partir de los puntos de control y los cotejos editoriales.
+
+**Justificación.** La granularidad diaria hace reanudable el proceso y permite distinguir consultas exitosas de huecos. El cribado determinista permite revisar primero las disposiciones más relevantes con menos solicitudes y deja trazabilidad de las reglas.
+
+**Consecuencia.** El conjunto de días consultados está medido. El denominador de cambios de derechos queda abierto y las fichas nuevas pasan por validación editorial y de publicación.

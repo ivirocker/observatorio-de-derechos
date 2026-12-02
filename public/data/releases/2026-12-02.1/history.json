@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-02.1",
+  "updates": [
+    {
+      "id": "actualizacion-2026-12-02-1",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345",
+          "congreso-cp-2020-votacion",
+          "senado-cp-2020-aprobacion"
+        ]
+      },
+      "dataVersion": "2026-12-02.1",
+      "previousDataVersion": "2026-12-01.2",
+      "recordedOn": "2026-12-02",
+      "summary": "Primera reconstrucción histórica de 2020 e indicadores de adquisición del BOE.",
+      "changeIds": [
+        "esterilizacion-no-consentida-2020"
+      ]
+    }
+  ],
+  "corrections": [],
+  "coverage": [
+    {
+      "id": "resumen-rastreo-boe-2020-01-01-2026-12-02",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-01-01",
+          "boe-adquisicion-2020-01-02",
+          "boe-adquisicion-2020-01-03",
+          "boe-adquisicion-2020-01-04",
+          "boe-adquisicion-2020-01-06",
+          "boe-adquisicion-2020-01-07",
+          "boe-adquisicion-2020-01-08",
+          "boe-adquisicion-2020-01-09",
+          "boe-adquisicion-2020-01-10",
+          "boe-adquisicion-2020-01-11",
+          "boe-adquisicion-2020-01-13",
+          "boe-adquisicion-2020-01-14",
+          "boe-adquisicion-2020-01-15",
+          "boe-adquisicion-2020-01-16",
+          "boe-adquisicion-2020-01-17",
+          "boe-adquisicion-2020-01-18",
+          "boe-adquisicion-2020-01-20",
+          "boe-adquisicion-2020-01-21",
+          "boe-adquisicion-2020-01-22",
+          "boe-adquisicion-2020-01-23",
+          "boe-adquisicion-2020-01-24",
+          "boe-adquisicion-2020-01-25",
+          "boe-adquisicion-2020-01-27",
+          "boe-adquisicion-2020-01-28",
+          "boe-adquisicion-2020-01-29",
+          "boe-adquisicion-2020-01-30",
+          "boe-adquisicion-2020-01-31",
+          "boe-adquisicion-2020-02-05",
+          "boe-adquisicion-2020-12-17",
+          "boe-adquisicion-2021-06-05",
+          "boe-adquisicion-2022-09-07",
+          "boe-adquisicion-2023-03-01",
+          "boe-adquisicion-2024-02-17",
+          "boe-adquisicion-2025-07-30",
+          "boe-adquisicion-2026-11-25",
+          "boe-adquisicion-2026-11-26",
+          "boe-adquisicion-2026-11-27",
+          "boe-adquisicion-2026-11-28",
+          "boe-adquisicion-2026-11-30",
+          "boe-adquisicion-2026-12-01",
+          "boe-adquisicion-2026-12-02"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-01",
+      "periodEnd": "2026-12-02",
+      "status": "partial",
+      "includedChangeIds": [
+        "esterilizacion-no-consentida-2020",
+        "reforma-articulo-49-2024"
+      ],
+      "expectedCount": null,
+      "note": "Sumarios recuperados: 41 de 2528 días. 5 fechas con HTTP 404, 0 fallos y 2482 días sin consulta. 2767 referencias BOE-A distintas para cribado. El número total de cambios de derechos se desconoce."
+    },
+    {
+      "id": "rastreo-boe-2020-01-01-2020-01-04",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-01-01",
+          "boe-adquisicion-2020-01-02",
+          "boe-adquisicion-2020-01-03",
+          "boe-adquisicion-2020-01-04"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-01-04",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "4 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2020-01-05-2020-01-05",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-05",
+      "periodEnd": "2020-01-05",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario."
+    },
+    {
+      "id": "rastreo-boe-2020-01-06-2020-01-11",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-01-06",
+          "boe-adquisicion-2020-01-07",
+          "boe-adquisicion-2020-01-08",
+          "boe-adquisicion-2020-01-09",
+          "boe-adquisicion-2020-01-10",
+          "boe-adquisicion-2020-01-11"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-06",
+      "periodEnd": "2020-01-11",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "6 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2020-01-12-2020-01-12",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-12",
+      "periodEnd": "2020-01-12",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario."
+    },
+    {
+      "id": "rastreo-boe-2020-01-13-2020-01-18",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-01-13",
+          "boe-adquisicion-2020-01-14",
+          "boe-adquisicion-2020-01-15",
+          "boe-adquisicion-2020-01-16",
+          "boe-adquisicion-2020-01-17",
+          "boe-adquisicion-2020-01-18"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-13",
+      "periodEnd": "2020-01-18",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "6 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2020-01-19-2020-01-19",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-19",
+      "periodEnd": "2020-01-19",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario."
+    },
+    {
+      "id": "rastreo-boe-2020-01-20-2020-01-25",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-01-20",
+          "boe-adquisicion-2020-01-21",
+          "boe-adquisicion-2020-01-22",
+          "boe-adquisicion-2020-01-23",
+          "boe-adquisicion-2020-01-24",
+          "boe-adquisicion-2020-01-25"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-20",
+      "periodEnd": "2020-01-25",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "6 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2020-01-26-2020-01-26",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-26",
+      "periodEnd": "2020-01-26",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario."
+    },
+    {
+      "id": "rastreo-boe-2020-01-27-2020-01-31",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-01-27",
+          "boe-adquisicion-2020-01-28",
+          "boe-adquisicion-2020-01-29",
+          "boe-adquisicion-2020-01-30",
+          "boe-adquisicion-2020-01-31"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-01-27",
+      "periodEnd": "2020-01-31",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "5 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2020-02-01-2020-02-04",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "4 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-02-01",
+      "periodEnd": "2020-02-04",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "4 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2020-02-05-2020-02-05",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-02-05"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-02-05",
+      "periodEnd": "2020-02-05",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2020-02-06-2020-12-16",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "315 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-02-06",
+      "periodEnd": "2020-12-16",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "315 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2020-12-17-2020-12-17",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2020-12-17"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-12-17",
+      "periodEnd": "2020-12-17",
+      "status": "partial",
+      "includedChangeIds": [
+        "esterilizacion-no-consentida-2020"
+      ],
+      "expectedCount": null,
+      "note": "1 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2020-12-18-2021-06-04",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "169 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2020-12-18",
+      "periodEnd": "2021-06-04",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "169 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2021-06-05-2021-06-05",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2021-06-05"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2021-06-05",
+      "periodEnd": "2021-06-05",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2021-06-06-2022-09-06",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "458 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2021-06-06",
+      "periodEnd": "2022-09-06",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "458 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2022-09-07-2022-09-07",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2022-09-07"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2022-09-07",
+      "periodEnd": "2022-09-07",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2022-09-08-2023-02-28",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "174 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2022-09-08",
+      "periodEnd": "2023-02-28",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "174 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2023-03-01-2023-03-01",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2023-03-01"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2023-03-01",
+      "periodEnd": "2023-03-01",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2023-03-02-2024-02-16",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "352 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2023-03-02",
+      "periodEnd": "2024-02-16",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "352 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2024-02-17-2024-02-17",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2024-02-17"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2024-02-17",
+      "periodEnd": "2024-02-17",
+      "status": "partial",
+      "includedChangeIds": [
+        "reforma-articulo-49-2024"
+      ],
+      "expectedCount": null,
+      "note": "1 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2024-02-18-2025-07-29",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "528 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2024-02-18",
+      "periodEnd": "2025-07-29",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "528 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2025-07-30-2025-07-30",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2025-07-30"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2025-07-30",
+      "periodEnd": "2025-07-30",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2025-07-31-2026-11-24",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "482 días aún sin consulta registrada.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2025-07-31",
+      "periodEnd": "2026-11-24",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "482 días aún sin consulta registrada."
+    },
+    {
+      "id": "rastreo-boe-2026-11-25-2026-11-28",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2026-11-25",
+          "boe-adquisicion-2026-11-26",
+          "boe-adquisicion-2026-11-27",
+          "boe-adquisicion-2026-11-28"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2026-11-25",
+      "periodEnd": "2026-11-28",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "4 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "rastreo-boe-2026-11-29-2026-11-29",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario.",
+        "evidenceIds": []
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2026-11-29",
+      "periodEnd": "2026-11-29",
+      "status": "unreviewed",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "1 consultas devolvieron HTTP 404. Queda por comprobar si se publicó diario."
+    },
+    {
+      "id": "rastreo-boe-2026-11-30-2026-12-02",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-adquisicion-2026-11-30",
+          "boe-adquisicion-2026-12-01",
+          "boe-adquisicion-2026-12-02"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": null,
+      "periodStart": "2026-11-30",
+      "periodEnd": "2026-12-02",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "3 sumarios recuperados. Sigue pendiente la revisión jurídica de las disposiciones candidatas."
+    },
+    {
+      "id": "cobertura-boe-piloto-2024-02-17",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-sumario-20240217",
+          "boe-reforma"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": "igualdad-y-no-discriminacion",
+      "periodStart": "2024-02-17",
+      "periodEnd": "2024-02-17",
+      "status": "partial",
+      "includedChangeIds": [
+        "reforma-articulo-49-2024"
+      ],
+      "expectedCount": null,
+      "note": "La muestra del sumario acredita la ficha piloto. El resto de disposiciones y periodos queda fuera de esta medición."
+    },
+    {
+      "id": "cobertura-boe-igualdad-2020-12-17",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "boe",
+      "categoryId": "igualdad-y-no-discriminacion",
+      "periodStart": "2020-12-17",
+      "periodEnd": "2020-12-17",
+      "status": "partial",
+      "includedChangeIds": [
+        "esterilizacion-no-consentida-2020"
+      ],
+      "expectedCount": null,
+      "note": "Ficha del artículo 156 cotejada en el BOE. Quedan otras disposiciones y fechas por revisar."
+    },
+    {
+      "id": "cobertura-congreso-igualdad-2020-10-15",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "congreso-cp-2020-votacion",
+          "congreso-cp-2020-recuento",
+          "congreso-cp-2020-expediente"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "congress",
+      "categoryId": "igualdad-y-no-discriminacion",
+      "periodStart": "2020-10-15",
+      "periodEnd": "2020-10-15",
+      "status": "partial",
+      "includedChangeIds": [
+        "esterilizacion-no-consentida-2020"
+      ],
+      "expectedCount": null,
+      "note": "Se comprobó la votación de conjunto del expediente 124/000001. Resta cubrir el resto de expedientes y sesiones."
+    },
+    {
+      "id": "cobertura-senado-igualdad-2020-12-02",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "senado-cp-2020-aprobacion"
+        ]
+      },
+      "updateId": "actualizacion-2026-12-02-1",
+      "institution": "senate",
+      "categoryId": "igualdad-y-no-discriminacion",
+      "periodStart": "2020-12-02",
+      "periodEnd": "2020-12-02",
+      "status": "partial",
+      "includedChangeIds": [],
+      "expectedCount": null,
+      "note": "El acta acredita la aprobación definitiva del expediente 622/000002. Queda pendiente incorporar el desglose como votación al catálogo."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-02.1",
+  "previousDataVersion": "2026-12-01.2",
+  "scopeStart": "2020-01-01",
+  "reviewedOn": "2026-12-02",
+  "coverage": "expanding",
+  "changeYears": [
+    2020,
+    2024
+  ]
+}

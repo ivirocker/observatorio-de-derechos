@@ -158,7 +158,13 @@ export function createBoeConnector(client: SourceClient = createSourceClient()) 
   }
 
   async function summary(day: string) {
-    return getJson(root + '/boe/sumario/' + dayKey(day), extractBoeEntries);
+    const key = dayKey(day);
+    return getJson(root + '/boe/sumario/' + key, (input) => {
+      const data = object(object(input, 'respuesta').data, 'datos del sumario');
+      const metadata = object(object(data.sumario, 'sumario').metadatos, 'metadatos del sumario');
+      if (metadata.fecha_publicacion !== key) throw new SourceError('format', 'La fecha del sumario no coincide con la consulta.');
+      return extractBoeEntries(input);
+    });
   }
 
   return {
@@ -187,7 +193,10 @@ export function createBoeConnector(client: SourceClient = createSourceClient()) 
       return getJson(resource(id) + '/analisis', (input) => {
         const row = one(object(input, 'análisis BOE').data, 'análisis normativo');
         const references = row.referencias ? object(row.referencias, 'referencias BOE') : {};
-        return { id, previous: referenceRows(references.anteriores, 'anteriores'), following: referenceRows(references.posteriores, 'posteriores') };
+        const subjects = asArray(row.materias, 'materias', true)
+          .map((item) => label(object(item, 'materia').materia))
+          .filter((item) => item !== null);
+        return { id, subjects: records(subjects, (item) => item.code ?? item.label ?? ''), previous: referenceRows(references.anteriores, 'anteriores'), following: referenceRows(references.posteriores, 'posteriores') };
       });
     },
     async index(id: string) {

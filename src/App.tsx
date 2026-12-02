@@ -19,7 +19,7 @@ function renderPage(route: Route, catalog: Catalog) {
     case 'catalog':
       return <CatalogPage changes={catalog.release.changes} />;
     case 'methodology':
-      return <MethodologyPage manifest={catalog.manifest} />;
+      return <MethodologyPage catalog={catalog} />;
     case 'detail': {
       const record = catalog.release.changes.find(({ id }) => id === route.id);
       if (record) return <DetailPage change={record} evidence={catalog.release.evidence} />;

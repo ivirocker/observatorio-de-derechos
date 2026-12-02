@@ -12,6 +12,7 @@
 | SRC-020 | [Encargo de arquitectura y base local](../prompts/005-arquitectura-y-base-local.md) | 2026-12-01 | Implementación y comprobación de F3. |
 | SRC-022 | [Encargo del modelo de datos completo](../prompts/006-modelo-de-datos.md) | 2026-12-01 | Esquemas, trazabilidad, publicación y pruebas de F4. |
 | SRC-025 | [Encargo de conectores oficiales](../prompts/007-conectores-oficiales.md) | 2026-12-01 | Consulta, trazabilidad y alternativas verificables. |
+| SRC-030 | [Encargo de reconstrucción histórica](../prompts/008-reconstruccion-historica.md) y [reanudación de la fase](../prompts/009-reanudacion-historico.md) | 2026-12-02 | Alcance, reanudación y aceptación del trabajo histórico. |
 
 ## Fuentes jurídicas primarias
 
@@ -31,6 +32,8 @@
 | SRC-027 | [Datos abiertos de votaciones del Congreso](https://www.congreso.es/es/opendata/votaciones), [intervenciones](https://www.congreso.es/es/opendata/intervenciones) y [acceso a actividad parlamentaria](https://www.congreso.es/es/transparencia/actividad-parlamentaria) | 2026-12-01 | Descargas ofrecidas por la Cámara y vías de consulta por actividad. |
 | SRC-028 | [XML de la reforma](https://www.boe.es/diario_boe/xml.php?id=BOE-A-2024-3099) y [bloque consolidado del artículo 49](https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1978-31229/texto/bloque/a49) | 2026-12-01 | Prueba del enlace del sumario, las fechas y las redacciones oficiales. |
 | SRC-029 | [Iniciativas en datos abiertos](https://www.congreso.es/es/opendata/iniciativas), [descarga de proyectos de ley del 1 de diciembre](https://www.congreso.es/webpublica/opendata/iniciativas/ProyectosDeLey__20261201050025.json) y [votación 1 de la sesión 152](https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion152/20251209/Votacion001/VOT_20251209205650.json) | 2026-12-01 | Pruebas en vivo del expediente, la tramitación, el asunto de la votación y los resultados agregados. |
+| SRC-031 | [Ley Orgánica 2/2020](https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345), [redacción de 2015](https://www.boe.es/buscar/doc.php?id=BOE-A-2015-3439) e [histórico del artículo 156](https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1995-25444/texto/bloque/a156) | 2026-12-02 | Original y comparación de redacciones del caso histórico. |
+| SRC-032 | [Expediente 124/000001 del Congreso](https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=124%2F000001&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal), [voto 16 de la sesión 50](https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105252.json) y [aprobación definitiva en el Senado](https://www.senado.es/legis14/publicaciones/pdf/senado/ds/DS_P_14_33.PDF#page=112) | 2026-12-02 | Vínculo entre norma, expediente, votación del Congreso y aprobación definitiva. |
 
 ## Infraestructura y calidad
 

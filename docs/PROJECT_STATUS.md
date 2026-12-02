@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado el 2026-12-01.**
+**Actualizado el 2026-12-02.**
 
 | Fase | Estado | Evidencia |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | F1 | Pendiente de autorización | [KI-001](KNOWN_ISSUES.md). |
 | F2 | Completada localmente | [Encargo 004](../prompts/004-definicion-observatorio-de-derechos.md) archivado. Requisitos, contrato de datos y automatización enlazados con sus fases de aceptación. Verificación de trazabilidad y del validador de memoria en Windows con PowerShell. |
 | F3 | Completada localmente | React, TypeScript estricto y Vite. Catálogo y ficha del artículo 49 con corte JSON y fuentes oficiales. Lint, tipos, compilación local y de Pages, 7 pruebas de Vitest y 3 recorridos Playwright verificados en Windows con PowerShell. |
-| F4 | En curso | Modelo v2, corte piloto y [conectores del BOE y Congreso](SOURCES.md#conectores-y-alternativas) comprobados en Windows. Quedan la recuperación histórica y las comprobaciones de cobertura de [KI-002](KNOWN_ISSUES.md). |
+| F4 | En curso | Modelo v2, conectores y [reconstrucción incremental](HISTORICAL_BACKFILL.md) comprobados. El [corte histórico](../public/data/releases/2026-12-02.1/manifest.json) incorpora una ficha verificada de 2020 e indicadores públicos. Quedan la ampliación y la revisión por fuente y categoría de [KI-002](KNOWN_ISSUES.md). |
 | F5 | Planificada | Flujos del producto y validación funcional. |
 | F6 | Planificada | Actualización y artefacto verificables localmente. |
 | F7 | Pendiente de implementación y autorización | Publicación, cuota, permisos y canal real según [problemas abiertos](KNOWN_ISSUES.md). |
@@ -19,3 +19,7 @@ La F0 incluye también el [catálogo de skills](SKILLS.md). Quedaron instaladas 
 La F3 usó el corte piloto `2026-12-01.1`. Se verificó el sumario real del 17 de febrero de 2024 y su referencia BOE-A-2024-3099. El corte `2026-12-01.2` conserva la ficha con el [contrato v2](DATA_SPEC.md). La comprobación de lint, tipos, datos, Vitest y Playwright se reproduce con los [comandos del README](../README.md). El [relevo](SESSION_HANDOFF.md) marca el próximo alcance.
 
 Las comprobaciones en vivo abarcaron el BOE original y consolidado, las descargas de iniciativas y votos del Congreso y el acta de la reforma del artículo 49. El flujo alternativo coteja las huellas de PDF antes de la revisión editorial. En Windows pasaron 36 pruebas de Vitest y 4 recorridos Playwright, con lint, tipos, validación de datos y compilación para Pages.
+
+Al retomar F4 se recuperaron los puntos de control existentes y se completó el corte `2026-12-02.1`. Se verificaron la deduplicación, el reintento de un sumario fallido, la reconstrucción del artículo 156, el enlace entre expediente y votación, la validación de la edición y la vista de cobertura. El [historial del corte](../public/data/releases/2026-12-02.1/history.json) registra 41 sumarios recuperados de 2.528 días y 2.767 referencias BOE-A disponibles para cribado. Siguen pendientes la revisión jurídica y la cobertura completa por materia, fecha y fuente.
+
+Pasaron 42 pruebas de Vitest y cinco recorridos de Playwright en Windows, además de lint, TypeScript estricto, validación del catálogo, compilación para Pages y comprobación de la memoria.

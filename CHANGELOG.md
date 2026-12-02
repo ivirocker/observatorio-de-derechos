@@ -10,3 +10,7 @@
 - Se entrega la base local React y una ficha verificable del artículo 49, con validación compartida y preparación estática para Pages.
 - Se incorpora el [modelo JSON v2](docs/DATA_SPEC.md) con esquemas cerrados, historial de cortes y validación de publicación. La ficha piloto conserva su identificador.
 - Se incorporan los [conectores oficiales](docs/SOURCES.md#conectores-y-alternativas) del BOE y el Congreso. Se contrastan textos, expedientes y votos con fuentes en vivo y se documenta la adquisición alternativa mediante actas.
+
+## 2026-12-02
+
+- Se incorpora la [reconstrucción histórica incremental](docs/HISTORICAL_BACKFILL.md) y se publica en el corte estático local la ficha de 2020 sobre el artículo 156 del Código Penal junto con los indicadores de cobertura y huecos.

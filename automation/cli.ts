@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { workersAiStatus } from './ai/workers-ai.ts';
+import { historyCommand } from './history/commands.ts';
 import { createBoeConnector } from './sources/boe.ts';
 import { createCongressConnector } from './sources/congress.ts';
 import { createSourceClient } from './sources/http.ts';
@@ -57,9 +58,10 @@ async function congress(args: string[]) {
 
 async function main() {
   const [command, ...args] = process.argv.slice(2);
+  if (command === 'history') return write(await historyCommand(args));
   if (command === 'boe') return write(await boe(args));
   if (command === 'congress') return write(await congress(args));
-  if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check, boe o congress.');
+  if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check, boe, congress o history.');
 
   const { manifest, shards } = await validatePublicData();
   const count = shards.reduce((sum, shard) => sum + shard.changes.length, 0);

@@ -62,3 +62,17 @@ test('un corte editorial no se muestra como publicado', async ({ page }) => {
   await expect(page.getByRole('alert')).toBeVisible();
   await expect(page.getByText('Hechos verificados documentalmente')).toHaveCount(0);
 });
+
+test('muestra la cobertura parcial y permite abrir la ficha histórica de 2020', async ({ page }) => {
+  await page.goto('./#/metodologia');
+  await expect(page.getByRole('heading', { name: 'Cobertura histórica' })).toBeVisible();
+  await expect(page.getByText(/^Sumarios recuperados:/)).toContainText('días sin consulta');
+  await page.getByText('Ver periodos, categorías y fuentes').click();
+  await expect(page.getByText(/Se comprobó la votación de conjunto del expediente 124/)).toBeVisible();
+  await expect(page.getByText(/días aún sin consulta registrada/).first()).toBeVisible();
+  await page.getByRole('link', { name: 'Ver fichas y fuentes' }).click();
+  await page.getByRole('searchbox').fill('BOE-A-2020-16345');
+  await page.getByRole('link', { name: 'Supresión de la excepción penal para la esterilización no consentida' }).click();
+  await expect(page.getByRole('heading', { name: 'Antes y después' })).toBeVisible();
+  await expect(page.getByText('348', { exact: true }).first()).toBeVisible();
+});

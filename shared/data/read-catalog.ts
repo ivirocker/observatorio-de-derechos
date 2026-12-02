@@ -142,7 +142,18 @@ export function projectDataset(dataset: Dataset): Catalog {
     }
   }
 
-  return { manifest, release: { schemaVersion: 2, dataVersion: manifest.dataVersion, changes, evidence: publicEvidence } };
+  const coverageNames = { boe: 'BOE', congress: 'Congreso', senate: 'Senado', eu: 'Unión Europea' };
+  const displayEvidence = indexById(publicEvidence, 'fuentes públicas');
+  const coverage: Catalog['coverage'] = dataset.history.coverage.map((indicator) => {
+    const proofId = indicator.verification.evidenceIds[0];
+    return {
+      id: indicator.id, institution: coverageNames[indicator.institution],
+      category: indicator.categoryId ? get(categories, indicator.categoryId).name : null,
+      periodStart: indicator.periodStart, periodEnd: indicator.periodEnd, status: indicator.status, note: indicator.note,
+      includedCount: indicator.includedChangeIds.length, source: proofId ? get(displayEvidence, proofId) : null,
+    };
+  });
+  return { manifest, coverage, release: { schemaVersion: 2, dataVersion: manifest.dataVersion, changes, evidence: publicEvidence } };
 }
 
 export async function readCatalog(read: ReadJson): Promise<Catalog> {

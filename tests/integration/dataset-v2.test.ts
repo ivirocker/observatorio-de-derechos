@@ -7,9 +7,11 @@ import { validatePublicData, verifyTransition } from '../../automation/validatio
 import { projectDataset, readCatalog } from '../../shared/data/read-catalog.ts';
 import type { Dataset, Verification } from '../../shared/model/dataset.ts';
 import { archiveManifestPath, compareVersions } from '../../shared/model/dataset.ts';
-import { parseDataset, parseDatasetManifest } from '../../shared/validation/dataset.ts';
+import { parseDataset, parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
 
-const baseline = await validatePublicData();
+const read = async (path: string): Promise<unknown> =>
+  JSON.parse(await readFile(new URL('../../public/data/' + path, import.meta.url), 'utf8'));
+const baseline = await readDataset(parseDatasetManifest(await read(archiveManifestPath('2026-12-01.2'))), read);
 
 function fixture(): Dataset {
   return structuredClone(baseline);
@@ -57,18 +59,18 @@ function nextCut(): Dataset {
 
 describe('esquemas y corte público', () => {
   it('mantiene el ID de la ficha y las fechas y fuentes de ambos formatos', async () => {
-    const read = async (path: string): Promise<unknown> =>
-      JSON.parse(await readFile(new URL('../../public/data/' + path, import.meta.url), 'utf8'));
     const current = await readCatalog(read);
     const old = await readCatalog((path) => read(path === 'manifest.json' ? archiveManifestPath('2026-12-01.1') : path));
     expect(current.release.schemaVersion).toBe(2);
     expect(old.release.schemaVersion).toBe(1);
-    expect(first(current.release.changes)).toMatchObject({
-      id: first(old.release.changes).id,
+    const original = first(old.release.changes);
+    const retained = current.release.changes.find(({ id }) => id === original.id);
+    expect(retained).toMatchObject({
+      id: original.id,
       legalReference: 'BOE-A-2024-3099', approvedOn: '2024-01-25',
       publishedOn: '2024-02-17', effectiveOn: '2024-02-17', repealedOn: null,
     });
-    expect(first(first(current.release.changes).votes)).toMatchObject({ for: 312, against: 32, abstentions: null });
+    expect(retained?.votes[0]).toMatchObject({ for: 312, against: 32, abstentions: null });
     expect(first(baseline.history.coverage)).toMatchObject({ status: 'partial', expectedCount: null });
   });
 
@@ -78,6 +80,25 @@ describe('esquemas y corte público', () => {
     pilot(dataset).summary = null;
     expect(() => validate(dataset, 'editorial')).not.toThrow();
     expect(() => validate(dataset)).toThrow('cambio sin verificar');
+  });
+
+  it('incluye un hito el primer día de 2020 y bloquea un cambio con todos los hitos anteriores', () => {
+    const dataset = fixture();
+    const change = pilot(dataset);
+    const original = first(dataset.tables.laws.filter(({ id }) => id === change.lawId));
+    const synthetic = (date: string) => ({ state: 'known' as const, date, evidenceIds: ['boe-reforma'] });
+    dataset.manifest.changeYears = [2020];
+    first(dataset.shards).year = 2020;
+    change.year = 2020;
+    change.voteIds = [];
+    change.milestones = {
+      ...original.milestones, approval: synthetic('2019-12-30'), publication: synthetic('2019-12-31'),
+      entryIntoForce: synthetic('2020-01-01'),
+    };
+    dataset.history.coverage = [];
+    expect(() => validate(dataset)).not.toThrow();
+    change.milestones.entryIntoForce = synthetic('2019-12-31');
+    expect(() => validate(dataset)).toThrow('hito dentro del ámbito');
   });
 
   it('bloquea un cambio verificado si falta la comparación o una fecha principal', () => {
