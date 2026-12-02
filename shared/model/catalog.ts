@@ -27,6 +27,7 @@ export interface Effect extends Statement {
 
 export interface Vote {
   chamber: string;
+  stage?: 'final' | 'partial' | 'procedural' | 'ratification';
   date: string;
   total: number;
   for: number;

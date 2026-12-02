@@ -73,13 +73,14 @@ const milestones = objectOf({
 });
 const chamber = oneOf('congress', 'senate');
 
-export const institutions = ['boe', 'congress', 'senate', 'eu'] as const;
+export const institutions = ['boe', 'congress', 'senate', 'eu', 'regional'] as const;
 const institution = oneOf(...institutions);
 const officialHosts: Record<Infer<typeof institution>, readonly string[]> = {
   boe: ['boe.es', 'www.boe.es'],
   congress: ['congreso.es', 'www.congreso.es', 'constitucion.congreso.es'],
   senate: ['senado.es', 'www.senado.es'],
   eu: ['eur-lex.europa.eu'],
+  regional: ['www.euskadi.eus', 'www.irekia.euskadi.eus'],
 };
 
 const evidenceFields = objectOf({
@@ -125,7 +126,7 @@ const tallies = objectOf({
 const voteBreakdown = objectOf({ groupId: identifier, tallies, evidenceIds: evidenceRequired });
 export const voteSchema = objectOf({
   ...origin, chamber, legislature: identifier, sessionKey: identifier, itemKey: identifier,
-  heldOn: date, stage: oneOf('final', 'partial', 'procedural'), outcome: oneOf('approved', 'rejected', 'other', 'unknown'),
+  heldOn: date, stage: oneOf('final', 'partial', 'procedural', 'ratification'), outcome: oneOf('approved', 'rejected', 'other', 'unknown'),
   subject: text, tallies, breakdowns: arrayOf(voteBreakdown),
 });
 

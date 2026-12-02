@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-02.2",
+  "year": 2020,
+  "changes": [
+    {
+      "id": "esterilizacion-no-consentida-2020",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345",
+          "boe-boe-a-2015-3439",
+          "codigo-penal-a156-consolidado",
+          "congreso-cp-2020-votacion",
+          "congreso-cp-2020-expediente",
+          "senado-cp-2020-aprobacion"
+        ]
+      },
+      "changeKey": "supresion-excepcion-articulo-156",
+      "lawId": "es-boe-a-2020-16345",
+      "year": 2020,
+      "title": "Supresión de la excepción penal para la esterilización no consentida",
+      "summary": {
+        "text": "La Ley Orgánica 2/2020 suprimió el segundo párrafo del artículo 156 del Código Penal y dejó sin efecto los procedimientos previstos en esa excepción que estuvieran en trámite o se hubieran tramitado sin ejecutarse.",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345"
+        ]
+      },
+      "categoryId": "igualdad-y-no-discriminacion",
+      "collectiveIds": [
+        "personas-con-discapacidad"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "codigo-penal-articulo-156",
+          "beforeVersionId": "articulo-156-codigo-penal-2015",
+          "afterVersionId": "articulo-156-codigo-penal-2020"
+        }
+      ],
+      "voteIds": [
+        "congreso-xiv-s50-v16"
+      ],
+      "before": {
+        "text": "En supuestos excepcionales, el artículo 156 eximía de responsabilidad penal la esterilización acordada judicialmente de una persona que de forma permanente no podía prestar consentimiento.",
+        "evidenceIds": [
+          "boe-boe-a-2015-3439",
+          "codigo-penal-a156-consolidado"
+        ]
+      },
+      "after": {
+        "text": "Desde el 18 de diciembre de 2020, esa excepción ya no figura en el artículo 156. También se derogó el procedimiento específico de autorización judicial introducido en 2015.",
+        "evidenceIds": [
+          "boe-boe-a-2020-16345",
+          "codigo-penal-a156-consolidado"
+        ]
+      }
+    },
+    {
+      "id": "creacion-ingreso-minimo-vital-2020",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-imv-2020-original",
+          "boe-imv-2021-sustitucion"
+        ]
+      },
+      "changeKey": "articulo-2",
+      "lawId": "es-boe-a-2020-5493",
+      "year": 2020,
+      "title": "Creación del ingreso mínimo vital",
+      "summary": {
+        "text": "El decreto-ley incorporó el ingreso mínimo vital como prestación no contributiva de la Seguridad Social.",
+        "evidenceIds": [
+          "boe-imv-2020-original"
+        ]
+      },
+      "categoryId": "proteccion-social",
+      "collectiveIds": [
+        "hogares-vulnerabilidad-economica"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "creacion-ingreso-minimo-vital-2020-articulo",
+          "beforeVersionId": null,
+          "afterVersionId": "creacion-ingreso-minimo-vital-2020-despues"
+        }
+      ],
+      "voteIds": [
+        "congreso-xiv-imv-convalidacion-2020"
+      ],
+      "before": {
+        "text": "Antes de esta norma existían rentas mínimas autonómicas y otras ayudas. El preámbulo identifica diferencias de cobertura entre los regímenes territoriales.",
+        "evidenceIds": [
+          "boe-imv-2020-original"
+        ]
+      },
+      "after": {
+        "text": "El decreto-ley reconoció una prestación estatal para personas y unidades de convivencia que cumplieran los requisitos de vulnerabilidad. La Ley 19/2021 sustituyó este régimen desde el 1 de enero de 2022.",
+        "evidenceIds": [
+          "boe-imv-2020-original",
+          "boe-imv-2021-sustitucion"
+        ]
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "id": "analisis-esterilizacion-no-consentida-2020",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-boe-a-2015-3439",
+          "boe-boe-a-2020-16345",
+          "codigo-penal-a156-consolidado"
+        ]
+      },
+      "changeId": "esterilizacion-no-consentida-2020",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La reforma amplía la protección penal frente a la esterilización no consentida al eliminar esta excepción específica.",
+        "evidenceIds": [
+          "boe-boe-a-2015-3439",
+          "boe-boe-a-2020-16345"
+        ]
+      },
+      "reasoning": "La redacción de 2015 eximía de responsabilidad penal una esterilización autorizada judicialmente en supuestos excepcionales. El artículo único suprime la excepción y la disposición final segunda elimina la vía de autorización.",
+      "impacts": [
+        {
+          "id": "impacto-proteccion-esterilizacion-2020",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-boe-a-2015-3439",
+              "boe-boe-a-2020-16345"
+            ]
+          },
+          "collectiveIds": [
+            "personas-con-discapacidad"
+          ],
+          "direction": "expansion",
+          "statement": {
+            "text": "La autorización judicial prevista hasta entonces deja de operar como excepción penal para este colectivo.",
+            "evidenceIds": [
+              "boe-boe-a-2015-3439",
+              "boe-boe-a-2020-16345"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "creacion-ingreso-minimo-vital-2020-analisis",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-02",
+        "reason": "Queda por cuantificar el efecto neto sobre colectivos con prestaciones previas.",
+        "evidenceIds": [
+          "boe-imv-2020-original"
+        ]
+      },
+      "changeId": "creacion-ingreso-minimo-vital-2020",
+      "assessedOn": "2026-12-02",
+      "conclusion": null,
+      "reasoning": null,
+      "impacts": [
+        {
+          "id": "creacion-ingreso-minimo-vital-2020-efecto",
+          "verification": {
+            "status": "pending",
+            "reviewedOn": "2026-12-02",
+            "reason": "Queda por cuantificar el efecto neto sobre colectivos con prestaciones previas.",
+            "evidenceIds": [
+              "boe-imv-2020-original"
+            ]
+          },
+          "collectiveIds": [
+            "hogares-vulnerabilidad-economica"
+          ],
+          "direction": "undetermined",
+          "statement": null
+        }
+      ]
+    }
+  ]
+}

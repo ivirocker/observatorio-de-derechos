@@ -66,13 +66,28 @@ test('un corte editorial no se muestra como publicado', async ({ page }) => {
 test('muestra la cobertura parcial y permite abrir la ficha histórica de 2020', async ({ page }) => {
   await page.goto('./#/metodologia');
   await expect(page.getByRole('heading', { name: 'Cobertura histórica' })).toBeVisible();
-  await expect(page.getByText(/^Sumarios recuperados:/)).toContainText('días sin consulta');
+  await expect(page.getByText(/^Sumarios recuperados:/)).toContainText('0 días sin consulta');
   await page.getByText('Ver periodos, categorías y fuentes').click();
   await expect(page.getByText(/Se comprobó la votación de conjunto del expediente 124/)).toBeVisible();
-  await expect(page.getByText(/días aún sin consulta registrada/).first()).toBeVisible();
+  await expect(page.getByText(/días sin diario según el calendario oficial/).last()).toBeVisible();
   await page.getByRole('link', { name: 'Ver fichas y fuentes' }).click();
   await page.getByRole('searchbox').fill('BOE-A-2020-16345');
   await page.getByRole('link', { name: 'Supresión de la excepción penal para la esterilización no consentida' }).click();
   await expect(page.getByRole('heading', { name: 'Antes y después' })).toBeVisible();
   await expect(page.getByText('348', { exact: true }).first()).toBeVisible();
+});
+
+test('distingue la convalidación parlamentaria de la publicación de la norma', async ({ page }) => {
+  await page.goto('./#/cambios/creacion-ingreso-minimo-vital-2020');
+  await expect(page.getByRole('heading', { name: 'Creación del ingreso mínimo vital' })).toBeVisible();
+  await expect(page.getByText('Convalidación del real decreto-ley')).toBeVisible();
+  await expect(page.getByText('297', { exact: true })).toBeVisible();
+});
+
+test('muestra la publicación originaria autonómica y la evidencia parlamentaria pendiente', async ({ page }) => {
+  await page.goto('./#/cambios/edad-acceso-rgi-euskadi-2022');
+  await expect(page.getByRole('heading', { name: 'Descenso del umbral general de edad para acceder a la renta de garantía de ingresos vasca' })).toBeVisible();
+  await expect(page.getByText('País Vasco', { exact: true })).toBeVisible();
+  await expect(page.locator('time[datetime="2022-12-29"]').first()).toBeVisible();
+  await expect(page.getByText('Sin votación documentada en este corte.')).toBeVisible();
 });

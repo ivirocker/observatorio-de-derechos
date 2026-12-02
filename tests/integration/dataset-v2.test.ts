@@ -131,6 +131,22 @@ describe('esquemas y corte público', () => {
     expect(() => validate(wrongYear)).toThrow('piezas no corresponden');
   });
 
+  it('admite convalidaciones del Congreso posteriores a publicar un real decreto-ley', () => {
+    const dataset = fixture();
+    const change = pilot(dataset);
+    const law = first(dataset.tables.laws.filter(({ id }) => id === change.lawId));
+    const vote = first(dataset.tables.votes.filter(({ chamber }) => chamber === 'congress'));
+    const record = first(dataset.tables.evidence.filter(({ id }) => id === vote.verification.evidenceIds[0]));
+    vote.heldOn = '2024-02-20';
+    record.documentDate = vote.heldOn;
+    vote.stage = 'ratification';
+    expect(() => validate(dataset)).toThrow('la convalidación corresponde al Congreso y a un real decreto-ley');
+    law.rank = 'Real Decreto-ley';
+    expect(() => validate(dataset)).not.toThrow();
+    vote.stage = 'final';
+    expect(() => validate(dataset)).toThrow('intervalo cronológico incoherente');
+  });
+
   it('deduplica normas y cambios por identidad, aunque sus IDs sean distintos', () => {
     const dataset = fixture();
     const law = first(dataset.tables.laws);

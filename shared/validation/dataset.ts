@@ -354,7 +354,12 @@ function validateChanges(dataset: Dataset, tables: ReturnType<typeof validateTab
       for (const voteId of change.voteIds) {
         const vote = mustFind(tables.votes, voteId, id);
         if (verified) requireVerified(vote.verification, id);
-        chronology(vote.heldOn, published, id + '.voteIds');
+        if (vote.stage === 'ratification') {
+          if (vote.chamber !== 'congress' || !/^real decreto[- ]ley$/i.test(norm.rank)) {
+            invalid(id, 'la convalidación corresponde al Congreso y a un real decreto-ley.');
+          }
+          chronology(published, vote.heldOn, id + '.voteIds');
+        } else chronology(vote.heldOn, published, id + '.voteIds');
       }
       distinct(change.affected, (item) => key(item.articleId, item.beforeVersionId ?? '', item.afterVersionId ?? ''), id + '.affected');
       for (const entry of change.affected) {

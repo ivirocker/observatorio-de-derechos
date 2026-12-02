@@ -12,7 +12,9 @@ const institutions: Record<OfficialEvidence['institution'], string> = {
   congress: 'Congreso de los Diputados',
   senate: 'Senado de España',
   eu: 'Unión Europea',
+  regional: 'Institución autonómica',
 };
+const jurisdictions: Record<string, string> = { es: 'España', 'es-pv': 'País Vasco' };
 const validityLabels: Record<LegalNorm['status'], string> = {
   'in-force': 'Vigente en la fecha de revisión',
   'partly-in-force': 'Vigencia parcial',
@@ -90,7 +92,7 @@ export function projectDataset(dataset: Dataset): Catalog {
           throw new Error('Votación sin acta o recuento verificado.');
         }
         return {
-          chamber: institutions[vote.chamber],
+          chamber: institutions[vote.chamber], stage: vote.stage,
           date: vote.heldOn,
           total: vote.tallies.cast,
           for: vote.tallies.for,
@@ -124,7 +126,7 @@ export function projectDataset(dataset: Dataset): Catalog {
         collectives: change.collectiveIds.map((id) => get(collectives, id).name),
         legalReference: law.officialRef,
         affectedArticles: [...new Set(change.affected.map(({ articleId }) => get(articles, articleId).label))],
-        jurisdiction: law.jurisdiction === 'es' ? 'España' : law.jurisdiction,
+        jurisdiction: jurisdictions[law.jurisdiction] ?? law.jurisdiction,
         responsibleInstitution: law.authority,
         approvedOn: known(dates.approval), publishedOn: known(dates.publication),
         effectiveOn, repealedOn, reviewedOn,
@@ -142,7 +144,7 @@ export function projectDataset(dataset: Dataset): Catalog {
     }
   }
 
-  const coverageNames = { boe: 'BOE', congress: 'Congreso', senate: 'Senado', eu: 'Unión Europea' };
+  const coverageNames = { boe: 'BOE', congress: 'Congreso', senate: 'Senado', eu: 'Unión Europea', regional: 'Fuente autonómica' };
   const displayEvidence = indexById(publicEvidence, 'fuentes públicas');
   const coverage: Catalog['coverage'] = dataset.history.coverage.map((indicator) => {
     const proofId = indicator.verification.evidenceIds[0];

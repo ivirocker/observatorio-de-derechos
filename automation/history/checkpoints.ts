@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { readBoeCalendar, yearsIn, type BoeCalendar } from './calendar.ts';
+import type { HistoryPeriod } from './period.ts';
 import type { BoeSummaryEntry } from '../legislation/boe-summary.ts';
 import { publicSourceUrl, type SourceReference } from '../sources/http.ts';
 import { count, date, object, text } from '../../shared/validation/fields.ts';
@@ -69,6 +71,16 @@ function parseCheckpoint(value: unknown, day: string, success: boolean): DayChec
 export function checkpoints(directory: string) {
   const folder = join(directory, 'boe');
   return {
+    async calendarIndex(period: HistoryPeriod) {
+      const byDay = new Map<string, BoeCalendar>();
+      for (const year of yearsIn(period)) {
+        const calendar = await readBoeCalendar(directory, year);
+        for (const day of calendar?.noEdition ?? []) {
+          if (calendar && day >= period.from && day <= period.to) byDay.set(day, calendar);
+        }
+      }
+      return byDay;
+    },
     async index() {
       const files = await readdir(folder).catch((error: NodeJS.ErrnoException) => {
         if (error.code === 'ENOENT') return [];

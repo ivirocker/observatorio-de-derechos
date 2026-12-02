@@ -119,3 +119,15 @@
 **Justificación.** La granularidad diaria hace reanudable el proceso y permite distinguir consultas exitosas de huecos. El cribado determinista permite revisar primero las disposiciones más relevantes con menos solicitudes y deja trazabilidad de las reglas.
 
 **Consecuencia.** El conjunto de días consultados está medido. El denominador de cambios de derechos queda abierto y las fichas nuevas pasan por validación editorial y de publicación.
+
+## ADR-011 · Calendario del BOE y alcance de la cobertura
+
+**Aceptada el 2026-12-02.**
+
+**Contexto.** Una respuesta HTTP 404 puede corresponder tanto a una fecha sin diario como a un recurso inaccesible. Los sumarios tampoco constituyen un censo de cambios de derechos.
+
+**Decisión.** Verificar las fechas sin diario con las marcas expresas del calendario oficial y conservar el inventario diario por separado. Publicar indicadores anuales y por materia. Distinguir la convalidación del Congreso en la tramitación de un real decreto-ley y el diario originario en un caso autonómico.
+
+**Justificación.** Los calendarios evitan solicitudes repetidas y reconocen ediciones extraordinarias. Un expediente o un sumario solo acredita lo que ofrece. La reconstrucción jurídica sigue requiriendo documentos que respalden cada comparación, fase y resultado.
+
+**Consecuencia.** La página de metodología expone la adquisición del BOE y los límites de la revisión jurídica, parlamentaria y territorial. El [procedimiento](HISTORICAL_BACKFILL.md) explica cómo reproducir cada verificación.

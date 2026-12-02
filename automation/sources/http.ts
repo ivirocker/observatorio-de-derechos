@@ -52,7 +52,7 @@ interface ClientSettings {
 
 const retryableStatus = new Set([408, 429, 500, 502, 503, 504]);
 const maxRetryDelayMs = 15_000;
-const officialHosts = new Set(['www.boe.es', 'boe.es', 'www.congreso.es', 'congreso.es']);
+const officialHosts = new Set(['www.boe.es', 'boe.es', 'www.congreso.es', 'congreso.es', 'www.senado.es', 'senado.es']);
 const defaultWait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const digest = (body: Uint8Array | string) => createHash('sha256').update(body).digest('hex');
 
@@ -64,7 +64,7 @@ export function publicSourceUrl(value: string): URL {
     throw new SourceError('format', 'La referencia de la fuente no contiene una URL válida.');
   }
   if (url.protocol !== 'https:' || !officialHosts.has(url.hostname) || url.username || url.password || url.port) {
-    throw new SourceError('format', 'Se requiere una URL HTTPS oficial del BOE o del Congreso.');
+    throw new SourceError('format', 'Se requiere una URL HTTPS oficial del BOE, el Congreso o el Senado.');
   }
   return url;
 }

@@ -50,6 +50,13 @@ export async function inspectChange(
   return { status: 'editorial-review-pending', selected, original, disclosures, baseAnalysis, comparison, pending };
 }
 
+function possibleRatification(vote: Awaited<ReturnType<Congress['vote']>>['data'], rank: string | null): boolean {
+  const voteGroup = normalize(vote.heading ?? '');
+  const item = normalize([vote.subject, ...vote.subgroup].filter(Boolean).join(' '));
+  return normalize(rank ?? '') === 'real decreto ley' &&
+    /\bconvalidacion\b/.test(voteGroup) && !item.includes('tramitacion como proyecto de ley');
+}
+
 export async function inspectParliament(
   boe: Pick<Boe, 'original'>, congress: Pick<Congress, 'initiatives' | 'vote'>,
   input: { day: string; law: string; initiativesUrl: string; dossier: string; voteUrl: string; voteFile?: string },
@@ -59,7 +66,8 @@ export async function inspectParliament(
   const initiative = initiatives.data.find(({ dossier }) => dossier === input.dossier);
   if (!initiative) throw new Error('El expediente no figura en la exportación oficial seleccionada.');
   const vote = await congress.vote(input.voteUrl, input.voteFile);
-  if (vote.data.legislature !== initiative.legislature || vote.data.date > input.day ||
+  if (vote.data.legislature !== initiative.legislature ||
+      (vote.data.date > input.day && !possibleRatification(vote.data, law.data.metadata.rank?.label ?? null)) ||
       (initiative.filedOn && vote.data.date < initiative.filedOn)) {
     throw new Error('La legislatura o la cronología de la votación resulta incompatible con ese expediente.');
   }
@@ -105,7 +113,9 @@ export async function inspectHistoricalParliament(
     }
   });
   const vote = await congress.vote(input.voteUrl, input.voteFile);
-  if (vote.data.date > input.day) throw new Error('La votación es posterior a la publicación oficial.');
+  if (vote.data.date > input.day && !possibleRatification(vote.data, law.data.metadata.rank?.label ?? null)) {
+    throw new Error('La votación es posterior a la publicación y su fase no corresponde a una convalidación.');
+  }
   return {
     status: 'editorial-review-pending',
     law: { id: input.law, title: law.data.metadata.title, source: law.source },

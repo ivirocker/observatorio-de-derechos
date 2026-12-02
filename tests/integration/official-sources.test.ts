@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import { inspectHistoricalParliament } from '../../automation/history/evidence.ts';
 import { createBoeConnector } from '../../automation/sources/boe.ts';
+import { createSenateConnector } from '../../automation/sources/senate.ts';
 import { createCongressConnector, parseCongressActivity } from '../../automation/sources/congress.ts';
 import { createSourceClient, referenceFor } from '../../automation/sources/http.ts';
 
@@ -298,4 +299,40 @@ it('relaciona una publicación y una votación histórica con el expediente ofic
     vote: { data: { totals: { yes: 312 } } },
   });
   await expect(inspectHistoricalParliament(boe, congress, client, { ...base, dossier: '123/000001' })).rejects.toThrow('expediente indicado');
+});
+
+it('conserva los enlaces oficiales del Senado por expediente y comprueba su identidad', async () => {
+  const request = vi.fn<typeof fetch>().mockImplementation(async () => xml(
+    '<iniciativaVotaciones><tipoExpediente>622</tipoExpediente><numeroExpediente>000002</numeroExpediente>' +
+    '<titulo>Proposición de ley orgánica</titulo><urlPagina>/web/actividadparlamentaria/iniciativas</urlPagina>' +
+    '<votaciones><votacion><tituloVotacion>Votación final</tituloVotacion>' +
+    '<urlVotacion><![CDATA[/web/votacion?legis=14&id1=21&id2=198]]></urlVotacion><fichGenVotacion>' +
+    '<fichUrlVotacion>https://www.senado.es/legis14/votaciones/ses_21_198.xml</fichUrlVotacion>' +
+    '</fichGenVotacion></votacion></votaciones></iniciativaVotaciones>',
+  ));
+  const { client } = timedClient(request);
+  const senate = createSenateConnector(client);
+  const address = 'https://www.senado.es/web/ficopendataservlet?legis=14&numEx=000002&tipoEx=622&tipoFich=12';
+  await expect(senate.votesForDossier(address)).resolves.toMatchObject({
+    source: { url: address },
+    data: { dossier: '622/000002', legislature: '14', status: 'awaiting-record-review',
+      votes: [{ title: 'Votación final', url: 'https://www.senado.es/web/votacion?legis=14&id1=21&id2=198',
+        files: ['https://www.senado.es/legis14/votaciones/ses_21_198.xml'] }] },
+  });
+  const unrelated = address.replace('numEx=000002', 'numEx=000089');
+  await expect(senate.votesForDossier(unrelated)).rejects.toThrow('no corresponde a la iniciativa');
+});
+
+it('cuenta los expedientes distintos con índice XML de la legislatura solicitada', async () => {
+  const index = '/web/ficopendataservlet?legis=14&amp;numEx=000002&amp;tipoEx=622&amp;tipoFich=12';
+  const page = [index, index, index.replace('legis=14', 'legis=15'), index.replace('tipoFich=12', 'tipoFich=7')]
+    .map((href) => '<a href="' + href + '">XML</a>').join('');
+  const request = vi.fn<typeof fetch>().mockImplementation(async () =>
+    new Response(page, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  const { client } = timedClient(request);
+  const senate = createSenateConnector(client);
+  await expect(senate.catalog('14')).resolves.toMatchObject({
+    data: { legislature: '14', dossiers: [{ dossier: '622/000002', url: 'https://www.senado.es' + index.replaceAll('&amp;', '&') }] },
+  });
+  await expect(senate.catalog('9')).rejects.toThrow('no ofrece índices XML');
 });

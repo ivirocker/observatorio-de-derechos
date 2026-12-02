@@ -64,7 +64,7 @@ export function prepareHistoryRelease(previous: Dataset, editorial: unknown, rep
     [key, merge(unchanged[key], key in patch ? list(patch[key], key) : [])])]);
   const preliminary = boeCoverage(report, updateId, reviewedOn, []);
   const acquiredIds = new Set(preliminary.evidence.map(({ id }) => id));
-  if (previous.tables.evidence.some(({ id }) => id.startsWith('boe-adquisicion-') && !acquiredIds.has(id))) {
+  if (previous.tables.evidence.some(({ id }) => (id.startsWith('boe-adquisicion-') || id.startsWith('boe-calendario-')) && !acquiredIds.has(id))) {
     throw new Error('Faltan puntos de control que acreditaban la cobertura del corte anterior.');
   }
   const checked = parseDataset(manifest, {
@@ -78,9 +78,9 @@ export function prepareHistoryRelease(previous: Dataset, editorial: unknown, rep
     const law = laws.get(change.lawId);
     if (!law || !law.officialRef.startsWith('BOE-A-')) return [];
     const published = changeDates(change, law).publication;
-    return published.state === 'known' ? [{ id: change.id, publishedOn: published.date }] : [];
+    return published.state === 'known' ? [{ id: change.id, publishedOn: published.date, categoryId: change.categoryId }] : [];
   }));
-  const acquired = boeCoverage(report, updateId, reviewedOn, included);
+  const acquired = boeCoverage(report, updateId, reviewedOn, included, checked.tables.categories.map(({ id }) => id));
   const oldEditorialCoverage = previous.history.coverage.filter(({ id }) =>
     !id.startsWith('rastreo-boe-') && !id.startsWith('resumen-rastreo-boe-'));
   const editorialCoverage = list(input.coverage ?? [], 'cobertura editorial').map((item) => object(item, 'indicador editorial'));

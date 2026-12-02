@@ -1,22 +1,23 @@
 import type { createBoeConnector } from '../sources/boe.ts';
 import { SourceError } from '../sources/http.ts';
+import type { BoeCalendar } from './calendar.ts';
 import type { Checkpoints, DayCheckpoint } from './checkpoints.ts';
 import { days, type HistoryPeriod } from './period.ts';
 import { normalize, select, themeIds, type Theme } from './selection.ts';
 
 type Boe = ReturnType<typeof createBoeConnector>;
-type CoverageState = DayCheckpoint['state'] | 'unreviewed';
+type CoverageState = DayCheckpoint['state'] | 'unreviewed' | 'not-published';
 type Span = { from: string; to: string; days: number; state: CoverageState };
 
 export async function scanHistory(
   boe: Pick<Boe, 'summary'>, store: Checkpoints, period: HistoryPeriod, limit: number, retry = false,
 ) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 20) throw new Error('El lote admite entre 1 y 20 fechas.');
-  const index = await store.index();
+  const [index, calendars] = await Promise.all([store.index(), store.calendarIndex(period)]);
   const attempted: { day: string; state: DayCheckpoint['state']; httpStatus?: number | null }[] = [];
   let stopped: 'batch-limit' | 'source-failure' | 'end-of-period' = 'end-of-period';
   for (const day of days(period.from, period.to)) {
-    if (index.get(day) === true || (!retry && index.has(day))) continue;
+    if (calendars.has(day) || index.get(day) === true || (!retry && index.has(day))) continue;
     if (attempted.length >= limit) {
       stopped = 'batch-limit';
       break;
@@ -39,17 +40,31 @@ export async function scanHistory(
   return { period, attempted, stopped };
 }
 
-export async function reportHistory(store: Checkpoints, period: HistoryPeriod, options: { theme?: Theme; query?: string; maxCandidates?: number } = {}) {
-  const totals: Record<CoverageState, number> = { retrieved: 0, unavailable: 0, failed: 0, unreviewed: 0 };
+async function* readPeriod(store: Checkpoints, period: HistoryPeriod, index: ReadonlyMap<string, boolean>) {
+  const dates = [...days(period.from, period.to)];
+  const readAhead = 16;
+  for (let offset = 0; offset < dates.length; offset += readAhead) {
+    yield* await Promise.all(dates.slice(offset, offset + readAhead).map(async (day) => {
+      const exists = index.get(day);
+      return { day, checkpoint: exists === undefined ? null : await store.read(day, exists) };
+    }));
+  }
+}
+
+export async function reportHistory(
+  store: Checkpoints, period: HistoryPeriod, options: { theme?: Theme; query?: string; maxCandidates?: number; candidateOffset?: number } = {},
+) {
+  const totals: Record<CoverageState, number> = { retrieved: 0, unavailable: 0, failed: 0, unreviewed: 0, 'not-published': 0 };
   const spans: Span[] = [];
+  const calendarSources = new Map<number, BoeCalendar>();
   const sources: { day: string; source: Extract<DayCheckpoint, { state: 'retrieved' }>['source'] }[] = [];
   const documents = new Map<string, ReturnType<typeof select> & { day: string }>();
   const conflicts = new Set<string>();
-  const index = await store.index();
-  for (const day of days(period.from, period.to)) {
-    const exists = index.get(day);
-    const checkpoint = exists === undefined ? null : await store.read(day, exists);
-    const state = checkpoint?.state ?? 'unreviewed';
+  const [index, calendars] = await Promise.all([store.index(), store.calendarIndex(period)]);
+  for await (const { day, checkpoint } of readPeriod(store, period, index)) {
+    const calendar = calendars.get(day);
+    const state = checkpoint?.state === 'retrieved' ? 'retrieved' : calendar ? 'not-published' : checkpoint?.state ?? 'unreviewed';
+    if (state === 'not-published' && calendar) calendarSources.set(calendar.year, calendar);
     totals[state] += 1;
     const tail = spans.at(-1);
     if (tail?.state === state) {
@@ -72,10 +87,14 @@ export async function reportHistory(store: Checkpoints, period: HistoryPeriod, o
   const ranked = unique.filter((entry) => (query ? normalize(entry.title + ' ' + entry.id).includes(query) : entry.priority > 0) &&
       (!options.theme || entry.categories.includes(options.theme)))
     .sort((a, b) => b.priority - a.priority || Number(b.amendmentSignal) - Number(a.amendmentSignal) || a.day.localeCompare(b.day) || a.id.localeCompare(b.id));
+  const offset = options.candidateOffset ?? 0;
+  const limit = options.maxCandidates ?? 30;
   return {
-    period, totals, spans, sources, byCategory,
+    period, totals, spans, sources, calendarSources: [...calendarSources.values()], byCategory,
     uniqueDocuments: unique.length, conflictingIds: [...conflicts].sort(),
-    matchingCandidates: ranked.length, candidates: ranked.slice(0, options.maxCandidates ?? 30),
+    matchingCandidates: ranked.length, candidateOffset: offset,
+    nextOffset: limit > 0 && offset + limit < ranked.length ? offset + limit : null,
+    candidates: ranked.slice(offset, offset + limit),
     status: 'editorial-review-pending',
   };
 }

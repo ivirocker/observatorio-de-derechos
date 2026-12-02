@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-02.2",
+  "year": 2025,
+  "changes": [
+    {
+      "id": "ajustes-incapacidad-permanente-2025",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-incapacidad-2025-original",
+          "boe-et-2015-articulo-49-original",
+          "boe-et-articulo-49-historico",
+          "tjue-ajustes-631-22"
+        ]
+      },
+      "changeKey": "articulo-49",
+      "lawId": "es-boe-a-2025-8567",
+      "year": 2025,
+      "title": "Ajustes y cambio de puesto antes de extinguir el contrato por incapacidad permanente",
+      "summary": {
+        "text": "La Ley 2/2025 separó la incapacidad permanente de la regla de extinción por muerte y fijó un procedimiento para valorar ajustes razonables o un puesto compatible.",
+        "evidenceIds": [
+          "boe-incapacidad-2025-original"
+        ]
+      },
+      "categoryId": "laboral",
+      "collectiveIds": [
+        "personas-trabajadoras-con-incapacidad-permanente"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "ajustes-incapacidad-permanente-2025-articulo",
+          "beforeVersionId": "ajustes-incapacidad-permanente-2025-antes",
+          "afterVersionId": "ajustes-incapacidad-permanente-2025-despues"
+        }
+      ],
+      "voteIds": [
+        "senado-xv-incapacidad-expediente-621-000012"
+      ],
+      "before": {
+        "text": "El artículo 49.1.e) enumeraba la incapacidad permanente junto a la muerte. Desde 2024, el Tribunal de Justicia ya había interpretado el deber de valorar ajustes razonables en el supuesto examinado.",
+        "evidenceIds": [
+          "boe-et-2015-articulo-49-original",
+          "boe-et-articulo-49-historico",
+          "tjue-ajustes-631-22"
+        ]
+      },
+      "after": {
+        "text": "La letra n) detalla las condiciones de la extinción y el plazo para manifestar la voluntad de conservar el empleo. Prevé ajustes razonables o traslado a una vacante compatible en los términos de la ley.",
+        "evidenceIds": [
+          "boe-incapacidad-2025-original",
+          "boe-et-articulo-49-historico"
+        ]
+      }
+    },
+    {
+      "id": "cierre-visado-inversion-2025",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-visado-inversion-2025-original",
+          "boe-visado-inversion-2015-original",
+          "boe-residencia-historico-articulo-63"
+        ]
+      },
+      "changeKey": "articulo-63",
+      "lawId": "es-boe-a-2025-76",
+      "year": 2025,
+      "title": "Supresión del visado de residencia para nuevas solicitudes por inversión",
+      "summary": {
+        "text": "La ley suprimió la vía de visado para nuevas solicitudes amparadas en el artículo 63 desde el 3 de abril de 2025.",
+        "evidenceIds": [
+          "boe-visado-inversion-2025-original"
+        ]
+      },
+      "categoryId": "derechos-ciudadanos",
+      "collectiveIds": [
+        "nuevos-solicitantes-visado-por-inversion"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "cierre-visado-inversion-2025-articulo",
+          "beforeVersionId": "cierre-visado-inversion-2025-antes",
+          "afterVersionId": "cierre-visado-inversion-2025-despues"
+        }
+      ],
+      "voteIds": [
+        "congreso-xv-eficiencia-justicia-exp-121-000016"
+      ],
+      "before": {
+        "text": "El artículo 63 permitía solicitar un visado a personas extranjeras no residentes que pretendieran realizar una inversión significativa de capital y cumplieran los requisitos.",
+        "evidenceIds": [
+          "boe-visado-inversion-2015-original",
+          "boe-residencia-historico-articulo-63"
+        ]
+      },
+      "after": {
+        "text": "El artículo 63 quedó sin contenido. Las solicitudes anteriores siguen el régimen de su fecha de presentación y los títulos ya expedidos conservan su validez durante el plazo concedido.",
+        "evidenceIds": [
+          "boe-visado-inversion-2025-original",
+          "boe-residencia-historico-articulo-63"
+        ]
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "id": "ajustes-incapacidad-permanente-2025-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-incapacidad-2025-original",
+          "boe-et-2015-articulo-49-original",
+          "boe-et-articulo-49-historico",
+          "tjue-ajustes-631-22"
+        ]
+      },
+      "changeId": "ajustes-incapacidad-permanente-2025",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "El texto legal incorpora garantías de continuidad del empleo y un procedimiento explícito.",
+        "evidenceIds": [
+          "boe-incapacidad-2025-original",
+          "boe-et-2015-articulo-49-original",
+          "boe-et-articulo-49-historico",
+          "tjue-ajustes-631-22"
+        ]
+      },
+      "reasoning": "Se compara el texto del Estatuto en la causa de incapacidad permanente. Se conserva como antecedente el deber de ajustes razonables interpretado por el TJUE.",
+      "impacts": [
+        {
+          "id": "ajustes-incapacidad-permanente-2025-efecto",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-incapacidad-2025-original",
+              "boe-et-2015-articulo-49-original",
+              "boe-et-articulo-49-historico",
+              "tjue-ajustes-631-22"
+            ]
+          },
+          "collectiveIds": [
+            "personas-trabajadoras-con-incapacidad-permanente"
+          ],
+          "direction": "expansion",
+          "statement": {
+            "text": "El texto legal incorpora garantías de continuidad del empleo y un procedimiento explícito.",
+            "evidenceIds": [
+              "boe-incapacidad-2025-original",
+              "boe-et-2015-articulo-49-original",
+              "boe-et-articulo-49-historico",
+              "tjue-ajustes-631-22"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cierre-visado-inversion-2025-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-visado-inversion-2025-original",
+          "boe-visado-inversion-2015-original",
+          "boe-residencia-historico-articulo-63"
+        ]
+      },
+      "changeId": "cierre-visado-inversion-2025",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La supresión cierra esta vía para nuevas solicitudes y conserva las situaciones anteriores según el régimen transitorio.",
+        "evidenceIds": [
+          "boe-visado-inversion-2025-original",
+          "boe-visado-inversion-2015-original",
+          "boe-residencia-historico-articulo-63"
+        ]
+      },
+      "reasoning": "La comparación se limita al visado por inversión y distingue la fecha de solicitud de la vigencia de un título existente.",
+      "impacts": [
+        {
+          "id": "cierre-visado-inversion-2025-efecto",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-visado-inversion-2025-original",
+              "boe-visado-inversion-2015-original",
+              "boe-residencia-historico-articulo-63"
+            ]
+          },
+          "collectiveIds": [
+            "nuevos-solicitantes-visado-por-inversion"
+          ],
+          "direction": "restriction",
+          "statement": {
+            "text": "La supresión cierra esta vía para nuevas solicitudes y conserva las situaciones anteriores según el régimen transitorio.",
+            "evidenceIds": [
+              "boe-visado-inversion-2025-original",
+              "boe-visado-inversion-2015-original",
+              "boe-residencia-historico-articulo-63"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -60,12 +60,14 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
           )}
           <section aria-labelledby="votes-heading">
             <h2 id="votes-heading">Votaciones parlamentarias</h2>
+            {change.votes.length === 0 && <p>Sin votación documentada en este corte.</p>}
             <div className="votes">
               {change.votes.map((vote) => {
                 const source = sources.find(({ id }) => id === vote.reference);
                 return (
                   <article className="vote" key={vote.reference}>
                     <h3>{vote.chamber}</h3>
+                    {vote.stage === 'ratification' && <p>Convalidación del real decreto-ley</p>}
                     <time dateTime={vote.date}>{formatDate(vote.date)}</time>
                     <dl>
                       <div><dt>A favor</dt><dd>{vote.for}</dd></div>

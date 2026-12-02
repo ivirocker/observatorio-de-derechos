@@ -8,7 +8,7 @@
 | F1 | Pendiente de autorización | [KI-001](KNOWN_ISSUES.md). |
 | F2 | Completada localmente | [Encargo 004](../prompts/004-definicion-observatorio-de-derechos.md) archivado. Requisitos, contrato de datos y automatización enlazados con sus fases de aceptación. Verificación de trazabilidad y del validador de memoria en Windows con PowerShell. |
 | F3 | Completada localmente | React, TypeScript estricto y Vite. Catálogo y ficha del artículo 49 con corte JSON y fuentes oficiales. Lint, tipos, compilación local y de Pages, 7 pruebas de Vitest y 3 recorridos Playwright verificados en Windows con PowerShell. |
-| F4 | En curso | Modelo v2, conectores y [reconstrucción incremental](HISTORICAL_BACKFILL.md) comprobados. El [corte histórico](../public/data/releases/2026-12-02.1/manifest.json) incorpora una ficha verificada de 2020 e indicadores públicos. Quedan la ampliación y la revisión por fuente y categoría de [KI-002](KNOWN_ISSUES.md). |
+| F4 | En curso | Modelo v2, conectores y [reconstrucción incremental](HISTORICAL_BACKFILL.md) comprobados. El [corte vigente](../public/data/manifest.json) contiene fichas de 2020 a 2026 e indicadores públicos. Continúa la revisión jurídica, parlamentaria y territorial de [KI-002](KNOWN_ISSUES.md). |
 | F5 | Planificada | Flujos del producto y validación funcional. |
 | F6 | Planificada | Actualización y artefacto verificables localmente. |
 | F7 | Pendiente de implementación y autorización | Publicación, cuota, permisos y canal real según [problemas abiertos](KNOWN_ISSUES.md). |
@@ -23,3 +23,9 @@ Las comprobaciones en vivo abarcaron el BOE original y consolidado, las descarga
 Al retomar F4 se recuperaron los puntos de control existentes y se completó el corte `2026-12-02.1`. Se verificaron la deduplicación, el reintento de un sumario fallido, la reconstrucción del artículo 156, el enlace entre expediente y votación, la validación de la edición y la vista de cobertura. El [historial del corte](../public/data/releases/2026-12-02.1/history.json) registra 41 sumarios recuperados de 2.528 días y 2.767 referencias BOE-A disponibles para cribado. Siguen pendientes la revisión jurídica y la cobertura completa por materia, fecha y fuente.
 
 Pasaron 42 pruebas de Vitest y cinco recorridos de Playwright en Windows, además de lint, TypeScript estricto, validación del catálogo, compilación para Pages y comprobación de la memoria.
+
+El corte `2026-12-02.2` completa la adquisición del BOE entre el 1 de enero de 2020 y el 2 de diciembre de 2026. De los 2.528 días, se recuperaron 2.180 sumarios y el calendario oficial acreditó 348 días sin edición. Quedaron cero fechas sin resolver. El inventario contiene 171.044 referencias BOE-A distintas y el filtro por título devuelve 13.202 candidatas para revisión. El corte estático contiene 14 fichas verificadas y 12 votaciones vinculadas. Véase el [historial del corte](../public/data/releases/2026-12-02.2/history.json).
+
+La ventana y los indicadores de APP-003 están comprobados para este corte. APP-004 y APP-005 tienen evidencia en las fichas incluidas, que muestran la comparación, la procedencia y el alcance de cada evaluación. APP-006 tiene evidencia de órganos y votaciones en las fichas enlazadas. Quedan la cobertura por materias, el resto de los diarios territoriales y la revisión parlamentaria y de atribuciones documentadas de [KI-002](KNOWN_ISSUES.md).
+
+En Windows pasaron 48 pruebas de Vitest y siete recorridos de Playwright. Se comprobaron lint, tipos estrictos, el catálogo v2, la compilación para Pages y la memoria Git. Los recorridos comprueban los indicadores, la convalidación del Congreso y la fecha originaria de la publicación autonómica.
