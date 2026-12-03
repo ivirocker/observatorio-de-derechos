@@ -30,6 +30,8 @@ Los [comandos de fuentes oficiales](docs/SOURCES.md#conectores-y-alternativas) i
 
 [.env.example](.env.example) muestra la configuración disponible. El frontend funciona sin credenciales. Para otra ruta base local, usa `OBSERVATORIO_BASE_PATH` con barras inicial y final y vuelve a compilar. El [manual de uso y operación](docs/OPERATIONS.md) explica cómo consultar la web, ejecutar la actualización, publicar y recuperar una versión. La [arquitectura](docs/ARCHITECTURE.md) describe la separación entre el sitio y la actualización.
 
+El [sistema de diseño](docs/DESIGN_SYSTEM.md) describe los estilos, las diez vistas y los recorridos de accesibilidad. Las capturas de Playwright se generan en `test-results/`.
+
 ## Recuperar el contexto
 
 En Codex u otro agente con acceso a archivos, abre la carpeta del repositorio. Con el acceso remoto autorizado, también puedes abrir un clon de GitHub. Si usas ChatGPT u otro cliente sin acceso al repositorio, comparte una copia autorizada de la revisión y especifica su identificador de commit. Entrega primero `AGENTS.md` y los documentos que indica para el inicio. Facilita los documentos de la tabla de lectura a medida que la tarea los requiera.

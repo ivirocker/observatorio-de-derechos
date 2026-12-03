@@ -167,3 +167,15 @@
 **Justificación.** Git aporta un punto de reanudación auditable sin almacenar documentos brutos ni introducir una base de datos. El job de publicación recibe el artefacto ensayado aunque el commit lo envíe el propio workflow. El SHA permite comprobar qué revisión está disponible y recuperar otra revisada sin alterar el historial.
 
 **Consecuencia.** La adquisición autónoma puede avanzar cuando una muestra parlamentaria queda pendiente. Una ficha jurídica sigue exigiendo su verificación. El [informe](../GITHUB_MIGRATION_REPORT.md) recoge el estado de la activación y la evidencia en la nube.
+
+## ADR-015 · Identidad editorial y visualización del corte
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Las fichas verificadas, las etapas parlamentarias y la cobertura parcial necesitan jerarquía, referencias y acceso desde móvil. Los datos del Observatorio permiten comparar frecuencias por publicación, etapas y efectos con evidencia.
+
+**Decisión.** Aplicar el [sistema de diseño](DESIGN_SYSTEM.md) a diez vistas estáticas. Los gráficos son HTML y CSS, muestran recuentos y ofrecen una tabla equivalente. Las selecciones se guardan en la URL y las fechas y actos conservan su propio localizador oficial.
+
+**Justificación.** La portada organiza la consulta alrededor de la cobertura verificable. Los gráficos y las tablas pueden seguirse hasta sus fichas. La proyección compartida permite reutilizar fuentes y criterios en el explorador, el comparador, la cronología y el Parlamento. Las dos fuentes locales mantienen la distribución estática sin llamadas de tipografía a terceros.
+
+**Consecuencia.** El desglose político y las iniciativas en tramitación se muestran como pendientes cuando el corte no contiene evidencia suficiente. La navegación admite enlaces directos con filtros y adapta el orden de lectura y los controles a pantallas estrechas.

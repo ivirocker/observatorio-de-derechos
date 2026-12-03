@@ -1,0 +1,20 @@
+# Sistema de diseño
+
+La portada presenta un registro de la cobertura junto al titular y enlaza cada año con las fichas que lo componen. Los datos se sitúan en columnas, tablas y listas según la comparación necesaria. El símbolo de marca recoge el ritmo de esas líneas de registro. La identidad usa papel mineral, tinta pizarra, verde profundo y barras de tono líquen. Las categorías de impacto y los resultados parlamentarios se identifican con texto y recuentos.
+
+## Tipografía y componentes
+
+- **Newsreader** se usa en titulares y cifras destacadas. **Instrument Sans** se usa en navegación, controles y texto de lectura. Las dos fuentes se sirven localmente, con sustitución del sistema y carga `swap`. Sus licencias acompañan el artefacto. [Licencia Newsreader](../public/licenses/newsreader.txt) · [Licencia Instrument Sans](../public/licenses/instrument-sans.txt)
+- Los colores, espaciados y medidas de lectura se centralizan en [la hoja de estilos](../src/design-system/styles.css). Las variantes de tema conservan el mismo significado. La preferencia inicial proviene del sistema y la elección explícita se conserva en el navegador cuando está disponible.
+- Los botones y enlaces principales tienen una zona mínima de 44 × 44 píxeles CSS en los recorridos comprobados. Los controles nativos etiquetados facilitan el uso de teclado y tecnologías de asistencia. El enlace de salto evita recorrer la cabecera. Los estados de carga, error, vacío y revisión pendiente indican qué se puede consultar o intentar.
+- Las tablas muestran fecha, cámara o fuente con sus encabezados. En pantallas estrechas los resultados parlamentarios y los indicadores de cobertura se apilan dentro de cada fila y mantienen su semántica. Los gráficos de frecuencias ofrecen valores exactos y una tabla equivalente. El ámbito de cada gráfico se limita a las fichas del corte.
+
+## Navegación
+
+La portada enlaza al panorama, el explorador y las novedades. Cada ficha conserva el enlace histórico y ofrece accesos al comparador y a su cronología. Los filtros y las selecciones usan parámetros del fragmento de URL, de forma que se pueden recargar y compartir bajo el prefijo de Pages. La metodología y la vista de fuentes explican la evidencia y publican la cobertura y el historial de revisión.
+
+## Comprobaciones
+
+Ejecuta `npm.cmd run test:e2e` según el [README](../README.md#ejecutar-la-aplicación-en-windows). Los [recorridos de diseño](../tests/e2e/design.spec.ts) cargan las diez vistas, comprueban navegación, filtros, teclado, foco, contraste y blancos táctiles, y generan capturas en los resultados locales de Playwright. Cada evidencia se refiere a Chromium y a los componentes verificados. Los criterios de contraste y tamaño de objetivos provienen de WCAG 2.2. [Contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Tamaño de objetivos](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+
+La auditoría puntual de axe-core se ejecutó sobre el artefacto con las reglas WCAG A y AA aplicables, en escritorio claro y móvil oscuro. Su resultado y la revisión manual pendiente figuran en el [estado](PROJECT_STATUS.md). [Reglas de axe-core](https://github.com/dequelabs/axe-core#the-accessibility-rules)

@@ -47,6 +47,8 @@ export function projectDataset(dataset: Dataset): Catalog {
   const collectives = indexById(tables.collectives, 'colectivos');
   const articles = indexById(tables.articles, 'artículos');
   const votes = indexById(tables.votes, 'votaciones');
+  const parties = indexById(tables.parties, 'partidos');
+  const groups = indexById(tables.groups, 'grupos parlamentarios');
   const evidence = indexById(tables.evidence, 'evidencias');
   const publicEvidence: Release['evidence'] = tables.evidence.map((entry) => ({
     ...entry, institution: institutions[entry.institution],
@@ -86,6 +88,11 @@ export function projectDataset(dataset: Dataset): Catalog {
           throw new Error('Votación sin acta o recuento verificado.');
         }
         return {
+          id: vote.id, legislature: vote.legislature.toUpperCase(), sessionKey: vote.sessionKey,
+          parties: [...new Set(vote.breakdowns.flatMap(({ groupId }) =>
+            get(groups, groupId).affiliations.flatMap(({ partyId, from, until }) =>
+              from <= vote.heldOn && (until === null || until >= vote.heldOn) ? [get(parties, partyId).name] : []),
+          ))],
           chamber: institutions[vote.chamber], stage: vote.stage, subject: vote.subject, outcome: vote.outcome,
           date: vote.heldOn,
           total: vote.tallies.cast,
@@ -132,6 +139,10 @@ export function projectDataset(dataset: Dataset): Catalog {
         impactNote: !analysis ? 'El impacto queda pendiente de evaluación.' :
           analysis.verification.status === 'verified' ? (analysis.conclusion?.text ?? '') : analysis.verification.reason,
         votes: linkedVotes, references, approvalReferences: dates.approval.evidenceIds, documentedActions,
+        milestones: (['approval', 'publication', 'entryIntoForce', 'repeal'] as const).flatMap((kind) => {
+          const value = dates[kind];
+          return value.state === 'known' ? [{ kind, date: value.date, references: value.evidenceIds }] : [];
+        }),
       });
     }
   }
@@ -147,7 +158,8 @@ export function projectDataset(dataset: Dataset): Catalog {
       includedCount: indicator.includedChangeIds.length, source: proofId ? get(displayEvidence, proofId) : null,
     };
   });
-  return { manifest, coverage, release: { schemaVersion: 2, dataVersion: manifest.dataVersion, changes, evidence: publicEvidence } };
+  return { manifest, coverage, history: dataset.history,
+    release: { schemaVersion: 2, dataVersion: manifest.dataVersion, changes, evidence: publicEvidence } };
 }
 
 export async function readCatalog(read: ReadJson): Promise<Catalog> {

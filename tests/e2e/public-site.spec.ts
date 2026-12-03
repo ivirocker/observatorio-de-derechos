@@ -7,7 +7,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
   const response = await page.goto('./');
   expect(response?.ok()).toBe(true);
   await expect(page.getByRole('heading', { name: 'Derechos en España, documentados.' })).toBeVisible();
-  await page.getByRole('link', { name: 'Consultar el catálogo' }).click();
+  await page.getByRole('link', { name: 'Explorar los derechos' }).click();
   await page.getByRole('searchbox').fill('sin coincidencia');
   await expect(page.getByText('No hay fichas que coincidan con la búsqueda.')).toBeVisible();
   await page.getByRole('searchbox').fill('BOE-A-2024-3099');
@@ -123,7 +123,7 @@ test('mantiene el catálogo disponible si fallan las novedades semanales', async
   await page.goto('./');
   const news = page.getByRole('region', { name: 'Novedades' });
   await expect(news.getByText('En este momento no se pueden consultar las novedades.')).toBeVisible();
-  await page.getByRole('link', { name: 'Consultar el catálogo' }).click();
+  await page.getByRole('link', { name: 'Explorar los derechos' }).click();
   await expect(page.getByRole('link', { name: record })).toBeVisible();
 });
 

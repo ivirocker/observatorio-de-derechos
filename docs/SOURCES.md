@@ -17,6 +17,7 @@
 | SRC-037 | [Encargo del motor de análisis](../prompts/011-motor-de-analisis.md) | 2026-12-02 | Comparación por colectivos, clasificación y documentación de actuaciones. |
 | SRC-040 | [Encargo de Workers AI](../prompts/012-integracion-workers-ai.md) y [reanudación](../prompts/013-reanudacion-workers-ai.md) | 2026-12-03 | Integración de IA, presupuesto, validación y cierre de la tarea interrumpida. |
 | SRC-043 | [Activación de Workers AI](../prompts/014-activacion-de-workers-ai.md) y [encargo de migración](../prompts/015-migracion-a-github.md) | 2026-12-03 | Calendario de conexión, GitHub como referencia, operación alojada y pruebas de independencia. |
+| SRC-045 | [Encargo de identidad visual y experiencia](../prompts/016-identidad-visual-y-experiencia.md) | 2026-12-03 | Sistema de diseño, diez vistas, accesibilidad y comprobación con Playwright. |
 
 ## Fuentes jurídicas primarias
 
@@ -56,6 +57,7 @@
 | SRC-041 | [Ficha del modelo](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/), [modo JSON](https://developers.cloudflare.com/workers-ai/features/json-mode/) y [licencia de Meta](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE) | 2026-12-03 | Selección de modelo, esquema de salida y condiciones declaradas. |
 | SRC-042 | [Inferencia REST](https://developers.cloudflare.com/api/resources/ai/methods/run/), [suscripciones](https://developers.cloudflare.com/api/resources/accounts/subresources/subscriptions/methods/get/), [límites](https://developers.cloudflare.com/workers-ai/platform/limits/) y [errores](https://developers.cloudflare.com/workers-ai/platform/errors/) | 2026-12-03 | Permisos, límite por tarea y tratamiento de cuota, capacidad y modalidad de pago. |
 | SRC-044 | [Límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [coste de Actions](https://docs.github.com/en/actions/concepts/billing-and-usage) y [notificaciones](https://docs.github.com/en/actions/how-tos/monitor-workflows/notifications-for-workflow-runs) | 2026-12-03 | Elegibilidad, presupuesto y notificaciones operativas. |
+| SRC-046 | [Newsreader](https://github.com/google/fonts/tree/main/ofl/newsreader) e [Instrument Sans](https://github.com/google/fonts/tree/main/ofl/instrumentsans) | 2026-12-03 | Familias tipográficas distribuidas localmente con licencia SIL OFL 1.1. |
 
 Para cada fuente nueva, registra el origen, la fecha y el documento o decisión que respalda. Mantén las fuentes de acceso restringido fuera del repositorio si incluyen información prohibida por las [reglas](PROJECT_RULES.md).
 

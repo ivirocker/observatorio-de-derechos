@@ -1,4 +1,4 @@
-import type { DatasetManifest } from './dataset.ts';
+import type { DataHistory, DatasetManifest } from './dataset.ts';
 import type { ChangeAssessment } from '../analysis/assessment.ts';
 
 export interface Manifest {
@@ -27,7 +27,11 @@ export interface Effect extends Statement {
 }
 
 export interface Vote {
+  id?: string;
   chamber: string;
+  legislature?: string;
+  sessionKey?: string;
+  parties?: string[];
   stage?: 'final' | 'partial' | 'procedural' | 'ratification';
   subject?: string;
   outcome?: 'approved' | 'rejected' | 'other' | 'unknown';
@@ -70,6 +74,7 @@ export interface Change {
     byCollective: (ChangeAssessment['byCollective'][number] & { name: string })[];
   };
   approvalReferences?: string[];
+  milestones?: { kind: 'approval' | 'publication' | 'entryIntoForce' | 'repeal'; date: string; references: string[] }[];
   documentedActions?: {
     id: string; role: 'initiative' | 'implementation'; actor: string; eventOn: string; text: string; references: string[];
   }[];
@@ -87,6 +92,7 @@ export interface Release {
 export interface Catalog {
   manifest: Manifest | DatasetManifest;
   release: Release;
+  history?: Pick<DataHistory, 'updates' | 'corrections'>;
   coverage?: {
     id: string;
     institution: string;

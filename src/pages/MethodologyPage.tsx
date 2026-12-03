@@ -1,6 +1,7 @@
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { paths } from '../navigation/routes';
+import { PageIntro } from '../components/Interface';
 
 const statusLabels = {
   reviewed: 'Revisión completada', partial: 'Cobertura parcial', unreviewed: 'Pendiente', failed: 'Consulta fallida',
@@ -12,8 +13,10 @@ export function MethodologyPage({ catalog }: { catalog: Catalog }) {
     category === null && institution === 'BOE' && periodStart === manifest.scopeStart && periodEnd === manifest.reviewedOn);
   return (
     <section className="shell content-section page">
+      <PageIntro title="Metodología" description="Cómo se documentan los cambios, sus efectos y las actuaciones de cada institución.">
+        <a className="text-link" href={paths.sources}>Fuentes y transparencia</a>
+      </PageIntro>
       <div className="prose">
-        <h1>Metodología</h1>
         <h2>Cobertura histórica</h2>
         <p>La reconstrucción abarca desde el <time dateTime={manifest.scopeStart}>{formatDate(manifest.scopeStart)}</time>.
           El corte <strong>{manifest.dataVersion}</strong> se revisó el <time dateTime={manifest.reviewedOn}>{formatDate(manifest.reviewedOn)}</time>.</p>

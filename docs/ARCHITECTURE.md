@@ -36,9 +36,9 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 
 | Módulo | Responsabilidad actual |
 | --- | --- |
-| `src/components/`, `src/pages/` y `src/design-system/` | Componentes de catálogo y cabecera, páginas de inicio, catálogo, ficha y metodología. Sistema de diseño editorial, tipografía local, modo claro y oscuro y adaptación móvil. |
+| `src/components/`, `src/pages/` y `src/design-system/` | Diez vistas públicas y [sistema de diseño](DESIGN_SYSTEM.md) con tipografía local, modo claro y oscuro y adaptación móvil. |
 | `src/navigation/` | Navegación por fragmentos, apta para acceso directo y recarga en alojamiento estático. |
-| `public/data/` y `src/data/` | Manifiesto y cortes versionados, con entidades compartidas, cambios por año e historial. El adaptador de navegador lee el corte declarado desde la ruta base del sitio. |
+| `public/data/` y `src/data/` | Manifiesto y cortes versionados, con entidades compartidas, cambios por año e historial. El adaptador de navegador lee el corte declarado. Las vistas reutilizan filtros, recuentos e hitos derivados del mismo corte. |
 | `shared/model/`, `shared/analysis/` y `shared/validation/` | Esquemas ejecutables de los que se derivan los tipos, clasificación de efectos acreditados y validación de fechas, referencias, deduplicación y evidencia. |
 | `shared/data/` y `automation/validation/` | Proyección de los dos formatos a la interfaz y comprobación del linaje y del inventario de datos antes de compilar o desplegar. |
 | `automation/sources/` y `automation/legislation/` | Cliente de solo lectura para el sumario BOE y normalización de identificadores. No se incluyen en el artefacto público. |

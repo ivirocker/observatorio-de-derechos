@@ -1,35 +1,52 @@
-import { useState } from 'react';
 import type { Change } from '../../shared/model/catalog.ts';
 import { ChangeCard } from '../components/ChangeCard';
+import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
+import { filterChanges, filtersFrom, options } from '../data/views';
+import type { Filters } from '../data/views';
+import { formatNumber } from '../design-system/format';
+import { impactLabel } from '../design-system/impact-label';
+import { paths, replaceParams } from '../navigation/routes';
 
-function normalize(value: string) {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
-}
-
-export function CatalogPage({ changes }: { changes: readonly Change[] }) {
-  const [query, setQuery] = useState('');
-  const term = normalize(query.trim());
-  const matches = term
-    ? changes.filter(({ title, category, legalReference, summary, collectives }) =>
-      normalize([title, category, legalReference, summary, ...collectives].join(' ')).includes(term),
-    )
-    : changes;
+export function CatalogPage({ changes, params }: { changes: readonly Change[]; params: URLSearchParams }) {
+  const filters = filtersFrom(params);
+  const matches = filterChanges(changes, filters);
+  const parties = options(changes.flatMap((entry) => entry.votes.flatMap((vote) => vote.parties ?? [])));
+  const controls = [
+    { name: 'category', label: 'Tema', empty: 'Todos', options: options(changes.map((entry) => entry.category)) },
+    { name: 'year', label: 'Año de publicación', empty: 'Todos', options: options(changes.map((entry) => entry.publishedOn.slice(0, 4))).reverse() },
+    { name: 'collective', label: 'Colectivo', empty: 'Todos', options: options(changes.flatMap((entry) => entry.collectives)) },
+    { name: 'impact', label: 'Impacto jurídico', empty: 'Todos', options: options(changes.map(impactLabel)) },
+    { name: 'party', label: 'Partido documentado', empty: parties.length ? 'Todos' : 'Sin desglose', options: parties },
+  ] as const;
+  const set = (name: keyof Filters, value: string) => replaceParams({ ...filters, [name]: value });
+  const filtered = Object.values(filters).some(Boolean);
 
   return (
     <section className="shell content-section page">
-      <h1>Catálogo normativo</h1>
-      <p>Consulta las fichas del corte piloto por título, colectivo o referencia del BOE.</p>
-      <div className="catalog-search">
-        <label htmlFor="catalog-query">Buscar en el catálogo</label>
-        <input id="catalog-query" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+      <PageIntro title="Explorador de derechos" description="Busca fichas verificadas por tema, colectivo o referencia oficial." />
+      <form className="filters catalog-filters" role="search" aria-label="Filtrar el catálogo" onSubmit={(event) => event.preventDefault()}>
+        <label className="field query-field">
+          <span>Buscar en el catálogo</span>
+          <input name="q" type="search" autoComplete="off" placeholder="Ej. vivienda, artículo 49, BOE-A-2024-3099…"
+            value={filters.q} onChange={(event) => set('q', event.target.value)} />
+        </label>
+        <div className="filter-grid">
+          {controls.map(({ name, label, empty, options: values }) => (
+            <FilterSelect key={name} name={name} label={label} empty={empty} value={filters[name]} options={values}
+              disabled={name === 'party' && !parties.length && !filters.party} onChange={(value) => set(name, value)} />
+          ))}
+        </div>
+      </form>
+      <div className="results-header">
+        <p role="status">{formatNumber(matches.length)} {matches.length === 1 ? 'resultado' : 'resultados'}</p>
+        {filtered && <a className="text-link" href={paths.catalog}>Borrar filtros</a>}
       </div>
-      <p role="status">{matches.length} {matches.length === 1 ? 'resultado' : 'resultados'}</p>
       {matches.length ? (
-        <section aria-label="Resultados del catálogo">
+        <section aria-label="Resultados del catálogo" className="result-list">
           <h2 className="visually-hidden">Fichas encontradas</h2>
           {matches.map((record) => <ChangeCard key={record.id} change={record} />)}
         </section>
-      ) : <p>No hay fichas que coincidan con la búsqueda.</p>}
+      ) : <EmptyState><p>No hay fichas que coincidan con la búsqueda.</p><a href={paths.catalog}>Ver todas las fichas</a></EmptyState>}
     </section>
   );
 }

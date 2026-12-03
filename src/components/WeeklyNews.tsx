@@ -1,43 +1,95 @@
 import { useEffect, useState } from 'react';
+import type { Catalog } from '../../shared/model/catalog.ts';
 import { boeDocumentUrl, parseWeeklyBatch, parseWeeklyIndex, weeklyIndexPath, weeklyPath } from '../../shared/model/weekly.ts';
 import type { WeeklyBatch } from '../../shared/model/weekly.ts';
 import { formatDate } from '../design-system/format';
+import { paths, replaceParams } from '../navigation/routes';
+import { EditorialHistory } from './EditorialHistory';
+import { EmptyState, PageIntro } from './Interface';
 
-type News = { status: 'loading' | 'empty' | 'failed' } | { status: 'ready'; batch: WeeklyBatch };
+type News = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; batch: WeeklyBatch | null; weeks: string[] };
 
-async function loadNews(signal: AbortSignal): Promise<News> {
+async function loadNews(signal: AbortSignal, selected: string): Promise<News> {
   async function read(path: string) {
     const response = await fetch(import.meta.env.BASE_URL + 'data/' + path, { signal });
     if (!response.ok) throw new Error('Actualización no disponible.');
     return response.json();
   }
   const index = parseWeeklyIndex(await read(weeklyIndexPath), 'índice semanal');
-  const end = index.batches.at(-1);
-  return end ? { status: 'ready', batch: parseWeeklyBatch(await read(weeklyPath(end)), end) } : { status: 'empty' };
+  const end = selected ? index.batches.find((week) => week === selected) : index.batches.at(-1);
+  return { status: 'ready', batch: end ? parseWeeklyBatch(await read(weeklyPath(end)), end) : null, weeks: [...index.batches].reverse() };
+}
+
+function useNews(selected: string) {
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{ selected: string; attempt: number; news: News } | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    const accept = (news: News) => {
+      if (!controller.signal.aborted) setResult({ selected, attempt, news });
+    };
+    void loadNews(controller.signal, selected).then(
+      accept,
+      () => accept({ status: 'failed' }),
+    );
+    return () => controller.abort();
+  }, [selected, attempt]);
+  const news: News = result?.selected === selected && result.attempt === attempt ? result.news : { status: 'loading' };
+  return { news, retry: () => setAttempt((previous) => previous + 1) };
 }
 
 export function WeeklyNews() {
-  const [news, setNews] = useState<News>({ status: 'loading' });
-  useEffect(() => {
-    const controller = new AbortController();
-    void loadNews(controller.signal).then(
-      (result) => { if (!controller.signal.aborted) setNews(result); },
-      () => { if (!controller.signal.aborted) setNews({ status: 'failed' }); },
-    );
-    return () => controller.abort();
-  }, []);
-
+  const { news, retry } = useNews('');
   return (
-    <section className="shell content-section" aria-labelledby="weekly-heading">
-      <div className="prose">
+    <section className="shell news-preview" aria-labelledby="weekly-heading">
+      <div className="section-heading">
         <h2 id="weekly-heading">Novedades</h2>
-        {news.status === 'loading' && <p role="status">Cargando las novedades…</p>}
-        {news.status === 'empty' && <p>La primera actualización semanal está pendiente.</p>}
-        {news.status === 'failed' && <p role="status">En este momento no se pueden consultar las novedades.</p>}
-        {news.status === 'ready' && <BatchNews batch={news.batch} />}
+        <a className="text-link" href={paths.news}>Abrir el tablón semanal</a>
       </div>
+      <NewsState news={news} retry={retry} />
     </section>
   );
+}
+
+export function NewsPage({ catalog, selected }: { catalog: Catalog; selected: string }) {
+  const { news, retry } = useNews(selected);
+  const batch = news.status === 'ready' ? news.batch : null;
+  return (
+    <section className="shell page content-section">
+      <PageIntro title="Novedades semanales" description="Consultas a las fuentes oficiales y cambios editoriales documentados." />
+      {news.status === 'ready' && news.weeks.length > 0 && (
+        <label className="field view-picker">
+          <span>Semana de consulta</span>
+          <select name="week" autoComplete="off" value={selected} onChange={(event) => replaceParams({ week: event.target.value })}>
+            <option value="">Última disponible</option>
+            {selected && !news.weeks.includes(selected) && <option value={selected}>Semana no disponible</option>}
+            {news.weeks.map((week) => <option key={week} value={week}>Hasta el {formatDate(week)}</option>)}
+          </select>
+        </label>
+      )}
+      <section className="data-panel" aria-labelledby="weekly-source-heading">
+        <h2 id="weekly-source-heading">Consulta de fuentes</h2>
+        <NewsState news={news} retry={retry} selected={selected} />
+        {!batch && <p>Último corte editorial revisado el <time dateTime={catalog.manifest.reviewedOn}>{formatDate(catalog.manifest.reviewedOn)}</time>.</p>}
+      </section>
+      <section className="document-section" aria-labelledby="weekly-editorial-heading">
+        <h2 id="weekly-editorial-heading">{batch ? 'Cambios editoriales del intervalo' : 'Último corte editorial'}</h2>
+        <EditorialHistory catalog={catalog} from={batch?.from} to={batch?.to} />
+        <a href={paths.sources}>Consultar el historial y la cobertura</a>
+      </section>
+    </section>
+  );
+}
+
+function NewsState({ news, retry, selected }: { news: News; retry: () => void; selected?: string }) {
+  if (news.status === 'loading') return <p role="status">Cargando las novedades…</p>;
+  if (news.status === 'failed') return <EmptyState>
+    <p role="status">En este momento no se pueden consultar las novedades.</p>
+    <button className="button" type="button" onClick={retry}>Reintentar novedades</button>
+  </EmptyState>;
+  return news.batch ? <BatchNews batch={news.batch} /> : <p>
+    {selected ? 'La semana solicitada no está disponible.' : 'La primera actualización semanal está pendiente.'}
+  </p>;
 }
 
 function BatchNews({ batch }: { batch: WeeklyBatch }) {

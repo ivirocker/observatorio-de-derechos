@@ -1,12 +1,10 @@
 import { impactLabel } from '../design-system/impact-label';
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
-import { paths } from '../navigation/routes';
+import { paths, withParams } from '../navigation/routes';
 import { EvidenceLinks, ImpactAssessment } from '../components/ImpactAssessment';
-
-const voteStages = { final: 'Votación final', partial: 'Votación parcial o de dictamen', procedural: 'Votación de trámite',
-  ratification: 'Convalidación del real decreto-ley' };
-const outcomes = { approved: 'Aprobada', rejected: 'Rechazada', other: 'Otro resultado', unknown: 'Resultado pendiente de documentar' };
+import { BeforeAfter } from '../components/BeforeAfter';
+import { voteOutcomes, voteStages } from '../data/views';
 
 export function DetailPage({ change, evidence }: { change: Change; evidence: readonly Evidence[] }) {
   const sources = evidence.filter(({ id }) => change.references.includes(id));
@@ -19,11 +17,15 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
 
   return (
     <article className="shell content-section page">
-      <a className="breadcrumb" href={paths.catalog}>Catálogo normativo</a>
+      <a className="breadcrumb" href={paths.catalog}>Explorador de derechos</a>
       <header className="detail-header">
         <p className="category">{change.category}</p>
         <h1>{change.title}</h1>
         <p className="lead">{change.summary}</p>
+        <div className="actions">
+          <a className="button" href={withParams(paths.compare, { id: change.id })}>Abrir comparador</a>
+          <a className="text-link" href={withParams(paths.timeline, { id: change.id })}>Ver cronología de la ficha</a>
+        </div>
       </header>
       <dl className="key-dates">
         {dates.map(({ label, value }) => (
@@ -32,20 +34,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
       </dl>
       <div className="detail-layout">
         <div className="detail-body">
-          <section aria-labelledby="comparison-heading">
-            <h2 id="comparison-heading">Antes y después</h2>
-            <div className="comparison">
-              {([{ label: 'Antes', statement: change.before }, { label: 'Después', statement: change.after }]).map(({ label, statement }) => (
-                <div className="comparison-panel" key={label}>
-                  <h3>{label}</h3>
-                  <p>{statement.text}</p>
-                  {sources.filter(({ id }) => statement.references.includes(id)).map((source) => (
-                    <a key={source.id} href={source.url}>{source.title}</a>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </section>
+          <BeforeAfter change={change} sources={sources} />
           <ImpactAssessment change={change} sources={sources} />
           {change.approvalReferences && (
             <section aria-labelledby="actions-heading">
@@ -78,7 +67,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
                     <h3>{vote.chamber}</h3>
                     {vote.stage && <p>{voteStages[vote.stage]}</p>}
                     {vote.subject && <p>{vote.subject}</p>}
-                    {vote.outcome && <p>{outcomes[vote.outcome]}</p>}
+                    {vote.outcome && <p>{voteOutcomes[vote.outcome]}</p>}
                     <time dateTime={vote.date}>{formatDate(vote.date)}</time>
                     <dl>
                       <div><dt>A favor</dt><dd>{vote.for}</dd></div>
