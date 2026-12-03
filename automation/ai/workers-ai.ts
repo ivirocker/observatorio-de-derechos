@@ -60,8 +60,12 @@ function safeObject(raw: unknown): Record<string, unknown> | null {
 function checkSubscriptions(payload: Record<string, unknown> | null) {
   const rows = payload?.result;
   const info = safeObject(payload?.result_info);
-  if (payload?.success !== true || !Array.isArray(rows) || (payload.result_info !== undefined &&
-      (!info || info.page !== 1 || info.total_count !== rows.length))) return false;
+  if (payload?.success !== true || !Array.isArray(rows)) return false;
+  if (payload.result_info !== undefined) {
+    if (!info || info.page !== 1 || (info.next_page !== undefined && info.next_page !== false)) return false;
+    const complete = info.total_count === undefined ? info.next_page === false : info.total_count === rows.length;
+    if (!complete) return false;
+  }
   return rows.every((raw: unknown) => {
     const subscription = safeObject(raw);
     const plan = safeObject(subscription?.rate_plan);

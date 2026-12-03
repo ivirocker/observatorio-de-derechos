@@ -56,7 +56,8 @@ async function useFolder(run: (directory: string) => Promise<void>) {
 
 it('envía JSON Schema por REST e impide cambiar el modelo a uno sin presupuesto verificado', async () => {
   const send = vi.fn<typeof fetch>(async (_url, init) => init?.method === 'GET'
-    ? response([]) : response({ response: draft() }));
+    ? Response.json({ success: true, result: [], result_info: { page: 1, per_page: 25, next_page: false } })
+    : response({ response: draft() }));
   const cloudflare = createWorkersAiProvider(sampleCredentials, send);
   if (!cloudflare) throw new Error('Falta la configuración de prueba.');
   await expect(cloudflare.generate(editorialRequest(task))).rejects.toMatchObject({ kind: 'configuration' });
@@ -82,6 +83,9 @@ it.each([
   { success: true, result: [{ price: 5, rate_plan: { id: 'WORKERS_PAID' } }] },
   { success: true, result: [{ price: 0, rate_plan: { id: 'servicio-no-confirmado' } }] },
   { success: true, result: [], result_info: { page: 1, total_count: 21 } },
+  { success: true, result: [], result_info: { page: 1, per_page: 25, next_page: true } },
+  { success: true, result: [], result_info: { page: 1, per_page: 25 } },
+  { success: true, result: [], result_info: { page: 1, total_count: 21, next_page: false } },
   { success: false, result: [] },
 ])('cierra el acceso cuando la cuenta gratuita no se puede confirmar', async (payload) => {
   await useFolder(async (directory) => {

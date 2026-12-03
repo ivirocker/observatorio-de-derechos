@@ -6,17 +6,17 @@ La reconstrucción histórica de F4 conserva los puntos de control locales del B
 
 El motor de comparación y sus casos reales están en el corte `2026-12-02.3`. Consulta la [metodología](ANALYSIS_METHOD.md) y la [ADR-012](DECISIONS.md) para añadir comparaciones y actos con sus referencias. El flujo asistido prepara y valida borradores locales pendientes.
 
-Tras retomar Workers AI se completaron los lotes, el registro de fallos y la verificación local. La [guía](WORKERS_AI.md) permite reproducir el plan con fichas oficiales. Queda pendiente el primer lote autenticado y su cotejo cuando se autoricen cuenta y secretos en [KI-003](KNOWN_ISSUES.md). Conserva el registro privado de cuota entre ejecuciones.
+Tras retomar Workers AI se completaron los lotes, el registro de fallos y la verificación local. La [guía](WORKERS_AI.md) permite reproducir el plan con fichas oficiales. El primer lote editorial autenticado y su cotejo siguen pendientes en [KI-003](KNOWN_ISSUES.md). Conserva el registro privado de cuota entre ejecuciones.
 
 La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local y dejó el corte `2026-12-03.2` con cuatro correcciones trazables. Conserva los archivos de cortes anteriores. Aplica la [ADR-017](DECISIONS.md#adr-017--separación-de-vigencia-evidencia-e-incertidumbre) antes de incorporar nuevas votaciones o interpretaciones.
 
 ## Próximos pasos
 
-La [configuración asistida](../prompts/029-configuracion-asistida-cloudflare.md) instaló las 24 skills de Cloudflare y registró en el perfil de Codex el servidor oficial. OAuth quedó confirmado tras reiniciar la [autorización](WORKERS_AI.md#conexión-opcional-de-codex). El panel muestra la revisión del token con Workers AI Read y Billing Read para la cuenta actual. Espera la confirmación de creación y transfiere el token directamente a GitHub Actions Secrets. Con los secretos y la custodia editorial listos, ejecuta el ensayo alojado de [KI-003](KNOWN_ISSUES.md).
+La [configuración asistida](../prompts/029-configuracion-asistida-cloudflare.md) instaló las 24 skills de Cloudflare y registró en el perfil de Codex el servidor oficial. OAuth quedó confirmado tras reiniciar la [autorización](WORKERS_AI.md#conexión-opcional-de-codex). Se verificó la creación del token limitado y los dos secretos en GitHub. La prueba mínima devolvió HTTP 200 después de adaptar la comprobación de suscripciones a la paginación real. Configura únicamente la clave pública de custodia y ejecuta el ensayo alojado de [KI-003](KNOWN_ISSUES.md).
 
 La [puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) publicó el [Observatorio](https://ivirocker.github.io/observatorio-de-derechos/) en GitHub Pages. Se comprobó HTTPS anónimo, redirección, SHA y navegación en escritorio y móvil emulado. El [informe de migración](../GITHUB_MIGRATION_REPORT.md) registra las ejecuciones y los criterios pendientes de F7.
 
-El [archivo editorial cifrado](WORKERS_AI.md#archivo-editorial-cifrado) permite recuperar propuestas de IA en otro equipo autorizado. Queda configurar la clave pública y los secretos de una cuenta Workers Free autorizada, generar el primer borrador y comprobar la recuperación y el cotejo. El primer despliegue y la primera actualización se pueden verificar con la IA desactivada.
+El [archivo editorial cifrado](WORKERS_AI.md#archivo-editorial-cifrado) permite recuperar propuestas de IA en otro equipo autorizado. Queda configurar la clave pública, generar el primer borrador y comprobar la recuperación y el cotejo. Pages y la actualización manual de fuentes ya se comprobaron con la IA desactivada.
 
 La tarea interrumpida fue la [entrega definitiva](../prompts/026-entrega-definitiva.md). Ya existían el clon limpio, las baterías completas de la revisión de partida y el primer borrador de los manuales. La reanudación consolidó los documentos, retomó la medición del artefacto y registró la matriz de [aceptación](../INFORME_FINAL.md). La etiqueta estable depende del resultado pendiente en GitHub, la cobertura y las comprobaciones de calidad. La [medición de rendimiento](../INFORME_FINAL.md#informe-final-de-pruebas) define el perfil para continuar KI-010.
 
