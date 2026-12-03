@@ -1,10 +1,12 @@
 # Relevo de sesión
 
-**Actualizado el 2026-12-02.**
+**Actualizado el 2026-12-03.**
 
 La reconstrucción histórica de F4 conserva los puntos de control locales del BOE en `local/historical/boe/` y las pruebas de cobertura en el nuevo corte. Se añadió el calendario oficial, el inventario de índices XML del Senado y el cotejo documental de cambios de 2020 a 2026. Véanse el [estado](PROJECT_STATUS.md), la [guía histórica](HISTORICAL_BACKFILL.md) y la [ADR-011](DECISIONS.md).
 
 El motor de comparación y sus casos reales están en el corte `2026-12-02.3`. Consulta la [metodología](ANALYSIS_METHOD.md) y la [ADR-012](DECISIONS.md) para añadir comparaciones y actos con sus referencias. El flujo asistido prepara y valida borradores locales pendientes.
+
+Tras retomar Workers AI se completaron los lotes, el registro de fallos y la verificación local. La [guía](WORKERS_AI.md) permite reproducir el plan con fichas oficiales. Queda pendiente el primer lote autenticado y su cotejo cuando se autoricen cuenta y secretos en [KI-003](KNOWN_ISSUES.md). Conserva el registro privado de cuota entre ejecuciones.
 
 ## Próximos pasos
 

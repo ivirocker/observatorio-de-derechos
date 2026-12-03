@@ -30,7 +30,7 @@ Las referencias sobre sumarios, costes, programación y despliegue están en [fu
 
 ## Base implementada en F3
 
-Los [comandos locales](../README.md#ejecutar-la-aplicación-en-windows) validan el corte versionado. Los [conectores oficiales](SOURCES.md#conectores-y-alternativas) implementados en F4 devuelven referencias y candidatos para el paso de adquisición. Los casos transcritos a partir de actas mantienen el estado de revisión editorial pendiente. La comprobación local de Workers AI comunica si la configuración está presente. La [metodología de análisis](ANALYSIS_METHOD.md) documenta cómo preparar y validar un borrador asistido con alcance acotado. Quedan la programación, las llamadas al proveedor y la publicación automática.
+Los [comandos locales](../README.md#ejecutar-la-aplicación-en-windows) validan el corte versionado. Los [conectores oficiales](SOURCES.md#conectores-y-alternativas) implementados en F4 devuelven referencias y candidatos para el paso de adquisición. Los casos transcritos a partir de actas mantienen el estado de revisión editorial pendiente. El [lote de Workers AI](WORKERS_AI.md) prepara solicitudes y valida propuestas con un registro privado de cuota. Su transporte se prueba con respuestas REST controladas. Quedan la comprobación con una cuenta autorizada, la programación y la publicación automática.
 
 El esquema v2 incorpora dos modos de validación. Usa el modo editorial para candidatos conservados fuera de `public/data/` y el de publicación para el corte verificado. El comando de compilación pasa por la validación del inventario público, los cortes archivados y sus transiciones. Véase el [contrato v2](DATA_SPEC.md).
 

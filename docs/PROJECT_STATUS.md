@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado el 2026-12-02.**
+**Actualizado el 2026-12-03.**
 
 | Fase | Estado | Evidencia |
 | --- | --- | --- |
@@ -10,7 +10,7 @@
 | F3 | Completada localmente | React, TypeScript estricto y Vite. Catálogo y ficha del artículo 49 con corte JSON y fuentes oficiales. Lint, tipos, compilación local y de Pages, 7 pruebas de Vitest y 3 recorridos Playwright verificados en Windows con PowerShell. |
 | F4 | En curso | Modelo v2, conectores y [reconstrucción incremental](HISTORICAL_BACKFILL.md) comprobados. El [corte vigente](../public/data/manifest.json) contiene fichas de 2020 a 2026 e indicadores públicos. Continúa la revisión jurídica, parlamentaria y territorial de [KI-002](KNOWN_ISSUES.md). |
 | F5 | En curso | La ficha y la [metodología pública](ANALYSIS_METHOD.md) muestran comparación e impacto por colectivo. Los demás flujos se rigen por la [hoja de ruta](ROADMAP.md). |
-| F6 | Planificada | Actualización y artefacto verificables localmente. |
+| F6 | En curso | [Lotes de Workers AI](WORKERS_AI.md) y conservación del corte comprobados localmente. Queda la programación de la actualización completa y su ejecución en un entorno autorizado. |
 | F7 | Pendiente de implementación y autorización | Publicación, cuota, permisos y canal real según [problemas abiertos](KNOWN_ISSUES.md). |
 | F8 | Adicional | PWA tras la aplicación base. |
 
@@ -33,3 +33,7 @@ En Windows pasaron 48 pruebas de Vitest y siete recorridos de Playwright. Se com
 El corte `2026-12-02.3` conserva 14 fichas e incorpora 11 comparaciones estructuradas en ocho de ellas. La [metodología](ANALYSIS_METHOD.md) describe el cálculo, la justificación y las referencias por colectivo. El expediente de voto en el extranjero separa iniciativa, aprobación, recuentos parlamentarios y una instrucción posterior de ejecución. La evidencia de APP-005 y APP-006 se amplía al conjunto revisado. La cobertura de fuentes y el transporte autorizado de IA permanecen en [KI-002 y KI-003](KNOWN_ISSUES.md).
 
 En Windows pasaron 60 pruebas de Vitest y nueve recorridos de Playwright sobre el artefacto de Pages, con lint, TypeScript estricto y validación del catálogo. La terminal reprodujo el resultado mixto de vivienda, preparó una solicitud acotada y mantuvo la propuesta local en revisión editorial. También se comprobó la memoria Git.
+
+La tarea interrumpida era la integración de Workers AI. La copia de trabajo ya contenía el adaptador REST, el esquema editorial, los lotes, la cuota, la caché y pruebas iniciales. La reanudación terminó la verificación, registró los casos aplazados y precisó la procedencia de las citas. El [procedimiento](WORKERS_AI.md) recoge los criterios comprobados y [KI-003](KNOWN_ISSUES.md) mantiene pendiente la aceptación con una cuenta real.
+
+En Windows pasaron 73 pruebas de Vitest, lint, TypeScript estricto, validación del catálogo y compilación para Pages. Chromium abrió una ficha y la metodología sin red. El artefacto carece del adaptador REST y de variables de credenciales. La terminal preparó dos fichas, registró un lote sin cuenta como pendiente y conservó el corte `2026-12-02.3`. La conexión directa al bloque del BOE quedó pendiente en este entorno. Se comprobó el mismo flujo de selección con el XML oficial archivado del artículo 156, cuya huella permitió verificar las dos redacciones sin otra descarga.

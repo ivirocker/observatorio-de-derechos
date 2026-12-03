@@ -15,6 +15,7 @@
 | SRC-030 | [Encargo de reconstrucción histórica](../prompts/008-reconstruccion-historica.md) y [reanudación de la fase](../prompts/009-reanudacion-historico.md) | 2026-12-02 | Alcance, reanudación y aceptación del trabajo histórico. |
 | SRC-033 | [Encargo de completar la reconstrucción](../prompts/010-completar-reconstruccion-historica.md) | 2026-12-02 | Adquisición histórica completa y exposición honesta de los huecos de revisión. |
 | SRC-037 | [Encargo del motor de análisis](../prompts/011-motor-de-analisis.md) | 2026-12-02 | Comparación por colectivos, clasificación y documentación de actuaciones. |
+| SRC-040 | [Encargo de Workers AI](../prompts/012-integracion-workers-ai.md) y [reanudación](../prompts/013-reanudacion-workers-ai.md) | 2026-12-03 | Integración de IA, presupuesto, validación y cierre de la tarea interrumpida. |
 
 ## Fuentes jurídicas primarias
 
@@ -48,9 +49,11 @@
 | --- | --- | --- | --- |
 | SRC-015 | [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) | 2026-12-01 | Elegibilidad por modalidad de cuenta y visibilidad del repositorio. |
 | SRC-016 | [Programación de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) y [eventos de `GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token) | 2026-12-01 | Rama de ejecución, retrasos y prevención de dependencias entre eventos que no se disparan. |
-| SRC-017 | [Precios y cuota de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | 2026-12-01 | Presupuesto y comprobación de elegibilidad del modelo. |
+| SRC-017 | [Precios y cuota de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | 2026-12-03 | Cupo diario y consumo por modelo. |
 | SRC-018 | [Despliegue estático de Vite](https://vite.dev/guide/static-deploy) | 2026-12-01 | Ruta base y artefacto de Pages. |
 | SRC-019 | [WCAG 2.2 del W3C](https://www.w3.org/TR/WCAG22/) | 2026-12-01 | Criterios de accesibilidad aplicables al objetivo de nivel AA. |
+| SRC-041 | [Ficha del modelo](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/), [modo JSON](https://developers.cloudflare.com/workers-ai/features/json-mode/) y [licencia de Meta](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE) | 2026-12-03 | Selección de modelo, esquema de salida y condiciones declaradas. |
+| SRC-042 | [Inferencia REST](https://developers.cloudflare.com/api/resources/ai/methods/run/), [suscripciones](https://developers.cloudflare.com/api/resources/accounts/subresources/subscriptions/methods/get/), [límites](https://developers.cloudflare.com/workers-ai/platform/limits/) y [errores](https://developers.cloudflare.com/workers-ai/platform/errors/) | 2026-12-03 | Permisos, límite por tarea y tratamiento de cuota, capacidad y modalidad de pago. |
 
 Para cada fuente nueva, registra el origen, la fecha y el documento o decisión que respalda. Mantén las fuentes de acceso restringido fuera del repositorio si incluyen información prohibida por las [reglas](PROJECT_RULES.md).
 

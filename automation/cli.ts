@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { readFile, stat } from 'node:fs/promises';
 import { analysisDraftInput, analysisDraftRequest, reviewAssistedProposal } from './ai/analysis-draft.ts';
+import { aiCommand } from './ai/command.ts';
 import { assessChange } from '../shared/analysis/assessment.ts';
 import { workersAiStatus } from './ai/workers-ai.ts';
 import { historyCommand } from './history/commands.ts';
@@ -86,7 +87,8 @@ async function main() {
   if (command === 'boe') return write(await boe(args));
   if (command === 'congress') return write(await congress(args));
   if (command === 'analysis') return write(await analysis(args));
-  if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check, boe, congress, history o analysis.');
+  if (command === 'ai') return write(await aiCommand(args));
+  if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check, boe, congress, history, analysis o ai.');
 
   const { manifest, shards } = await validatePublicData();
   const count = shards.reduce((sum, shard) => sum + shard.changes.length, 0);

@@ -109,14 +109,14 @@ async function writeCached(directory: string, file: string, document: SourceDocu
   }
 }
 
-function retryDelay(value: string | null, now: number, attempt: number): number {
+export function retryDelay(value: string | null, now: number, attempt: number): number {
   if (!value) return 500 * (2 ** attempt);
   if (/^\d+$/.test(value.trim())) return Number(value) * 1000;
   const timestamp = Date.parse(value);
   return Number.isNaN(timestamp) ? 500 * (2 ** attempt) : Math.max(0, timestamp - now);
 }
 
-async function bodyWithin(response: Response, limit: number): Promise<Uint8Array> {
+export async function bodyWithin(response: Response, limit: number): Promise<Uint8Array> {
   const reader = response.body?.getReader();
   if (!reader) throw new SourceError('format', 'La fuente devolvió una respuesta sin contenido.');
   const chunks: Uint8Array[] = [];

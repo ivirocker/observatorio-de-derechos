@@ -143,3 +143,15 @@
 **Justificación.** La comparación permite reproducir las magnitudes sobre la misma base y ver efectos opuestos sin asignar pesos. Las fuentes y la justificación conservadas permiten revisar una valoración cualitativa y distinguir el papel de cada actor.
 
 **Consecuencia.** El navegador estático y la terminal pueden reproducir el resultado sin servicios externos. La [metodología](ANALYSIS_METHOD.md) describe cómo ampliar el análisis y comprobar un borrador.
+
+## ADR-013 · Inferencia editorial con cuota gratuita
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Los borradores pueden acelerar el cribado. Su contenido requiere cotejo y su uso debe respetar el objetivo de coste recurrente de cero euros.
+
+**Decisión.** Usar [Workers AI](WORKERS_AI.md) por REST desde Node tras comprobar las suscripciones de la cuenta. Cada intento reserva cuota en un registro persistente. La respuesta se valida contra el material, se guarda por contenido y queda pendiente de revisión editorial.
+
+**Justificación.** La API directa permite limitar la salida sin desplegar un servicio nuevo. Un modelo con JSON Schema facilita separar citas, comparaciones y dudas. La reserva previa y el bloqueo por cuenta impiden que los reintentos o lotes solapados amplíen el gasto previsto en el mismo directorio.
+
+**Consecuencia.** El catálogo puede consultarse durante fallos o falta de cuota. El cambio de proveedor requiere otro adaptador y revisar sus límites. La primera llamada autenticada queda sujeta a la autorización de [KI-003](KNOWN_ISSUES.md).

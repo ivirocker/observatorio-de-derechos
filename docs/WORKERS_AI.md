@@ -1,0 +1,46 @@
+# Workers AI para revisión editorial
+
+## Modelo y coste
+
+El 3 de diciembre de 2026 se comprobó que `@cf/meta/llama-3.3-70b-instruct-fp8-fast` consta en el catálogo, admite JSON Schema y queda fuera de la lista de modelos que exigen facturación de pago. Cloudflare documenta una ventana de 24.000 tokens y retención cero para este modelo. Su uso está sujeto también a la licencia de Meta. La disponibilidad se comprobó en la documentación pública. La comprobación de una cuenta concreta requiere conexión autorizada. [Ficha del modelo](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/) · [Modo JSON](https://developers.cloudflare.com/workers-ai/features/json-mode/) · [Licencia](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE)
+
+Workers Free asigna 10.000 neuronas por día, reiniciadas a las 00:00 UTC. El coste publicado del modelo es de 26.668 neuronas por millón de tokens de entrada y 204.805 por millón de salida. El proyecto fija una reserva interna de 8.000 neuronas que se puede reducir. El cálculo usa los bytes UTF-8 de la solicitud, un margen de plantilla de 512 tokens, hasta 1.200 tokens de salida y un margen de redondeo. La solicitud se limita a 9.000 bytes, lo que da una reserva estimada de hasta 501 neuronas por intento. Esta reserva local y el consumo que muestra Cloudflare se comprueban por separado. [Precios y cuota](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Límites](https://developers.cloudflare.com/workers-ai/platform/limits/)
+
+Antes de inferir, se exige la respuesta completa de la consulta de suscripciones de la cuenta. El requisito es una cuenta dedicada en Workers Free, con un inventario vacío o suscripciones inequívocamente gratuitas. Un plan de pago, un inventario ambiguo o permisos insuficientes detienen la operación. El adaptador solo usa la consulta de suscripciones y la inferencia directa de Workers AI. La cuenta y el código deben mantenerse en el plan gratuito, sin créditos de AI Gateway ni ampliaciones automáticas. [Consulta de suscripciones](https://developers.cloudflare.com/api/resources/accounts/subresources/subscriptions/methods/get/) · [Inferencia REST](https://developers.cloudflare.com/api/resources/ai/methods/run/)
+
+## Lotes en PowerShell
+
+```powershell
+npm.cmd run ai -- batch salario-minimo-2026 gastos-agencia-arrendador-2023
+npm.cmd run ai -- batch --boe local/seleccion-boe.json
+npm.cmd run ai -- batch salario-minimo-2026 --live
+```
+
+Los dos primeros comandos preparan el lote y estiman la reserva sin llamar al modelo. El primero reutiliza las fichas del catálogo. El segundo recupera el bloque consolidado del BOE mediante su conector. Admite hasta ocho selecciones de la forma siguiente. `collectiveIds` es opcional y contiene identificadores del catálogo.
+
+```json
+[
+  {
+    "id": "codigo-penal-a156",
+    "publishedOn": "2020-12-17",
+    "modifyingId": "BOE-A-2020-16345",
+    "baseId": "BOE-A-1995-25444",
+    "block": "a156"
+  }
+]
+```
+
+La selección requiere una única versión de la norma y fecha indicadas. Conserva la redacción precedente si existe, el identificador de ambas, el localizador y la huella del XML. El lote indica cuando el origen falla o el material es insuficiente. Selecciona solo preceptos pertinentes y evita remitir documentación con datos personales. Un bloque que exceda el tamaño permitido requiere una selección más acotada o una síntesis editorial cotejada.
+
+El lote explícito `--live` usa las credenciales del entorno de Node o del `.env` local ignorado por Git. En GitHub Actions, si se autoriza esa ejecución, usa los secretos `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` de un entorno restringido. Configura únicamente un token de cuenta con Workers AI Read y Billing Read. `CLOUDFLARE_AI_MODEL` es opcional y se limita al modelo comprobado. `CLOUDFLARE_AI_DAILY_NEURONS` permite reducir el presupuesto. La aplicación estática consume el catálogo versionado.
+
+## Validación y recuperación
+
+- Cada inferencia recibe mensajes de instrucciones y de datos separados. El adaptador carece de herramientas de ejecución y reenvío. El texto externo se conserva como datos no confiables.
+- El esquema admite hechos citados, resumen, comparaciones, impacto, clase provisional, ambigüedades y explicación. La validación independiente comprueba citas literales contra el material enviado, sus lados y referencias, los artículos y colectivos de entrada y la coherencia de la clase. Distingue citas de una síntesis editorial de citas de un extracto jurídico. Fechas, números, preceptos y votaciones se conservan solo cuando constan literalmente en el material citado. Los borradores siguen pendientes hasta el cotejo editorial de significado y alcance con las fuentes originales.
+- La caché privada en `local/ai/drafts/` se identifica por el contenido, la procedencia, el proveedor, el modelo y las reglas. Cada lectura comprueba la huella de la salida y vuelve a validarla. El fichero guarda los localizadores y las citas aceptadas. El informe de la última ejecución en vivo queda en `local/ai/last-batch.json`.
+- Un bloqueo por cuenta protege el registro diario en `local/ai/usage/`. La reserva se escribe antes de cada intento y se conserva tras fallos inciertos. Se admite un reintento de un fallo transitorio con espera máxima de cinco segundos. Una respuesta 429 sin indicación explícita de capacidad se trata como cuota agotada. El bloqueo de cuota del proveedor se conserva hasta el siguiente día UTC. Se omiten intentos durante los 45 segundos previos a medianoche UTC. [Errores de Workers AI](https://developers.cloudflare.com/workers-ai/platform/errors/)
+- Conserva el mismo directorio privado de uso entre ejecuciones y evita agentes simultáneos con directorios distintos para la misma cuenta. Una automatización remota necesita almacenamiento persistente del registro y exclusión mutua. Si queda un bloqueo tras un cierre abrupto, comprueba que el proceso terminó antes de retirar ese archivo de bloqueo. Conserva el JSON de reservas.
+- `pending-configuration`, `pending-quota`, `pending-provider`, `pending-source`, `pending-material`, `pending-validation` y `pending-lock` identifican la causa del aplazamiento. Reanudar el mismo lote aprovecha los borradores válidos. El proceso escribe solo archivos privados de IA y caché de fuentes. La revisión y actualización de un corte pasan por las [puertas de publicación](UPDATE_PIPELINE.md#puertas-de-publicación).
+
+La interfaz [AnalysisProvider](../automation/ai/provider.ts) concentra la comprobación de modalidad gratuita, la reserva por solicitud y la inferencia. Otro proveedor debe aportar estos controles y pasar las mismas pruebas de lote y contrato. Una sustitución requiere revisar el precio, la disponibilidad y el esquema admitido.

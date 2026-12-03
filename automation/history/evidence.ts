@@ -3,6 +3,7 @@ import type { createBoeConnector } from '../sources/boe.ts';
 import type { createCongressConnector } from '../sources/congress.ts';
 import { publicSourceUrl, sourceText, SourceError, type SourceClient } from '../sources/http.ts';
 import { normalize, select } from './selection.ts';
+import { selectBoeVersions } from '../legislation/boe-versions.ts';
 
 type Boe = ReturnType<typeof createBoeConnector>;
 type Congress = ReturnType<typeof createCongressConnector>;
@@ -31,14 +32,10 @@ export async function inspectChange(
     baseAnalysis = base.id === id ? disclosures : await legalAnalysis(boe, base.id);
     try {
       const part = await boe.block(base.id, base.block);
-      const versions = part.data.block.versions;
-      const matches = versions.map((item, index) => ({ item, index }))
-        .filter(({ item }) => item.modifyingId === id && item.publicationDate === day);
-      if (matches.length === 1 && matches[0]) {
-        const { item: after, index } = matches[0];
-        const before = versions[index - 1] ?? null;
-        comparison = { source: part.source, baseId: base.id, blockId: base.block, before, after };
-        if (!before) pending.push('Falta una redacción anterior en el bloque. Verificar si es una incorporación.');
+      const versions = selectBoeVersions(part.data.block.versions, id, day);
+      if (versions) {
+        comparison = { source: part.source, baseId: base.id, blockId: base.block, ...versions };
+        if (!versions.before) pending.push('Falta una redacción anterior en el bloque. Verificar si es una incorporación.');
       } else {
         pending.push('El bloque no identifica una única versión para esa norma y fecha de publicación.');
       }
