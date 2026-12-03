@@ -44,5 +44,5 @@
 
 ## 2026-12-04
 
-- Se ajusta el tamaño mínimo del titular de portada para evitar el desbordamiento en móviles de 320 píxeles.
+- Se ajusta el tamaño mínimo del titular de portada para evitar el desbordamiento en móviles de 320 píxeles. La prueba de actualización de la PWA espera a la recarga antes de comprobar la caché.
 - Se documenta el acceso opcional de Codex a Cloudflare y el [ensayo pendiente de Workers AI en GitHub](docs/KNOWN_ISSUES.md).

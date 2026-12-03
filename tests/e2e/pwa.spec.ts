@@ -137,7 +137,10 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
     await page.evaluate(async () => { const registration = await navigator.serviceWorker.ready; await registration.update(); });
     const update = page.getByRole('button', { name: 'Nueva versión disponible. Actualizar' });
     await expect(update).toBeVisible();
-    await update.click();
+    await Promise.all([
+      page.waitForEvent('framenavigated', (frame) => frame === page.mainFrame()),
+      update.click(),
+    ]);
     await expect(page.getByRole('heading', { name: record })).toBeVisible();
     await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([
       expect.stringContaining(':prueba-segunda-version'),
