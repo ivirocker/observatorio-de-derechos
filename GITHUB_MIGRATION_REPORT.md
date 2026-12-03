@@ -4,14 +4,17 @@
 
 | Comprobación | Estado verificable |
 | --- | --- |
-| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos), privado y sincronizado en `main`. El primer envío y el clon independiente se comprobaron en [f6511e7](https://github.com/ivirocker/observatorio-de-derechos/commit/f6511e72477b845c852889931e4dce59bf4af4c9). |
-| URL pública y despliegue | Pendientes. La API de GitHub no devuelve un sitio Pages configurado. |
+| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos), privado, con `main` remoto en `6c58049` en la comprobación previa a la publicación. El primer envío y el clon independiente se comprobaron en [f6511e7](https://github.com/ivirocker/observatorio-de-derechos/commit/f6511e72477b845c852889931e4dce59bf4af4c9). |
+| URL pública y despliegue | Pendientes de autorización. El destino previsto es `https://ivirocker.github.io/observatorio-de-derechos/`. La URL real se registra tras comprobar la respuesta de Pages, el redireccionamiento HTTPS y la revisión publicada. |
 | Automatización | Programación, lanzamiento manual, reanudación y despliegue preparados en el [workflow](.github/workflows/deploy-pages.yml). La consulta de solo lectura del 3 de diciembre de 2026 confirmó que Actions está deshabilitado, el remoto sigue privado y Pages permanece sin configurar. |
 | Última ejecución correcta en GitHub | La API devolvió cero ejecuciones del workflow. El ensayo `preview`, el guardado y despliegue de `update`, la primera ejecución programada y la comprobación de Workers AI siguen pendientes. |
 | Último ensayo local con fuentes | 3 de diciembre de 2026. BOE del 26 de noviembre al 2 de diciembre, seis ediciones, un día sin edición acreditado y 66 candidatos por título. Una repetición con el índice actualizado no volvió a generar el lote. El Senado respondió y el Congreso devolvió HTTP 403. En una consulta adicional, el BOE devolvió las dos redacciones oficiales del artículo 156 del Código Penal mediante un localizador concreto. |
 | Ensayo local de recuperación | 3 de diciembre de 2026 a las 11:18 de Madrid. En una copia aislada se recuperaron seis ediciones, cuatro originales y cinco referencias de expedientes del Senado para el intervalo hasta el 2 de diciembre. El Congreso quedó pendiente y el lote carecía de nuevas comparaciones para IA. Se conservaron el corte jurídico `2026-12-03.2` y el índice original. |
 | Pruebas | Un clon nuevo desde GitHub instaló con `npm ci` en una caché vacía y descargó Chromium. Pasaron 78 pruebas de Vitest, 11 recorridos de Playwright, memoria, lint, tipos estrictos, validación del catálogo y compilación para Pages en Windows. Los workflows pasaron actionlint 1.7.12. |
+| Artefacto de publicación | Pasaron 97 pruebas de Vitest y 32 de Playwright en Windows. El artefacto de 5.895.085 bytes respondió bajo `/observatorio-de-derechos/`. Se verificaron enlaces directos y recargas en escritorio y móvil emulado, fuentes y datos locales, favicon, sitemap y 404 sin JavaScript. Dos marcadores sintéticos quedaron fuera del artefacto. |
 | Coste previsto | 0 €/mes con Pages y runners estándar en repositorio público, y Workers Free cuando se autorice. La disponibilidad de cuota se comprueba por cuenta antes de usar servicios de ejecución en el repositorio privado. |
+
+El uso previsto es un sitio informativo con archivos estáticos y consulta de fuentes públicas. Encaja en Pages para repositorios públicos bajo GitHub Free. La aplicación distribuye un catálogo de lectura, publica el historial editorial y prepara los avisos localmente. Se aplican los límites de tamaño y tráfico de Pages. [Qué es GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [Límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 
 ## Auditoría de independencia
 

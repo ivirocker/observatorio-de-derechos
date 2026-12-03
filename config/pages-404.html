@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <link rel="icon" type="image/png" href="%SITE_BASE%favicon.png" />
+    <title>Página no encontrada | Observatorio de Derechos</title>
+    <style>
+      :root { color-scheme: light dark; background: #f5f6f1; color: #172725; font: 1rem/1.6 system-ui, sans-serif; }
+      main { box-sizing: border-box; margin: clamp(2rem, 12vh, 8rem) auto; max-width: 40rem; padding: 0 1.25rem; }
+      .brand { display: flex; align-items: center; gap: .75rem; font-weight: 650; }
+      h1 { font: 700 clamp(2rem, 6vw, 3.75rem)/1.08 Georgia, serif; margin: 1.75rem 0 1rem; }
+      nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+      a { color: #14594e; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .2em; }
+      a:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+      @media (prefers-color-scheme: dark) {
+        :root { background: #182122; color: #e5eee9; }
+        a { color: #a9dbc4; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand"><img src="%SITE_BASE%favicon.png" width="36" height="36" alt="" /> Observatorio de Derechos</p>
+      <h1>Página no encontrada</h1>
+      <p>La dirección solicitada no está disponible. Puedes abrir el catálogo desde el inicio.</p>
+      <nav aria-label="Volver al Observatorio">
+        <a href="%SITE_BASE%">Volver al inicio</a>
+        <a href="%SITE_BASE%#/cambios">Explorar los derechos</a>
+      </nav>
+    </main>
+  </body>
+</html>

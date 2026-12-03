@@ -137,6 +137,11 @@ jobs:
         env:
           OPERATION: ${{ inputs.operation }}
         run: |
+          if [[ "$OPERATION" != preview ]]; then
+            test -f dist/404.html
+            test -f dist/sitemap.xml
+            grep -Fq 'https://ivirocker.github.io/observatorio-de-derechos/' dist/sitemap.xml
+          fi
           base=$(git rev-parse HEAD)
           echo "base=$base" >> "$GITHUB_OUTPUT"
           if [[ "$OPERATION" != rollback && "$OPERATION" != preview ]]; then
@@ -227,13 +232,22 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
           SITE_REVISION: ${{ needs.prepare.outputs.revision }}
         run: |
-          [[ "$SITE_URL" == https://* ]]
+          public_url="${SITE_URL%/}/"
+          [[ "$public_url" == 'https://ivirocker.github.io/observatorio-de-derechos/' ]]
           for attempt in 1 2 3 4 5 6 7 8; do
-            deployed=$(curl --fail --silent --connect-timeout 10 --max-time 15 "${SITE_URL%/}/observatorio-release.json?revision=$SITE_REVISION" | jq -r '.revision' || true)
+            deployed=$(curl --fail --silent --connect-timeout 10 --max-time 15 "${public_url}observatorio-release.json?revision=$SITE_REVISION" | jq -r '.revision' || true)
             if [[ "$deployed" == "$SITE_REVISION" ]]; then break; fi
             sleep 7
           done
           [[ "$deployed" == "$SITE_REVISION" ]]
-          curl --fail --silent --show-error --max-time 20 "${SITE_URL%/}/" > "$RUNNER_TEMP/observatorio.html"
-          grep -F 'Observatorio de Derechos' "$RUNNER_TEMP/observatorio.html"
-          echo "Publicada revisión $SITE_REVISION en $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+          curl --fail --silent --show-error --max-time 20 "$public_url" > "$RUNNER_TEMP/observatorio.html"
+          grep -Fq "rel=\"canonical\" href=\"$public_url\"" "$RUNNER_TEMP/observatorio.html"
+          curl --fail --silent --show-error --max-time 15 "${public_url}sitemap.xml" | grep -F "<loc>$public_url</loc>"
+          curl --fail --silent --show-error --max-time 15 "${public_url}data/manifest.json" | jq -e '.schemaVersion == 2'
+          curl --fail --silent --show-error --max-time 15 "${public_url}favicon.png" > /dev/null
+          status=$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/observatorio-404.html" --write-out '%{http_code}' "${public_url}comprobacion-pagina-ausente-publicacion")
+          [[ "$status" == 404 ]]
+          grep -Fq 'Volver al inicio' "$RUNNER_TEMP/observatorio-404.html"
+          redirect=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{redirect_url}' "http://${public_url#https://}")
+          [[ "$redirect" == "$public_url" ]]
+          echo "Publicada y verificada revisión $SITE_REVISION en $public_url" >> "$GITHUB_STEP_SUMMARY"

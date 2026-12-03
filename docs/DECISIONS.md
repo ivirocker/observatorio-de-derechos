@@ -215,3 +215,15 @@
 **Justificación.** La separación permite continuar tras fallos sin perder la última evidencia válida. El trabajo que consulta fuentes y compila opera con permiso de lectura. El trabajo que escribe valida el commit transferido y limita los cambios al registro semanal. Las conclusiones jurídicas conservan su propio proceso de publicación.
 
 **Consecuencia.** `preview` permite ensayar en un repositorio privado con presupuesto autorizado. El sitio muestra frescura y pendientes. El [procedimiento](UPDATE_PIPELINE.md) y el [manual](OPERATIONS.md) detallan la activación y la recuperación.
+
+## ADR-019 · Artefacto estático y URL canónica de Pages
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Un sitio de proyecto de Pages se sirve bajo un prefijo. Las fichas y los filtros ya se comparten por fragmento. Los visitantes necesitan una salida accesible cuando la ruta HTTP no existe.
+
+**Decisión.** Mantener los enlaces por fragmento y generar una página 404 estática. Emitir el sitemap y la URL canónica de la portada al compilar para el destino oficial. Deshabilitar la exposición automática de variables de Vite e inyectar solo el buzón editorial público validado. Verificar el inventario del artefacto antes de subirlo y comprobar su revisión por HTTPS tras desplegarlo.
+
+**Justificación.** La navegación por fragmento conserva los enlaces y las recargas en un alojamiento de archivos sin reescrituras del servidor. Una página 404 independiente permite volver al sitio incluso con JavaScript desactivado. El inventario y la configuración explícita reducen las posibilidades de distribuir archivos o valores locales por error.
+
+**Consecuencia.** Los buscadores tienen la portada como dirección canónica. La publicación y el estado de su comprobación están registrados en el [informe de migración](../GITHUB_MIGRATION_REPORT.md).

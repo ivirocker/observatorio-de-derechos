@@ -11,10 +11,11 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "build": "npm run typecheck && npm run validate:data && vite build",
-    "build:pages": "npm run typecheck && npm run validate:data && vite build --mode pages",
+    "build:pages": "npm run typecheck && npm run validate:data && vite build --mode pages && npm run validate:pages",
     "preview": "vite preview --host 127.0.0.1",
     "preview:pages": "vite preview --mode pages --host 127.0.0.1",
     "validate:data": "node automation/cli.ts validate",
+    "validate:pages": "node automation/validation/pages-artifact.ts",
     "validate": "npm run lint && npm run typecheck && npm run validate:data",
     "update:check": "node --env-file-if-exists=.env automation/cli.ts check",
     "update:weekly": "node --use-system-ca automation/cli.ts weekly",
@@ -27,7 +28,7 @@
     "test:watch": "vitest",
     "test:e2e": "npm run deploy:prepare && playwright test",
     "e2e:install": "playwright install --only-shell chromium",
-    "deploy:prepare": "npm run validate && vite build --mode pages"
+    "deploy:prepare": "npm run validate && vite build --mode pages && npm run validate:pages"
   },
   "dependencies": {
     "react": "19.3.1",

@@ -12,6 +12,8 @@ La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local 
 
 ## Próximos pasos
 
+Para publicar, confirma primero la autorización de visibilidad pública, Actions y Pages. Sigue el [manual](OPERATIONS.md#activar-el-entorno-autorizado), ejecuta `deploy` y registra la URL real, el SHA, la redirección HTTPS y los recorridos públicos de [KI-007](KNOWN_ISSUES.md). El artefacto local ya incluye favicon, metadatos, sitemap y página 404.
+
 Para continuar la interfaz, parte del [sistema de diseño](DESIGN_SYSTEM.md) y la [guía de funcionalidades avanzadas](ADVANCED_FEATURES.md). La prueba de recepción requiere el buzón institucional autorizado. Amplía la muestra del radar y los desgloses por grupo con evidencia fechada. Prioriza el lector de pantalla y los navegadores adicionales antes de la aceptación general de accesibilidad.
 
 Para verificar la fase semanal alojada, comprueba los bloqueos del [informe de migración](../GITHUB_MIGRATION_REPORT.md). Con Actions autorizado y presupuesto comprobado, ejecuta `preview` en `main`. Con la visibilidad pública y Pages autorizados, ejecuta `update`, coteja el commit de `persist` y el SHA publicado, y registra el primer evento programado y una recuperación. Para comprobar IA autenticada, sigue la configuración de [Workers Free](WORKERS_AI.md). Continúa la revisión jurídica con las evidencias y los estados de `weekly/status.json` cuando exista.
