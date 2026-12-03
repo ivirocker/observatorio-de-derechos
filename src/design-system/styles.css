@@ -309,7 +309,7 @@ summary:hover { text-decoration: underline; }
   .site-nav a[aria-current] { background: var(--accent-wash); }
   .site-nav a[aria-current]::after { display: none; }
   .hero-layout, .home-index, .dashboard-layout, .detail-layout, .transparency-layout { grid-template-columns: minmax(0, 1fr); }
-  .hero-content h1 { max-width: 15ch; font-size: clamp(3.3rem, 11vw, 5.15rem); }
+  .hero-content h1 { max-width: 15ch; font-size: clamp(2.9rem, 11vw, 5.15rem); }
   .hero-content .lead { margin-bottom: 1rem; }
   .hero-register { max-width: 36rem; }
   .home-metrics { margin-top: 1.4rem; }

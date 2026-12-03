@@ -1,6 +1,6 @@
 # Relevo de sesión
 
-**Actualizado el 2026-12-03.**
+**Actualizado el 2026-12-04.**
 
 La reconstrucción histórica de F4 conserva los puntos de control locales del BOE en `local/historical/boe/` y las pruebas de cobertura en el nuevo corte. Se añadió el calendario oficial, el inventario de índices XML del Senado y el cotejo documental de cambios de 2020 a 2026. Véanse el [estado](PROJECT_STATUS.md), la [guía histórica](HISTORICAL_BACKFILL.md) y la [ADR-011](DECISIONS.md).
 
@@ -11,6 +11,8 @@ Tras retomar Workers AI se completaron los lotes, el registro de fallos y la ver
 La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local y dejó el corte `2026-12-03.2` con cuatro correcciones trazables. Conserva los archivos de cortes anteriores. Aplica la [ADR-017](DECISIONS.md#adr-017--separación-de-vigencia-evidencia-e-incertidumbre) antes de incorporar nuevas votaciones o interpretaciones.
 
 ## Próximos pasos
+
+La [configuración asistida](../prompts/029-configuracion-asistida-cloudflare.md) instaló las 24 skills de Cloudflare y registró en el perfil de Codex el servidor oficial. La solicitud de OAuth caducó antes de recibir respuesta. Reinicia la autorización interactiva con `codex mcp login cloudflare` cuando el operador pueda completar el consentimiento. Usa la [conexión de acceso mínimo](WORKERS_AI.md#conexión-opcional-de-codex) y registra en GitHub únicamente el token con permisos Workers AI Read y Billing Read, limitado a su cuenta. Con los secretos y la custodia editorial listos, ejecuta el ensayo alojado de [KI-003](KNOWN_ISSUES.md).
 
 La [puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) publicó el [Observatorio](https://ivirocker.github.io/observatorio-de-derechos/) en GitHub Pages. Se comprobó HTTPS anónimo, redirección, SHA y navegación en escritorio y móvil emulado. El [informe de migración](../GITHUB_MIGRATION_REPORT.md) registra las ejecuciones y los criterios pendientes de F7.
 
@@ -41,4 +43,4 @@ Retoma [KI-003](KNOWN_ISSUES.md) comprobando los nombres de los secretos y la va
 
 Se incorpora el emblema del nuevo logo en la cabecera mediante un WebP optimizado, manteniendo el nombre accesible y la identidad cromática del sitio. Se añade una prueba de carga y anchura en ambos temas. La comprobación de compilación y navegación queda pendiente de GitHub Actions; los iconos PWA y favicon anteriores permanecen sin cambios.
 
-La primera publicación del emblema falló en tres pruebas E2E ([ejecución 47207828040](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47207828040)): CSP bloqueaba el WebP incrustado como data URI y la cabecera excedía el ancho de tableta. Se fuerza un archivo local con `?no-inline`, se incluye en el precache PWA y en la validación del artefacto, y se recupera el ancho de marca anterior en pantallas estrechas. Se conserva CSP sin cambios. Nueva publicación pendiente de comprobación.
+La primera publicación del emblema falló en tres pruebas E2E ([ejecución 47207828040](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47207828040)): CSP bloqueaba el WebP incrustado como data URI y la cabecera excedía el ancho de tableta. Se fuerza un archivo local con `?no-inline`, se incluye en el precache PWA y en la validación del artefacto, y se recupera el ancho de marca anterior en pantallas estrechas. Se conserva CSP sin cambios. La [siguiente ejecución](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47208329752) confirmó la carga del emblema y dejó un fallo a 320 píxeles. La reproducción local aisló el desbordamiento en el titular de portada. Se redujo su tamaño mínimo para pantallas estrechas. En Windows pasaron la compilación para Pages, 102 pruebas de Vitest con dos procesos y los 42 recorridos de Playwright.

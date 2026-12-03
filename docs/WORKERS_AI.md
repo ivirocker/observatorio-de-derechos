@@ -61,6 +61,10 @@ npm.cmd run ai -- batch --boe local/seleccion-boe.json
 
 El segundo comando prepara el material y comprueba las huellas. Generar otro borrador con `--live` requiere autorización y una reserva disponible en el mismo presupuesto de la cuenta. Las [puertas de publicación](UPDATE_PIPELINE.md#puertas-de-publicación) siguen aplicándose a toda ficha.
 
+## Conexión opcional de Codex
+
+La [guía de Cloudflare para Codex](https://developers.cloudflare.com/agent-setup/prompt.md) permite instalar sus skills y registrar el MCP oficial para administración interactiva. Activa OAuth con el acceso mínimo (**Minimal**). Si caduca el consentimiento tras registrar el servidor, vuelve a iniciarlo con `codex mcp login cloudflare`. Este acceso corresponde al operador y tiene un ciclo distinto del token limitado de Actions. Para la ejecución semanal, GitHub requiere los dos secretos del [manual](OPERATIONS.md#activar-el-entorno-autorizado), la clave pública editorial y la habilitación expresa que se describe abajo. [Permisos del MCP](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/)
+
 ## Ensayar una ficha publicada en GitHub
 
 En **Actions → Actualizar y publicar Observatorio → Run workflow**, selecciona `editorial` y escribe el identificador de una ficha en `change_id`. La operación verifica que la ficha tiene material, comprueba los secretos y la clave pública, y comparte cuota y bloqueo diario con la actualización semanal. El resumen enlaza el archivo cifrado si la respuesta supera las validaciones. La ejecución manual carece de permisos de escritura y no modifica los JSON ni publica en Pages. El primer ensayo recomendado usa `permiso-donacion-viva-2025`. La estimación local fue de 378 neuronas por intento. Cualquier afirmación jurídica del borrador requiere cotejo con las fuentes y las versiones de la ficha.
