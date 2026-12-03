@@ -4,10 +4,10 @@
 
 | Referencia | Estado verificable |
 | --- | --- |
-| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos). El último SHA remoto acreditado consta en el [informe de migración](GITHUB_MIGRATION_REPORT.md). La revisión local de entrega está pendiente de sincronización autorizada. La comprobación más reciente acreditó acceso administrativo de lectura, repositorio privado, Actions deshabilitado y Pages sin configurar. |
-| URL pública real | Pendiente. Tanto la [dirección prevista](https://ivirocker.github.io/observatorio-de-derechos/) como su manifiesto devolvieron HTTP 404. |
+| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos), público y sincronizado con autorización expresa. El SHA remoto y las ejecuciones se registran en el [informe de migración](GITHUB_MIGRATION_REPORT.md). |
+| URL pública real | [URL asignada por GitHub Pages](https://ivirocker.github.io/observatorio-de-derechos/). HTTPS obligatorio. El primer despliegue y la comprobación anónima siguen pendientes. |
 | Disponibilidad local | La aplicación estática funciona mediante el [README](README.md#ejecutar-la-aplicación-en-windows). El catálogo, las herramientas, la memoria y la automatización se conservan en Git. |
-| Último estado operativo | La adquisición y la recuperación se han ensayado localmente. El funcionamiento de Pages y la actualización semanal alojada siguen pendientes. Véase [automatización](#estado-de-la-automatización). |
+| Último estado operativo | Actions habilitado y primer ensayo alojado registrado en el [informe de migración](GITHUB_MIGRATION_REPORT.md). El bloqueo de gasto del almacenamiento compartido se debe verificar antes de publicar los artefactos. |
 
 ## Estado de las funcionalidades y criterios
 
@@ -83,11 +83,11 @@ El inventario del BOE abarca del 1 de enero de 2020 al 2 de diciembre de 2026. A
 
 ## Acciones manuales pendientes
 
-1. Autorizar la sincronización de la revisión de entrega, la visibilidad pública de GitHub y la activación de Actions y Pages. Revisar la cuenta y sus límites antes del primer trabajo. [Manual de administración](docs/OPERATIONS.md#activar-el-entorno-autorizado)
+1. Confirmar el bloqueo de gasto del almacenamiento compartido de Actions. La sincronización, la visibilidad pública y la activación ya están autorizadas. [Manual de administración](docs/OPERATIONS.md#activar-el-entorno-autorizado)
 2. Verificar el HTTPS desde una sesión anónima, la recepción de un aviso mediante un buzón aprobado y una instalación en Android físico. Registrar URL, SHA, cortes, dispositivos y resultados.
 3. Acreditar `preview`, `update`, un evento del calendario y una recuperación. Si se autoriza Workers AI, conectar una cuenta Workers Free y comprobar cuota y evidencia del primer lote autenticado. La operación ordinaria puede seguir con IA desactivada. [Guía de recuperación](docs/RECOVERY.md)
 4. Resolver los pendientes de cobertura y calidad que afectan a los criterios de aceptación. Cuando se cumplan, decidir la versión en la rama verificada y crear la etiqueta estable. [Hoja de ruta](docs/ROADMAP.md#mejoras-futuras)
 
 ## Continuar el desarrollo desde otro ordenador
 
-Obtén un clon autorizado de GitHub y verifica el commit antes de empezar. Mientras la entrega esté pendiente de sincronización, usa una copia Git aprobada de la revisión local para acceder a los documentos nuevos. Con Git, Node 24, npm y Python, abre [AGENTS.md](AGENTS.md), instala con `npm ci` y sigue el [README](README.md). Trabaja en una rama, valida los cambios, conserva el historial y registra el corte y los resultados. El [manual de mantenimiento](docs/MAINTENANCE.md) reúne las tareas semanales y [la guía de IA](docs/AI_PROVIDER.md) permite continuar sin Workers AI o sustituirlo.
+Obtén un clon autorizado de GitHub y verifica el commit antes de empezar. Con Git, Node 24, npm y Python, abre [AGENTS.md](AGENTS.md), instala con `npm ci` y sigue el [README](README.md). Trabaja en una rama, valida los cambios, conserva el historial y registra el corte y los resultados. El [manual de mantenimiento](docs/MAINTENANCE.md) reúne las tareas semanales y [la guía de IA](docs/AI_PROVIDER.md) permite continuar sin Workers AI o sustituirlo.

@@ -35,3 +35,5 @@
 - Se consolidan los manuales de usuario, administración, mantenimiento, recuperación y sustitución del proveedor de IA. La [entrega](INFORME_FINAL.md) registra el resultado de las pruebas, el presupuesto, la cobertura y los criterios pendientes de la versión estable.
 
 - Se verifica el estado remoto de F1 y F7. Se incorpora el [archivo editorial cifrado](docs/WORKERS_AI.md#archivo-editorial-cifrado) para recuperar borradores de Workers AI y cotejarlos antes de incorporar datos al catálogo.
+
+- Se sincroniza el repositorio autorizado, se configura Pages con HTTPS obligatorio y se habilita Actions. El primer ensayo alojado identifica un selector ambiguo y una instalación larga de paquetes del sistema. Se ajustan los recorridos y la instalación del navegador. La puesta en servicio sigue en el [informe de migración](GITHUB_MIGRATION_REPORT.md).

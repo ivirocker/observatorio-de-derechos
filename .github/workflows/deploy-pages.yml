@@ -178,8 +178,9 @@ jobs:
         run: python3 .github/workflows/check_memory.py
       - name: Ejecutar pruebas unitarias y de integración
         run: npm test
-      - name: Instalar Chromium para comprobar el artefacto
-        run: npx playwright install --with-deps --only-shell chromium
+      - name: Instalar Chromium de Playwright
+        timeout-minutes: 2
+        run: npx playwright install --only-shell chromium
       - name: Compilar y probar la web con el prefijo de Pages
         env:
           VITE_OBSERVATORIO_CORRECTIONS_EMAIL: ${{ vars.OBSERVATORIO_CORRECTIONS_EMAIL }}

@@ -51,7 +51,7 @@ test('cuenta fichas en el panorama y ofrece una tabla equivalente al gráfico', 
   await page.getByRole('combobox', { name: 'Año de publicación', exact: true }).selectOption('2024');
   await expect(page.getByText('Fichas del año 2024')).toBeVisible();
   await chart.getByRole('link', { name: '2024', exact: true }).click();
-  await expect(page.getByLabel('Año de publicación')).toHaveValue('2024');
+  await expect(page.getByRole('combobox', { name: 'Año de publicación', exact: true })).toHaveValue('2024');
 });
 
 test('navega desde una ficha a la comparación y a las fuentes de sus hitos', async ({ page }) => {
