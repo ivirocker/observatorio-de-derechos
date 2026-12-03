@@ -292,6 +292,7 @@ summary:hover { text-decoration: underline; }
 .footer-layout a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 @media (max-width: 63rem) {
+  .brand-mark { width: 2.55rem; }
   .shell { width: calc(100% - 3rem); }
   .desktop-nav { gap: .27rem; }
   .theme-label { display: none; }
@@ -326,7 +327,7 @@ summary:hover { text-decoration: underline; }
   .filters-inline .field { flex: 1 1 100%; }
   .actions { column-gap: 1rem; }
   .brand { gap: .5rem; }
-  .brand-mark { width: 3rem; }
+  .brand-mark { width: 2.3rem; }
   .page-intro { margin-bottom: var(--space-4); }
   .parliament-table, .coverage-table { display: block; min-width: 0; }
   .parliament-table thead, .coverage-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }

@@ -1,4 +1,4 @@
-import emblem from '../design-system/observatorio-emblema.webp';
+import emblem from '../design-system/observatorio-emblema.webp?no-inline';
 import { ThemeButton } from '../design-system/ThemeButton';
 import { paths } from '../navigation/routes';
 import type { Route } from '../navigation/routes';

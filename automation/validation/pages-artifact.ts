@@ -41,7 +41,7 @@ async function checkPages() {
       const file = new URL(encodeURIComponent(entry.name), directory);
       if (type !== 'root' && type !== 'data' && (!entry.isFile() ||
           !(type === 'icons' ? installIcons.includes(entry.name) :
-            (type === 'assets' ? /\.(?:js|css|woff2)$/ : /^[-a-z]+\.txt$/).test(entry.name)))) {
+            (type === 'assets' ? /\.(?:js|css|woff2|webp)$/ : /^[-a-z]+\.txt$/).test(entry.name)))) {
         throw new Error('Archivo inesperado en recursos de Pages.');
       }
       if (entry.isDirectory()) {

@@ -10,7 +10,7 @@ export function pwaPublication(): Plugin {
     name: 'observatorio-pwa',
     async writeBundle({ dir }) {
       if (!dir) throw new Error('El Service Worker requiere un directorio de compilación.');
-      const assets = (await readdir(join(dir, 'assets'))).filter((file) => /\.(?:js|css|woff2)$/.test(file));
+      const assets = (await readdir(join(dir, 'assets'))).filter((file) => /\.(?:js|css|woff2|webp)$/.test(file));
       const files = ['index.html', 'favicon.png', 'manifest.webmanifest',
         ...installIcons.map((name) => 'icons/' + name), ...assets.map((name) => 'assets/' + name)].sort();
       const source = await readFile(new URL('./pwa-shell.js', import.meta.url), 'utf8');

@@ -40,3 +40,5 @@ Retoma [KI-003](KNOWN_ISSUES.md) comprobando los nombres de los secretos y la va
 ### Identidad visual (3 de diciembre de 2026)
 
 Se incorpora el emblema del nuevo logo en la cabecera mediante un WebP optimizado, manteniendo el nombre accesible y la identidad cromática del sitio. Se añade una prueba de carga y anchura en ambos temas. La comprobación de compilación y navegación queda pendiente de GitHub Actions; los iconos PWA y favicon anteriores permanecen sin cambios.
+
+La primera publicación del emblema falló en tres pruebas E2E ([ejecución 47207828040](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47207828040)): CSP bloqueaba el WebP incrustado como data URI y la cabecera excedía el ancho de tableta. Se fuerza un archivo local con `?no-inline`, se incluye en el precache PWA y en la validación del artefacto, y se recupera el ancho de marca anterior en pantallas estrechas. Se conserva CSP sin cambios. Nueva publicación pendiente de comprobación.

@@ -109,7 +109,7 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
   test.skip(Boolean(process.env.PLAYWRIGHT_PUBLIC_URL), 'La sustitución de versión se prueba en un servidor aislado.');
   const dist = new URL('../../dist/', import.meta.url);
   const mime: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css',
-    json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', woff2: 'font/woff2' };
+    json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', woff2: 'font/woff2', webp: 'image/webp' };
   let newWorker = false;
   const server = createServer((request, response) => {
     const path = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
