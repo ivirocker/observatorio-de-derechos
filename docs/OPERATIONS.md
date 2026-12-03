@@ -20,6 +20,7 @@ Las fichas y los filtros se comparten por fragmento de URL. El navegador recarga
 | `OBSERVATORIO_PAGES_ENABLED` | Variable del repositorio que permite desplegar desde `main` público. |
 | `OBSERVATORIO_CORRECTIONS_EMAIL` | Variable del repositorio con el buzón editorial autorizado. Se incorpora al cliente como dirección pública. [Aceptar el canal](ADVANCED_FEATURES.md#avisos-de-errores) |
 | `OBSERVATORIO_AI_ENABLED` y `CLOUDFLARE_AI_DAILY_NEURONS` | Variables del repositorio para activar IA y reducir su tope interno. [Presupuesto y comprobación del proveedor](WORKERS_AI.md#modelo-y-coste) |
+| `OBSERVATORIO_AI_ARCHIVE_PUBLIC_KEY` | Variable con la clave pública RSA de la custodia editorial. Configúrala antes de habilitar IA. [Archivo y recuperación](WORKERS_AI.md#archivo-editorial-cifrado) |
 | `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` | Secretos de repositorio que consume exclusivamente el paso de inferencia del trabajo `prepare`. Configúralos solo para la cuenta y el token autorizados. [Guía de Workers AI](WORKERS_AI.md) · [Secretos de Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) |
 
 ## Verificar la primera ejecución alojada

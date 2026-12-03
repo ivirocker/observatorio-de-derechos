@@ -4,4 +4,4 @@ Guarda cada encargo del proyecto en un archivo `NNN-tema.md` con un prefijo num�
 
 [Fuentes](../docs/SOURCES.md) registra su procedencia. Los requisitos vigentes se mantienen en el [registro de requisitos](../docs/REQUIREMENTS.md).
 
-El archivo contiene la secuencia 001–026. El [registro 025](025-consultas-de-estado.md) incorpora tres consultas breves anteriores. Las reanudaciones con el mismo texto están representadas por los [registros del histórico](009-reanudacion-historico.md), [Workers AI](013-reanudacion-workers-ai.md) y la [actualización semanal](020-reanudacion-actualizacion-semanal.md). La última reanudación aplica ese mismo encargo al cierre de la [entrega](026-entrega-definitiva.md).
+El archivo contiene la secuencia 001–027. El [registro 025](025-consultas-de-estado.md) incorpora tres consultas breves anteriores. Las reanudaciones con el mismo texto están representadas por los [registros del histórico](009-reanudacion-historico.md), [Workers AI](013-reanudacion-workers-ai.md) y la [actualización semanal](020-reanudacion-actualizacion-semanal.md). La última reanudación aplica ese mismo encargo al cierre de la [entrega](026-entrega-definitiva.md).

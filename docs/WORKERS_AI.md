@@ -47,9 +47,9 @@ La interfaz [AnalysisProvider](../automation/ai/provider.ts) concentra la compro
 
 ## Ejecución semanal alojada
 
-El [workflow](../.github/workflows/deploy-pages.yml) activa IA únicamente con `OBSERVATORIO_AI_ENABLED=true` y con bloques concretos de una comparación oficial. Reserva una ejecución por día UTC en la caché de Actions antes de inferir y evita la última hora UTC para conservar un único día de cuota por ejecución. Se serializa con la publicación y exige Workers Free en la llamada autenticada. La marca de reserva carece de contenido editorial y el tope gratuito del proveedor sigue siendo obligatorio.
+El [workflow](../.github/workflows/deploy-pages.yml) activa IA únicamente con `OBSERVATORIO_AI_ENABLED=true`, una clave pública editorial válida y bloques concretos de una comparación oficial. Comprueba que se guardó la reserva de la ejecución en la caché de Actions antes de inferir y evita la última hora UTC para conservar un único día de cuota por ejecución. Se serializa con la publicación y exige Workers Free en la llamada autenticada. La marca de reserva carece de contenido editorial y el tope gratuito del proveedor sigue siendo obligatorio.
 
-La cola se identifica con las huellas de ambas redacciones y conserva los estados entre inicios de runner. Un fallo recuperable vuelve a la cola a partir del día UTC siguiente. Al terminar el runner se descarta la prosa generada. El registro conserva referencias, huellas, estado y metadatos estructurados de revisión, como dimensiones y número de citas o dudas. Esto permite recuperar el material exacto sin tratar la propuesta como evidencia jurídica. La adquisición válida puede continuar durante un fallo de IA.
+La cola se identifica con las huellas de ambas redacciones y conserva los estados entre inicios de runner. Un fallo recuperable vuelve a la cola a partir del día UTC siguiente. Los borradores validados se guardan en el [archivo editorial cifrado](#archivo-editorial-cifrado). El registro JSON conserva referencias, huellas, estado y metadatos estructurados de revisión, como dimensiones y número de citas o dudas. Si falla el archivado de un borrador, su tarea queda en cola. La adquisición válida puede continuar durante un fallo de IA.
 
 Para recuperar el material de una tarea, copia su identificador de `weekly/status.json` y ejecuta en PowerShell desde un entorno autorizado.
 
@@ -60,3 +60,22 @@ npm.cmd run ai -- batch --boe local/seleccion-boe.json
 ```
 
 El segundo comando prepara el material y comprueba las huellas. Generar otro borrador con `--live` requiere autorización y una reserva disponible en el mismo presupuesto de la cuenta. Las [puertas de publicación](UPDATE_PIPELINE.md#puertas-de-publicación) siguen aplicándose a toda ficha.
+
+## Archivo editorial cifrado
+
+1. Autoriza la cuenta dedicada Workers Free y configura los secretos del [manual](OPERATIONS.md#activar-el-entorno-autorizado). La custodia editorial genera un par RSA de 3.072 o 4.096 bits, conserva la clave privada PEM en el almacén autorizado y configura solo la clave pública PEM SPKI como variable `OBSERVATORIO_AI_ARCHIVE_PUBLIC_KEY` de GitHub. Se admite una clave privada protegida por contraseña. Activa `OBSERVATORIO_AI_ENABLED` después de comprobar la cuota y la disponibilidad de almacenamiento.
+2. En la ejecución de GitHub Actions, comprueba el SHA y el resumen del trabajo prepare. Abre el artefacto `observatorio-ai-cifrado-NÚMERO_INTENTO` desde esa ejecución. El flujo cifra los borradores con AES-256-GCM y protege la clave de cada archivo con RSA-OAEP y SHA-256. Se conservan 14 días. Donde la revisión requiera más tiempo, conserva el archivo cifrado en el almacén editorial autorizado. Los usuarios autenticados con acceso al repositorio pueden descargar los artefactos. Solo la custodia editorial puede leer los borradores. [Descarga y acceso a artefactos](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
+3. Descarga y abre el archivo en un entorno autorizado. El ejemplo usa GitHub CLI y una clave privada protegida. Introduce la contraseña en la entrada oculta. La operación da error si la salida ya existe, la clave no coincide o el cifrado está dañado.
+
+```powershell
+New-Item -ItemType Directory -Force local/ai/review | Out-Null
+gh run download RUN_ID -R ivirocker/observatorio-de-derechos -n observatorio-ai-cifrado-NUMERO_INTENTO -D local/ai/review
+$env:OBSERVATORIO_AI_ARCHIVE_PASSPHRASE = Read-Host -MaskInput
+try {
+    node automation/ai/archive-command.ts open local/ai/review/observatorio-ai-cifrado.json 'RUTA_PRIVADA_PEM' local/ai/review/borradores.json
+} finally {
+    Remove-Item Env:OBSERVATORIO_AI_ARCHIVE_PASSPHRASE
+}
+```
+
+4. Coteja la propuesta con las huellas y referencias de `weekly/status.json` y la revisión de catálogo registrada. Recupera los textos oficiales con `inspect-ai` si es necesario. Verifica hechos, fechas, colectivos e interpretaciones antes de proponer una ficha conforme al [contrato](DATA_SPEC.md) y a la [metodología](ANALYSIS_METHOD.md). Mantén los borradores y las claves fuera del repositorio y de Pages. La revisión editorial usa los archivos cifrados de la ejecución identificada y las fuentes oficiales como evidencia.

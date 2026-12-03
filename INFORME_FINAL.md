@@ -4,7 +4,7 @@
 
 | Referencia | Estado verificable |
 | --- | --- |
-| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos). El último SHA remoto acreditado consta en el [informe de migración](GITHUB_MIGRATION_REPORT.md). La revisión local de entrega está pendiente de sincronización autorizada. El conector disponible no devolvió metadatos de este repositorio en la última comprobación. |
+| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos). El último SHA remoto acreditado consta en el [informe de migración](GITHUB_MIGRATION_REPORT.md). La revisión local de entrega está pendiente de sincronización autorizada. La comprobación más reciente acreditó acceso administrativo de lectura, repositorio privado, Actions deshabilitado y Pages sin configurar. |
 | URL pública real | Pendiente. Tanto la [dirección prevista](https://ivirocker.github.io/observatorio-de-derechos/) como su manifiesto devolvieron HTTP 404. |
 | Disponibilidad local | La aplicación estática funciona mediante el [README](README.md#ejecutar-la-aplicación-en-windows). El catálogo, las herramientas, la memoria y la automatización se conservan en Git. |
 | Último estado operativo | La adquisición y la recuperación se han ensayado localmente. El funcionamiento de Pages y la actualización semanal alojada siguen pendientes. Véase [automatización](#estado-de-la-automatización). |
@@ -44,7 +44,7 @@ La siguiente tabla aplica los criterios de [REQUIREMENTS.md](docs/REQUIREMENTS.m
 
 ## Estado de la automatización
 
-El [workflow](.github/workflows/deploy-pages.yml) define ejecución semanal los lunes a las 07:23 en Europe/Madrid y modos manuales. Separa adquisición y validación, guardado de datos y despliegue. Su entrada es el índice de lotes versionado y su salida es el artefacto validado. La verificación local y la transferencia Git se pueden ejecutar sin cuenta de IA. La información verificada del catálogo y los borradores editoriales tienen procesos separados. La prosa generada por el runner es temporal mientras no exista un destino privado aprobado.
+El [workflow](.github/workflows/deploy-pages.yml) define ejecución semanal los lunes a las 07:23 en Europe/Madrid y modos manuales. Separa adquisición y validación, guardado de datos y despliegue. Su entrada es el índice de lotes versionado y su salida es el artefacto validado. La verificación local y la transferencia Git se pueden ejecutar sin cuenta de IA. La información verificada del catálogo y los borradores editoriales tienen procesos separados. Se preparó y probó localmente el archivado cifrado de borradores para revisión editorial. Quedan su activación y verificación alojada con cuenta gratuita, secretos y custodia editorial autorizados. [Archivo editorial](docs/WORKERS_AI.md#archivo-editorial-cifrado)
 
 En la [auditoría local](docs/SOFTWARE_AUDIT.md), la adquisición del 26 de noviembre al 2 de diciembre recuperó seis sumarios, un día sin edición acreditado, 66 candidatos y cuatro originales. Reintentar el mismo día mantuvo un solo intervalo. El Congreso quedó pendiente, el Senado devolvió una muestra y el lote carecía de pares de redacciones aptos para IA. Falta acreditar un evento real que guarde y publique el mismo SHA en GitHub. [Operación manual](docs/UPDATE_PIPELINE.md#actualización-manual)
 

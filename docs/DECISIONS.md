@@ -259,3 +259,15 @@
 **Decisión.** Declarar la política de contenido en los documentos HTML generados por Vite. Permitir en portada los recursos propios y en la página de error su bloque de estilo identificado por huella. Bloquear el envío directo de formularios, las referencias base y las conexiones desde la portada a servidores externos.
 
 **Justificación.** La aplicación y la PWA cargan todos sus recursos del mismo origen y los avisos se preparan en el navegador. Las fuentes oficiales siguen accesibles por navegación. El alojamiento estático permite distribuir esta protección con cada revisión. Su alcance y la prueba sobre HTTPS se registran en la [auditoría](SOFTWARE_AUDIT.md).
+
+## ADR-023 · Custodia de los borradores de IA
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Los runners son efímeros y el repositorio de Pages se prevé público. El equipo editorial necesita recuperar el borrador exacto para cotejar sus citas antes de incorporar información al catálogo.
+
+**Decisión.** Conservar en un artefacto de Actions cifrado con una clave pública editorial los borradores validados estructuralmente. Mantener las huellas y el estado de cada tarea en el registro semanal. Si el archivado falla, mantener la tarea en cola y preservar el corte jurídico.
+
+**Justificación.** La custodia de la clave privada queda fuera del workflow. El artefacto tiene tamaño y caducidad acotados, y permite recuperar el borrador desde otro equipo autorizado sin volver a consumir inferencia. Las funciones criptográficas proceden de Node y la publicación estática sigue usando solo el catálogo validado.
+
+**Consecuencia.** La activación de IA requiere una clave pública válida y una reserva diaria confirmada. La prueba alojada y el procedimiento de recuperación se registran en la [guía](WORKERS_AI.md#archivo-editorial-cifrado).

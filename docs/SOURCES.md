@@ -155,3 +155,5 @@ El [encargo 023](../prompts/023-optimizacion-integral.md) define la fase de opti
 El [encargo 024](../prompts/024-auditoria-integral.md) define la auditoría técnica. Los enlaces cotejados, los resultados y los criterios pendientes están en la [auditoría integral](SOFTWARE_AUDIT.md).
 
 La revisión de [entrega definitiva](../prompts/026-entrega-definitiva.md) incorporó al archivo las [consultas de estado](../prompts/025-consultas-de-estado.md) que estaban dispersas. El [informe final](../INFORME_FINAL.md) vincula las pruebas y el alcance con las fuentes vigentes.
+
+El [encargo 027](../prompts/027-puesta-en-servicio-f1-f7.md) retoma F1 y F7. La [comprobación de GitHub](../GITHUB_MIGRATION_REPORT.md) y la [guía de archivo editorial](WORKERS_AI.md#archivo-editorial-cifrado) registran la evidencia y las fuentes de operación.

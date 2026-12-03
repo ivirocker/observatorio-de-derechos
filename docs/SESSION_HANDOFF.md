@@ -12,6 +12,10 @@ La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local 
 
 ## Próximos pasos
 
+La [revisión de puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) confirmó acceso al remoto privado y coincidencia de su SHA con la referencia local. GitHub devolvió Actions deshabilitado, Pages sin configurar y cero ejecuciones. El [informe de migración](../GITHUB_MIGRATION_REPORT.md) reúne la evidencia. La primera acción en GitHub requiere autorización de sincronización, cambio de visibilidad y activación gratuita. Conserva el orden del [manual](OPERATIONS.md#activar-el-entorno-autorizado).
+
+El [archivo editorial cifrado](WORKERS_AI.md#archivo-editorial-cifrado) permite recuperar propuestas de IA en otro equipo autorizado. Queda configurar la clave pública y los secretos de una cuenta Workers Free autorizada, generar el primer borrador y comprobar la recuperación y el cotejo. El primer despliegue y la primera actualización se pueden verificar con la IA desactivada.
+
 La tarea interrumpida fue la [entrega definitiva](../prompts/026-entrega-definitiva.md). Ya existían el clon limpio, las baterías completas de la revisión de partida y el primer borrador de los manuales. La reanudación consolidó los documentos, retomó la medición del artefacto y registró la matriz de [aceptación](../INFORME_FINAL.md). La etiqueta estable depende del resultado pendiente en GitHub, la cobertura y las comprobaciones de calidad. La [medición de rendimiento](../INFORME_FINAL.md#informe-final-de-pruebas) define el perfil para continuar KI-010.
 
 La [auditoría integral](SOFTWARE_AUDIT.md) registra las correcciones y los pendientes por gravedad. Para la aceptación final acredita primero el HTTPS público y la ejecución alojada de Actions. Después completa el cotejo editorial y las comprobaciones de recepción y acceso con los casos del informe.
