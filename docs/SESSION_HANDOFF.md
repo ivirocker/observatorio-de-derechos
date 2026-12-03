@@ -12,7 +12,7 @@ La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local 
 
 ## Próximos pasos
 
-La [configuración asistida](../prompts/029-configuracion-asistida-cloudflare.md) instaló las 24 skills de Cloudflare y registró en el perfil de Codex el servidor oficial. La solicitud de OAuth caducó antes de recibir respuesta. Reinicia la autorización interactiva con `codex mcp login cloudflare` cuando el operador pueda completar el consentimiento. Usa la [conexión de acceso mínimo](WORKERS_AI.md#conexión-opcional-de-codex) y registra en GitHub únicamente el token con permisos Workers AI Read y Billing Read, limitado a su cuenta. Con los secretos y la custodia editorial listos, ejecuta el ensayo alojado de [KI-003](KNOWN_ISSUES.md).
+La [configuración asistida](../prompts/029-configuracion-asistida-cloudflare.md) instaló las 24 skills de Cloudflare y registró en el perfil de Codex el servidor oficial. OAuth quedó confirmado tras reiniciar la [autorización](WORKERS_AI.md#conexión-opcional-de-codex). El panel muestra la revisión del token con Workers AI Read y Billing Read para la cuenta actual. Espera la confirmación de creación y transfiere el token directamente a GitHub Actions Secrets. Con los secretos y la custodia editorial listos, ejecuta el ensayo alojado de [KI-003](KNOWN_ISSUES.md).
 
 La [puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) publicó el [Observatorio](https://ivirocker.github.io/observatorio-de-derechos/) en GitHub Pages. Se comprobó HTTPS anónimo, redirección, SHA y navegación en escritorio y móvil emulado. El [informe de migración](../GITHUB_MIGRATION_REPORT.md) registra las ejecuciones y los criterios pendientes de F7.
 

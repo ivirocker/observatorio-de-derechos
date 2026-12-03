@@ -43,7 +43,7 @@ El uso previsto es un sitio informativo con archivos estáticos y consulta de fu
 
 1. Acreditar el primer disparo semanal real. La primera ventana prevista es el 7 de diciembre de 2026 a las 07:23 de Madrid.
 2. Completar la prueba de instalación en Android físico y la recepción de un aviso mediante un buzón editorial autorizado. Para recuperación, aplicar el [procedimiento](docs/RECOVERY.md) si se detecta una regresión publicada.
-3. Completar el consentimiento interactivo de Cloudflare con acceso mínimo, conectar la cuenta Workers Free y configurar los secretos y verificar la primera inferencia real con evidencia y cuota en el panel. Configurar la clave pública de la custodia editorial y comprobar que el borrador cifrado se pueda recuperar y cotejar. El sitio y la adquisición del BOE pueden operar sin esa conexión. [Archivo editorial](docs/WORKERS_AI.md#archivo-editorial-cifrado)
+3. Crear el token limitado en la sesión autorizada de Cloudflare, comprobar el plan Workers Free y configurar los secretos y verificar la primera inferencia real con evidencia y cuota en el panel. Configurar la clave pública de la custodia editorial y comprobar que el borrador cifrado se pueda recuperar y cotejar. El sitio y la adquisición del BOE pueden operar sin esa conexión. [Archivo editorial](docs/WORKERS_AI.md#archivo-editorial-cifrado)
 4. El reintento alojado confirmó el acceso a la muestra del Senado. Completar la consulta pendiente del Congreso y continuar la revisión de impactos, periodos y fuentes documentada en [problemas pendientes](docs/KNOWN_ISSUES.md). Los datos adquiridos por el workflow alimentan el tablón, y las altas jurídicas dependen de verificación editorial.
 
 ## Recuperación y continuación
