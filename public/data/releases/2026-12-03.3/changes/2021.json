@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-03.3",
+  "year": 2021,
+  "changes": [
+    {
+      "id": "prestacion-ayuda-para-morir-2021",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-eutanasia-2021-original",
+          "boe-codigo-penal-articulo-143-original",
+          "boe-codigo-penal-articulo-143-historico"
+        ]
+      },
+      "changeKey": "articulo-143",
+      "lawId": "es-boe-a-2021-4628",
+      "year": 2021,
+      "title": "Reconocimiento de la prestación de ayuda para morir en los supuestos legales",
+      "summary": {
+        "text": "La ley reconoció el derecho a solicitar y recibir la prestación si se cumplen sus requisitos y estableció una excepción penal para actuar bajo la ley.",
+        "evidenceIds": [
+          "boe-eutanasia-2021-original"
+        ]
+      },
+      "categoryId": "derechos-ciudadanos",
+      "collectiveIds": [
+        "personas-afectadas-por-padecimientos-graves"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "prestacion-ayuda-para-morir-2021-articulo",
+          "beforeVersionId": "prestacion-ayuda-para-morir-2021-antes",
+          "afterVersionId": "prestacion-ayuda-para-morir-2021-despues"
+        }
+      ],
+      "voteIds": [
+        "congreso-xiv-eutanasia-conjunto"
+      ],
+      "before": {
+        "text": "El artículo 143 preveía una pena atenuada para la cooperación activa en los supuestos que describía. Ese artículo carecía de la excepción penal introducida en 2021.",
+        "evidenceIds": [
+          "boe-codigo-penal-articulo-143-original",
+          "boe-codigo-penal-articulo-143-historico"
+        ]
+      },
+      "after": {
+        "text": "Desde el 25 de junio de 2021, el artículo 143.5 excluye responsabilidad penal cuando se cumple la ley orgánica. Los artículos 4 y 5 rigen el acceso a la prestación.",
+        "evidenceIds": [
+          "boe-eutanasia-2021-original",
+          "boe-codigo-penal-articulo-143-historico"
+        ]
+      }
+    },
+    {
+      "id": "revalorizacion-pensiones-ipc-2021",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-pensiones-ipc-2021-original",
+          "boe-pensiones-revalorizacion-2021-previa",
+          "boe-lgss-articulo-58-historico"
+        ]
+      },
+      "changeKey": "articulo-58",
+      "lawId": "es-boe-a-2021-21652",
+      "year": 2021,
+      "title": "Revalorización de las pensiones contributivas según la inflación",
+      "summary": {
+        "text": "La ley introdujo una regla de actualización anual vinculada a la inflación media medida por el IPC.",
+        "evidenceIds": [
+          "boe-pensiones-ipc-2021-original"
+        ]
+      },
+      "categoryId": "pensiones",
+      "collectiveIds": [
+        "pensionistas-contributivos"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "revalorizacion-pensiones-ipc-2021-articulo",
+          "beforeVersionId": null,
+          "afterVersionId": "revalorizacion-pensiones-ipc-2021-despues"
+        }
+      ],
+      "voteIds": [
+        "senado-xiv-pensiones-exp-621-000038"
+      ],
+      "before": {
+        "text": "Para 2021 se estableció una revalorización específica del 0,9 % y se suspendió la aplicación del índice general anterior.",
+        "evidenceIds": [
+          "boe-pensiones-revalorizacion-2021-previa",
+          "boe-lgss-articulo-58-historico"
+        ]
+      },
+      "after": {
+        "text": "La redacción efectiva desde el 1 de enero de 2022 vinculó la actualización al promedio de las tasas interanuales del IPC de los doce meses previos a diciembre. Si el promedio era negativo, la cuantía no se reducía.",
+        "evidenceIds": [
+          "boe-pensiones-ipc-2021-original",
+          "boe-lgss-articulo-58-historico"
+        ]
+      }
+    },
+    {
+      "id": "causalidad-contrato-temporal-2021",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-reforma-laboral-2021-original",
+          "boe-et-2015-articulo-15-original",
+          "boe-et-historico-articulo-15",
+          "boe-reforma-laboral-2022-correccion"
+        ]
+      },
+      "changeKey": "articulo-15",
+      "lawId": "es-boe-a-2021-21788",
+      "year": 2021,
+      "title": "Limitación de las causas del contrato de duración determinada",
+      "summary": {
+        "text": "La reforma eliminó el contrato por obra o servicio determinado como modalidad ordinaria y limitó las causas del contrato de duración determinada.",
+        "evidenceIds": [
+          "boe-reforma-laboral-2021-original"
+        ]
+      },
+      "categoryId": "laboral",
+      "collectiveIds": [
+        "personas-trabajadoras-con-contratos-de-duracion-determinada"
+      ],
+      "milestones": {
+        "approval": {
+          "state": "known",
+          "date": "2021-12-28",
+          "evidenceIds": [
+            "boe-reforma-laboral-2021-original"
+          ]
+        },
+        "publication": {
+          "state": "known",
+          "date": "2021-12-30",
+          "evidenceIds": [
+            "boe-reforma-laboral-2021-original"
+          ]
+        },
+        "entryIntoForce": {
+          "state": "known",
+          "date": "2022-03-30",
+          "evidenceIds": [
+            "boe-reforma-laboral-2021-original",
+            "boe-et-historico-articulo-15"
+          ]
+        },
+        "repeal": {
+          "state": "not-applicable",
+          "reason": "No se acredita derogación del apartado 1 examinado.",
+          "evidenceIds": [
+            "boe-et-historico-articulo-15"
+          ]
+        }
+      },
+      "affected": [
+        {
+          "articleId": "causalidad-contrato-temporal-2021-articulo",
+          "beforeVersionId": "causalidad-contrato-temporal-2021-antes",
+          "afterVersionId": "causalidad-contrato-temporal-2021-despues"
+        }
+      ],
+      "voteIds": [
+        "congreso-xiv-rdl-32-2021-convalidacion"
+      ],
+      "before": {
+        "text": "La redacción anterior admitía la contratación por obra o servicio determinado, la eventual y la de interinidad, con los requisitos aplicables.",
+        "evidenceIds": [
+          "boe-et-2015-articulo-15-original",
+          "boe-et-historico-articulo-15"
+        ]
+      },
+      "after": {
+        "text": "Desde el 30 de marzo de 2022 el contrato se presume indefinido y el contrato de duración determinada queda limitado a circunstancias de la producción o a la sustitución. Los contratos anteriores tienen reglas transitorias.",
+        "evidenceIds": [
+          "boe-reforma-laboral-2021-original",
+          "boe-reforma-laboral-2022-correccion",
+          "boe-et-historico-articulo-15"
+        ]
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "id": "prestacion-ayuda-para-morir-2021-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-eutanasia-2021-original",
+          "boe-codigo-penal-articulo-143-original",
+          "boe-codigo-penal-articulo-143-historico"
+        ]
+      },
+      "changeId": "prestacion-ayuda-para-morir-2021",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La ley reconoce una prestación sometida a requisitos y garantías y excluye la responsabilidad penal en las actuaciones ajustadas a ella.",
+        "evidenceIds": [
+          "boe-eutanasia-2021-original",
+          "boe-codigo-penal-articulo-143-original",
+          "boe-codigo-penal-articulo-143-historico"
+        ]
+      },
+      "reasoning": "La comparación delimita el cambio al acceso bajo la ley y a la excepción penal del apartado añadido. Las situaciones ajenas a ese régimen se rigen por sus propias normas.",
+      "impacts": [
+        {
+          "id": "prestacion-ayuda-para-morir-2021-efecto",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-eutanasia-2021-original",
+              "boe-codigo-penal-articulo-143-original",
+              "boe-codigo-penal-articulo-143-historico"
+            ]
+          },
+          "collectiveIds": [
+            "personas-afectadas-por-padecimientos-graves"
+          ],
+          "direction": "expansion",
+          "statement": {
+            "text": "La ley reconoce una prestación sometida a requisitos y garantías y excluye la responsabilidad penal en las actuaciones ajustadas a ella.",
+            "evidenceIds": [
+              "boe-eutanasia-2021-original",
+              "boe-codigo-penal-articulo-143-original",
+              "boe-codigo-penal-articulo-143-historico"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "revalorizacion-pensiones-ipc-2021-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-pensiones-ipc-2021-original",
+          "boe-pensiones-revalorizacion-2021-previa",
+          "boe-lgss-articulo-58-historico"
+        ]
+      },
+      "changeId": "revalorizacion-pensiones-ipc-2021",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La redacción incorpora el vínculo legal con la inflación y la garantía de no reducir la pensión por una tasa media negativa.",
+        "evidenceIds": [
+          "boe-pensiones-ipc-2021-original",
+          "boe-pensiones-revalorizacion-2021-previa",
+          "boe-lgss-articulo-58-historico"
+        ]
+      },
+      "reasoning": "La comparación describe el mecanismo legal, con independencia del importe que pudiera resultar para un caso individual.",
+      "impacts": [
+        {
+          "id": "revalorizacion-pensiones-ipc-2021-efecto",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-pensiones-ipc-2021-original",
+              "boe-pensiones-revalorizacion-2021-previa",
+              "boe-lgss-articulo-58-historico"
+            ]
+          },
+          "collectiveIds": [
+            "pensionistas-contributivos"
+          ],
+          "direction": "expansion",
+          "statement": {
+            "text": "La redacción incorpora el vínculo legal con la inflación y la garantía de no reducir la pensión por una tasa media negativa.",
+            "evidenceIds": [
+              "boe-pensiones-ipc-2021-original",
+              "boe-pensiones-revalorizacion-2021-previa",
+              "boe-lgss-articulo-58-historico"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "causalidad-contrato-temporal-2021-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-reforma-laboral-2021-original",
+          "boe-et-2015-articulo-15-original",
+          "boe-et-historico-articulo-15"
+        ]
+      },
+      "changeId": "causalidad-contrato-temporal-2021",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La regla refuerza la estabilidad jurídica en la contratación al exigir una causa temporal acotada y eliminar la modalidad ordinaria por obra o servicio determinado.",
+        "evidenceIds": [
+          "boe-reforma-laboral-2021-original",
+          "boe-et-2015-articulo-15-original",
+          "boe-et-historico-articulo-15"
+        ]
+      },
+      "reasoning": "La comparación abarca las causas del apartado 1 y su transición. El precepto regula la modalidad del contrato y el análisis se circunscribe a ese efecto.",
+      "impacts": [
+        {
+          "id": "causalidad-contrato-temporal-2021-efecto",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-reforma-laboral-2021-original",
+              "boe-et-2015-articulo-15-original",
+              "boe-et-historico-articulo-15"
+            ]
+          },
+          "collectiveIds": [
+            "personas-trabajadoras-con-contratos-de-duracion-determinada"
+          ],
+          "direction": "expansion",
+          "statement": {
+            "text": "La regla refuerza la estabilidad jurídica en la contratación al exigir una causa temporal acotada y eliminar la modalidad ordinaria por obra o servicio determinado.",
+            "evidenceIds": [
+              "boe-reforma-laboral-2021-original",
+              "boe-et-2015-articulo-15-original",
+              "boe-et-historico-articulo-15"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

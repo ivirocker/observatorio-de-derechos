@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-03.3",
+  "year": 2024,
+  "changes": [
+    {
+      "id": "reforma-articulo-49-2024",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-01",
+        "evidenceIds": [
+          "boe-reforma",
+          "boe-constitucion-original",
+          "boe-constitucion-consolidada",
+          "congreso-pleno",
+          "senado-pleno"
+        ]
+      },
+      "changeKey": "articulo-49-redaccion",
+      "lawId": "es-boe-a-2024-3099",
+      "year": 2024,
+      "title": "Reforma del artículo 49 de la Constitución",
+      "summary": {
+        "text": "La reforma actualiza el artículo sobre los derechos de las personas con discapacidad. La nueva redacción recoge el ejercicio de estos derechos en condiciones de libertad e igualdad, así como la autonomía personal y la inclusión social.",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "categoryId": "igualdad-y-no-discriminacion",
+      "collectiveIds": [
+        "personas-con-discapacidad"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "constitucion-articulo-49",
+          "beforeVersionId": "constitucion-articulo-49-1978",
+          "afterVersionId": "constitucion-articulo-49-2024"
+        }
+      ],
+      "voteIds": [
+        "voto-congreso-2024-01-18-articulo-49",
+        "voto-senado-2024-01-25-articulo-49"
+      ],
+      "before": {
+        "text": "La redacción original se centraba en políticas públicas de previsión, tratamiento, rehabilitación e integración, y preveía amparo especial para el disfrute de los derechos constitucionales.",
+        "evidenceIds": [
+          "boe-constitucion-original"
+        ]
+      },
+      "after": {
+        "text": "La nueva redacción reconoce el ejercicio de los derechos en condiciones de libertad e igualdad reales y efectivas. También recoge el impulso de la autonomía personal y la inclusión social en entornos accesibles.",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "actions": [
+        {
+          "id": "iniciativa-reforma-articulo-49-2023",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-03",
+            "evidenceIds": [
+              "congreso-articulo-49-2024-iniciativa"
+            ]
+          },
+          "role": "initiative",
+          "actor": "Grupo Parlamentario Popular y Grupo Parlamentario Socialista",
+          "eventOn": "2023-12-29",
+          "statement": {
+            "text": "Los dos grupos presentaron conjuntamente la proposición de reforma constitucional (expediente 100/000001).",
+            "evidenceIds": [
+              "congreso-articulo-49-2024-iniciativa"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "permiso-donacion-viva-2025",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-03",
+        "evidenceIds": [
+          "boe-donacion-viva-2024",
+          "boe-et-art37-2024-antes-donacion",
+          "boe-et-art37-donacion-vigente",
+          "congreso-donacion-viva-aprobacion",
+          "congreso-donacion-viva-enmienda",
+          "senado-donacion-viva-dictamen"
+        ]
+      },
+      "changeKey": "et-37-3-g-donacion-viva",
+      "lawId": "es-boe-a-2024-26693",
+      "year": 2024,
+      "title": "Permiso retribuido para preparar una donación en vivo",
+      "summary": {
+        "text": "Desde el 3 de marzo de 2025 hay un permiso retribuido para actos preparatorios de donación de órganos o tejidos que deban hacerse dentro de la jornada.",
+        "evidenceIds": [
+          "boe-donacion-viva-2024",
+          "boe-et-art37-donacion-vigente"
+        ]
+      },
+      "categoryId": "laboral",
+      "collectiveIds": [
+        "personas-trabajadoras-donantes-en-vivo"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "estatuto-trabajadores-articulo-37",
+          "beforeVersionId": "et-articulo-37-noviembre-2024",
+          "afterVersionId": "et-articulo-37-donacion-2025"
+        }
+      ],
+      "voteIds": [
+        "senado-xv-donacion-dictamen-parcial",
+        "congreso-xv-donacion-enmienda-senado"
+      ],
+      "before": {
+        "text": "La lista legal de permisos retribuidos del artículo 37.3 no recogía un permiso específico para preparar una donación en vivo.",
+        "evidenceIds": [
+          "boe-et-art37-2024-antes-donacion"
+        ]
+      },
+      "after": {
+        "text": "Desde el 3 de marzo de 2025 se permite la ausencia retribuida, previo aviso y justificación, por el tiempo indispensable para los actos preparatorios que deban realizarse dentro de la jornada. El texto consolidado vigente recoge el permiso en la letra h).",
+        "evidenceIds": [
+          "boe-donacion-viva-2024",
+          "boe-et-art37-donacion-vigente"
+        ]
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "id": "evaluacion-articulo-49-2024",
+      "verification": {
+        "status": "pending",
+        "reviewedOn": "2026-12-01",
+        "reason": "La ficha documenta el cambio de redacción. La dirección del impacto jurídico queda pendiente de evaluación.",
+        "evidenceIds": [
+          "boe-reforma"
+        ]
+      },
+      "changeId": "reforma-articulo-49-2024",
+      "assessedOn": "2026-12-01",
+      "conclusion": null,
+      "reasoning": null,
+      "impacts": []
+    },
+    {
+      "id": "permiso-donacion-viva-2025-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-03",
+        "evidenceIds": [
+          "boe-donacion-viva-2024",
+          "boe-et-art37-2024-antes-donacion",
+          "boe-et-art37-donacion-vigente"
+        ]
+      },
+      "changeId": "permiso-donacion-viva-2025",
+      "assessedOn": "2026-12-03",
+      "conclusion": {
+        "text": "Se amplía el catálogo de permisos retribuidos del Estatuto para este supuesto.",
+        "evidenceIds": [
+          "boe-donacion-viva-2024",
+          "boe-et-art37-2024-antes-donacion",
+          "boe-et-art37-donacion-vigente"
+        ]
+      },
+      "reasoning": "La comparación se limita al permiso del Estatuto de los Trabajadores. La Ley 6/2024 publicó el permiso como letra g). El texto vigente lo recoge en la h). La incapacidad temporal y otros regímenes quedan fuera de esta ficha.",
+      "impacts": [],
+      "comparisons": [
+        {
+          "id": "permiso-donacion-cobertura",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-03",
+            "evidenceIds": [
+              "boe-et-art37-2024-antes-donacion",
+              "boe-donacion-viva-2024",
+              "boe-et-art37-donacion-vigente"
+            ]
+          },
+          "articleId": "estatuto-trabajadores-articulo-37",
+          "collectiveIds": [
+            "personas-trabajadoras-donantes-en-vivo"
+          ],
+          "dimension": "coverage",
+          "scope": "Permiso retribuido por actos preparatorios en el artículo 37.3",
+          "justification": "Se introduce una causa específica de ausencia retribuida sujeta al aviso, la justificación, la duración necesaria y la coincidencia con la jornada.",
+          "before": {
+            "value": {
+              "kind": "description",
+              "text": "La lista legal de permisos retribuidos del artículo 37.3 no recogía un permiso específico para preparar una donación en vivo."
+            },
+            "evidenceIds": [
+              "boe-et-art37-2024-antes-donacion"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "description",
+              "text": "Desde el 3 de marzo de 2025 se permite la ausencia retribuida, previo aviso y justificación, por el tiempo indispensable para los actos preparatorios que deban realizarse dentro de la jornada."
+            },
+            "evidenceIds": [
+              "boe-donacion-viva-2024",
+              "boe-et-art37-donacion-vigente"
+            ]
+          },
+          "rule": "editorial",
+          "editorialDirection": "expansion"
+        }
+      ]
+    }
+  ]
+}

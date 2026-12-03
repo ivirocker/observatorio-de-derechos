@@ -61,6 +61,12 @@ npm.cmd run ai -- batch --boe local/seleccion-boe.json
 
 El segundo comando prepara el material y comprueba las huellas. Generar otro borrador con `--live` requiere autorización y una reserva disponible en el mismo presupuesto de la cuenta. Las [puertas de publicación](UPDATE_PIPELINE.md#puertas-de-publicación) siguen aplicándose a toda ficha.
 
+## Ensayar una ficha publicada en GitHub
+
+En **Actions → Actualizar y publicar Observatorio → Run workflow**, selecciona `editorial` y escribe el identificador de una ficha en `change_id`. La operación verifica que la ficha tiene material, comprueba los secretos y la clave pública, y comparte cuota y bloqueo diario con la actualización semanal. El resumen enlaza el archivo cifrado si la respuesta supera las validaciones. La ejecución manual carece de permisos de escritura y no modifica los JSON ni publica en Pages. El primer ensayo recomendado usa `permiso-donacion-viva-2025`. La estimación local fue de 378 neuronas por intento. Cualquier afirmación jurídica del borrador requiere cotejo con las fuentes y las versiones de la ficha.
+
+Después de configurar los secretos y la clave pública, habilita `OBSERVATORIO_AI_ENABLED=true`. Si falta un parámetro de activación o se agota la cuota gratuita, el ensayo informa que el borrador no está disponible. [REST de Workers AI](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · [Límites gratuitos](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
 ## Archivo editorial cifrado
 
 1. Autoriza la cuenta dedicada Workers Free y configura los secretos del [manual](OPERATIONS.md#activar-el-entorno-autorizado). La custodia editorial genera un par RSA de 3.072 o 4.096 bits, conserva la clave privada PEM en el almacén autorizado y configura solo la clave pública PEM SPKI como variable `OBSERVATORIO_AI_ARCHIVE_PUBLIC_KEY` de GitHub. Se admite una clave privada protegida por contraseña. Activa `OBSERVATORIO_AI_ENABLED` después de comprobar la cuota y la disponibilidad de almacenamiento.
@@ -78,4 +84,36 @@ try {
 }
 ```
 
-4. Coteja la propuesta con las huellas y referencias de `weekly/status.json` y la revisión de catálogo registrada. Recupera los textos oficiales con `inspect-ai` si es necesario. Verifica hechos, fechas, colectivos e interpretaciones antes de proponer una ficha conforme al [contrato](DATA_SPEC.md) y a la [metodología](ANALYSIS_METHOD.md). Mantén los borradores y las claves fuera del repositorio y de Pages. La revisión editorial usa los archivos cifrados de la ejecución identificada y las fuentes oficiales como evidencia.
+4. Coteja la propuesta con la revisión de catálogo registrada. Para un lote semanal, usa también las huellas y referencias de `weekly/status.json`. Para una ficha manual, identifica el SHA de la ejecución y las referencias de esa ficha. Recupera los textos oficiales con `inspect-ai` si es necesario. Verifica hechos, fechas, colectivos e interpretaciones antes de proponer una ficha conforme al [contrato](DATA_SPEC.md) y a la [metodología](ANALYSIS_METHOD.md). Mantén los borradores y las claves fuera del repositorio y de Pages. La revisión editorial usa los archivos cifrados de la ejecución identificada y las fuentes oficiales como evidencia.
+
+### Generar la clave editorial en Windows
+
+Con Node instalado, ejecuta una vez este bloque en un directorio autorizado vacío **fuera del clon de Git**, bajo la custodia editorial. Introduce una contraseña fuerte en la entrada oculta. La clave privada se cifra y queda en ese directorio. Guarda la clave privada y su contraseña en el almacén autorizado. Copia únicamente el contenido de `observatorio-ai-public.pem` a la variable de repositorio `OBSERVATORIO_AI_ARCHIVE_PUBLIC_KEY` en GitHub Actions.
+
+```powershell
+$env:OBSERVATORIO_AI_ARCHIVE_PASSPHRASE = Read-Host -MaskInput
+try {
+@'
+import { generateKeyPairSync } from 'node:crypto';
+import { existsSync, writeFileSync } from 'node:fs';
+
+const passphrase = process.env.OBSERVATORIO_AI_ARCHIVE_PASSPHRASE;
+if (!passphrase || passphrase.length < 16) throw new Error('Usa una contraseña de 16 caracteres o más.');
+
+const publicFile = 'observatorio-ai-public.pem';
+const privateFile = 'observatorio-ai-private.pem';
+if (existsSync(publicFile) || existsSync(privateFile)) throw new Error('Las claves ya existen.');
+
+const { publicKey, privateKey } = generateKeyPairSync('rsa', {
+  modulusLength: 3072,
+  publicKeyEncoding: { type: 'spki', format: 'pem' },
+  privateKeyEncoding: { type: 'pkcs8', format: 'pem', cipher: 'aes-256-cbc', passphrase },
+});
+
+writeFileSync(privateFile, privateKey, { flag: 'wx', mode: 0o600 });
+writeFileSync(publicFile, publicKey, { flag: 'wx' });
+'@ | node --input-type=module -
+} finally {
+    Remove-Item Env:OBSERVATORIO_AI_ARCHIVE_PASSPHRASE
+}
+```

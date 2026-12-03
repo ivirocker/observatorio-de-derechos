@@ -39,3 +39,5 @@
 - Se sincroniza el repositorio autorizado, se configura Pages con HTTPS obligatorio y se habilita Actions. El primer ensayo alojado identifica un selector ambiguo y una instalación larga de paquetes del sistema. Se ajustan los recorridos y la instalación del navegador. La puesta en servicio sigue en el [informe de migración](GITHUB_MIGRATION_REPORT.md).
 
 - Se publica [Observatorio de Derechos](https://ivirocker.github.io/observatorio-de-derechos/) por HTTPS. Se verifican el modo offline de la PWA y el primer guardado y despliegue semanal desde GitHub. La [evidencia operativa](GITHUB_MIGRATION_REPORT.md) identifica la revisión publicada y el pendiente del calendario.
+
+- Se amplía el catálogo con el permiso para preparar una donación en vivo y el grado III+ de dependencia extrema, respaldados por el BOE y las cámaras. Se prepara el [ensayo manual de una ficha en Workers AI](docs/WORKERS_AI.md#ensayar-una-ficha-publicada-en-github) con archivo cifrado y cuota compartida.

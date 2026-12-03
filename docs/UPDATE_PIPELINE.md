@@ -22,6 +22,7 @@ En un repositorio activo y autorizado, abre **Actions → Actualizar y publicar 
 | `update` | Procesa el siguiente intervalo y un posible reintento, pasa las pruebas, guarda un commit si hay cambios y publica la revisión. Puede preparar borradores de IA cuando se activa el proveedor autorizado. |
 | `deploy` | Compila, prueba y publica el `main` actual sin adquirir un intervalo nuevo. |
 | `rollback` | Compila una revisión anterior comprobada. Usa `revision` con el SHA completo y sigue la [guía de recuperación](RECOVERY.md). |
+| `editorial` | Prepara un borrador cifrado de una sola ficha publicada indicada en `change_id`. Reutiliza el bloqueo y la cuota de IA. [Ensayo manual](WORKERS_AI.md#ensayar-una-ficha-publicada-en-github) |
 
 Para ensayar en un clon de trabajo sin Actions, ejecuta `npm.cmd run update:weekly` con red a fuentes oficiales. El comando usa el día de Madrid y escribe en `public/data/weekly/` cuando hay avance o recuperación. Revisa el resumen y las diferencias con `git status --short` y `git diff -- public/data/weekly`. Después usa `npm.cmd test` y `npm.cmd run test:e2e`. El ensayo local carece de publicación remota. Para incorporar fichas al catálogo jurídico sigue el [procedimiento histórico](HISTORICAL_BACKFILL.md#preparar-el-corte-y-exponer-la-cobertura).
 

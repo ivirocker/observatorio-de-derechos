@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-03.3",
+  "year": 2022,
+  "changes": [
+    {
+      "id": "enfermedad-motivo-no-discriminacion-2022",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-igualdad-2022-original",
+          "boe-constitucion-articulo-14-previo"
+        ]
+      },
+      "changeKey": "articulo-2",
+      "lawId": "es-boe-a-2022-11589",
+      "year": 2022,
+      "title": "Reconocimiento expreso de la enfermedad o condición de salud como motivo protegido",
+      "summary": {
+        "text": "La Ley 15/2022 incorporó expresamente la enfermedad o condición de salud a los motivos protegidos en su régimen general de igualdad de trato.",
+        "evidenceIds": [
+          "boe-igualdad-2022-original"
+        ]
+      },
+      "categoryId": "igualdad-y-no-discriminacion",
+      "collectiveIds": [
+        "personas-con-enfermedad-o-condicion-de-salud"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "enfermedad-motivo-no-discriminacion-2022-articulo",
+          "beforeVersionId": null,
+          "afterVersionId": "enfermedad-motivo-no-discriminacion-2022-despues"
+        }
+      ],
+      "voteIds": [],
+      "before": {
+        "text": "El artículo 14 de la Constitución protegía frente a la discriminación mediante una lista de motivos y una cláusula general. El texto constitucional no enumeraba la enfermedad o condición de salud.",
+        "evidenceIds": [
+          "boe-constitucion-articulo-14-previo"
+        ]
+      },
+      "after": {
+        "text": "El artículo 2 de la Ley 15/2022 recoge expresamente la enfermedad o condición de salud. La propia ley precisa los supuestos en los que esta puede justificar diferencias de trato.",
+        "evidenceIds": [
+          "boe-igualdad-2022-original"
+        ]
+      }
+    },
+    {
+      "id": "edad-acceso-rgi-euskadi-2022",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "bopv-rgi-2022-original",
+          "boe-rgi-2008-consolidada",
+          "boe-rgi-2022-consolidada"
+        ]
+      },
+      "changeKey": "articulo-16",
+      "lawId": "es-bopv-2022-5728",
+      "year": 2022,
+      "title": "Descenso del umbral general de edad para acceder a la renta de garantía de ingresos vasca",
+      "summary": {
+        "text": "La ley redujo el umbral general de edad y reguló requisitos adicionales para el acceso de personas jóvenes.",
+        "evidenceIds": [
+          "bopv-rgi-2022-original"
+        ]
+      },
+      "categoryId": "proteccion-social",
+      "collectiveIds": [
+        "jovenes-acceso-rgi-euskadi"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "edad-acceso-rgi-euskadi-2022-articulo",
+          "beforeVersionId": null,
+          "afterVersionId": "edad-acceso-rgi-euskadi-2022-despues"
+        }
+      ],
+      "voteIds": [],
+      "before": {
+        "text": "La redacción anterior exigía con carácter general ser mayor de 23 años y contemplaba excepciones para determinadas personas mayores de 18 años.",
+        "evidenceIds": [
+          "boe-rgi-2008-consolidada"
+        ]
+      },
+      "after": {
+        "text": "La nueva ley establece con carácter general ser mayor de 18 años. Prevé requisitos adicionales de vida independiente y, en los supuestos que especifica, de participación en servicios de empleo.",
+        "evidenceIds": [
+          "bopv-rgi-2022-original",
+          "boe-rgi-2022-consolidada"
+        ]
+      }
+    },
+    {
+      "id": "supresion-voto-rogado-2022",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-voto-exterior-2022-original",
+          "boe-voto-exterior-2011-original",
+          "boe-loreg-historico-articulo-75"
+        ]
+      },
+      "changeKey": "articulo-75",
+      "lawId": "es-boe-a-2022-16018",
+      "year": 2022,
+      "title": "Supresión de la solicitud previa para ejercer el voto desde el extranjero",
+      "summary": {
+        "text": "La reforma sustituyó la solicitud de voto por el envío de oficio de la documentación electoral a las personas inscritas en el censo de residentes ausentes.",
+        "evidenceIds": [
+          "boe-voto-exterior-2022-original"
+        ]
+      },
+      "categoryId": "derechos-ciudadanos",
+      "collectiveIds": [
+        "electores-espanoles-residentes-ausentes"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "supresion-voto-rogado-2022-articulo",
+          "beforeVersionId": "supresion-voto-rogado-2022-antes",
+          "afterVersionId": "supresion-voto-rogado-2022-despues"
+        }
+      ],
+      "voteIds": [
+        "congreso-xiv-voto-exterior-sesion-186-068",
+        "senado-xiv-voto-exterior-exp-624-000013"
+      ],
+      "before": {
+        "text": "La redacción anterior exigía solicitar el voto mediante impreso oficial dentro del plazo legal.",
+        "evidenceIds": [
+          "boe-voto-exterior-2011-original"
+        ]
+      },
+      "after": {
+        "text": "Las delegaciones provinciales de la Oficina del Censo Electoral envían la documentación de oficio en las elecciones comprendidas en el artículo 75.",
+        "evidenceIds": [
+          "boe-voto-exterior-2022-original",
+          "boe-loreg-historico-articulo-75"
+        ]
+      },
+      "actions": [
+        {
+          "id": "voto-exterior-2021-iniciativa",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "congreso-voto-exterior-2021-autoria"
+            ]
+          },
+          "role": "initiative",
+          "actor": "Grupo Parlamentario Socialista y Grupo Parlamentario Confederal de Unidas Podemos-En Comú Podem-Galicia en Común",
+          "eventOn": "2021-02-04",
+          "statement": {
+            "text": "Presentaron la proposición de ley orgánica identificada en el expediente 122/000122.",
+            "evidenceIds": [
+              "congreso-voto-exterior-2021-autoria"
+            ]
+          }
+        },
+        {
+          "id": "voto-exterior-2023-instruccion",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-voto-exterior-jec-2023-instruccion"
+            ]
+          },
+          "role": "implementation",
+          "actor": "Junta Electoral Central",
+          "eventOn": "2023-03-30",
+          "statement": {
+            "text": "Adoptó la instrucción sobre el procedimiento de votación de residentes ausentes tras la reforma.",
+            "evidenceIds": [
+              "boe-voto-exterior-jec-2023-instruccion"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "analyses": [
+    {
+      "id": "enfermedad-motivo-no-discriminacion-2022-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-igualdad-2022-original",
+          "boe-constitucion-articulo-14-previo"
+        ]
+      },
+      "changeId": "enfermedad-motivo-no-discriminacion-2022",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La ley añade una garantía expresa por enfermedad o condición de salud dentro de su ámbito.",
+        "evidenceIds": [
+          "boe-igualdad-2022-original",
+          "boe-constitucion-articulo-14-previo"
+        ]
+      },
+      "reasoning": "La comparación acredita un motivo expresamente enumerado y su ámbito legal. El cambio no atribuye una ausencia de protección previa en todos los sectores.",
+      "impacts": [
+        {
+          "id": "enfermedad-motivo-no-discriminacion-2022-efecto",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-igualdad-2022-original",
+              "boe-constitucion-articulo-14-previo"
+            ]
+          },
+          "collectiveIds": [
+            "personas-con-enfermedad-o-condicion-de-salud"
+          ],
+          "direction": "expansion",
+          "statement": {
+            "text": "La ley añade una garantía expresa por enfermedad o condición de salud dentro de su ámbito.",
+            "evidenceIds": [
+              "boe-igualdad-2022-original",
+              "boe-constitucion-articulo-14-previo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "edad-acceso-rgi-euskadi-2022-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "bopv-rgi-2022-original",
+          "boe-rgi-2008-consolidada"
+        ]
+      },
+      "changeId": "edad-acceso-rgi-euskadi-2022",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La ley autonómica amplía el acceso en función de la edad, sujeto a las condiciones del nuevo régimen.",
+        "evidenceIds": [
+          "bopv-rgi-2022-original",
+          "boe-rgi-2008-consolidada"
+        ]
+      },
+      "reasoning": "Se compara el umbral expresado en las dos normas. Se conservan las excepciones del régimen anterior y los demás requisitos del nuevo.",
+      "impacts": [],
+      "comparisons": [
+        {
+          "id": "rgi-2022-umbral-edad",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-rgi-2008-consolidada",
+              "bopv-rgi-2022-original",
+              "boe-rgi-2022-consolidada"
+            ]
+          },
+          "articleId": "edad-acceso-rgi-euskadi-2022-articulo",
+          "collectiveIds": [
+            "jovenes-acceso-rgi-euskadi"
+          ],
+          "dimension": "access-requirements",
+          "scope": "Umbral general de edad",
+          "justification": "El umbral general se reduce de mayor de 23 a mayor de 18. El requisito de edad se evalúa por separado de las excepciones y condiciones adicionales.",
+          "before": {
+            "value": {
+              "kind": "quantity",
+              "amount": 23,
+              "unit": "year",
+              "basis": "umbral general expresado como edad superior a"
+            },
+            "evidenceIds": [
+              "boe-rgi-2008-consolidada"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "quantity",
+              "amount": 18,
+              "unit": "year",
+              "basis": "umbral general expresado como edad superior a"
+            },
+            "evidenceIds": [
+              "bopv-rgi-2022-original",
+              "boe-rgi-2022-consolidada"
+            ]
+          },
+          "rule": "lower-benefits",
+          "editorialDirection": null
+        },
+        {
+          "id": "rgi-2022-requisitos-concurrentes",
+          "verification": {
+            "status": "pending",
+            "reviewedOn": "2026-12-02",
+            "reason": "Queda por cotejar el efecto combinado para quienes antes accedían por excepciones y ahora están sujetos a otros requisitos.",
+            "evidenceIds": [
+              "boe-rgi-2008-consolidada",
+              "bopv-rgi-2022-original",
+              "boe-rgi-2022-consolidada"
+            ]
+          },
+          "articleId": "edad-acceso-rgi-euskadi-2022-articulo",
+          "collectiveIds": [
+            "jovenes-acceso-rgi-euskadi"
+          ],
+          "dimension": "coverage",
+          "scope": "Acceso total al combinar edades, condiciones nuevas y excepciones",
+          "justification": "Queda por cotejar el efecto combinado para quienes antes accedían por excepciones y ahora están sujetos a otros requisitos.",
+          "before": null,
+          "after": null,
+          "rule": "editorial",
+          "editorialDirection": null
+        }
+      ]
+    },
+    {
+      "id": "supresion-voto-rogado-2022-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-voto-exterior-2022-original",
+          "boe-voto-exterior-2011-original"
+        ]
+      },
+      "changeId": "supresion-voto-rogado-2022",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La reforma elimina la solicitud previa para las personas de ese censo en las elecciones enumeradas en el artículo.",
+        "evidenceIds": [
+          "boe-voto-exterior-2022-original",
+          "boe-voto-exterior-2011-original"
+        ]
+      },
+      "reasoning": "Se contrasta el requisito de solicitud de 2011 con la obligación de remisión de oficio introducida en 2022.",
+      "impacts": [],
+      "comparisons": [
+        {
+          "id": "voto-exterior-2022-solicitud-previa",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-voto-exterior-2011-original",
+              "boe-voto-exterior-2022-original",
+              "boe-loreg-historico-articulo-75"
+            ]
+          },
+          "articleId": "supresion-voto-rogado-2022-articulo",
+          "collectiveIds": [
+            "electores-espanoles-residentes-ausentes"
+          ],
+          "dimension": "obligations",
+          "scope": "Solicitud previa de documentación electoral para residentes ausentes",
+          "justification": "El artículo 75 sustituye la carga de solicitar el voto por el envío de oficio de documentación para las elecciones enumeradas.",
+          "before": {
+            "value": {
+              "kind": "presence",
+              "state": "present"
+            },
+            "evidenceIds": [
+              "boe-voto-exterior-2011-original"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "presence",
+              "state": "absent"
+            },
+            "evidenceIds": [
+              "boe-voto-exterior-2022-original",
+              "boe-loreg-historico-articulo-75"
+            ]
+          },
+          "rule": "absence-benefits",
+          "editorialDirection": null
+        }
+      ]
+    }
+  ]
+}

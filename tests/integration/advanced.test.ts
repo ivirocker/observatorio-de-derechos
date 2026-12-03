@@ -32,7 +32,7 @@ describe('funciones avanzadas con datos oficiales versionados', () => {
     const history = await readEditorialHistory(catalog, read);
     expect(history.find(({ version }) => version === '2026-12-03.1')?.corrections[0])
       .toMatchObject({ operation: 'amend', previousChangeId: 'esterilizacion-no-consentida-2020' });
-    expect(history[0]?.corrections.map(({ previousChangeId }) => previousChangeId)).toEqual([
+    expect(history.find(({ version }) => version === '2026-12-03.2')?.corrections.map(({ previousChangeId }) => previousChangeId)).toEqual([
       'revalorizacion-pensiones-ipc-2021', 'supresion-voto-rogado-2022', 'cierre-visado-inversion-2025', 'reforma-articulo-49-2024',
     ]);
     expect(history.some(({ version }) => version === '2026-12-02.3')).toBe(true);
@@ -67,6 +67,12 @@ describe('funciones avanzadas con datos oficiales versionados', () => {
     expect(votes.get('congreso-xv-eficiencia-justicia-exp-121-000016')).toMatchObject({ stage: 'veto-override', for: 177 });
     expect(votes.get('voto-congreso-2024-01-18-articulo-49')).toMatchObject({ abstentions: 0 });
     expect(votes.get('voto-senado-2024-01-25-articulo-49')).toMatchObject({ abstentions: null });
+    expect(votes.get('congreso-xv-donacion-enmienda-senado')).toMatchObject({
+      stage: 'partial', for: 136, against: 177, abstentions: 33,
+    });
+    expect(votes.get('congreso-xv-s148-v006-dependencia')).toMatchObject({
+      stage: 'ratification', for: 346, against: 0, abstentions: 0,
+    });
     const reform = catalog.release.changes.find(({ id }) => id === 'reforma-articulo-49-2024');
     expect(reform).toMatchObject({ responsibleInstitution: 'Cortes Generales', documentedActions: [{ role: 'initiative',
       actor: 'Grupo Parlamentario Popular y Grupo Parlamentario Socialista', references: ['congreso-articulo-49-2024-iniciativa'] }] });

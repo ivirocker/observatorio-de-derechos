@@ -23,12 +23,16 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Actualizar, ensayar sin publicar, desplegar main o recuperar un commit
+        description: Actualizar, ensayar, desplegar, recuperar o preparar un borrador editorial
         type: choice
-        options: [update, preview, deploy, rollback]
+        options: [update, preview, deploy, rollback, editorial]
         default: update
       revision:
         description: SHA completo de una versión anterior para rollback
+        type: string
+        required: false
+      change_id:
+        description: Identificador de una ficha publicada para la operación editorial
         type: string
         required: false
 
@@ -69,10 +73,21 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Consultar fuentes oficiales
+      - name: Preparar la adquisición semanal o la ficha editorial
         id: weekly
-        if: github.event_name == 'schedule' || inputs.operation == 'update' || inputs.operation == 'preview'
+        if: github.event_name == 'schedule' || contains(fromJSON('["update", "preview", "editorial"]'), inputs.operation)
+        env:
+          OPERATION: ${{ inputs.operation }}
+          EDITORIAL_CHANGE: ${{ inputs.change_id }}
         run: |
+          if [[ "$OPERATION" == editorial ]]; then
+            [[ "$EDITORIAL_CHANGE" =~ ^[a-z0-9][a-z0-9-]{0,95}$ ]]
+            npm --silent run ai -- batch "$EDITORIAL_CHANGE" > "$RUNNER_TEMP/ai-plan.json"
+            node -e 'const p = JSON.parse(require("node:fs").readFileSync(process.argv[1])); if (p.results[0]?.status !== "planned") throw Error("La ficha carece de material elegible para IA.");' "$RUNNER_TEMP/ai-plan.json"
+            echo 'ai_candidate=true' >> "$GITHUB_OUTPUT"
+            echo "utc_day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if ! npm --silent run update:weekly > "$RUNNER_TEMP/weekly.json"; then
             echo 'La adquisición se interrumpió. Se conserva el corte publicado y el próximo intento reanudará el intervalo.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
@@ -93,7 +108,10 @@ jobs:
         if: inputs.operation != 'preview' && steps.weekly.outputs.ai_candidate == 'true' && vars.OBSERVATORIO_AI_ENABLED == 'true'
         env:
           OBSERVATORIO_AI_ARCHIVE_PUBLIC_KEY: ${{ vars.OBSERVATORIO_AI_ARCHIVE_PUBLIC_KEY }}
-        run: node automation/ai/archive-command.ts check-key
+          HAS_AI_CREDENTIALS: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          [[ "$HAS_AI_CREDENTIALS" == true ]]
+          node automation/ai/archive-command.ts check-key
       - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         id: ai-reservation
         continue-on-error: true
@@ -103,7 +121,9 @@ jobs:
           key: observatorio-ai-reservation-${{ steps.weekly.outputs.utc_day }}
       - name: Preparar reserva diaria de IA
         if: steps.ai-reservation.outcome == 'success' && steps.ai-reservation.outputs.cache-hit != 'true'
-        run: echo "$GITHUB_RUN_ID" > local/weekly/ai-reservation.txt
+        run: |
+          mkdir -p local/weekly
+          echo "$GITHUB_RUN_ID" > local/weekly/ai-reservation.txt
       - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         id: ai-lock
         continue-on-error: true
@@ -129,11 +149,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_AI_DAILY_NEURONS: ${{ vars.CLOUDFLARE_AI_DAILY_NEURONS }}
           RESERVATION_DAY: ${{ steps.weekly.outputs.utc_day }}
+          OPERATION: ${{ inputs.operation }}
+          EDITORIAL_CHANGE: ${{ inputs.change_id }}
         run: |
           if [[ "$RESERVATION_DAY" != "$(date -u +%F)" || $(date -u +%H) == 23 ]]; then
             echo 'Workers AI pendiente de la siguiente ventana diaria.' >> "$GITHUB_STEP_SUMMARY"
           else
-            npm --silent run ai -- batch --boe local/weekly/ai-selection.json --live > "$RUNNER_TEMP/ai.json"
+            if [[ "$OPERATION" == editorial ]]; then
+              npm --silent run ai -- batch "$EDITORIAL_CHANGE" --live > "$RUNNER_TEMP/ai.json"
+            else
+              npm --silent run ai -- batch --boe local/weekly/ai-selection.json --live > "$RUNNER_TEMP/ai.json"
+            fi
             echo 'report=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Cifrar los borradores para revisión editorial
@@ -163,8 +189,13 @@ jobs:
         if: steps.ai-archive.outcome == 'success' && (steps.ai-archive.outputs.ready != 'true' || steps.ai-upload.outputs.artifact-id != '')
         env:
           ARCHIVE_URL: ${{ steps.ai-upload.outputs.artifact-url }}
+          OPERATION: ${{ inputs.operation }}
         run: |
-          npm --silent run update:weekly -- --record-ai "$RUNNER_TEMP/ai.json"
+          if [[ "$OPERATION" == editorial ]]; then
+            node -e 'const p = JSON.parse(require("node:fs").readFileSync(process.argv[1])); console.log("Estado editorial: " + p.results[0].status);' "$RUNNER_TEMP/ai.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            npm --silent run update:weekly -- --record-ai "$RUNNER_TEMP/ai.json"
+          fi
           if [[ -n "$ARCHIVE_URL" ]]; then
             printf 'Archivo editorial cifrado disponible durante 14 días: %s\n' "$ARCHIVE_URL" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -174,18 +205,32 @@ jobs:
           (steps.ai-run.outcome != 'success' || steps.ai-archive.outcome == 'failure' || steps.ai-record.outcome == 'failure' ||
           (steps.ai-archive.outputs.ready == 'true' && steps.ai-upload.outputs.artifact-id == ''))
         run: echo 'IA aplazada por configuración, cuota, archivo o validación editorial. Las comparaciones siguen en cola.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Confirmar disponibilidad del borrador manual
+        if: inputs.operation == 'editorial'
+        env:
+          ARCHIVE_ID: ${{ steps.ai-upload.outputs.artifact-id }}
+        run: |
+          if [[ -z "$ARCHIVE_ID" ]]; then
+            echo '::error::El borrador editorial no está disponible. Revisa la configuración, la cuota y el resumen.'
+            exit 1
+          fi
       - name: Verificar memoria
+        if: inputs.operation != 'editorial'
         run: python3 .github/workflows/check_memory.py
       - name: Ejecutar pruebas unitarias y de integración
+        if: inputs.operation != 'editorial'
         run: npm test
       - name: Instalar Chromium de Playwright
+        if: inputs.operation != 'editorial'
         timeout-minutes: 2
         run: npx playwright install --only-shell chromium
       - name: Compilar y probar la web con el prefijo de Pages
+        if: inputs.operation != 'editorial'
         env:
           VITE_OBSERVATORIO_CORRECTIONS_EMAIL: ${{ vars.OBSERVATORIO_CORRECTIONS_EMAIL }}
         run: npm run test:e2e
       - name: Identificar el artefacto validado
+        if: inputs.operation != 'editorial'
         id: commit
         env:
           OPERATION: ${{ inputs.operation }}
@@ -211,7 +256,7 @@ jobs:
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
           echo "Revisión compilada: $revision" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
-        if: inputs.operation != 'preview'
+        if: inputs.operation != 'preview' && inputs.operation != 'editorial'
         with:
           path: dist
           retention-days: 1
@@ -267,7 +312,7 @@ jobs:
   deploy:
     needs: [prepare, persist]
     if: >-
-      !cancelled() && inputs.operation != 'preview' && needs.prepare.result == 'success' &&
+      !cancelled() && inputs.operation != 'preview' && inputs.operation != 'editorial' && needs.prepare.result == 'success' &&
       (needs.persist.result == 'success' || needs.persist.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 10

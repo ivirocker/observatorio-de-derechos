@@ -68,7 +68,7 @@ Consulta el [procedimiento](README.md#pruebas-y-comandos) para reproducir los re
 
 ## Estado de la cobertura histórica
 
-El inventario del BOE abarca del 1 de enero de 2020 al 2 de diciembre de 2026. Acredita 2.180 sumarios y 348 días sin edición, 171.044 referencias únicas y 13.202 candidatas para cribado. El corte `2026-12-03.2` contiene 14 fichas, 12 votaciones y 41 indicadores, 40 parciales y uno pendiente. Los recuentos del inventario describen adquisición. El número total de cambios de derechos de la ventana sigue siendo desconocido. [Inventario y procedimiento de cotejo](docs/HISTORICAL_BACKFILL.md) · [Metodología](docs/ANALYSIS_METHOD.md)
+El inventario del BOE abarca del 1 de enero de 2020 al 2 de diciembre de 2026. Acredita 2.180 sumarios y 348 días sin edición, 171.044 referencias únicas y 13.202 candidatas para cribado. El corte `2026-12-03.3` contiene 16 fichas, 15 votaciones y 45 indicadores, 44 parciales y uno pendiente. Los recuentos del inventario describen adquisición. El número total de cambios de derechos de la ventana sigue siendo desconocido. [Inventario y procedimiento de cotejo](docs/HISTORICAL_BACKFILL.md) · [Metodología](docs/ANALYSIS_METHOD.md)
 
 ## Coste recurrente previsto y límites
 
