@@ -31,7 +31,7 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 - Carga primero el manifiesto y los datos necesarios para la vista. Carga fichas y segmentos adicionales según se consulten. Genera índices derivados de la misma versión para búsqueda, estadísticas y cronología. La navegación ordinaria usa datos validados del artefacto.
 - El [asistente informativo](ADVANCED_FEATURES.md#asistente-y-seguimiento) consulta la ficha y el colectivo elegidos y reutiliza sus efectos documentados. Resuelve la explicación con lógica trazable en el navegador. Workers AI interviene en la actualización de datos como apoyo sujeto a disponibilidad y cuota.
 - La actualización se ejecuta en tareas de duración acotada. Mantén separados el registro operativo depurado, las propuestas pendientes y el JSON distribuido. Guarda la historia del conjunto en Git. El formulario de avisos prepara un borrador para el canal editorial de [KI-004](KNOWN_ISSUES.md).
-- Vitest comprueba unidades e integración y Playwright prueba la navegación sobre el artefacto de Pages. La PWA se añadirá después de validar la aplicación base. Consulta los [criterios de fase](ROADMAP.md).
+- Vitest comprueba unidades e integración y Playwright prueba la navegación sobre el artefacto de Pages. La [PWA](PWA.md) versiona los recursos esenciales por compilación y guarda en IndexedDB el último corte completo validado con caducidad. La descarga de datos normativos tiene prioridad de red y queda fuera de la caché del Service Worker.
 
 ### Módulos
 

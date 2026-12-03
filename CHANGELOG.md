@@ -26,3 +26,4 @@
 - Se incorpora la [auditoría de neutralidad y fiabilidad jurídica](docs/NEUTRALITY_AUDIT.md). El corte `2026-12-03.2` precisa fases, iniciativa y recuentos parlamentarios. El radar documenta un expediente caducado. La metodología y las fichas muestran por separado verificación documental, alcance interpretativo y vigencia.
 - Se completa la [automatización semanal local](docs/UPDATE_PIPELINE.md) con reintentos persistentes, cola de IA por huellas, frescura pública y guardado aislado antes de publicar en Pages. El primer ensayo alojado queda pendiente de activación.
 - Se prepara el [artefacto de producción para Pages](docs/OPERATIONS.md#comprobar-el-artefacto-de-publicación) con favicon, metadatos, sitemap de portada, 404 estático y comprobaciones de contenido y HTTPS.
+- Se incorpora la [PWA instalable](docs/PWA.md) con iconos, actualización de recursos, consulta sin conexión del corte validado y caducidad de la copia local.

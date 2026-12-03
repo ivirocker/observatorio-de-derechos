@@ -1,0 +1,107 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { devices, type Page } from '@playwright/test';
+import { catalogLifetimeMs } from '../../src/data/catalog-copy';
+import { projectBase } from '../../config/site-base.ts';
+import { expect, test } from './fixtures';
+
+const record = 'Reforma del artículo 49 de la Constitución';
+const route = './#/cambios/reforma-articulo-49-2024';
+const snapshot = 'La información corresponde a la última sincronización disponible.';
+
+async function openReady(page: Page) {
+  await page.goto(route);
+  await expect(page.getByRole('heading', { name: record })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+}
+
+test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha sin red', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices['Pixel 7'], baseURL });
+  try {
+    const page = await context.newPage();
+    await openReady(page);
+    const session = await context.newCDPSession(page);
+    const manifest = await session.send('Page.getAppManifest');
+    expect(manifest.url).toBe(new URL('manifest.webmanifest', baseURL).href);
+    expect(manifest.errors).toEqual([]);
+    expect(JSON.parse(manifest.data ?? 'null')).toMatchObject({ id: projectBase, start_url: './', scope: './', display: 'standalone', icons: [
+      { sizes: '192x192', purpose: 'any' }, { sizes: '512x512', purpose: 'any' }, { sizes: '512x512', purpose: 'maskable' },
+    ] });
+    const installability = await session.send('Page.getInstallabilityErrors');
+    expect(installability.installabilityErrors).toEqual([]);
+    const storedAt = await page.getByText('Última sincronización del catálogo').locator('time').first().getAttribute('datetime');
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: record })).toBeVisible();
+    await expect(page.getByText(snapshot, { exact: false })).toBeVisible();
+    await expect(page.getByText('Última sincronización del catálogo').locator('time').first()).toHaveAttribute('datetime', storedAt!);
+    await context.setOffline(false);
+    await expect(page.getByText(snapshot, { exact: false })).toHaveCount(0, { timeout: 12_000 });
+  } finally {
+    await context.close();
+  }
+});
+
+test('un corte incompleto conserva la copia válida y un corte caducado requiere conexión', async ({ page, context }) => {
+  const now = new Date('2026-12-03T11:00:00Z');
+  await page.clock.setFixedTime(now);
+  await openReady(page);
+  await page.route('**/data/releases/**/changes/2024.json', (request) => request.fulfill({ status: 503 }));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: record })).toBeVisible();
+  await expect(page.getByText(/El catálogo en línea no está disponible/)).toBeVisible();
+  await page.unroute('**/data/releases/**/changes/2024.json');
+  await context.setOffline(true);
+  await page.clock.setFixedTime(new Date(now.getTime() + catalogLifetimeMs + 1));
+  await page.reload();
+  await expect(page.getByRole('alert')).toContainText('La copia sin conexión ha caducado');
+  await expect(page.getByRole('heading', { name: record })).toHaveCount(0);
+  await context.setOffline(false);
+  await expect(page.getByRole('heading', { name: record })).toBeVisible();
+});
+
+test('avisa de un Service Worker nuevo, activa el cambio y retira la caché anterior', async ({ browser }) => {
+  test.skip(Boolean(process.env.PLAYWRIGHT_PUBLIC_URL), 'La sustitución de versión se prueba en un servidor aislado.');
+  const dist = new URL('../../dist/', import.meta.url);
+  const mime: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css',
+    json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', woff2: 'font/woff2' };
+  let newWorker = false;
+  const server = createServer((request, response) => {
+    const path = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
+    const file = path.slice(projectBase.length) || 'index.html';
+    if (!path.startsWith(projectBase) || !/^[\w./-]+$/.test(file) || (file.split('/').includes('..'))) {
+      response.writeHead(404).end();
+      return;
+    }
+    void readFile(new URL(file, dist)).then((content) => {
+      const body = newWorker && file === 'service-worker.js'
+        ? content.toString('utf8').replace(/const REVISION = "[^"]+";/, 'const REVISION = "prueba-segunda-version";') : content;
+      response.writeHead(200, { 'Content-Type': mime[file.split('.').at(-1) ?? ''] ?? 'application/octet-stream' }).end(body);
+    }, () => response.writeHead(404).end());
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  if (!address || typeof address === 'string') throw new Error('No se pudo iniciar el ensayo HTTP de actualización.');
+  const context = await browser.newContext({ baseURL: 'http://127.0.0.1:' + address.port + projectBase });
+  try {
+    const page = await context.newPage();
+    await openReady(page);
+    const previous = await page.evaluate(() => caches.keys());
+    expect(previous).toHaveLength(1);
+    newWorker = true;
+    await page.evaluate(async () => { const registration = await navigator.serviceWorker.ready; await registration.update(); });
+    const update = page.getByRole('button', { name: 'Nueva versión disponible. Actualizar' });
+    await expect(update).toBeVisible();
+    await update.click();
+    await expect(page.getByRole('heading', { name: record })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([
+      expect.stringContaining(':prueba-segunda-version'),
+    ]);
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: record })).toBeVisible();
+  } finally {
+    await context.close();
+    await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});

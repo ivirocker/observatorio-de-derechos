@@ -22,6 +22,7 @@
 | SRC-050 | [Encargo de auditoría de neutralidad](../prompts/018-auditoria-neutralidad.md) | 2026-12-03 | Verificación de hechos, cobertura, actuación parlamentaria y criterios públicos. |
 | SRC-052 | [Encargo de actualización semanal autónoma](../prompts/019-actualizacion-semanal-autonoma.md) y [reanudación](../prompts/020-reanudacion-actualizacion-semanal.md) | 2026-12-03 | Reanudación, cuota de IA, validación, frescura, operación y ensayo alojado. |
 | SRC-053 | [Encargo de publicación mediante GitHub Pages](../prompts/021-publicacion-github-pages.md) | 2026-12-03 | Artefacto estático, autorización, HTTPS, SEO y verificación pública. |
+| SRC-056 | [Encargo de la PWA instalable](../prompts/022-pwa-instalable.md) | 2026-12-03 | Instalación, actualización, desconexión, fecha y caducidad del corte local. |
 
 ## Fuentes jurídicas primarias
 
@@ -58,6 +59,7 @@
 | --- | --- | --- | --- |
 | SRC-054 | [Límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) y [página 404](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site) | 2026-12-03 | Elegibilidad del sitio informativo, redirección a HTTPS y tratamiento de rutas HTTP inexistentes. |
 | SRC-055 | [URLs canónicas](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) y [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) de Google Search Central | 2026-12-03 | Portada como URL canónica y tratamiento de los enlaces con fragmento. |
+| SRC-057 | [Manifiesto para PWA](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps-chromium/webappmanifests), [instalación en Edge](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/ux) y [ciclo de vida del Service Worker](https://web.dev/articles/service-worker-lifecycle) | 2026-12-03 | Condiciones de instalación, actualización, activación y alcance de la PWA. |
 | SRC-015 | [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) | 2026-12-01 | Elegibilidad por modalidad de cuenta y visibilidad del repositorio. |
 | SRC-016 | [Programación de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) y [eventos de `GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token) | 2026-12-01 | Rama de ejecución, retrasos y prevención de dependencias entre eventos que no se disparan. |
 | SRC-017 | [Precios y cuota de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | 2026-12-03 | Cupo diario y consumo por modelo. |

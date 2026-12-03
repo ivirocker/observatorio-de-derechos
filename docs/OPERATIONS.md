@@ -10,6 +10,8 @@ Clona el [repositorio del proyecto](https://github.com/ivirocker/observatorio-de
 
 La aplicación en servicio se construye en Actions. La copia de trabajo y la vista previa de Vite sirven para desarrollar y verificar por separado.
 
+La [guía de la PWA](PWA.md) explica cómo instalar la app en Android y Windows, consultar la copia sin conexión y aceptar nuevas versiones.
+
 ## Comprobar el artefacto de publicación
 
 Ejecuta `npm.cmd run deploy:prepare` y `npm.cmd run preview:pages`. La compilación de producción en `dist/` usa `/observatorio-de-derechos/`. La validación comprueba el inventario de archivos, el catálogo público, patrones de credenciales, el tamaño, los recursos, la URL canónica y los enlaces de recuperación. `npm.cmd run test:e2e` prueba esa misma ruta con Chromium.

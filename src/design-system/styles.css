@@ -103,6 +103,10 @@ main { flex: 1; }
 .brand-mark i:nth-child(2) { width: 78%; }
 .brand-mark i:nth-child(3) { width: 52%; }
 .brand-mark i:nth-child(2)::after { content: ''; position: absolute; width: .32rem; height: .32rem; inset-inline-end: 0; top: -.1rem; background: currentColor; border-radius: 50%; }
+.pwa-bar { border-bottom: 1px solid var(--line); background: var(--paper); }
+.pwa-bar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; padding-block: .6rem; font-size: .9rem; }
+.pwa-bar p { margin: 0; color: var(--muted); }
+.pwa-bar p[role="status"] { color: var(--ink); font-weight: 650; }
 .site-nav { display: flex; align-items: center; gap: clamp(.35rem, 1vw, .95rem); }
 .desktop-nav { margin-inline: auto; }
 .site-nav a { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding-inline: .32rem; color: var(--muted); font-size: .9rem; font-weight: 650; text-decoration: none; }

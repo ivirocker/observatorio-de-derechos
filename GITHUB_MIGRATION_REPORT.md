@@ -25,7 +25,7 @@ El uso previsto es un sitio informativo con archivos estáticos y consulta de fu
 | Rutas, archivos y servicios | El artefacto se construye con rutas relativas, prefijo de Pages y navegación por fragmentos. Vite y Playwright usan loopback para desarrollo y pruebas. El sitio distribuido requiere únicamente archivos estáticos. La caché Node, los navegadores instalados, los informes temporales, la caché BOE y los espacios de trabajo fuera de Git se regeneran según la tarea. |
 | Tareas y procesos de Windows | Los puntos de entrada de ejecución y el calendario están versionados. La inspección local no encontró tareas registradas con el nombre o la ruta del proyecto. Ningún workflow invoca el equipo, una IP privada, un túnel o un proceso de Windows. |
 | Variables y credenciales | [.env.example](.env.example) lista la configuración local. El [manual](docs/OPERATIONS.md) documenta las variables de GitHub y los nombres de los secretos. GitHub suministra su token de ejecución. Se revisó el historial por rutas y formatos reconocidos de secretos. GitHub CLI pudo clonar el remoto privado. El conector de ChatGPT devolvió 404 y requiere conceder acceso a este repositorio si se mantiene privado y se desea usar ese conector. |
-| PWA | La aplicación no incorpora un service worker ni instalación PWA. La fase adicional consta en la [hoja de ruta](docs/ROADMAP.md). |
+| PWA | La [PWA](docs/PWA.md) se verifica sobre la compilación de Pages local. Incluye instalación, recursos versionados y consulta del catálogo sin red con caducidad de siete días. Se comprobó la instalación en Chrome para Windows y la apertura en ventana autónoma sin red. El ensayo en Android físico y la validación por HTTPS siguen pendientes. |
 
 ## Servicios y límites gratuitos
 

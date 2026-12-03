@@ -1,0 +1,17 @@
+{
+  "id": "/observatorio-de-derechos/",
+  "name": "Observatorio de Derechos",
+  "short_name": "Observatorio",
+  "description": "Cambios en los derechos en España con legislación y fuentes parlamentarias oficiales.",
+  "lang": "es-ES",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#18453d",
+  "background_color": "#f5f6f1",
+  "icons": [
+    { "src": "icons/observatorio-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/observatorio-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/observatorio-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

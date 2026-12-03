@@ -227,3 +227,15 @@
 **Justificación.** La navegación por fragmento conserva los enlaces y las recargas en un alojamiento de archivos sin reescrituras del servidor. Una página 404 independiente permite volver al sitio incluso con JavaScript desactivado. El inventario y la configuración explícita reducen las posibilidades de distribuir archivos o valores locales por error.
 
 **Consecuencia.** Los buscadores tienen la portada como dirección canónica. La publicación y el estado de su comprobación están registrados en el [informe de migración](../GITHUB_MIGRATION_REPORT.md).
+
+## ADR-020 · Recursos instalables y caducidad del catálogo
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Los recursos de la aplicación cambian por compilación. Los datos normativos pueden actualizarse sin que cambie el código. Una descarga de varios archivos puede fallar después de obtener el manifiesto.
+
+**Decisión.** Precargar los recursos esenciales mediante un Service Worker cuyo ámbito respeta la ruta de Pages. Mantener el catálogo fuera de la caché de recursos y consultarlo primero en red. Guardar una sola copia de sus archivos como transacción de IndexedDB tras validar todo el corte. Cuantificar su antigüedad y aplicar una caducidad de siete días desde la última sincronización correcta.
+
+**Justificación.** Se puede usar la aplicación con el corte coherente guardado aun si una descarga nueva falla. Las fechas permiten distinguir la antigüedad de la revisión jurídica de la disponibilidad de su copia. Los recursos de una nueva versión pueden descargarse mientras se mantiene la navegación de la sesión anterior.
+
+**Consecuencia.** La [guía de la PWA](PWA.md) delimita la consulta disponible sin conexión, los avisos y la comprobación de la instalación.

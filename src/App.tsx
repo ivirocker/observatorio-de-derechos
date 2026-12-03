@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { Catalog } from '../shared/model/catalog.ts';
 import { SiteHeader } from './components/SiteHeader';
 import { loadCatalog } from './data/catalog';
+import type { CatalogResult } from './data/catalog';
+import { catalogLifetimeMs, readCatalogCopy } from './data/catalog-copy';
+import { formatDate } from './design-system/format';
 import { pageParams, parseRoute, paths } from './navigation/routes';
 import type { Route } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
@@ -19,8 +22,10 @@ import { RadarPage } from './pages/RadarPage';
 import { AssistantPage } from './pages/AssistantPage';
 import { FollowingPage } from './pages/FollowingPage';
 import { FeedbackPage } from './pages/FeedbackPage';
+import { useConnectivity, usePwa } from './pwa/use-pwa';
 
-type CatalogState = { status: 'loading' | 'failed' } | { status: 'ready'; catalog: Catalog };
+type CatalogState = { status: 'loading' } | CatalogResult;
+const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 
 const titles: Record<Route['page'], string> = {
   home: 'Observatorio de Derechos', dashboard: 'Panorama de los derechos', catalog: 'Explorador de derechos', detail: 'Ficha jurídica',
@@ -80,19 +85,56 @@ export function App() {
   const previousPath = useRef(pathname);
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  const online = useConnectivity();
+  const pwa = usePwa();
 
   useEffect(() => {
     const controller = new AbortController();
-    void loadCatalog(controller.signal).then(
-      (value) => {
-        if (!controller.signal.aborted) setCatalog({ status: 'ready', catalog: value });
-      },
-      () => {
-        if (!controller.signal.aborted) setCatalog({ status: 'failed' });
-      },
-    );
-    return () => controller.abort();
+    let reconnectRetry: number | undefined;
+    async function synchronize(canRetry: boolean) {
+      const value = await loadCatalog(controller.signal);
+      if (controller.signal.aborted) return;
+      setCatalog((current) => value.status === 'failed' && current.status === 'ready' &&
+        Date.now() - current.syncedAt < catalogLifetimeMs ? { ...current, source: 'copy' } : value);
+      if (canRetry && value.status === 'ready' && value.source === 'copy' && navigator.onLine) {
+        reconnectRetry = window.setTimeout(() => { void synchronize(false).catch(() => undefined); }, 1_000);
+      }
+    }
+    void synchronize(true).catch(() => {
+      if (!controller.signal.aborted) setCatalog({ status: 'failed' });
+    });
+    return () => {
+      window.clearTimeout(reconnectRetry);
+      controller.abort();
+    };
   }, [attempt]);
+
+  useEffect(() => {
+    const sync = () => { if (navigator.onLine) setAttempt((previous) => previous + 1); };
+    const interval = window.setInterval(() => { if (document.visibilityState === 'visible') sync(); }, 60 * 60 * 1000);
+    window.addEventListener('online', sync);
+    return () => {
+      window.removeEventListener('online', sync);
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (catalog.status !== 'ready') return;
+    const ends = catalog.syncedAt + catalogLifetimeMs;
+    const expire = () => {
+      if (Date.now() < ends) return;
+      setCatalog((current) => current === catalog ? { status: 'expired' } : current);
+      void readCatalogCopy(import.meta.env.BASE_URL, Date.now()).catch(() => undefined);
+      if (navigator.onLine) setAttempt((previous) => previous + 1);
+    };
+    const timeout = window.setTimeout(expire, Math.max(0, ends - Date.now()));
+    document.addEventListener('visibilitychange', expire);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener('visibilitychange', expire);
+    };
+  }, [catalog]);
 
   const title = route.page === 'detail' && catalog.status === 'ready'
     ? catalog.catalog.release.changes.find(({ id }) => id === route.id)?.title ?? 'Ficha no encontrada'
@@ -113,12 +155,26 @@ export function App() {
     <>
       <SiteHeader page={route.page} />
       <main id="contenido" tabIndex={-1}>
+        {(catalog.status === 'ready' || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
+          <div className="shell pwa-bar-inner">
+            {catalog.status === 'ready' && <div>
+              {(!online || catalog.source === 'copy') && <p role="status">{online ? 'El catálogo en línea no está disponible.' : 'Sin conexión.'}
+                {' '}La información corresponde a la última sincronización disponible.</p>}
+              <p>Última sincronización del catálogo <time dateTime={new Date(catalog.syncedAt).toISOString()}>{syncTime.format(catalog.syncedAt)}</time>.
+                {' '}Revisión jurídica del corte <time dateTime={catalog.catalog.manifest.reviewedOn}>{formatDate(catalog.catalog.manifest.reviewedOn)}</time>.</p>
+            </div>}
+            {pwa.canInstall && <button className="button" type="button" onClick={pwa.install}>Instalar Observatorio</button>}
+            {pwa.updateAvailable && <button className="button" type="button" onClick={pwa.activateUpdate}>Nueva versión disponible. Actualizar</button>}
+          </div>
+        </div>}
         {catalog.status === 'ready' && renderPage(route, catalog.catalog, pageParams(hash))}
         {catalog.status === 'loading' && <p className="shell content-section" role="status">Cargando el catálogo…</p>}
-        {catalog.status === 'failed' && (
+        {(catalog.status === 'failed' || catalog.status === 'expired') && (
           <section className="shell content-section page">
             <h1>No se pudo cargar el catálogo</h1>
-            <p role="alert">La versión de datos no está disponible o no supera la validación.</p>
+            <p role="alert">{catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
+              online ? 'La versión de datos no está disponible o no supera la validación.' :
+              'No hay una copia válida guardada. Conéctate para descargar el catálogo.'}</p>
             <button type="button" className="button" onClick={() => {
               setCatalog({ status: 'loading' });
               setAttempt((previous) => previous + 1);

@@ -231,6 +231,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
           SITE_REVISION: ${{ needs.prepare.outputs.revision }}
+          OPERATION: ${{ inputs.operation }}
         run: |
           public_url="${SITE_URL%/}/"
           [[ "$public_url" == 'https://ivirocker.github.io/observatorio-de-derechos/' ]]
@@ -245,6 +246,10 @@ jobs:
           curl --fail --silent --show-error --max-time 15 "${public_url}sitemap.xml" | grep -F "<loc>$public_url</loc>"
           curl --fail --silent --show-error --max-time 15 "${public_url}data/manifest.json" | jq -e '.schemaVersion == 2'
           curl --fail --silent --show-error --max-time 15 "${public_url}favicon.png" > /dev/null
+          if [[ "$OPERATION" != rollback ]]; then
+            curl --fail --silent --show-error --max-time 15 "${public_url}manifest.webmanifest" | jq -e '.display == "standalone" and .scope == "./" and .id == "/observatorio-de-derechos/"'
+            curl --fail --silent --show-error --max-time 15 "${public_url}service-worker.js" > /dev/null
+          fi
           status=$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/observatorio-404.html" --write-out '%{http_code}' "${public_url}comprobacion-pagina-ausente-publicacion")
           [[ "$status" == 404 ]]
           grep -Fq 'Volver al inicio' "$RUNNER_TEMP/observatorio-404.html"
