@@ -155,3 +155,15 @@
 **Justificación.** La API directa permite limitar la salida sin desplegar un servicio nuevo. Un modelo con JSON Schema facilita separar citas, comparaciones y dudas. La reserva previa y el bloqueo por cuenta impiden que los reintentos o lotes solapados amplíen el gasto previsto en el mismo directorio.
 
 **Consecuencia.** El catálogo puede consultarse durante fallos o falta de cuota. El cambio de proveedor requiere otro adaptador y revisar sus límites. La primera llamada autenticada queda sujeta a la autorización de [KI-003](KNOWN_ISSUES.md).
+
+## ADR-014 · Adquisición en Git y publicación en una ejecución
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Los procesos semanales deben reanudarse en un runner nuevo. Los commits enviados por `GITHUB_TOKEN` no disparan por sí mismos la publicación. El avance de adquisición y el de verificación jurídica tienen distinta evidencia.
+
+**Decisión.** Alojar la referencia en GitHub y versionar un índice semanal y el inventario histórico depurado. Mantener el manifiesto jurídico asociado a la revisión editorial. Ejecutar validación, commit de adquisición y publicación en el mismo workflow, con permisos y trabajos específicos. Incorporar el SHA al artefacto y comprobarlo tras el despliegue.
+
+**Justificación.** Git aporta un punto de reanudación auditable sin almacenar documentos brutos ni introducir una base de datos. El job de publicación recibe el artefacto ensayado aunque el commit lo envíe el propio workflow. El SHA permite comprobar qué revisión está disponible y recuperar otra revisada sin alterar el historial.
+
+**Consecuencia.** La adquisición autónoma puede avanzar cuando una muestra parlamentaria queda pendiente. Una ficha jurídica sigue exigiendo su verificación. El [informe](../GITHUB_MIGRATION_REPORT.md) recoge el estado de la activación y la evidencia en la nube.

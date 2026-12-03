@@ -10,6 +10,8 @@ Tras retomar Workers AI se completaron los lotes, el registro de fallos y la ver
 
 ## Próximos pasos
 
+Completa F1 y F7 a partir del [informe de migración](../GITHUB_MIGRATION_REPORT.md). Con la visibilidad autorizada, habilita Actions y Pages, ejecuta `update` y verifica el commit de adquisición y el SHA publicado. Registra el primer evento programado, un ensayo de recuperación y sus enlaces. Distingue la adquisición del tablón del cierre de la revisión jurídica. Para Workers AI continúa con las condiciones del [manual](OPERATIONS.md#activar-el-entorno-autorizado).
+
 1. Reanuda el cotejo jurídico en bloques por materia y trimestre. Empieza por las leyes reformadoras de 2020 sobre empleo y prestaciones. Usa `report` con `--theme`, fechas, `--limit` y `--offset`. Contrasta los originales y registra el motivo cuando una disposición resulte fuera del alcance o quede pendiente.
 2. Amplía la revisión parlamentaria y autonómica de [KI-002](KNOWN_ISSUES.md). Coteja los expedientes de la ficha con el Diario de Sesiones si falla el detalle electrónico. Consulta el boletín autonómico originario antes de registrar la fecha de publicación.
-3. En el siguiente corte, descarga solo las fechas nuevas y contrasta cualquier hueco con el calendario oficial. Usa el [contrato v2](DATA_SPEC.md) y la [guía histórica](HISTORICAL_BACKFILL.md) para ampliar el conjunto verificable. Para el análisis, separa las observaciones que puedan compararse de los efectos que queden pendientes. Tramita F1 cuando exista autorización para [KI-001](KNOWN_ISSUES.md).
+3. Para el siguiente corte jurídico, usa el [contrato v2](DATA_SPEC.md) y el [inventario histórico](HISTORICAL_BACKFILL.md) para ampliar el conjunto verificable. Para el análisis, separa las observaciones que puedan compararse de los efectos que queden pendientes.

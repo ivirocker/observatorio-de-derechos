@@ -1,6 +1,6 @@
 # Observatorio de Derechos
 
-Memoria de trabajo del proyecto en Git. Abre [AGENTS.md](AGENTS.md) para recuperar el contexto y continuar desde la revisión vigente.
+Proyecto de seguimiento de derechos en España con legislación y actividad parlamentaria documentadas. Abre [AGENTS.md](AGENTS.md) para recuperar el contexto y consulta el [informe de migración](GITHUB_MIGRATION_REPORT.md) para ver el estado de GitHub y del sitio.
 
 ## Ejecutar la aplicación en Windows
 
@@ -22,12 +22,13 @@ Abre la URL local que imprime Vite. Con otro shell puedes usar `npm` en lugar de
 | `run build` y `run preview` | Genera y sirve el artefacto con la ruta base local. |
 | `run deploy:prepare` y `run preview:pages` | Genera y sirve `dist/` bajo `/observatorio-de-derechos/` para probar la entrega estática. |
 | `run update:check` | Comprueba localmente el corte y el estado de configuración de IA. |
+| `run update:weekly` | Adquiere el siguiente intervalo de fuentes y prepara los JSON del tablón. |
 | `run sources:boe -- 2024-02-17` | Enumera disposiciones del sumario oficial. También consulta metadatos, publicaciones originales y consolidación. |
 | `run sources:congress -- document URL` | Registra la referencia y la huella de un PDF oficial. También consulta expedientes y votaciones e importa actividad documentada. |
 
 Los [comandos de fuentes oficiales](docs/SOURCES.md#conectores-y-alternativas) incluyen ejemplos reproducibles y el procedimiento del Congreso ante un fallo de acceso. La [guía de reconstrucción histórica](docs/HISTORICAL_BACKFILL.md) explica cómo buscar y reanudar los lotes y preparar un corte con sus indicadores.
 
-[.env.example](.env.example) muestra la configuración disponible. El frontend funciona sin credenciales. Para otra ruta base local, usa `OBSERVATORIO_BASE_PATH` con barras inicial y final y vuelve a compilar. El [workflow de Pages](.github/workflows/deploy-pages.yml) es manual y requiere la autorización de publicación descrita en las [reglas](docs/PROJECT_RULES.md). La [arquitectura](docs/ARCHITECTURE.md) describe la separación entre el sitio y la actualización.
+[.env.example](.env.example) muestra la configuración disponible. El frontend funciona sin credenciales. Para otra ruta base local, usa `OBSERVATORIO_BASE_PATH` con barras inicial y final y vuelve a compilar. El [manual de uso y operación](docs/OPERATIONS.md) explica cómo consultar la web, ejecutar la actualización, publicar y recuperar una versión. La [arquitectura](docs/ARCHITECTURE.md) describe la separación entre el sitio y la actualización.
 
 ## Recuperar el contexto
 

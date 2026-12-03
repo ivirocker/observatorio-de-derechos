@@ -2,7 +2,7 @@
 
 ## Entradas y ejecución
 
-GitHub Actions ejecutará un trabajo semanal en la rama predeterminada, con una ejecución manual autorizada para recuperar retrasos o reintentar un corte. Define la hora y el consumo previsto antes de activarlo. El proveedor puede retrasar o dejar de ejecutar una programación, por lo que el control operativo se basa en el último éxito y en el último intento observado. Una ejecución repetida sobre las mismas fuentes, corte y reglas debe producir el mismo catálogo, reutilizando el resultado de análisis que ya se validó.
+El [workflow](../.github/workflows/deploy-pages.yml) define una actualización semanal y un disparo manual en la rama `main`. Consulta el [manual de operación](OPERATIONS.md) para el horario, la activación y la recuperación. El proveedor puede retrasar una ejecución. El control operativo se basa en el último intervalo publicado y en el último intento que registra Actions.
 
 | Paso | Operación y evidencia |
 | --- | --- |
@@ -28,9 +28,15 @@ GitHub Actions ejecutará un trabajo semanal en la rama predeterminada, con una 
 
 Las referencias sobre sumarios, costes, programación y despliegue están en [fuentes](SOURCES.md).
 
-## Base implementada en F3
+## Implementación de la adquisición semanal
 
-Los [comandos locales](../README.md#ejecutar-la-aplicación-en-windows) validan el corte versionado. Los [conectores oficiales](SOURCES.md#conectores-y-alternativas) implementados en F4 devuelven referencias y candidatos para el paso de adquisición. Los casos transcritos a partir de actas mantienen el estado de revisión editorial pendiente. El [lote de Workers AI](WORKERS_AI.md) prepara solicitudes y valida propuestas con un registro privado de cuota. Su transporte se prueba con respuestas REST controladas. Quedan la comprobación con una cuenta autorizada, la programación y la publicación automática.
+El comando `npm run update:weekly` lee el [índice versionado](../public/data/weekly/index.json), valida los cortes archivados y adquiere un intervalo de hasta 14 fechas completas. La primera consulta revisita del 26 de noviembre al 2 de diciembre de 2026 para comprobar que la semana se puede reconstruir sin los puntos de control del equipo. Las siguientes empiezan justo después del último intervalo. Un HTTP 404 del BOE solo se admite como día sin edición cuando lo confirma el calendario oficial. Una fecha sin resolver bloquea el avance del BOE.
+
+El lote conserva la huella y URL oficial por fecha y las referencias BOE-A del cribado. Coteja hasta seis XML originales de normas prioritarias y hasta ocho parejas de textos por coincidencia exacta de precepto, referencia y publicación de la modificación. Las comparaciones conservan huellas de las redacciones y mantienen pendientes el análisis del impacto, la vigencia y los vínculos parlamentarios. Los JSON públicos contienen referencias, fechas, huellas y recuentos agregados. El catálogo jurídico conserva su propio manifiesto y su revisión editorial.
+
+El Congreso se consulta a partir de los enlaces JSON presentes en su catálogo público. Se valida una muestra de hasta seis resultados del intervalo. El Senado aporta una muestra de hasta cinco índices XML sin inferir fechas de voto. El registro identifica consultas parciales o pendientes. La revisión manual por expediente sigue el [procedimiento de fuentes](SOURCES.md#congreso-de-los-diputados). Los republicados de días cerrados y la cobertura completa por cámara requieren cotejo adicional.
+
+El mismo workflow verifica la memoria, ejecuta pruebas, compila, prueba Chromium y empaqueta el sitio. Si se añadieron datos validados, guarda un commit sin forzar la rama. El job de publicación separado consume el artefacto de ese flujo y coteja su SHA por HTTPS. El push del token automático queda dentro de la ejecución que despliega. La concurrencia serializa actualización, publicación y recuperación. El registro de adquisición válido y el historial jurídico se pueden publicar aunque la IA esté pendiente.
 
 El esquema v2 incorpora dos modos de validación. Usa el modo editorial para candidatos conservados fuera de `public/data/` y el de publicación para el corte verificado. El comando de compilación pasa por la validación del inventario público, los cortes archivados y sus transiciones. Véase el [contrato v2](DATA_SPEC.md).
 

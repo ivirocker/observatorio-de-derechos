@@ -1,46 +1,161 @@
-name: Desplegar Observatorio en GitHub Pages
+name: Actualizar y publicar Observatorio
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/deploy-pages.yml
+      - automation/**
+      - config/**
+      - public/**
+      - shared/**
+      - src/**
+      - tests/**
+      - '*.config.ts'
+      - index.html
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+  schedule:
+    - cron: '23 7 * * 1'
+      timezone: Europe/Madrid
   workflow_dispatch:
     inputs:
-      confirm_publication:
-        description: Confirmo la autorización para publicar esta revisión en Pages
-        type: boolean
-        default: false
+      operation:
+        description: Actualizar fuentes, publicar main o recuperar un commit
+        type: choice
+        options: [update, deploy, rollback]
+        default: update
+      revision:
+        description: SHA completo de una versión anterior para rollback
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: observatorio-publication
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: inputs.confirm_publication && github.ref == 'refs/heads/main'
+  prepare:
+    if: github.ref == 'refs/heads/main' && vars.OBSERVATORIO_PAGES_ENABLED == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
+          fetch-depth: 0
           persist-credentials: false
+      - name: Seleccionar revisión de recuperación
+        if: inputs.operation == 'rollback'
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$REVISION" HEAD
+          git switch --detach "$REVISION"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run deploy:prepare
+      - name: Consultar fuentes oficiales
+        id: weekly
+        if: github.event_name == 'schedule' || inputs.operation == 'update'
+        run: |
+          npm --silent run update:weekly > "$RUNNER_TEMP/weekly.json"
+          cat "$RUNNER_TEMP/weekly.json"
+          {
+            echo '### Actualización de fuentes'
+            echo
+            sed 's/^/    /' "$RUNNER_TEMP/weekly.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -s local/weekly/ai-selection.json ]]; then
+            echo 'ai_candidate=true' >> "$GITHUB_OUTPUT"
+            echo "utc_day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        id: ai-reservation
+        continue-on-error: true
+        if: steps.weekly.outputs.ai_candidate == 'true' && vars.OBSERVATORIO_AI_ENABLED == 'true'
+        with:
+          path: local/weekly/ai-reservation.txt
+          key: observatorio-ai-reservation-${{ steps.weekly.outputs.utc_day }}
+      - name: Preparar reserva diaria de IA
+        if: steps.ai-reservation.outcome == 'success' && steps.ai-reservation.outputs.cache-hit != 'true'
+        run: echo "$GITHUB_RUN_ID" > local/weekly/ai-reservation.txt
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        id: ai-lock
+        continue-on-error: true
+        if: steps.ai-reservation.outcome == 'success' && steps.ai-reservation.outputs.cache-hit != 'true'
+        with:
+          path: local/weekly/ai-reservation.txt
+          key: observatorio-ai-reservation-${{ steps.weekly.outputs.utc_day }}
+      - name: Preparar borradores con Workers AI
+        if: steps.ai-lock.outcome == 'success'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_AI_DAILY_NEURONS: ${{ vars.CLOUDFLARE_AI_DAILY_NEURONS }}
+          RESERVATION_DAY: ${{ steps.weekly.outputs.utc_day }}
+        run: |
+          if [[ "$RESERVATION_DAY" != "$(date -u +%F)" || $(date -u +%H) == 23 ]]; then
+            echo 'Workers AI pendiente de la siguiente ventana diaria.' >> "$GITHUB_STEP_SUMMARY"
+          elif npm --silent run ai -- batch --boe local/weekly/ai-selection.json --live > "$RUNNER_TEMP/ai.json"; then
+            node -e 'const fs = require("node:fs"); const data = JSON.parse(fs.readFileSync(process.argv[1])); console.log("Workers AI (borradores): " + data.results.map(row => row.status).join(", "));' "$RUNNER_TEMP/ai.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '::warning::Workers AI pendiente. Se conserva el corte jurídico.'
+          fi
+      - name: Verificar memoria
+        run: python3 .github/workflows/check_memory.py
+      - name: Ejecutar pruebas unitarias y de integración
+        run: npm test
+      - name: Instalar Chromium para comprobar el artefacto
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Compilar y probar la web con el prefijo de Pages
+        run: npm run test:e2e
+      - name: Identificar el artefacto validado
+        id: commit
+        env:
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          if [[ "$OPERATION" != rollback ]]; then
+            git add -- public/data/weekly
+            if ! git diff --cached --quiet; then
+              git diff --cached --check
+              git -c user.name='Observatorio de Derechos' -c user.email=observatorio@project.invalid commit -m 'Actualiza el registro de fuentes oficiales'
+              echo 'changed=true' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          revision=$(git rev-parse HEAD)
+          printf '{"revision":"%s"}\n' "$revision" > dist/observatorio-release.json
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "Revisión compilada: $revision" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
+          retention-days: 1
+      - name: Guardar el commit de adquisición
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          WRITE_TOKEN: ${{ github.token }}
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$WRITE_TOKEN" | base64 -w0)"
+          git push origin HEAD:refs/heads/main
 
   deploy:
-    needs: build
+    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:
@@ -49,3 +164,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Verificar publicación HTTPS
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          SITE_REVISION: ${{ needs.prepare.outputs.revision }}
+        run: |
+          [[ "$SITE_URL" == https://* ]]
+          for attempt in 1 2 3 4 5 6 7 8; do
+            deployed=$(curl --fail --silent --connect-timeout 10 --max-time 15 "${SITE_URL%/}/observatorio-release.json?revision=$SITE_REVISION" | jq -r '.revision' || true)
+            if [[ "$deployed" == "$SITE_REVISION" ]]; then break; fi
+            sleep 7
+          done
+          [[ "$deployed" == "$SITE_REVISION" ]]
+          curl --fail --silent --show-error --max-time 20 "${SITE_URL%/}/" > "$RUNNER_TEMP/observatorio.html"
+          grep -F 'Observatorio de Derechos' "$RUNNER_TEMP/observatorio.html"
+          echo "Publicada revisión $SITE_REVISION en $SITE_URL" >> "$GITHUB_STEP_SUMMARY"

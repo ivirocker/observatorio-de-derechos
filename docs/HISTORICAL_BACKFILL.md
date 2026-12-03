@@ -4,6 +4,8 @@ El flujo abarca España desde el 1 de enero de 2020 hasta la fecha de corte en E
 
 ## Buscar y reanudar
 
+Para empezar desde un clon nuevo, consulta el [inventario depurado por años](../data/history/). Conserva referencias, categorías de cribado, huellas, calendarios y comprobaciones de cobertura hasta el 2 de diciembre de 2026. Abre el original en el BOE por identificador o recupera únicamente los sumarios de las fechas que necesites para buscar por título. Con los puntos de control recuperados, `npm.cmd run history -- archive-inventory --from 2020-01-01 --to 2026-12-02` regenera este inventario. Los títulos de las publicaciones, las descargas originales y las transcripciones nominales se tratan como materiales locales de consulta.
+
 Desde PowerShell en el repositorio:
 
 ```powershell

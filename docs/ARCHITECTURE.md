@@ -6,7 +6,7 @@ El sistema utiliza un repositorio Git con texto versionado. Un agente abre el á
 
 ## Ejecución y colaboración
 
-La rama inicial es `main`. GitHub puede alojar el mismo historial como remoto autorizado. Una solicitud de incorporación puede incluir su validación documental y la revisión de permisos antes de integrar los cambios.
+La rama de referencia es `main`, alojada en GitHub conforme al [informe de migración](../GITHUB_MIGRATION_REPORT.md). Los clones permiten trabajar, revisar y abrir solicitudes de incorporación. La distribución y la actualización programada se preparan en Actions en el entorno autorizado.
 
 El [validador](../.github/workflows/check_memory.py) comprueba archivos obligatorios, destinos de enlaces Markdown en línea, numeración de prompts, archivos ignorados incorporados al índice y algunos formatos de credenciales. Usa la biblioteca estándar de Python. El [workflow](../.github/workflows/check-memory.yml) se ejecuta en solicitudes de incorporación y en cambios de `main`. Su permiso sobre el contenido es de lectura.
 
@@ -32,7 +32,7 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 - La actualización se ejecuta en tareas de duración acotada. Mantén separados el registro operativo depurado, las propuestas pendientes y el JSON distribuido. Guarda la historia del conjunto en Git. La interfaz de comunicación de errores usará el canal aprobado en [KI-004](KNOWN_ISSUES.md).
 - Vitest comprueba unidades e integración y Playwright prueba la navegación sobre el artefacto de Pages. La PWA se añadirá después de validar la aplicación base. Consulta los [criterios de fase](ROADMAP.md).
 
-### Módulos de F3
+### Módulos
 
 | Módulo | Responsabilidad actual |
 | --- | --- |
@@ -43,7 +43,8 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 | `shared/data/` y `automation/validation/` | Proyección de los dos formatos a la interfaz y comprobación del linaje y del inventario de datos antes de compilar o desplegar. |
 | `automation/sources/` y `automation/legislation/` | Cliente de solo lectura para el sumario BOE y normalización de identificadores. No se incluyen en el artefacto público. |
 | `automation/ai/` y `automation/cli.ts` | Comandos locales, validación de borradores y [lotes de Workers AI](WORKERS_AI.md) con reserva diaria. La ejecución autenticada y la programación dependen del entorno autorizado. |
-| `config/`, `.github/workflows/` y `tests/` | Configuración de ruta compartida, comprobaciones de aplicación, despliegue manual de Pages y pruebas de Vitest y Playwright. |
+| `automation/weekly/`, `public/data/weekly/` y `data/history/` | Adquisición semanal y trazabilidad versionada para las novedades. El inventario histórico depurado permanece en el repositorio para consulta editorial. |
+| `config/`, `.github/workflows/` y `tests/` | Configuración de ruta compartida, comprobaciones de aplicación, flujo de Pages y pruebas de Vitest y Playwright. |
 
 El frontend solo importa contratos y lógica puros de `shared/`. ESLint rechaza dependencias del frontend hacia la automatización. Las credenciales previstas en [.env.example](../.env.example) se resuelven en procesos Node o Actions. React y React DOM son las dependencias de ejecución. Las demás dependencias corresponden a compilación, tipos, linting y pruebas.
 

@@ -1,5 +1,6 @@
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { ChangeCard } from '../components/ChangeCard';
+import { WeeklyNews } from '../components/WeeklyNews';
 import { formatDate } from '../design-system/format';
 import { paths } from '../navigation/routes';
 
@@ -25,6 +26,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
           </aside>
         </div>
       </section>
+      <WeeklyNews />
       <section className="shell content-section" aria-labelledby="latest-heading">
         <h2 id="latest-heading">Cambios documentados</h2>
         {release.changes.map((record) => <ChangeCard key={record.id} change={record} />)}

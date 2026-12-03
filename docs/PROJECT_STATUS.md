@@ -5,13 +5,13 @@
 | Fase | Estado | Evidencia |
 | --- | --- | --- |
 | F0 | Completada localmente | Estructura, catálogo y reglas versionados. En Windows con PowerShell, pasó [`python .github/workflows/check_memory.py`](../README.md#comprobar-la-memoria) y se comprobó la ruta de recuperación desde un clon nuevo. |
-| F1 | Pendiente de autorización | [KI-001](KNOWN_ISSUES.md). |
+| F1 | Remoto privado creado | [Informe de migración](../GITHUB_MIGRATION_REPORT.md) y [KI-001](KNOWN_ISSUES.md). |
 | F2 | Completada localmente | [Encargo 004](../prompts/004-definicion-observatorio-de-derechos.md) archivado. Requisitos, contrato de datos y automatización enlazados con sus fases de aceptación. Verificación de trazabilidad y del validador de memoria en Windows con PowerShell. |
 | F3 | Completada localmente | React, TypeScript estricto y Vite. Catálogo y ficha del artículo 49 con corte JSON y fuentes oficiales. Lint, tipos, compilación local y de Pages, 7 pruebas de Vitest y 3 recorridos Playwright verificados en Windows con PowerShell. |
 | F4 | En curso | Modelo v2, conectores y [reconstrucción incremental](HISTORICAL_BACKFILL.md) comprobados. El [corte vigente](../public/data/manifest.json) contiene fichas de 2020 a 2026 e indicadores públicos. Continúa la revisión jurídica, parlamentaria y territorial de [KI-002](KNOWN_ISSUES.md). |
 | F5 | En curso | La ficha y la [metodología pública](ANALYSIS_METHOD.md) muestran comparación e impacto por colectivo. Los demás flujos se rigen por la [hoja de ruta](ROADMAP.md). |
-| F6 | En curso | [Lotes de Workers AI](WORKERS_AI.md) y conservación del corte comprobados localmente. Queda la programación de la actualización completa y su ejecución en un entorno autorizado. |
-| F7 | Pendiente de implementación y autorización | Publicación, cuota, permisos y canal real según [problemas abiertos](KNOWN_ISSUES.md). |
+| F6 | En verificación | [Adquisición semanal](UPDATE_PIPELINE.md) y tablón comprobados localmente. La implementación conserva el corte jurídico y permite emitir un commit por adquisición válida. |
+| F7 | Pendiente de activación | Publicación, cuota, permisos y canal real según [informe](../GITHUB_MIGRATION_REPORT.md) y [problemas abiertos](KNOWN_ISSUES.md). |
 | F8 | Adicional | PWA tras la aplicación base. |
 
 La F0 incluye también el [catálogo de skills](SKILLS.md). Quedaron instaladas siete skills de terceros y dos propias. Codex detectó el catálogo y su validador comprobó los metadatos de las skills. El procedimiento jurídico se contrastó con el caso de la reforma del artículo 49 recogido en [fuentes](SOURCES.md). Las pruebas sobre una PR real dependen del acceso remoto autorizado.
@@ -37,3 +37,5 @@ En Windows pasaron 60 pruebas de Vitest y nueve recorridos de Playwright sobre e
 La tarea interrumpida era la integración de Workers AI. La copia de trabajo ya contenía el adaptador REST, el esquema editorial, los lotes, la cuota, la caché y pruebas iniciales. La reanudación terminó la verificación, registró los casos aplazados y precisó la procedencia de las citas. El [procedimiento](WORKERS_AI.md) recoge los criterios comprobados y [KI-003](KNOWN_ISSUES.md) mantiene pendiente la aceptación con una cuenta real.
 
 En Windows pasaron 73 pruebas de Vitest, lint, TypeScript estricto, validación del catálogo y compilación para Pages. Chromium abrió una ficha y la metodología sin red. El artefacto carece del adaptador REST y de variables de credenciales. La terminal preparó dos fichas, registró un lote sin cuenta como pendiente y conservó el corte `2026-12-02.3`. La conexión directa al bloque del BOE quedó pendiente en este entorno. Se comprobó el mismo flujo de selección con el XML oficial archivado del artículo 156, cuya huella permitió verificar las dos redacciones sin otra descarga.
+
+La migración incorpora el inventario histórico depurado, las novedades y la [operación semanal](UPDATE_PIPELINE.md). Pasaron 78 pruebas de Vitest y 11 de Playwright, y el ensayo de adquisición recuperó el BOE y la muestra del Senado. El [informe](../GITHUB_MIGRATION_REPORT.md) concentra las verificaciones, la visibilidad y los resultados pendientes.

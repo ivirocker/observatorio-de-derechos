@@ -6,6 +6,7 @@
 - Usa el documento que ya mantiene cada hecho y añade referencias relativas desde otros documentos. Consulta el [archivo de prompts](../prompts/README.md) para recuperar instrucciones originales. Si una instrucción cambia, registra la fuente y el cambio en el documento vigente.
 - Incorpora requisitos únicamente a partir de una fuente autorizada. Identifica dudas y pendientes como tales. Justifica las decisiones de arquitectura en el [registro de decisiones](DECISIONS.md).
 - Al cerrar una fase, revisa el estado, las decisiones, los problemas y los próximos pasos según el [procedimiento de cierre](../.agents/skills/cierre-de-fase/SKILL.md). Registra cambios coherentes en commits descriptivos. Conserva el historial y coordina cualquier reconciliación de ramas.
+- Usa `origin/main` en GitHub como referencia al sincronizar. Comprueba el remoto y el estado de ambas ramas antes de publicar cambios. La operación habitual y la recuperación siguen el [manual](OPERATIONS.md).
 
 ## Desarrollo
 

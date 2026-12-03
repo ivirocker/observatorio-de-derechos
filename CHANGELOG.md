@@ -20,3 +20,4 @@
 ## 2026-12-03
 
 - Se completa la [integración local de Workers AI](docs/WORKERS_AI.md) con lotes, caché por contenido, comprobación de modalidad gratuita y reserva diaria. Los resultados validados quedan como borradores pendientes.
+- Se prepara la [migración a GitHub](GITHUB_MIGRATION_REPORT.md) con inventario histórico depurado, tablón de novedades, actualización semanal, artefactos identificables y recuperación documentada.

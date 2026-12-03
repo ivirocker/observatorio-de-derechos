@@ -9,6 +9,7 @@ import { createBoeConnector } from './sources/boe.ts';
 import { createCongressConnector } from './sources/congress.ts';
 import { createSourceClient } from './sources/http.ts';
 import { validatePublicData } from './validation/public-data.ts';
+import { acquireWeekly } from './weekly/acquire.ts';
 
 const cacheDirectory = fileURLToPath(new URL('../local/source-cache/', import.meta.url));
 
@@ -88,7 +89,11 @@ async function main() {
   if (command === 'congress') return write(await congress(args));
   if (command === 'analysis') return write(await analysis(args));
   if (command === 'ai') return write(await aiCommand(args));
-  if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check, boe, congress, history, analysis o ai.');
+  if (command === 'weekly' && args.length === 0) {
+    await validatePublicData();
+    return write(await acquireWeekly());
+  }
+  if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check, boe, congress, history, analysis, ai o weekly.');
 
   const { manifest, shards } = await validatePublicData();
   const count = shards.reduce((sum, shard) => sum + shard.changes.length, 0);

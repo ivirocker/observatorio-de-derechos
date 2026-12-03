@@ -117,3 +117,20 @@ test('distingue la iniciativa y la ejecución de la aprobación y de los votos',
   const votes = page.getByRole('region', { name: 'Votaciones parlamentarias' });
   await expect(votes.getByText('339', { exact: true })).toBeVisible();
 });
+
+test('mantiene el catálogo disponible si fallan las novedades semanales', async ({ page }) => {
+  await page.route('**/data/weekly/index.json', (route) => route.fulfill({ status: 503 }));
+  await page.goto('./');
+  const news = page.getByRole('region', { name: 'Novedades' });
+  await expect(news.getByText('En este momento no se pueden consultar las novedades.')).toBeVisible();
+  await page.getByRole('link', { name: 'Consultar el catálogo' }).click();
+  await expect(page.getByRole('link', { name: record })).toBeVisible();
+});
+
+test('abre el tablón de novedades desde el artefacto de Pages', async ({ page }) => {
+  const response = page.waitForResponse('**/data/weekly/index.json');
+  await page.goto('./');
+  expect((await response).ok()).toBe(true);
+  const news = page.getByRole('region', { name: 'Novedades' });
+  await expect(news.getByText(/primera actualización semanal|sumarios consultados/)).toBeVisible();
+});

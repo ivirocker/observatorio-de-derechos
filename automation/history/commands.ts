@@ -11,6 +11,7 @@ import { fetchBoeCalendar, readBoeCalendar, yearsIn } from './calendar.ts';
 import { reportHistory, scanHistory } from './acquisition.ts';
 import { checkpoints, writeJson } from './checkpoints.ts';
 import { inspectChange, inspectHistoricalParliament, inspectParliament } from './evidence.ts';
+import { archiveInventory } from './inventory.ts';
 import { historyPeriod, madridDay } from './period.ts';
 import { themeIds } from './selection.ts';
 import { prepareHistoryRelease, readEditorial, writeReleaseDraft } from './release.ts';
@@ -32,6 +33,10 @@ export async function historyCommand(args: string[]) {
   });
   const boe = createBoeConnector(boeClient);
   const today = madridDay();
+  if (action === 'archive-inventory' && positionals.length === 1 && values.from && values.to &&
+      !values.file && !values.limit && !values.offset && !values.query && !values.theme && !values.retry) {
+    return archiveInventory(store, historyPeriod(values.from, values.to, today));
+  }
   if (action === 'calendar' || action === 'scan' || action === 'report') {
     if (day || values.file) throw new Error('Usa opciones para indicar el intervalo.');
     const period = historyPeriod(values.from ?? SCOPE_START, values.to ?? today, today);
@@ -99,5 +104,5 @@ export async function historyCommand(args: string[]) {
     await writeJson(fileURLToPath(new URL('historical/research/', local)), id + '-' + result.vote.data.id + '.json', result);
     return result;
   }
-  throw new Error('Usa history calendar, scan, report, inspect, link, senate-catalog, senate o prepare. Consulta docs/HISTORICAL_BACKFILL.md para ver los argumentos.');
+  throw new Error('Usa history calendar, scan, report, inspect, link, senate-catalog, senate, prepare o archive-inventory. Consulta docs/HISTORICAL_BACKFILL.md para ver los argumentos.');
 }

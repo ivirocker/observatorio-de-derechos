@@ -16,6 +16,7 @@
 | SRC-033 | [Encargo de completar la reconstrucción](../prompts/010-completar-reconstruccion-historica.md) | 2026-12-02 | Adquisición histórica completa y exposición honesta de los huecos de revisión. |
 | SRC-037 | [Encargo del motor de análisis](../prompts/011-motor-de-analisis.md) | 2026-12-02 | Comparación por colectivos, clasificación y documentación de actuaciones. |
 | SRC-040 | [Encargo de Workers AI](../prompts/012-integracion-workers-ai.md) y [reanudación](../prompts/013-reanudacion-workers-ai.md) | 2026-12-03 | Integración de IA, presupuesto, validación y cierre de la tarea interrumpida. |
+| SRC-043 | [Activación de Workers AI](../prompts/014-activacion-de-workers-ai.md) y [encargo de migración](../prompts/015-migracion-a-github.md) | 2026-12-03 | Calendario de conexión, GitHub como referencia, operación alojada y pruebas de independencia. |
 
 ## Fuentes jurídicas primarias
 
@@ -54,6 +55,7 @@
 | SRC-019 | [WCAG 2.2 del W3C](https://www.w3.org/TR/WCAG22/) | 2026-12-01 | Criterios de accesibilidad aplicables al objetivo de nivel AA. |
 | SRC-041 | [Ficha del modelo](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/), [modo JSON](https://developers.cloudflare.com/workers-ai/features/json-mode/) y [licencia de Meta](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE) | 2026-12-03 | Selección de modelo, esquema de salida y condiciones declaradas. |
 | SRC-042 | [Inferencia REST](https://developers.cloudflare.com/api/resources/ai/methods/run/), [suscripciones](https://developers.cloudflare.com/api/resources/accounts/subresources/subscriptions/methods/get/), [límites](https://developers.cloudflare.com/workers-ai/platform/limits/) y [errores](https://developers.cloudflare.com/workers-ai/platform/errors/) | 2026-12-03 | Permisos, límite por tarea y tratamiento de cuota, capacidad y modalidad de pago. |
+| SRC-044 | [Límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [coste de Actions](https://docs.github.com/en/actions/concepts/billing-and-usage) y [notificaciones](https://docs.github.com/en/actions/how-tos/monitor-workflows/notifications-for-workflow-runs) | 2026-12-03 | Elegibilidad, presupuesto y notificaciones operativas. |
 
 Para cada fuente nueva, registra el origen, la fecha y el documento o decisión que respalda. Mantén las fuentes de acceso restringido fuera del repositorio si incluyen información prohibida por las [reglas](PROJECT_RULES.md).
 
@@ -87,6 +89,8 @@ El [conector](../automation/sources/congress.ts) admite los JSON por votación e
 El catálogo ofrece exportaciones por legislatura, fecha y tipo de actividad. El conector procesa los JSON de propuestas de reforma constitucional, proyectos y proposiciones de ley. Conserva número de expediente, fechas de presentación y calificación, estado, tramitación y enlaces originales al Boletín Oficial de las Cortes Generales y al Diario de Sesiones cuando constan. Los enlaces de descarga incluyen una marca temporal que cambia cuando el Congreso regenera los ficheros. Copia el enlace vigente desde el catálogo.
 
 Las pruebas iniciales obtuvieron HTTP 403. El catálogo y las descargas se consultaron después con el cliente del proyecto. Se probaron tres votos de la sesión 152 y tres exportaciones de expedientes. En la votación 1 constan 344 presentes, 155 a favor, 33 en contra, 156 abstenciones y 6 que no votaron. La cifra de presentes se conserva como campo propio. La exportación de proyectos incluyó el expediente 121/000001/0000, presentado el 7 de diciembre de 2023 y calificado el 12 de diciembre.
+
+El ensayo semanal del 3 de diciembre de 2026 volvió a recibir HTTP 403 en el catálogo, por lo que la muestra quedó pendiente. El [workflow](UPDATE_PIPELINE.md) registra ese estado y conserva el alcance real de la adquisición del BOE y del Senado. Verifica el acceso desde Actions antes de declarar cobertura del Congreso.
 
 Las exportaciones de intervenciones disponibles en el catálogo superaron 20 MB en la prueba. Para intervenciones, otras actividades o votaciones cuya cobertura o descarga no esté confirmada, utiliza el procedimiento de abajo y registra los huecos por tipo de dato. El listado de iniciativas aprobadas tiene otro esquema. Usa el BOE para comprobar la publicación y vigencia de cualquier norma.
 
