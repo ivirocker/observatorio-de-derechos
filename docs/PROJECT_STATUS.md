@@ -5,7 +5,7 @@
 | Fase | Estado | Evidencia |
 | --- | --- | --- |
 | F0 | Completada localmente | Estructura, catálogo y reglas versionados. En Windows con PowerShell, pasó [`python .github/workflows/check_memory.py`](../README.md#comprobar-la-memoria) y se comprobó la ruta de recuperación desde un clon nuevo. |
-| F1 | Remoto privado creado | [Informe de migración](../GITHUB_MIGRATION_REPORT.md) y [KI-001](KNOWN_ISSUES.md). |
+| F1 | Historial sincronizado y clon verificado | Falta validar en GitHub Actions. Véanse el [informe de migración](../GITHUB_MIGRATION_REPORT.md) y [KI-001](KNOWN_ISSUES.md). |
 | F2 | Completada localmente | [Encargo 004](../prompts/004-definicion-observatorio-de-derechos.md) archivado. Requisitos, contrato de datos y automatización enlazados con sus fases de aceptación. Verificación de trazabilidad y del validador de memoria en Windows con PowerShell. |
 | F3 | Completada localmente | React, TypeScript estricto y Vite. Catálogo y ficha del artículo 49 con corte JSON y fuentes oficiales. Lint, tipos, compilación local y de Pages, 7 pruebas de Vitest y 3 recorridos Playwright verificados en Windows con PowerShell. |
 | F4 | En curso | Modelo v2, conectores y [reconstrucción incremental](HISTORICAL_BACKFILL.md) comprobados. El [corte vigente](../public/data/manifest.json) contiene fichas de 2020 a 2026 e indicadores públicos. Continúa la revisión jurídica, parlamentaria y territorial de [KI-002](KNOWN_ISSUES.md). |

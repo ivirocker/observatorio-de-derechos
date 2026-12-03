@@ -1,6 +1,6 @@
 import { congressVotesPage, type WeeklyBatch } from '../../shared/model/weekly.ts';
 import { createCongressConnector } from '../sources/congress.ts';
-import { sourceText, type SourceClient } from '../sources/http.ts';
+import { SourceError, sourceText, type SourceClient } from '../sources/http.ts';
 import { createSenateConnector } from '../sources/senate.ts';
 
 export function congressVoteLinks(html: string): string[] {
@@ -8,6 +8,11 @@ export function congressVoteLinks(html: string): string[] {
   const pattern = /\bhref\s*=\s*["']((?:https:\/\/www\.congreso\.es)?\/webpublica\/opendata\/votaciones\/Leg\d+\/Sesion\d+\/\d{8}\/Votacion\d+\/VOT_\d+\.json)["']/gi;
   for (const match of html.matchAll(pattern)) links.add(new URL(match[1]!, congressVotesPage).href);
   return [...links].sort();
+}
+
+function reportFailure(source: string, error: unknown) {
+  const reason = error instanceof SourceError ? error.category + (error.status ? ' HTTP ' + error.status : '') : 'formato';
+  console.warn(source + ' pendiente (' + reason + ').');
 }
 
 export async function collectCongress(client: SourceClient, from: string, to: string): Promise<WeeklyBatch['congress']> {
@@ -33,11 +38,13 @@ export async function collectCongress(client: SourceClient, from: string, to: st
         }
         result.votes.push({ day, source, present: totals.present, for: totals.yes, against: totals.against,
           abstentions: totals.abstentions });
-      } catch {
+      } catch (error) {
+        reportFailure('Resultado del Congreso', error);
         result.status = 'pending';
       }
     }
-  } catch {
+  } catch (error) {
+    reportFailure('Catálogo del Congreso', error);
     result.status = 'pending';
   }
   return result;
@@ -61,11 +68,13 @@ export async function collectSenate(client: SourceClient): Promise<WeeklyBatch['
     for (const { url } of [...series.values()].sort((a, b) => a.dossier.localeCompare(b.dossier))) {
       try {
         result.sources.push((await senate.votesForDossier(url)).source);
-      } catch {
+      } catch (error) {
+        reportFailure('Expediente del Senado', error);
         result.status = 'pending';
       }
     }
-  } catch {
+  } catch (error) {
+    reportFailure('Catálogo del Senado', error);
     result.status = 'pending';
   }
   return result;

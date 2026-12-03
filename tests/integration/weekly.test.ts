@@ -13,7 +13,7 @@ const sumario = 'https://www.boe.es/datosabiertos/api/boe/sumario/20261126';
 const vote = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion152/20261126/Votacion001/VOT_20261126102600.json';
 const original = 'https://www.boe.es/diario_boe/xml.php?id=' + id;
 
-const source = { url: sumario, sha256, consultedAt: stamp, mediaType: 'application/json' };
+const source = { url: sumario, sha256, consultedAt: stamp, mediaType: 'application/json' as const };
 const emptyBatch = (): WeeklyBatch => ({
   schemaVersion: 1, from: day, to: day,
   days: [{ day, outcome: 'edition', source, documents: 1, candidates: [id] }],
@@ -59,10 +59,12 @@ describe('actualización semanal versionada', () => {
       } } });
       if (url === original) return xml('<documento><metadatos><identificador>' + id + '</identificador><titulo>Ley</titulo>' +
         '<fecha_publicacion>20261126</fecha_publicacion></metadatos><texto><p>Texto oficial.</p></texto></documento>');
-      if (url.endsWith('/' + id + '/analisis')) return json([{ referencias: { anteriores: [{ anterior: [{ id_norma: baseId }] }] } }]);
-      if (url.endsWith('/' + baseId + '/texto')) return xml('<response><status><code>200</code></status><data><texto>' +
+      if (url.endsWith('/' + id + '/analisis')) return json([{ referencias: { anteriores: [{ anterior: [
+        { id_norma: baseId, texto: 'el art. 6 de la ley anterior' },
+      ] }] } }]);
+      if (url.endsWith('/' + baseId + '/texto/bloque/a6')) return xml('<response><status><code>200</code></status><data>' +
         '<bloque id="a6"><version id_norma="' + baseId + '" fecha_publicacion="19951124"><p>Tres meses.</p></version>' +
-        '<version id_norma="' + id + '" fecha_publicacion="20261126"><p>Cuatro meses.</p></version></bloque></texto></data></response>');
+        '<version id_norma="' + id + '" fecha_publicacion="20261126"><p>Cuatro meses.</p></version></bloque></data></response>');
       return new Response(null, { status: 404 });
     });
     const collected = await collectBoe(boe, day, day);

@@ -67,19 +67,27 @@ export async function collectBoe(client: SourceClient, from: string, to: string)
   const sampled: WeeklyBatch['sampled'] = [];
   const comparisons: WeeklyBatch['comparisons'] = [];
   async function compare(entry: Ranked, original: Awaited<ReturnType<Boe['original']>>) {
-    const references = (await boe.analysis(entry.id)).data.previous
-      .filter(({ id }) => /^BOE-A-\d{4}-\d+$/.test(id));
-    for (const previousLaw of [...new Set(references.map(({ id }) => id))].slice(0, 2)) {
+    const references = (await boe.analysis(entry.id)).data.previous.filter(({ id, relation }) =>
+      /^BOE-A-\d{4}-\d+$/.test(id) && relation?.label !== 'CITA');
+    type Amendment = (typeof references)[number];
+    const selected = new Map<string, Amendment>();
+    for (const reference of references) {
+      if (!selected.has(reference.id)) selected.set(reference.id, reference);
+    }
+    for (const { id: previousLaw, description } of [...selected.values()].slice(0, 2)) {
       try {
-        const { data, source } = await boe.text(previousLaw);
-        for (const block of data.blocks) {
+        const locator = /\b(?:art\.|artículo)\s+(\d+(?:bis|ter|quater)?)\b/i.exec(description ?? '')?.[1];
+        const content = locator ? await boe.block(previousLaw, 'a' + locator.toLowerCase())
+          .then(({ data, source }) => ({ blocks: [data.block], source })) :
+          await boe.text(previousLaw).then(({ data, source }) => ({ blocks: data.blocks, source }));
+        for (const block of content.blocks) {
           if (comparisons.length >= 8) return;
           if (!/^a\d+[\w.-]{0,40}$|^(?:da|dt|df|dd)\w{1,40}$/.test(block.id)) continue;
           const pair = selectBoeVersions(block.versions, entry.id, entry.day);
           if (!pair?.before?.text.trim() || !pair.after.text.trim() || pair.before.text === pair.after.text) continue;
           comparisons.push({ id: entry.id, day: entry.day, previousLaw, block: block.id,
             previousVersion: pair.before.modifyingId, beforeSha256: hash(pair.before.text), afterSha256: hash(pair.after.text),
-            original: original.source, source });
+            original: original.source, source: content.source });
         }
       } catch (error) {
         console.warn('Consolidado pendiente ' + previousLaw + ' (' + compactError(error) + ').');

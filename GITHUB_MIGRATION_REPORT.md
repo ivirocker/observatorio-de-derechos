@@ -4,12 +4,12 @@
 
 | Comprobación | Estado verificable |
 | --- | --- |
-| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos), creado con visibilidad privada. |
+| Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos), privado y sincronizado en `main`. El primer envío y el clon independiente se comprobaron en [f6511e7](https://github.com/ivirocker/observatorio-de-derechos/commit/f6511e72477b845c852889931e4dce59bf4af4c9). |
 | URL pública y despliegue | Pendientes. La API de GitHub no devuelve un sitio Pages configurado. |
 | Automatización | Programación, lanzamiento manual y despliegue preparados en el [workflow](.github/workflows/deploy-pages.yml). Actions está deshabilitado temporalmente en el remoto privado porque la credencial disponible no permite comprobar el margen de la cuenta para un runner privado. |
 | Última ejecución correcta en GitHub | Aún no verificada en esta cuenta. |
-| Último ensayo local con fuentes | 3 de diciembre de 2026. BOE del 26 de noviembre al 2 de diciembre, seis ediciones, un día sin edición acreditado y 66 candidatos por título. La muestra del Senado respondió. El Congreso devolvió HTTP 403. El intervalo no produjo comparaciones emparejadas en la muestra normativa. |
-| Pruebas | 78 pruebas de Vitest y 11 recorridos de Playwright pasaron en Windows. También pasaron lint, TypeScript estricto, validación del catálogo, compilación para Pages y análisis de los workflows con actionlint 1.7.12. Chromium necesitó permiso de acceso al puerto local de prueba. |
+| Último ensayo local con fuentes | 3 de diciembre de 2026. BOE del 26 de noviembre al 2 de diciembre, seis ediciones, un día sin edición acreditado y 66 candidatos por título. Una repetición con el índice actualizado no volvió a generar el lote. El Senado respondió y el Congreso devolvió HTTP 403. En una consulta adicional, el BOE devolvió las dos redacciones oficiales del artículo 156 del Código Penal mediante un localizador concreto. |
+| Pruebas | Un clon nuevo desde GitHub instaló con `npm ci` en una caché vacía y descargó Chromium. Pasaron 78 pruebas de Vitest, 11 recorridos de Playwright, memoria, lint, tipos estrictos, validación del catálogo y compilación para Pages en Windows. Los workflows pasaron actionlint 1.7.12. |
 | Coste previsto | 0 €/mes con Pages y runners estándar en repositorio público, y Workers Free cuando se autorice. La disponibilidad de cuota se comprueba por cuenta antes de usar servicios de ejecución en el repositorio privado. |
 
 ## Auditoría de independencia
@@ -20,7 +20,7 @@
 | Datos históricos | Los [cortes JSON](public/data/releases/) conservan los datos jurídicos publicados, correcciones e indicadores. El [inventario depurado](data/history/) conserva 2.528 días de adquisición, 171.044 referencias BOE-A contabilizadas y 13.202 candidatas para retomar la revisión. Los títulos o descargas con potenciales datos personales permanecen en la fuente original o en materiales de consulta excluidos del repositorio. |
 | Rutas, archivos y servicios | El artefacto se construye con rutas relativas, prefijo de Pages y navegación por fragmentos. Vite y Playwright usan loopback para desarrollo y pruebas. El sitio distribuido requiere únicamente archivos estáticos. La caché Node, los navegadores instalados, los informes temporales, la caché BOE y los espacios de trabajo fuera de Git se regeneran según la tarea. |
 | Tareas y procesos de Windows | Los puntos de entrada de ejecución y el calendario están versionados. La inspección local no encontró tareas registradas con el nombre o la ruta del proyecto. Ningún workflow invoca el equipo, una IP privada, un túnel o un proceso de Windows. |
-| Variables y credenciales | [.env.example](.env.example) lista la configuración local. El [manual](docs/OPERATIONS.md) documenta las variables de GitHub y los nombres de los secretos. GitHub suministra su token de ejecución. La revisión de rutas y de formatos reconocidos de secretos precede a la publicación. |
+| Variables y credenciales | [.env.example](.env.example) lista la configuración local. El [manual](docs/OPERATIONS.md) documenta las variables de GitHub y los nombres de los secretos. GitHub suministra su token de ejecución. Se revisó el historial por rutas y formatos reconocidos de secretos. GitHub CLI pudo clonar el remoto privado. El conector de ChatGPT devolvió 404 y requiere conceder acceso a este repositorio si se mantiene privado y se desea usar ese conector. |
 | PWA | La aplicación no incorpora un service worker ni instalación PWA. La fase adicional consta en la [hoja de ruta](docs/ROADMAP.md). |
 
 ## Servicios y límites gratuitos

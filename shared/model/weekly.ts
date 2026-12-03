@@ -22,7 +22,10 @@ function version(value: unknown, path: string): 1 {
 const boeId = matching(/^BOE-A-\d{4}-\d+$/);
 const digest = matching(/^[0-9a-f]{64}$/);
 const timestamp = matching(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/);
-const source = objectOf({ url: text, sha256: digest, consultedAt: timestamp, mediaType: text });
+const sourceMediaType = oneOf('application/json', 'text/html', 'application/xml', 'text/xml');
+const source = objectOf({ url: text, sha256: digest, consultedAt: timestamp,
+  mediaType: (value: unknown, path: string): string => sourceMediaType(value, path),
+});
 const reference = objectOf({ id: boeId, day: date, source });
 const dayEntry = objectOf({
   day: date, outcome: oneOf('edition', 'no-edition'), source,
@@ -62,7 +65,8 @@ export function boeDocumentUrl(id: string) {
 
 function assertSource(item: ReturnType<typeof source>, expected: string | RegExp) {
   const matches = typeof expected === 'string' ? item.url === expected : expected.test(item.url);
-  if (!matches || !Number.isFinite(Date.parse(item.consultedAt))) {
+  const instant = new Date(item.consultedAt);
+  if (!matches || !Number.isFinite(instant.getTime()) || instant.toISOString() !== item.consultedAt) {
     throw new Error('Procedencia semanal inesperada.');
   }
 }
@@ -107,7 +111,9 @@ export function parseWeeklyBatch(value: unknown, expectedEnd: string, expectedSt
         corresponding.source.url !== item.original.url ||
         item.beforeSha256 === item.afterSha256 ||
         item.block === '.' || item.block === '..') throw new Error('Comparación del BOE incoherente.');
-    assertSource(item.source, boeApi + 'legislacion-consolidada/id/' + item.previousLaw + '/texto');
+    const consolidated = boeApi + 'legislacion-consolidada/id/' + item.previousLaw + '/texto';
+    const blockSource = consolidated + '/bloque/' + item.block;
+    assertSource(item.source, item.source.url === blockSource ? blockSource : consolidated);
     assertSource(item.original, corresponding.source.url);
   }
   const { congress, senate } = batch;
