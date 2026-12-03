@@ -4,6 +4,7 @@ import { formatDate } from '../design-system/format';
 import { paths, withParams } from '../navigation/routes';
 import { EvidenceLinks, ImpactAssessment } from '../components/ImpactAssessment';
 import { BeforeAfter } from '../components/BeforeAfter';
+import { VoteBreakdown } from '../components/VoteBreakdown';
 import { voteOutcomes, voteStages } from '../data/views';
 
 export function DetailPage({ change, evidence }: { change: Change; evidence: readonly Evidence[] }) {
@@ -25,6 +26,8 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
         <div className="actions">
           <a className="button" href={withParams(paths.compare, { id: change.id })}>Abrir comparador</a>
           <a className="text-link" href={withParams(paths.timeline, { id: change.id })}>Ver cronología de la ficha</a>
+          <a className="text-link" href={withParams(paths.assistant, { id: change.id })}>¿Cómo me afecta esta ley?</a>
+          <a className="text-link" href={withParams(paths.feedback, { id: change.id })}>Avisar de un error en la ficha</a>
         </div>
       </header>
       <dl className="key-dates">
@@ -76,6 +79,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
                       <div><dt>Emitidos</dt><dd>{vote.total}</dd></div>
                     </dl>
                     {source && <a href={source.url}>Consultar el acta de {vote.chamber}</a>}
+                    <VoteBreakdown vote={vote} evidence={sources} />
                   </article>
                 );
               })}

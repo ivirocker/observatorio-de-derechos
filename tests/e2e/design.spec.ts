@@ -24,12 +24,12 @@ test('carga las diez vistas mediante enlaces directos bajo la base de Pages', as
   }
 });
 
-test('combina filtros, conserva el enlace y muestra desgloses pendientes', async ({ page }) => {
+test('combina filtros, conserva el enlace y ofrece el filtro por partido documentado', async ({ page }) => {
   await page.goto('./#/cambios');
   await page.getByRole('searchbox').fill('articulo 49');
   await page.getByLabel('Año de publicación').selectOption('2024');
   await expect(page.getByRole('status')).toHaveText('1 resultado');
-  await expect(page.getByLabel('Partido documentado')).toBeDisabled();
+  await expect(page.getByLabel('Partido documentado')).toBeEnabled();
   await expect(page).toHaveURL(/q=articulo\+49&year=2024/);
   await page.reload();
   await expect(page.getByRole('searchbox')).toHaveValue('articulo 49');

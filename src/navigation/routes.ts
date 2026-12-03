@@ -8,6 +8,10 @@ export const paths = {
   news: '#/novedades',
   methodology: '#/metodologia',
   sources: '#/fuentes',
+  radar: '#/radar',
+  assistant: '#/asistente',
+  following: '#/seguimiento',
+  feedback: '#/avisos',
 } as const;
 
 type PrimaryPage = keyof typeof paths;

@@ -149,13 +149,13 @@ describe('límites de la evaluación y validación editorial', () => {
   });
 
   it('exige evidencia propia del acto y deja rastro de cambios al análisis sin modificar la ficha', async () => {
-    const data = structuredClone(release);
+    const read = async (path: string): Promise<unknown> => JSON.parse(await readFile(new URL('../../public/data/' + path, import.meta.url), 'utf8'));
+    const data = await readDataset(parseDatasetManifest(await read(archiveManifestPath('2026-12-02.3'))), read);
     const action = record('supresion-voto-rogado-2022', data).change.actions?.find(({ role }) => role === 'implementation');
     if (!action) throw new Error('Falta la ejecución documentada.');
     action.statement.evidenceIds = ['senado-voto-exterior-2022-acta'];
     expect(() => validate(data)).toThrow('documento oficial que acredite el acto');
 
-    const read = async (path: string): Promise<unknown> => JSON.parse(await readFile(new URL('../../public/data/' + path, import.meta.url), 'utf8'));
     const previous = await readDataset(parseDatasetManifest(await read(archiveManifestPath('2026-12-02.2'))), read);
     const updated = first(data.history.updates);
     updated.changeIds = updated.changeIds.filter((id) => id !== 'salario-minimo-2026');

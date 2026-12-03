@@ -15,6 +15,10 @@ import { ComparePage } from './pages/ComparePage';
 import { ParliamentPage } from './pages/ParliamentPage';
 import { NewsPage } from './components/WeeklyNews';
 import { SourcesPage } from './pages/SourcesPage';
+import { RadarPage } from './pages/RadarPage';
+import { AssistantPage } from './pages/AssistantPage';
+import { FollowingPage } from './pages/FollowingPage';
+import { FeedbackPage } from './pages/FeedbackPage';
 
 type CatalogState = { status: 'loading' | 'failed' } | { status: 'ready'; catalog: Catalog };
 
@@ -22,6 +26,7 @@ const titles: Record<Route['page'], string> = {
   home: 'Observatorio de Derechos', dashboard: 'Panorama de los derechos', catalog: 'Explorador de derechos', detail: 'Ficha jurídica',
   timeline: 'Cronología', compare: 'Comparador antes y después', parliament: 'Actividad parlamentaria', news: 'Novedades semanales',
   methodology: 'Metodología', sources: 'Fuentes y transparencia', missing: 'Página no encontrada',
+  radar: 'Radar parlamentario', assistant: '¿Cómo me afecta esta ley?', following: 'Seguir temas', feedback: 'Comunicar un posible error',
 };
 
 function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
@@ -29,7 +34,7 @@ function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
     case 'home':
       return <HomePage catalog={catalog} />;
     case 'catalog':
-      return <CatalogPage changes={catalog.release.changes} params={params} />;
+      return <CatalogPage changes={catalog.release.changes} evidence={catalog.release.evidence} params={params} />;
     case 'dashboard':
       return <DashboardPage catalog={catalog} params={params} />;
     case 'timeline':
@@ -44,6 +49,14 @@ function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
       return <MethodologyPage catalog={catalog} />;
     case 'sources':
       return <SourcesPage catalog={catalog} />;
+    case 'radar':
+      return <RadarPage catalog={catalog} params={params} />;
+    case 'assistant':
+      return <AssistantPage catalog={catalog} params={params} />;
+    case 'following':
+      return <FollowingPage catalog={catalog} />;
+    case 'feedback':
+      return <FeedbackPage key={params.get('id')} catalog={catalog} id={params.get('id') ?? ''} />;
     case 'detail': {
       const record = catalog.release.changes.find(({ id }) => id === route.id);
       if (record) return <DetailPage change={record} evidence={catalog.release.evidence} />;
@@ -118,8 +131,12 @@ export function App() {
           <a className="footer-brand" href={paths.home}>Observatorio de Derechos</a>
           <nav aria-label="Enlaces de información">
             <a href={paths.compare}>Comparador</a>
+            <a href={paths.radar}>Radar parlamentario</a>
+            <a href={paths.assistant}>Asistente informativo</a>
+            <a href={paths.following}>Seguir temas</a>
             <a href={paths.methodology}>Metodología y cobertura</a>
             <a href={paths.sources}>Fuentes y transparencia</a>
+            <a href={paths.feedback}>Avisar de un error</a>
           </nav>
         </div>
       </footer>

@@ -58,6 +58,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
               <li key={category}><a href={withParams(paths.catalog, { category })}>{category}<span>{formatNumber(count)}</span></a></li>
             ))}
           </ul> : <p>Aún no hay temas con fichas publicadas.</p>}
+          <a className="text-link" href={paths.following}>Elegir los temas que sigo</a>
         </section>
       </div>
       <WeeklyNews />

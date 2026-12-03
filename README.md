@@ -32,6 +32,8 @@ Los [comandos de fuentes oficiales](docs/SOURCES.md#conectores-y-alternativas) i
 
 El [sistema de diseño](docs/DESIGN_SYSTEM.md) describe los estilos, las diez vistas y los recorridos de accesibilidad. Las capturas de Playwright se generan en `test-results/`.
 
+La [guía de funcionalidades avanzadas](docs/ADVANCED_FEATURES.md) explica los filtros, el radar, el asistente y la activación del buzón editorial.
+
 ## Recuperar el contexto
 
 En Codex u otro agente con acceso a archivos, abre la carpeta del repositorio. Con el acceso remoto autorizado, también puedes abrir un clon de GitHub. Si usas ChatGPT u otro cliente sin acceso al repositorio, comparte una copia autorizada de la revisión y especifica su identificador de commit. Entrega primero `AGENTS.md` y los documentos que indica para el inicio. Facilita los documentos de la tabla de lectura a medida que la tarea los requiera.

@@ -120,6 +120,8 @@ jobs:
       - name: Instalar Chromium para comprobar el artefacto
         run: npx playwright install --with-deps --only-shell chromium
       - name: Compilar y probar la web con el prefijo de Pages
+        env:
+          VITE_OBSERVATORIO_CORRECTIONS_EMAIL: ${{ vars.OBSERVATORIO_CORRECTIONS_EMAIL }}
         run: npm run test:e2e
       - name: Identificar el artefacto validado
         id: commit

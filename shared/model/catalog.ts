@@ -32,6 +32,7 @@ export interface Vote {
   legislature?: string;
   sessionKey?: string;
   parties?: string[];
+  groups?: { name: string; parties: string[]; for: number | null; against: number | null; abstentions: number | null; references: string[] }[];
   stage?: 'final' | 'partial' | 'procedural' | 'ratification';
   subject?: string;
   outcome?: 'approved' | 'rejected' | 'other' | 'unknown';
@@ -50,6 +51,8 @@ export interface Change {
   category: string;
   collectives: string[];
   legalReference: string;
+  lawTitle?: string;
+  legalStatus?: 'in-force' | 'partly-in-force' | 'repealed' | 'not-yet-effective' | 'unknown';
   affectedArticles: string[];
   jurisdiction: string;
   responsibleInstitution: string;
@@ -102,6 +105,8 @@ export interface Catalog {
     status: 'reviewed' | 'partial' | 'unreviewed' | 'failed';
     note: string;
     includedCount: number;
+    expectedCount?: number | null;
+    verification?: string;
     source: Evidence | null;
   }[];
 }

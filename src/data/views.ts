@@ -1,4 +1,5 @@
-import type { Change, Vote } from '../../shared/model/catalog.ts';
+import type { Change, Evidence, Vote } from '../../shared/model/catalog.ts';
+import { date } from '../../shared/validation/fields.ts';
 import { impactLabel } from '../design-system/impact-label';
 
 export const byPublication = (first: Change, second: Change) =>
@@ -34,28 +35,62 @@ export function publicationYears(changes: readonly Change[], from: string, to: s
 }
 
 function normalized(value: string) {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es')
+    .replace(/\barts?\.?\s+(?=\d)/g, 'articulo ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
-export const filterKeys = ['q', 'category', 'year', 'collective', 'party', 'impact'] as const;
+export const filterKeys = ['q', 'category', 'year', 'from', 'to', 'collective', 'party', 'impact'] as const;
 export type Filters = Record<typeof filterKeys[number], string>;
 
 export function filtersFrom(params: URLSearchParams): Filters {
-  const field = (name: keyof Filters) => params.get(name) ?? '';
-  return { q: field('q'), category: field('category'), year: field('year'),
+  const field = (name: keyof Filters) => (params.get(name) ?? '').slice(0, 180);
+  return { q: field('q'), category: field('category'), year: field('year'), from: field('from'), to: field('to'),
     collective: field('collective'), party: field('party'), impact: field('impact') };
 }
 
-export function filterChanges(changes: readonly Change[], filters: Filters) {
-  const term = normalized(filters.q.trim());
+export function dateFilterError(filters: Pick<Filters, 'from' | 'to'>) {
+  try {
+    if (filters.from) date(filters.from, 'fecha inicial');
+    if (filters.to) date(filters.to, 'fecha final');
+  } catch {
+    return 'Usa fechas válidas para el intervalo de publicación.';
+  }
+  return filters.from && filters.to && filters.from > filters.to ? 'La fecha inicial debe ser anterior o igual a la fecha final.' : '';
+}
+
+export function searchIndex(changes: readonly Change[], evidence: readonly Evidence[]) {
+  const sources = new Map(evidence.map(({ id, title, locator }) => [id, title + ' ' + locator]));
+  return new Map(changes.map((change) => [change.id, {
+    heading: normalized([change.title, change.lawTitle, change.legalReference, ...change.affectedArticles].join(' ')),
+    text: normalized([change.summary, change.before.text, change.after.text, change.category, change.jurisdiction,
+      ...change.collectives, ...change.references.map((id) => sources.get(id))].join(' ')),
+  }]));
+}
+
+export function filterChanges(changes: readonly Change[], filters: Filters, index = searchIndex(changes, [])) {
+  if (dateFilterError(filters)) return [];
+  const terms = [...new Set([...filters.q.matchAll(/"([^"]+)"|([^\s"]+)/g)].map((match) => normalized(match[1] ?? match[2] ?? '')).filter(Boolean))];
+  const rank = new Map<string, number>();
   return changes.filter((change) => {
     if (filters.year && change.publishedOn.slice(0, 4) !== filters.year) return false;
+    if (filters.from && change.publishedOn < filters.from) return false;
+    if (filters.to && change.publishedOn > filters.to) return false;
     if (filters.category && change.category !== filters.category) return false;
     if (filters.collective && !change.collectives.includes(filters.collective)) return false;
     if (filters.party && !change.votes.some((vote) => vote.parties?.includes(filters.party))) return false;
     if (filters.impact && impactLabel(change) !== filters.impact) return false;
-    return !term || normalized([change.title, change.summary, change.category, change.legalReference, ...change.collectives].join(' ')).includes(term);
-  }).sort(byPublication);
+    if (!terms.length) return true;
+    const record = index.get(change.id);
+    if (!record) return false;
+    let score = 0;
+    for (const term of terms) {
+      if (record.heading.includes(term)) score += 2;
+      else if (record.text.includes(term)) score += 1;
+      else return false;
+    }
+    rank.set(change.id, score);
+    return true;
+  }).sort((a, b) => (rank.get(b.id) ?? 0) - (rank.get(a.id) ?? 0) || byPublication(a, b));
 }
 
 export function voteKey(vote: Vote) {

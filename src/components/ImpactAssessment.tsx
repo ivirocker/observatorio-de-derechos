@@ -6,7 +6,7 @@ const number = new Intl.NumberFormat('es-ES');
 const euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const units = { minute: 'minutos', hour: 'horas', day: 'días', week: 'semanas', month: 'meses', year: 'años', person: 'personas' };
 
-function describe(value: ComparisonValue): string {
+export function describeComparisonValue(value: ComparisonValue): string {
   if (value.kind === 'description') return value.text;
   if (value.kind === 'presence') return value.state === 'present' ? 'Presente' : 'Ausente';
   if (value.unit === 'eur-cent') return euros.format(value.amount / 100) + ' · ' + value.basis;
@@ -44,10 +44,10 @@ export function ImpactAssessment({ change, sources }: { change: Change; sources:
               {comparison?.before && comparison.after ? (
                   <dl className="comparison">
                     <div className="comparison-panel"><dt>Antes</dt>
-                      <dd><p>{describe(comparison.before.value)}</p><EvidenceLinks sources={sources} ids={comparison.before.evidenceIds} /></dd>
+                      <dd><p>{describeComparisonValue(comparison.before.value)}</p><EvidenceLinks sources={sources} ids={comparison.before.evidenceIds} /></dd>
                     </div>
                     <div className="comparison-panel"><dt>Después</dt>
-                      <dd><p>{describe(comparison.after.value)}</p><EvidenceLinks sources={sources} ids={comparison.after.evidenceIds} /></dd>
+                      <dd><p>{describeComparisonValue(comparison.after.value)}</p><EvidenceLinks sources={sources} ids={comparison.after.evidenceIds} /></dd>
                     </div>
                   </dl>
               ) : <EvidenceLinks sources={sources} ids={references} />}

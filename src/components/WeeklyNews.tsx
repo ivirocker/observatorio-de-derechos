@@ -35,7 +35,8 @@ function useNews(selected: string) {
     return () => controller.abort();
   }, [selected, attempt]);
   const news: News = result?.selected === selected && result.attempt === attempt ? result.news : { status: 'loading' };
-  return { news, retry: () => setAttempt((previous) => previous + 1) };
+  const weeks = result?.news.status === 'ready' ? result.news.weeks : [];
+  return { news, weeks, retry: () => setAttempt((previous) => previous + 1) };
 }
 
 export function WeeklyNews() {
@@ -52,47 +53,47 @@ export function WeeklyNews() {
 }
 
 export function NewsPage({ catalog, selected }: { catalog: Catalog; selected: string }) {
-  const { news, retry } = useNews(selected);
+  const { news, retry, weeks } = useNews(selected);
   const batch = news.status === 'ready' ? news.batch : null;
   return (
     <section className="shell page content-section">
       <PageIntro title="Novedades semanales" description="Consultas a las fuentes oficiales y cambios editoriales documentados." />
-      {news.status === 'ready' && news.weeks.length > 0 && (
+      {weeks.length > 0 && (
         <label className="field view-picker">
           <span>Semana de consulta</span>
           <select name="week" autoComplete="off" value={selected} onChange={(event) => replaceParams({ week: event.target.value })}>
             <option value="">Última disponible</option>
-            {selected && !news.weeks.includes(selected) && <option value={selected}>Semana no disponible</option>}
-            {news.weeks.map((week) => <option key={week} value={week}>Hasta el {formatDate(week)}</option>)}
+            {selected && !weeks.includes(selected) && <option value={selected}>Semana no disponible</option>}
+            {weeks.map((week) => <option key={week} value={week}>Hasta el {formatDate(week)}</option>)}
           </select>
         </label>
       )}
       <section className="data-panel" aria-labelledby="weekly-source-heading">
         <h2 id="weekly-source-heading">Consulta de fuentes</h2>
-        <NewsState news={news} retry={retry} selected={selected} />
+        <NewsState news={news} retry={retry} selected={selected} expanded />
         {!batch && <p>Último corte editorial revisado el <time dateTime={catalog.manifest.reviewedOn}>{formatDate(catalog.manifest.reviewedOn)}</time>.</p>}
       </section>
       <section className="document-section" aria-labelledby="weekly-editorial-heading">
         <h2 id="weekly-editorial-heading">{batch ? 'Cambios editoriales del intervalo' : 'Último corte editorial'}</h2>
-        <EditorialHistory catalog={catalog} from={batch?.from} to={batch?.to} />
+        <EditorialHistory catalog={catalog} from={batch?.from} to={batch?.to} includeArchive={Boolean(batch)} />
         <a href={paths.sources}>Consultar el historial y la cobertura</a>
       </section>
     </section>
   );
 }
 
-function NewsState({ news, retry, selected }: { news: News; retry: () => void; selected?: string }) {
+function NewsState({ news, retry, selected, expanded }: { news: News; retry: () => void; selected?: string; expanded?: boolean }) {
   if (news.status === 'loading') return <p role="status">Cargando las novedades…</p>;
   if (news.status === 'failed') return <EmptyState>
     <p role="status">En este momento no se pueden consultar las novedades.</p>
     <button className="button" type="button" onClick={retry}>Reintentar novedades</button>
   </EmptyState>;
-  return news.batch ? <BatchNews batch={news.batch} /> : <p>
+  return news.batch ? <BatchNews batch={news.batch} expanded={expanded} /> : <p>
     {selected ? 'La semana solicitada no está disponible.' : 'La primera actualización semanal está pendiente.'}
   </p>;
 }
 
-function BatchNews({ batch }: { batch: WeeklyBatch }) {
+function BatchNews({ batch, expanded }: { batch: WeeklyBatch; expanded?: boolean }) {
   const { from, to, days, comparisons, sampled, congress, senate } = batch;
   const outdated = Date.now() - Date.parse(to + 'T23:59:59Z') > 10 * 86_400_000;
   const editions = days.filter(({ outcome }) => outcome === 'edition').length;
@@ -108,6 +109,16 @@ function BatchNews({ batch }: { batch: WeeklyBatch }) {
           {sampled.map(({ id }) => <li key={id}><a href={boeDocumentUrl(id)}>{id}</a></li>)}
         </ul>
       )}
+      {expanded && <details>
+        <summary>Ver candidatos y fuentes por día</summary>
+        <ul className="evidence-list">{days.map((day) => <li key={day.day}>
+          <strong><time dateTime={day.day}>{formatDate(day.day)}</time></strong>
+          <p>{day.outcome === 'edition' ? 'Edición consultada' : 'Día sin edición acreditado'} · {day.candidates.length} candidatos.</p>
+          <a href={day.source.url}>Ver fuente de la fecha</a>
+          {day.candidates.length > 0 && <ul className="linked-records">{day.candidates.map((id) =>
+            <li key={id}><a href={boeDocumentUrl(id)}>{id}</a></li>)}</ul>}
+        </li>)}</ul>
+      </details>}
       <ul aria-label="Muestra parlamentaria">
         <li>Congreso, {congress.status === 'pending' ? 'consulta pendiente o parcial' : 'muestra consultada'} ({congress.votes.length} votaciones con recuento en el periodo).</li>
         <li>Senado, {senate.status === 'pending' ? 'consulta pendiente o parcial' : 'muestra consultada'} ({senate.sources.length} expedientes consultados).</li>

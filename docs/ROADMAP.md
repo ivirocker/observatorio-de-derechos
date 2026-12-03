@@ -16,6 +16,8 @@ F3 a F6 pueden avanzar localmente sin esperar F1. La publicación y las integrac
 
 La [migración a GitHub](../GITHUB_MIGRATION_REPORT.md) registra el progreso verificable de F1, F6 y F7. La aceptación en la nube requiere una ejecución limpia, un despliegue por HTTPS, un lote que genere y publique un commit, y la ejecución del horario configurado. Registra cada resultado por separado.
 
+La [guía de funcionalidades avanzadas](ADVANCED_FEATURES.md) describe la entrega local de F5. La recepción de avisos y la ampliación de la evidencia parlamentaria se acreditan con [KI-004 y KI-006](KNOWN_ISSUES.md).
+
 ## Cierre de cualquier fase
 
 Define sus criterios concretos antes de empezar. Registra en [estado](PROJECT_STATUS.md) cada resultado verificado, con el comando o recorrido ejecutado, el entorno y la evidencia pertinente. Los criterios pendientes mantienen abierta la fase y se reflejan en [problemas](KNOWN_ISSUES.md) o en el [relevo](SESSION_HANDOFF.md).

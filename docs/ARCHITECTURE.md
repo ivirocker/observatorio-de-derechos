@@ -28,15 +28,15 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 
 - Organiza la navegación alrededor del panel, el explorador histórico, las fichas, el radar, las novedades y la metodología. Para el alojamiento estático bajo un subdirectorio, usa la base de Vite correspondiente y enlaces internos por fragmento que puedan abrirse y recargarse directamente. Conserva los filtros reproducibles en la URL y las preferencias de tema y seguimiento en el navegador.
 - Carga primero el manifiesto y los datos necesarios para la vista. Carga fichas y segmentos adicionales según se consulten. Genera índices derivados de la misma versión para búsqueda, estadísticas y cronología. La navegación ordinaria usa datos validados del artefacto.
-- El asistente informativo consulta las fichas verificadas y cruza condiciones documentadas con elecciones temáticas. Resuelve la explicación con lógica y textos trazables en el navegador. Workers AI interviene en la actualización de datos como apoyo sujeto a disponibilidad y cuota.
-- La actualización se ejecuta en tareas de duración acotada. Mantén separados el registro operativo depurado, las propuestas pendientes y el JSON distribuido. Guarda la historia del conjunto en Git. La interfaz de comunicación de errores usará el canal aprobado en [KI-004](KNOWN_ISSUES.md).
+- El [asistente informativo](ADVANCED_FEATURES.md#asistente-y-seguimiento) consulta la ficha y el colectivo elegidos y reutiliza sus efectos documentados. Resuelve la explicación con lógica trazable en el navegador. Workers AI interviene en la actualización de datos como apoyo sujeto a disponibilidad y cuota.
+- La actualización se ejecuta en tareas de duración acotada. Mantén separados el registro operativo depurado, las propuestas pendientes y el JSON distribuido. Guarda la historia del conjunto en Git. El formulario de avisos prepara un borrador para el canal editorial de [KI-004](KNOWN_ISSUES.md).
 - Vitest comprueba unidades e integración y Playwright prueba la navegación sobre el artefacto de Pages. La PWA se añadirá después de validar la aplicación base. Consulta los [criterios de fase](ROADMAP.md).
 
 ### Módulos
 
 | Módulo | Responsabilidad actual |
 | --- | --- |
-| `src/components/`, `src/pages/` y `src/design-system/` | Diez vistas públicas y [sistema de diseño](DESIGN_SYSTEM.md) con tipografía local, modo claro y oscuro y adaptación móvil. |
+| `src/components/`, `src/pages/` y `src/design-system/` | Vistas públicas y [sistema de diseño](DESIGN_SYSTEM.md) con tipografía local, modo claro y oscuro y adaptación móvil. |
 | `src/navigation/` | Navegación por fragmentos, apta para acceso directo y recarga en alojamiento estático. |
 | `public/data/` y `src/data/` | Manifiesto y cortes versionados, con entidades compartidas, cambios por año e historial. El adaptador de navegador lee el corte declarado. Las vistas reutilizan filtros, recuentos e hitos derivados del mismo corte. |
 | `shared/model/`, `shared/analysis/` y `shared/validation/` | Esquemas ejecutables de los que se derivan los tipos, clasificación de efectos acreditados y validación de fechas, referencias, deduplicación y evidencia. |

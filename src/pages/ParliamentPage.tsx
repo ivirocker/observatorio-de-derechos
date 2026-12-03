@@ -1,5 +1,6 @@
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
+import { VoteBreakdown } from '../components/VoteBreakdown';
 import { options, uniqueVotes, voteKey, voteOutcomes, voteStages } from '../data/views';
 import { formatNumber, shortDate } from '../design-system/format';
 import { detailPath, paths, replaceParams } from '../navigation/routes';
@@ -19,7 +20,10 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
   return (
     <section className="shell page content-section">
       <PageIntro title="Actividad parlamentaria" description="Votaciones vinculadas a las fichas del corte y acreditadas con fuentes de cada cámara.">
-        <a className="text-link" href={paths.methodology}>Criterios de atribución</a>
+        <div className="actions">
+          <a className="button" href={paths.radar}>Abrir radar parlamentario</a>
+          <a className="text-link" href={paths.methodology}>Criterios de atribución</a>
+        </div>
       </PageIntro>
       <div className="filters filters-inline" role="group" aria-label="Filtrar votaciones">
         <FilterSelect name="chamber" label="Cámara" empty="Todas" value={senateOrCongress} options={options(votes.map(({ vote }) => vote.chamber))}
@@ -49,6 +53,7 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
                     <div><dt>Abstenciones</dt><dd>{vote.abstentions === null ? 'Sin desglose' : formatNumber(vote.abstentions)}</dd></div>
                     <div><dt>Emitidos</dt><dd>{formatNumber(vote.total)}</dd></div>
                   </dl>
+                  <VoteBreakdown vote={vote} evidence={evidence} />
                 </td>
                 <td className="source-links" role="cell">
                   {act ? <a href={act.url}>Consultar el acta <span className="visually-hidden">de {vote.chamber} del {shortDate(vote.date)}</span></a>
@@ -62,7 +67,7 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
       ) : <EmptyState>No hay votaciones documentadas con estos filtros.</EmptyState>}
       <section className="document-section" aria-labelledby="initiatives-heading">
         <h2 id="initiatives-heading">Iniciativas documentadas</h2>
-        <p>La cobertura de iniciativas en tramitación y el desglose por partido están pendientes de ampliación.</p>
+        <p>El <a href={paths.radar}>radar parlamentario</a> muestra la fase de los expedientes revisados. El desglose de votos se publica por grupo cuando existe evidencia documental.</p>
         {initiatives.length > 0 && <ul className="evidence-list">{initiatives.map(({ change, action }) => (
           <li key={change.id + '/' + action.id}>
             <h3><a href={detailPath(change.id)}>{change.title}</a></h3>

@@ -87,12 +87,16 @@ export function projectDataset(dataset: Dataset): Catalog {
         if (!reference || vote.tallies.cast === null || vote.tallies.for === null || vote.tallies.against === null) {
           throw new Error('Votación sin acta o recuento verificado.');
         }
+        const breakdown = vote.breakdowns.map(({ groupId, tallies, evidenceIds }) => {
+          const group = get(groups, groupId);
+          const partyNames = group.affiliations.flatMap(({ partyId, from, until }) =>
+            from <= vote.heldOn && (until === null || until >= vote.heldOn) ? [get(parties, partyId).name] : []);
+          return { name: group.name, parties: [...new Set(partyNames)], for: tallies.for, against: tallies.against,
+            abstentions: tallies.abstentions, references: evidenceIds };
+        });
         return {
           id: vote.id, legislature: vote.legislature.toUpperCase(), sessionKey: vote.sessionKey,
-          parties: [...new Set(vote.breakdowns.flatMap(({ groupId }) =>
-            get(groups, groupId).affiliations.flatMap(({ partyId, from, until }) =>
-              from <= vote.heldOn && (until === null || until >= vote.heldOn) ? [get(parties, partyId).name] : []),
-          ))],
+          parties: [...new Set(breakdown.flatMap((row) => row.parties))], groups: breakdown,
           chamber: institutions[vote.chamber], stage: vote.stage, subject: vote.subject, outcome: vote.outcome,
           date: vote.heldOn,
           total: vote.tallies.cast,
@@ -107,7 +111,8 @@ export function projectDataset(dataset: Dataset): Catalog {
         ...law.verification.evidenceIds,
         ...change.summary.evidenceIds, ...change.before.evidenceIds, ...change.after.evidenceIds,
         ...Object.values(dates).flatMap(({ evidenceIds }) => evidenceIds),
-        ...linkedVotes.map(({ reference }) => reference), ...effects.flatMap(({ evidenceIds }) => evidenceIds),
+        ...linkedVotes.flatMap(({ reference, groups: rows }) => [reference, ...(rows ?? []).flatMap((row) => row.references)]),
+        ...effects.flatMap(({ evidenceIds }) => evidenceIds),
         ...documentedActions.flatMap(({ references }) => references),
         ...(analysis?.verification.evidenceIds ?? []), ...(analysis?.conclusion?.evidenceIds ?? []),
       ])];
@@ -115,24 +120,24 @@ export function projectDataset(dataset: Dataset): Catalog {
       const effectiveOn = known(dates.entryIntoForce);
       const repealedOn = dates.repeal.state === 'known' ? dates.repeal.date : null;
       const reviewedOn = change.verification.reviewedOn;
-      let validity = validityLabels[law.status];
+      let legalStatus = law.status;
       if (change.milestones) {
-        validity = validityLabels['in-force'];
-        if (effectiveOn > reviewedOn) validity = validityLabels['not-yet-effective'];
-        if (repealedOn && repealedOn <= reviewedOn) validity = validityLabels.repealed;
+        legalStatus = 'in-force';
+        if (effectiveOn > reviewedOn) legalStatus = 'not-yet-effective';
+        if (repealedOn && repealedOn <= reviewedOn) legalStatus = 'repealed';
       }
 
       changes.push({
         id: change.id, title: change.title, summary: change.summary.text,
         category: get(categories, change.categoryId).name,
         collectives: change.collectiveIds.map((id) => get(collectives, id).name),
-        legalReference: law.officialRef,
+        legalReference: law.officialRef, lawTitle: law.title, legalStatus,
         affectedArticles: [...new Set(change.affected.map(({ articleId }) => get(articles, articleId).label))],
         jurisdiction: jurisdictions[law.jurisdiction] ?? law.jurisdiction,
         responsibleInstitution: law.authority,
         approvedOn: known(dates.approval), publishedOn: known(dates.publication),
         effectiveOn, repealedOn, reviewedOn,
-        verification: 'verificado-documentalmente', validity,
+        verification: 'verificado-documentalmente', validity: validityLabels[legalStatus],
         before: statement(change.before), after: statement(change.after),
         impactEffects, scopedImpacts, assessment,
         impactAssessment: assessment.classification === 'Pendiente de evaluación' ? undefined : assessment.classification,
@@ -155,7 +160,9 @@ export function projectDataset(dataset: Dataset): Catalog {
       id: indicator.id, institution: coverageNames[indicator.institution],
       category: indicator.categoryId ? get(categories, indicator.categoryId).name : null,
       periodStart: indicator.periodStart, periodEnd: indicator.periodEnd, status: indicator.status, note: indicator.note,
-      includedCount: indicator.includedChangeIds.length, source: proofId ? get(displayEvidence, proofId) : null,
+      includedCount: indicator.includedChangeIds.length, expectedCount: indicator.expectedCount,
+      verification: statusLabels[indicator.verification.status],
+      source: proofId ? get(displayEvidence, proofId) : null,
     };
   });
   return { manifest, coverage, history: dataset.history,

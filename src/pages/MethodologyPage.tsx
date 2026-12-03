@@ -9,12 +9,16 @@ const statusLabels = {
 
 export function MethodologyPage({ catalog }: { catalog: Catalog }) {
   const { manifest, coverage = [] } = catalog;
-  const aggregate = coverage.find(({ category, institution, periodStart, periodEnd }) =>
-    category === null && institution === 'BOE' && periodStart === manifest.scopeStart && periodEnd === manifest.reviewedOn);
+  const aggregate = coverage.filter(({ category, institution, periodStart }) =>
+    category === null && institution === 'BOE' && periodStart === manifest.scopeStart)
+    .sort((a, b) => b.periodEnd.localeCompare(a.periodEnd))[0];
   return (
     <section className="shell content-section page">
       <PageIntro title="Metodología" description="Cómo se documentan los cambios, sus efectos y las actuaciones de cada institución.">
-        <a className="text-link" href={paths.sources}>Fuentes y transparencia</a>
+        <div className="actions">
+          <a className="text-link" href={paths.sources}>Fuentes y transparencia</a>
+          <a className="text-link" href={paths.feedback}>Comunicar un posible error</a>
+        </div>
       </PageIntro>
       <div className="prose">
         <h2>Cobertura histórica</h2>

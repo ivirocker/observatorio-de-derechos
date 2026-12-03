@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-03.1",
+  "year": 2026,
+  "changes": [
+    {
+      "id": "salario-minimo-2026",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-smi-2026-original",
+          "boe-smi-2025-importe"
+        ]
+      },
+      "changeKey": "articulo-1",
+      "lawId": "es-boe-a-2026-3815",
+      "year": 2026,
+      "title": "Salario mínimo interprofesional de 1.221 euros mensuales para 2026",
+      "summary": {
+        "text": "El decreto fijó el salario mínimo general en 1.221 euros al mes para la jornada legal, con las reglas de cómputo aplicables.",
+        "evidenceIds": [
+          "boe-smi-2026-original"
+        ]
+      },
+      "categoryId": "laboral",
+      "collectiveIds": [
+        "personas-trabajadoras-con-salario-minimo"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "salario-minimo-2026-articulo",
+          "beforeVersionId": null,
+          "afterVersionId": "salario-minimo-2026-despues"
+        }
+      ],
+      "voteIds": [],
+      "before": {
+        "text": "El decreto anual de 2025 fijaba la cuantía general en 1.184 euros mensuales para la jornada legal.",
+        "evidenceIds": [
+          "boe-smi-2025-importe"
+        ]
+      },
+      "after": {
+        "text": "El decreto de 2026 entró en vigor el 20 de febrero y fijó 1.221 euros mensuales con efectos desde el 1 de enero hasta el 31 de diciembre de 2026.",
+        "evidenceIds": [
+          "boe-smi-2026-original"
+        ]
+      }
+    },
+    {
+      "id": "nacimiento-y-cuidado-veinte-semanas-2026",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-cuidados-2026-ultimo",
+          "boe-cuidados-2025-previo",
+          "boe-et-articulo-48-historico"
+        ]
+      },
+      "changeKey": "articulo-48",
+      "lawId": "es-boe-a-2026-24700",
+      "year": 2026,
+      "title": "Ampliación del permiso de nacimiento y cuidado a veinte semanas",
+      "summary": {
+        "text": "El decreto-ley amplió el periodo por nacimiento y cuidado de diecinueve a veinte semanas. En monoparentalidad pasó de treinta y dos a treinta y cuatro.",
+        "evidenceIds": [
+          "boe-cuidados-2026-ultimo"
+        ]
+      },
+      "categoryId": "familia-y-conciliacion",
+      "collectiveIds": [
+        "permiso-cuidado-regimen-general",
+        "permiso-cuidado-monoparental"
+      ],
+      "milestones": null,
+      "affected": [
+        {
+          "articleId": "nacimiento-y-cuidado-veinte-semanas-2026-articulo",
+          "beforeVersionId": "nacimiento-y-cuidado-veinte-semanas-2026-antes",
+          "afterVersionId": "nacimiento-y-cuidado-veinte-semanas-2026-despues"
+        }
+      ],
+      "voteIds": [],
+      "before": {
+        "text": "La redacción de 2025 reconocía diecinueve semanas por persona, o treinta y dos en los supuestos de monoparentalidad.",
+        "evidenceIds": [
+          "boe-cuidados-2025-previo",
+          "boe-et-articulo-48-historico"
+        ]
+      },
+      "after": {
+        "text": "La ampliación corresponde a los hechos causantes desde el 26 de noviembre de 2026. La semana adicional, o las dos en monoparentalidad, podrá solicitarse desde el 1 de marzo de 2027.",
+        "evidenceIds": [
+          "boe-cuidados-2026-ultimo",
+          "boe-et-articulo-48-historico"
+        ]
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "id": "salario-minimo-2026-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-smi-2026-original",
+          "boe-smi-2025-importe"
+        ]
+      },
+      "changeId": "salario-minimo-2026",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La cuantía mensual general aumentó en 37 euros respecto de la fijada para 2025.",
+        "evidenceIds": [
+          "boe-smi-2026-original",
+          "boe-smi-2025-importe"
+        ]
+      },
+      "reasoning": "La resta de ambas cantidades compara el importe legal general en su misma unidad. El decreto conserva reglas para jornadas inferiores, complementos y cómputo anual.",
+      "impacts": [],
+      "comparisons": [
+        {
+          "id": "smi-2026-cuantia-mensual",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-smi-2025-importe",
+              "boe-smi-2026-original"
+            ]
+          },
+          "articleId": "salario-minimo-2026-articulo",
+          "collectiveIds": [
+            "personas-trabajadoras-con-salario-minimo"
+          ],
+          "dimension": "amount",
+          "scope": "Salario mínimo general fijado por meses",
+          "justification": "El artículo 1 de ambos decretos usa el mismo cómputo mensual y la jornada legal. La cuantía sube 37 euros nominales.",
+          "before": {
+            "value": {
+              "kind": "quantity",
+              "amount": 118400,
+              "unit": "eur-cent",
+              "basis": "cuantía mensual nominal para la jornada legal"
+            },
+            "evidenceIds": [
+              "boe-smi-2025-importe"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "quantity",
+              "amount": 122100,
+              "unit": "eur-cent",
+              "basis": "cuantía mensual nominal para la jornada legal"
+            },
+            "evidenceIds": [
+              "boe-smi-2026-original"
+            ]
+          },
+          "rule": "higher-benefits",
+          "editorialDirection": null
+        }
+      ]
+    },
+    {
+      "id": "nacimiento-y-cuidado-veinte-semanas-2026-analisis",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-02",
+        "evidenceIds": [
+          "boe-cuidados-2026-ultimo",
+          "boe-cuidados-2025-previo",
+          "boe-et-articulo-48-historico"
+        ]
+      },
+      "changeId": "nacimiento-y-cuidado-veinte-semanas-2026",
+      "assessedOn": "2026-12-02",
+      "conclusion": {
+        "text": "La norma aumenta la duración del permiso y fija un inicio posterior para solicitar la ampliación.",
+        "evidenceIds": [
+          "boe-cuidados-2026-ultimo",
+          "boe-cuidados-2025-previo",
+          "boe-et-articulo-48-historico"
+        ]
+      },
+      "reasoning": "Se comparan las duraciones de las redacciones de 2025 y 2026 y se aplica la regla transitoria de 2026 únicamente a las semanas añadidas.",
+      "impacts": [],
+      "comparisons": [
+        {
+          "id": "permiso-cuidado-2026-duracion-general",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-cuidados-2025-previo",
+              "boe-et-articulo-48-historico",
+              "boe-cuidados-2026-ultimo"
+            ]
+          },
+          "articleId": "nacimiento-y-cuidado-veinte-semanas-2026-articulo",
+          "collectiveIds": [
+            "permiso-cuidado-regimen-general"
+          ],
+          "dimension": "leave-duration",
+          "scope": "Régimen general por persona",
+          "justification": "El artículo 48.4 y 5 añade una semana en el régimen general. Para la semana adicional rigen los hechos causantes desde el 26 de noviembre de 2026 y la solicitud desde el 1 de marzo de 2027.",
+          "before": {
+            "value": {
+              "kind": "quantity",
+              "amount": 19,
+              "unit": "week",
+              "basis": "duración total de la suspensión del contrato"
+            },
+            "evidenceIds": [
+              "boe-cuidados-2025-previo",
+              "boe-et-articulo-48-historico"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "quantity",
+              "amount": 20,
+              "unit": "week",
+              "basis": "duración total de la suspensión del contrato"
+            },
+            "evidenceIds": [
+              "boe-cuidados-2026-ultimo",
+              "boe-et-articulo-48-historico"
+            ]
+          },
+          "rule": "higher-benefits",
+          "editorialDirection": null
+        },
+        {
+          "id": "permiso-cuidado-2026-duracion-monoparental",
+          "verification": {
+            "status": "verified",
+            "reviewedOn": "2026-12-02",
+            "evidenceIds": [
+              "boe-cuidados-2025-previo",
+              "boe-et-articulo-48-historico",
+              "boe-cuidados-2026-ultimo"
+            ]
+          },
+          "articleId": "nacimiento-y-cuidado-veinte-semanas-2026-articulo",
+          "collectiveIds": [
+            "permiso-cuidado-monoparental"
+          ],
+          "dimension": "leave-duration",
+          "scope": "Régimen de monoparentalidad",
+          "justification": "El artículo 48.4 y 5 añade dos semanas en monoparentalidad. A estas semanas se aplica el mismo régimen transitorio de hechos causantes y fecha de solicitud.",
+          "before": {
+            "value": {
+              "kind": "quantity",
+              "amount": 32,
+              "unit": "week",
+              "basis": "duración total de la suspensión del contrato"
+            },
+            "evidenceIds": [
+              "boe-cuidados-2025-previo",
+              "boe-et-articulo-48-historico"
+            ]
+          },
+          "after": {
+            "value": {
+              "kind": "quantity",
+              "amount": 34,
+              "unit": "week",
+              "basis": "duración total de la suspensión del contrato"
+            },
+            "evidenceIds": [
+              "boe-cuidados-2026-ultimo",
+              "boe-et-articulo-48-historico"
+            ]
+          },
+          "rule": "higher-benefits",
+          "editorialDirection": null
+        }
+      ]
+    }
+  ]
+}

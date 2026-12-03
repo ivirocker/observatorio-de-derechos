@@ -1,15 +1,18 @@
-import type { Change } from '../../shared/model/catalog.ts';
+import { useMemo } from 'react';
+import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { ChangeCard } from '../components/ChangeCard';
 import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
-import { filterChanges, filtersFrom, options } from '../data/views';
+import { dateFilterError, filterChanges, filtersFrom, options, searchIndex } from '../data/views';
 import type { Filters } from '../data/views';
 import { formatNumber } from '../design-system/format';
 import { impactLabel } from '../design-system/impact-label';
 import { paths, replaceParams } from '../navigation/routes';
 
-export function CatalogPage({ changes, params }: { changes: readonly Change[]; params: URLSearchParams }) {
+export function CatalogPage({ changes, evidence, params }: { changes: readonly Change[]; evidence: readonly Evidence[]; params: URLSearchParams }) {
   const filters = filtersFrom(params);
-  const matches = filterChanges(changes, filters);
+  const index = useMemo(() => searchIndex(changes, evidence), [changes, evidence]);
+  const mapsError = dateFilterError(filters);
+  const matches = filterChanges(changes, filters, index);
   const parties = options(changes.flatMap((entry) => entry.votes.flatMap((vote) => vote.parties ?? [])));
   const controls = [
     { name: 'category', label: 'Tema', empty: 'Todos', options: options(changes.map((entry) => entry.category)) },
@@ -27,15 +30,28 @@ export function CatalogPage({ changes, params }: { changes: readonly Change[]; p
       <form className="filters catalog-filters" role="search" aria-label="Filtrar el catálogo" onSubmit={(event) => event.preventDefault()}>
         <label className="field query-field">
           <span>Buscar en el catálogo</span>
-          <input name="q" type="search" autoComplete="off" placeholder="Ej. vivienda, artículo 49, BOE-A-2024-3099…"
+          <input name="q" type="search" autoComplete="off" maxLength={180} placeholder="Ej. vivienda, artículo 49, BOE-A-2024-3099…"
             value={filters.q} onChange={(event) => set('q', event.target.value)} />
         </label>
+        <p className="search-help">Combina palabras o usa comillas para una frase exacta.</p>
         <div className="filter-grid">
           {controls.map(({ name, label, empty, options: values }) => (
             <FilterSelect key={name} name={name} label={label} empty={empty} value={filters[name]} options={values}
               disabled={name === 'party' && !parties.length && !filters.party} onChange={(value) => set(name, value)} />
           ))}
+          <label className="field"><span>Publicado desde</span>
+            <input name="from" type="date" autoComplete="off" value={filters.from}
+              aria-invalid={Boolean(mapsError)} aria-describedby={mapsError ? 'publication-range-error' : undefined}
+              onChange={(event) => set('from', event.target.value)} />
+          </label>
+          <label className="field"><span>Publicado hasta</span>
+            <input name="to" type="date" autoComplete="off" value={filters.to}
+              aria-invalid={Boolean(mapsError)} aria-describedby={mapsError ? 'publication-range-error' : undefined}
+              onChange={(event) => set('to', event.target.value)} />
+          </label>
         </div>
+        {parties.length > 0 && <p className="search-help">El filtro por partido incluye votaciones con un grupo vinculado y un desglose documentado.</p>}
+        {mapsError && <p id="publication-range-error" role="alert">{mapsError}</p>}
       </form>
       <div className="results-header">
         <p role="status">{formatNumber(matches.length)} {matches.length === 1 ? 'resultado' : 'resultados'}</p>

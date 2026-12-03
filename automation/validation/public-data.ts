@@ -7,6 +7,7 @@ import { parseManifest, parseRelease } from '../../shared/validation/catalog.ts'
 import { indexById, parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
 import { object } from '../../shared/validation/fields.ts';
 import { firstWeeklyDay, nextDay, parseWeeklyBatch, parseWeeklyIndex, weeklyIndexPath, weeklyPath } from '../../shared/model/weekly.ts';
+import { parseRadar, radarPath } from '../../shared/model/radar.ts';
 
 const projectData = new URL('../../public/data/', import.meta.url);
 
@@ -107,6 +108,10 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
     .filter((version): version is string => Boolean(version));
   const expected = new Set(['manifest.json']);
   const archived = new Map<string, Dataset | { dataVersion: string; reviewedOn: string; changeIds: string[] }>();
+  if (files.includes(radarPath)) {
+    parseRadar(await read(radarPath));
+    expected.add(radarPath);
+  }
   if (files.includes(weeklyIndexPath)) {
     const index = parseWeeklyIndex(await read(weeklyIndexPath), 'índice semanal');
     expected.add(weeklyIndexPath);

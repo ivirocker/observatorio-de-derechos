@@ -10,7 +10,7 @@ Tras retomar Workers AI se completaron los lotes, el registro de fallos y la ver
 
 ## Próximos pasos
 
-Para continuar la interfaz, parte del [sistema de diseño](DESIGN_SYSTEM.md) y ejecuta los [recorridos de diseño](../tests/e2e/design.spec.ts). Las diez vistas y la persistencia de filtros se comprobaron en Chromium. Prioriza el lector de pantalla y los navegadores adicionales antes de la aceptación general de accesibilidad. Amplía el radar y el filtro por partido cuando el dataset valide expedientes y desgloses de cada grupo y periodo.
+Para continuar la interfaz, parte del [sistema de diseño](DESIGN_SYSTEM.md) y la [guía de funcionalidades avanzadas](ADVANCED_FEATURES.md). La prueba de recepción requiere el buzón institucional autorizado. Amplía la muestra del radar y los desgloses por grupo con evidencia fechada. Prioriza el lector de pantalla y los navegadores adicionales antes de la aceptación general de accesibilidad.
 
 Completa F1 y F7 a partir del [informe de migración](../GITHUB_MIGRATION_REPORT.md). Con la visibilidad autorizada, habilita Actions y Pages, ejecuta `update` y verifica el commit de adquisición y el SHA publicado. Registra el primer evento programado, un ensayo de recuperación y sus enlaces. Distingue la adquisición del tablón del cierre de la revisión jurídica. Para Workers AI continúa con las condiciones del [manual](OPERATIONS.md#activar-el-entorno-autorizado).
 

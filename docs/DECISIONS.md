@@ -179,3 +179,15 @@
 **Justificación.** La portada organiza la consulta alrededor de la cobertura verificable. Los gráficos y las tablas pueden seguirse hasta sus fichas. La proyección compartida permite reutilizar fuentes y criterios en el explorador, el comparador, la cronología y el Parlamento. Las dos fuentes locales mantienen la distribución estática sin llamadas de tipografía a terceros.
 
 **Consecuencia.** El desglose político y las iniciativas en tramitación se muestran como pendientes cuando el corte no contiene evidencia suficiente. La navegación admite enlaces directos con filtros y adapta el orden de lectura y los controles a pantallas estrechas.
+
+## ADR-016 · Consultas locales y procedencia por tipo de dato
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Los usuarios deben poder compartir consultas, entender impactos por colectivo y comunicar errores desde un alojamiento estático. El estado parlamentario, el resultado de un voto y la vigencia legal tienen pruebas distintas.
+
+**Decisión.** Los filtros y el asistente reutilizan la proyección validada y el motor de análisis. El radar conserva el expediente parlamentario en un inventario validado aparte. El historial sigue la secuencia de cortes inmutables. Las preferencias permanecen en el navegador y los avisos se preparan localmente para un buzón autorizado.
+
+**Justificación.** La separación permite comprobar qué evidencia sostiene cada estado. El asistente puede responder con resultados reproducibles y mostrar incertidumbre sin invocar un proveedor externo. El borrador permite revisar el contenido antes de enviarlo desde el propio correo.
+
+**Consecuencia.** La cobertura del radar y de los desgloses se amplía con evidencia oficial. La entrega de avisos queda sujeta al buzón y a una prueba real de recepción. Véase la [guía de funcionalidades](ADVANCED_FEATURES.md).

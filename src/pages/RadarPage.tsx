@@ -1,0 +1,77 @@
+import { useEffect, useState } from 'react';
+import type { Catalog } from '../../shared/model/catalog.ts';
+import { parseRadar, radarPath, type Radar } from '../../shared/model/radar.ts';
+import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
+import { byPublication } from '../data/views';
+import { formatDate } from '../design-system/format';
+import { detailPath, paths, replaceParams } from '../navigation/routes';
+
+const kinds = ['Propuestas', 'Normas vigentes en la revisión', 'Otras normas publicadas'] as const;
+type RadarState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; radar: Radar };
+
+export function RadarPage({ catalog, params }: { catalog: Catalog; params: URLSearchParams }) {
+  const [state, setState] = useState<RadarState>({ status: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+  const selection = params.get('type') ?? '';
+  const proposals = selection === '' || selection === kinds[0];
+  const published = selection !== kinds[0];
+  const changes = catalog.release.changes.filter(({ legalStatus }) => selection === '' ||
+    (selection === kinds[1] && legalStatus === 'in-force') ||
+    (selection === kinds[2] && legalStatus !== 'in-force')).sort(byPublication);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch(import.meta.env.BASE_URL + 'data/' + radarPath, { signal: controller.signal }).then(async (response) => {
+      if (!response.ok) throw new Error('Radar no disponible');
+      return parseRadar(await response.json());
+    }).then(
+      (radar) => { if (!controller.signal.aborted) setState({ status: 'ready', radar }); },
+      () => { if (!controller.signal.aborted) setState({ status: 'error' }); },
+    );
+    return () => controller.abort();
+  }, [attempt]);
+
+  return (
+    <section className="shell content-section page">
+      <PageIntro title="Radar parlamentario" description="Consulta expedientes legislativos y distingue su tramitación de la vigencia acreditada de las normas publicadas.">
+        <a className="text-link" href={paths.parliament}>Consultar votaciones verificadas</a>
+      </PageIntro>
+      <div className="filters filters-inline">
+        <FilterSelect name="type" label="Estado documental" empty="Todos" value={selection} options={kinds}
+          onChange={(value) => replaceParams({ type: value })} />
+      </div>
+      {proposals && <section className="document-section" aria-labelledby="radar-proposals">
+        <h2 id="radar-proposals">Propuestas legislativas</h2>
+        <p>La fase indicada corresponde al expediente consultado. El radar cubre la muestra documentada.</p>
+        {state.status === 'loading' && <p role="status">Cargando expedientes…</p>}
+        {state.status === 'error' && <EmptyState>
+          <p role="alert">No se pudo consultar la muestra de propuestas.</p>
+          <button type="button" className="button" onClick={() => { setState({ status: 'loading' }); setAttempt((value) => value + 1); }}>
+            Reintentar propuestas
+          </button>
+        </EmptyState>}
+        {state.status === 'ready' && <>
+          <p>Revisión de la muestra <time dateTime={state.radar.reviewedOn}>{formatDate(state.radar.reviewedOn)}</time>.</p>
+          {state.radar.proposals.length ? <ul className="evidence-list">{state.radar.proposals.map((row) => (
+            <li key={row.legislature + '/' + row.dossier}>
+              <span className="status-chip">Propuesta</span>
+              <h3>{row.title}</h3>
+              <p>{row.phase} Desde el <time dateTime={row.phaseOn}>{formatDate(row.phaseOn)}</time>.</p>
+              <a href={row.url}>Expediente {row.dossier} del Congreso</a>
+            </li>
+          ))}</ul> : <EmptyState>No hay propuestas verificadas en la muestra.</EmptyState>}
+        </>}
+      </section>}
+      {published && <section className="document-section" aria-labelledby="radar-published">
+        <h2 id="radar-published">Normas publicadas</h2>
+        {changes.length ? <ul className="evidence-list">{changes.map((change) => (
+          <li key={change.id}>
+            <span className="status-chip">{change.validity}</span>
+            <h3><a href={detailPath(change.id)}>{change.title}</a></h3>
+            <p>{change.legalReference} · Revisión <time dateTime={change.reviewedOn}>{formatDate(change.reviewedOn)}</time>.</p>
+          </li>
+        ))}</ul> : <EmptyState>No hay fichas con ese estado documental.</EmptyState>}
+      </section>}
+    </section>
+  );
+}
