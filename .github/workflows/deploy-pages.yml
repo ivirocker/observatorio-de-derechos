@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/deploy-pages.yml
+      - .github/workflows/check-application.yml
       - automation/**
       - config/**
       - public/**
@@ -53,7 +54,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: ${{ inputs.operation == 'rollback' && '0' || '1' }}
           persist-credentials: false
       - name: Seleccionar revisión de recuperación
         if: inputs.operation == 'rollback'

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Catalog } from '../shared/model/catalog.ts';
 import { SiteHeader } from './components/SiteHeader';
 import { loadCatalog } from './data/catalog';
@@ -8,23 +8,48 @@ import { formatDate } from './design-system/format';
 import { pageParams, parseRoute, paths } from './navigation/routes';
 import type { Route } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
-import { CatalogPage } from './pages/CatalogPage';
 import { DetailPage } from './pages/DetailPage';
 import { HomePage } from './pages/HomePage';
-import { MethodologyPage } from './pages/MethodologyPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { TimelinePage } from './pages/TimelinePage';
-import { ComparePage } from './pages/ComparePage';
-import { ParliamentPage } from './pages/ParliamentPage';
-import { NewsPage } from './components/WeeklyNews';
-import { SourcesPage } from './pages/SourcesPage';
-import { RadarPage } from './pages/RadarPage';
-import { AssistantPage } from './pages/AssistantPage';
-import { FollowingPage } from './pages/FollowingPage';
-import { FeedbackPage } from './pages/FeedbackPage';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
+const CatalogPage = lazy(() => import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })));
+
+const MethodologyPage = lazy(() => import('./pages/MethodologyPage').then((module) => ({ default: module.MethodologyPage })));
+
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })));
+
+const TimelinePage = lazy(() => import('./pages/TimelinePage').then((module) => ({ default: module.TimelinePage })));
+
+const ComparePage = lazy(() => import('./pages/ComparePage').then((module) => ({ default: module.ComparePage })));
+
+const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then((module) => ({ default: module.ParliamentPage })));
+
+const NewsPage = lazy(() => import('./pages/NewsPage').then((module) => ({ default: module.NewsPage })));
+
+const SourcesPage = lazy(() => import('./pages/SourcesPage').then((module) => ({ default: module.SourcesPage })));
+
+const RadarPage = lazy(() => import('./pages/RadarPage').then((module) => ({ default: module.RadarPage })));
+
+const AssistantPage = lazy(() => import('./pages/AssistantPage').then((module) => ({ default: module.AssistantPage })));
+
+const FollowingPage = lazy(() => import('./pages/FollowingPage').then((module) => ({ default: module.FollowingPage })));
+
+const FeedbackPage = lazy(() => import('./pages/FeedbackPage').then((module) => ({ default: module.FeedbackPage })));
+
 type CatalogState = { status: 'loading' } | CatalogResult;
+class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <section className="shell content-section page">
+      <h1>No se pudo abrir la vista</h1>
+      <p role="alert">Recarga la aplicación para volver a intentar la descarga.</p>
+      <button type="button" className="button" onClick={() => window.location.reload()}>Recargar aplicación</button>
+    </section>;
+  }
+}
+
 const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 
 const titles: Record<Route['page'], string> = {
@@ -167,7 +192,11 @@ export function App() {
             {pwa.updateAvailable && <button className="button" type="button" onClick={pwa.activateUpdate}>Nueva versión disponible. Actualizar</button>}
           </div>
         </div>}
-        {catalog.status === 'ready' && renderPage(route, catalog.catalog, pageParams(hash))}
+        {catalog.status === 'ready' && <PageBoundary key={pathname}>
+          <Suspense fallback={<p className="shell content-section" role="status">Cargando la vista…</p>}>
+            {renderPage(route, catalog.catalog, pageParams(hash))}
+          </Suspense>
+        </PageBoundary>}
         {catalog.status === 'loading' && <p className="shell content-section" role="status">Cargando el catálogo…</p>}
         {(catalog.status === 'failed' || catalog.status === 'expired') && (
           <section className="shell content-section page">

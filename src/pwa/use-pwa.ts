@@ -55,15 +55,18 @@ export function usePwa() {
     document.addEventListener('visibilitychange', check);
     const interval = window.setInterval(check, 60 * 60 * 1000);
 
-    void workers.register(import.meta.env.BASE_URL + 'service-worker.js', { updateViaCache: 'none' }).then((registered) => {
+    const register = () => { void workers.register(import.meta.env.BASE_URL + 'service-worker.js', { updateViaCache: 'none' }).then((registered) => {
       if (!active) return;
       registration = registered;
       showWaiting();
       watchInstall();
       registration.addEventListener('updatefound', watchInstall);
-    }).catch(() => undefined);
+    }).catch(() => undefined); };
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
 
     return () => {
+      window.removeEventListener('load', register);
       active = false;
       workers.removeEventListener('controllerchange', controllerChanged);
       registration?.removeEventListener('updatefound', watchInstall);

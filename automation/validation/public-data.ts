@@ -1,3 +1,4 @@
+import { catalogTransport } from '../../shared/data/catalog-manifest.ts';
 import { readdir, readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { releasePath } from '../../shared/model/catalog.ts';
@@ -102,13 +103,13 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
   async function read(path: string): Promise<unknown> {
     return JSON.parse(await readFile(new URL(path, dataRoot), 'utf8'));
   }
-  const active = parseDatasetManifest(await read('manifest.json'));
+  const active = parseDatasetManifest(catalogTransport(await read('manifest.json')).manifest);
   const files = await listFiles(dataRoot);
   const versions = files
     .map((path) => /^releases\/([^/]+)\/manifest\.json$/.exec(path)?.[1])
     .filter((version): version is string => Boolean(version));
   const expected = new Set(['manifest.json']);
-  const archived = new Map<string, Dataset | { dataVersion: string; reviewedOn: string; changeIds: string[] }>();
+  let previous: Parameters<typeof verifyTransition>[1] = null;
   if (files.includes(radarPath)) {
     parseRadar(await read(radarPath));
     expected.add(radarPath);
@@ -135,8 +136,10 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
     }
   }
 
-  for (const version of versions) {
-    dataVersion(version, 'versión del archivo');
+  for (const version of versions) dataVersion(version, 'versión del archivo');
+  const chronology = versions.sort(compareVersions);
+  if (!chronology.includes(active.dataVersion)) throw new Error('El manifiesto activo no coincide con su copia archivada.');
+  for (const version of chronology) {
     const path = archiveManifestPath(version);
     const value = await read(path);
     expected.add(path);
@@ -150,35 +153,27 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
         throw new Error('El antecedente v1 contiene campos ajenos a su contrato.');
       }
       expected.add(legacyPath);
-      archived.set(version, { dataVersion: version, reviewedOn: manifest.reviewedOn, changeIds: release.changes.map(({ id }) => id) });
+      if (previous) throw new Error('El formato v1 solo puede aparecer como antecedente inicial.');
+      previous = { dataVersion: version, reviewedOn: manifest.reviewedOn, changeIds: release.changes.map(({ id }) => id) };
     } else {
       const manifest = parseDatasetManifest(value);
       if (manifest.dataVersion !== version) throw new Error('Archivo v2 fuera del directorio de su corte.');
+      if (version === active.dataVersion && !isDeepStrictEqual(active, manifest)) {
+        throw new Error('El manifiesto activo no coincide con su copia archivada.');
+      }
       for (const part of [tablesPath(version), historyPath(version), ...manifest.changeYears.map((year) => shardPath(version, year))]) {
         expected.add(part);
       }
-      archived.set(version, await readDataset(manifest, read));
+      const entry = await readDataset(manifest, read);
+      verifyTransition(entry, previous);
+      previous = entry;
     }
   }
   const unexpected = files.find((path) => !expected.has(path));
   if (unexpected) throw new Error('Archivo sin declarar en los datos públicos: ' + unexpected + '.');
-  const selected = archived.get(active.dataVersion);
-  if (!selected || !('manifest' in selected) || !isDeepStrictEqual(selected.manifest, active)) {
+  if (chronology.at(-1) !== active.dataVersion) throw new Error('El manifiesto activo debe señalar el último corte.');
+  if (!previous || !('manifest' in previous)) {
     throw new Error('El manifiesto activo no coincide con su copia archivada.');
   }
-
-  const chronology = [...archived.keys()].sort(compareVersions);
-  if (chronology.at(-1) !== active.dataVersion) throw new Error('El manifiesto activo debe señalar el último corte.');
-  for (let index = 0; index < chronology.length; index += 1) {
-    const version = chronology[index];
-    const previousVersion = chronology[index - 1];
-    if (!version) continue;
-    const entry = archived.get(version);
-    if (entry && 'manifest' in entry) {
-      verifyTransition(entry, previousVersion ? (archived.get(previousVersion) ?? null) : null);
-    } else if (index !== 0) {
-      throw new Error('El formato v1 solo puede aparecer como antecedente inicial.');
-    }
-  }
-  return selected;
+  return previous;
 }

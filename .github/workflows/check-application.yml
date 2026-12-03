@@ -5,12 +5,32 @@ on:
   push:
     branches:
       - main
+    paths:
+      - .github/workflows/deploy-pages.yml
+      - .github/workflows/check-application.yml
+      - automation/**
+      - config/**
+      - public/**
+      - shared/**
+      - src/**
+      - tests/**
+      - '*.config.ts'
+      - index.html
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+
+concurrency:
+  group: application-checks-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   checks:
+    # Con Pages activado, el workflow de publicación ya ejecuta las mismas pruebas en main.
+    if: github.event_name != 'push' || github.event.repository.private || vars.OBSERVATORIO_PAGES_ENABLED != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

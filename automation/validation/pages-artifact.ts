@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
+import { catalogTransport } from '../../shared/data/catalog-manifest.ts';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { pagesSite, projectBase, siteBase } from '../../config/site-base.ts';
 import { installIcons } from '../../config/pwa-publication.ts';
@@ -18,7 +21,18 @@ async function checkPages() {
     }
   }
   if (knownRoot.size) throw new Error('Faltan archivos necesarios en el artefacto de Pages.');
-  await validatePublicData(new URL('data/', root));
+  const data = new URL('data/', root);
+  await validatePublicData(data);
+  const manifestBytes = await readFile(new URL('manifest.json', data));
+  const { hashes } = catalogTransport(JSON.parse(manifestBytes.toString('utf8')));
+  if (!hashes) throw new Error('Faltan las huellas del catálogo en el artefacto.');
+  let catalogBytes = manifestBytes.length;
+  for (const [path, hash] of Object.entries(hashes)) {
+    const body = await readFile(new URL(path, data));
+    if (createHash('sha256').update(body).digest('hex') !== hash) throw new Error('La huella del catálogo no coincide.');
+    catalogBytes += body.length;
+  }
+  if (catalogBytes > 3_000_000) throw new Error('El corte activo supera el presupuesto de 3 MB.');
 
   async function checkFiles(directory: URL, type: 'root' | 'assets' | 'data' | 'licenses' | 'icons'): Promise<number> {
     let bytes = 0;
@@ -44,8 +58,12 @@ async function checkPages() {
   }
 
   const bytes = await checkFiles(root, 'root');
-  if (bytes > 1_000_000_000) throw new Error('El artefacto supera el límite de tamaño de GitHub Pages.');
+  if (bytes > 100_000_000) throw new Error('El artefacto supera el presupuesto de 100 MB.');
   const html = await readFile(new URL('index.html', root), 'utf8');
+  const initialScripts = new Set([...html.matchAll(/assets\/[\w.-]+\.js/g)].map(([path]) => path));
+  let startupBytes = 0;
+  for (const path of initialScripts) startupBytes += gzipSync(await readFile(new URL(path, root))).length;
+  if (!startupBytes || startupBytes > 115_000) throw new Error('JavaScript inicial fuera del presupuesto de 115 kB gzip.');
   const errorPage = await readFile(new URL('404.html', root), 'utf8');
   if (!html.includes(`href="${base}favicon.png"`) || !html.includes(`src="${base}assets/`) ||
       !html.includes(`href="${base}manifest.webmanifest"`) || !errorPage.includes(`href="${base}"`) || !errorPage.includes('content="noindex"')) {
@@ -73,6 +91,7 @@ async function checkPages() {
     }
   }
   console.log('Artefacto estático de Pages validado (' + bytes + ' bytes).');
+  console.log('Corte activo: ' + catalogBytes + ' bytes. JavaScript inicial: ' + startupBytes + ' bytes gzip.');
 }
 
 await checkPages();

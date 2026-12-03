@@ -7,7 +7,7 @@ import type { AnalysisProvider, AnalysisRequest } from './provider.ts';
 type Environment = Readonly<Record<string, string | undefined>>;
 
 export const workersAiModel = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-export const workersAiLimit = 8_000;
+export const workersAiLimit = 4_000;
 const workersAiTimeout = 30_000;
 const maxBodyBytes = 9_000;
 const maxOutputTokens = 1_200;

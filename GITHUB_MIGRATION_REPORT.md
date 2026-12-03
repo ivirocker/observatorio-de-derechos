@@ -31,7 +31,7 @@ El uso previsto es un sitio informativo con archivos estáticos y consulta de fu
 
 - **GitHub.** La cuenta aloja código e historial. En un repositorio público los runners estándar alojados son gratuitos. Pages admite hasta 1 GB publicado, un límite flexible de 100 GB al mes y diez minutos por despliegue. Consulta los supuestos de carga y almacenamiento en la [política de costes](docs/COST_POLICY.md). [Coste de Actions](https://docs.github.com/en/actions/concepts/billing-and-usage) · [Límites de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 - **Fuentes legislativas y parlamentarias.** La consulta usa datos oficiales abiertos de AEBOE, Congreso y Senado con límites de solicitudes en el cliente, reintentos y trazabilidad. npm y la distribución de Playwright son dependencias de compilación y pruebas. [Registro técnico de fuentes](docs/SOURCES.md)
-- **Cloudflare Workers AI.** Integración opcional pendiente de conexión de cuenta. El plan Free incluye 10.000 neuronas diarias y el código aplica un máximo interno de 8.000. Consulta suscripción antes de inferir y detiene llamadas ante cuota, error o elegibilidad desconocida. [Configuración y comprobación](docs/WORKERS_AI.md) · [Cuota oficial](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+- **Cloudflare Workers AI.** Integración opcional pendiente de conexión de cuenta. El plan Free incluye 10.000 neuronas diarias y el código aplica un máximo interno de 4.000. Consulta suscripción antes de inferir y detiene llamadas ante cuota, error o elegibilidad desconocida. [Configuración y comprobación](docs/WORKERS_AI.md) · [Cuota oficial](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
 ## Pendientes de aceptación
 

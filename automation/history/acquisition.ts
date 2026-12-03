@@ -58,8 +58,13 @@ export async function reportHistory(
   const spans: Span[] = [];
   const calendarSources = new Map<number, BoeCalendar>();
   const sources: { day: string; source: Extract<DayCheckpoint, { state: 'retrieved' }>['source'] }[] = [];
-  const documents = new Map<string, ReturnType<typeof select> & { day: string }>();
+  const seen = new Set<string>();
   const conflicts = new Set<string>();
+  const relevant = new Map<string, { categories: Theme[]; matches: boolean }>();
+  const ranked: (ReturnType<typeof select> & { day: string })[] = [];
+  const query = normalize(options.query ?? '');
+  const offset = options.candidateOffset ?? 0;
+  const limit = options.maxCandidates ?? 30;
   const [index, calendars] = await Promise.all([store.index(), store.calendarIndex(period)]);
   for await (const { day, checkpoint } of readPeriod(store, period, index)) {
     const calendar = calendars.get(day);
@@ -73,28 +78,41 @@ export async function reportHistory(
     } else spans.push({ from: day, to: day, days: 1, state });
     if (checkpoint?.state !== 'retrieved') continue;
     sources.push({ day, source: checkpoint.source });
+    const daily = new Map<string, (typeof checkpoint.entries)[number]>();
     for (const entry of checkpoint.entries) {
-      const previous = documents.get(entry.id);
-      if (previous && (previous.day !== day || previous.title !== entry.title ||
-        JSON.stringify(previous.original) !== JSON.stringify(entry.original))) conflicts.add(entry.id);
-      if (!previous) documents.set(entry.id, { day, ...select(entry) });
+      const previous = daily.get(entry.id);
+      if (previous) {
+        if (previous.title !== entry.title || JSON.stringify(previous.original) !== JSON.stringify(entry.original)) conflicts.add(entry.id);
+      } else daily.set(entry.id, entry);
+    }
+    for (const entry of daily.values()) {
+      if (seen.has(entry.id)) conflicts.add(entry.id);
+      seen.add(entry.id);
+      if (conflicts.has(entry.id)) continue;
+      const selected = select(entry);
+      const matches = (!options.theme || selected.categories.includes(options.theme)) &&
+        (query ? normalize(selected.title + ' ' + selected.id).includes(query) : selected.priority > 0);
+      if (matches || selected.categories.length) relevant.set(entry.id, { categories: selected.categories, matches });
+      if (matches && limit > 0) ranked.push({ ...selected, day });
     }
   }
-  for (const id of conflicts) documents.delete(id);
-  const unique = [...documents.values()];
-  const byCategory = themeIds.map((id) => ({ id, candidates: unique.filter((entry) => entry.categories.includes(id)).length }));
-  const query = normalize(options.query ?? '');
-  const ranked = unique.filter((entry) => (query ? normalize(entry.title + ' ' + entry.id).includes(query) : entry.priority > 0) &&
-      (!options.theme || entry.categories.includes(options.theme)))
-    .sort((a, b) => b.priority - a.priority || Number(b.amendmentSignal) - Number(a.amendmentSignal) || a.day.localeCompare(b.day) || a.id.localeCompare(b.id));
-  const offset = options.candidateOffset ?? 0;
-  const limit = options.maxCandidates ?? 30;
+  const counts = new Map<Theme, number>();
+  let matchingCandidates = 0;
+  for (const [id, entry] of relevant) {
+    if (conflicts.has(id)) continue;
+    for (const category of entry.categories) counts.set(category, (counts.get(category) ?? 0) + 1);
+    if (entry.matches) matchingCandidates += 1;
+  }
+  const candidates = ranked.filter(({ id }) => !conflicts.has(id))
+    .sort((a, b) => b.priority - a.priority || Number(b.amendmentSignal) - Number(a.amendmentSignal) || a.day.localeCompare(b.day) || a.id.localeCompare(b.id))
+    .slice(offset, offset + limit);
   return {
-    period, totals, spans, sources, calendarSources: [...calendarSources.values()], byCategory,
-    uniqueDocuments: unique.length, conflictingIds: [...conflicts].sort(),
-    matchingCandidates: ranked.length, candidateOffset: offset,
-    nextOffset: limit > 0 && offset + limit < ranked.length ? offset + limit : null,
-    candidates: ranked.slice(offset, offset + limit),
+    period, totals, spans, sources, calendarSources: [...calendarSources.values()],
+    byCategory: themeIds.map((id) => ({ id, candidates: counts.get(id) ?? 0 })),
+    uniqueDocuments: seen.size - conflicts.size, conflictingIds: [...conflicts].sort(),
+    matchingCandidates, candidateOffset: offset,
+    nextOffset: limit > 0 && offset + limit < matchingCandidates ? offset + limit : null,
+    candidates,
     status: 'editorial-review-pending',
   };
 }

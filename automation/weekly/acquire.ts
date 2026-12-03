@@ -18,6 +18,7 @@ import { openWeeklyState, prepareAiSelection, writeWeeklyJson } from './state.ts
 
 const publicData = new URL('../../public/data/', import.meta.url);
 const workspace = new URL('../../local/weekly/', import.meta.url);
+const sourceCache = fileURLToPath(new URL('../../local/source-cache/', import.meta.url));
 type Boe = ReturnType<typeof createBoeConnector>;
 type Ranked = ReturnType<typeof select> & { day: string };
 
@@ -120,7 +121,8 @@ export async function collectBoe(client: SourceClient, from: string, to: string)
 
 async function collectWindow(from: string, to: string) {
   const [boe, congress, senate] = await Promise.all([
-    collectBoe(createSourceClient({ maxRequests: 60, attempts: 2 }), from, to),
+    collectBoe(createSourceClient({ maxRequests: 60, attempts: 2,
+      cacheDirectory: process.env.GITHUB_ACTIONS === 'true' ? sourceCache : undefined }), from, to),
     collectCongress(createSourceClient({ maxRequests: 14, attempts: 2 }), from, to),
     collectSenate(createSourceClient({ maxRequests: 12, attempts: 2 })),
   ]);

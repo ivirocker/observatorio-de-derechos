@@ -18,6 +18,7 @@ Abre la URL local que imprime Vite. Con otro shell puedes usar `npm` en lugar de
 | `run lint`, `run typecheck`, `run validate:data` | Revisan reglas de código, TypeScript estricto y el contrato, linaje e inventario de datos por separado. |
 | `run validate` | Ejecuta esas tres comprobaciones. |
 | `test` | Ejecuta pruebas unitarias y de integración con Vitest. |
+| `test:e2e:prepared` | Reutiliza `dist/` para pruebas Playwright durante el desarrollo. Tras editar código o datos, recompila antes de usarlo. |
 | `run e2e:install` y `run test:e2e` | Instala el Chromium de prueba una vez. Después valida y compila para Pages, inicia la vista previa y ejecuta Playwright. |
 | `run build` y `run preview` | Genera y sirve el artefacto con la ruta base local. |
 | `run deploy:prepare` y `run preview:pages` | Genera y sirve `dist/` bajo `/observatorio-de-derechos/` para probar la entrega estática. |

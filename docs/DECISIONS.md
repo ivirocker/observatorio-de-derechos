@@ -239,3 +239,15 @@
 **Justificación.** Se puede usar la aplicación con el corte coherente guardado aun si una descarga nueva falla. Las fechas permiten distinguir la antigüedad de la revisión jurídica de la disponibilidad de su copia. Los recursos de una nueva versión pueden descargarse mientras se mantiene la navegación de la sesión anterior.
 
 **Consecuencia.** La [guía de la PWA](PWA.md) delimita la consulta disponible sin conexión, los avisos y la comprobación de la instalación.
+
+## ADR-021 · Reutilización por huella y publicación compacta
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Los archivos del catálogo ya están separados por años y cortes. El navegador repetía todas las descargas y la portada evaluaba el código de las vistas secundarias.
+
+**Decisión.** Mantener los JSON editoriales y compactar sus copias de distribución. Adjuntar las huellas SHA-256 de los fragmentos activos al manifiesto de distribución. Consultar el manifiesto por red y reutilizar las copias cuya huella coincida, incluso entre cortes. Separar el código de las vistas secundarias y precargarlo en el Service Worker para mantener su consulta sin red.
+
+**Justificación.** La comprobación de huellas desacopla los cambios de contenido de los cambios de ruta. La validación jurídica e integridad referencial se mantienen para el catálogo reconstruido. El ahorro de descargas en las sesiones posteriores compensa los fragmentos de código adicionales en la primera instalación.
+
+**Consecuencia.** El manifiesto de distribución añade metadatos de transporte. La [auditoría de recursos](RESOURCE_OPTIMIZATION.md) conserva las mediciones, los presupuestos y las comprobaciones pendientes en la nube.

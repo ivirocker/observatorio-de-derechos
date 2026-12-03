@@ -4,6 +4,7 @@ export interface CatalogCopy {
   requestedAt: number;
   syncedAt: number;
   files: Record<string, unknown>;
+  hashes?: Record<string, string>;
 }
 
 function openCopies(): Promise<IDBDatabase> {

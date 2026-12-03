@@ -162,6 +162,20 @@ export function createSourceClient(settings: ClientSettings = {}) {
   const cacheDirectory = settings.cacheDirectory;
   const nextAt = new Map<string, number>();
   const memory = new Map<string, SourceDocument>();
+  const memoryLimit = 16 * 1024 * 1024;
+  let cacheBytes = 0;
+  function remember(key: string, document: SourceDocument) {
+    cacheBytes -= memory.get(key)?.bytes.length ?? 0;
+    memory.delete(key);
+    if (document.bytes.length > memoryLimit) return;
+    memory.set(key, document);
+    cacheBytes += document.bytes.length;
+    for (const [oldest, entry] of memory) {
+      if (cacheBytes <= memoryLimit || memory.size <= 1) break;
+      memory.delete(oldest);
+      cacheBytes -= entry.bytes.length;
+    }
+  }
   const queues = new Map<string, Promise<void>>();
   const inflight = new Map<string, Promise<SourceDocument>>();
   let requests = 0;
@@ -235,7 +249,10 @@ export function createSourceClient(settings: ClientSettings = {}) {
     url.hash = '';
     const cacheKey = digest(JSON.stringify([url.href, options.accept, options.mediaTypes, options.maxBytes]));
     const hit = memory.get(cacheKey);
-    if (hit && current(hit, url.href, options, now())) return hit;
+    if (hit && current(hit, url.href, options, now())) {
+      remember(cacheKey, hit);
+      return hit;
+    }
     const existing = inflight.get(cacheKey);
     if (existing) return existing;
 
@@ -243,11 +260,11 @@ export function createSourceClient(settings: ClientSettings = {}) {
       const file = options.persistent && cacheDirectory ? join(cacheDirectory, cacheKey + '.json') : undefined;
       const cached = file && await readCached(file, url.href, options, now());
       if (cached) {
-        memory.set(cacheKey, cached);
+        remember(cacheKey, cached);
         return cached;
       }
       const document = await download(url, options);
-      memory.set(cacheKey, document);
+      remember(cacheKey, document);
       if (file && cacheDirectory) await writeCached(cacheDirectory, file, document);
       return document;
     }

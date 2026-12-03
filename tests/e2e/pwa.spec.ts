@@ -42,14 +42,37 @@ test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha s
   }
 });
 
+test('reutiliza por huella los fragmentos validados con una sola consulta del manifiesto', async ({ page }) => {
+  const parts: string[] = [];
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith('/data/manifest.json') || path.includes('/data/releases/')) parts.push(path);
+  });
+  await openReady(page);
+  expect(parts.filter((path) => path.includes('/data/releases/'))).not.toHaveLength(0);
+  parts.length = 0;
+  await page.reload();
+  await expect(page.getByRole('heading', { name: record })).toBeVisible();
+  expect(parts).toEqual([projectBase + 'data/manifest.json']);
+});
+
 test('un corte incompleto conserva la copia válida y un corte caducado requiere conexión', async ({ page, context }) => {
   const now = new Date('2026-12-03T11:00:00Z');
   await page.clock.setFixedTime(now);
   await openReady(page);
+  await page.route('**/data/manifest.json', async (route) => {
+    const response = await route.fetch();
+    const manifest: { contentSha256: Record<string, string> } = await response.json();
+    const path = Object.keys(manifest.contentSha256).find((key) => key.endsWith('/changes/2024.json'));
+    if (!path) throw new Error('Falta el fragmento de prueba.');
+    manifest.contentSha256[path] = '0'.repeat(64);
+    await route.fulfill({ response, json: manifest });
+  });
   await page.route('**/data/releases/**/changes/2024.json', (request) => request.fulfill({ status: 503 }));
   await page.reload();
   await expect(page.getByRole('heading', { name: record })).toBeVisible();
   await expect(page.getByText(/El catálogo en línea no está disponible/)).toBeVisible();
+  await page.unroute('**/data/manifest.json');
   await page.unroute('**/data/releases/**/changes/2024.json');
   await context.setOffline(true);
   await page.clock.setFixedTime(new Date(now.getTime() + catalogLifetimeMs + 1));
@@ -100,6 +123,8 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole('heading', { name: record })).toBeVisible();
+    await page.goto('./#/cronologia');
+    await expect(page.getByRole('heading', { name: 'Cronología' })).toBeVisible();
   } finally {
     await context.close();
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));

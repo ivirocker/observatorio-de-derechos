@@ -27,6 +27,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm run deploy:prepare && playwright test",
+    "test:e2e:prepared": "playwright test",
     "e2e:install": "playwright install --only-shell chromium",
     "deploy:prepare": "npm run validate && vite build --mode pages && npm run validate:pages"
   },

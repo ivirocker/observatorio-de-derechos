@@ -48,6 +48,21 @@ it('deduplica peticiones simultáneas, reutiliza respuestas frescas y renueva la
   expect(request).toHaveBeenCalledTimes(2);
 });
 
+it('acota los bytes retenidos y preserva la entrada reciente del conector', async () => {
+  const body = 'a'.repeat(6 * 1024 * 1024);
+  const request = vi.fn<typeof fetch>().mockImplementation(async () => new Response(body, { headers: { 'Content-Type': 'text/plain' } }));
+  const { client } = timedClient(request);
+  const options = { accept: 'text/plain' };
+  await client.get(diary, options);
+  await client.get(publishedXml, options);
+  await client.get(diary, options);
+  await client.get(consolidated, options);
+  await client.get(diary, options);
+  expect(request).toHaveBeenCalledTimes(3);
+  await client.get(publishedXml, options);
+  expect(request).toHaveBeenCalledTimes(4);
+});
+
 it('usa la caché BOE entre ejecuciones y sustituye una entrada corrupta', async () => {
   const cacheDirectory = await mkdtemp(join(tmpdir(), 'observatorio-source-'));
   try {

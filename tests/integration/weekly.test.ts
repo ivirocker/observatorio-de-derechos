@@ -155,6 +155,20 @@ describe('actualización semanal versionada', () => {
     });
   });
 
+  it('acota a cuatro comparaciones por lote y deja el resto disponible', () => {
+    const now = new Date(stamp);
+    const status = parseWeeklyStatus({ schemaVersion: 1, recordedAt: stamp, rechecks: [], ai: [], runId: null }, [day]);
+    const batches = [{ ...emptyBatch(), comparisons: Array.from({ length: 8 }, (_, position) => ({
+      ...comparison, block: 'a' + position,
+    })) }];
+    const first = prepareAiSelection(batches, status, now);
+    expect(first).toHaveLength(4);
+    const ai = first.map((selection) => ({ selection, status: 'pending-quota' as const, attemptedAt: stamp, review: undefined }));
+    const remaining = prepareAiSelection(batches, { ...status, ai }, now);
+    expect(remaining).toHaveLength(4);
+    expect(remaining.some(({ id: key }) => first.some(({ id: other }) => key === other))).toBe(false);
+  });
+
   it('deduplica por huellas, reintenta estados transitorios y persiste solo la proyección segura de IA', async () => {
     await withWeeklyFiles(async (root) => {
       const now = new Date(stamp);

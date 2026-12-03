@@ -6,10 +6,11 @@ import { aiStatuses, parseWeeklyAiReview, parseWeeklyBatch, parseWeeklyIndex, pa
   weeklyPath, weeklyRecheckPath, weeklyStatusPath } from '../../shared/model/weekly.ts';
 import type { WeeklyBatch, WeeklyIndex, WeeklyStatus } from '../../shared/model/weekly.ts';
 import { object } from '../../shared/validation/fields.ts';
-import { batchSize, readBoeSelections } from '../ai/tasks.ts';
+import { readBoeSelections } from '../ai/tasks.ts';
 import { writeJson } from '../history/checkpoints.ts';
 
 const publicData = new URL('../../public/data/', import.meta.url);
+const weeklyAiBatchSize = 4;
 const selectionPath = new URL('../../local/weekly/ai-selection.json', import.meta.url);
 
 const read = async (target: URL | string): Promise<unknown> => JSON.parse(await readFile(target, 'utf8'));
@@ -56,7 +57,7 @@ export function prepareAiSelection(batches: readonly WeeklyBatch[], state: Weekl
     return !result || (result.status !== 'pending-editorial-review' && result.status !== 'pending-material' && result.attemptedAt.slice(0, 10) < day);
   }).sort(([a, first], [b, second]) => (outcomes.get(a)?.attemptedAt ?? '').localeCompare(outcomes.get(b)?.attemptedAt ?? '') ||
     first.day.localeCompare(second.day) || first.id.localeCompare(second.id) || a.localeCompare(b))
-    .slice(0, batchSize).map(([id, item]) => ({ id, publishedOn: item.day, modifyingId: item.id,
+    .slice(0, weeklyAiBatchSize).map(([id, item]) => ({ id, publishedOn: item.day, modifyingId: item.id,
       baseId: item.previousLaw, block: item.block, expectedBeforeSha256: item.beforeSha256, expectedAfterSha256: item.afterSha256 }));
 }
 

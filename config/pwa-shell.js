@@ -2,13 +2,27 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'observatorio-shell:' + scope.pathname + ':';
 const cacheName = cachePrefix + REVISION;
+const assetRoot = new URL('assets/', scope).href;
 const index = new URL('index.html', scope).href;
 const resources = new Set(SHELL_FILES.map((file) => new URL(file, scope).href));
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(
-    [...resources].map((url) => new Request(url, { cache: 'reload', redirect: 'error' })),
-  )));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    const previous = (await caches.keys()).filter((key) => key.startsWith(cachePrefix) && key !== cacheName);
+    let missing = [...resources];
+    for (const name of previous) {
+      const earlier = await caches.open(name);
+      const remaining = [];
+      for (const url of missing) {
+        const hit = url.startsWith(assetRoot) && await earlier.match(url);
+        if (hit && hit.ok) await cache.put(url, hit);
+        else remaining.push(url);
+      }
+      missing = remaining;
+    }
+    await cache.addAll(missing.map((url) => new Request(url, { cache: url.startsWith(assetRoot) ? 'default' : 'reload', redirect: 'error' })));
+  })());
 });
 
 self.addEventListener('activate', (event) => {
