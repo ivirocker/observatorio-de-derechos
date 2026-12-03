@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-03T18:37:18.494Z",
+  "runId": "47175743455",
+  "rechecks": [
+    {
+      "end": "2026-12-02",
+      "attemptedAt": "2026-12-03T18:37:18.494Z",
+      "result": "partial",
+      "snapshotAt": "2026-12-03T18:37:18.494Z"
+    }
+  ],
+  "ai": []
+}

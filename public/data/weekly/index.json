@@ -2,5 +2,6 @@
   "schemaVersion": 1,
   "batches": [
     "2026-12-02"
-  ]
+  ],
+  "status": "status.json"
 }
