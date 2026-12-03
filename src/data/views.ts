@@ -7,7 +7,7 @@ export const byPublication = (first: Change, second: Change) =>
 
 export const voteStages = {
   final: 'Votación final', partial: 'Votación parcial o de dictamen', procedural: 'Votación de trámite',
-  ratification: 'Convalidación del real decreto-ley',
+  ratification: 'Convalidación del real decreto-ley', 'veto-override': 'Votación sobre el veto del Senado',
 };
 export const voteOutcomes = { approved: 'Aprobada', rejected: 'Rechazada', other: 'Otro resultado', unknown: 'Resultado pendiente de documentar' };
 
@@ -111,19 +111,22 @@ export function uniqueVotes(changes: readonly Change[]) {
 }
 
 const milestones = {
-  approval: 'Aprobación definitiva', publication: 'Publicación', entryIntoForce: 'Entrada en vigor', repeal: 'Derogación',
+  approval: 'Aprobación de la disposición', publication: 'Publicación', entryIntoForce: 'Entrada en vigor', repeal: 'Derogación',
 };
 
-export function timelineFor(change: Change) {
+export function legalMilestones(change: Change) {
   const legalDates = change.milestones ?? [
     { kind: 'approval' as const, date: change.approvedOn, references: change.approvalReferences ?? [] },
     { kind: 'publication' as const, date: change.publishedOn, references: [] },
     { kind: 'entryIntoForce' as const, date: change.effectiveOn, references: [] },
     ...(change.repealedOn ? [{ kind: 'repeal' as const, date: change.repealedOn, references: [] }] : []),
   ];
-  const events = legalDates.map(({ kind, date, references }) => ({ kind, date, references, label: milestones[kind] }));
+  return legalDates.map(({ kind, date, references }) => ({ kind, date, references, label: milestones[kind] }));
+}
+
+export function timelineFor(change: Change) {
   return [
-    ...events,
+    ...legalMilestones(change),
     ...(change.documentedActions ?? []).map((action) => ({
       kind: action.role, date: action.eventOn, references: action.references,
       label: action.role === 'initiative' ? 'Iniciativa legislativa' : 'Ejecución',

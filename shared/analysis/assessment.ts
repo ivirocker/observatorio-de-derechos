@@ -10,6 +10,7 @@ export interface AssessedEffect {
   id: string;
   collectiveIds: string[];
   status: Verification['status'];
+  documentaryStatus: Verification['status'];
   direction: Direction | null;
   comparison: Situation | null;
   method: 'deterministic' | 'editorial';
@@ -19,6 +20,7 @@ export interface AssessedEffect {
 
 interface Classification {
   classification: ImpactClass;
+  interpretation: 'delimited' | 'partial' | 'pending';
   justification: string;
   evidenceIds: string[];
 }
@@ -51,7 +53,8 @@ function compare(row: StructuredComparison, before: Observation['value'], after:
 
 function assessComparison(row: StructuredComparison, canAssess: boolean): AssessedEffect {
   const { id, articleId, collectiveIds, dimension, scope, verification, before, after } = row;
-  const base = { id, collectiveIds, method: row.rule === 'editorial' ? 'editorial' as const : 'deterministic' as const };
+  const base = { id, collectiveIds, documentaryStatus: verification.status,
+    method: row.rule === 'editorial' ? 'editorial' as const : 'deterministic' as const };
   if (!canAssess || verification.status !== 'verified' || !before || !after) {
     return {
       ...base, status: verification.status === 'verified' ? 'pending' : verification.status,
@@ -73,7 +76,7 @@ function previousEffects(analysis: LegalAnalysis): AssessedEffect[] {
     const confirmed = analysis.verification.status === 'verified' && verification.status === 'verified' && statement &&
       direction !== 'undetermined';
     return {
-      id, collectiveIds, method: 'editorial', comparison: null,
+      id, collectiveIds, method: 'editorial', comparison: null, documentaryStatus: verification.status,
       status: confirmed ? 'verified' : verification.status === 'verified' ? 'pending' : verification.status,
       direction: confirmed ? direction : null,
       justification: confirmed ? statement.text : verification.status === 'verified' ? 'Falta una valoración editorial acreditada.' : verification.reason,
@@ -86,6 +89,8 @@ function summarize(effects: readonly AssessedEffect[], incomplete: boolean, fall
   const expands = effects.some(({ direction }) => direction === 'expansion');
   const restricts = effects.some(({ direction }) => direction === 'restriction');
   const unresolved = incomplete || effects.some(({ status }) => status === 'pending' || status === 'ambiguous');
+  const hasEvaluatedEffects = effects.some(({ status }) => status === 'verified');
+  const interpretation = unresolved ? (hasEvaluatedEffects ? 'partial' : 'pending') : 'delimited';
   const classification = classifyDirections(expands, restricts, unresolved);
   const reasons = {
     Ganancia: 'Los efectos direccionales acreditados amplían derechos o reducen cargas en el ámbito evaluado.',
@@ -94,7 +99,7 @@ function summarize(effects: readonly AssessedEffect[], incomplete: boolean, fall
     'Pendiente de evaluación': unresolved ? pendingReason : 'La comparación disponible no acredita una ampliación ni una restricción.',
   };
   const evidenceIds = references(...effects.map((effect) => effect.evidenceIds));
-  return { classification, justification: reasons[classification], evidenceIds: evidenceIds.length ? evidenceIds : fallback };
+  return { classification, interpretation, justification: reasons[classification], evidenceIds: evidenceIds.length ? evidenceIds : fallback };
 }
 
 export function assessChange(change: RightsChange, analysis?: LegalAnalysis): ChangeAssessment {

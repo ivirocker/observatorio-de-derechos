@@ -1,6 +1,6 @@
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { dimensionLabels } from '../../shared/model/comparison.ts';
-import { describeComparisonValue, EvidenceLinks } from '../components/ImpactAssessment';
+import { describeComparisonValue, EvidenceLinks, interpretationLabels } from '../components/ImpactAssessment';
 import { EmptyState, PageIntro } from '../components/Interface';
 import { explainFor } from '../data/assistant';
 import { byPublication } from '../data/views';
@@ -44,6 +44,7 @@ export function AssistantPage({ catalog, params }: { catalog: Catalog; params: U
         </EmptyState>}
         {change && response?.status === 'documented' && <>
           <p role="status"><strong>{response.label}.</strong> {response.justification}</p>
+          <p>Incertidumbre interpretativa · {interpretationLabels[response.interpretation]}.</p>
           <p>{change.validity}. Fecha de entrada en vigor documentada <time dateTime={change.effectiveOn}>{formatDate(change.effectiveOn)}</time>.
             {' '}Última revisión <time dateTime={change.reviewedOn}>{formatDate(change.reviewedOn)}</time>.</p>
           <ul className="evidence-list">{response.effects.map(({ id: key, comparison, explanation, references }) => (

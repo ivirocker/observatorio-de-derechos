@@ -6,9 +6,15 @@
       "legislature": "XV",
       "dossier": "121/000106",
       "title": "Proyecto de Ley Orgánica de medidas en materia de violencia vicaria",
-      "phase": "Comisión de Igualdad. Fase de enmiendas.",
-      "phaseOn": "2026-07-27",
-      "url": "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "phase": "Debate de totalidad. Enmienda de devolución rechazada.",
+      "phaseOn": "2026-09-30",
+      "url": "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "phaseUrl": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "dissolution": {
+        "date": "2026-10-06",
+        "decreeUrl": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20742",
+        "ruleUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1982-5196#a207"
+      }
     }
   ]
 }

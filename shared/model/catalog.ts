@@ -1,4 +1,4 @@
-import type { DataHistory, DatasetManifest } from './dataset.ts';
+import type { DataHistory, DatasetManifest, ParliamentaryVote } from './dataset.ts';
 import type { ChangeAssessment } from '../analysis/assessment.ts';
 
 export interface Manifest {
@@ -32,8 +32,11 @@ export interface Vote {
   legislature?: string;
   sessionKey?: string;
   parties?: string[];
-  groups?: { name: string; parties: string[]; for: number | null; against: number | null; abstentions: number | null; references: string[] }[];
-  stage?: 'final' | 'partial' | 'procedural' | 'ratification';
+  groups?: {
+    name: string; parties: string[]; for: number | null; against: number | null; abstentions: number | null;
+    references: string[]; affiliationReferences: string[];
+  }[];
+  stage?: ParliamentaryVote['stage'];
   subject?: string;
   outcome?: 'approved' | 'rejected' | 'other' | 'unknown';
   date: string;
@@ -52,6 +55,7 @@ export interface Change {
   collectives: string[];
   legalReference: string;
   lawTitle?: string;
+  lawRank?: string;
   legalStatus?: 'in-force' | 'partly-in-force' | 'repealed' | 'not-yet-effective' | 'unknown';
   affectedArticles: string[];
   jurisdiction: string;
@@ -70,10 +74,11 @@ export interface Change {
   impactAssessment?: string;
   scopedImpacts?: {
     id: string; collectives: string[]; status: string; direction: string; explanation: string; references: string[];
+    documentaryStatus: ChangeAssessment['effects'][number]['documentaryStatus'];
     method: ChangeAssessment['effects'][number]['method'];
     comparison: (NonNullable<ChangeAssessment['effects'][number]['comparison']> & { article: string }) | null;
   }[];
-  assessment?: Pick<ChangeAssessment, 'classification' | 'justification' | 'evidenceIds'> & {
+  assessment?: Pick<ChangeAssessment, 'classification' | 'interpretation' | 'justification' | 'evidenceIds'> & {
     byCollective: (ChangeAssessment['byCollective'][number] & { name: string })[];
   };
   approvalReferences?: string[];

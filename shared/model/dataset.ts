@@ -127,7 +127,8 @@ const tallies = objectOf({
 const voteBreakdown = objectOf({ groupId: identifier, tallies, evidenceIds: evidenceRequired });
 export const voteSchema = objectOf({
   ...origin, chamber, legislature: identifier, sessionKey: identifier, itemKey: identifier,
-  heldOn: date, stage: oneOf('final', 'partial', 'procedural', 'ratification'), outcome: oneOf('approved', 'rejected', 'other', 'unknown'),
+  heldOn: date, stage: oneOf('final', 'partial', 'procedural', 'ratification', 'veto-override'),
+  outcome: oneOf('approved', 'rejected', 'other', 'unknown'),
   subject: text, tallies, breakdowns: arrayOf(voteBreakdown),
 });
 

@@ -19,11 +19,11 @@ const change: Change = {
   after: { text: 'Se reduce el plazo a tres meses.', references: [source.id] },
   impactEffects: [], impactNote: '', votes: [], references: [source.id],
   assessment: {
-    classification: 'Ganancia', justification: 'Se reduce la espera.', evidenceIds: [source.id],
-    byCollective: [{ collectiveId: 'inquilinos', name: 'Inquilinos', classification: 'Ganancia', justification: 'Se reduce la espera.',
-      evidenceIds: [source.id], effectIds: ['plazo'] }],
+    classification: 'Ganancia', interpretation: 'delimited', justification: 'Se reduce la espera.', evidenceIds: [source.id],
+    byCollective: [{ collectiveId: 'inquilinos', name: 'Inquilinos', classification: 'Ganancia', interpretation: 'delimited',
+      justification: 'Se reduce la espera.', evidenceIds: [source.id], effectIds: ['plazo'] }],
   },
-  scopedImpacts: [{ id: 'plazo', collectives: ['Inquilinos'], status: 'Verificado', direction: 'Ampliación',
+  scopedImpacts: [{ id: 'plazo', collectives: ['Inquilinos'], status: 'Verificado', documentaryStatus: 'verified', direction: 'Ampliación',
     explanation: 'La espera pasa a tres meses.', references: [source.id], method: 'editorial', comparison: null }],
 };
 
@@ -73,5 +73,8 @@ describe('consultas avanzadas', () => {
     expect(parseRadar(radar).proposals).toHaveLength(1);
     expect(() => parseRadar({ ...radar, proposals: [{ ...proposal, dossier: '121/000109' }] })).toThrow('procedencia oficial');
     expect(() => parseRadar({ ...radar, proposals: [{ ...proposal, phaseOn: '2026-12-04' }] })).toThrow('fecha de fase');
+    expect(() => parseRadar({ ...radar, proposals: [{ ...proposal, dissolution: { date: '2026-10-06',
+      decreeUrl: 'https://example.org/buscar/doc.php', ruleUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-1982-5196#a207',
+    } }] })).toThrow('La caducidad exige');
   });
 });

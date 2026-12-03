@@ -18,12 +18,18 @@ test('filtra por fechas y partido acreditado y abre el desglose de una votación
 test('radar separa propuesta y vigencia, y un fallo de la muestra deja las fichas disponibles', async ({ page }) => {
   await page.goto('./#/radar');
   await expect(page.getByRole('link', { name: 'Expediente 121/000106 del Congreso' })).toBeVisible();
+  await expect(page.getByText('Propuesta caducada', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Reglamento del Congreso, artículo 207' })).toHaveAttribute('href', /BOE-A-1982-5196#a207$/);
   const pick = page.getByLabel('Estado documental');
   await pick.selectOption('Propuestas');
   await expect(page.getByRole('heading', { name: 'Normas publicadas' })).toHaveCount(0);
   await pick.selectOption('Normas vigentes en la revisión');
   await expect(page.getByRole('heading', { name: 'Normas publicadas' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Expediente 121/000106 del Congreso' })).toHaveCount(0);
+  const contracts = page.locator('a[href="#/cambios/causalidad-contrato-temporal-2021"]');
+  await expect(contracts).toHaveCount(0);
+  await pick.selectOption('Otras normas publicadas');
+  await expect(contracts).toBeVisible();
   await page.route('**/data/radar.json', (route) => route.fulfill({ status: 503 }));
   await page.goto('./?auditoria=radar#/radar');
   await expect(page.getByRole('alert')).toContainText('No se pudo consultar la muestra');

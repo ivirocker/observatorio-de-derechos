@@ -8,8 +8,9 @@ export function BeforeAfter({ change, sources }: { change: Change; sources: read
     <section aria-labelledby="comparison-heading">
       <h2 id="comparison-heading">Antes y después</h2>
       <p className="comparison-context">
-        {change.affectedArticles.join(', ')} <span aria-hidden="true">/</span> <time dateTime={change.effectiveOn}>{formatDate(change.effectiveOn)}</time>
+        {change.affectedArticles.join(', ')} <span aria-hidden="true">/</span> Entrada en vigor documentada <time dateTime={change.effectiveOn}>{formatDate(change.effectiveOn)}</time>
       </p>
+      <p>Comparación histórica de las redacciones asociadas al cambio documentado.</p>
       <div className="comparison">
         {columns.map(({ label, statement }) => (
           <div className="comparison-panel" key={label}>

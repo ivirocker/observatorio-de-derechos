@@ -10,7 +10,7 @@ export function VoteBreakdown({ vote, evidence }: { vote: Vote; evidence: readon
   if (!vote.groups?.length) return null;
   return <details>
     <summary>Ver desglose por grupo</summary>
-    <p>Detalle de los grupos documentados en el acta.</p>
+    <p>Recuento de los grupos documentados en el acta. Las afiliaciones corresponden a la fecha de la votación. El recuento pertenece al grupo completo.</p>
     <ul className="evidence-list">{vote.groups.map((group) => (
       <li key={group.name}>
         <strong>{group.name}</strong>
@@ -20,6 +20,10 @@ export function VoteBreakdown({ vote, evidence }: { vote: Vote; evidence: readon
           <div><dt>Abstenciones</dt><dd>{number(group.abstentions)}</dd></div>
         </dl>
         <EvidenceLinks sources={evidence} ids={group.references} />
+        {group.parties.length > 0 && <>
+          <p>Partidos vinculados al grupo en esa fecha · {group.parties.join(', ')}</p>
+          <EvidenceLinks sources={evidence} ids={group.affiliationReferences} />
+        </>}
       </li>
     ))}</ul>
   </details>;

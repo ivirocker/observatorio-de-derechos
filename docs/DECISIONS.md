@@ -191,3 +191,15 @@
 **Justificación.** La separación permite comprobar qué evidencia sostiene cada estado. El asistente puede responder con resultados reproducibles y mostrar incertidumbre sin invocar un proveedor externo. El borrador permite revisar el contenido antes de enviarlo desde el propio correo.
 
 **Consecuencia.** La cobertura del radar y de los desgloses se amplía con evidencia oficial. La entrega de avisos queda sujeta al buzón y a una prueba real de recepción. Véase la [guía de funcionalidades](ADVANCED_FEATURES.md).
+
+## ADR-017 · Separación de vigencia, evidencia e incertidumbre
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Una ficha puede acreditar cambios de redacción con efectos pendientes. La fecha de un artículo tampoco basta para determinar la vigencia de una norma completa. Un resultado agregado requiere el objeto preciso de la votación.
+
+**Decisión.** Conservar la vigencia registrada al proyectar hitos del cambio, mantener estados documentales e interpretativos independientes y mostrar la fase que acredita cada acta. Versionar las rectificaciones y conservar las referencias de recuento y afiliación por separado.
+
+**Justificación.** La separación permite comprobar qué se conoce de la disposición, qué se ha evaluado y qué acto corresponde a cada institución o grupo. El historial conserva las correcciones y las vincula a su respaldo.
+
+**Consecuencia.** Los cortes anteriores siguen siendo legibles. Las comparaciones y desgloses incompletos muestran su alcance. La [auditoría](NEUTRALITY_AUDIT.md) recoge los casos cotejados y los límites de la muestra.

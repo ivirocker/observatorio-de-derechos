@@ -70,7 +70,8 @@ describe('esquemas y corte público', () => {
       legalReference: 'BOE-A-2024-3099', approvedOn: '2024-01-25',
       publishedOn: '2024-02-17', effectiveOn: '2024-02-17', repealedOn: null,
     });
-    expect(retained?.votes[0]).toMatchObject({ for: 312, against: 32, abstentions: null });
+    expect(original.votes[0]).toMatchObject({ for: 312, against: 32, abstentions: null });
+    expect(retained?.votes[0]).toMatchObject({ for: 312, against: 32, abstentions: 0 });
     expect(first(baseline.history.coverage)).toMatchObject({ status: 'partial', expectedCount: null });
   });
 

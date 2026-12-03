@@ -136,6 +136,9 @@ function validateVote(vote: ParliamentaryVote, ref: References, groups: Readonly
   const path = 'votación ' + vote.id;
   const records = ref.review(vote.verification, path);
   chronology(vote.heldOn, vote.verification.reviewedOn, path);
+  if (vote.stage === 'veto-override' && vote.chamber !== 'congress') {
+    invalid(path, 'la votación sobre el veto del Senado corresponde al Congreso.');
+  }
   const { cast, for: yes, against, abstentions, other } = vote.tallies;
   const counts = [yes, against, abstentions, other];
   const knownTotal = counts.reduce<number>((sum, value) => sum + (value ?? 0), 0);

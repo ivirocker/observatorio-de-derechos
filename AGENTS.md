@@ -14,7 +14,7 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 | Diseño y cambios técnicos | [Arquitectura](docs/ARCHITECTURE.md) y [decisiones](docs/DECISIONS.md) |
 | Interfaz y accesibilidad | [Sistema de diseño](docs/DESIGN_SYSTEM.md) y [skills](docs/SKILLS.md) |
 | Consultas, radar, asistente y avisos | [Funcionalidades avanzadas](docs/ADVANCED_FEATURES.md) |
-| Datos, impacto y evidencia | [Contrato de datos](docs/DATA_SPEC.md), [metodología de análisis](docs/ANALYSIS_METHOD.md) y [fuentes](docs/SOURCES.md) |
+| Datos, impacto y evidencia | [Contrato de datos](docs/DATA_SPEC.md), [metodología de análisis](docs/ANALYSIS_METHOD.md), [fuentes](docs/SOURCES.md) y [auditoría de neutralidad](docs/NEUTRALITY_AUDIT.md) |
 | Actualización semanal y publicación | [Automatización](docs/UPDATE_PIPELINE.md), [manual de operación](docs/OPERATIONS.md), [reconstrucción histórica](docs/HISTORICAL_BACKFILL.md), [Workers AI](docs/WORKERS_AI.md) y [política de costes](docs/COST_POLICY.md) |
 | Prioridades y bloqueos | [Hoja de ruta](docs/ROADMAP.md) y [problemas pendientes](docs/KNOWN_ISSUES.md) |
 | Costes y servicios | [Política de costes](docs/COST_POLICY.md) |

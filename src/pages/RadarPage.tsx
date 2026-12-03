@@ -42,7 +42,7 @@ export function RadarPage({ catalog, params }: { catalog: Catalog; params: URLSe
       </div>
       {proposals && <section className="document-section" aria-labelledby="radar-proposals">
         <h2 id="radar-proposals">Propuestas legislativas</h2>
-        <p>La fase indicada corresponde al expediente consultado. El radar cubre la muestra documentada.</p>
+        <p>La muestra incluye expedientes históricos. Cada fase corresponde al último acto de tramitación cotejado.</p>
         {state.status === 'loading' && <p role="status">Cargando expedientes…</p>}
         {state.status === 'error' && <EmptyState>
           <p role="alert">No se pudo consultar la muestra de propuestas.</p>
@@ -54,10 +54,16 @@ export function RadarPage({ catalog, params }: { catalog: Catalog; params: URLSe
           <p>Revisión de la muestra <time dateTime={state.radar.reviewedOn}>{formatDate(state.radar.reviewedOn)}</time>.</p>
           {state.radar.proposals.length ? <ul className="evidence-list">{state.radar.proposals.map((row) => (
             <li key={row.legislature + '/' + row.dossier}>
-              <span className="status-chip">Propuesta</span>
+              <span className="status-chip">{row.dissolution ? 'Propuesta caducada' : 'Propuesta'}</span>
               <h3>{row.title}</h3>
-              <p>{row.phase} Desde el <time dateTime={row.phaseOn}>{formatDate(row.phaseOn)}</time>.</p>
+              <p>{row.phase} <time dateTime={row.phaseOn}>{formatDate(row.phaseOn)}</time>.</p>
               <a href={row.url}>Expediente {row.dossier} del Congreso</a>
+              {row.phaseUrl && <a href={row.phaseUrl}>Consultar el trámite documentado</a>}
+              {row.dissolution && <>
+                <p>Caducidad por disolución del Congreso el <time dateTime={row.dissolution.date}>{formatDate(row.dissolution.date)}</time>, conforme a su Reglamento.</p>
+                <a href={row.dissolution.decreeUrl}>Decreto de disolución</a>
+                <a href={row.dissolution.ruleUrl}>Reglamento del Congreso, artículo 207</a>
+              </>}
             </li>
           ))}</ul> : <EmptyState>No hay propuestas verificadas en la muestra.</EmptyState>}
         </>}

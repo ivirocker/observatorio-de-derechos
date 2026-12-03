@@ -68,6 +68,7 @@ export function projectDataset(dataset: Dataset): Catalog {
       };
       const scopedImpacts: Change['scopedImpacts'] = effects.map((effect) => ({
         id: effect.id, collectives: effect.collectiveIds.map((id) => get(collectives, id).name),
+        documentaryStatus: effect.documentaryStatus,
         status: statusLabels[effect.status], direction: effect.direction ? directionalLabels[effect.direction] : 'Sin determinar',
         explanation: effect.justification, references: effect.evidenceIds, method: effect.method,
         comparison: effect.comparison ? { ...effect.comparison, article: get(articles, effect.comparison.articleId).label } : null,
@@ -89,10 +90,11 @@ export function projectDataset(dataset: Dataset): Catalog {
         }
         const breakdown = vote.breakdowns.map(({ groupId, tallies, evidenceIds }) => {
           const group = get(groups, groupId);
-          const partyNames = group.affiliations.flatMap(({ partyId, from, until }) =>
-            from <= vote.heldOn && (until === null || until >= vote.heldOn) ? [get(parties, partyId).name] : []);
+          const affiliations = group.affiliations.filter(({ from, until }) => from <= vote.heldOn && (until === null || until >= vote.heldOn));
+          const partyNames = affiliations.map(({ partyId }) => get(parties, partyId).name);
           return { name: group.name, parties: [...new Set(partyNames)], for: tallies.for, against: tallies.against,
-            abstentions: tallies.abstentions, references: evidenceIds };
+            abstentions: tallies.abstentions, references: evidenceIds,
+            affiliationReferences: [...new Set(affiliations.flatMap((item) => item.evidenceIds))] };
         });
         return {
           id: vote.id, legislature: vote.legislature.toUpperCase(), sessionKey: vote.sessionKey,
@@ -111,7 +113,8 @@ export function projectDataset(dataset: Dataset): Catalog {
         ...law.verification.evidenceIds,
         ...change.summary.evidenceIds, ...change.before.evidenceIds, ...change.after.evidenceIds,
         ...Object.values(dates).flatMap(({ evidenceIds }) => evidenceIds),
-        ...linkedVotes.flatMap(({ reference, groups: rows }) => [reference, ...(rows ?? []).flatMap((row) => row.references)]),
+        ...linkedVotes.flatMap(({ reference, groups: rows }) => [reference,
+          ...(rows ?? []).flatMap((row) => [...row.references, ...row.affiliationReferences])]),
         ...effects.flatMap(({ evidenceIds }) => evidenceIds),
         ...documentedActions.flatMap(({ references }) => references),
         ...(analysis?.verification.evidenceIds ?? []), ...(analysis?.conclusion?.evidenceIds ?? []),
@@ -121,17 +124,14 @@ export function projectDataset(dataset: Dataset): Catalog {
       const repealedOn = dates.repeal.state === 'known' ? dates.repeal.date : null;
       const reviewedOn = change.verification.reviewedOn;
       let legalStatus = law.status;
-      if (change.milestones) {
-        legalStatus = 'in-force';
-        if (effectiveOn > reviewedOn) legalStatus = 'not-yet-effective';
-        if (repealedOn && repealedOn <= reviewedOn) legalStatus = 'repealed';
-      }
+      if (repealedOn && repealedOn <= reviewedOn) legalStatus = 'repealed';
+      else if (effectiveOn > reviewedOn) legalStatus = 'not-yet-effective';
 
       changes.push({
         id: change.id, title: change.title, summary: change.summary.text,
         category: get(categories, change.categoryId).name,
         collectives: change.collectiveIds.map((id) => get(collectives, id).name),
-        legalReference: law.officialRef, lawTitle: law.title, legalStatus,
+        legalReference: law.officialRef, lawTitle: law.title, lawRank: law.rank, legalStatus,
         affectedArticles: [...new Set(change.affected.map(({ articleId }) => get(articles, articleId).label))],
         jurisdiction: jurisdictions[law.jurisdiction] ?? law.jurisdiction,
         responsibleInstitution: law.authority,

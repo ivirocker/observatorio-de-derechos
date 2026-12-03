@@ -110,12 +110,26 @@ test('distingue la iniciativa y la ejecución de la aprobación y de los votos',
   await page.goto('./#/cambios/supresion-voto-rogado-2022');
   const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });
   await expect(acts.getByText('Iniciativa legislativa', { exact: true })).toBeVisible();
-  await expect(acts.getByText('Aprobación', { exact: true })).toBeVisible();
+  await expect(acts.getByText('Aprobación de la disposición', { exact: true })).toBeVisible();
   await expect(acts.getByText('Ejecución', { exact: true })).toBeVisible();
   await expect(acts.getByText('Junta Electoral Central', { exact: false }).first()).toBeVisible();
   await expect(acts.locator('a[href*="BOE-A-2023-8463"]')).toBeVisible();
   const votes = page.getByRole('region', { name: 'Votaciones parlamentarias' });
   await expect(votes.getByText('339', { exact: true })).toBeVisible();
+  await expect(votes.getByRole('article').filter({ hasText: 'Senado de España' })).toContainText('Votación parcial o de dictamen');
+});
+
+test('la metodología y la ficha distinguen pruebas documentales de incertidumbre interpretativa', async ({ page }) => {
+  await page.goto('./#/metodologia');
+  await expect(page.getByRole('heading', { name: 'Verificación documental' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Incertidumbre interpretativa' })).toBeVisible();
+  await expect(page.getByText(/Los recuentos describen lo que se ha revisado/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Historial de correcciones y cobertura por fuente' })).toHaveAttribute('href', '#/fuentes');
+  await page.goto('./#/cambios/reforma-articulo-49-2024');
+  const status = page.getByLabel('Estado y contexto de la ficha');
+  await expect(status.getByText('Hechos verificados documentalmente')).toBeVisible();
+  await expect(status.getByText('Evaluación sin resolver')).toBeVisible();
+  await expect(page.getByText('Grupo Parlamentario Popular y Grupo Parlamentario Socialista')).toBeVisible();
 });
 
 test('mantiene el catálogo disponible si fallan las novedades semanales', async ({ page }) => {

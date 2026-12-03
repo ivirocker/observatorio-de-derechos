@@ -8,12 +8,20 @@ import { parseCalendar } from '../../automation/history/calendar.ts';
 import { boeCoverage } from '../../automation/history/coverage.ts';
 import { days, historyPeriod, madridDay } from '../../automation/history/period.ts';
 import { prepareHistoryRelease } from '../../automation/history/release.ts';
+import { select } from '../../automation/history/selection.ts';
 import { SourceError } from '../../automation/sources/http.ts';
 import { parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
 
 const today = '2026-12-02';
 const entry = { id: 'BOE-A-2020-16345', title: 'Ley Orgánica 2/2020 de modificación del Código Penal: esterilización y discapacidad',
   original: { html: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345', xml: null, pdf: null } };
+
+it('determina la prioridad temática con independencia del nombre de un partido en los metadatos', () => {
+  const { categories, amendmentSignal, priority } = select(entry);
+  for (const actor of ['Partido Nacionalista Vasco', 'Partido Popular', 'Partido Socialista Obrero Español']) {
+    expect(select(entry, [actor])).toMatchObject({ categories, amendmentSignal, priority });
+  }
+});
 const sample = (day: string, data = [entry]) => ({
   source: { url: 'https://www.boe.es/datosabiertos/api/boe/sumario/' + day.replaceAll('-', ''),
     sha256: 'a'.repeat(64), mediaType: 'application/json', consultedAt: '2026-12-02T10:00:00.000Z' },

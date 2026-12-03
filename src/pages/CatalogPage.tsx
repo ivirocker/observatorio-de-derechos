@@ -50,7 +50,7 @@ export function CatalogPage({ changes, evidence, params }: { changes: readonly C
               onChange={(event) => set('to', event.target.value)} />
           </label>
         </div>
-        {parties.length > 0 && <p className="search-help">El filtro por partido incluye votaciones con un grupo vinculado y un desglose documentado.</p>}
+        {parties.length > 0 && <p className="search-help">El filtro por partido incluye votaciones con un grupo vinculado y un desglose documentado. Sus resultados dependen del desglose disponible.</p>}
         {mapsError && <p id="publication-range-error" role="alert">{mapsError}</p>}
       </form>
       <div className="results-header">

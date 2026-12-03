@@ -5,6 +5,14 @@ import type { Change, Evidence } from '../../shared/model/catalog.ts';
 const number = new Intl.NumberFormat('es-ES');
 const euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const units = { minute: 'minutos', hour: 'horas', day: 'días', week: 'semanas', month: 'meses', year: 'años', person: 'personas' };
+const documentaryLabels = { verified: 'Documentación verificada', pending: 'Documentación pendiente',
+  ambiguous: 'Documentación ambigua', 'not-applicable': 'Documentación no aplicable' };
+
+export const interpretationLabels = {
+  delimited: 'Evaluación acotada al alcance descrito',
+  partial: 'Evaluación parcial',
+  pending: 'Evaluación sin resolver',
+};
 
 export function describeComparisonValue(value: ComparisonValue): string {
   if (value.kind === 'description') return value.text;
@@ -29,6 +37,7 @@ export function ImpactAssessment({ change, sources }: { change: Change; sources:
           <li key={entry.collectiveId}>
             <strong>{entry.name}</strong>
             <span>{entry.classification}</span>
+            <span>{interpretationLabels[entry.interpretation]}</span>
             <p>{entry.justification}</p>
             <EvidenceLinks sources={sources} ids={entry.evidenceIds} />
           </li>
@@ -36,10 +45,11 @@ export function ImpactAssessment({ change, sources }: { change: Change; sources:
       </ul>
       {scopedImpacts && scopedImpacts.length > 0 && (
         <ul className="evidence-list">
-          {scopedImpacts.map(({ id, collectives, status, direction, comparison, method, explanation, references }) => (
+          {scopedImpacts.map(({ id, collectives, status, documentaryStatus, direction, comparison, method, explanation, references }) => (
             <li key={id}>
               <strong>{comparison ? dimensionLabels[comparison.dimension] : collectives.join(', ')}</strong>
-              <span>{status === 'Verificado' ? direction : status} · {method === 'deterministic' ? 'Regla determinista' : 'Valoración jurídica'}</span>
+              <span>{documentaryLabels[documentaryStatus]}</span>
+              <span>{status === 'Verificado' ? direction : status === 'Ambiguo' ? 'Pendiente por ambigüedad' : status} · {method === 'deterministic' ? 'Regla determinista' : 'Valoración jurídica'}</span>
               {comparison && <p>{comparison.article}. {comparison.scope} · {collectives.join(', ')}</p>}
               {comparison?.before && comparison.after ? (
                   <dl className="comparison">

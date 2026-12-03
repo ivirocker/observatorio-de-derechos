@@ -2,19 +2,14 @@ import { impactLabel } from '../design-system/impact-label';
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { paths, withParams } from '../navigation/routes';
-import { EvidenceLinks, ImpactAssessment } from '../components/ImpactAssessment';
+import { EvidenceLinks, ImpactAssessment, interpretationLabels } from '../components/ImpactAssessment';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { VoteBreakdown } from '../components/VoteBreakdown';
-import { voteOutcomes, voteStages } from '../data/views';
+import { legalMilestones, voteOutcomes, voteStages } from '../data/views';
 
 export function DetailPage({ change, evidence }: { change: Change; evidence: readonly Evidence[] }) {
   const sources = evidence.filter(({ id }) => change.references.includes(id));
-  const dates = [
-    { label: 'Aprobación definitiva', value: change.approvedOn },
-    { label: 'Publicación', value: change.publishedOn },
-    { label: 'Entrada en vigor', value: change.effectiveOn },
-    ...(change.repealedOn ? [{ label: 'Derogación', value: change.repealedOn }] : []),
-  ];
+  const dates = legalMilestones(change);
 
   return (
     <article className="shell content-section page">
@@ -31,8 +26,10 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
         </div>
       </header>
       <dl className="key-dates">
-        {dates.map(({ label, value }) => (
-          <div key={label}><dt>{label}</dt><dd><time dateTime={value}>{formatDate(value)}</time></dd></div>
+        {dates.map(({ kind, label, date, references }) => (
+          <div key={kind}><dt>{label}</dt><dd><time dateTime={date}>{formatDate(date)}</time></dd>
+            {references.length > 0 && <dd className="source-links"><EvidenceLinks sources={sources} ids={references} /></dd>}
+          </div>
         ))}
       </dl>
       <div className="detail-layout">
@@ -44,7 +41,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
               <h2 id="actions-heading">Actuaciones documentadas</h2>
               <ul className="evidence-list">
                 <li>
-                  <strong>Aprobación</strong>
+                  <strong>Aprobación de la disposición</strong>
                   <p>{change.responsibleInstitution} · <time dateTime={change.approvedOn}>{formatDate(change.approvedOn)}</time></p>
                   <EvidenceLinks sources={sources} ids={change.approvalReferences} />
                 </li>
@@ -62,6 +59,8 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
           <section aria-labelledby="votes-heading">
             <h2 id="votes-heading">Votaciones parlamentarias</h2>
             {change.votes.length === 0 && <p>Sin votación documentada en este corte.</p>}
+            {change.lawRank === 'Real Decreto-ley' && !change.votes.some(({ stage }) => stage === 'ratification') &&
+              <p>Convalidación sin acreditar en este corte.</p>}
             <div className="votes">
               {change.votes.map((vote) => {
                 const source = sources.find(({ id }) => id === vote.reference);
@@ -98,11 +97,12 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
           <h2>Estado de la ficha</h2>
           <dl>
             <div><dt>Referencia</dt><dd>{change.legalReference}</dd></div>
-            <div><dt>Vigencia</dt><dd>{change.validity}</dd></div>
-            <div><dt>Verificación</dt><dd>Hechos verificados documentalmente</dd></div>
+            <div><dt>Vigencia de la norma</dt><dd>{change.validity}</dd></div>
+            <div><dt>Verificación documental</dt><dd>Hechos verificados documentalmente</dd></div>
+            {change.assessment && <div><dt>Incertidumbre interpretativa</dt><dd>{interpretationLabels[change.assessment.interpretation]}</dd></div>}
             <div><dt>Última revisión</dt><dd><time dateTime={change.reviewedOn}>{formatDate(change.reviewedOn)}</time></dd></div>
             <div><dt>Colectivo</dt><dd>{change.collectives.join(', ')}</dd></div>
-            <div><dt>Organismo</dt><dd>{change.responsibleInstitution}</dd></div>
+            <div><dt>Órgano de aprobación registrado</dt><dd>{change.responsibleInstitution}</dd></div>
             <div><dt>Alcance de la norma</dt><dd>{change.jurisdiction}</dd></div>
             <div><dt>Artículos afectados</dt><dd>{change.affectedArticles.join(', ')}</dd></div>
             <div><dt>Impacto jurídico</dt><dd>{impactLabel(change)}</dd></div>

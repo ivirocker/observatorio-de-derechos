@@ -7,6 +7,7 @@ import { projectDataset } from '../../shared/data/read-catalog.ts';
 import { archiveManifestPath } from '../../shared/model/dataset.ts';
 import type { Dataset, StructuredComparison } from '../../shared/model/dataset.ts';
 import { parseDataset, parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
+import { explainFor } from '../../src/data/assistant';
 
 const release = await validatePublicData();
 function record(id: string, data = release) {
@@ -56,6 +57,7 @@ describe('comparaciones con datos del BOE y otros diarios oficiales', () => {
     const { change, analysis } = record('gastos-agencia-arrendador-2023');
     const result = assessChange(change, analysis);
     expect(result.classification).toBe('Mixto');
+    expect(result.interpretation).toBe('delimited');
     expect(result.byCollective).toMatchObject([
       { collectiveId: 'arrendatarios-arrendador-persona-fisica', classification: 'Ganancia',
         evidenceIds: expect.arrayContaining(['boe-vivienda-2023-original']) },
@@ -70,14 +72,14 @@ describe('comparaciones con datos del BOE y otros diarios oficiales', () => {
   it('mantiene abierta la evaluación total cuando solo hay una mejora parcial demostrada', () => {
     const { change, analysis } = record('edad-acceso-rgi-euskadi-2022');
     const result = assessChange(change, analysis);
-    expect(result.classification).toBe('Pendiente de evaluación');
+    expect(result).toMatchObject({ classification: 'Pendiente de evaluación', interpretation: 'partial' });
     expect(result.effects).toMatchObject([
       { direction: 'expansion', comparison: { dimension: 'access-requirements' } },
       { status: 'pending', direction: null, comparison: { dimension: 'coverage', before: null, after: null } },
     ]);
     const unchanged = record('reforma-articulo-49-2024');
     expect(assessChange(unchanged.change, unchanged.analysis)).toMatchObject({
-      classification: 'Pendiente de evaluación', evidenceIds: expect.arrayContaining(['boe-reforma']),
+      classification: 'Pendiente de evaluación', interpretation: 'pending', evidenceIds: expect.arrayContaining(['boe-reforma']),
     });
   });
 
@@ -125,7 +127,8 @@ describe('límites de la evaluación y validación editorial', () => {
     if (comparison.after?.value.kind !== 'quantity') throw new Error('Falta el valor.');
     const initial = { ...comparison.after.value };
     comparison.after.value.basis = 'cuantía anual';
-    expect(assessChange(change, analysis).effects[0]).toMatchObject({ status: 'pending', direction: null });
+    expect(assessChange(change, analysis)).toMatchObject({ interpretation: 'pending',
+      effects: [{ status: 'pending', documentaryStatus: 'verified', direction: null }] });
     comparison.after.value = { ...initial, unit: 'day' };
     expect(assessChange(change, analysis).classification).toBe('Pendiente de evaluación');
     comparison.after.value = initial;
@@ -133,6 +136,30 @@ describe('límites de la evaluación y validación editorial', () => {
     expect(assessChange(change, analysis)).toMatchObject({ classification: 'Pendiente de evaluación', byCollective: [
       { classification: 'Ganancia' }, { classification: 'Pendiente de evaluación', evidenceIds: expect.any(Array) },
     ] });
+  });
+
+  it('acota un resultado mixto si también queda un efecto ambiguo', () => {
+    const { change, analysis } = structuredClone(record('gastos-agencia-arrendador-2023'));
+    const row = first(analysis.comparisons);
+    analysis.comparisons?.push({ ...row, id: 'efecto-sin-resolver', scope: 'Alcance adicional', before: null, after: null,
+      verification: { status: 'ambiguous', reviewedOn: '2026-12-03', evidenceIds: [], reason: 'Evidencias incompatibles.' } });
+    expect(assessChange(change, analysis)).toMatchObject({ classification: 'Mixto', interpretation: 'partial',
+      byCollective: [{ classification: 'Pendiente de evaluación', interpretation: 'partial' },
+        { classification: 'Pérdida', interpretation: 'delimited' }] });
+  });
+
+  it('no devuelve la clasificación del asistente si le falta una pieza del respaldo', () => {
+    const { changes, evidence } = projectDataset(release).release;
+    const change = changes.find(({ id }) => id === 'gastos-agencia-arrendador-2023')!;
+    const sources = evidence.filter(({ id }) => id !== 'boe-vivienda-2023-original');
+    expect(explainFor(change, 'arrendatarios-arrendador-persona-fisica', sources)).toMatchObject({ status: 'pending' });
+  });
+
+  it('rechaza un levantamiento del veto en una cámara distinta del Congreso', () => {
+    const data = structuredClone(release);
+    const vote = data.tables.votes.find(({ id }) => id === 'senado-xiv-pensiones-exp-621-000038')!;
+    vote.stage = 'veto-override';
+    expect(() => validate(data)).toThrow('votación sobre el veto del Senado corresponde al Congreso');
   });
 
   it('bloquea conflictos de ámbito, un texto de otro lado y una dirección editorial no acreditada', () => {
