@@ -10,6 +10,7 @@ import { createCongressConnector } from './sources/congress.ts';
 import { createSourceClient } from './sources/http.ts';
 import { validatePublicData } from './validation/public-data.ts';
 import { acquireWeekly } from './weekly/acquire.ts';
+import { inspectWeeklyAi, recordWeeklyAi } from './weekly/state.ts';
 
 const cacheDirectory = fileURLToPath(new URL('../local/source-cache/', import.meta.url));
 
@@ -93,6 +94,8 @@ async function main() {
     await validatePublicData();
     return write(await acquireWeekly());
   }
+  if (command === 'weekly' && args.length === 2 && args[0] === '--record-ai' && args[1]) return write(await recordWeeklyAi(args[1]));
+  if (command === 'weekly' && args.length === 2 && args[0] === '--inspect-ai' && args[1]) return write(await inspectWeeklyAi(args[1]));
   if (command !== 'validate' && command !== 'check') throw new Error('Usa validate, check, boe, congress, history, analysis, ai o weekly.');
 
   const { manifest, shards } = await validatePublicData();

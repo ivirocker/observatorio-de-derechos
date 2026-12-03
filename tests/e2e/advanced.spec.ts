@@ -100,3 +100,49 @@ test('el tablón permite compartir un lote real y navegar a los sumarios del int
     .toHaveAttribute('href', 'https://www.boe.es/datosabiertos/api/boe/sumario/20261126');
   await expect(page.getByRole('link', { name: 'Registro del corte 2026-12-02.3' })).toBeVisible();
 });
+
+test('avisa de que la actualización semanal es antigua y conserva los datos y la revisión editorial', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
+  await page.goto('./#/novedades');
+  const freshness = page.getByText('Última actualización semanal válida del BOE');
+  await expect(freshness).toBeVisible();
+  await expect(page.getByText(/Los datos semanales del BOE están desactualizados/)).toBeVisible();
+  await expect(page.getByText(/Los posibles efectos sobre derechos.*pendientes de revisión jurídica/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ver registro y fuentes de la actualización' })).toBeVisible();
+});
+
+test('si falla la lectura del estado operativo mantiene visible el lote validado', async ({ page }) => {
+  await page.route('**/data/weekly/index.json', (route) => route.fulfill({ json: {
+    schemaVersion: 1, batches: ['2026-12-02'], status: 'status.json',
+  } }));
+  await page.route('**/data/weekly/status.json', (route) => route.fulfill({ status: 503 }));
+  await page.goto('./#/novedades');
+  await expect(page.getByText(/El registro de reintentos no está disponible/)).toBeVisible();
+  await expect(page.getByText(/6 sumarios consultados/)).toBeVisible();
+});
+
+test('el tablón muestra la recuperación y el estado editorial de IA con el lote original disponible', async ({ page }) => {
+  const end = '2026-12-02';
+  const capturedAt = '2026-12-03T10:18:10.634Z';
+  await page.route('**/data/weekly/index.json', (route) => route.fulfill({ json: {
+    schemaVersion: 1, batches: [end], status: 'status.json',
+  } }));
+  await page.route('**/data/weekly/status.json', (route) => route.fulfill({ json: {
+    schemaVersion: 1, recordedAt: capturedAt, runId: '274',
+    rechecks: [{ end, attemptedAt: capturedAt, result: 'partial', snapshotAt: capturedAt }],
+    ai: [{ selection: { id: 'semanal-' + 'a'.repeat(64), publishedOn: '2026-11-26', modifyingId: 'BOE-A-2026-1234',
+      baseId: 'BOE-A-1995-25444', block: 'a6', expectedBeforeSha256: 'a'.repeat(64), expectedAfterSha256: 'b'.repeat(64) },
+    status: 'pending-editorial-review', attemptedAt: capturedAt, review: { dimensions: ['deadline'], literalCitations: 2, ambiguities: 1 } }],
+  } }));
+  await page.route('**/data/weekly/rechecks/2026-12-02.json', async (route) => {
+    const url = route.request().url().replace('/rechecks/', '/');
+    const original = await route.fetch({ url });
+    await route.fulfill({ json: { ...await original.json(), capturedAt } });
+  });
+  await page.goto('./#/novedades');
+  const operations = page.getByRole('region', { name: 'Seguimiento de la actualización' });
+  await expect(operations.getByText(/Quedan consultas pendientes/)).toBeVisible();
+  await expect(operations.getByText(/1 borrador pendiente de revisión editorial/)).toBeVisible();
+  await expect(operations.getByRole('link', { name: 'Ver evidencia del reintento' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ver registro y fuentes de la actualización' })).toBeVisible();
+});

@@ -6,7 +6,8 @@ import type { Dataset } from '../../shared/model/dataset.ts';
 import { parseManifest, parseRelease } from '../../shared/validation/catalog.ts';
 import { indexById, parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
 import { object } from '../../shared/validation/fields.ts';
-import { firstWeeklyDay, nextDay, parseWeeklyBatch, parseWeeklyIndex, weeklyIndexPath, weeklyPath } from '../../shared/model/weekly.ts';
+import { firstWeeklyDay, nextDay, parseWeeklyBatch, parseWeeklyIndex, parseWeeklyStatus,
+  weeklyIndexPath, weeklyPath, weeklyRecheckPath, weeklyStatusPath } from '../../shared/model/weekly.ts';
 import { parseRadar, radarPath } from '../../shared/model/radar.ts';
 
 const projectData = new URL('../../public/data/', import.meta.url);
@@ -114,6 +115,9 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
   }
   if (files.includes(weeklyIndexPath)) {
     const index = parseWeeklyIndex(await read(weeklyIndexPath), 'índice semanal');
+    const status = index.status && parseWeeklyStatus(await read(weeklyStatusPath), index.batches);
+    const snapshots = new Map(status ? status.rechecks.map(({ end, snapshotAt }) => [end, snapshotAt]) : []);
+    if (status) expected.add(weeklyStatusPath);
     expected.add(weeklyIndexPath);
     let start = firstWeeklyDay;
     for (const end of index.batches) {
@@ -121,6 +125,12 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
       if (expected.has(path)) throw new Error('Lote semanal duplicado.');
       parseWeeklyBatch(await read(path), end, start);
       expected.add(path);
+      const snapshot = snapshots.get(end);
+      if (snapshot) {
+        const recheck = weeklyRecheckPath(end);
+        if (parseWeeklyBatch(await read(recheck), end, start).capturedAt !== snapshot) throw new Error('Marca temporal de recuperación incoherente.');
+        expected.add(recheck);
+      }
       start = nextDay(end);
     }
   }

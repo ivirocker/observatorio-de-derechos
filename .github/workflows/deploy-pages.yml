@@ -22,9 +22,9 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Actualizar fuentes, publicar main o recuperar un commit
+        description: Actualizar, ensayar sin publicar, desplegar main o recuperar un commit
         type: choice
-        options: [update, deploy, rollback]
+        options: [update, preview, deploy, rollback]
         default: update
       revision:
         description: SHA completo de una versión anterior para rollback
@@ -40,13 +40,15 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main' && vars.OBSERVATORIO_PAGES_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && (inputs.operation == 'preview' || (!github.event.repository.private && vars.OBSERVATORIO_PAGES_ENABLED == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     permissions:
-      contents: write
+      contents: read
     outputs:
       revision: ${{ steps.commit.outputs.revision }}
+      base: ${{ steps.commit.outputs.base }}
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,9 +70,12 @@ jobs:
       - run: npm ci
       - name: Consultar fuentes oficiales
         id: weekly
-        if: github.event_name == 'schedule' || inputs.operation == 'update'
+        if: github.event_name == 'schedule' || inputs.operation == 'update' || inputs.operation == 'preview'
         run: |
-          npm --silent run update:weekly > "$RUNNER_TEMP/weekly.json"
+          if ! npm --silent run update:weekly > "$RUNNER_TEMP/weekly.json"; then
+            echo 'La adquisición se interrumpió. Se conserva el corte publicado y el próximo intento reanudará el intervalo.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           cat "$RUNNER_TEMP/weekly.json"
           {
             echo '### Actualización de fuentes'
@@ -84,7 +89,7 @@ jobs:
       - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         id: ai-reservation
         continue-on-error: true
-        if: steps.weekly.outputs.ai_candidate == 'true' && vars.OBSERVATORIO_AI_ENABLED == 'true'
+        if: inputs.operation != 'preview' && steps.weekly.outputs.ai_candidate == 'true' && vars.OBSERVATORIO_AI_ENABLED == 'true'
         with:
           path: local/weekly/ai-reservation.txt
           key: observatorio-ai-reservation-${{ steps.weekly.outputs.utc_day }}
@@ -109,10 +114,14 @@ jobs:
           if [[ "$RESERVATION_DAY" != "$(date -u +%F)" || $(date -u +%H) == 23 ]]; then
             echo 'Workers AI pendiente de la siguiente ventana diaria.' >> "$GITHUB_STEP_SUMMARY"
           elif npm --silent run ai -- batch --boe local/weekly/ai-selection.json --live > "$RUNNER_TEMP/ai.json"; then
+            npm --silent run update:weekly -- --record-ai "$RUNNER_TEMP/ai.json"
             node -e 'const fs = require("node:fs"); const data = JSON.parse(fs.readFileSync(process.argv[1])); console.log("Workers AI (borradores): " + data.results.map(row => row.status).join(", "));' "$RUNNER_TEMP/ai.json" >> "$GITHUB_STEP_SUMMARY"
           else
             echo '::warning::Workers AI pendiente. Se conserva el corte jurídico.'
           fi
+      - name: Registrar IA aplazada
+        if: steps.weekly.outputs.ai_candidate == 'true' && steps.ai-lock.outcome != 'success'
+        run: echo 'IA aplazada por configuración o reserva diaria. Las comparaciones siguen en cola.' >> "$GITHUB_STEP_SUMMARY"
       - name: Verificar memoria
         run: python3 .github/workflows/check_memory.py
       - name: Ejecutar pruebas unitarias y de integración
@@ -128,11 +137,14 @@ jobs:
         env:
           OPERATION: ${{ inputs.operation }}
         run: |
-          if [[ "$OPERATION" != rollback ]]; then
+          base=$(git rev-parse HEAD)
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          if [[ "$OPERATION" != rollback && "$OPERATION" != preview ]]; then
             git add -- public/data/weekly
             if ! git diff --cached --quiet; then
               git diff --cached --check
               git -c user.name='Observatorio de Derechos' -c user.email=observatorio@project.invalid commit -m 'Actualiza el registro de fuentes oficiales'
+              git bundle create "$RUNNER_TEMP/observatorio-weekly.bundle" HEAD "^$base"
               echo 'changed=true' >> "$GITHUB_OUTPUT"
             fi
           fi
@@ -141,20 +153,64 @@ jobs:
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
           echo "Revisión compilada: $revision" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        if: inputs.operation != 'preview'
         with:
           path: dist
           retention-days: 1
-      - name: Guardar el commit de adquisición
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.commit.outputs.changed == 'true'
+        with:
+          name: observatorio-weekly-commit
+          path: ${{ runner.temp }}/observatorio-weekly.bundle
+          if-no-files-found: error
+          retention-days: 1
+
+  persist:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.prepare.outputs.base }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: observatorio-weekly-commit
+          path: ${{ runner.temp }}/observatorio-transfer
+      - name: Validar el archivo de transferencia
+        env:
+          BASE: ${{ needs.prepare.outputs.base }}
+          REVISION: ${{ needs.prepare.outputs.revision }}
+        run: |
+          [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$BASE" ]]
+          bundle="$RUNNER_TEMP/observatorio-transfer/observatorio-weekly.bundle"
+          git bundle verify "$bundle"
+          git fetch --no-tags "$bundle" HEAD
+          [[ "$(git rev-parse FETCH_HEAD)" == "$REVISION" ]]
+          [[ "$(git log -1 --format=%P "$REVISION")" == "$BASE" ]]
+          git diff-tree --no-commit-id --name-status --no-renames -r "$BASE" "$REVISION" | awk '
+            !/^[AM]\tpublic\/data\/weekly\/[0-9a-z.\/-]+\.json$/ { exit 1 }
+            END { if (NR == 0) exit 1 }'
+      - name: Guardar solo el commit semanal validado
         env:
           WRITE_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.prepare.outputs.revision }}
         run: |
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$WRITE_TOKEN" | base64 -w0)"
-          git push origin HEAD:refs/heads/main
+          git push origin "$REVISION:refs/heads/main"
+          echo "Guardada revisión semanal $REVISION" >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
-    needs: prepare
+    needs: [prepare, persist]
+    if: >-
+      !cancelled() && inputs.operation != 'preview' && needs.prepare.result == 'success' &&
+      (needs.persist.result == 'success' || needs.persist.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

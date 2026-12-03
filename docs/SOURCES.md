@@ -20,6 +20,7 @@
 | SRC-045 | [Encargo de identidad visual y experiencia](../prompts/016-identidad-visual-y-experiencia.md) | 2026-12-03 | Sistema de diseño, diez vistas, accesibilidad y comprobación con Playwright. |
 | SRC-047 | [Encargo de funcionalidades avanzadas](../prompts/017-funcionalidades-avanzadas.md) | 2026-12-03 | Búsqueda, radar, historial, seguimiento, avisos y asistente determinista. |
 | SRC-050 | [Encargo de auditoría de neutralidad](../prompts/018-auditoria-neutralidad.md) | 2026-12-03 | Verificación de hechos, cobertura, actuación parlamentaria y criterios públicos. |
+| SRC-052 | [Encargo de actualización semanal autónoma](../prompts/019-actualizacion-semanal-autonoma.md) y [reanudación](../prompts/020-reanudacion-actualizacion-semanal.md) | 2026-12-03 | Reanudación, cuota de IA, validación, frescura, operación y ensayo alojado. |
 
 ## Fuentes jurídicas primarias
 

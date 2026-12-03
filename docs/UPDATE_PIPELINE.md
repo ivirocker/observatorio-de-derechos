@@ -2,15 +2,22 @@
 
 ## Entradas y ejecución
 
-El [workflow](../.github/workflows/deploy-pages.yml) define una actualización semanal y un disparo manual en la rama `main`. Consulta el [manual de operación](OPERATIONS.md) para el horario, la activación y la recuperación. El proveedor puede retrasar una ejecución. El control operativo se basa en el último intervalo publicado y en el último intento que registra Actions.
+El [workflow](../.github/workflows/deploy-pages.yml) define una actualización semanal y un disparo manual en la rama `main`. El [manual de operación](OPERATIONS.md) detalla el horario y las modalidades `update`, `preview`, `deploy` y `rollback`. La operación habitual se ejecuta en runners estándar de GitHub. El control operativo se basa en el último intervalo publicado y en el último intento que registra Actions.
 
 | Paso | Operación y evidencia |
 | --- | --- |
-| 1 · Adquirir | Consultar el sumario diario y las versiones de la AEBOE, y contrastar el radar y las votaciones con los registros oficiales de las cámaras. Usar ventanas y marcas por fuente, reintentos limitados y solapamiento para correcciones tardías. Registrar intervalos, respuestas y sus límites. Una descarga fallida marca un hueco. |
+| 1 · Adquirir | Consultar sumarios diarios de la AEBOE desde el día siguiente al último lote, hasta ayer en Madrid, con tope de 14 días. Cotejar una muestra de votaciones y expedientes del Congreso y del Senado. Reintentar un intervalo previo pendiente como máximo en cada ejecución y una vez por intervalo y día UTC. |
 | 2 · Detectar | Normalizar identificadores, contrastar huellas y versiones, separar cambios de formato y de contenido y deduplicar antes del análisis. Enlazar la versión anterior y la modificadora por artículo o iniciativa. La recuperación histórica y la lectura semanal comparten este procesamiento. |
-| 3 · Extraer y analizar | Extraer hechos y diferencias reproducibles primero. Si hay tarea de análisis para IA y cuota gratuita confirmada, enviar solo el extracto oficial necesario a Workers AI. La salida estructurada propone hechos, interpretación y evidencias candidatas. Conserva la versión del modelo y de las reglas usadas. Trata texto remoto y salida de IA como datos no confiables. |
+| 3 · Extraer y analizar | Seleccionar un máximo de seis originales y ocho comparaciones por intervalo. El lote de IA tiene hasta ocho tareas y deduplica por norma, bloque y huellas de ambas redacciones. Verifica las dos huellas antes de enviar el material a Workers AI. La autenticación y la inferencia se ejecutan en el paso de IA, cuando el plan gratuito y la reserva se han comprobado. |
 | 4 · Validar | Ejecutar las puertas de abajo. Separar candidatos ambiguos y registrar qué evidencia o revisión falta. Generar los JSON y el historial mediante lógica determinista. |
-| 5 · Publicar | Construir y desplegar el artefacto del mismo corte validado por el flujo autorizado, con un vínculo entre versión de datos, commit y ejecución. El sitio anterior sigue disponible hasta que el despliegue nuevo sea correcto. La publicación automatizada se activa tras autorización. |
+| 5 · Publicar | Compilar y probar con permiso de lectura. Si hay cambios, transferir únicamente el commit de los JSON semanales a un trabajo con permiso de escritura. Comprobar el padre, el SHA y los archivos permitidos. Hacer push de avance rápido. Desplegar el artefacto probado en el mismo workflow y cotejar el SHA publicado por HTTPS. |
+
+## Archivos y alcance público
+
+- `public/data/weekly/index.json` ordena las primeras adquisiciones y referencia el estado operativo. Cada `weekly/AAAA-MM-DD.json` conserva el intervalo original, los candidatos, comparaciones y evidencias. Una edición fallida impide mover el índice. Un calendario oficial acredita los días sin edición.
+- `weekly/status.json` reúne resultados de reintento, referencias de comparaciones de IA y su estado. `weekly/rechecks/AAAA-MM-DD.json` conserva la última recuperación válida de un intervalo y el historial de Git conserva los intentos guardados. Si una nueva respuesta es menos completa, se conserva la evidencia anterior de esa fuente y se registra el intento parcial. Las consultas pendientes y los resultados de IA se mantienen diferenciados de las fichas del catálogo.
+- Las novedades muestran la fecha del último lote continuo válido del BOE y avisan si han pasado más de diez días desde el último día cubierto. También muestran la situación de las muestras parlamentarias y de los reintentos. La fecha del corte jurídico se consulta por separado. La cobertura de las cámaras y las comparaciones de originales es muestral.
+- `public/data/manifest.json` y `public/data/releases/` siguen siendo el corte jurídico editorial. La ejecución semanal publica automáticamente hechos de adquisición y evidencia de comparación. La incorporación de una nueva ficha exige cotejar su alcance, interpretación y fuentes conforme a las puertas siguientes.
 
 ## Puertas de publicación
 
@@ -21,9 +28,9 @@ El [workflow](../.github/workflows/deploy-pages.yml) define una actualización s
 
 ## Fallos, costes y permisos
 
-- Si falla la IA necesaria o se agota su cuota, conserva el último corte publicado y registra candidatos y causas pendientes para reintento. Los fallos de fuente o de integridad que impidan validar un lote aplican la misma conservación. Un candidato ambiguo individual se aparta y no impide publicar otros hechos comprobados cuando el resto del lote es válido y su cobertura se declara.
+- Los fallos de IA conservan la selección en cola según su causa. Los estados recuperables reintentan en un día UTC posterior. Un borrador validado queda en revisión editorial y el material insuficiente requiere comprobación humana. El corte jurídico se conserva en todos estos casos. Los fallos de una muestra conservan las fuentes disponibles. Un fallo del sumario diario, la validación o el commit aborta la publicación.
 - Registra por fuente las marcas de adquisición y el corte publicado. Avanza la primera solo cuando el trabajo pendiente se pueda recuperar y avanza el segundo tras un despliegue correcto. Si el despliegue falla después de guardar una revisión validada, reintenta esa revisión sin rehacer análisis ni publicar un corte distinto. Evita ejecuciones simultáneas sobre el mismo corte.
-- Registra hora, ID de ejecución, huellas, avance, recuentos, fallos y pendientes sin documentos brutos ni datos restringidos. La web muestra el último corte correcto y señala si la revisión semanal se retrasa. Consulta las cuotas vigentes y el presupuesto antes de activar la IA y corta las llamadas antes de un cargo. La web y la recuperación operativa no requieren Codex ni ChatGPT Plus.
+- Actions conserva el resumen y el error en su registro de ejecución. Los JSON publican hora, ID de ejecución, huellas, avance, recuentos y pendientes estructurados. Los extractos, credenciales y textos generados quedan fuera de Git y del artefacto estático. El runner conserva los borradores completos solo durante la ejecución. El registro permite recuperar la selección exacta para una revisión autorizada. Véase [Workers AI](WORKERS_AI.md#ejecución-semanal-alojada).
 - La rama, la cuenta y sus permisos se autorizan antes de cualquier conexión. Usa los [mecanismos de credenciales del proyecto](PROJECT_RULES.md). Separa adquisición y validación de los permisos de escritura y despliegue. Los secretos se exponen solo a las tareas autorizadas que los necesiten. Para Pages, usa un despliegue explícito desde el mismo flujo o una coordinación verificada. Un commit enviado por el token del workflow no dispara por sí mismo la compilación de Pages.
 
 Las referencias sobre sumarios, costes, programación y despliegue están en [fuentes](SOURCES.md).

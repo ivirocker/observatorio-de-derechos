@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { selectBoeVersions } from '../legislation/boe-versions.ts';
 import type { createBoeConnector } from '../sources/boe.ts';
 import { date, identifier, list, text } from '../../shared/validation/fields.ts';
@@ -21,7 +22,13 @@ function provisionId(value: unknown, path: string) {
 
 const boeSelection = objectOf({
   id: identifier, publishedOn: date, modifyingId: documentId, baseId: documentId, block: provisionId, collectiveIds: optional(ids),
+  expectedBeforeSha256: optional(digest), expectedAfterSha256: optional(digest),
 });
+
+function digest(value: unknown, path: string) {
+  const hash = text(value, path);
+  return /^[a-f0-9]{64}$/.test(hash) ? hash : invalid(path, 'huella SHA-256 inválida.');
+}
 
 export function readBoeSelections(value: unknown, today: string) {
   const items = list(value, 'selección BOE');
@@ -29,6 +36,9 @@ export function readBoeSelections(value: unknown, today: string) {
   const records = items.map((item, index) => boeSelection(item, 'selección BOE[' + index + ']'));
   distinct(records, ({ id }) => id, 'selección BOE');
   if (records.some(({ publishedOn }) => publishedOn > today)) throw new Error('El lote no admite publicaciones futuras.');
+  if (records.some((item) => Boolean(item.expectedBeforeSha256) !== Boolean(item.expectedAfterSha256))) {
+    throw new Error('La selección requiere las huellas de ambas redacciones.');
+  }
   return records;
 }
 
@@ -62,6 +72,9 @@ export async function officialBoeTask(
   const versions = selectBoeVersions(block.versions, selection.modifyingId, selection.publishedOn);
   if (!versions || !versions.after.text.trim()) return null;
   const { before, after } = versions;
+  const hash = (text: string) => createHash('sha256').update(text).digest('hex');
+  if (selection.expectedBeforeSha256 && (!before || hash(before.text) !== selection.expectedBeforeSha256 ||
+      hash(after.text) !== selection.expectedAfterSha256)) throw new Error('Las redacciones del BOE cambiaron desde la adquisición.');
   const parts = [{ id: 'antes', side: 'before' as const, version: before }, { id: 'despues', side: 'after' as const, version: after }]
     .flatMap(({ version, ...part }) => version?.text.trim() ? [{ ...part, version }] : []);
   return {

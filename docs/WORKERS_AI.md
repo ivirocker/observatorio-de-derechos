@@ -47,4 +47,16 @@ La interfaz [AnalysisProvider](../automation/ai/provider.ts) concentra la compro
 
 ## Ejecución semanal alojada
 
-El [workflow](../.github/workflows/deploy-pages.yml) activa IA únicamente con `OBSERVATORIO_AI_ENABLED=true` y con bloques concretos de una comparación oficial. Reserva una ejecución por día UTC en la caché de Actions antes de inferir y evita la última hora UTC para conservar un único día de cuota por ejecución. Se serializa con la publicación y exige Workers Free en la llamada autenticada. La caché de Actions contiene una marca de ejecución sin contenido editorial. Los borradores del runner son efímeros y el resumen retiene solo sus estados. Para recuperar un borrador para revisión, reproduce su selección a partir de las referencias de la actualización desde un entorno autorizado y conserva el resultado en el almacenamiento editorial previsto. El catálogo descartará las propuestas hasta disponer de cita, validación independiente y revisión. Una avería de IA permite que siga la publicación estática de los hechos de adquisición comprobados.
+El [workflow](../.github/workflows/deploy-pages.yml) activa IA únicamente con `OBSERVATORIO_AI_ENABLED=true` y con bloques concretos de una comparación oficial. Reserva una ejecución por día UTC en la caché de Actions antes de inferir y evita la última hora UTC para conservar un único día de cuota por ejecución. Se serializa con la publicación y exige Workers Free en la llamada autenticada. La marca de reserva carece de contenido editorial y el tope gratuito del proveedor sigue siendo obligatorio.
+
+La cola se identifica con las huellas de ambas redacciones y conserva los estados entre inicios de runner. Un fallo recuperable vuelve a la cola a partir del día UTC siguiente. Al terminar el runner se descarta la prosa generada. El registro conserva referencias, huellas, estado y metadatos estructurados de revisión, como dimensiones y número de citas o dudas. Esto permite recuperar el material exacto sin tratar la propuesta como evidencia jurídica. La adquisición válida puede continuar durante un fallo de IA.
+
+Para recuperar el material de una tarea, copia su identificador de `weekly/status.json` y ejecuta en PowerShell desde un entorno autorizado.
+
+```powershell
+New-Item -ItemType Directory -Force local | Out-Null
+npm.cmd --silent run update:weekly -- --inspect-ai ID_DE_TAREA | Set-Content -Encoding utf8 local/seleccion-boe.json
+npm.cmd run ai -- batch --boe local/seleccion-boe.json
+```
+
+El segundo comando prepara el material y comprueba las huellas. Generar otro borrador con `--live` requiere autorización y una reserva disponible en el mismo presupuesto de la cuenta. Las [puertas de publicación](UPDATE_PIPELINE.md#puertas-de-publicación) siguen aplicándose a toda ficha.

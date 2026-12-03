@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFile, rm } from 'node:fs/promises';
-import { firstWeeklyDay, nextDay, parseWeeklyBatch, parseWeeklyIndex, weeklyIndexPath, weeklyPath } from '../../shared/model/weekly.ts';
+import { firstWeeklyDay, nextDay, parseWeeklyBatch, parseWeeklyIndex, parseWeeklyStatus,
+  weeklyIndexPath, weeklyPath, weeklyRecheckPath, weeklyStatusPath } from '../../shared/model/weekly.ts';
 import type { WeeklyBatch } from '../../shared/model/weekly.ts';
 import { fetchBoeCalendar } from '../history/calendar.ts';
 import type { BoeCalendar } from '../history/calendar.ts';
@@ -13,6 +14,7 @@ import { selectBoeVersions } from '../legislation/boe-versions.ts';
 import { createBoeConnector } from '../sources/boe.ts';
 import { createSourceClient, SourceError, type SourceClient } from '../sources/http.ts';
 import { collectCongress, collectSenate } from './parliament.ts';
+import { openWeeklyState, prepareAiSelection, writeWeeklyJson } from './state.ts';
 
 const publicData = new URL('../../public/data/', import.meta.url);
 const workspace = new URL('../../local/weekly/', import.meta.url);
@@ -66,6 +68,7 @@ export async function collectBoe(client: SourceClient, from: string, to: string)
     .slice(0, 6);
   const sampled: WeeklyBatch['sampled'] = [];
   const comparisons: WeeklyBatch['comparisons'] = [];
+  const pendingBoe: NonNullable<WeeklyBatch['pendingBoe']> = [];
   async function compare(entry: Ranked, original: Awaited<ReturnType<Boe['original']>>) {
     const references = (await boe.analysis(entry.id)).data.previous.filter(({ id, relation }) =>
       /^BOE-A-\d{4}-\d+$/.test(id) && relation?.label !== 'CITA');
@@ -74,14 +77,16 @@ export async function collectBoe(client: SourceClient, from: string, to: string)
     for (const reference of references) {
       if (!selected.has(reference.id)) selected.set(reference.id, reference);
     }
+    let unresolved = false;
     for (const { id: previousLaw, description } of [...selected.values()].slice(0, 2)) {
       try {
+        const previousCount = comparisons.length;
         const locator = /\b(?:art\.|artículo)\s+(\d+(?:bis|ter|quater)?)\b/i.exec(description ?? '')?.[1];
         const content = locator ? await boe.block(previousLaw, 'a' + locator.toLowerCase())
           .then(({ data, source }) => ({ blocks: [data.block], source })) :
           await boe.text(previousLaw).then(({ data, source }) => ({ blocks: data.blocks, source }));
         for (const block of content.blocks) {
-          if (comparisons.length >= 8) return;
+          if (comparisons.length >= 8) return false;
           if (!/^a\d+[\w.-]{0,40}$|^(?:da|dt|df|dd)\w{1,40}$/.test(block.id)) continue;
           const pair = selectBoeVersions(block.versions, entry.id, entry.day);
           if (!pair?.before?.text.trim() || !pair.after.text.trim() || pair.before.text === pair.after.text) continue;
@@ -89,47 +94,112 @@ export async function collectBoe(client: SourceClient, from: string, to: string)
             previousVersion: pair.before.modifyingId, beforeSha256: hash(pair.before.text), afterSha256: hash(pair.after.text),
             original: original.source, source: content.source });
         }
+        if (previousCount === comparisons.length) unresolved = true;
       } catch (error) {
+        unresolved = true;
         console.warn('Consolidado pendiente ' + previousLaw + ' (' + compactError(error) + ').');
       }
     }
+    return !unresolved && selected.size > 0;
   }
   for (const entry of top) {
+    let reason: 'original' | 'versions' = 'original';
     try {
       const original = await boe.original(entry.day, entry.id);
       sampled.push({ id: entry.id, day: entry.day, source: original.source });
-      if (entry.amendmentSignal && comparisons.length < 8) await compare(entry, original);
+      if (!entry.amendmentSignal) continue;
+      reason = 'versions';
+      if (comparisons.length < 8 && await compare(entry, original)) continue;
     } catch (error) {
       console.warn('Revisión de la muestra pendiente ' + entry.id + ' (' + compactError(error) + ').');
     }
+    pendingBoe.push({ id: entry.id, reason });
   }
-  return { days: daily, sampled, comparisons };
+  return { days: daily, sampled, comparisons, pendingBoe };
 }
 
-export async function acquireWeekly(today = madridDay(), dataRoot = publicData) {
-  await rm(new URL('ai-selection.json', workspace), { force: true });
-  const indexUrl = new URL(weeklyIndexPath, dataRoot);
-  const index = parseWeeklyIndex(JSON.parse(await readFile(indexUrl, 'utf8')), 'índice semanal');
-  const window = nextWindow(index.batches, today);
-  if (!window) return null;
-  const { from, to } = window;
+async function collectWindow(from: string, to: string) {
   const [boe, congress, senate] = await Promise.all([
     collectBoe(createSourceClient({ maxRequests: 60, attempts: 2 }), from, to),
     collectCongress(createSourceClient({ maxRequests: 14, attempts: 2 }), from, to),
     collectSenate(createSourceClient({ maxRequests: 12, attempts: 2 })),
   ]);
-  const batch = parseWeeklyBatch({ schemaVersion: 1, from, to, ...boe, congress, senate }, to, from);
-  const directory = dirname(fileURLToPath(indexUrl));
-  await writeJson(directory, to + '.json', batch, 2);
-  await writeJson(directory, 'index.json', { ...index, batches: [...index.batches, to] }, 2);
-  if (batch.comparisons.length) {
-    const entries = batch.comparisons.map((item, index) => ({
-      id: 'semanal-' + item.id.toLowerCase() + '-' + String(index + 1), publishedOn: item.day,
-      modifyingId: item.id, baseId: item.previousLaw, block: item.block,
-    }));
-    await writeJson(fileURLToPath(workspace), 'ai-selection.json', entries, 2);
+  return { ...boe, congress, senate };
+}
+
+const pending = (batch: WeeklyBatch) => batch.congress.status === 'pending' || batch.senate.status === 'pending' || Boolean(batch.pendingBoe?.length);
+
+function recoverEvidence(previous: WeeklyBatch, observed: WeeklyBatch): WeeklyBatch {
+  const includes = (old: readonly string[], current: readonly string[]) => {
+    const known = new Set(current);
+    return old.every((key) => known.has(key));
+  };
+  const candidates = (batch: WeeklyBatch) => batch.days.flatMap(({ candidates }) => candidates);
+  const originals = (batch: WeeklyBatch) => batch.sampled.map(({ id }) => id);
+  const pairs = (batch: WeeklyBatch) => batch.comparisons.map(({ id, previousLaw, block }) => [id, previousLaw, block].join('/'));
+  const editions = (batch: WeeklyBatch) => batch.days.filter(({ outcome }) => outcome === 'edition').map(({ day }) => day);
+  const boe = includes(editions(previous), editions(observed)) &&
+    includes(candidates(previous), candidates(observed)) && includes(originals(previous), originals(observed)) &&
+    includes(pairs(previous), pairs(observed)) ? observed : previous;
+  const congressSources = (batch: WeeklyBatch) => batch.congress.votes.map(({ source }) => source.url);
+  const senateSources = (batch: WeeklyBatch) => batch.senate.sources.map(({ url }) => url);
+  const congress = includes(congressSources(previous), congressSources(observed)) ? observed.congress : previous.congress;
+  const senate = includes(senateSources(previous), senateSources(observed)) ? observed.senate : previous.senate;
+  return parseWeeklyBatch({ ...observed, days: boe.days, sampled: boe.sampled, comparisons: boe.comparisons,
+    pendingBoe: boe.pendingBoe, congress, senate }, observed.to, observed.from);
+}
+
+export async function acquireWeekly(options: {
+  today?: string; dataRoot?: URL; workingRoot?: URL; now?: () => Date; collect?: typeof collectWindow; runId?: string;
+} = {}) {
+  const { dataRoot = publicData, workingRoot = workspace, now = () => new Date(), collect = collectWindow, runId = process.env.GITHUB_RUN_ID } = options;
+  const today = options.today ?? madridDay(now());
+  const selectionUrl = new URL('ai-selection.json', workingRoot);
+  await rm(selectionUrl, { force: true });
+  const index = parseWeeklyIndex(JSON.parse(await readFile(new URL(weeklyIndexPath, dataRoot), 'utf8')), 'índice semanal');
+  const { status, originals, batches } = await openWeeklyState(dataRoot, index, now());
+  const window = nextWindow(index.batches, today);
+  const attempted = new Map(status.rechecks.map((item) => [item.end, item]));
+  const utcDay = now().toISOString().slice(0, 10);
+  const retry = batches.filter((batch) => {
+    const attempt = attempted.get(batch.to);
+    return (pending(batch) || attempt?.result === 'partial' || attempt?.result === 'failed') &&
+      (attempt?.attemptedAt.slice(0, 10) ?? '') < utcDay;
+  })
+    .sort((a, b) => (attempted.get(a.to)?.attemptedAt ?? a.capturedAt ?? a.to).localeCompare(attempted.get(b.to)?.attemptedAt ?? b.capturedAt ?? b.to))[0];
+  const capture = async ({ from, to }: { from: string; to: string }) => {
+    const data = await collect(from, to);
+    return parseWeeklyBatch({ schemaVersion: 1, from, to, ...data, capturedAt: now().toISOString() }, to, from);
+  };
+  // A missing daily edition prevents advancing the continuous window. The runner reports the failed day.
+  const newest = window ? await capture(window) : null;
+  if (newest) index.batches.push(newest.to);
+  let rechecked: WeeklyBatch | null = null;
+  if (retry) {
+    let result: 'checked' | 'partial' | 'failed' = 'failed';
+    try {
+      const observed = await capture(retry);
+      rechecked = recoverEvidence(retry, observed);
+      result = pending(observed) || pending(rechecked) ? 'partial' : 'checked';
+    }
+    catch (error) { console.warn('Reintento del intervalo ' + retry.to + ' pendiente (' + compactError(error) + ').'); }
+    attempted.set(retry.to, { end: retry.to, attemptedAt: rechecked?.capturedAt ?? now().toISOString(),
+      result,
+      snapshotAt: rechecked?.capturedAt ?? attempted.get(retry.to)?.snapshotAt ?? null });
   }
-  return { path: weeklyPath(to), from, to, editions: batch.days.filter(({ outcome }) => outcome === 'edition').length,
-    candidates: batch.days.reduce((total, item) => total + item.candidates.length, 0), comparisons: batch.comparisons.length,
-    congress: batch.congress.status, senate: batch.senate.status };
+  const available = [...originals, ...batches, ...(newest ? [newest] : []), ...(rechecked ? [rechecked] : [])];
+  const selections = prepareAiSelection(available, status, now());
+  if (selections.length) await writeJson(dirname(fileURLToPath(selectionUrl)), 'ai-selection.json', selections, 2);
+  if (!newest && !retry) return null;
+
+  const updated = parseWeeklyStatus({ ...status, runId: runId ?? null, recordedAt: now().toISOString(), rechecks: [...attempted.values()] }, index.batches);
+  if (newest) await writeWeeklyJson(dataRoot, weeklyPath(newest.to), newest);
+  if (rechecked) await writeWeeklyJson(dataRoot, weeklyRecheckPath(rechecked.to), rechecked);
+  await writeWeeklyJson(dataRoot, weeklyStatusPath, updated);
+  if (newest || !index.status) await writeWeeklyJson(dataRoot, weeklyIndexPath, { ...index, status: 'status.json' });
+  return { acquisition: newest && { from: newest.from, to: newest.to, capturedAt: newest.capturedAt,
+    editions: newest.days.filter(({ outcome }) => outcome === 'edition').length,
+    candidates: newest.days.reduce((total, item) => total + item.candidates.length, 0), comparisons: newest.comparisons.length,
+    pendingBoe: newest.pendingBoe?.length, congress: newest.congress.status, senate: newest.senate.status },
+  recheck: retry ? attempted.get(retry.to) : null, aiCandidates: selections.length };
 }

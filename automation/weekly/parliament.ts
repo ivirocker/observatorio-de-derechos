@@ -27,7 +27,7 @@ export async function collectCongress(client: SourceClient, from: string, to: st
       const day = /\/(\d{8})\/Votacion/i.exec(url)?.[1] ?? '';
       return day >= from.replaceAll('-', '') && day <= to.replaceAll('-', '');
     });
-    if (period.length > 6) result.status = 'pending';
+    if (!period.length || period.length > 6) result.status = 'pending';
     const congress = createCongressConnector(client);
     for (const url of period.slice(0, 6)) {
       try {
@@ -54,7 +54,7 @@ export async function collectSenate(client: SourceClient): Promise<WeeklyBatch['
   const result: WeeklyBatch['senate'] = { status: 'pending', entries: 0, sources: [] };
   try {
     const senate = createSenateConnector(client);
-    const { data: { dossiers } } = await senate.catalog('15');
+    const { data: { dossiers } } = await senate.catalog();
     result.entries = dossiers.length;
     result.status = 'checked';
     // Sample the latest files by dossier number in each series. It does not imply a vote date or a complete window.
@@ -73,6 +73,7 @@ export async function collectSenate(client: SourceClient): Promise<WeeklyBatch['
         result.status = 'pending';
       }
     }
+    if (!result.sources.length) result.status = 'pending';
   } catch (error) {
     reportFailure('Catálogo del Senado', error);
     result.status = 'pending';

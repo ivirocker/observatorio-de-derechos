@@ -19,7 +19,7 @@ function sourceIndex(address: string) {
   const kind = url.searchParams.get('tipoEx');
   const number = url.searchParams.get('numEx');
   if (url.pathname !== '/web/ficopendataservlet' || url.searchParams.get('tipoFich') !== '12' ||
-    !/^\d{1,2}$/.test(legislature ?? '') || !/^\d{3}$/.test(kind ?? '') || !/^\d{6}$/.test(number ?? '')) {
+    !legislature || !/^\d{1,2}$/.test(legislature) || !/^\d{3}$/.test(kind ?? '') || !/^\d{6}$/.test(number ?? '')) {
     throw new SourceError('format', 'Copia el enlace XML de la iniciativa desde el catálogo de votaciones del Senado.');
   }
   return { url, legislature, dossier: kind + '/' + number };
@@ -27,24 +27,28 @@ function sourceIndex(address: string) {
 
 export function createSenateConnector(client: SourceClient = createSourceClient()) {
   return {
-    async catalog(legislature: string) {
-      if (!/^[1-9]\d?$/.test(legislature)) throw new SourceError('format', 'Indica la legislatura del catálogo del Senado.');
+    async catalog(legislature?: string) {
+      if (legislature && !/^[1-9]\d?$/.test(legislature)) throw new SourceError('format', 'Indica la legislatura del catálogo del Senado.');
       const page = new URL('https://www.senado.es/web/relacionesciudadanos/datosabiertos/catalogodatos/votaciones/index.html');
-      page.searchParams.set('legis', legislature);
+      if (legislature) page.searchParams.set('legis', legislature);
       const response = await client.get(page.href, { accept: 'text/html', maxBytes: 2_000_000 });
       return decoded(response, (bytes) => {
         const html = sourceText(bytes);
-        const dossiers = new Map<string, string>();
+        const byLegislature = new Map<string, Map<string, string>>();
         for (const match of html.matchAll(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) {
           const href = match[1] ?? match[2] ?? '';
           if (!href.includes('/web/ficopendataservlet')) continue;
           const link = senateUrl(href.replaceAll('&amp;', '&'), page);
-          if (link.searchParams.get('tipoFich') !== '12' || link.searchParams.get('legis') !== legislature) continue;
+          if (link.searchParams.get('tipoFich') !== '12' || (legislature && link.searchParams.get('legis') !== legislature)) continue;
           const entry = sourceIndex(link.href);
+          const dossiers = byLegislature.get(entry.legislature) ?? new Map<string, string>();
           dossiers.set(entry.dossier, link.href);
+          byLegislature.set(entry.legislature, dossiers);
         }
-        if (!dossiers.size) throw new SourceError('format', 'El catálogo no ofrece índices XML para esa legislatura.');
-        return { legislature, dossiers: [...dossiers].map(([dossier, url]) => ({ dossier, url })) };
+        const selected = legislature ?? [...byLegislature.keys()].sort((a, b) => Number(b) - Number(a))[0];
+        const dossiers = selected && byLegislature.get(selected);
+        if (!selected || !dossiers) throw new SourceError('format', 'El catálogo no ofrece índices XML para esa legislatura.');
+        return { legislature: selected, dossiers: [...dossiers].map(([dossier, url]) => ({ dossier, url })) };
       });
     },
     async votesForDossier(address: string) {

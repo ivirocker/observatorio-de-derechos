@@ -141,6 +141,10 @@ it('adquiere redacciones de un bloque oficial y mantiene el resultado pendiente 
   expect(material?.sources[0]).toMatchObject({ sha256: expect.stringMatching(/^[a-f0-9]{64}$/),
     url: 'https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1995-25444/texto/bloque/a156' });
   expect(await officialBoeTask(release, boe, { ...selection, publishedOn: '2020-12-18' })).toBeNull();
+  expect(() => readBoeSelections([{ ...selection, expectedBeforeSha256: 'a'.repeat(64) }], '2026-12-02')).toThrow('ambas redacciones');
+  await expect(officialBoeTask(release, boe, {
+    ...selection, expectedBeforeSha256: 'a'.repeat(64), expectedAfterSha256: 'b'.repeat(64),
+  })).rejects.toThrow('cambiaron desde la adquisición');
   if (!material) throw new Error('No se recuperó la comparación.');
   expect(validateEditorialDraft(material, { facts: [], summary: null, explanation: null, comparisons: [], ambiguities: [],
     classification: 'pending' }).classification).toBe('pending');

@@ -203,3 +203,15 @@
 **Justificación.** La separación permite comprobar qué se conoce de la disposición, qué se ha evaluado y qué acto corresponde a cada institución o grupo. El historial conserva las correcciones y las vincula a su respaldo.
 
 **Consecuencia.** Los cortes anteriores siguen siendo legibles. Las comparaciones y desgloses incompletos muestran su alcance. La [auditoría](NEUTRALITY_AUDIT.md) recoge los casos cotejados y los límites de la muestra.
+
+## ADR-018 · Reanudación semanal y escritura aislada
+
+**Aceptada el 2026-12-03.**
+
+**Contexto.** Un runner nuevo debe recuperar el trabajo pendiente. La fecha de consulta del BOE y la de revisión jurídica describen hitos distintos. Las descargas externas y la inferencia requieren permisos distintos del guardado y del despliegue.
+
+**Decisión.** Conservar los intervalos iniciales y registrar los reintentos y los estados de IA en archivos separados. Identificar las tareas de IA por las huellas de ambas redacciones y conservar solo sus referencias, estados y metadatos estructurados. Transferir el commit de datos validado al trabajo con permiso de escritura. Exigir avance rápido y verificar el SHA tras desplegar.
+
+**Justificación.** La separación permite continuar tras fallos sin perder la última evidencia válida. El trabajo que consulta fuentes y compila opera con permiso de lectura. El trabajo que escribe valida el commit transferido y limita los cambios al registro semanal. Las conclusiones jurídicas conservan su propio proceso de publicación.
+
+**Consecuencia.** `preview` permite ensayar en un repositorio privado con presupuesto autorizado. El sitio muestra frescura y pendientes. El [procedimiento](UPDATE_PIPELINE.md) y el [manual](OPERATIONS.md) detallan la activación y la recuperación.

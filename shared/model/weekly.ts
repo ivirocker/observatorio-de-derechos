@@ -1,12 +1,15 @@
 import { count, date, text } from '../validation/fields.ts';
-import { arrayOf, distinct, invalid, objectOf, oneOf } from '../validation/schema.ts';
+import { arrayOf, distinct, invalid, nullable, objectOf, oneOf, optional } from '../validation/schema.ts';
+import { dimensions } from './comparison.ts';
 
 const boeApi = 'https://www.boe.es/datosabiertos/api/';
 export const congressVotesPage = 'https://www.congreso.es/es/web/guest/opendata/votaciones';
 export const senateVotesPage = 'https://www.senado.es/web/relacionesciudadanos/datosabiertos/catalogodatos/votaciones/index.html';
 export const firstWeeklyDay = '2026-11-26';
 export const weeklyIndexPath = 'weekly/index.json';
+export const weeklyStatusPath = 'weekly/status.json';
 export const weeklyPath = (day: string) => 'weekly/' + date(day, 'fin del lote') + '.json';
+export const weeklyRecheckPath = (day: string) => 'weekly/rechecks/' + date(day, 'fin del lote') + '.json';
 
 function matching(pattern: RegExp) {
   return (value: unknown, path: string) => {
@@ -21,7 +24,12 @@ function version(value: unknown, path: string): 1 {
 
 const boeId = matching(/^BOE-A-\d{4}-\d+$/);
 const digest = matching(/^[0-9a-f]{64}$/);
-const timestamp = matching(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/);
+function timestamp(value: unknown, path: string) {
+  const parsed = text(value, path);
+  const instant = new Date(parsed);
+  if (!Number.isFinite(instant.getTime()) || instant.toISOString() !== parsed) invalid(path, 'instante UTC inválido.');
+  return parsed;
+}
 const sourceMediaType = oneOf('application/json', 'text/html', 'application/xml', 'text/xml');
 const source = objectOf({ url: text, sha256: digest, consultedAt: timestamp,
   mediaType: (value: unknown, path: string): string => sourceMediaType(value, path),
@@ -44,14 +52,51 @@ const congressReview = objectOf({
 const senateReview = objectOf({
   status: oneOf('checked', 'pending'), entries: count, sources: arrayOf(source),
 });
+const pendingBoe = objectOf({ id: boeId, reason: oneOf('original', 'versions') });
 
-export const parseWeeklyIndex = objectOf({ schemaVersion: version, batches: arrayOf(date) });
+export const parseWeeklyIndex = objectOf({ schemaVersion: version, batches: arrayOf(date), status: optional(oneOf('status.json')) });
 export type WeeklyIndex = ReturnType<typeof parseWeeklyIndex>;
 const parse = objectOf({
   schemaVersion: version, from: date, to: date, days: arrayOf(dayEntry),
   sampled: arrayOf(reference), comparisons: arrayOf(comparison), congress: congressReview, senate: senateReview,
+  capturedAt: optional(timestamp), pendingBoe: optional(arrayOf(pendingBoe)),
 });
-export type WeeklyBatch = ReturnType<typeof parse>;
+export type WeeklyBatch = Omit<ReturnType<typeof parse>, 'capturedAt' | 'pendingBoe'> & {
+  capturedAt?: ReturnType<typeof timestamp>;
+  pendingBoe?: ReturnType<typeof pendingBoe>[];
+};
+
+export const aiStatuses = ['pending-editorial-review', 'pending-material', 'pending-source', 'pending-configuration',
+  'pending-quota', 'pending-provider', 'pending-validation', 'pending-lock'] as const;
+export const parseWeeklyAiReview = objectOf({ dimensions: arrayOf(oneOf(...dimensions)),
+  literalCitations: count, ambiguities: count });
+const aiSelection = objectOf({ id: matching(/^semanal-[0-9a-f]{64}$/), publishedOn: date, modifyingId: boeId,
+  baseId: boeId, block: matching(/^[\w.-]{1,60}$/), expectedBeforeSha256: digest, expectedAfterSha256: digest });
+const parseStatus = objectOf({
+  schemaVersion: version,
+  recordedAt: timestamp,
+  runId: nullable(matching(/^\d{1,20}$/)),
+  rechecks: arrayOf(objectOf({ end: date, attemptedAt: timestamp, result: oneOf('partial', 'checked', 'failed'), snapshotAt: nullable(timestamp) })),
+  ai: arrayOf(objectOf({ selection: aiSelection, status: oneOf(...aiStatuses), attemptedAt: timestamp, review: optional(parseWeeklyAiReview) })),
+});
+export type WeeklyStatus = ReturnType<typeof parseStatus>;
+
+export function parseWeeklyStatus(value: unknown, batches: readonly string[]): WeeklyStatus {
+  const status = parseStatus(value, 'estado semanal');
+  distinct(status.rechecks, ({ end }) => end, 'reintentos semanales');
+  distinct(status.ai, ({ selection }) => selection.id, 'análisis semanales');
+  if (status.rechecks.some(({ end, attemptedAt, result, snapshotAt }) => !batches.includes(end) ||
+      attemptedAt > status.recordedAt || attemptedAt.slice(0, 10) < end || (snapshotAt && snapshotAt > attemptedAt) ||
+      (result !== 'failed' && snapshotAt !== attemptedAt)) ||
+      status.ai.some(({ attemptedAt, selection, review, status: analysis }) => attemptedAt > status.recordedAt ||
+        selection.publishedOn < firstWeeklyDay || selection.publishedOn > (batches.at(-1) ?? '') ||
+        selection.block === '.' || selection.block === '..' || selection.expectedBeforeSha256 === selection.expectedAfterSha256 ||
+        (review && (analysis !== 'pending-editorial-review' || review.literalCitations > 6 || review.ambiguities > 3 ||
+          review.dimensions.length !== new Set(review.dimensions).size || review.dimensions.length > 4)))) {
+    throw new Error('Estado operativo semanal incoherente.');
+  }
+  return status;
+}
 
 export function nextDay(day: string): string {
   const next = new Date(date(day, 'día de actualización') + 'T00:00:00Z');
@@ -65,8 +110,7 @@ export function boeDocumentUrl(id: string) {
 
 function assertSource(item: ReturnType<typeof source>, expected: string | RegExp) {
   const matches = typeof expected === 'string' ? item.url === expected : expected.test(item.url);
-  const instant = new Date(item.consultedAt);
-  if (!matches || !Number.isFinite(instant.getTime()) || instant.toISOString() !== item.consultedAt) {
+  if (!matches) {
     throw new Error('Procedencia semanal inesperada.');
   }
 }
@@ -94,6 +138,12 @@ export function parseWeeklyBatch(value: unknown, expectedEnd: string, expectedSt
   const candidateIds = batch.days.flatMap(({ day, candidates }) => candidates.map((id) => ({ day, id })));
   distinct(candidateIds, ({ id }) => id, 'candidatos del lote BOE');
   for (const { id, day } of candidateIds) candidateDays.set(id, day);
+  const pending = batch.pendingBoe ?? [];
+  distinct(pending, ({ id }) => id, 'fuentes BOE pendientes');
+  if (pending.length > 6 || pending.some(({ id, reason }) => !candidateDays.has(id) ||
+      (reason === 'versions' && !batch.sampled.some((entry) => entry.id === id)))) {
+    throw new Error('Consulta pendiente fuera de la muestra del BOE.');
+  }
   distinct(batch.sampled, ({ id }) => id, 'muestra BOE');
   distinct(batch.comparisons, ({ id, previousLaw, block }) => [id, previousLaw, block].join('/'), 'comparaciones BOE');
   if (batch.sampled.length > 6 || batch.comparisons.length > 8) throw new Error('La muestra normativa excede el límite.');

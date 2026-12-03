@@ -8,6 +8,7 @@ import { editorialRequest, editorialRevision, validateEditorialDraft } from './e
 import type { EditorialDraft, EditorialTask } from './editorial-contract.ts';
 import { ProviderFailure } from './provider.ts';
 import type { AnalysisProvider, AnalysisRequest, ProviderFailureKind } from './provider.ts';
+import type { parseWeeklyAiReview } from '../../shared/model/weekly.ts';
 import { batchSize, canSendMaterial } from './tasks.ts';
 
 type Profile = Pick<AnalysisProvider, 'id' | 'model' | 'reserveFor'>;
@@ -17,6 +18,7 @@ export interface BatchResult {
   status: 'planned' | 'cached' | 'pending-editorial-review' | Pending;
   cacheKey?: string;
   reserve?: number;
+  review?: ReturnType<typeof parseWeeklyAiReview>;
 }
 
 interface BatchOptions {
@@ -40,6 +42,11 @@ const failureStatus: Record<ProviderFailureKind, Pending> = {
 
 function hash(value: unknown): string {
   return createHash('sha256').update(JSON.stringify(value)).digest('hex');
+}
+
+function reviewMetadata(draft: EditorialDraft): NonNullable<BatchResult['review']> {
+  return { dimensions: [...new Set(draft.comparisons.map(({ dimension }) => dimension))],
+    literalCitations: draft.facts.length, ambiguities: draft.ambiguities.length };
 }
 
 async function readOptional(file: string, limit: number): Promise<unknown> {
@@ -146,8 +153,9 @@ export async function runEditorialBatch(tasks: readonly EditorialTask[], options
       const request = editorialRequest(task);
       const cacheKey = hash([editorialRevision, profile.id, profile.model, request, task.sources, task.excerpts.map(({ sourceIds }) => sourceIds)]);
       const filename = cacheKey + '.json';
-      if (await readCached(join(cacheDirectory, filename), task, cacheKey)) {
-        results.push({ id, status: 'cached', cacheKey });
+      const cached = await readCached(join(cacheDirectory, filename), task, cacheKey);
+      if (cached) {
+        results.push({ id, status: 'cached', cacheKey, review: reviewMetadata(cached) });
         continue;
       }
       let reserve: number;
@@ -172,8 +180,9 @@ export async function runEditorialBatch(tasks: readonly EditorialTask[], options
           continue;
         }
         // Otro lote pudo terminar entre la primera lectura y la adquisición del bloqueo.
-        if (await readCached(join(cacheDirectory, filename), task, cacheKey)) {
-          results.push({ id, status: 'cached', cacheKey });
+        const cachedAfterLock = await readCached(join(cacheDirectory, filename), task, cacheKey);
+        if (cachedAfterLock) {
+          results.push({ id, status: 'cached', cacheKey, review: reviewMetadata(cachedAfterLock) });
           continue;
         }
       }
@@ -203,7 +212,7 @@ export async function runEditorialBatch(tasks: readonly EditorialTask[], options
         provider: profile.id, model: profile.model, taskId: id, sources: task.sources,
         excerpts: task.excerpts.map(({ id, side, kind, sourceIds }) => ({ id, side, kind, sourceIds })), draft,
       }, 2);
-      results.push({ id, status: 'pending-editorial-review', cacheKey, reserve });
+      results.push({ id, status: 'pending-editorial-review', cacheKey, reserve, review: reviewMetadata(draft) });
     }
     return results;
   } finally {
