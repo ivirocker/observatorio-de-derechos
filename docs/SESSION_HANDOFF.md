@@ -12,7 +12,7 @@ La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local 
 
 ## Próximos pasos
 
-La [revisión de puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) recibió autorización expresa. El repositorio es público y está sincronizado, Actions está activo y Pages tiene HTTPS obligatorio con el entorno restringido a `main`. Antes de subir artefactos, confirma el bloqueo de gasto en la cuenta personal. Luego activa la variable de Pages y sigue el [manual](OPERATIONS.md#activar-el-entorno-autorizado). El [informe de migración](../GITHUB_MIGRATION_REPORT.md) enlaza el ensayo alojado correcto sobre `965d72e` y registra los criterios de F7 todavía pendientes.
+La [puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) publicó el [Observatorio](https://ivirocker.github.io/observatorio-de-derechos/) en GitHub Pages. Se comprobó HTTPS anónimo, redirección, SHA y navegación en escritorio y móvil emulado. El [informe de migración](../GITHUB_MIGRATION_REPORT.md) registra las ejecuciones y los criterios pendientes de F7.
 
 El [archivo editorial cifrado](WORKERS_AI.md#archivo-editorial-cifrado) permite recuperar propuestas de IA en otro equipo autorizado. Queda configurar la clave pública y los secretos de una cuenta Workers Free autorizada, generar el primer borrador y comprobar la recuperación y el cotejo. El primer despliegue y la primera actualización se pueden verificar con la IA desactivada.
 
@@ -22,13 +22,13 @@ La [auditoría integral](SOFTWARE_AUDIT.md) registra las correcciones y los pend
 
 En la primera ejecución autorizada, registra tiempos y uso de Actions y contrasta el primer lote de Workers AI con el panel de cuota. Usa la [medición local y los presupuestos](RESOURCE_OPTIMIZATION.md) como referencia. Si el catálogo se acerca a 3 MB, divide la proyección pública por periodos con pruebas de equivalencia y navegación sin red.
 
-Para verificar la publicación, ejecuta `deploy` con el bloqueo de gasto confirmado y registra la URL real, el SHA, la redirección HTTPS y los recorridos públicos de [KI-007](KNOWN_ISSUES.md). El artefacto local ya incluye favicon, metadatos, sitemap y página 404.
+El [ensayo de recuperación](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47176504253) republicó el SHA conocido `5723483` sin retroceder el catálogo. Sigue la [guía de recuperación](RECOVERY.md) ante una regresión y coteja el SHA de Actions con el sitio anónimo.
 
 Incluye en la comprobación pública la [instalación PWA](PWA.md) en un Android físico. Comprueba el arranque en modo avión, las fechas del corte y la actualización al reconectar. El [estado](PROJECT_STATUS.md) registra los recorridos de Chromium con perfil móvil y el ensayo de instalación en Chrome para Windows.
 
 Para continuar la interfaz, parte del [sistema de diseño](DESIGN_SYSTEM.md) y la [guía de funcionalidades avanzadas](ADVANCED_FEATURES.md). La prueba de recepción requiere el buzón institucional autorizado. Amplía la muestra del radar y los desgloses por grupo con evidencia fechada. Prioriza el lector de pantalla y los navegadores adicionales antes de la aceptación general de accesibilidad.
 
-Para verificar la fase semanal alojada, toma el resultado de `preview` del [informe de migración](../GITHUB_MIGRATION_REPORT.md). Una vez comprobado el primer despliegue, ejecuta `update`, coteja el SHA de `persist` con el de Pages y registra el primer evento programado y una recuperación. Para comprobar IA autenticada, sigue la configuración de [Workers Free](WORKERS_AI.md). Continúa la revisión jurídica con las evidencias y los estados de `weekly/status.json` cuando exista.
+El modo `update` guardó y publicó el SHA `5723483` en la [ejecución manual](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47175743455). Coteja el primer evento programado del lunes 7 de diciembre a las 07:23 de Madrid según el [informe de migración](../GITHUB_MIGRATION_REPORT.md). Para comprobar IA autenticada, sigue la configuración de [Workers Free](WORKERS_AI.md). Continúa la revisión jurídica con los estados y evidencias de `weekly/status.json`.
 
 1. Reanuda el cotejo jurídico en bloques por materia y trimestre. Empieza por las leyes reformadoras de 2020 sobre empleo y prestaciones. Usa `report` con `--theme`, fechas, `--limit` y `--offset`. Contrasta los originales y registra el motivo cuando una disposición resulte fuera del alcance o quede pendiente.
 2. Amplía la revisión parlamentaria y autonómica de [KI-002](KNOWN_ISSUES.md). Coteja los expedientes de la ficha con el Diario de Sesiones si falla el detalle electrónico. Consulta el boletín autonómico originario antes de registrar la fecha de publicación. Para el RDL 42/2026, busca el acto oficial de convalidación o derogación y coteja la Diputación Permanente mientras ejerza las facultades de la Cámara disuelta.

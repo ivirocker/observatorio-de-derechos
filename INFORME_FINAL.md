@@ -1,13 +1,13 @@
 # Informe final de entrega
 
-**Revisión del 3 de diciembre de 2026, Europe/Madrid.** Entrega técnica y documental local. La puesta en producción y la etiqueta estable siguen pendientes de los criterios de aceptación.
+**Revisión del 3 de diciembre de 2026, Europe/Madrid.** La aplicación está publicada. La aceptación del calendario semanal y la etiqueta estable quedan sujetas a los criterios registrados.
 
 | Referencia | Estado verificable |
 | --- | --- |
 | Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos), público y sincronizado con autorización expresa. El SHA remoto y las ejecuciones se registran en el [informe de migración](GITHUB_MIGRATION_REPORT.md). |
-| URL pública real | [URL asignada por GitHub Pages](https://ivirocker.github.io/observatorio-de-derechos/). HTTPS obligatorio. El primer despliegue y la comprobación anónima siguen pendientes. |
+| URL pública real | [Observatorio de Derechos](https://ivirocker.github.io/observatorio-de-derechos/). HTTPS obligatorio, respuesta anónima 200 y redirección HTTP 301 comprobadas. |
 | Disponibilidad local | La aplicación estática funciona mediante el [README](README.md#ejecutar-la-aplicación-en-windows). El catálogo, las herramientas, la memoria y la automatización se conservan en Git. |
-| Último estado operativo | Actions habilitado. El [ensayo alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47174381332) pasó 102 pruebas de Vitest, 41 de Playwright y la compilación validada. El bloqueo de gasto del almacenamiento compartido se debe verificar antes de publicar los artefactos. |
+| Último estado operativo | Actions habilitado. El [ensayo alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47174381332) pasó 102 pruebas de Vitest, 41 de Playwright y la compilación validada. La [primera publicación](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47175343870) pasó su verificación HTTPS. |
 
 ## Estado de las funcionalidades y criterios
 
@@ -34,10 +34,10 @@ La siguiente tabla aplica los criterios de [REQUIREMENTS.md](docs/REQUIREMENTS.m
 | APP-013 | Canal de avisos | El formulario, la validación y la copia del borrador pasaron las pruebas. Pendiente verificar la recepción por el buzón editorial autorizado. |
 | APP-014 | Asistente informativo | Verificado en local con resultados deterministas por colectivo y estados de información insuficiente. Funciona sin inferencia externa. |
 | APP-015 | Seguimiento temático | Verificado en local con almacenamiento disponible y con almacenamiento bloqueado durante la sesión. |
-| OPS-001 | Entorno estático y objetivo de coste | Verificado en local. La aplicación se compila y ejecuta con el JSON versionado y sin servidor permanente. Pendiente acreditar el consumo alojado. |
-| OPS-002 | Actualización semanal autónoma | `preview` correcto en GitHub con reintento parcial de fuentes. Pendientes `update`, primera ejecución programada y recuperación alojada. El lote autenticado de IA tiene su comprobación propia. |
+| OPS-001 | Entorno estático y objetivo de coste | Verificado en GitHub Pages con JSON versionado y runners estándar. El sitio funciona sin servidor permanente. El uso alojado se mantiene dentro de la configuración gratuita autorizada. |
+| OPS-002 | Actualización semanal autónoma | Verificado el [ciclo manual alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47175743455) de consulta, validación, guardado y despliegue, con aviso de fuentes pendientes. Queda acreditar el primer evento programado. El lote autenticado de IA tiene su comprobación propia. |
 | OPS-003 | Recuperación ante fallos | Verificada en local en integración y navegador. Registro del reintento, evidencia anterior conservada y control de cuota con sustituto de proveedor. Pendiente el ensayo alojado. |
-| OPS-004 | Despliegue de Pages | Compilación y ruta base verificadas en GitHub. Pages está configurado con HTTPS obligatorio. Pendientes el bloqueo de gasto del almacenamiento compartido, el despliegue y la comprobación pública anónima. |
+| OPS-004 | Despliegue de Pages | Verificado en GitHub y en una comprobación anónima. Pasaron ruta base, HTTP 301 a HTTPS, SHA publicado, escritorio, móvil emulado y PWA sin red. |
 | QA-001 | Pruebas unitarias, integración y navegador | Baterías completas ejecutadas. Véase el [informe de pruebas](#informe-final-de-pruebas). |
 | QA-002 | Calidad antes de publicar | Lint, tipos, datos, seguridad del artefacto y recorridos de teclado, móvil y contraste comprobados localmente. El LCP medido supera el objetivo. Quedan la aceptación manual y el rendimiento en [KI-009 y KI-010](docs/KNOWN_ISSUES.md). |
 | EXT-001 | PWA | Manifiesto, instalación local en Windows, comportamiento Chromium móvil, caché y consulta offline verificados. Pendiente instalación en Android físico sobre el sitio HTTPS publicado. [Guía PWA](docs/PWA.md) |
@@ -46,7 +46,7 @@ La siguiente tabla aplica los criterios de [REQUIREMENTS.md](docs/REQUIREMENTS.m
 
 El [workflow](.github/workflows/deploy-pages.yml) define ejecución semanal los lunes a las 07:23 en Europe/Madrid y modos manuales. Separa adquisición y validación, guardado de datos y despliegue. Su entrada es el índice de lotes versionado y su salida es el artefacto validado. La verificación local y la transferencia Git se pueden ejecutar sin cuenta de IA. La información verificada del catálogo y los borradores editoriales tienen procesos separados. Se preparó y probó localmente el archivado cifrado de borradores para revisión editorial. Quedan su activación y verificación alojada con cuenta gratuita, secretos y custodia editorial autorizados. [Archivo editorial](docs/WORKERS_AI.md#archivo-editorial-cifrado)
 
-En la [auditoría local](docs/SOFTWARE_AUDIT.md), la adquisición del 26 de noviembre al 2 de diciembre recuperó seis sumarios, un día sin edición acreditado, 66 candidatos y cuatro originales. Reintentar el mismo día mantuvo un solo intervalo. El Congreso quedó pendiente, el Senado devolvió una muestra y el lote carecía de pares de redacciones aptos para IA. Falta acreditar un evento real que guarde y publique el mismo SHA en GitHub. [Operación manual](docs/UPDATE_PIPELINE.md#actualización-manual)
+En la [auditoría local](docs/SOFTWARE_AUDIT.md), la adquisición del 26 de noviembre al 2 de diciembre recuperó seis sumarios, un día sin edición acreditado, 66 candidatos y cuatro originales. Reintentar el mismo día mantuvo un solo intervalo. El Congreso quedó pendiente, el Senado devolvió una muestra y el lote carecía de pares de redacciones aptos para IA. La [ejecución manual alojada](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47175743455) guardó y publicó el SHA `5723483` por HTTPS tras un reintento parcial. El catálogo jurídico no cambió y el tablón mostró el resultado real. [Operación manual](docs/UPDATE_PIPELINE.md#actualización-manual)
 
 ## Informe final de pruebas
 
@@ -72,21 +72,20 @@ El inventario del BOE abarca del 1 de enero de 2020 al 2 de diciembre de 2026. A
 
 ## Coste recurrente previsto y límites
 
-**Objetivo de 0 €/mes**, condicionado a la configuración gratuita autorizada. La cuenta y el consumo alojado todavía requieren comprobación. GitHub ofrece runners estándar gratuitos en repositorios públicos. GitHub Free incluye 500 MB de artefactos compartidos, 10 GB de caché por repositorio y USD 12 mensuales de cómputo incluido para usos facturables. Pages documenta 1 GB de sitio, un límite flexible de 100 GB al mes y diez minutos para desplegar. Workers Free dispone de 10.000 neuronas al día por cuenta, con renovación a las 00:00 UTC. El Observatorio reserva hasta 4.000 diarias y cuatro comparaciones por lote semanal. Al agotar el presupuesto el lote queda pendiente, con el corte disponible. [Política de costes](docs/COST_POLICY.md) · [Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) · [Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+**Objetivo de 0 €/mes**, condicionado a la configuración gratuita autorizada. Se comprobó la condición de bloqueo de gasto adicional antes de habilitar la publicación. El coste real del primer lote de IA se comprobará al conectar una cuenta autorizada. GitHub ofrece runners estándar gratuitos en repositorios públicos. GitHub Free incluye 500 MB de artefactos compartidos, 10 GB de caché por repositorio y USD 12 mensuales de cómputo incluido para usos facturables. Pages documenta 1 GB de sitio, un límite flexible de 100 GB al mes y diez minutos para desplegar. Workers Free dispone de 10.000 neuronas al día por cuenta, con renovación a las 00:00 UTC. El Observatorio reserva hasta 4.000 diarias y cuatro comparaciones por lote semanal. Al agotar el presupuesto el lote queda pendiente, con el corte disponible. [Política de costes](docs/COST_POLICY.md) · [Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) · [Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
 ## Informe de limitaciones
 
-- **Puesta en servicio.** El intento público devolvió HTTP 404. Falta acreditar la disponibilidad y el calendario semanal en GitHub, así como la recuperación del sitio publicado. Las consultas locales prueban el código y su artefacto. [KI-001, KI-005 y KI-007](docs/KNOWN_ISSUES.md)
+- **Puesta en servicio.** La publicación y la disponibilidad por HTTPS están acreditadas. El modo de restauración se probó republicando el SHA vigente. Queda el primer disparo real del calendario. [KI-001, KI-005 y KI-007](docs/KNOWN_ISSUES.md)
 - **Fuentes y alcance jurídico.** La revisión por materia, periodo, diario territorial y cámara sigue parcial. Las fichas son comparaciones de textos fechados y tienen distinto grado de verificación e incertidumbre. [KI-002 y KI-006](docs/KNOWN_ISSUES.md)
 - **IA y avisos.** Quedan abiertos la prueba con una cuenta Cloudflare autorizada, la conservación privada de borradores alojados si se requiere y el ensayo de recepción del buzón editorial. [KI-003 y KI-004](docs/KNOWN_ISSUES.md)
 - **Rendimiento, accesibilidad y PWA.** La mediana móvil de LCP supera el objetivo de 2,5 s. Se ha acreditado el navegador de laboratorio. Quedan la prueba de Android físico, lectores de pantalla y navegadores adicionales. Las fichas comparten su enlace por fragmento de URL y el sitemap enumera la portada. [KI-008 a KI-010](docs/KNOWN_ISSUES.md)
 
 ## Acciones manuales pendientes
 
-1. Confirmar el bloqueo de gasto del almacenamiento compartido de Actions. La sincronización, la visibilidad pública y la activación ya están autorizadas. [Manual de administración](docs/OPERATIONS.md#activar-el-entorno-autorizado)
-2. Verificar el HTTPS desde una sesión anónima, la recepción de un aviso mediante un buzón aprobado y una instalación en Android físico. Registrar URL, SHA, cortes, dispositivos y resultados.
-3. Acreditar `preview`, `update`, un evento del calendario y una recuperación. Si se autoriza Workers AI, conectar una cuenta Workers Free y comprobar cuota y evidencia del primer lote autenticado. La operación ordinaria puede seguir con IA desactivada. [Guía de recuperación](docs/RECOVERY.md)
-4. Resolver los pendientes de cobertura y calidad que afectan a los criterios de aceptación. Cuando se cumplan, decidir la versión en la rama verificada y crear la etiqueta estable. [Hoja de ruta](docs/ROADMAP.md#mejoras-futuras)
+1. Comprobar la recepción de un aviso mediante un buzón aprobado y la instalación en Android físico. Registrar dispositivo y resultados.
+2. Comprobar el primer evento del calendario. Si se autoriza Workers AI, conectar una cuenta Workers Free y comprobar cuota y evidencia del primer lote autenticado. La operación ordinaria puede seguir con IA desactivada. [Guía de recuperación](docs/RECOVERY.md)
+3. Resolver los pendientes de cobertura y calidad que afectan a los criterios de aceptación. Cuando se cumplan, decidir la versión en la rama verificada y crear la etiqueta estable. [Hoja de ruta](docs/ROADMAP.md#mejoras-futuras)
 
 ## Continuar el desarrollo desde otro ordenador
 

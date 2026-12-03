@@ -22,6 +22,6 @@ El Service Worker se revisa al recuperar la conexión, al regresar a la pestaña
 
 Ejecuta `npm.cmd run test:e2e`. Las [pruebas de PWA](../tests/e2e/pwa.spec.ts) cargan el artefacto de Pages, comprueban el manifiesto en Chromium con perfil móvil, desconectan la red, fuerzan un corte incompleto y hacen avanzar el reloj hasta la caducidad. Un servidor aislado entrega una segunda versión del Service Worker para comprobar aviso, activación y retirada de la caché antigua. Usa `npm.cmd run deploy:prepare` para reproducir los archivos antes de la vista previa.
 
-La comprobación local en Chrome para Windows instaló la aplicación en un perfil temporal, abrió una ventana autónoma y recargó una ficha sin conexión.
+La comprobación local en Chrome para Windows instaló la aplicación en un perfil temporal, abrió una ventana autónoma y recargó una ficha sin conexión. Sobre el sitio público HTTPS se verificaron el manifiesto instalable, la recarga sin red y la reconexión con el perfil Pixel 7 de Chromium. [Verificación de publicación](../GITHUB_MIGRATION_REPORT.md)
 
 Para verificar un dispositivo Android, instala el sitio HTTPS desde Chrome, abre una ficha, activa el modo avión y vuelve a abrir la PWA. Comprueba el aviso, el corte y su fecha. Restablece la conexión y comprueba la sincronización. En Windows repite el recorrido desde una ventana instalada de Chrome o Edge. La [ficha de publicación](../GITHUB_MIGRATION_REPORT.md) y el [estado](PROJECT_STATUS.md) indican dónde se ha completado cada prueba.

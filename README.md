@@ -2,7 +2,7 @@
 
 Sitio en español para consultar cambios de derechos en España desde 2020 con legislación y actividad parlamentaria documentadas. El catálogo distingue hechos acreditados, interpretaciones y aspectos pendientes. La cobertura pública corresponde a las fichas del corte y a los periodos declarados.
 
-La aplicación se distribuye como sitio estático y PWA. La actualización prevista usa GitHub Actions y puede funcionar con el catálogo existente si Workers AI está deshabilitado. Consulta el [estado de entrega, repositorio y URL pública](INFORME_FINAL.md).
+Abre el [Observatorio de Derechos](https://ivirocker.github.io/observatorio-de-derechos/) como sitio estático o [PWA instalable](docs/PWA.md). La actualización se ejecuta en GitHub Actions y el catálogo está disponible con Workers AI desactivado. Consulta el [estado de entrega](INFORME_FINAL.md).
 
 ## Ejecutar la aplicación en Windows
 

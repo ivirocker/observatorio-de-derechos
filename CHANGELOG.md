@@ -37,3 +37,5 @@
 - Se verifica el estado remoto de F1 y F7. Se incorpora el [archivo editorial cifrado](docs/WORKERS_AI.md#archivo-editorial-cifrado) para recuperar borradores de Workers AI y cotejarlos antes de incorporar datos al catálogo.
 
 - Se sincroniza el repositorio autorizado, se configura Pages con HTTPS obligatorio y se habilita Actions. El primer ensayo alojado identifica un selector ambiguo y una instalación larga de paquetes del sistema. Se ajustan los recorridos y la instalación del navegador. La puesta en servicio sigue en el [informe de migración](GITHUB_MIGRATION_REPORT.md).
+
+- Se publica [Observatorio de Derechos](https://ivirocker.github.io/observatorio-de-derechos/) por HTTPS. Se verifican el modo offline de la PWA y el primer guardado y despliegue semanal desde GitHub. La [evidencia operativa](GITHUB_MIGRATION_REPORT.md) identifica la revisión publicada y el pendiente del calendario.
