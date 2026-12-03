@@ -251,3 +251,11 @@
 **Justificación.** La comprobación de huellas desacopla los cambios de contenido de los cambios de ruta. La validación jurídica e integridad referencial se mantienen para el catálogo reconstruido. El ahorro de descargas en las sesiones posteriores compensa los fragmentos de código adicionales en la primera instalación.
 
 **Consecuencia.** El manifiesto de distribución añade metadatos de transporte. La [auditoría de recursos](RESOURCE_OPTIMIZATION.md) conserva las mediciones, los presupuestos y las comprobaciones pendientes en la nube.
+
+## ADR-022 · Política de contenido en el artefacto estático
+
+**Aceptada el 2026-12-03.**
+
+**Decisión.** Declarar la política de contenido en los documentos HTML generados por Vite. Permitir en portada los recursos propios y en la página de error su bloque de estilo identificado por huella. Bloquear el envío directo de formularios, las referencias base y las conexiones desde la portada a servidores externos.
+
+**Justificación.** La aplicación y la PWA cargan todos sus recursos del mismo origen y los avisos se preparan en el navegador. Las fuentes oficiales siguen accesibles por navegación. El alojamiento estático permite distribuir esta protección con cada revisión. Su alcance y la prueba sobre HTTPS se registran en la [auditoría](SOFTWARE_AUDIT.md).

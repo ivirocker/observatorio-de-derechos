@@ -106,6 +106,15 @@ test('muestra el resultado mixto y sus dos efectos con fuentes oficiales', async
   await expect(page.getByText(/La inteligencia artificial puede proponer observaciones/)).toBeVisible();
 });
 
+test('permite abrir la sentencia de ajustes razonables desde dos fuentes oficiales', async ({ page }) => {
+  await page.goto('./#/cambios/ajustes-incapacidad-permanente-2025');
+  const references = page.getByRole('heading', { name: 'Fuentes oficiales' }).locator('..');
+  await expect(references.getByRole('link', { name: 'Sentencia del Tribunal de Justicia', exact: false }))
+    .toHaveAttribute('href', /^https:\/\/eur-lex\.europa\.eu\//);
+  await expect(references.getByRole('link', { name: 'PDF oficial del asunto C-631/22 (UE)' }))
+    .toHaveAttribute('href', /^https:\/\/publications\.europa\.eu\/resource\/cellar\//);
+});
+
 test('distingue la iniciativa y la ejecución de la aprobación y de los votos', async ({ page }) => {
   await page.goto('./#/cambios/supresion-voto-rogado-2022');
   const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });

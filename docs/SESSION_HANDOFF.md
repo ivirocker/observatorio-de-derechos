@@ -12,6 +12,8 @@ La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local 
 
 ## Próximos pasos
 
+La [auditoría integral](SOFTWARE_AUDIT.md) registra las correcciones y los pendientes por gravedad. Para la aceptación final acredita primero el HTTPS público y la ejecución alojada de Actions. Después completa el cotejo editorial y las comprobaciones de recepción y acceso con los casos del informe.
+
 En la primera ejecución autorizada, registra tiempos y uso de Actions y contrasta el primer lote de Workers AI con el panel de cuota. Usa la [medición local y los presupuestos](RESOURCE_OPTIMIZATION.md) como referencia. Si el catálogo se acerca a 3 MB, divide la proyección pública por periodos con pruebas de equivalencia y navegación sin red.
 
 Para publicar, confirma primero la autorización de visibilidad pública, Actions y Pages. Sigue el [manual](OPERATIONS.md#activar-el-entorno-autorizado), ejecuta `deploy` y registra la URL real, el SHA, la redirección HTTPS y los recorridos públicos de [KI-007](KNOWN_ISSUES.md). El artefacto local ya incluye favicon, metadatos, sitemap y página 404.

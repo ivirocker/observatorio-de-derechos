@@ -83,6 +83,28 @@ test('un corte incompleto conserva la copia válida y un corte caducado requiere
   await expect(page.getByRole('heading', { name: record })).toBeVisible();
 });
 
+test('avisa cuando el navegador no puede guardar el catálogo para consultarlo sin red', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    IDBFactory.prototype.open = () => { throw new DOMException('Almacenamiento bloqueado', 'SecurityError'); };
+  });
+  await openReady(page);
+  await expect(page.getByText('El navegador no pudo guardar el catálogo para consultarlo sin conexión.')).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('alert')).toContainText('No hay una copia válida guardada');
+});
+
+test('oculta una copia abierta si el reloj retrocede antes de la sincronización', async ({ page, context }) => {
+  const now = new Date('2026-12-03T11:00:00Z');
+  await page.clock.setFixedTime(now);
+  await openReady(page);
+  await context.setOffline(true);
+  await page.clock.setFixedTime(new Date(now.getTime() - 60_000));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.getByRole('alert')).toContainText('La copia sin conexión ha caducado');
+  await expect(page.getByRole('heading', { name: record })).toHaveCount(0);
+});
+
 test('avisa de un Service Worker nuevo, activa el cambio y retira la caché anterior', async ({ browser }) => {
   test.skip(Boolean(process.env.PLAYWRIGHT_PUBLIC_URL), 'La sustitución de versión se prueba en un servidor aislado.');
   const dist = new URL('../../dist/', import.meta.url);

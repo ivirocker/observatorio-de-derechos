@@ -3,7 +3,7 @@ import type { Catalog } from '../shared/model/catalog.ts';
 import { SiteHeader } from './components/SiteHeader';
 import { loadCatalog } from './data/catalog';
 import type { CatalogResult } from './data/catalog';
-import { catalogLifetimeMs, readCatalogCopy } from './data/catalog-copy';
+import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
 import { formatDate } from './design-system/format';
 import { pageParams, parseRoute, paths } from './navigation/routes';
 import type { Route } from './navigation/routes';
@@ -120,7 +120,7 @@ export function App() {
       const value = await loadCatalog(controller.signal);
       if (controller.signal.aborted) return;
       setCatalog((current) => value.status === 'failed' && current.status === 'ready' &&
-        Date.now() - current.syncedAt < catalogLifetimeMs ? { ...current, source: 'copy' } : value);
+        isCatalogCopyCurrent(current.syncedAt, Date.now()) ? { ...current, source: 'copy' } : value);
       if (canRetry && value.status === 'ready' && value.source === 'copy' && navigator.onLine) {
         reconnectRetry = window.setTimeout(() => { void synchronize(false).catch(() => undefined); }, 1_000);
       }
@@ -148,7 +148,7 @@ export function App() {
     if (catalog.status !== 'ready') return;
     const ends = catalog.syncedAt + catalogLifetimeMs;
     const expire = () => {
-      if (Date.now() < ends) return;
+      if (isCatalogCopyCurrent(catalog.syncedAt, Date.now())) return;
       setCatalog((current) => current === catalog ? { status: 'expired' } : current);
       void readCatalogCopy(import.meta.env.BASE_URL, Date.now()).catch(() => undefined);
       if (navigator.onLine) setAttempt((previous) => previous + 1);
@@ -185,6 +185,7 @@ export function App() {
             {catalog.status === 'ready' && <div>
               {(!online || catalog.source === 'copy') && <p role="status">{online ? 'El catálogo en línea no está disponible.' : 'Sin conexión.'}
                 {' '}La información corresponde a la última sincronización disponible.</p>}
+              {!catalog.offlineAvailable && <p role="status">El navegador no pudo guardar el catálogo para consultarlo sin conexión.</p>}
               <p>Última sincronización del catálogo <time dateTime={new Date(catalog.syncedAt).toISOString()}>{syncTime.format(catalog.syncedAt)}</time>.
                 {' '}Revisión jurídica del corte <time dateTime={catalog.catalog.manifest.reviewedOn}>{formatDate(catalog.catalog.manifest.reviewedOn)}</time>.</p>
             </div>}

@@ -3,6 +3,7 @@ import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { paths, withParams } from '../navigation/routes';
 import { EvidenceLinks, ImpactAssessment, interpretationLabels } from '../components/ImpactAssessment';
+import { EvidenceLink } from '../components/EvidenceLink';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { VoteBreakdown } from '../components/VoteBreakdown';
 import { legalMilestones, voteOutcomes, voteStages } from '../data/views';
@@ -88,7 +89,7 @@ export function DetailPage({ change, evidence }: { change: Change; evidence: rea
             <h2 id="evidence-heading">Fuentes oficiales</h2>
             <ul className="evidence-list">
               {sources.map((source) => (
-                <li key={source.id}><a href={source.url}>{source.title}</a><span>{source.locator}</span></li>
+                <li key={source.id}><EvidenceLink source={source} /><span>{source.locator}</span></li>
               ))}
             </ul>
           </section>

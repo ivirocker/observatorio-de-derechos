@@ -29,3 +29,5 @@
 - Se incorpora la [PWA instalable](docs/PWA.md) con iconos, actualización de recursos, consulta sin conexión del corte validado y caducidad de la copia local.
 
 - Se reduce el tamaño inicial y las descargas repetidas, se acota el uso de IA y se fijan [presupuestos medidos de rendimiento](docs/RESOURCE_OPTIMIZATION.md).
+
+- La [auditoría integral](docs/SOFTWARE_AUDIT.md) corrige avisos de recuperación, caducidad offline, acceso a una sentencia y seguridad del HTML de producción. Registra pruebas de navegador y fuentes, y los criterios pendientes de puesta en servicio.

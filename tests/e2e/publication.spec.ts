@@ -15,6 +15,19 @@ test('publica los metadatos y los recursos estáticos bajo el prefijo del proyec
   expect((await ico.body()).subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
 });
 
+test('aplica la política de contenido sin bloquear la carga diferida y los gráficos', async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', (event) => {
+      document.documentElement.dataset.blockedByPolicy = event.violatedDirective;
+    });
+  });
+  await page.goto('./#/panorama');
+  await expect(page.getByRole('heading', { name: 'Panorama de los derechos' })).toBeVisible();
+  const policy = page.locator('head meta[http-equiv="Content-Security-Policy"]');
+  await expect(policy).toHaveAttribute('content', /default-src 'none'.*script-src 'self'.*connect-src 'self'/);
+  await expect(page.locator('html')).not.toHaveAttribute('data-blocked-by-policy');
+});
+
 test('recarga un enlace directo en escritorio y móvil con datos, fuentes y tipografía locales', async ({ browser, baseURL }) => {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 360, height: 800 }]) {
     const page = await browser.newPage({ baseURL, viewport, isMobile: viewport.width === 360, hasTouch: viewport.width === 360 });
@@ -51,6 +64,7 @@ test('gestiona rutas ausentes con una página que permite volver al sitio sin Ja
     if (!process.env.PLAYWRIGHT_PUBLIC_URL) await page.goto('./404.html');
     await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
     await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('main')).toHaveCSS('max-width', '640px');
     await page.getByRole('link', { name: 'Volver al inicio' }).click();
     await expect(page.getByRole('heading', { name: 'Observatorio de Derechos' })).toBeVisible();
   } finally {

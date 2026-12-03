@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { catalogTransport } from '../../shared/data/catalog-manifest.ts';
 import { readdir, readFile, stat } from 'node:fs/promises';
+import { appContentPolicy } from '../../config/pages-publication.ts';
 import { pagesSite, projectBase, siteBase } from '../../config/site-base.ts';
 import { installIcons } from '../../config/pwa-publication.ts';
 import { validatePublicData } from './public-data.ts';
@@ -83,6 +84,9 @@ async function checkPages() {
         !manifest.icons.some((icon: Record<string, unknown>) => icon.src === file && icon.sizes === `${size}x${size}` && icon.purpose === purpose)) {
       throw new Error('Icono PWA ausente o incompatible.');
     }
+  }
+  if (!html.replaceAll('&#39;', "'").includes(appContentPolicy) || !errorPage.includes("style-src 'sha256-")) {
+    throw new Error('Falta la política de contenido en el artefacto.');
   }
   if (base === projectBase) {
     const sitemap = await readFile(new URL('sitemap.xml', root), 'utf8');

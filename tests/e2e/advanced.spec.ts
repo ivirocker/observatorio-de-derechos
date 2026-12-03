@@ -146,3 +146,15 @@ test('el tablón muestra la recuperación y el estado editorial de IA con el lot
   await expect(operations.getByRole('link', { name: 'Ver evidencia del reintento' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Ver registro y fuentes de la actualización' })).toBeVisible();
 });
+
+
+test('la recuperación automática del historial reemplaza el aviso de fallo', async ({ page }) => {
+  const archive = '**/data/releases/*/manifest.json';
+  await page.route(archive, (request) => request.fulfill({ status: 503 }));
+  await page.goto('./#/fuentes');
+  await expect(page.getByText('No se pudo cargar el archivo.', { exact: false })).toBeVisible();
+  await page.unroute(archive);
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(page.getByRole('link', { name: 'Registro del corte 2026-12-02.3' })).toBeVisible();
+  await expect(page.getByText('No se pudo cargar el archivo.', { exact: false })).toHaveCount(0);
+});

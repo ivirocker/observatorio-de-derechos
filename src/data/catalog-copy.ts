@@ -1,5 +1,9 @@
 export const catalogLifetimeMs = 7 * 24 * 60 * 60 * 1000;
 
+export function isCatalogCopyCurrent(syncedAt: number, now: number): boolean {
+  return Number.isFinite(syncedAt) && syncedAt <= now && now - syncedAt < catalogLifetimeMs;
+}
+
 export interface CatalogCopy {
   requestedAt: number;
   syncedAt: number;
@@ -44,7 +48,7 @@ export function saveCatalogCopy(scope: string, next: CatalogCopy): Promise<void>
 export function readCatalogCopy(scope: string, now: number): Promise<CatalogCopy | 'expired' | undefined> {
   return readAndUpdate(scope, (copy, store) => {
     if (!copy) return undefined;
-    if (!Number.isFinite(copy.syncedAt) || copy.syncedAt > now || now - copy.syncedAt >= catalogLifetimeMs) {
+    if (!isCatalogCopyCurrent(copy.syncedAt, now)) {
       store.delete(scope);
       return 'expired';
     }

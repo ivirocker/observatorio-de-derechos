@@ -1,3 +1,4 @@
+import { EvidenceLink } from './EvidenceLink';
 import { dimensionLabels } from '../../shared/model/comparison.ts';
 import type { ComparisonValue } from '../../shared/model/comparison.ts';
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
@@ -23,7 +24,7 @@ export function describeComparisonValue(value: ComparisonValue): string {
 }
 
 export function EvidenceLinks({ sources, ids }: { sources: readonly Evidence[]; ids: readonly string[] }) {
-  return sources.filter(({ id }) => ids.includes(id)).map(({ id, title, url }) => <a key={id} href={url}>{title}</a>);
+  return sources.filter(({ id }) => ids.includes(id)).map((source) => <EvidenceLink key={source.id} source={source} />);
 }
 
 export function ImpactAssessment({ change, sources }: { change: Change; sources: readonly Evidence[] }) {

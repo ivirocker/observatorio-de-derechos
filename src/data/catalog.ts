@@ -5,7 +5,7 @@ import { readCatalogCopy, saveCatalogCopy } from './catalog-copy';
 
 const scope = import.meta.env.BASE_URL;
 
-export type CatalogResult = { status: 'ready'; catalog: Catalog; source: 'network' | 'copy'; syncedAt: number } |
+export type CatalogResult = { status: 'ready'; catalog: Catalog; source: 'network' | 'copy'; syncedAt: number; offlineAvailable: boolean } |
   { status: 'failed' | 'expired' };
 
 async function matchesHash(data: string, hash: string): Promise<boolean> {
@@ -45,9 +45,9 @@ export async function loadCatalog(signal: AbortSignal): Promise<CatalogResult> {
       });
       signal.throwIfAborted();
       const syncedAt = Date.now();
-      await saveCatalogCopy(scope, { files, hashes, syncedAt, requestedAt }).catch(() => undefined);
+      const offlineAvailable = await saveCatalogCopy(scope, { files, hashes, syncedAt, requestedAt }).then(() => true, () => false);
       signal.throwIfAborted();
-      return { status: 'ready', catalog, source: 'network', syncedAt };
+      return { status: 'ready', catalog, source: 'network', syncedAt, offlineAvailable };
     } catch {
       signal.throwIfAborted();
     }
@@ -58,7 +58,7 @@ export async function loadCatalog(signal: AbortSignal): Promise<CatalogResult> {
     if (copy === 'expired') return { status: 'expired' };
     if (copy) {
       const catalog = await readCatalog(async (path) => copy.files[path]);
-      return { status: 'ready', catalog, source: 'copy', syncedAt: copy.syncedAt };
+      return { status: 'ready', catalog, source: 'copy', syncedAt: copy.syncedAt, offlineAvailable: true };
     }
   } catch { /* Una copia ausente o dañada necesita una sincronización. */ }
   return { status: 'failed' };

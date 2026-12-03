@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { historyPath } from '../../shared/model/dataset.ts';
 import { readEditorialHistory, type HistoryEntry } from '../data/editorial-history';
+import { readPublicSupplement } from '../data/public-supplement';
 import { formatDate } from '../design-system/format';
 import { detailPath } from '../navigation/routes';
 
@@ -9,22 +10,19 @@ export function EditorialHistory({ catalog, from, to, includeArchive = true }: {
   catalog: Catalog; from?: string; to?: string; includeArchive?: boolean;
 }) {
   const { history, release } = catalog;
-  const [archive, setArchive] = useState<HistoryEntry[]>();
-  const [failure, setFailure] = useState(false);
+  const [result, setResult] = useState<{ version: string; attempt: number; archive: HistoryEntry[] | null }>();
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!includeArchive) return;
     const controller = new AbortController();
-    void readEditorialHistory(catalog, async (path) => {
-      const response = await fetch(import.meta.env.BASE_URL + 'data/' + path, { signal: controller.signal });
-      if (!response.ok) throw new Error('Historial no disponible');
-      return response.json();
-    }).then(
-      (entries) => { if (!controller.signal.aborted) setArchive(entries); },
-      () => { if (!controller.signal.aborted) setFailure(true); },
-    );
+    const accept = (archive: HistoryEntry[] | null) => {
+      if (!controller.signal.aborted) setResult({ version: catalog.manifest.dataVersion, attempt, archive });
+    };
+    void readEditorialHistory(catalog, (path) => readPublicSupplement(path, controller.signal)).then(accept, () => accept(null));
     return () => controller.abort();
   }, [catalog, attempt, includeArchive]);
+  const archive = result?.version === catalog.manifest.dataVersion && result.attempt === attempt ? result.archive : undefined;
+  const failure = archive === null;
   const selected = (date: string) => (!from || date >= from) && (!to || date <= to);
   const current = history ? [{ version: release.dataVersion, ...history }] : [];
   const editions = includeArchive ? (archive ?? current) : current;
@@ -45,7 +43,7 @@ export function EditorialHistory({ catalog, from, to, includeArchive = true }: {
     <>
       {!complete && !failure && <p role="status">Cargando el historial de cortes…</p>}
       {includeArchive && failure && <p role="alert">No se pudo cargar el archivo. Se muestra el corte vigente.{' '}
-        <button type="button" className="button" onClick={() => { setFailure(false); setAttempt((value) => value + 1); }}>Reintentar historial</button>
+        <button type="button" className="button" onClick={() => setAttempt((value) => value + 1)}>Reintentar historial</button>
       </p>}
       {updates.length > 0 ? <ul className="evidence-list">
         {updates.map(({ id, recordedOn, dataVersion, summary, changeIds }) => (

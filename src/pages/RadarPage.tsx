@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { parseRadar, radarPath, type Radar } from '../../shared/model/radar.ts';
 import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
+import { readPublicSupplement } from '../data/public-supplement';
 import { byPublication } from '../data/views';
 import { formatDate } from '../design-system/format';
 import { detailPath, paths, replaceParams } from '../navigation/routes';
@@ -21,10 +22,7 @@ export function RadarPage({ catalog, params }: { catalog: Catalog; params: URLSe
 
   useEffect(() => {
     const controller = new AbortController();
-    void fetch(import.meta.env.BASE_URL + 'data/' + radarPath, { signal: controller.signal }).then(async (response) => {
-      if (!response.ok) throw new Error('Radar no disponible');
-      return parseRadar(await response.json());
-    }).then(
+    void readPublicSupplement(radarPath, controller.signal).then(parseRadar).then(
       (radar) => { if (!controller.signal.aborted) setState({ status: 'ready', radar }); },
       () => { if (!controller.signal.aborted) setState({ status: 'error' }); },
     );

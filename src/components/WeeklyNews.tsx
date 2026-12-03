@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { boeDocumentUrl, parseWeeklyBatch, parseWeeklyIndex, parseWeeklyStatus, weeklyIndexPath, weeklyPath,
   weeklyRecheckPath, weeklyStatusPath } from '../../shared/model/weekly.ts';
 import type { WeeklyBatch, WeeklyStatus } from '../../shared/model/weekly.ts';
+import { readPublicSupplement } from '../data/public-supplement';
 import { formatDate } from '../design-system/format';
 import { paths } from '../navigation/routes';
 import { EmptyState } from './Interface';
@@ -13,11 +14,7 @@ type News = { status: 'loading' } | { status: 'failed' } | {
 const instantDate = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' });
 
 async function loadNews(signal: AbortSignal, selected: string): Promise<News> {
-  async function read(path: string) {
-    const response = await fetch(import.meta.env.BASE_URL + 'data/' + path, { signal });
-    if (!response.ok) throw new Error('Actualización no disponible.');
-    return response.json();
-  }
+  const read = (path: string) => readPublicSupplement(path, signal);
   const index = parseWeeklyIndex(await read(weeklyIndexPath), 'índice semanal');
   const latestDay = index.batches.at(-1);
   const end = selected ? index.batches.find((week) => week === selected) : latestDay;

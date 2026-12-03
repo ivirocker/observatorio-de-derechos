@@ -151,3 +151,5 @@ Los conectores se ejecutan localmente con Node y operan sobre recursos públicos
 La caché de respuestas dura 24 horas. El BOE puede reutilizarla entre ejecuciones en `local/source-cache/`, que se ignora en Git. Las descargas del Congreso solo se reutilizan en memoria durante la ejecución. Las referencias descargadas conservan URL, fecha y hora de consulta, tipo de contenido y SHA-256. Se agrupan las consultas simultáneas idénticas y se detectan registros contradictorios con la misma identidad. Estos comandos preparan evidencias para el proceso editorial.
 
 El [encargo 023](../prompts/023-optimizacion-integral.md) define la fase de optimización. Las condiciones vigentes y la evidencia del 3 de diciembre de 2026 se enlazan en la [medición de recursos](RESOURCE_OPTIMIZATION.md).
+
+El [encargo 024](../prompts/024-auditoria-integral.md) define la auditoría técnica. Los enlaces cotejados, los resultados y los criterios pendientes están en la [auditoría integral](SOFTWARE_AUDIT.md).
