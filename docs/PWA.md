@@ -1,6 +1,6 @@
 # Instalar y usar el Observatorio sin conexión
 
-Abre el Observatorio por HTTPS desde la URL confirmada en el [informe de migración](../GITHUB_MIGRATION_REPORT.md). La vista previa de `npm.cmd run preview:pages` en `127.0.0.1` también admite Service Workers e instalación de prueba en el equipo que la sirve.
+Abre el Observatorio por HTTPS desde la URL pública confirmada en el [informe de entrega](../INFORME_FINAL.md). La vista previa de `npm.cmd run preview:pages` en `127.0.0.1` también admite Service Workers e instalación de prueba en el equipo que la sirve.
 
 - **Android.** En Chrome, toca **Instalar Observatorio** si aparece. También puedes abrir el menú de Chrome y seleccionar la opción de instalación o de añadir a la pantalla de inicio. El nombre de la opción depende del navegador y del dispositivo.
 - **Windows.** En Chrome o Edge, usa **Instalar Observatorio** o el icono de instalación de la barra de direcciones. La app se abre en una ventana propia. El navegador permite retirarla desde la gestión de aplicaciones.

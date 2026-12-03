@@ -36,3 +36,5 @@ La caída de memoria se midió en el informe histórico de cobertura. Ese proces
 3. La prueba Playwright de PWA observa las peticiones del corte en una visita inicial y en la recarga. Verifica también recuperación sin conexión, caducidad, actualización del Service Worker y navegación sin red a una vista diferida.
 
 Los tiempos y costes reales de Actions, Pages y Workers AI están pendientes de la primera ejecución autorizada. El objetivo sigue en 0 €/mes, con servicios externos sin activar en esta fase. Véanse la [política de costes](COST_POLICY.md) y el [estado de la migración](../GITHUB_MIGRATION_REPORT.md).
+
+La entrega añadió una [medición móvil de LCP y CLS](../INFORME_FINAL.md#rendimiento-móvil) sobre el mismo corte y verificó la mejora del desplazamiento visual. El criterio de LCP queda abierto en [KI-010](KNOWN_ISSUES.md).

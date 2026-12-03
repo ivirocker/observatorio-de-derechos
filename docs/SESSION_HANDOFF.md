@@ -12,6 +12,8 @@ La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local 
 
 ## Próximos pasos
 
+La tarea interrumpida fue la [entrega definitiva](../prompts/026-entrega-definitiva.md). Ya existían el clon limpio, las baterías completas de la revisión de partida y el primer borrador de los manuales. La reanudación consolidó los documentos, retomó la medición del artefacto y registró la matriz de [aceptación](../INFORME_FINAL.md). La etiqueta estable depende del resultado pendiente en GitHub, la cobertura y las comprobaciones de calidad. La [medición de rendimiento](../INFORME_FINAL.md#informe-final-de-pruebas) define el perfil para continuar KI-010.
+
 La [auditoría integral](SOFTWARE_AUDIT.md) registra las correcciones y los pendientes por gravedad. Para la aceptación final acredita primero el HTTPS público y la ejecución alojada de Actions. Después completa el cotejo editorial y las comprobaciones de recepción y acceso con los casos del informe.
 
 En la primera ejecución autorizada, registra tiempos y uso de Actions y contrasta el primer lote de Workers AI con el panel de cuota. Usa la [medición local y los presupuestos](RESOURCE_OPTIMIZATION.md) como referencia. Si el catálogo se acerca a 3 MB, divide la proyección pública por periodos con pruebas de equivalencia y navegación sin red.

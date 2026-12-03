@@ -2,7 +2,7 @@
 
 ## Entradas y ejecución
 
-El [workflow](../.github/workflows/deploy-pages.yml) define una actualización semanal y un disparo manual en la rama `main`. El [manual de operación](OPERATIONS.md) detalla el horario y las modalidades `update`, `preview`, `deploy` y `rollback`. La operación habitual se ejecuta en runners estándar de GitHub. El control operativo se basa en el último intervalo publicado y en el último intento que registra Actions.
+El [workflow](../.github/workflows/deploy-pages.yml) define una actualización semanal y un disparo manual en la rama `main`. El horario es lunes a las 07:23 en Europe/Madrid. GitHub programa sobre la rama predeterminada y puede retrasar o desactivar el evento programado si un repositorio público pasa 60 días sin actividad. [Eventos programados de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) La operación habitual se ejecuta en runners estándar de GitHub. El control operativo se basa en el último intervalo publicado y en el último intento que registra Actions.
 
 | Paso | Operación y evidencia |
 | --- | --- |
@@ -11,6 +11,31 @@ El [workflow](../.github/workflows/deploy-pages.yml) define una actualización s
 | 3 · Extraer y analizar | Seleccionar un máximo de seis originales y ocho comparaciones por intervalo. El lote semanal de IA tiene hasta cuatro tareas. Las demás conservan su lugar según antigüedad y estado de revisión. La selección deduplica por norma, bloque y huellas de ambas redacciones. Verifica las dos huellas antes de enviar el material a Workers AI. La autenticación y la inferencia se ejecutan en el paso de IA, cuando el plan gratuito y la reserva se han comprobado. |
 | 4 · Validar | Ejecutar las puertas de abajo. Separar candidatos ambiguos y registrar qué evidencia o revisión falta. Generar los JSON y el historial mediante lógica determinista. |
 | 5 · Publicar | Compilar y probar con permiso de lectura. Si hay cambios, transferir únicamente el commit de los JSON semanales a un trabajo con permiso de escritura. Comprobar el padre, el SHA y los archivos permitidos. Hacer push de avance rápido. Desplegar el artefacto probado en el mismo workflow y cotejar el SHA publicado por HTTPS. |
+
+## Actualización manual
+
+En un repositorio activo y autorizado, abre **Actions → Actualizar y publicar Observatorio → Run workflow** y selecciona `main`.
+
+| Operación | Resultado esperado |
+| --- | --- |
+| `preview` | Consulta fuentes, valida, compila y ejecuta la batería. Usa permisos de lectura y omite IA autenticada, guardado y despliegue. En privado puede consumir la asignación de la cuenta. |
+| `update` | Procesa el siguiente intervalo y un posible reintento, pasa las pruebas, guarda un commit si hay cambios y publica la revisión. Puede preparar borradores de IA cuando se activa el proveedor autorizado. |
+| `deploy` | Compila, prueba y publica el `main` actual sin adquirir un intervalo nuevo. |
+| `rollback` | Compila una revisión anterior comprobada. Usa `revision` con el SHA completo y sigue la [guía de recuperación](RECOVERY.md). |
+
+Para ensayar en un clon de trabajo sin Actions, ejecuta `npm.cmd run update:weekly` con red a fuentes oficiales. El comando usa el día de Madrid y escribe en `public/data/weekly/` cuando hay avance o recuperación. Revisa el resumen y las diferencias con `git status --short` y `git diff -- public/data/weekly`. Después usa `npm.cmd test` y `npm.cmd run test:e2e`. El ensayo local carece de publicación remota. Para incorporar fichas al catálogo jurídico sigue el [procedimiento histórico](HISTORICAL_BACKFILL.md#preparar-el-corte-y-exponer-la-cobertura).
+
+## Trabajos de GitHub Actions
+
+| Workflow o trabajo | Función |
+| --- | --- |
+| [Verificar memoria](../.github/workflows/check-memory.yml) | Valida la estructura, los prompts y las referencias en pushes a `main` y solicitudes de incorporación. |
+| [Verificar aplicación](../.github/workflows/check-application.yml) | Ejecuta pruebas en solicitudes de incorporación y en cambios de aplicación en `main` mientras el despliegue automático no las cubra. |
+| `prepare` | Obtiene el código y ejecuta adquisición, IA si procede, pruebas y compilación con permiso de lectura. Produce el artefacto y, si hay cambios de datos, el bundle de transferencia. |
+| `persist` | Comprueba padre, revisión y rutas del commit semanal. Usa permiso de escritura solo para guardar el commit validado, sin forzar la rama. |
+| `deploy` | Consume el artefacto probado con permisos de Pages e identidad del entorno. Comprueba el SHA público y los recursos de HTTPS. |
+
+La concurrencia serializa las ejecuciones de actualización, despliegue y recuperación. Los presupuestos de tiempo y retención se mantienen en la [política de costes](COST_POLICY.md). La [administración](OPERATIONS.md#activar-el-entorno-autorizado) enumera la configuración necesaria y separa variables de secretos.
 
 ## Archivos y alcance público
 
@@ -37,7 +62,7 @@ Las referencias sobre sumarios, costes, programación y despliegue están en [fu
 
 ## Implementación de la adquisición semanal
 
-El comando `npm run update:weekly` lee el [índice versionado](../public/data/weekly/index.json), valida los cortes archivados y adquiere un intervalo de hasta 14 fechas completas. La primera consulta revisita del 26 de noviembre al 2 de diciembre de 2026 para comprobar que la semana se puede reconstruir sin los puntos de control del equipo. Las siguientes empiezan justo después del último intervalo. Un HTTP 404 del BOE solo se admite como día sin edición cuando lo confirma el calendario oficial. Una fecha sin resolver bloquea el avance del BOE.
+El comando `npm run update:weekly` lee el [índice versionado](../public/data/weekly/index.json), valida los cortes archivados y adquiere un intervalo de hasta 14 fechas completas. El primer ensayo reconstruyó del 26 de noviembre al 2 de diciembre de 2026 desde las fuentes. Con el índice vigente, cada intervalo nuevo empieza justo después del último guardado. Un HTTP 404 del BOE solo se admite como día sin edición cuando lo confirma el calendario oficial. Una fecha sin resolver bloquea el avance del BOE.
 
 El lote conserva la huella y URL oficial por fecha y las referencias BOE-A del cribado. Coteja hasta seis XML originales de normas prioritarias y hasta ocho parejas de textos por coincidencia exacta de precepto, referencia y publicación de la modificación. Las comparaciones conservan huellas de las redacciones y mantienen pendientes el análisis del impacto, la vigencia y los vínculos parlamentarios. Los JSON públicos contienen referencias, fechas, huellas y recuentos agregados. El catálogo jurídico conserva su propio manifiesto y su revisión editorial.
 

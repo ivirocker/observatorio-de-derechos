@@ -14,6 +14,7 @@
 | F7 | Artefacto verificado, pendiente de autorización | La [compilación de Pages](OPERATIONS.md#comprobar-el-artefacto-de-publicación) funciona en local. La [activación y la prueba pública](../GITHUB_MIGRATION_REPORT.md) siguen pendientes. |
 | F8 | Implementada y probada localmente | [PWA](PWA.md) instalable, con copia normativa validada y caducidad. La instalación en Android físico y la prueba sobre Pages siguen pendientes en [KI-008](KNOWN_ISSUES.md) y [KI-007](KNOWN_ISSUES.md). |
 | F9 | Optimización medida localmente | [Resultados y presupuestos](RESOURCE_OPTIMIZATION.md). La cuota en cuentas y el consumo de Actions y Workers AI se medirán en las primeras ejecuciones autorizadas de F6 y F7. |
+| F10 | Entrega local verificada | [Manual e informe de entrega](../INFORME_FINAL.md). La publicación, la automatización alojada, la cobertura y la aceptación final siguen abiertas. |
 
 La F0 incluye también el [catálogo de skills](SKILLS.md). Quedaron instaladas siete skills de terceros y dos propias. Codex detectó el catálogo y su validador comprobó los metadatos de las skills. El procedimiento jurídico se contrastó con el caso de la reforma del artículo 49 recogido en [fuentes](SOURCES.md). Las pruebas sobre una PR real dependen del acceso remoto autorizado.
 
@@ -62,3 +63,5 @@ La fase PWA incorpora la [instalación y consulta sin red](PWA.md). En Windows p
 La optimización conserva el corte `2026-12-03.2` y los 55 archivos JSON de distribución. Pasaron 99 pruebas de Vitest y 36 recorridos de Playwright. También se verificaron los límites del artefacto con lint, TypeScript estricto, comprobación de memoria y actionlint. El ensayo local de transferencia entre clones superficiales conservó el padre y el SHA del bundle semanal. Véase la [auditoría de recursos](RESOURCE_OPTIMIZATION.md).
 
 La [auditoría integral](SOFTWARE_AUDIT.md) corrigió recuperación del historial, avisos y caducidad offline, el acceso a una sentencia y la política de contenido. En Windows pasaron 99 pruebas de Vitest y 41 recorridos de Playwright. El ensayo semanal local consultó fuentes reales y conservó la carga parcial del Congreso. La comprobación de Pages devolvió 404. La puesta en servicio y la cobertura completa continúan pendientes.
+
+La entrega reanudada consolidó los manuales, verificó 26 archivos de prompts y 10 skills y ejecutó las baterías finales. La medición móvil redujo el CLS de 0,315 a 0,011 en panorama, explorador y ficha. El LCP sigue por encima del criterio de laboratorio. [Pruebas, límites y aceptación](../INFORME_FINAL.md#informe-final-de-pruebas)

@@ -88,7 +88,7 @@ dd { font-weight: 650; }
 strong { font-weight: 700; }
 
 #root { display: flex; flex-direction: column; min-height: 100dvh; }
-main { flex: 1; }
+main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .shell { width: min(100% - 5rem, 77rem); margin-inline: auto; }
 .muted { color: var(--muted); }
 .lead { color: var(--muted); max-width: 64ch; font-size: clamp(1.05rem, 1.55vw, 1.25rem); }

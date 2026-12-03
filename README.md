@@ -1,56 +1,68 @@
 # Observatorio de Derechos
 
-Proyecto de seguimiento de derechos en España con legislación y actividad parlamentaria documentadas. Abre [AGENTS.md](AGENTS.md) para recuperar el contexto y consulta el [informe de migración](GITHUB_MIGRATION_REPORT.md) para ver el estado de GitHub y del sitio.
+Sitio en español para consultar cambios de derechos en España desde 2020 con legislación y actividad parlamentaria documentadas. El catálogo distingue hechos acreditados, interpretaciones y aspectos pendientes. La cobertura pública corresponde a las fichas del corte y a los periodos declarados.
+
+La aplicación se distribuye como sitio estático y PWA. La actualización prevista usa GitHub Actions y puede funcionar con el catálogo existente si Workers AI está deshabilitado. Consulta el [estado de entrega, repositorio y URL pública](INFORME_FINAL.md).
 
 ## Ejecutar la aplicación en Windows
 
-Abre el repositorio en Visual Studio Code y ejecuta estos comandos desde su terminal PowerShell con Node.js 24 LTS y npm. La aplicación muestra el corte vigente, las fichas documentadas y sus indicadores de cobertura. Consulta el [estado](docs/PROJECT_STATUS.md) para conocer el alcance.
+Instala Git, Node.js 24 LTS con npm y Python 3 para validar la memoria. Abre la raíz del proyecto en Visual Studio Code o PowerShell. Si tienes acceso al repositorio, clona la revisión indicada en el informe. En otro shell puedes usar `npm` donde los ejemplos usan `npm.cmd`.
 
 ```powershell
+git clone https://github.com/ivirocker/observatorio-de-derechos.git
+Set-Location observatorio-de-derechos
 npm.cmd ci
 npm.cmd run dev
 ```
 
-Abre la URL local que imprime Vite. Con otro shell puedes usar `npm` en lugar de `npm.cmd`.
+Abre la URL que imprime Vite. El sitio funciona con los JSON versionados y no requiere credenciales en el navegador. El archivo [.env.example](.env.example) documenta la ruta base local, el buzón público opcional y las variables de automatización. Para probar una instalación PWA local, usa la compilación de producción y la vista previa, en el equipo que la sirve.
+
+```powershell
+npm.cmd run deploy:prepare
+npm.cmd run preview:pages
+```
+
+## Pruebas y comandos
+
+```powershell
+npm.cmd run e2e:install
+npm.cmd test
+npm.cmd run test:e2e
+```
+
+`e2e:install` instala Chromium para las pruebas. `test:e2e` valida lint, tipos y datos, construye para Pages, comprueba el artefacto y ejecuta la navegación. Consulta el [informe de pruebas](INFORME_FINAL.md#informe-final-de-pruebas).
 
 | Comando npm | Acción |
 | --- | --- |
-| `run lint`, `run typecheck`, `run validate:data` | Revisan reglas de código, TypeScript estricto y el contrato, linaje e inventario de datos por separado. |
-| `run validate` | Ejecuta esas tres comprobaciones. |
-| `test` | Ejecuta pruebas unitarias y de integración con Vitest. |
-| `test:e2e:prepared` | Reutiliza `dist/` para pruebas Playwright durante el desarrollo. Tras editar código o datos, recompila antes de usarlo. |
-| `run e2e:install` y `run test:e2e` | Instala el Chromium de prueba una vez. Después valida y compila para Pages, inicia la vista previa y ejecuta Playwright. |
-| `run build` y `run preview` | Genera y sirve el artefacto con la ruta base local. |
-| `run deploy:prepare` y `run preview:pages` | Genera y sirve `dist/` bajo `/observatorio-de-derechos/` para probar la entrega estática. |
+| `run validate` | Ejecuta lint, TypeScript estricto y validación del catálogo. Los comandos individuales son `lint`, `typecheck` y `validate:data`. |
+| `test -- tests/integration/history.test.ts` | Ejecuta las pruebas de historial durante un cambio focalizado. |
+| `run test:e2e:prepared -- pwa.spec.ts` | Ejecuta el recorrido PWA sobre el `dist/` ya compilado. Recompila tras editar código o datos. |
+| `run build` y `run preview` | Compilan y sirven el artefacto con la ruta base local. |
 | `run update:check` | Comprueba localmente el corte y el estado de configuración de IA. |
-| `run update:weekly` | Adquiere el siguiente intervalo de fuentes y prepara los JSON del tablón. |
-| `run sources:boe -- 2024-02-17` | Enumera disposiciones del sumario oficial. También consulta metadatos, publicaciones originales y consolidación. |
-| `run sources:congress -- document URL` | Registra la referencia y la huella de un PDF oficial. También consulta expedientes y votaciones e importa actividad documentada. |
+| `run update:weekly` | Adquiere fuentes y prepara los JSON del tablón. Sigue la [actualización manual](docs/UPDATE_PIPELINE.md#actualización-manual). |
 
-Los [comandos de fuentes oficiales](docs/SOURCES.md#conectores-y-alternativas) incluyen ejemplos reproducibles y el procedimiento del Congreso ante un fallo de acceso. La [guía de reconstrucción histórica](docs/HISTORICAL_BACKFILL.md) explica cómo buscar y reanudar los lotes y preparar un corte con sus indicadores.
+## Guías
 
-[.env.example](.env.example) muestra la configuración disponible. El frontend funciona sin credenciales. Para otra ruta base local, usa `OBSERVATORIO_BASE_PATH` con barras inicial y final y vuelve a compilar. El [manual de uso y operación](docs/OPERATIONS.md) explica cómo consultar la web, ejecutar la actualización, publicar y recuperar una versión. La [arquitectura](docs/ARCHITECTURE.md) describe la separación entre el sitio y la actualización.
-
-El [sistema de diseño](docs/DESIGN_SYSTEM.md) describe los estilos, las diez vistas y los recorridos de accesibilidad. Las capturas de Playwright se generan en `test-results/`.
-
-La [guía de funcionalidades avanzadas](docs/ADVANCED_FEATURES.md) explica los filtros, el radar, el asistente y la activación del buzón editorial.
+| Tarea | Documento |
+| --- | --- |
+| Consultar, comparar, guardar temas o comunicar un error | [Manual de usuario](docs/USER_GUIDE.md) |
+| Instalar en Android o Windows y consultar sin red | [Guía PWA](docs/PWA.md) |
+| Administrar GitHub y publicar | [Manual de administración](docs/OPERATIONS.md) |
+| Mantener datos, código, permisos y presupuesto | [Guía de mantenimiento](docs/MAINTENANCE.md) |
+| Operar la actualización semanal o manual | [GitHub Actions y actualización](docs/UPDATE_PIPELINE.md) |
+| Recuperar un corte o un despliegue | [Guía de recuperación](docs/RECOVERY.md) |
+| Activar Workers AI o evaluar otro proveedor | [Workers AI](docs/WORKERS_AI.md) · [Sustitución del proveedor](docs/AI_PROVIDER.md) |
+| Consultar las fuentes y decisiones editoriales | [Fuentes oficiales](docs/SOURCES.md#fuentes-jurídicas-primarias) · [Metodología](docs/ANALYSIS_METHOD.md) · [Reconstrucción histórica](docs/HISTORICAL_BACKFILL.md) |
+| Revisar la arquitectura y el plan | [Arquitectura](docs/ARCHITECTURE.md) · [Costes](docs/COST_POLICY.md) · [Hoja de ruta](docs/ROADMAP.md) · [Limitaciones](INFORME_FINAL.md#informe-de-limitaciones) |
 
 ## Recuperar el contexto
 
-En Codex u otro agente con acceso a archivos, abre la carpeta del repositorio. Con el acceso remoto autorizado, también puedes abrir un clon de GitHub. Si usas ChatGPT u otro cliente sin acceso al repositorio, comparte una copia autorizada de la revisión y especifica su identificador de commit. Entrega primero `AGENTS.md` y los documentos que indica para el inicio. Facilita los documentos de la tabla de lectura a medida que la tarea los requiera.
-
-Para iniciar una sesión nueva sin usar un chat anterior, indica al agente que lea `AGENTS.md` y que identifique la revisión, el estado, el próximo paso y las decisiones aplicables antes de actuar.
+Abre [AGENTS.md](AGENTS.md) en un clon autorizado o en una copia aprobada por el propietario. Identifica el commit, comprueba [estado](docs/PROJECT_STATUS.md) y [relevo](docs/SESSION_HANDOFF.md), y consulta los documentos de la tarea. Los [prompts originales](prompts/README.md), las [decisiones](docs/DECISIONS.md), las [skills](docs/SKILLS.md) y el [historial](CHANGELOG.md) viajan con Git. Si un agente carece de acceso al repositorio, comparte la revisión autorizada y esas rutas de entrada.
 
 ## Comprobar la memoria
 
-Ejecuta este comando desde la raíz con Git y Python 3.
-
-```sh
-python .github/workflows/check_memory.py
+```powershell
+python -X utf8 .github/workflows/check_memory.py
 ```
 
-La comprobación identifica los archivos versionados mediante el índice de Git y lee su contenido en la copia de trabajo. En una modificación local, añade al índice los archivos nuevos después de revisarlos. El [workflow de GitHub Actions](.github/workflows/check-memory.yml) ejecuta la misma comprobación.
-
-## Historial y fuentes
-
-Consulta el [registro de cambios](CHANGELOG.md) para los hitos, el [registro de fuentes](docs/SOURCES.md) para la procedencia y el [archivo de prompts](prompts/README.md) para las instrucciones originales.
+El validador parte del índice de Git y lee los archivos de trabajo. Revisa y añade al índice los documentos nuevos antes de ejecutarlo. [Workflow de memoria](.github/workflows/check-memory.yml)

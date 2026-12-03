@@ -31,3 +31,5 @@
 - Se reduce el tamaño inicial y las descargas repetidas, se acota el uso de IA y se fijan [presupuestos medidos de rendimiento](docs/RESOURCE_OPTIMIZATION.md).
 
 - La [auditoría integral](docs/SOFTWARE_AUDIT.md) corrige avisos de recuperación, caducidad offline, acceso a una sentencia y seguridad del HTML de producción. Registra pruebas de navegador y fuentes, y los criterios pendientes de puesta en servicio.
+
+- Se consolidan los manuales de usuario, administración, mantenimiento, recuperación y sustitución del proveedor de IA. La [entrega](INFORME_FINAL.md) registra el resultado de las pruebas, el presupuesto, la cobertura y los criterios pendientes de la versión estable.

@@ -12,6 +12,7 @@
 | F7 · Puesta en servicio autorizada | Aprobar remoto, credenciales, cuotas y canal de errores. Activar Pages, el primer corte público y el trabajo semanal previsto. | F1 completada. Verificar OPS-001 a OPS-004 en los entornos autorizados, incluida una ejecución programada y la recuperación de una ejecución fallida. Una sesión anónima prueba los flujos esenciales y la recepción real de APP-013. QA-001 y QA-002 tienen evidencia de salida. Registrar URL, commit, corte de datos y ejecución. |
 | F8 · PWA adicional | Incorporar instalación y consulta del último corte accesible sin red. | Aceptar EXT-001 y comprobar que la aplicación publicada sigue cargando datos actuales tras recuperar la conexión. |
 | F9 · Optimización integral | Reducir la carga inicial, las descargas repetidas y el presupuesto operativo. | Medir frente al mismo corte, comprobar equivalencia de datos y rutas, demostrar la reutilización del corte y la navegación PWA y ejecutar las baterías completas. Registrar por separado el consumo real de servicios cuando estén autorizados. Véase la [auditoría](RESOURCE_OPTIMIZATION.md). |
+| F10 · Entrega y relevo | Preparar la documentación y los procedimientos reproducibles sin un agente. | Completar el [informe](../INFORME_FINAL.md), comprobar los manuales, el archivo de encargos, el catálogo de skills y las baterías. La etiqueta estable depende de la aceptación esencial. |
 
 F3 a F6 pueden avanzar localmente sin esperar F1. La publicación y las integraciones con credenciales se solicitan cuando sean necesarias para F7. La [ficha de requisitos](REQUIREMENTS.md) contiene el detalle de las comprobaciones.
 
@@ -24,3 +25,17 @@ La [guía de funcionalidades avanzadas](ADVANCED_FEATURES.md) describe la entreg
 Define sus criterios concretos antes de empezar. Registra en [estado](PROJECT_STATUS.md) cada resultado verificado, con el comando o recorrido ejecutado, el entorno y la evidencia pertinente. Los criterios pendientes mantienen abierta la fase y se reflejan en [problemas](KNOWN_ISSUES.md) o en el [relevo](SESSION_HANDOFF.md).
 
 En las fases de implementación distingue la comprobación de tipos y compilación de la aceptación funcional. Comprueba los recorridos afectados desde su punto de entrada habitual, incluido el comportamiento ante errores cuando aplique. Si la fase afecta al flujo de desarrollo, comprueba el recorrido en Windows y Visual Studio Code. Si afecta a servicios, registra la estimación conforme a la [política de costes](COST_POLICY.md).
+
+## Mejoras futuras
+
+| Prioridad | Trabajo | Resultado comprobable |
+| --- | --- | --- |
+| Antes de la versión estable | Poner en servicio GitHub Pages y verificar actualización autónoma, recuperación, destinatario de avisos y PWA sobre HTTPS. | Registrar URL, revisión, ejecución `update`, evento programado, recuperación, recepción e instalación real. Seguir las [acciones de aceptación](../INFORME_FINAL.md#acciones-manuales-pendientes). |
+| Antes de la versión estable | Completar el cotejo editorial exigido por el alcance y la aceptación de calidad. Empezar por trabajo, prestaciones, territorios y actividad parlamentaria. | Publicar cobertura por fuente y periodo, documentar huecos y verificar íntegramente los criterios de [QA-002](REQUIREMENTS.md), incluidos rendimiento y revisión manual de accesibilidad. |
+| Tras la puesta en servicio | Ampliar el radar y automatizar la comprobación de accesibilidad de enlaces institucionales. | Acreditar más fases, recuentos y vínculos por fecha con ejemplos cotejados. Registrar los fallos de acceso y la ruta documental alternativa. |
+| Conforme crezca el catálogo | Dividir las tablas públicas por periodos con índices compartidos y revisar descubrimiento de fichas sin fragmentos. | Medir la transferencia y la navegación móvil. Preservar enlaces existentes, trazabilidad jurídica, filtros y consulta offline. |
+| Si se autoriza el servicio | Acreditar un espacio privado para los borradores y evaluar la sustitución de Workers AI cuando cambien cuotas o disponibilidad. | Recuperar el borrador exacto, comprobar evidencia y coste, y verificar el retorno al modo determinista. [Procedimiento de IA](AI_PROVIDER.md) |
+
+## Etiqueta estable
+
+La etiqueta estable requiere que la [matriz de entrega](../INFORME_FINAL.md#estado-de-las-funcionalidades-y-criterios) acredite los criterios esenciales, incluidas las comprobaciones públicas y la recuperación. Una vez acreditados, comprueba el historial de versiones y crea una etiqueta Git anotada para el SHA validado. La sincronización de esa etiqueta y una publicación de GitHub requieren autorización.

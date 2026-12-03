@@ -32,7 +32,7 @@ Los dos primeros comandos preparan el lote y estiman la reserva sin llamar al mo
 
 La selección requiere una única versión de la norma y fecha indicadas. Conserva la redacción precedente si existe, el identificador de ambas, el localizador y la huella del XML. El lote indica cuando el origen falla o el material es insuficiente. Selecciona solo preceptos pertinentes y evita remitir documentación con datos personales. Un bloque que exceda el tamaño permitido requiere una selección más acotada o una síntesis editorial cotejada.
 
-El lote explícito `--live` usa las credenciales del entorno de Node o del `.env` local ignorado por Git. En GitHub Actions, si se autoriza esa ejecución, usa los secretos `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` de un entorno restringido. Configura únicamente un token de cuenta con Workers AI Read y Billing Read. `CLOUDFLARE_AI_MODEL` es opcional y se limita al modelo comprobado. `CLOUDFLARE_AI_DAILY_NEURONS` permite reducir el presupuesto. La aplicación estática consume el catálogo versionado.
+El lote explícito `--live` usa las credenciales del entorno de Node o del `.env` local ignorado por Git. En GitHub Actions, si se autoriza esa ejecución, usa los secretos `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` del repositorio, disponibles para el paso de inferencia del trabajo `prepare`. Configura únicamente un token de cuenta con Workers AI Read y Billing Read. `CLOUDFLARE_AI_MODEL` es opcional y se limita al modelo comprobado. `CLOUDFLARE_AI_DAILY_NEURONS` permite reducir el presupuesto. La aplicación estática consume el catálogo versionado.
 
 ## Validación y recuperación
 
@@ -43,7 +43,7 @@ El lote explícito `--live` usa las credenciales del entorno de Node o del `.env
 - Conserva el mismo directorio privado de uso entre ejecuciones y evita agentes simultáneos con directorios distintos para la misma cuenta. Una automatización remota necesita almacenamiento persistente del registro y exclusión mutua. Si queda un bloqueo tras un cierre abrupto, comprueba que el proceso terminó antes de retirar ese archivo de bloqueo. Conserva el JSON de reservas.
 - `pending-configuration`, `pending-quota`, `pending-provider`, `pending-source`, `pending-material`, `pending-validation` y `pending-lock` identifican la causa del aplazamiento. Reanudar el mismo lote aprovecha los borradores válidos. El proceso escribe solo archivos privados de IA y caché de fuentes. La revisión y actualización de un corte pasan por las [puertas de publicación](UPDATE_PIPELINE.md#puertas-de-publicación).
 
-La interfaz [AnalysisProvider](../automation/ai/provider.ts) concentra la comprobación de modalidad gratuita, la reserva por solicitud y la inferencia. Otro proveedor debe aportar estos controles y pasar las mismas pruebas de lote y contrato. Una sustitución requiere revisar el precio, la disponibilidad y el esquema admitido.
+La interfaz [AnalysisProvider](../automation/ai/provider.ts) concentra la comprobación de modalidad gratuita, la reserva por solicitud y la inferencia. Otro proveedor debe aportar estos controles y pasar las mismas pruebas de lote y contrato. El [procedimiento de sustitución](AI_PROVIDER.md) define los controles, las pruebas y el retorno al proveedor anterior.
 
 ## Ejecución semanal alojada
 

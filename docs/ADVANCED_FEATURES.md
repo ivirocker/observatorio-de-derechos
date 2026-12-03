@@ -8,7 +8,7 @@ El explorador, el comparador, la cronología, las votaciones, el radar, las nove
 
 ## Radar, novedades e historial
 
-El radar conserva una [muestra de expedientes con fase documentada](../public/data/radar.json), validada por identidad, URL institucional y fechas. Las normas se muestran aparte a partir del corte revisado y conservan la fecha de esa revisión. El primer expediente muestra la fase de enmiendas del proyecto sobre violencia vicaria en la Comisión de Igualdad. El alcance de la muestra y su procedencia están en [fuentes](SOURCES.md).
+El radar conserva una [muestra de expedientes con fase documentada](../public/data/radar.json), validada por identidad, URL institucional y fechas. Las normas se muestran aparte a partir del corte revisado y conservan la fecha de esa revisión. La muestra actual documenta el último trámite cotejado y la caducidad por disolución del expediente sobre violencia vicaria. El alcance de la muestra y su procedencia están en [fuentes](SOURCES.md).
 
 El tablón enlaza candidatos y fuentes por fecha de adquisición y muestra las actualizaciones y correcciones editoriales del intervalo. El historial público lee el linaje de los cortes estructurados y enlaza las fichas y registros originales. El [corte 2026-12-03.1](../public/data/releases/2026-12-03.1/history.json) documenta la rectificación del objeto de la votación de 2020 y el primer desglose oficial de un grupo. Los indicadores de fiabilidad cuentan fichas verificadas, impactos pendientes, votaciones documentadas e indicadores con cobertura incompleta. Los denominadores desconocidos permanecen sin estimar.
 

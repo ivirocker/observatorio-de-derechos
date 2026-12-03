@@ -4,7 +4,7 @@
 
 Las skills están instaladas y versionadas en `.agents/skills/`. Abre la raíz del repositorio en Codex para que descubra ese catálogo. El campo `description` de cada skill orienta la selección automática. También puedes mencionar `$nombre-de-la-skill` en la tarea pertinente. En un cliente que carezca de descubrimiento, abre su `SKILL.md` desde este índice.
 
-El clon de GitHub contiene el mismo catálogo. Las tareas semanales de producción usan los scripts del repositorio directamente y se ejecutan sin un agente.
+El catálogo se conserva en cada clon o copia autorizada de la revisión que lo incorpora. Las tareas semanales de producción usan los scripts del repositorio directamente y se ejecutan sin un agente.
 
 Activa una skill cuando la tarea cumpla el criterio de su fila. Lee las referencias internas que necesite el caso. Las funciones de creación visual, revisión de interfaz, pruebas de navegador y revisión de seguridad tienen criterios distintos. La instalación contiene instrucciones y recursos. Las herramientas de ejecución se resuelven cuando una tarea concreta las requiere y conforme a las [reglas de autorización](PROJECT_RULES.md).
 

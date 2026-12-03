@@ -153,3 +153,5 @@ La caché de respuestas dura 24 horas. El BOE puede reutilizarla entre ejecucion
 El [encargo 023](../prompts/023-optimizacion-integral.md) define la fase de optimización. Las condiciones vigentes y la evidencia del 3 de diciembre de 2026 se enlazan en la [medición de recursos](RESOURCE_OPTIMIZATION.md).
 
 El [encargo 024](../prompts/024-auditoria-integral.md) define la auditoría técnica. Los enlaces cotejados, los resultados y los criterios pendientes están en la [auditoría integral](SOFTWARE_AUDIT.md).
+
+La revisión de [entrega definitiva](../prompts/026-entrega-definitiva.md) incorporó al archivo las [consultas de estado](../prompts/025-consultas-de-estado.md) que estaban dispersas. El [informe final](../INFORME_FINAL.md) vincula las pruebas y el alcance con las fuentes vigentes.
