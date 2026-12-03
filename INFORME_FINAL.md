@@ -7,7 +7,7 @@
 | Repositorio | [ivirocker/observatorio-de-derechos](https://github.com/ivirocker/observatorio-de-derechos), público y sincronizado con autorización expresa. El SHA remoto y las ejecuciones se registran en el [informe de migración](GITHUB_MIGRATION_REPORT.md). |
 | URL pública real | [URL asignada por GitHub Pages](https://ivirocker.github.io/observatorio-de-derechos/). HTTPS obligatorio. El primer despliegue y la comprobación anónima siguen pendientes. |
 | Disponibilidad local | La aplicación estática funciona mediante el [README](README.md#ejecutar-la-aplicación-en-windows). El catálogo, las herramientas, la memoria y la automatización se conservan en Git. |
-| Último estado operativo | Actions habilitado y primer ensayo alojado registrado en el [informe de migración](GITHUB_MIGRATION_REPORT.md). El bloqueo de gasto del almacenamiento compartido se debe verificar antes de publicar los artefactos. |
+| Último estado operativo | Actions habilitado. El [ensayo alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47174381332) pasó 102 pruebas de Vitest, 41 de Playwright y la compilación validada. El bloqueo de gasto del almacenamiento compartido se debe verificar antes de publicar los artefactos. |
 
 ## Estado de las funcionalidades y criterios
 
@@ -17,7 +17,7 @@ La siguiente tabla aplica los criterios de [REQUIREMENTS.md](docs/REQUIREMENTS.m
 | --- | --- | --- |
 | MEM-001 | Memoria y contexto de proyecto | Verificado en local. [AGENTS.md](AGENTS.md) permite identificar el estado, el alcance, reglas, memorias y próximos pasos. |
 | MEM-002 | Prompts, historial y decisiones | Verificado en local. Se comprobaron los 26 archivos numerados del [archivo](prompts/README.md) y el catálogo de [skills](docs/SKILLS.md). Las consultas y reanudaciones equivalentes se documentan sin duplicar el mismo encargo. |
-| MEM-003 | GitHub como fuente principal | Parcial. El historial remoto previo se clonó y la revisión actual se reconstruyó desde un clon local limpio. Pendientes la sincronización de esta entrega y su validación desde GitHub. |
+| MEM-003 | GitHub como fuente principal | Verificado para acceso y reconstrucción. GitHub conserva el historial y la revisión sincronizada se instaló, probó y compiló en un runner nuevo. La publicación y el ciclo semanal se acreditan en OPS-002 y OPS-004. |
 | DEV-001 | Reglas de desarrollo verificables | Verificado en local con el validador de memoria, reglas y [criterios de fase](docs/ROADMAP.md). |
 | APP-001 | Acceso libre al sitio | Navegación sin sesión verificada en la vista previa. Pendiente comprobar la misma experiencia en HTTPS público. |
 | APP-002 | Diseño adaptable y temas | Verificado en local en anchos de escritorio, tableta y móvil. Persistencia de tema, contraste y navegación por teclado registrados en la [auditoría](docs/SOFTWARE_AUDIT.md). |
@@ -35,9 +35,9 @@ La siguiente tabla aplica los criterios de [REQUIREMENTS.md](docs/REQUIREMENTS.m
 | APP-014 | Asistente informativo | Verificado en local con resultados deterministas por colectivo y estados de información insuficiente. Funciona sin inferencia externa. |
 | APP-015 | Seguimiento temático | Verificado en local con almacenamiento disponible y con almacenamiento bloqueado durante la sesión. |
 | OPS-001 | Entorno estático y objetivo de coste | Verificado en local. La aplicación se compila y ejecuta con el JSON versionado y sin servidor permanente. Pendiente acreditar el consumo alojado. |
-| OPS-002 | Actualización semanal autónoma | Ensayada localmente con fuentes oficiales. Pendiente `preview`, `update`, ejecución programada y prueba de recuperación en GitHub. El lote autenticado de IA tiene su comprobación propia. |
+| OPS-002 | Actualización semanal autónoma | `preview` correcto en GitHub con reintento parcial de fuentes. Pendientes `update`, primera ejecución programada y recuperación alojada. El lote autenticado de IA tiene su comprobación propia. |
 | OPS-003 | Recuperación ante fallos | Verificada en local en integración y navegador. Registro del reintento, evidencia anterior conservada y control de cuota con sustituto de proveedor. Pendiente el ensayo alojado. |
-| OPS-004 | Despliegue de Pages | Compilación y ruta base verificadas en local. Pendiente publicación autorizada y comprobación pública anónima. |
+| OPS-004 | Despliegue de Pages | Compilación y ruta base verificadas en GitHub. Pages está configurado con HTTPS obligatorio. Pendientes el bloqueo de gasto del almacenamiento compartido, el despliegue y la comprobación pública anónima. |
 | QA-001 | Pruebas unitarias, integración y navegador | Baterías completas ejecutadas. Véase el [informe de pruebas](#informe-final-de-pruebas). |
 | QA-002 | Calidad antes de publicar | Lint, tipos, datos, seguridad del artefacto y recorridos de teclado, móvil y contraste comprobados localmente. El LCP medido supera el objetivo. Quedan la aceptación manual y el rendimiento en [KI-009 y KI-010](docs/KNOWN_ISSUES.md). |
 | EXT-001 | PWA | Manifiesto, instalación local en Windows, comportamiento Chromium móvil, caché y consulta offline verificados. Pendiente instalación en Android físico sobre el sitio HTTPS publicado. [Guía PWA](docs/PWA.md) |

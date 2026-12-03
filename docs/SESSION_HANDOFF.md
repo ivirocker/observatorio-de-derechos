@@ -12,7 +12,7 @@ La [auditoría de neutralidad](NEUTRALITY_AUDIT.md) verificó el conjunto local 
 
 ## Próximos pasos
 
-La [revisión de puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) recibió autorización expresa. El repositorio es público y está sincronizado, Actions está activo y Pages tiene HTTPS obligatorio con el entorno restringido a `main`. Antes de subir artefactos, confirma el bloqueo de gasto en la cuenta personal. Luego activa la variable de Pages y sigue el [manual](OPERATIONS.md#activar-el-entorno-autorizado). El [informe de migración](../GITHUB_MIGRATION_REPORT.md) enlaza el primer ensayo alojado y registra el estado.
+La [revisión de puesta en servicio](../prompts/027-puesta-en-servicio-f1-f7.md) recibió autorización expresa. El repositorio es público y está sincronizado, Actions está activo y Pages tiene HTTPS obligatorio con el entorno restringido a `main`. Antes de subir artefactos, confirma el bloqueo de gasto en la cuenta personal. Luego activa la variable de Pages y sigue el [manual](OPERATIONS.md#activar-el-entorno-autorizado). El [informe de migración](../GITHUB_MIGRATION_REPORT.md) enlaza el ensayo alojado correcto sobre `965d72e` y registra los criterios de F7 todavía pendientes.
 
 El [archivo editorial cifrado](WORKERS_AI.md#archivo-editorial-cifrado) permite recuperar propuestas de IA en otro equipo autorizado. Queda configurar la clave pública y los secretos de una cuenta Workers Free autorizada, generar el primer borrador y comprobar la recuperación y el cotejo. El primer despliegue y la primera actualización se pueden verificar con la IA desactivada.
 
