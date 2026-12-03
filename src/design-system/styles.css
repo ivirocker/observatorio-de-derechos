@@ -98,11 +98,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .header-layout { display: flex; position: relative; align-items: center; gap: clamp(.85rem, 2vw, 2rem); min-height: 4.65rem; }
 .brand { display: flex; flex: none; gap: .75rem; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.04; }
 .brand:hover, .footer-brand:hover { color: var(--accent); text-decoration: underline; }
-.brand-mark { width: 2.55rem; height: 2.55rem; display: grid; align-content: center; gap: .24rem; padding-inline: .5rem; border-radius: .27rem; background: var(--action); color: var(--action-ink); }
-.brand-mark i { height: 2px; display: block; position: relative; background: currentColor; }
-.brand-mark i:nth-child(2) { width: 78%; }
-.brand-mark i:nth-child(3) { width: 52%; }
-.brand-mark i:nth-child(2)::after { content: ''; position: absolute; width: .32rem; height: .32rem; inset-inline-end: 0; top: -.1rem; background: currentColor; border-radius: 50%; }
+.brand-mark { width: 3.5rem; height: auto; display: block; flex: none; border-radius: .27rem; }
 .pwa-bar { border-bottom: 1px solid var(--line); background: var(--paper); }
 .pwa-bar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; padding-block: .6rem; font-size: .9rem; }
 .pwa-bar p { margin: 0; color: var(--muted); }
@@ -330,7 +326,7 @@ summary:hover { text-decoration: underline; }
   .filters-inline .field { flex: 1 1 100%; }
   .actions { column-gap: 1rem; }
   .brand { gap: .5rem; }
-  .brand-mark { width: 2.3rem; height: 2.3rem; }
+  .brand-mark { width: 3rem; }
   .page-intro { margin-bottom: var(--space-4); }
   .parliament-table, .coverage-table { display: block; min-width: 0; }
   .parliament-table thead, .coverage-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }

@@ -1,6 +1,6 @@
 # Sistema de diseño
 
-La portada presenta un registro de la cobertura junto al titular y enlaza cada año con las fichas que lo componen. Los datos se sitúan en columnas, tablas y listas según la comparación necesaria. El símbolo de marca recoge el ritmo de esas líneas de registro. La identidad usa papel mineral, tinta pizarra, verde profundo y barras de tono líquen. Las categorías de impacto y los resultados parlamentarios se identifican con texto y recuentos.
+La portada presenta un registro de la cobertura junto al titular y enlaza cada año con las fichas que lo componen. Los datos se sitúan en columnas, tablas y listas según la comparación necesaria. El símbolo de marca es el emblema del logo aprobado por el usuario el 3 de diciembre de 2026: un ojo de observación con balanza, ciudadanía y evidencia. Se sirve como WebP optimizado en la cabecera, acompañado del nombre como texto accesible. Se mantiene la paleta de la interfaz y el icono PWA existente. La identidad usa papel mineral, tinta pizarra, verde profundo y barras de tono líquen. Las categorías de impacto y los resultados parlamentarios se identifican con texto y recuentos.
 
 ## Tipografía y componentes
 

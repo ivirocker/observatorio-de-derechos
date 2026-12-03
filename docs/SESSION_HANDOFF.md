@@ -35,3 +35,8 @@ El modo `update` guardó y publicó el SHA `5723483` en la [ejecución manual](h
 3. Para el siguiente corte jurídico, usa el [contrato v2](DATA_SPEC.md) y el [inventario histórico](HISTORICAL_BACKFILL.md) para ampliar el conjunto verificable. Para el análisis, separa las observaciones que puedan compararse de los efectos que queden pendientes.
 
 Retoma [KI-003](KNOWN_ISSUES.md) comprobando los nombres de los secretos y la variable editorial en GitHub. Con cuenta Workers Free y custodia listas, activa la variable y ensaya la ficha de donación en el [modo editorial](WORKERS_AI.md#ensayar-una-ficha-publicada-en-github). Continúa la revisión acotada del RDL 42/2026 y de las resoluciones de los RDL 28/2026 y 29/2026 sobre vivienda. El inventario los identifica como candidatos. Verifica sus normas originarias y su alcance antes de ampliar el catálogo.
+
+
+### Identidad visual (3 de diciembre de 2026)
+
+Se incorpora el emblema del nuevo logo en la cabecera mediante un WebP optimizado, manteniendo el nombre accesible y la identidad cromática del sitio. Se añade una prueba de carga y anchura en ambos temas. La comprobación de compilación y navegación queda pendiente de GitHub Actions; los iconos PWA y favicon anteriores permanecen sin cambios.

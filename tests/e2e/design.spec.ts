@@ -166,3 +166,20 @@ test('captura la interfaz en escritorio, tableta y móvil y revisa desbordamient
     await page.screenshot({ path: testInfo.outputPath(name + '.png'), animations: 'disabled' });
   }
 });
+
+
+test('la cabecera carga el nuevo emblema sin desbordamiento en ambos temas', async ({ page }) => {
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('./');
+      const brand = page.locator('.brand');
+      await expect(brand).toHaveAccessibleName('Observatorio de Derechos');
+      const image = brand.locator('img');
+      await expect(image).toBeVisible();
+      await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBe(112);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  }
+});
