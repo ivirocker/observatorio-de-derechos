@@ -23,7 +23,8 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await page.getByText('Ver diferencias cuantificadas', { exact: true }).click();
   await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
   await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
-  await expect(page.getByLabel('Grupo parlamentario')).toHaveValue('congreso-xv-popular');
+  await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular&direction=for$/);
+  await expect(page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true })).toHaveValue('congreso-xv-popular');
 });
 
 test('encuentra una moción por expediente y distingue su aprobación de la entrada en vigor', async ({ page }) => {
