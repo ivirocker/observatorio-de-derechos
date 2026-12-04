@@ -64,3 +64,8 @@
 
 - Corte parlamentario independiente con la devolución de la jornada y los dos expedientes de subsidio. Explorador, fichas, comparación, cronología, exportación y consulta sin conexión.
 - Lotes reanudables del Congreso, Senado y BOE con cobertura pública y operación backfill en la rama F11.
+
+## Identidad visual unificada
+
+- Se adopta el símbolo aprobado del ojo, la balanza, el libro abierto y las tres líneas. Sus variantes de tema y sus derivados para navegador, instalación, accesos directos y compartición proceden del mismo trazado. [Sistema de diseño](docs/DESIGN_SYSTEM.md#logotipo-oficial)
+- Se verifican geometría, accesibilidad, dimensiones, ruta de Pages, CSP y actualización de precache. Los recursos de marca se pueden consultar sin conexión.

@@ -10,8 +10,11 @@
   "theme_color": "#18453d",
   "background_color": "#f5f6f1",
   "icons": [
-    { "src": "icons/observatorio-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/observatorio-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/observatorio-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Explorar derechos", "url": "./#/cambios", "icons": [{ "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

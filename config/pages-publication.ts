@@ -19,6 +19,13 @@ export function pagesPublication(mode: string, base: string): Plugin {
           ...(canonical ? [
             { tag: 'link', attrs: { rel: 'canonical', href: canonical }, injectTo: 'head' },
             { tag: 'meta', attrs: { property: 'og:url', content: canonical }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:image', content: canonical + 'brand/social.png' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:image:height', content: '630' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Logotipo del Observatorio de Derechos' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:image', content: canonical + 'brand/social.png' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Logotipo del Observatorio de Derechos' }, injectTo: 'head' },
           ] as const : []),
         ];
       },

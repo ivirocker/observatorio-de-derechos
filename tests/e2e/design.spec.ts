@@ -168,18 +168,47 @@ test('captura la interfaz en escritorio, tableta y móvil y revisa desbordamient
 });
 
 
-test('la cabecera carga el nuevo emblema sin desbordamiento en ambos temas', async ({ page }) => {
-  for (const width of [320, 390, 1280]) {
+for (const width of [320, 390, 768, 800, 1024, 1280, 1920]) {
+  test(`mantiene el logotipo accesible y alineado a ${width} px en ambos temas`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 844 });
+    const header = page.getByRole('banner');
+    const brand = header.getByRole('link', { name: 'Observatorio de Derechos', exact: true });
+    const footerBrand = page.getByRole('contentinfo').getByRole('link', { name: 'Observatorio de Derechos', exact: true });
+    const controls = header.locator('.header-controls');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('./');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const navigations = await page.evaluate(() => performance.timeOrigin);
+
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
-      await page.goto('./');
-      const brand = page.locator('.brand');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
       await expect(brand).toHaveAccessibleName('Observatorio de Derechos');
-      const image = brand.locator('img');
-      await expect(image).toBeVisible();
-      await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBe(112);
+      for (const link of [brand, footerBrand]) {
+        const image = link.locator('img:visible');
+        await expect(image).toHaveCount(1);
+        await expect(image).toHaveAttribute('src', new RegExp(`/brand/logo-${colorScheme}\\.svg$`));
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(1100);
+        const box = (await image.boundingBox())!;
+        expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+      }
+      const brandBox = (await brand.boundingBox())!;
+      const controlsBox = (await controls.boundingBox())!;
+      expect(brandBox.x + brandBox.width).toBeLessThanOrEqual(controlsBox.x);
+      expect(Math.abs(brandBox.y + brandBox.height / 2 - controlsBox.y - controlsBox.height / 2)).toBeLessThan(2);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await header.screenshot({ path: testInfo.outputPath(`marca-${width}-${colorScheme}.png`), animations: 'disabled' });
     }
-  }
-});
+    const name = brand.locator('.brand-name');
+    if (width === 320) await expect(name).toBeHidden();
+    else await expect(name).toBeVisible();
+    await expect(page.locator('#brand-favicon')).toHaveAttribute('href', /\/brand\/favicon\.svg$/);
+    await page.getByRole('button', { name: 'Modo oscuro' }).click();
+    await expect(brand.locator('img:visible')).toHaveClass('brand-light');
+    await expect(page.locator('#brand-favicon')).toHaveAttribute('href', /\/brand\/logo-light\.svg$/);
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(navigations);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  });
+}

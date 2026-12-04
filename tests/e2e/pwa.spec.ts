@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { devices, type Page } from '@playwright/test';
 import { catalogLifetimeMs } from '../../src/data/catalog-copy';
 import { projectBase } from '../../config/site-base.ts';
+import { brandFiles } from '../../config/brand-assets.ts';
 import { expect, test } from './fixtures';
 
 const record = 'Reforma del artículo 49 de la Constitución';
@@ -25,8 +26,10 @@ test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha s
     expect(manifest.url).toBe(new URL('manifest.webmanifest', baseURL).href);
     expect(manifest.errors).toEqual([]);
     expect(JSON.parse(manifest.data ?? 'null')).toMatchObject({ id: projectBase, start_url: './', scope: './', display: 'standalone', icons: [
-      { sizes: '192x192', purpose: 'any' }, { sizes: '512x512', purpose: 'any' }, { sizes: '512x512', purpose: 'maskable' },
-    ] });
+      { src: 'brand/icon-192.png', sizes: '192x192', purpose: 'any' },
+      { src: 'brand/icon-512.png', sizes: '512x512', purpose: 'any' },
+      { src: 'brand/icon-maskable-512.png', sizes: '512x512', purpose: 'maskable' },
+    ], shortcuts: [{ url: './#/cambios', icons: [{ src: 'brand/icon-192.png' }] }] });
     const installability = await session.send('Page.getInstallabilityErrors');
     expect(installability.installabilityErrors).toEqual([]);
     const storedAt = await page.getByText('Última sincronización del catálogo').locator('time').first().getAttribute('datetime');
@@ -34,12 +37,52 @@ test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha s
     await page.reload();
     await expect(page.getByRole('heading', { name: record })).toBeVisible();
     await expect(page.getByText(snapshot, { exact: false })).toBeVisible();
+    const cachedIcons = await page.evaluate(async () => {
+      const key = (await caches.keys()).find((name) => name.startsWith('observatorio-shell:'));
+      if (!key) return [];
+      return (await (await caches.open(key)).keys()).map((request) => new URL(request.url).pathname);
+    });
+    expect(cachedIcons).toEqual(expect.arrayContaining(brandFiles.map((name) => projectBase + 'brand/' + name)));
+    await expect(page.locator('.brand img:visible')).toHaveClass('brand-light');
+    await page.getByRole('button', { name: 'Modo oscuro' }).click();
+    const logo = page.locator('.brand img:visible');
+    await expect(logo).toHaveClass('brand-dark');
+    await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
     await expect(page.getByText('Última sincronización del catálogo').locator('time').first()).toHaveAttribute('datetime', storedAt!);
     await context.setOffline(false);
     await expect(page.getByText(snapshot, { exact: false })).toHaveCount(0, { timeout: 12_000 });
   } finally {
     await context.close();
   }
+});
+
+test('el icono adaptable conserva toda la marca dentro de la zona segura', async ({ page }) => {
+  await page.goto('./');
+  const { outside, ink, transparent } = await page.evaluate(async () => {
+    const size = 512;
+    const image = new Image();
+    image.src = new URL('brand/icon-maskable-512.png', document.baseURI).href;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const context = canvas.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const { data } = context.getImageData(0, 0, size, size);
+    let outside = 0;
+    let ink = 0;
+    let transparent = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] !== 255) transparent += 1;
+      if (data[i] === 253 && data[i + 1] === 254 && data[i + 2] === 250) continue;
+      ink += 1;
+      const pixel = i / 4;
+      if (Math.hypot(pixel % size + 0.5 - size / 2, Math.floor(pixel / size) + 0.5 - size / 2) > size * 0.4) outside += 1;
+    }
+    return { outside, ink, transparent };
+  });
+  expect(ink).toBeGreaterThan(10_000);
+  expect(outside).toBe(0);
+  expect(transparent).toBe(0);
 });
 
 test('reutiliza por huella los fragmentos validados con una sola consulta del manifiesto', async ({ page }) => {
@@ -109,7 +152,7 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
   test.skip(Boolean(process.env.PLAYWRIGHT_PUBLIC_URL), 'La sustitución de versión se prueba en un servidor aislado.');
   const dist = new URL('../../dist/', import.meta.url);
   const mime: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css',
-    json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', woff2: 'font/woff2', webp: 'image/webp' };
+    json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
   let newWorker = false;
   const server = createServer((request, response) => {
     const path = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
@@ -148,6 +191,7 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole('heading', { name: record })).toBeVisible();
+    await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
     await page.goto('./#/cronologia');
     await expect(page.getByRole('heading', { name: 'Cronología' })).toBeVisible();
   } finally {

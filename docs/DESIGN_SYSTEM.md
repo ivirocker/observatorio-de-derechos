@@ -1,6 +1,14 @@
 # Sistema de diseño
 
-La portada presenta un registro de la cobertura junto al titular y enlaza cada año con las fichas que lo componen. Los datos se sitúan en columnas, tablas y listas según la comparación necesaria. El símbolo de marca es el emblema del logo aprobado por el usuario el 3 de diciembre de 2026: un ojo de observación con balanza, ciudadanía y evidencia. Se sirve como WebP optimizado en la cabecera, acompañado del nombre como texto accesible. Se mantiene la paleta de la interfaz y el icono PWA existente. La identidad usa papel mineral, tinta pizarra, verde profundo y barras de tono líquen. Las categorías de impacto y los resultados parlamentarios se identifican con texto y recuentos.
+La portada presenta un registro de la cobertura junto al titular y enlaza cada año con las fichas que lo componen. Los datos se sitúan en columnas, tablas y listas según la comparación necesaria. La interfaz usa papel mineral, tinta pizarra, verde profundo y barras de tono líquen. Las categorías de impacto y los resultados parlamentarios se identifican con texto y recuentos.
+
+## Logotipo oficial
+
+El símbolo aprobado el 4 de diciembre de 2026 reúne el ojo, la balanza, el libro abierto y tres líneas de atención. El [original](../design/brand/original.jpg) se conserva byte a byte. Los [recursos de marca](../public/brand/) se generan con `node automation/brand/generate.ts` y el Chromium de Playwright. La geometría vectorial se traza una sola vez. Las dos variantes transparentes usan azul luminoso `#008abf` y alternan azul marino `#042849` y blanco azulado `#f1f8ff`.
+
+La cabecera, el pie y los estados de carga principales comparten el mismo componente. La cabecera usa Instrument Sans para el nombre y muestra solo el símbolo hasta 336 px, con el nombre accesible «Observatorio de Derechos». La opción de tema actualiza el símbolo y el favicon de inmediato. El favicon SVG se adapta al tema del sistema cuando no hay una selección manual.
+
+Los PNG usan un fondo claro sólido. Se incluyen tamaños de 16, 32, 48, 180, 192, 512 y 1024 px, un icono adaptable de 512 px y una imagen social de 1200 × 630 px. En el icono adaptable el símbolo cabe en el círculo seguro cuyo radio mide el 40 % del ancho. El manifiesto de instalación, el acceso directo al explorador, el icono de Apple y las etiquetas sociales usan estos recursos. Los SVG y PNG publicados son archivos del mismo origen bajo la base de Pages.
 
 ## Tipografía y componentes
 
@@ -16,6 +24,8 @@ La portada enlaza al panorama, el explorador y las novedades. Cada ficha conserv
 ## Comprobaciones
 
 Ejecuta `npm.cmd run test:e2e` según el [README](../README.md#ejecutar-la-aplicación-en-windows). Los [recorridos de diseño](../tests/e2e/design.spec.ts) cargan las diez vistas, comprueban navegación, filtros, teclado, foco, contraste y blancos táctiles, y generan capturas en los resultados locales de Playwright. Cada evidencia se refiere a Chromium y a los componentes verificados. Los criterios de contraste y tamaño de objetivos provienen de WCAG 2.2. [Contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Tamaño de objetivos](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+
+La matriz de marca captura la cabecera en claro y oscuro a 320, 390, 768, 800, 1024, 1280 y 1920 px. Comprueba la proporción del símbolo, la alineación, el nombre accesible, el cambio de tema sin recargar, la persistencia de la elección y el ancho total de la página.
 
 La auditoría puntual de axe-core se ejecutó sobre el artefacto con las reglas WCAG A y AA aplicables, en escritorio claro y móvil oscuro. Su resultado y la revisión manual pendiente figuran en el [estado](PROJECT_STATUS.md). [Reglas de axe-core](https://github.com/dequelabs/axe-core#the-accessibility-rules)
 
