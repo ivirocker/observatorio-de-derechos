@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-04 · Votaciones del Congreso
+
+- La portada reúne las votaciones del Congreso de los dos cortes. Las fichas conservan los resultados, los desgloses por grupo, las fuentes y el contexto legislativo. Se retiran de la interfaz las votaciones del Senado, «Cómo me afecta» y las demás vistas independientes. [Manual de usuario](docs/USER_GUIDE.md)
+
 ## 2026-12-04 · Fichas detalladas de derechos
 
 - Las fichas de normas e iniciativas abren con el resumen, la comparación de tres etapas y el efecto por colectivo. Incorporan barras neutrales de votos, desplegables de evidencia y correcciones por ficha, y acciones de seguimiento y exportación. [Sistema de diseño](docs/DESIGN_SYSTEM.md#fichas-detalladas-de-derechos)

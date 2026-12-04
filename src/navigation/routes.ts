@@ -9,7 +9,6 @@ export const paths = {
   methodology: '#/metodologia',
   sources: '#/fuentes',
   radar: '#/radar',
-  assistant: '#/asistente',
   following: '#/seguimiento',
   feedback: '#/avisos',
 } as const;
@@ -32,8 +31,12 @@ export function parseRoute(pathname: string): Route {
   if (match?.[1]) return { page: 'detail', id: match[1] };
   const initiative = /^#\/iniciativas\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
   if (initiative?.[1]) return { page: 'initiative', id: initiative[1] };
-  const vote = /^#\/parlamento\/votaciones\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
-  return vote?.[1] ? { page: 'vote', id: vote[1] } : { page: 'missing' };
+  const vote = /^#\/parlamento\/votaciones\/([^/]+)$/.exec(pathname);
+  if (vote?.[1]) {
+    try { return { page: 'vote', id: decodeURIComponent(vote[1]) }; }
+    catch { return { page: 'missing' }; }
+  }
+  return { page: 'missing' };
 }
 
 export function pageParams(hash: string) {

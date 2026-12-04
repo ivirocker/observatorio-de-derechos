@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { EvidenceLinks, impactTone } from './ImpactAssessment';
@@ -8,8 +9,9 @@ export function ReadingComparison({ before, proposed, resulting, sources, result
   sources: readonly Evidence[]; resultTone?: string;
 }) {
   const stages = [['Antes', before], ['Propuesta', proposed], ['Resultado real', resulting]] as const;
-  return <section className="right-section" aria-labelledby="right-comparison-heading">
-    <h2 id="right-comparison-heading">Antes, propuesta y resultado real</h2>
+  const heading = useId();
+  return <section className="right-section" aria-labelledby={heading}>
+    <h2 id={heading}>Antes, propuesta y resultado real</h2>
     <div className="right-comparison">
       {stages.map(([label, statement], index) => <section key={label} className="right-stage" aria-label={label}
         data-tone={statement && index === 2 ? resultTone : undefined} data-pending={!statement || undefined}>

@@ -19,11 +19,11 @@ Los PNG usan un fondo claro sólido. Se incluyen tamaños de 16, 32, 48, 180, 19
 
 ## Navegación
 
-La portada enlaza al panorama, el explorador y las novedades. Cada ficha conserva el enlace histórico y ofrece accesos al comparador y a su cronología. Los filtros y las selecciones usan parámetros del fragmento de URL, de forma que se pueden recargar y compartir bajo el prefijo de Pages. La metodología y la vista de fuentes explican la evidencia y publican la cobertura y el historial de revisión.
+La portada muestra las fichas de votación del Congreso. Los filtros usan parámetros del fragmento de URL para que la búsqueda se pueda recargar y compartir bajo el prefijo de Pages. Cada votación conserva su enlace directo. Las rutas históricas de normas e iniciativas llevan a sus votaciones vinculadas. El contexto, las fuentes y las correcciones editoriales se abren dentro de la ficha.
 
 ## Comprobaciones
 
-Ejecuta `npm.cmd run test:e2e` según el [README](../README.md#ejecutar-la-aplicación-en-windows). Los [recorridos de diseño](../tests/e2e/design.spec.ts) cargan las diez vistas, comprueban navegación, filtros, teclado, foco, contraste y blancos táctiles, y generan capturas en los resultados locales de Playwright. Cada evidencia se refiere a Chromium y a los componentes verificados. Los criterios de contraste y tamaño de objetivos provienen de WCAG 2.2. [Contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Tamaño de objetivos](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+Ejecuta `npm.cmd run test:e2e` según el [README](../README.md#ejecutar-la-aplicación-en-windows). Los [recorridos de diseño](../tests/e2e/design.spec.ts) cargan la lista y las fichas, comprueban navegación, teclado, foco, contraste y blancos táctiles, y generan capturas en los resultados locales de Playwright. Cada evidencia se refiere a Chromium y a los componentes verificados. Los criterios de contraste y tamaño de objetivos provienen de WCAG 2.2. [Contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Tamaño de objetivos](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 
 La matriz de marca captura la cabecera en claro y oscuro a 320, 390, 768, 800, 1024, 1280 y 1920 px. Comprueba la proporción del símbolo, la alineación, el nombre accesible, el cambio de tema sin recargar, la persistencia de la elección y el ancho total de la página.
 

@@ -2,49 +2,38 @@ import type { ChangeShard } from '../../shared/model/dataset.ts';
 import { expect, test } from './fixtures';
 
 const record = 'Reforma del artículo 49 de la Constitución';
+const votePath = './#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49';
 
 test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ page }) => {
   const response = await page.goto('./');
   expect(response?.ok()).toBe(true);
-  await expect(page.getByRole('heading', { name: 'Derechos en España, documentados.' })).toBeVisible();
-  await page.getByRole('link', { name: 'Explorar los derechos' }).click();
-  const search = page.getByRole('searchbox', { name: 'Buscar en el catálogo' });
+  await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
+  const search = page.getByRole('searchbox', { name: 'Asunto o expediente' });
   await search.fill('sin coincidencia');
-  await expect(page.getByText('No hay fichas que coincidan con la búsqueda.')).toBeVisible();
+  await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
   await search.fill('BOE-A-2024-3099');
+  await page.getByLabel('Año de votación').selectOption('2024');
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await page.reload();
+  await expect(search).toHaveValue('BOE-A-2024-3099');
+  await expect(page.getByLabel('Año de votación')).toHaveValue('2024');
   await page.getByRole('link', { name: record }).click();
   await expect(page.getByRole('heading', { name: record, exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Antes, propuesta y resultado real' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Votaciones parlamentarias' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución Española', exact: true }).last())
-    .toHaveAttribute('href', 'https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099');
+  await expect(page.getByRole('link', { name: 'Consultar el acta oficial' })).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
   await page.reload();
   await expect(page.getByRole('heading', { name: record, exact: true })).toBeVisible();
-  await expect(page.getByLabel('Estado y contexto de la ficha').getByText('Pendiente de evaluación', { exact: true })).toBeVisible();
 });
 
-test('la ficha móvil cabe en 360 px y el tema persiste', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('./#/cambios/reforma-articulo-49-2024');
-  await expect(page.getByRole('heading', { name: record, exact: true })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  const theme = page.getByRole('button', { name: 'Modo oscuro' });
-  await theme.click();
-  await expect(theme).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  await expect(theme).toHaveAttribute('aria-pressed', 'true');
-});
-
-test('muestra el fallo del catálogo y permite reintentar', async ({ page }) => {
-  const pattern = '**/data/manifest.json';
-  await page.route(pattern, (route) => route.fulfill({ status: 503 }));
+test('muestra el fallo de las dos fuentes y permite reintentar', async ({ page }) => {
+  const patterns = ['**/data/manifest.json', '**/data/parliamentary/index.json'];
+  for (const pattern of patterns) await page.route(pattern, (route) => route.fulfill({ status: 503 }));
   await page.goto('./');
   await expect(page.getByRole('alert')).toBeVisible();
-  await page.unroute(pattern);
+  for (const pattern of patterns) await page.unroute(pattern);
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(page.getByRole('heading', { name: 'Derechos en España, documentados.' })).toBeVisible();
-  await page.goto('./#/cambios/desconocido');
-  await expect(page.getByRole('heading', { name: 'Ficha no encontrada' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/desconocido');
+  await expect(page.getByRole('heading', { name: 'Votación no encontrada' })).toBeVisible();
 });
 
 test('un corte editorial no se muestra como publicado', async ({ page }) => {
@@ -59,108 +48,22 @@ test('un corte editorial no se muestra como publicado', async ({ page }) => {
     };
     await route.fulfill({ response, json: shard });
   });
-  await page.goto('./#/cambios/reforma-articulo-49-2024');
+  await page.goto(votePath);
   await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Votación no disponible' })).toBeVisible();
   await expect(page.getByText('Hechos verificados documentalmente')).toHaveCount(0);
 });
 
-test('muestra la cobertura parcial y permite abrir la ficha histórica de 2020', async ({ page }) => {
-  await page.goto('./#/metodologia');
-  await expect(page.getByRole('heading', { name: 'Cobertura histórica' })).toBeVisible();
-  await expect(page.getByText(/^Sumarios recuperados:/)).toContainText('0 días sin consulta');
-  await page.getByText('Ver periodos, categorías y fuentes').click();
-  await expect(page.getByText(/Se comprobó la votación de conjunto del expediente 124/)).toBeVisible();
-  await expect(page.getByText(/días sin diario según el calendario oficial/).last()).toBeVisible();
-  await page.getByRole('link', { name: 'Ver fichas y fuentes' }).click();
-  await page.getByRole('searchbox').fill('BOE-A-2020-16345');
-  await page.getByRole('link', { name: 'Supresión de la excepción penal para la esterilización no consentida' }).click();
-  await expect(page.getByRole('heading', { name: 'Antes, propuesta y resultado real' })).toBeVisible();
-  await expect(page.getByText('348', { exact: true }).first()).toBeVisible();
-});
-
-test('distingue la convalidación parlamentaria de la publicación de la norma', async ({ page }) => {
-  await page.goto('./#/cambios/creacion-ingreso-minimo-vital-2020');
-  await expect(page.getByRole('heading', { name: 'Creación del ingreso mínimo vital' })).toBeVisible();
-  const votes = page.getByRole('region', { name: 'Votaciones parlamentarias' });
-  await expect(votes.getByText('Convalidación del real decreto-ley', { exact: true })).toBeVisible();
-  await expect(votes.getByText('297', { exact: true })).toBeVisible();
-});
-
-test('muestra la publicación originaria autonómica y la evidencia parlamentaria pendiente', async ({ page }) => {
-  await page.goto('./#/cambios/edad-acceso-rgi-euskadi-2022');
-  await expect(page.getByRole('heading', { name: 'Descenso del umbral general de edad para acceder a la renta de garantía de ingresos vasca' })).toBeVisible();
-  await expect(page.getByText('País Vasco', { exact: true })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Fechas clave' }).locator('time[datetime="2022-12-29"]')).toBeVisible();
-  await expect(page.getByText('Sin votación documentada en este corte.')).toBeVisible();
-});
-
-test('muestra el resultado mixto y sus dos efectos con fuentes oficiales', async ({ page }) => {
-  await page.goto('./#/cambios/gastos-agencia-arrendador-2023');
-  await expect(page.getByLabel('Estado y contexto de la ficha').getByText('Mixto', { exact: true })).toBeVisible();
-  const section = page.getByRole('region', { name: 'Impacto por colectivo' });
-  await expect(section.getByText('Ganancia', { exact: true })).toBeVisible();
-  await expect(section.getByText('Pérdida', { exact: true })).toBeVisible();
-  await expect(section.getByText('Ausente', { exact: true }).first()).toBeHidden();
-  await section.getByText('Ver comparaciones y justificaciones', { exact: true }).click();
-  await expect(section.getByText('Ausente', { exact: true }).first()).toBeVisible();
-  await expect(section.getByText('Presente', { exact: true }).first()).toBeVisible();
-  await expect(section.locator('a[href*="BOE-A-2023-12203"]').first()).toBeVisible();
-  await page.getByRole('link', { name: 'Metodología', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Evaluación del impacto' })).toBeVisible();
-  await expect(page.getByText(/La inteligencia artificial puede proponer observaciones/)).toBeVisible();
-});
-
-test('permite abrir la sentencia de ajustes razonables desde dos fuentes oficiales', async ({ page }) => {
-  await page.goto('./#/cambios/ajustes-incapacidad-permanente-2025');
-  const references = page.getByRole('heading', { name: 'Fuentes oficiales' }).locator('..');
-  await references.getByText('Consultar fuentes y localizadores', { exact: false }).click();
-  await expect(references.getByRole('link', { name: 'Sentencia del Tribunal de Justicia', exact: false }))
-    .toHaveAttribute('href', /^https:\/\/eur-lex\.europa\.eu\//);
-  await expect(references.getByRole('link', { name: 'PDF oficial del asunto C-631/22 (UE)' }))
-    .toHaveAttribute('href', /^https:\/\/publications\.europa\.eu\/resource\/cellar\//);
-});
-
-test('distingue la iniciativa y la ejecución de la aprobación y de los votos', async ({ page }) => {
-  await page.goto('./#/cambios/supresion-voto-rogado-2022');
-  await page.getByText('Consultar hitos y actuaciones', { exact: true }).click();
-  const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });
-  await expect(acts.getByText('Iniciativa legislativa', { exact: true })).toBeVisible();
-  await expect(acts.getByText('Aprobación de la disposición', { exact: true })).toBeVisible();
-  await expect(acts.getByText('Ejecución', { exact: true })).toBeVisible();
-  await expect(acts.getByText('Junta Electoral Central', { exact: false }).first()).toBeVisible();
-  await expect(acts.locator('a[href*="BOE-A-2023-8463"]')).toBeVisible();
-  const votes = page.getByRole('region', { name: 'Votaciones parlamentarias' });
-  await expect(votes.getByText('339', { exact: true })).toBeVisible();
-  await expect(votes.getByRole('article').filter({ hasText: 'Senado de España' })).toContainText('Votación parcial o de dictamen');
-});
-
-test('la metodología y la ficha distinguen pruebas documentales de incertidumbre interpretativa', async ({ page }) => {
-  await page.goto('./#/metodologia');
-  await expect(page.getByRole('heading', { name: 'Verificación documental' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Incertidumbre interpretativa' })).toBeVisible();
-  await expect(page.getByText(/Los recuentos describen lo que se ha revisado/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Historial de correcciones y cobertura por fuente' })).toHaveAttribute('href', '#/fuentes');
+test('los enlaces históricos abren las votaciones vinculadas y excluyen las votaciones del Senado', async ({ page }) => {
   await page.goto('./#/cambios/reforma-articulo-49-2024');
-  const status = page.getByLabel('Estado y contexto de la ficha');
-  await expect(status.getByText('Hechos verificados documentalmente')).toBeVisible();
-  await expect(status.getByText('Evaluación sin resolver')).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Propuesta', exact: true })
-    .getByText('Grupo Parlamentario Popular y Grupo Parlamentario Socialista')).toBeVisible();
-});
-
-test('mantiene el catálogo disponible si fallan las novedades semanales', async ({ page }) => {
-  await page.route('**/data/weekly/index.json', (route) => route.fulfill({ status: 503 }));
-  await page.goto('./');
-  const news = page.getByRole('region', { name: 'Novedades' });
-  await expect(news.getByText('En este momento no se pueden consultar las novedades.')).toBeVisible();
-  await page.getByRole('link', { name: 'Explorar los derechos' }).click();
-  await expect(page.getByRole('link', { name: record })).toBeVisible();
-});
-
-test('abre el tablón de novedades desde el artefacto de Pages', async ({ page }) => {
-  const response = page.waitForResponse('**/data/weekly/index.json');
-  await page.goto('./');
-  expect((await response).ok()).toBe(true);
-  const news = page.getByRole('region', { name: 'Novedades' });
-  await expect(news.getByText(/primera actualización semanal|sumarios consultados/)).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('link', { name: record })).toHaveAttribute('href', votePath.slice(2));
+  await page.goto('./#/iniciativas/congreso-xiv-130-000085');
+  await expect(page.getByRole('status')).toHaveText('2 votaciones documentadas');
+  await page.goto('./#/cambios/revalorizacion-pensiones-ipc-2021');
+  await expect(page.getByText('Este expediente no tiene votaciones del Congreso documentadas en el corte.')).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/voto-senado-2024-01-25-articulo-49');
+  await expect(page.getByRole('heading', { name: 'Votación no encontrada' })).toBeVisible();
+  await page.goto('./#/parlamento?year=2021');
+  await expect(page.getByText('garantía del poder adquisitivo de las pensiones', { exact: false })).toHaveCount(0);
 });

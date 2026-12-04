@@ -1,48 +1,21 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
-import type { Catalog } from '../shared/model/catalog.ts';
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SiteHeader } from './components/SiteHeader';
-import { loadCatalog } from './data/catalog';
-import type { CatalogResult } from './data/catalog';
+import { loadCatalog, type CatalogResult } from './data/catalog';
 import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
+import { congressVotes } from './data/congress-votes';
+import { useParliamentaryCut } from './data/parliamentary';
 import { formatDate } from './design-system/format';
 import { BrandMark, BrandedLoading } from './design-system/BrandMark';
 import { pageParams, parseRoute, paths } from './navigation/routes';
-import type { Route } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
-import { DetailPage } from './pages/DetailPage';
-import { HomePage } from './pages/HomePage';
-import { uniqueVotes } from './data/views';
+import { ParliamentPage } from './pages/ParliamentPage';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
-const CatalogPage = lazy(() => import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })));
-
-const MethodologyPage = lazy(() => import('./pages/MethodologyPage').then((module) => ({ default: module.MethodologyPage })));
-
-const DashboardPage = lazy(() => import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })));
-
-const TimelinePage = lazy(() => import('./pages/TimelinePage').then((module) => ({ default: module.TimelinePage })));
-
-const ComparePage = lazy(() => import('./pages/ComparePage').then((module) => ({ default: module.ComparePage })));
-
-const ParliamentaryDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.ParliamentaryDetailPage })));
-
-const LegacyVoteDetail = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.LegacyVoteDetail })));
-
-const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then((module) => ({ default: module.ParliamentPage })));
-
-const NewsPage = lazy(() => import('./pages/NewsPage').then((module) => ({ default: module.NewsPage })));
-
-const SourcesPage = lazy(() => import('./pages/SourcesPage').then((module) => ({ default: module.SourcesPage })));
-
-const RadarPage = lazy(() => import('./pages/RadarPage').then((module) => ({ default: module.RadarPage })));
-
-const AssistantPage = lazy(() => import('./pages/AssistantPage').then((module) => ({ default: module.AssistantPage })));
-
-const FollowingPage = lazy(() => import('./pages/FollowingPage').then((module) => ({ default: module.FollowingPage })));
-
-const FeedbackPage = lazy(() => import('./pages/FeedbackPage').then((module) => ({ default: module.FeedbackPage })));
-
+const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.VoteDetailPage })));
+const brand = 'Observatorio de Derechos';
+const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 type CatalogState = { status: 'loading' } | CatalogResult;
+
 class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
@@ -56,67 +29,6 @@ class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean 
   }
 }
 
-const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
-
-const titles: Record<Route['page'], string> = {
-  home: 'Observatorio de Derechos', dashboard: 'Panorama de los derechos', catalog: 'Explorador de derechos', detail: 'Ficha jurídica',
-  timeline: 'Cronología', compare: 'Comparador antes y después', parliament: 'Actividad parlamentaria', news: 'Novedades semanales',
-  methodology: 'Metodología', sources: 'Fuentes y transparencia', missing: 'Página no encontrada',
-  initiative: 'Iniciativa parlamentaria', vote: 'Votación parlamentaria',
-  radar: 'Radar parlamentario', assistant: '¿Cómo me afecta esta ley?', following: 'Seguir temas', feedback: 'Comunicar un posible error',
-};
-
-function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
-  switch (route.page) {
-    case 'home':
-      return <HomePage catalog={catalog} />;
-    case 'catalog':
-      return <CatalogPage changes={catalog.release.changes} evidence={catalog.release.evidence} params={params} version={catalog.manifest.dataVersion} />;
-    case 'dashboard':
-      return <DashboardPage catalog={catalog} params={params} />;
-    case 'timeline':
-      return <TimelinePage catalog={catalog} params={params} />;
-    case 'compare':
-      return <ComparePage catalog={catalog} params={params} />;
-    case 'parliament':
-      return <ParliamentPage catalog={catalog} params={params} />;
-    case 'news':
-      return <NewsPage catalog={catalog} selected={params.get('week') ?? ''} />;
-    case 'methodology':
-      return <MethodologyPage catalog={catalog} />;
-    case 'sources':
-      return <SourcesPage catalog={catalog} />;
-    case 'radar':
-      return <RadarPage catalog={catalog} params={params} />;
-    case 'assistant':
-      return <AssistantPage catalog={catalog} params={params} />;
-    case 'following':
-      return <FollowingPage catalog={catalog} />;
-    case 'feedback':
-      return <FeedbackPage key={params.get('id')} catalog={catalog} id={params.get('id') ?? ''} />;
-    case 'initiative':
-      return <ParliamentaryDetailPage id={route.id} kind={route.page} />;
-    case 'vote': {
-      const existing = uniqueVotes(catalog.release.changes).find(({ vote }) => vote.id === route.id);
-      if (existing) return <LegacyVoteDetail vote={existing.vote} records={existing.changes} sources={catalog.release.evidence} />;
-      return <ParliamentaryDetailPage id={route.id} kind={route.page} />;
-    }
-    case 'detail': {
-      const record = catalog.release.changes.find(({ id }) => id === route.id);
-      if (record) return <DetailPage key={record.id} change={record} catalog={catalog} />;
-      break;
-    }
-  }
-
-  return (
-    <section className="shell content-section page">
-      <h1>{route.page === 'detail' ? 'Ficha no encontrada' : 'Página no encontrada'}</h1>
-      <p>Consulta los documentos disponibles en el corte actual.</p>
-      <a href={paths.catalog}>Volver al catálogo</a>
-    </section>
-  );
-}
-
 export function App() {
   const hash = useRouteHash();
   const pathname = hash.split('?')[0] ?? '';
@@ -126,6 +38,20 @@ export function App() {
   const [attempt, setAttempt] = useState(0);
   const online = useConnectivity();
   const pwa = usePwa();
+  const parliament = useParliamentaryCut();
+  const legacy = catalog.status === 'ready' ? catalog.catalog : undefined;
+  const votes = useMemo(() => congressVotes(legacy?.release.changes ?? [], parliament.data), [legacy, parliament.data]);
+  const vote = route.page === 'vote' ? votes.find(({ id }) => id === route.id) : undefined;
+  const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
+  const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
+  const showList = atIndex || Boolean(related);
+  const loading = catalog.status === 'loading' || parliament.state === 'loading';
+  const available = Boolean(legacy || parliament.data);
+  const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed');
+  const title = showList ? 'Votaciones del Congreso' : vote?.title ?? 'Ficha no encontrada';
+  const unavailable = catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
+    online ? 'Las fuentes de datos no están disponibles o no superan la validación.' :
+    'No hay una copia válida guardada. Conéctate para descargar el catálogo.';
 
   useEffect(() => {
     const controller = new AbortController();
@@ -175,10 +101,6 @@ export function App() {
     };
   }, [catalog]);
 
-  const title = route.page === 'detail' && catalog.status === 'ready'
-    ? catalog.catalog.release.changes.find(({ id }) => id === route.id)?.title ?? 'Ficha no encontrada'
-    : titles[route.page];
-
   useEffect(() => {
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
@@ -187,14 +109,34 @@ export function App() {
   }, [pathname]);
 
   useEffect(() => {
-    document.title = title === titles.home ? title : title + ' | ' + titles.home;
+    document.title = title + ' | ' + brand;
   }, [title]);
+
+  function renderPage() {
+    if (!showList && route.page !== 'vote') return <section className="shell content-section page">
+      <h1>Página no encontrada</h1>
+      <a href={paths.parliament}>Volver a las votaciones</a>
+    </section>;
+    if (loading) return <BrandedLoading>Cargando las votaciones…</BrandedLoading>;
+    if (!available) return <section className="shell content-section page">
+      <h1>No se pudieron cargar las votaciones</h1>
+      <p role="alert">{unavailable}</p>
+      <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
+    </section>;
+    if (showList) return <ParliamentPage votes={votes} params={pageParams(hash)} related={related} />;
+    if (vote) return <VoteDetailPage vote={vote} catalog={legacy} inventory={parliament.data} />;
+    return <section className="shell content-section page">
+      <h1>{partial ? 'Votación no disponible' : 'Votación no encontrada'}</h1>
+      {partial && <p role="alert">{unavailable}</p>}
+      <a href={paths.parliament}>Volver a las votaciones</a>
+    </section>;
+  }
 
   return (
     <>
-      <SiteHeader page={route.page} />
+      <SiteHeader atIndex={atIndex} />
       <main id="contenido" tabIndex={-1}>
-        {(catalog.status === 'ready' || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
+        {(available || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
           <div className="shell pwa-bar-inner">
             {catalog.status === 'ready' && <div>
               {(!online || catalog.source === 'copy') && <p role="status">{online ? 'El catálogo en línea no está disponible.' : 'Sin conexión.'}
@@ -203,41 +145,22 @@ export function App() {
               <p>Última sincronización del catálogo <time dateTime={new Date(catalog.syncedAt).toISOString()}>{syncTime.format(catalog.syncedAt)}</time>.
                 {' '}Revisión jurídica del corte <time dateTime={catalog.catalog.manifest.reviewedOn}>{formatDate(catalog.catalog.manifest.reviewedOn)}</time>.</p>
             </div>}
+            {partial && !loading &&
+              <p role="status">Una de las fuentes de datos no está disponible. Se muestran las votaciones recuperadas.</p>}
+            {parliament.state === 'ready' && parliament.copy && <p role="status">Copia parlamentaria sin conexión · Corte del {formatDate(parliament.data.reviewedOn)}</p>}
             {pwa.canInstall && <button className="button" type="button" onClick={pwa.install}>Instalar Observatorio</button>}
             {pwa.updateAvailable && <button className="button" type="button" onClick={pwa.activateUpdate}>Nueva versión disponible. Actualizar</button>}
           </div>
         </div>}
-        {catalog.status === 'ready' && <PageBoundary key={pathname}>
-          <Suspense fallback={<BrandedLoading>Cargando la vista…</BrandedLoading>}>
-            {renderPage(route, catalog.catalog, pageParams(hash))}
+        <PageBoundary key={pathname}>
+          <Suspense fallback={<BrandedLoading>Cargando la ficha…</BrandedLoading>}>
+            {renderPage()}
           </Suspense>
-        </PageBoundary>}
-        {catalog.status === 'loading' && <BrandedLoading>Cargando el catálogo…</BrandedLoading>}
-        {(catalog.status === 'failed' || catalog.status === 'expired') && (
-          <section className="shell content-section page">
-            <h1>No se pudo cargar el catálogo</h1>
-            <p role="alert">{catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
-              online ? 'La versión de datos no está disponible o no supera la validación.' :
-              'No hay una copia válida guardada. Conéctate para descargar el catálogo.'}</p>
-            <button type="button" className="button" onClick={() => {
-              setCatalog({ status: 'loading' });
-              setAttempt((previous) => previous + 1);
-            }}>Reintentar</button>
-          </section>
-        )}
+        </PageBoundary>
       </main>
       <footer className="site-footer">
         <div className="shell footer-layout">
           <a className="footer-brand" href={paths.home}><BrandMark />Observatorio de Derechos</a>
-          <nav aria-label="Enlaces de información">
-            <a href={paths.compare}>Comparador</a>
-            <a href={paths.radar}>Radar parlamentario</a>
-            <a href={paths.assistant}>Asistente informativo</a>
-            <a href={paths.following}>Seguir temas</a>
-            <a href={paths.methodology}>Metodología y cobertura</a>
-            <a href={paths.sources}>Fuentes y transparencia</a>
-            <a href={paths.feedback}>Avisar de un error</a>
-          </nav>
         </div>
       </footer>
     </>

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { EvidenceLink } from './EvidenceLink';
 import { dimensionLabels } from '../../shared/model/comparison.ts';
 import type { ComparisonValue } from '../../shared/model/comparison.ts';
@@ -37,6 +38,7 @@ export function impactTone(classification: string) {
 }
 
 export function ImpactAssessment({ change, sources, detailed = false }: { change: Change; sources: readonly Evidence[]; detailed?: boolean }) {
+  const heading = useId();
   const { assessment, scopedImpacts } = change;
   if (!assessment && !detailed) return null;
   const assessments = assessment?.byCollective ?? [];
@@ -64,8 +66,8 @@ export function ImpactAssessment({ change, sources, detailed = false }: { change
     </ul>
   ) : null;
   return (
-    <section aria-labelledby="impact-heading" className={detailed ? 'right-section' : undefined}>
-      <h2 id="impact-heading">Impacto por colectivo</h2>
+    <section aria-labelledby={heading} className={detailed ? 'right-section' : undefined}>
+      <h2 id={heading}>Impacto por colectivo</h2>
       {detailed && change.collectives.length > 0 && <p>{change.collectives.join(', ')}</p>}
       {assessments.length > 0 && <ul className={detailed ? 'right-effect-list' : 'evidence-list'}>
         {assessments.map((entry) => (

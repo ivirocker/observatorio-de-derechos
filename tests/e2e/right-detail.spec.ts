@@ -1,46 +1,38 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
 
-test('la ficha jurídica abre su corrección histórica y exporta el registro con sus fuentes', async ({ page }) => {
-  await page.goto('./#/cambios/reforma-articulo-49-2024');
-  const detail = page.locator('.right-detail');
-  await expect(detail.getByRole('heading', { level: 1 })).toHaveText('Reforma del artículo 49 de la Constitución');
-  const proposal = detail.getByRole('region', { name: 'Propuesta', exact: true });
+test('el contexto de la votación conserva la comparación, la corrección histórica y las fuentes de la norma', async ({ page }) => {
+  await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
+  const context = page.locator('.vote-context');
+  await context.locator(':scope > summary').click();
+  const proposal = context.getByRole('region', { name: 'Propuesta', exact: true });
   await expect(proposal.getByText('Contenido de la propuesta pendiente de documentación.', { exact: false })).toBeVisible();
-  const corrections = detail.getByRole('region', { name: 'Historial de correcciones' });
+  const corrections = context.getByRole('region', { name: 'Historial de correcciones' });
   await corrections.getByText('Consultar correcciones de esta ficha').focus();
   await page.keyboard.press('Enter');
   await expect(corrections.getByRole('link', { name: 'Corrección en el corte 2026-12-03.2' })).toBeVisible();
   await expect(corrections.getByText(/Se acredita la iniciativa conjunta/)).toBeVisible();
-
-  const actions = detail.getByRole('region', { name: 'Compartir y guardar' });
-  const follow = actions.getByRole('button', { name: /^Seguir / });
-  await follow.click();
-  await expect(follow).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  await expect(follow).toHaveAttribute('aria-pressed', 'true');
-  const download = page.waitForEvent('download');
-  await actions.getByRole('button', { name: 'Exportar ficha en JSON' }).click();
-  const result = JSON.parse(await readFile(await (await download).path(), 'utf8'));
-  expect(result.results[0].ficha.id).toBe('reforma-articulo-49-2024');
-  expect(result.results[0].fuentes.some(({ url }: { url: string }) => url.includes('BOE-A-2024-3099'))).toBe(true);
+  await context.getByText('Consultar fuentes y localizadores', { exact: false }).click();
+  await expect(context.getByRole('region', { name: 'Fuentes oficiales' }).locator('a[href*="BOE-A-2024-3099"]')).toBeVisible();
+  await context.getByText('Consultar hitos y actuaciones', { exact: true }).click();
+  await expect(context.locator('a[href*="senado.es"]')).toHaveCount(0);
+  const approval = context.locator('.right-timeline li').filter({ has: page.locator('time[datetime="2024-01-25"]') });
+  await expect(approval).toHaveCount(1);
+  await expect(approval).toContainText('Aprobación de la disposición');
+  await expect(page.getByText(/Cómo me afecta|Votos individuales|Votos por partido/)).toHaveCount(0);
 });
 
-test('el rechazo de jornada conserva su resultado, las condiciones y la disponibilidad real de los votos', async ({ page }) => {
-  await page.goto('./#/iniciativas/congreso-xv-121-000058');
-  const detail = page.locator('.right-detail');
-  await expect(detail.getByRole('heading', { level: 1 })).toHaveText('Reducción de la jornada laboral a 37,5 horas');
-  await expect(detail.getByRole('region', { name: 'Resultado real', exact: true })).toContainText('La devolución impidió que el nuevo límite se incorporase');
-  const limits = detail.getByRole('region', { name: 'Requisitos, excepciones y límites' });
-  await limits.getByText('Consultar condiciones documentadas', { exact: true }).click();
-  await expect(limits.getByText(/la jornada pactada y las reglas transitorias/)).toBeVisible();
-  const votes = detail.getByRole('region', { name: 'Votaciones parlamentarias' });
-  await expect(votes.locator('meter')).toHaveCount(3);
-  await expect(votes.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeHidden();
-  await votes.getByText('Votos por grupo parlamentario', { exact: true }).click();
-  await expect(votes.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
-  await votes.getByText('Votos por partido', { exact: true }).click();
-  await expect(votes.getByText('Desglose pendiente de acreditar.')).toBeVisible();
-  await votes.getByText('Voto individual', { exact: true }).click();
-  await expect(votes.getByText('La reutilización de datos nominales está pendiente de revisión.')).toBeVisible();
+test('distingue el voto del Congreso de los hitos de iniciativa, aprobación y ejecución', async ({ page }) => {
+  await page.goto('./#/parlamento/votaciones/congreso-xiv-voto-exterior-sesion-186-068');
+  await expect(page.getByText('339', { exact: true })).toBeVisible();
+  await page.locator('.vote-context > summary').click();
+  await page.getByText('Consultar hitos y actuaciones', { exact: true }).click();
+  const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });
+  await expect(acts.getByText('Iniciativa legislativa', { exact: true })).toBeVisible();
+  await expect(acts.getByText('Aprobación de la disposición', { exact: true })).toBeVisible();
+  await expect(acts.getByText('Ejecución', { exact: true })).toBeVisible();
+  await expect(acts.getByText('Junta Electoral Central', { exact: false }).first()).toBeVisible();
+  await expect(acts.locator('a[href*="BOE-A-2023-8463"]')).toBeVisible();
+  const approval = page.locator('.right-timeline li').filter({ has: page.locator('time[datetime="2022-09-21"]') });
+  await expect(approval).toHaveCount(1);
+  await expect(approval).toContainText('Aprobación de la disposición');
 });

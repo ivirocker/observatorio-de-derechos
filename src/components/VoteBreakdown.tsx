@@ -27,13 +27,10 @@ export function VoteTally({ tallies }: { tallies: VoteCounts }) {
   </div>;
 }
 
-export function VoteBreakdown({ vote, evidence, detailed = false }: { vote: Vote; evidence: readonly Evidence[]; detailed?: boolean }) {
-  if (!vote.groups?.length && !detailed) return null;
-  return <>
-    <details className={detailed ? 'right-disclosure' : undefined}>
-      <summary>Ver desglose por grupo</summary>
+export function VoteBreakdown({ vote, evidence }: { vote: Vote; evidence: readonly Evidence[] }) {
+  return <details className="record-disclosure">
+      <summary>Votos por grupo parlamentario</summary>
       {vote.groups?.length ? <>
-        <p>Recuento de los grupos documentados en el acta. Las afiliaciones corresponden a la fecha de la votación. El recuento pertenece al grupo completo.</p>
         <ul className="evidence-list">{vote.groups.map((group) => <li key={group.name}>
           <strong>{group.name}</strong>
           <dl className="vote-tallies">
@@ -42,16 +39,7 @@ export function VoteBreakdown({ vote, evidence, detailed = false }: { vote: Vote
             <div><dt>Abstenciones</dt><dd>{voteCount(group.abstentions)}</dd></div>
           </dl>
           <EvidenceLinks sources={evidence} ids={group.references} />
-          {group.parties.length > 0 && <>
-            <p>Partidos vinculados al grupo en esa fecha · {group.parties.join(', ')}</p>
-            <EvidenceLinks sources={evidence} ids={group.affiliationReferences} />
-          </>}
         </li>)}</ul>
       </> : <p>Recuento por grupo pendiente de documentación.</p>}
-    </details>
-    {detailed && <>
-      <details className="right-disclosure"><summary>Votos por partido</summary><p>Recuento por partido pendiente de documentación.</p></details>
-      <details className="right-disclosure"><summary>Votos individuales</summary><p>Votos individuales pendientes de documentación.</p></details>
-    </>}
-  </>;
+  </details>;
 }

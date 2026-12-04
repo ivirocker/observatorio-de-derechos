@@ -1,22 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { Catalog, Change } from '../../shared/model/catalog.ts';
 import { dimensionLabels } from '../../shared/model/comparison.ts';
 import { historyPath } from '../../shared/model/dataset.ts';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { describeComparisonValue, EvidenceLinks, ImpactAssessment, interpretationLabels } from '../components/ImpactAssessment';
-import { RightActions, RightDates, RightOpening, RightSources } from '../components/RightDetailParts';
-import { VoteBreakdown, VoteTally } from '../components/VoteBreakdown';
+import { RightDates, RightSources } from '../components/RightDetailParts';
 import { readEditorialHistory, type HistoryEntry } from '../data/editorial-history';
 import { readPublicSupplement } from '../data/public-supplement';
-import { legalMilestones, timelineFor, voteOutcomes, voteStages } from '../data/views';
+import { legalMilestones, timelineFor } from '../data/views';
 import { formatDate } from '../design-system/format';
 import { impactLabel } from '../design-system/impact-label';
-import { paths, withParams } from '../navigation/routes';
 
 const limitDimensions = new Set(['access-requirements', 'deadline', 'restrictions', 'exceptions', 'obligations']);
-const legalTones = { 'in-force': 'gain', 'partly-in-force': 'partial', 'not-yet-effective': 'pending', repealed: 'repealed', unknown: 'pending' };
 
-function Corrections({ changeId, catalog }: { changeId: string; catalog: Catalog }) {
+function Corrections({ changeId, catalog, sources }: { changeId: string; catalog: Catalog; sources: Catalog['release']['evidence'] }) {
+  const heading = useId();
   const [attempt, setAttempt] = useState(0);
   const [archive, setArchive] = useState<HistoryEntry[] | null>();
   useEffect(() => {
@@ -33,8 +31,8 @@ function Corrections({ changeId, catalog }: { changeId: string; catalog: Catalog
   const corrections = (archive ?? current).flatMap(({ version, corrections: rows }) => rows
     .filter((row) => row.previousChangeId === changeId || row.successorIds.includes(changeId))
     .map((row) => ({ ...row, version })));
-  return <section className="right-section" aria-labelledby="right-corrections-heading">
-    <h2 id="right-corrections-heading">Historial de correcciones</h2>
+  return <section className="right-section" aria-labelledby={heading}>
+    <h2 id={heading}>Historial de correcciones</h2>
     <details className="right-disclosure" onToggle={(event) => {
       if (event.currentTarget.open && !attempt) setAttempt(1);
     }}>
@@ -49,14 +47,17 @@ function Corrections({ changeId, catalog }: { changeId: string; catalog: Catalog
         <strong><time dateTime={recordedOn}>{formatDate(recordedOn)}</time></strong>
         <p>{reason}</p>
         <a href={import.meta.env.BASE_URL + 'data/' + historyPath(version)}>Corrección en el corte {version}</a>
-        <EvidenceLinks sources={catalog.release.evidence} ids={verification.evidenceIds} />
+        <EvidenceLinks sources={sources} ids={verification.evidenceIds} />
       </li>)}</ul> : archive && <p>No constan correcciones en el historial consultado.</p>}
     </details>
   </section>;
 }
 
-export function DetailPage({ change, catalog }: { change: Change; catalog: Catalog }) {
-  const sources = catalog.release.evidence.filter(({ id }) => change.references.includes(id));
+export function LinkedLaw({ change, catalog }: { change: Change; catalog: Catalog }) {
+  const sectionId = useId();
+  const excluded = new Set(catalog.release.changes.flatMap(({ votes }) =>
+    votes.filter(({ chamber }) => chamber === 'Senado de España' || chamber === 'Senado').map(({ reference }) => reference)));
+  const sources = catalog.release.evidence.filter(({ id }) => change.references.includes(id) && !excluded.has(id));
   const milestones = legalMilestones(change);
   const dates = milestones.some(({ kind }) => kind === 'repeal') ? milestones : [
     ...milestones, { label: 'Derogación', date: null, references: [] },
@@ -65,19 +66,15 @@ export function DetailPage({ change, catalog }: { change: Change; catalog: Catal
     documentaryStatus === 'verified' && comparison?.after && limitDimensions.has(comparison.dimension)) ?? [];
   const impact = impactLabel(change);
 
-  return <article className="shell content-section page right-detail" data-detail="norma">
-    <a className="breadcrumb" href={paths.catalog}>Explorador de derechos</a>
-    <RightOpening title={change.title} category={change.category} status={change.validity} tone={legalTones[change.legalStatus ?? 'unknown']}
-      impact={impact} summary={change.summary} context={<><span translate="no">{change.legalReference}</span><span>{change.jurisdiction}</span></>} />
+  return <details className="right-disclosure vote-context">
+    <summary>{change.title}</summary>
+    <div className="vote-context-body">
+    <p>{change.legalReference} · {change.jurisdiction} · {change.category}</p>
+    <p>{change.summary}</p>
     <BeforeAfter change={change} sources={sources} detailed />
-    <section className="right-section right-personal" aria-labelledby="right-personal-heading">
-      <h2 id="right-personal-heading">¿Cómo me afecta?</h2>
-      <p>{change.assessment?.justification || change.impactNote || 'El efecto sobre los derechos está pendiente de documentación.'}</p>
-      <a className="text-link" href={withParams(paths.assistant, { id: change.id })}>Consultar el asistente de esta ley</a>
-    </section>
     <ImpactAssessment change={change} sources={sources} detailed />
-    <section className="right-section" aria-labelledby="right-limits-heading">
-      <h2 id="right-limits-heading">Requisitos, excepciones y límites</h2>
+    <section className="right-section" aria-labelledby={sectionId + '-limits'}>
+      <h2 id={sectionId + '-limits'}>Requisitos, excepciones y límites</h2>
       {limits.length ? <details className="right-disclosure"><summary>Consultar condiciones documentadas</summary>
         <ul className="evidence-list">{limits.map(({ id, collectives, comparison }) => comparison?.after && <li key={id}>
           <strong>{dimensionLabels[comparison.dimension]}</strong>
@@ -87,36 +84,16 @@ export function DetailPage({ change, catalog }: { change: Change; catalog: Catal
         </li>)}</ul>
       </details> : <p>Detalle de requisitos, excepciones y límites pendiente de documentación en esta ficha.</p>}
     </section>
-    <section className="right-section" aria-labelledby="right-votes-heading">
-      <h2 id="right-votes-heading">Votaciones parlamentarias</h2>
-      {change.votes.length === 0 && <p>Sin votación documentada en este corte.</p>}
-      {change.lawRank === 'Real Decreto-ley' && !change.votes.some(({ stage }) => stage === 'ratification') &&
-        <p>Convalidación sin acreditar en este corte.</p>}
-      <div className="right-votes">{change.votes.map((vote) => {
-        const source = sources.find(({ id }) => id === vote.reference);
-        return <article className="right-vote" key={vote.id ?? vote.reference + (vote.subject ?? '')}>
-          <h3>{vote.chamber}</h3>
-          <p className="right-vote-meta">
-            {vote.stage && <span>{voteStages[vote.stage]}</span>}
-            <time dateTime={vote.date}>{formatDate(vote.date)}</time>
-            <strong>{voteOutcomes[vote.outcome ?? 'unknown']}</strong>
-          </p>
-          {vote.subject && <p>{vote.subject}</p>}
-          <VoteTally tallies={{ cast: vote.total, for: vote.for, against: vote.against, abstentions: vote.abstentions }} />
-          {source && <a className="text-link" href={source.url}>Consultar el acta de {vote.chamber}</a>}
-          <VoteBreakdown vote={vote} evidence={sources} detailed />
-        </article>;
-      })}</div>
-    </section>
-    <section className="right-section" aria-labelledby="right-chronology-heading">
-      <h2 id="right-chronology-heading">Cronología legislativa</h2>
+    <section className="right-section" aria-labelledby={sectionId + '-chronology'}>
+      <h2 id={sectionId + '-chronology'}>Cronología legislativa</h2>
       <details className="right-disclosure"><summary>Consultar hitos y actuaciones</summary>
-        <ol className="right-timeline">{[...timelineFor(change)].reverse().map(({ kind, date, label, references }, index) => <li key={`${kind}-${date}-${index}`}>
+        <ol className="right-timeline">{[...timelineFor(change)].reverse().filter(({ kind, references }) =>
+          kind !== 'vote' || !references.some((id) => excluded.has(id))).map(({ kind, date, label, references }, index) => <li key={`${kind}-${date}-${index}`}>
           <time dateTime={date}>{formatDate(date)}</time>
           <div><strong>{label}</strong><div className="source-links"><EvidenceLinks sources={sources} ids={references} /></div></div>
         </li>)}</ol>
-        {Boolean(change.approvalReferences?.length || change.documentedActions?.length) && <section aria-labelledby="right-actions-evidence">
-          <h3 id="right-actions-evidence">Actuaciones documentadas</h3>
+        {Boolean(change.approvalReferences?.length || change.documentedActions?.length) && <section aria-labelledby={sectionId + '-actions'}>
+          <h3 id={sectionId + '-actions'}>Actuaciones documentadas</h3>
           <ul className="evidence-list">
             {Boolean(change.approvalReferences?.length) && <li><strong>Aprobación de la disposición</strong>
               <p>{change.responsibleInstitution}</p><EvidenceLinks sources={sources} ids={change.approvalReferences ?? []} /></li>}
@@ -142,9 +119,7 @@ export function DetailPage({ change, catalog }: { change: Change; catalog: Catal
       </dl>
       {change.impactNote && <p className="right-note">{change.impactNote}</p>}
     </section>
-    <Corrections key={change.id} changeId={change.id} catalog={catalog} />
-    <RightActions key={change.id} id={change.id} categories={[change.category]} version={catalog.manifest.dataVersion}
-      record={{ ...change, corrections: catalog.history?.corrections.filter((row) => row.previousChangeId === change.id || row.successorIds.includes(change.id)) }}
-      sources={sources} selection={{ id: change.id }} />
-  </article>;
+    <Corrections changeId={change.id} catalog={catalog} sources={sources} />
+    </div>
+  </details>;
 }

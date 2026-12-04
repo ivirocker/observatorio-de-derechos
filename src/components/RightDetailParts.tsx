@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import type { Evidence } from '../../shared/model/catalog.ts';
 import { downloadResults } from '../data/export-results';
 import { useTopicPreferences } from '../data/preferences';
@@ -33,8 +33,9 @@ export function RightDates({ entries, sources }: {
   entries: readonly { label: string; date: string | null; references: readonly string[]; reason?: string | null }[];
   sources: readonly Evidence[];
 }) {
-  return <section className="right-section" aria-labelledby="right-dates-heading">
-    <h2 id="right-dates-heading">Fechas clave</h2>
+  const heading = useId();
+  return <section className="right-section" aria-labelledby={heading}>
+    <h2 id={heading}>Fechas clave</h2>
     <dl className="right-dates">
       {entries.map(({ label, date, references, reason }) => <div key={label}>
         <dt>{label}</dt>
@@ -46,8 +47,9 @@ export function RightDates({ entries, sources }: {
 }
 
 export function RightSources({ sources }: { sources: readonly Evidence[] }) {
-  return <section className="right-section" aria-labelledby="right-sources-heading">
-    <h2 id="right-sources-heading">Fuentes oficiales</h2>
+  const heading = useId();
+  return <section className="right-section" aria-labelledby={heading}>
+    <h2 id={heading}>Fuentes oficiales</h2>
     {sources.length ? <details className="right-disclosure">
       <summary>Consultar fuentes y localizadores ({sources.length})</summary>
       <ul className="evidence-list">{sources.map((source) => <li key={source.id}>

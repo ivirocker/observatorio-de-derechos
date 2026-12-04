@@ -275,3 +275,11 @@
 ## Ampliación F11
 
 El corte parlamentario usa un manifiesto propio para conservar la identidad y los cortes jurídicos ya publicados. La ruta de lectura se valida antes de renderizar y vuelve a cotejar la copia local. La automatización solo guarda material derivado e indicadores, con una lista cerrada de archivos autorizados para el traspaso.
+
+## ADR-024 · Aplicación centrada en las votaciones del Congreso
+
+**Aceptada el 2026-12-04 por instrucción del usuario.**
+
+La portada y los enlaces directos usan la misma selección de votaciones del Congreso. La selección combina el inventario parlamentario y el catálogo jurídico. Cuando ambos comparten un identificador, la ficha usa el acta del inventario y conserva las normas vinculadas. Los enlaces históricos de normas e iniciativas abren la lista de votaciones relacionadas.
+
+La ficha reúne el contexto legislativo y el recuento por grupo. Los cortes versionados, sus esquemas y la recopilación de fuentes siguen siendo la base del trabajo editorial. La instrucción se aplica a la interfaz y sus rutas. Los resultados de aceptación figuran en el [estado](PROJECT_STATUS.md#votaciones-del-congreso).

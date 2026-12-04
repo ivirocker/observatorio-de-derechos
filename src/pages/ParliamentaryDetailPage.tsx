@@ -1,15 +1,18 @@
-import type { Change, Evidence, Vote } from '../../shared/model/catalog.ts';
+import { useId } from 'react';
+import type { Catalog, Evidence, Vote } from '../../shared/model/catalog.ts';
 import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
-import { VoteBreakdown } from '../components/VoteBreakdown';
-import { voteOutcomes, voteStages } from '../data/views';
+import { VoteBreakdown, VoteTally } from '../components/VoteBreakdown';
+import type { CongressVote } from '../data/congress-votes';
+import { voteOutcomes } from '../data/views';
 import type { ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { IndependentVoteRecord, InitiativeComparison, RecordSources, RecordStatement } from '../components/ParliamentaryRecord';
-import { RightActions, RightDates, RightOpening, RightSources } from '../components/RightDetailParts';
+import { RightDates, RightSources } from '../components/RightDetailParts';
 import { impactTone } from '../components/ImpactAssessment';
-import { categoryLabel, chamberLabel, collectiveLabel, effectLabel, initiativeDate, initiativeStatus, legalLabel, proposalLabel, typeLabel,
-  useParliamentaryCut, verificationLabel, voteStageLabel } from '../data/parliamentary';
+import { categoryLabel, collectiveLabel, effectLabel, initiativeStatus, legalLabel, proposalLabel, typeLabel,
+  verificationLabel } from '../data/parliamentary';
 import { formatDate } from '../design-system/format';
-import { detailPath, initiativePath, paths } from '../navigation/routes';
+import { paths } from '../navigation/routes';
+import { LinkedLaw } from './DetailPage';
 
 const milestones = {
   presentation: 'Presentación', debate: 'Debate', vote: 'Votación', approval: 'Aprobación', publication: 'Publicación',
@@ -36,12 +39,13 @@ function Verification({ review }: { review: ParliamentaryInitiative['verificatio
   </section>;
 }
 
-function InitiativeDetail({ row, inventory }: { row: ParliamentaryInitiative; inventory: ParliamentaryInventory }) {
-  const votes = inventory.votes.filter(({ id }) => row.voteIds.includes(id));
-  const sourceIds = new Set([...row.evidenceIds, ...votes.map(({ officialEvidenceId }) => officialEvidenceId),
+function LinkedInitiative({ row, inventory }: { row: ParliamentaryInitiative; inventory: ParliamentaryInventory }) {
+  const sectionId = useId();
+  const excluded = new Set(inventory.votes.filter(({ chamber }) => chamber === 'senate').map(({ officialEvidenceId }) => officialEvidenceId));
+  const sourceIds = new Set([...row.evidenceIds,
     ...row.corrections.flatMap(({ evidenceIds }) => evidenceIds)]);
-  const sources = inventory.evidence.filter(({ id }) => sourceIds.has(id));
-  const day = initiativeDate(row);
+  const sources = inventory.evidence.filter(({ id }) => sourceIds.has(id) && !excluded.has(id));
+  const chronology = row.chronology.filter(({ kind, evidenceIds }) => kind !== 'vote' || !evidenceIds.some((id) => excluded.has(id)));
   const categories = row.categories.map(({ categoryId }) => categoryLabel(categoryId));
   const { materialEffect, proposalResult } = classifyInitiative(row);
   const impact = effectLabel[materialEffect];
@@ -50,24 +54,18 @@ function InitiativeDetail({ row, inventory }: { row: ParliamentaryInitiative; in
     ['Aprobación', row.approval], ['Publicación en el BOE', row.publication], ['Entrada en vigor', row.entryIntoForce],
     ['Derogación', row.repeal], ['Fin de vigencia', row.expiry],
   ] as const;
-  const outcomeTones = { approved: 'gain', rejected: 'loss', pending: 'pending', lapsed: 'repealed', withdrawn: 'repealed', other: 'partial' };
-  return <article className="shell page content-section right-detail" data-detail="iniciativa">
-    <a className="breadcrumb" href={paths.catalog}>Explorador de derechos</a>
-    <RightOpening title={row.title} category={categories.join(' / ')} status={initiativeStatus(row)} impact={impact}
-      tone={row.legalStatus === 'repealed' ? 'repealed' : outcomeTones[row.outcome]} summary={row.summary?.text ?? null}
-      context={<><span>{chamberLabel[row.chamber]}</span><span translate="no">{row.dossier}</span><span>{legalLabel[row.legalStatus]}</span>
-        {day && <span>Último hito <time dateTime={day}>{formatDate(day)}</time></span>}</>}>
-      {row.summary && <details className="right-disclosure"><summary>Fuentes del resumen</summary>
-        <RecordSources sources={sources} ids={row.summary.evidenceIds} />
-      </details>}
-    </RightOpening>
+  return <details className="right-disclosure vote-context">
+    <summary>{row.title}</summary>
+    <div className="vote-context-body">
+    <p>{row.dossier} · {categories.join(' / ')}</p>
+    <div className="right-badges">
+      <span className="right-badge">{initiativeStatus(row)}</span>
+      <span className="right-badge" data-tone={impactTone(materialEffect)}>{impact}</span>
+    </div>
+    <RecordStatement value={row.summary} sources={sources} />
     <InitiativeComparison row={row} sources={sources} detailed />
-    <section className="right-section right-personal" aria-labelledby="right-personal-heading">
-      <h2 id="right-personal-heading">¿Cómo me afecta?</h2>
-      <RecordStatement value={row.resulting} sources={sources} />
-    </section>
-    <section className="right-section" aria-labelledby="right-collectives-heading">
-      <h2 id="right-collectives-heading">Impacto por colectivo</h2>
+    <section className="right-section" aria-labelledby={sectionId + '-collectives'}>
+      <h2 id={sectionId + '-collectives'}>Impacto por colectivo</h2>
       <p>{row.collectiveIds.map(collectiveLabel).join(', ') || 'Colectivos pendientes de documentación.'}</p>
       {row.effects.length ? <ul className="right-effect-list">{row.effects.map((effect, index) => <li key={index}>
         <strong>{effect.collectiveIds.map(collectiveLabel).join(', ') || 'Ámbito pendiente de documentación'}</strong>
@@ -75,8 +73,8 @@ function InitiativeDetail({ row, inventory }: { row: ParliamentaryInitiative; in
         <RecordStatement value={effect.resulting} sources={sources} />
       </li>)}</ul> : <p>Evaluación por colectivo pendiente de documentación.</p>}
     </section>
-    <section className="right-section" aria-labelledby="right-limits-heading">
-      <h2 id="right-limits-heading">Requisitos, excepciones y límites</h2>
+    <section className="right-section" aria-labelledby={sectionId + '-limits'}>
+      <h2 id={sectionId + '-limits'}>Requisitos, excepciones y límites</h2>
       {conditions.length ? <details className="right-disclosure"><summary>Consultar condiciones documentadas</summary>
         {row.legalStatus === 'not-enacted' && <p>Estas condiciones pertenecen al expediente de la propuesta.</p>}
         <ul className="evidence-list">{conditions.map((effect, index) => <li key={index}>
@@ -85,15 +83,10 @@ function InitiativeDetail({ row, inventory }: { row: ParliamentaryInitiative; in
         </li>)}</ul>
       </details> : <p>Pendientes de documentación.</p>}
     </section>
-    <section className="right-section" aria-labelledby="right-votes-heading">
-      <h2 id="right-votes-heading">Votaciones parlamentarias</h2>
-      {votes.length ? <div className="right-votes">{votes.map((vote) =>
-        <IndependentVoteRecord key={vote.id} vote={vote} sources={inventory.evidence} detailed />)}</div> : <p>Sin votación documentada en este corte.</p>}
-    </section>
-    <section className="right-section" aria-labelledby="right-chronology-heading">
-      <h2 id="right-chronology-heading">Cronología legislativa</h2>
+    <section className="right-section" aria-labelledby={sectionId + '-chronology'}>
+      <h2 id={sectionId + '-chronology'}>Cronología legislativa</h2>
       <details className="right-disclosure"><summary>Consultar hitos del expediente</summary>
-        <InitiativeChronology row={row} sources={sources} />
+        <InitiativeChronology row={{ ...row, chronology }} sources={sources} />
       </details>
     </section>
     <RightDates entries={dates.map(([label, fact]) => ({ label, date: fact.date, references: fact.evidenceIds, reason: fact.reason }))} sources={sources} />
@@ -116,8 +109,8 @@ function InitiativeDetail({ row, inventory }: { row: ParliamentaryInitiative; in
         <RecordStatement value={row.description} sources={sources} />
       </details>
     </section>
-    <section className="right-section" aria-labelledby="right-corrections-heading">
-      <h2 id="right-corrections-heading">Historial de correcciones</h2>
+    <section className="right-section" aria-labelledby={sectionId + '-corrections'}>
+      <h2 id={sectionId + '-corrections'}>Historial de correcciones</h2>
       <details className="right-disclosure"><summary>Consultar correcciones de esta ficha</summary>
         {row.corrections.length ? <ul className="evidence-list">{row.corrections.map((entry) => <li key={entry.on + entry.reason}>
           <strong><time dateTime={entry.on}>{formatDate(entry.on)}</time></strong>
@@ -125,71 +118,48 @@ function InitiativeDetail({ row, inventory }: { row: ParliamentaryInitiative; in
         </li>)}</ul> : <p>Sin correcciones registradas.</p>}
       </details>
     </section>
-    <RightActions id={row.id} categories={categories} version={inventory.dataVersion} record={{ ...row, votes }} sources={sources}
-      selection={{ initiative: row.id }} />
-  </article>;
+    </div>
+  </details>;
 }
 
-export function LegacyVoteDetail({ vote, records, sources }: { vote: Vote; records: readonly Change[]; sources: readonly Evidence[] }) {
+function LegacyVoteRecord({ vote, sources }: { vote: Vote; sources: readonly Evidence[] }) {
   const act = sources.find(({ id }) => id === vote.reference);
-  return <article className="shell page content-section parliamentary-detail">
-    <a className="breadcrumb" href={paths.parliament}>Actividad parlamentaria</a>
-    <header className="detail-header parliamentary-hero">
-      <p className="category">{vote.chamber}{vote.legislature && <> · {vote.legislature} legislatura</>}</p>
-      <h1>{vote.stage ? voteStages[vote.stage] : 'Votación parlamentaria'}</h1>
-      <p><time dateTime={vote.date}>{formatDate(vote.date)}</time>{vote.sessionKey && <> · Sesión {vote.sessionKey}</>}</p>
-    </header>
-    <section className="document-section">
-      <h2>Resultado de la votación</h2>
-      {vote.subject && <p>{vote.subject}</p>}
-      {vote.outcome && <p><strong>{voteOutcomes[vote.outcome]}</strong></p>}
-      <dl className="record-metadata"><div><dt>A favor</dt><dd>{vote.for}</dd></div>
-        <div><dt>En contra</dt><dd>{vote.against}</dd></div><div><dt>Abstenciones</dt><dd>{vote.abstentions ?? 'Sin dato'}</dd></div>
-        <div><dt>Emitidos</dt><dd>{vote.total}</dd></div></dl>
-      <VoteBreakdown vote={vote} evidence={sources} />
-      {act && <p><a href={act.url}>Consultar el acta oficial</a></p>}
-    </section>
-    <section className="document-section"><h2>Cambios jurídicos vinculados</h2>
-      <ul className="evidence-list">{records.map((row) => <li key={row.id}><h3><a href={detailPath(row.id)}>{row.title}</a></h3>
-        <p>{row.summary}</p></li>)}</ul>
-    </section>
-  </article>;
+  return <section className="document-section">
+    <h2>Resultado de la votación</h2>
+    <p><strong>{voteOutcomes[vote.outcome ?? 'unknown']}</strong></p>
+    <VoteTally tallies={{ cast: vote.total, for: vote.for, against: vote.against, abstentions: vote.abstentions }} />
+    <VoteBreakdown vote={vote} evidence={sources} />
+    {act && <p><a href={act.url}>Consultar el acta oficial</a></p>}
+  </section>;
 }
 
-export function ParliamentaryDetailPage({ kind, id }: { kind: 'initiative' | 'vote'; id: string }) {
-  const result = useParliamentaryCut();
-  const data = result.data;
-  if (!data) return <section className="shell page content-section">
-    <h1>{kind === 'initiative' ? 'Iniciativa parlamentaria' : 'Votación parlamentaria'}</h1>
-    <p role="status">{result.state === 'loading' ? 'Cargando ficha parlamentaria…' : 'Ficha parlamentaria no disponible. Revisa la conexión y vuelve a abrirla.'}</p>
-    <a href={paths.parliament}>Ir al Parlamento</a>
-  </section>;
-  const notice = result.copy && <p role="status" className="shell record-copy">Copia parlamentaria sin conexión · Corte del {formatDate(data.reviewedOn)}</p>;
-  if (kind === 'initiative') {
-    const row = data.initiatives.find((entry) => entry.id === id);
-    if (row) return <>{notice}<InitiativeDetail key={row.id} row={row} inventory={data} /></>;
-  }
-  if (kind === 'vote') {
-    const vote = data.votes.find((entry) => entry.id === id);
-    if (vote) return <>{notice}<article className="shell page content-section parliamentary-detail">
-      <a className="breadcrumb" href={paths.parliament}>Actividad parlamentaria</a>
-      <header className="detail-header parliamentary-hero">
-        <p className="category">{chamberLabel[vote.chamber]} · {vote.legislature.toUpperCase()} legislatura</p>
-        <h1>{voteStageLabel[vote.stage]}</h1>
-        <p>Sesión {vote.session}{vote.number && <> · Votación {vote.number}</>}{vote.dossier && <> · Expediente {vote.dossier}</>}</p>
-      </header>
-      <IndependentVoteRecord vote={vote} sources={data.evidence} standalone />
-      <section className="document-section">
-        <h2>Iniciativas y consecuencias jurídicas</h2>
-        {data.initiatives.filter((row) => vote.initiativeIds.includes(row.id)).map((row) => <div key={row.id}>
-          <h3><a href={initiativePath(row.id)}>{row.title}</a></h3>
-          <p>Proponente de la iniciativa · {row.proposer?.text ?? 'Pendiente'}</p>
-          <RecordStatement value={row.resulting} sources={data.evidence} />
-        </div>)}
-        <RecordSources sources={data.evidence} ids={[vote.officialEvidenceId]} />
-      </section>
-      <Verification review={vote.verification} />
-    </article></>;
-  }
-  return <section className="shell page content-section"><h1>Ficha parlamentaria no encontrada</h1><a href={paths.parliament}>Volver al Parlamento</a></section>;
+export function VoteDetailPage({ vote, catalog, inventory }: {
+  vote: CongressVote; catalog?: Catalog; inventory?: ParliamentaryInventory;
+}) {
+  const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
+  const legacy = 'legacy' in vote.record ? vote.record.legacy : undefined;
+  const initiatives = inventory?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)) ?? [];
+  const session = record?.session ?? legacy?.sessionKey;
+  return <article className="shell page content-section parliamentary-detail vote-detail">
+    <a className="breadcrumb" href={paths.parliament}>Volver a las votaciones</a>
+    <header className="detail-header parliamentary-hero">
+      <p className="category">Congreso de los Diputados{vote.legislature && <> · {vote.legislature} legislatura</>}</p>
+      <h1>{vote.title}</h1>
+      <p>{vote.stage} · <time dateTime={vote.date}>{formatDate(vote.date)}</time></p>
+      {(session || record?.dossier) && <p>
+        {session && (session.startsWith('pleno-') ? 'Sesión plenaria' : 'Sesión ' + session)}
+        {record?.number && <> · Votación {record.number}</>}
+        {record?.dossier && <>{session && ' · '}Expediente {record.dossier}</>}
+      </p>}
+      {vote.subject && vote.subject !== vote.title && <p>{vote.subject}</p>}
+    </header>
+    {record && inventory && <IndependentVoteRecord vote={record} sources={inventory.evidence} />}
+    {legacy && catalog && <LegacyVoteRecord vote={legacy} sources={catalog.release.evidence} />}
+    {record && <Verification review={record.verification} />}
+    {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section">
+      <h2>Contexto legislativo</h2>
+      {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}
+      {catalog && vote.changes.map((change) => <LinkedLaw key={change.id} change={change} catalog={catalog} />)}
+    </section>}
+  </article>;
 }

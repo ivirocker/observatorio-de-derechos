@@ -115,7 +115,7 @@ async function checkPages() {
       throw new Error('Icono PWA ausente o incompatible.');
     }
   }
-  if (manifest.shortcuts?.[0]?.url !== './#/cambios' || manifest.shortcuts[0].icons?.[0]?.src !== 'brand/icon-192.png') {
+  if (manifest.shortcuts?.[0]?.url !== './#/parlamento' || manifest.shortcuts[0].icons?.[0]?.src !== 'brand/icon-192.png') {
     throw new Error('El acceso directo de la aplicación debe usar el icono oficial.');
   }
   if (!html.replaceAll('&#39;', "'").includes(appContentPolicy) || !errorPage.includes("style-src 'sha256-")) {

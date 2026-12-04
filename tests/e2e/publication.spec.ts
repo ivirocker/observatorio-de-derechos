@@ -22,14 +22,14 @@ test('publica los metadatos y los recursos estáticos bajo el prefijo del proyec
   }
 });
 
-test('aplica la política de contenido sin bloquear la carga diferida y los gráficos', async ({ page }) => {
+test('aplica la política de contenido sin bloquear la carga diferida de las fichas', async ({ page }) => {
   await page.addInitScript(() => {
     document.addEventListener('securitypolicyviolation', (event) => {
       document.documentElement.dataset.blockedByPolicy = event.violatedDirective;
     });
   });
-  await page.goto('./#/panorama');
-  await expect(page.getByRole('heading', { name: 'Panorama de los derechos' })).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
+  await expect(page.getByRole('heading', { name: 'Resultado de la votación' })).toBeVisible();
   const policy = page.locator('head meta[http-equiv="Content-Security-Policy"]');
   await expect(policy).toHaveAttribute('content', /default-src 'none'.*img-src 'self';.*script-src 'self'.*connect-src 'self'/);
   await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
@@ -47,12 +47,13 @@ test('recarga un enlace directo en escritorio y móvil con datos, fuentes y tipo
       if (response.status() >= 400 && /\/(assets|data)\//.test(new URL(response.url()).pathname)) failed.push(response.url());
     });
     try {
-      await page.goto('./#/cambios/reforma-articulo-49-2024');
+      await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
       const title = page.getByRole('heading', { name: 'Reforma del artículo 49 de la Constitución', exact: true });
       await expect(title).toBeVisible();
       await page.evaluate(async () => { await document.fonts.ready; });
       await page.reload();
       await expect(title).toBeVisible();
+      await page.locator('.vote-context > summary').click();
       await expect(page.getByRole('heading', { name: 'Fuentes oficiales' })).toBeVisible();
       const localFonts = await page.evaluate(async () => {
         const fonts = await document.fonts.ready;

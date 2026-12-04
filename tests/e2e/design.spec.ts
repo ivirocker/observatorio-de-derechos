@@ -1,111 +1,35 @@
 import { expect, test } from './fixtures';
 
-const detail = '#/cambios/reforma-articulo-49-2024';
-const comparison = '#/comparador?id=gastos-agencia-arrendador-2023';
-const pages = [
-  ['', 'Derechos en España, documentados.'],
-  ['#/panorama', 'Panorama de los derechos'],
-  ['#/cambios', 'Explorador de derechos'],
-  [detail, 'Reforma del artículo 49 de la Constitución'],
-  ['#/cronologia', 'Cronología'],
-  [comparison, 'Comparador antes y después'],
-  ['#/parlamento', 'Actividad parlamentaria'],
-  ['#/novedades', 'Novedades semanales'],
-  ['#/metodologia', 'Metodología'],
-  ['#/fuentes', 'Fuentes y transparencia'],
-] as const;
+const detail = '#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49';
 
-test('carga las diez vistas mediante enlaces directos bajo la base de Pages', async ({ page }) => {
-  for (const [path, title] of pages) {
-    await page.goto('./' + path);
-    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    await expect(page).toHaveTitle(new RegExp(title === pages[0][1] ? 'Observatorio de Derechos' : title));
-  }
-});
-
-test('combina filtros, conserva el enlace y ofrece el filtro por partido documentado', async ({ page }) => {
-  await page.goto('./#/cambios');
-  await page.getByRole('searchbox').fill('articulo 49');
-  await page.getByLabel('Año de publicación').selectOption('2024');
-  await expect(page.getByRole('status')).toHaveText('1 resultado');
-  await expect(page.getByLabel('Partido documentado')).toBeEnabled();
-  await expect(page).toHaveURL(/q=articulo\+49&year=2024/);
-  await page.reload();
-  await expect(page.getByRole('searchbox')).toHaveValue('articulo 49');
-  await expect(page.getByLabel('Año de publicación')).toHaveValue('2024');
-  await page.getByRole('link', { name: 'Borrar filtros' }).click();
-  await expect(page.getByRole('searchbox')).toBeEmpty();
-  await expect(page.getByLabel('Año de publicación')).toHaveValue('');
-});
-
-test('cuenta fichas en el panorama y ofrece una tabla equivalente al gráfico', async ({ page }) => {
-  await page.goto('./#/panorama');
-  const chart = page.getByRole('region', { name: 'Fichas por año' });
-  const total = await page.getByText('Fichas documentadas', { exact: true }).locator('..').locator('dd').innerText();
-  await chart.getByText('Ver tabla de datos', { exact: true }).click();
-  const table = chart.getByRole('table');
-  const rows = await table.locator('tbody td').allTextContents();
-  expect(rows.length).toBeGreaterThan(0);
-  expect(rows.reduce((sum, count) => sum + Number(count.trim()), 0)).toBe(Number(total.replace(/\D/g, '')));
-  await page.getByRole('combobox', { name: 'Año de publicación', exact: true }).selectOption('2024');
-  await expect(page.getByText('Fichas del año 2024')).toBeVisible();
-  await chart.getByRole('link', { name: '2024', exact: true }).click();
-  await expect(page.getByRole('combobox', { name: 'Año de publicación', exact: true })).toHaveValue('2024');
-});
-
-test('navega desde una ficha a la comparación y a las fuentes de sus hitos', async ({ page }) => {
-  await page.goto('./' + detail);
-  await page.getByRole('link', { name: 'Abrir comparador' }).click();
-  const comparisonRegion = page.getByRole('region', { name: 'Antes y después' });
-  await expect(comparisonRegion.getByRole('heading', { name: 'Antes', exact: true })).toBeVisible();
-  await expect(comparisonRegion.getByRole('heading', { name: 'Después', exact: true })).toBeVisible();
-  await comparisonRegion.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución Española', exact: true }).click({ trial: true });
-  await page.getByRole('link', { name: 'Abrir ficha completa' }).click();
-  await page.getByRole('link', { name: 'Ver cronología de la ficha' }).click();
-  await page.getByLabel('Tipo de hito').selectOption('Publicación');
-  await expect(page.getByRole('status')).toHaveText('1 hito documentado');
-  await page.getByText('Fuentes del hito', { exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución Española', exact: true }))
-    .toHaveAttribute('href', 'https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099');
-});
-
-test('móvil permite usar teclado, abrir el menú, leer los votos y mantener el tema', async ({ page }) => {
+test('móvil permite usar teclado, abrir una votación y mantener el tema', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Votaciones del Congreso' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   const toggle = page.getByRole('button', { name: 'Modo oscuro' });
-  const summary = page.locator('.mobile-menu summary');
-  for (const control of [toggle, summary, page.getByRole('link', { name: 'Explorar los derechos' })]) {
+  const search = page.getByRole('searchbox');
+  for (const control of [toggle, search]) {
     const box = await control.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
   }
-  await summary.focus();
-  await expect(summary).toBeFocused();
-  expect(await summary.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
-  await page.keyboard.press('Enter');
-  const parliament = page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Parlamento' });
-  await parliament.focus();
+  await search.fill('articulo 49');
+  const vote = page.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución' });
+  await vote.focus();
+  expect(await vote.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
-  await expect(page.getByRole('heading', { level: 1, name: 'Actividad parlamentaria' })).toBeVisible();
-  await page.getByLabel('Cámara').selectOption('Senado de España');
-  const table = page.getByRole('table');
-  await expect(table.getByRole('rowheader').first()).toContainText('Senado de España');
-  await expect(table.getByText('Congreso de los Diputados', { exact: true })).toHaveCount(0);
-  await expect(table).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Resultado de la votación' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await toggle.click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.getByLabel('Cámara')).toHaveValue('Senado de España');
 });
 
 function contrast(first: string, second: string) {
@@ -145,15 +69,11 @@ test('contrasta los pares de texto, botones y foco de ambos temas', async ({ pag
 
 test('captura la interfaz en escritorio, tableta y móvil y revisa desbordamientos', async ({ page }, testInfo) => {
   const frames = [
-    { path: '', name: 'inicio-desktop', width: 1440, height: 950, dark: false },
-    { path: '#/panorama', name: 'panorama-desktop', width: 1440, height: 1050, dark: false },
-    { path: '#/cambios?year=2024', name: 'explorador-tableta', width: 800, height: 1000, dark: false },
-    { path: '#/cronologia?id=reforma-articulo-49-2024', name: 'cronologia-tableta', width: 800, height: 1000, dark: false },
-    { path: '', name: 'inicio-movil', width: 390, height: 844, dark: false },
+    { path: '', name: 'votos-desktop', width: 1440, height: 950, dark: false },
+    { path: '#/parlamento?year=2024', name: 'votos-tableta', width: 800, height: 1000, dark: false },
+    { path: '', name: 'votos-movil', width: 390, height: 844, dark: false },
     { path: detail, name: 'ficha-movil', width: 360, height: 844, dark: false },
-    { path: comparison, name: 'comparador-movil-oscuro', width: 390, height: 844, dark: true },
-    { path: '#/parlamento', name: 'parlamento-movil-oscuro', width: 390, height: 844, dark: true },
-    { path: '#/fuentes', name: 'fuentes-movil-estrecho', width: 320, height: 780, dark: true },
+    { path: detail, name: 'ficha-movil-estrecho', width: 320, height: 780, dark: true },
   ];
   for (const { path, name, width, height, dark } of frames) {
     await page.setViewportSize({ width, height });

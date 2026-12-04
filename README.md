@@ -1,6 +1,6 @@
 # Observatorio de Derechos
 
-Sitio en español para consultar cambios de derechos en España desde 2020 con legislación y actividad parlamentaria documentadas. El catálogo distingue hechos acreditados, interpretaciones y aspectos pendientes. La cobertura pública corresponde a las fichas del corte y a los periodos declarados.
+Sitio en español para consultar las votaciones documentadas del Congreso de los Diputados desde 2020. Cada ficha reúne el resultado, el recuento por grupo parlamentario cuando está acreditado, el acta y el contexto legislativo disponible. La cobertura pública corresponde a las votaciones de los cortes disponibles.
 
 Abre el [Observatorio de Derechos](https://ivirocker.github.io/observatorio-de-derechos/) como sitio estático o [PWA instalable](docs/PWA.md). La actualización se ejecuta en GitHub Actions y el catálogo está disponible con Workers AI desactivado. Consulta el [estado de entrega](INFORME_FINAL.md).
 
@@ -45,7 +45,7 @@ npm.cmd run test:e2e
 
 | Tarea | Documento |
 | --- | --- |
-| Consultar, comparar, guardar temas o comunicar un error | [Manual de usuario](docs/USER_GUIDE.md) |
+| Buscar, consultar y compartir votaciones del Congreso | [Manual de usuario](docs/USER_GUIDE.md) |
 | Instalar en Android o Windows y consultar sin red | [Guía PWA](docs/PWA.md) |
 | Administrar GitHub y publicar | [Manual de administración](docs/OPERATIONS.md) |
 | Mantener datos, código, permisos y presupuesto | [Guía de mantenimiento](docs/MAINTENANCE.md) |

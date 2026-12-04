@@ -1,10 +1,10 @@
 import type { IndependentVote, ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
-import { categoryLabel, chamberLabel, collectiveLabel, effectLabel, groupLabel, initiativeDate, initiativeStatus,
-  legalLabel, proposalLabel, verificationLabel, voteStageLabel } from '../data/parliamentary';
+import { categoryLabel, collectiveLabel, effectLabel, groupLabel, initiativeDate, initiativeStatus,
+  legalLabel, proposalLabel, verificationLabel } from '../data/parliamentary';
 import { voteOutcomes } from '../data/views';
-import { formatDate, formatNumber, shortDate } from '../design-system/format';
-import { initiativePath, votePath } from '../navigation/routes';
+import { formatNumber, shortDate } from '../design-system/format';
+import { initiativePath } from '../navigation/routes';
 import { EvidenceLinks, impactTone } from './ImpactAssessment';
 import { comparisonDelta, comparisonNumber } from '../data/parliamentary-comparison';
 import { ReadingComparison } from './BeforeAfter';
@@ -12,7 +12,6 @@ import { VoteTally } from './VoteBreakdown';
 
 type Sources = ParliamentaryInventory['evidence'];
 type Statement = ParliamentaryInitiative['before'];
-type Tallies = IndependentVote['tallies'];
 
 export function RecordSources(props: { sources: Sources; ids: readonly string[] }) {
   return props.ids.length ? <div className="source-links record-source-links"><EvidenceLinks {...props} /></div> : null;
@@ -89,7 +88,7 @@ const tallyColumns = [
 const display = (number: number | null) => number === null ? 'Sin dato' : formatNumber(number);
 
 function BreakdownTable({ rows, label, sources }: {
-  rows: IndependentVote['groups'] | IndependentVote['parties']; label: string; sources: Sources;
+  rows: IndependentVote['groups']; label: string; sources: Sources;
 }) {
   if (!rows.length) return <p>Desglose pendiente de acreditar.</p>;
   return <>
@@ -102,41 +101,21 @@ function BreakdownTable({ rows, label, sources }: {
       <tbody>{rows.map((entry) => <tr key={entry.id}>
         <th scope="row">{groupLabel(entry.id)}</th>
         {tallyColumns.map(([key]) => <td key={key}>{display(entry.tallies[key])}</td>)}
-        <td><EvidenceLinks sources={sources} ids={'affiliationEvidenceIds' in entry ?
-          [...new Set([...entry.evidenceIds, ...entry.affiliationEvidenceIds])] : entry.evidenceIds} /></td>
+        <td><EvidenceLinks sources={sources} ids={entry.evidenceIds} /></td>
       </tr>)}</tbody>
     </table>
     </div>
   </>;
 }
 
-function VoteTotals({ tallies }: { tallies: Tallies }) {
-  const denominator = tallies.cast;
-  return <dl className="record-vote-counts">
-    {tallyColumns.map(([key, label]) => {
-      const value = tallies[key];
-      const ratio = denominator && value !== null && ['for', 'against', 'abstentions'].includes(key) ? value / denominator : null;
-      return <div key={key}>
-        <dt>{label}</dt><dd>{display(value)}</dd>
-        {ratio !== null && <meter aria-hidden="true" className="record-vote-bar" min={0} max={1} value={ratio} />}
-      </div>;
-    })}
-  </dl>;
-}
-
-export function IndependentVoteRecord({ vote, sources, standalone = false, detailed = false }: {
-  vote: IndependentVote; sources: Sources; standalone?: boolean; detailed?: boolean;
+export function IndependentVoteRecord({ vote, sources }: {
+  vote: IndependentVote; sources: Sources;
 }) {
   const official = sources.find(({ id }) => id === vote.officialEvidenceId);
-  const VoteHeading = detailed ? 'h3' : 'h2';
-  return <section className={detailed ? 'right-vote parliamentary-vote' : 'document-section parliamentary-vote'}>
-    <div className="section-heading">
-      <VoteHeading>{standalone ? 'Resultado de la votación' : voteStageLabel[vote.stage]}</VoteHeading>
-      {!standalone && <a className="text-link" href={votePath(vote.id)}>Ficha de la votación</a>}
-    </div>
-    <p>{vote.subject}</p>
-    <p><strong>{voteOutcomes[vote.outcome]}</strong> · {chamberLabel[vote.chamber]} · <time dateTime={vote.heldOn}>{formatDate(vote.heldOn)}</time></p>
-    {detailed ? <VoteTally tallies={vote.tallies} /> : <VoteTotals tallies={vote.tallies} />}
+  return <section className="document-section parliamentary-vote">
+    <h2>Resultado de la votación</h2>
+    <p><strong>{voteOutcomes[vote.outcome]}</strong></p>
+    <VoteTally tallies={vote.tallies} />
     {(vote.forMeaning || vote.againstMeaning) && <dl className="record-vote-meaning">
       {vote.forMeaning && <div><dt>Qué significaba votar a favor</dt><dd><RecordStatement value={vote.forMeaning} sources={sources} /></dd></div>}
       {vote.againstMeaning && <div><dt>Qué significaba votar en contra</dt><dd><RecordStatement value={vote.againstMeaning} sources={sources} /></dd></div>}
@@ -145,23 +124,7 @@ export function IndependentVoteRecord({ vote, sources, standalone = false, detai
       <summary>Votos por grupo parlamentario</summary>
       <BreakdownTable rows={vote.groups} label="Recuento por grupo parlamentario" sources={sources} />
     </details>
-    <details className="record-disclosure">
-      <summary>Votos por partido</summary>
-      <BreakdownTable rows={vote.parties} label="Recuento por partido acreditado" sources={sources} />
-    </details>
-    <details className="record-disclosure">
-      <summary>Voto individual</summary>
-      {vote.individual?.length ? <ul className="evidence-list">{vote.individual.map((entry) => <li key={entry.representativeId}>
-        <strong>{entry.name}</strong>
-        <span>{tallyColumns.find(([key]) => key === entry.direction)?.[1]}</span>
-        {entry.groupId && <span>{groupLabel(entry.groupId)}</span>}
-        {entry.partyId && <span>{entry.partyId}</span>}
-        <RecordSources sources={sources} ids={[...new Set([...entry.evidenceIds, ...entry.affiliationEvidenceIds])]} />
-      </li>)}</ul> : <p>{vote.individualAvailability === 'pending-review' ?
-        'La reutilización de datos nominales está pendiente de revisión.' : detailed && vote.individualAvailability === 'restricted' ?
-          'El corte registra restricciones para reutilizar los votos individuales.' : 'Consulta la fuente oficial para comprobar la disponibilidad de datos nominales.'}</p>}
-      {official && <a href={official.url}>Consultar documento oficial</a>}
-    </details>
+    {official && <p><a href={official.url}>Consultar el acta oficial</a></p>}
   </section>;
 }
 

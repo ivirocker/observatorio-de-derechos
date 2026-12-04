@@ -2,6 +2,8 @@
 
 **Actualizado el 2026-12-04.**
 
+La interfaz vigente se documenta en [Votaciones del Congreso](#votaciones-del-congreso). Las fases anteriores conservan su evidencia histórica.
+
 | Fase | Estado | Evidencia |
 | --- | --- | --- |
 | F0 | Completada localmente | Estructura, catálogo y reglas versionados. En Windows con PowerShell, pasó [`python .github/workflows/check_memory.py`](../README.md#comprobar-la-memoria) y se comprobó la ruta de recuperación desde un clon nuevo. |
@@ -98,3 +100,11 @@ La ficha jurídica y la de iniciativa usan el mismo orden de lectura y conservan
 En Windows pasaron 117 pruebas de Vitest y 61 recorridos de Playwright sobre el artefacto de Pages. La inspección en Chromium cubrió cinco fichas reales a 320, 390 y 1440 px, en claro y oscuro. Se comprobaron el foco por teclado, el ancho de las fichas y la apertura de fuentes y desgloses. Axe-core 4.14.1 comprobó las 30 combinaciones sin incidencias en las reglas WCAG 2.2 A y AA aplicables. El estado de la publicación se puede cotejar en el [flujo de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/workflows/deploy-pages.yml).
 
 La [PR 5](https://github.com/ivirocker/observatorio-de-derechos/pull/5) integró el rediseño en `f3c33e8`. El [flujo de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47347018007) publicó esa revisión y comprobó el manifiesto y la huella parlamentaria por HTTPS. La prueba anónima comparó el SHA del [marcador público](https://ivirocker.github.io/observatorio-de-derechos/observatorio-release.json?revision=f3c33e81832661811de897d7ad8e867cf465f3fa) y ejecutó cuatro recorridos sobre la URL pública. Verificó la recarga móvil y de escritorio, la PWA sin conexión, la corrección del artículo 49 con exportación y la ficha de jornada. En el primer intento, la recarga de Playwright canceló una solicitud de Newsreader en curso. La prueba espera a la carga de las fuentes antes de recargar.
+
+## Votaciones del Congreso
+
+Sobre `44f17cb`, el encargo de simplificación dejó preparados la portada unificada, la selección por cámara y el detalle con contexto integrado. La interrupción se produjo antes de validar los recorridos y actualizar el relevo. Se corrigió la importación sin uso detectada por TypeScript y ESLint, y se adaptaron la PWA, las pruebas y la documentación al alcance [APP-016](REQUIREMENTS.md#alcance-del-producto).
+
+APP-016 queda completado localmente. La portada reúne 18 votaciones del Congreso de los cortes `2026-12-03.3` y `2026-12-04.3`. Se verificaron el acceso por enlace, el filtrado, la disponibilidad parcial, el contexto y la exclusión de las votaciones del Senado, los votos por partido, los votos individuales y «Cómo me afecta». Un ensayo con datos de prueba aislados comprobó las exclusiones también en el inventario parlamentario. [ADR-024](DECISIONS.md#adr-024--aplicación-centrada-en-las-votaciones-del-congreso) · [Pruebas parlamentarias](../tests/e2e/parliamentary.spec.ts)
+
+En Windows con PowerShell pasaron `npm.cmd test` con 117 pruebas de Vitest y `npm.cmd run test:e2e` con 39 recorridos sobre el artefacto de Pages, incluidos compilación, lint, tipos, datos, navegación por teclado, anchos de 320 a 1920 px y consulta sin red. Se comprobó con capturas la lista en escritorio y el detalle en móvil oscuro. `python -X utf8 .github/workflows/check_memory.py` validó 171 documentos Markdown. Quedan la publicación de esta revisión y la comprobación del SHA servido en Pages cuando se autoricen. La revisión manual con lectores de pantalla y la cobertura documental permanecen en [KI-009 y KI-011](KNOWN_ISSUES.md).

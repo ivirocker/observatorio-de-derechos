@@ -2,7 +2,7 @@
   "id": "/observatorio-de-derechos/",
   "name": "Observatorio de Derechos",
   "short_name": "Observatorio",
-  "description": "Cambios en los derechos en España con legislación y fuentes parlamentarias oficiales.",
+  "description": "Votaciones del Congreso de los Diputados con resultados por grupo parlamentario y fuentes oficiales.",
   "lang": "es-ES",
   "start_url": "./",
   "scope": "./",
@@ -15,6 +15,6 @@
     { "src": "brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Explorar derechos", "url": "./#/cambios", "icons": [{ "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    { "name": "Votaciones del Congreso", "url": "./#/parlamento", "icons": [{ "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

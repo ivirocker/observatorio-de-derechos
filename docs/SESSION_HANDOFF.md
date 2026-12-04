@@ -2,6 +2,8 @@
 
 **Actualizado el 2026-12-04.**
 
+El trabajo reanudado sobre `44f17cb` corresponde a [Votaciones del Congreso](PROJECT_STATUS.md#votaciones-del-congreso). La portada y las fichas son los recorridos vigentes. Las solicitudes posteriores del usuario definirán el siguiente cambio. Para preparar una publicación, sigue el [manual de operación](OPERATIONS.md) cuando exista autorización y coteja el nuevo SHA en Pages. Los puntos de control históricos de F4 y F11 se conservan para el trabajo editorial.
+
 La reconstrucción histórica de F4 conserva los puntos de control locales del BOE en `local/historical/boe/` y las pruebas de cobertura en el nuevo corte. Se añadió el calendario oficial, el inventario de índices XML del Senado y el cotejo documental de cambios de 2020 a 2026. Véanse el [estado](PROJECT_STATUS.md), la [guía histórica](HISTORICAL_BACKFILL.md) y la [ADR-011](DECISIONS.md).
 
 El motor de comparación y sus casos reales están en el corte `2026-12-02.3`. Consulta la [metodología](ANALYSIS_METHOD.md) y la [ADR-012](DECISIONS.md) para añadir comparaciones y actos con sus referencias. El flujo asistido prepara y valida borradores locales pendientes.

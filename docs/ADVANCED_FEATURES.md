@@ -1,5 +1,7 @@
 # Funcionalidades avanzadas
 
+Este documento conserva la descripción de la interfaz anterior a la simplificación del 4 de diciembre de 2026. La [guía de votaciones](USER_GUIDE.md) describe la interfaz vigente.
+
 ## Explorar y comparar
 
 La búsqueda combina términos de los títulos, normas, preceptos, resúmenes, redacciones y fuentes de cada ficha. Ignora acentos y puntuación y admite frases entre comillas. Los filtros se combinan de forma acumulativa. El intervalo de fechas es inclusivo y se refiere a la publicación de la norma. El filtro por partido incluye una ficha cuando alguna de sus votaciones contiene un desglose por grupo y existe evidencia del vínculo con el partido en la fecha del acto. El recuento pertenece al grupo y a esa votación.

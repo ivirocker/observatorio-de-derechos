@@ -7,7 +7,7 @@ import { brandFiles } from '../../config/brand-assets.ts';
 import { expect, test } from './fixtures';
 
 const record = 'Reforma del artículo 49 de la Constitución';
-const route = './#/cambios/reforma-articulo-49-2024';
+const route = './#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49';
 const snapshot = 'La información corresponde a la última sincronización disponible.';
 
 async function openReady(page: Page) {
@@ -29,7 +29,7 @@ test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha s
       { src: 'brand/icon-192.png', sizes: '192x192', purpose: 'any' },
       { src: 'brand/icon-512.png', sizes: '512x512', purpose: 'any' },
       { src: 'brand/icon-maskable-512.png', sizes: '512x512', purpose: 'maskable' },
-    ], shortcuts: [{ url: './#/cambios', icons: [{ src: 'brand/icon-192.png' }] }] });
+    ], shortcuts: [{ url: './#/parlamento', icons: [{ src: 'brand/icon-192.png' }] }] });
     const installability = await session.send('Page.getInstallabilityErrors');
     expect(installability.installabilityErrors).toEqual([]);
     const storedAt = await page.getByText('Última sincronización del catálogo').locator('time').first().getAttribute('datetime');
@@ -192,8 +192,8 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
     await page.reload();
     await expect(page.getByRole('heading', { name: record })).toBeVisible();
     await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
-    await page.goto('./#/cronologia');
-    await expect(page.getByRole('heading', { name: 'Cronología' })).toBeVisible();
+    await page.goto('./#/parlamento');
+    await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
   } finally {
     await context.close();
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
