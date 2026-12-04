@@ -58,6 +58,17 @@
       "locator": "Página 1, resultado agregado",
       "documentDate": "2025-09-10",
       "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-grupos",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "XV, sesión 130, votación 10",
+      "title": "Desglose oficial de votos por grupo parlamentario",
+      "url": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213533.pdf#page=2",
+      "locator": "Páginas 2–10. Subtotales por grupo y sentido de voto.",
+      "documentDate": "2025-09-10",
+      "consultedOn": "2026-12-04"
     }
   ],
   "initiatives": [
@@ -231,7 +242,8 @@
         "jornada-expediente",
         "jornada-proyecto",
         "jornada-devolucion",
-        "jornada-voto"
+        "jornada-voto",
+        "jornada-grupos"
       ],
       "verification": {
         "status": "verified",
@@ -244,7 +256,7 @@
           "jornada-voto"
         ],
         "uncertainties": [
-          "Revisión acotada al límite de jornada y a la devolución; faltan la evaluación del resto del articulado y los desgloses por grupos y partidos. No certifica la normativa vigente en fechas posteriores."
+          "Revisión acotada al límite de jornada y a la devolución. Queda por evaluar el resto del articulado y contrastar la normativa aplicable en fechas posteriores."
         ]
       },
       "chronology": [
@@ -287,7 +299,7 @@
       "initiativeIds": [
         "congreso-xv-121-000058"
       ],
-      "subject": "Votación conjunta de las enmiendas a la totalidad de devolución presentadas por Junts per Catalunya, VOX y el Grupo Popular al proyecto de reducción de jornada.",
+      "subject": "Votación conjunta de las enmiendas a la totalidad de devolución al Proyecto de Ley para la reducción de la duración máxima de la jornada ordinaria de trabajo y la garantía del registro de jornada y el derecho a la desconexión, presentadas por los Grupos Parlamentarios Junts per Catalunya, VOX y Popular en el Congreso.",
       "stage": "return-amendment",
       "outcome": "approved",
       "forMeaning": {
@@ -312,21 +324,149 @@
         "other": null,
         "notCast": 2
       },
-      "groups": [],
+      "groups": [
+        {
+          "id": "congreso-xv-popular",
+          "tallies": {
+            "cast": 137,
+            "for": 137,
+            "against": 0,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-socialista",
+          "tallies": {
+            "cast": 119,
+            "for": 0,
+            "against": 119,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 1
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-vox",
+          "tallies": {
+            "cast": 33,
+            "for": 33,
+            "against": 0,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-sumar",
+          "tallies": {
+            "cast": 26,
+            "for": 0,
+            "against": 26,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-junts",
+          "tallies": {
+            "cast": 7,
+            "for": 7,
+            "against": 0,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-republicano",
+          "tallies": {
+            "cast": 7,
+            "for": 0,
+            "against": 7,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-eh-bildu",
+          "tallies": {
+            "cast": 5,
+            "for": 0,
+            "against": 5,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 1
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-vasco",
+          "tallies": {
+            "cast": 5,
+            "for": 0,
+            "against": 5,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-mixto",
+          "tallies": {
+            "cast": 9,
+            "for": 1,
+            "against": 8,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        }
+      ],
       "parties": [],
       "individualAvailability": "pending-review",
       "officialEvidenceId": "jornada-voto",
       "retrievedOn": "2026-12-04",
-      "documentHash": null,
+      "documentHash": "4bc26df406cab5ed7cd6640474dd1a715366676730658cbd85bf458df6330200",
       "verification": {
         "status": "verified",
         "reviewedOn": "2026-12-04",
         "evidenceIds": [
           "jornada-voto",
-          "jornada-devolucion"
+          "jornada-devolucion",
+          "jornada-grupos"
         ],
         "uncertainties": [
-          "No se han recuperado los bytes del original para calcular su huella; pendiente el desglose por grupo y la evaluación de reutilización nominal."
+          "La atribución por partido y la reutilización nominal quedan pendientes de cotejo."
         ]
       }
     }

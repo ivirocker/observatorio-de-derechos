@@ -10,6 +10,8 @@ import { object } from '../../shared/validation/fields.ts';
 import { firstWeeklyDay, nextDay, parseWeeklyBatch, parseWeeklyIndex, parseWeeklyStatus,
   weeklyIndexPath, weeklyPath, weeklyRecheckPath, weeklyStatusPath } from '../../shared/model/weekly.ts';
 import { parseRadar, radarPath } from '../../shared/model/radar.ts';
+import { boeReviewCoveragePath, parliamentaryCoveragePath, parliamentaryIndexPath, parliamentaryPath,
+  parseBoeReviewCoverage, parseParliamentaryCoverage, readParliamentaryCut } from '../../shared/data/parliamentary.ts';
 
 const projectData = new URL('../../public/data/', import.meta.url);
 
@@ -110,6 +112,24 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
     .filter((version): version is string => Boolean(version));
   const expected = new Set(['manifest.json']);
   let previous: Parameters<typeof verifyTransition>[1] = null;
+  const inventory = files.includes(parliamentaryIndexPath)
+    ? await readParliamentaryCut((path) => readFile(new URL(path, dataRoot), 'utf8')) : null;
+  if (inventory) {
+    if (inventory.initiatives.some(({ verification }) => verification.status !== 'verified') ||
+        inventory.votes.some(({ verification }) => verification.status !== 'verified')) {
+      throw new Error('El corte público parlamentario requiere registros revisados.');
+    }
+    expected.add(parliamentaryIndexPath);
+    expected.add(parliamentaryPath(inventory.dataVersion));
+  }
+  if (files.includes(boeReviewCoveragePath)) {
+    parseBoeReviewCoverage(await read(boeReviewCoveragePath));
+    expected.add(boeReviewCoveragePath);
+  }
+  if (files.includes(parliamentaryCoveragePath)) {
+    parseParliamentaryCoverage(await read(parliamentaryCoveragePath));
+    expected.add(parliamentaryCoveragePath);
+  }
   if (files.includes(radarPath)) {
     parseRadar(await read(radarPath));
     expected.add(radarPath);
@@ -174,6 +194,17 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
   if (chronology.at(-1) !== active.dataVersion) throw new Error('El manifiesto activo debe señalar el último corte.');
   if (!previous || !('manifest' in previous)) {
     throw new Error('El manifiesto activo no coincide con su copia archivada.');
+  }
+  if (inventory) {
+    const laws = new Set(previous.tables.laws.map(({ id }) => id));
+    const articles = new Set(previous.tables.articles.map(({ id }) => id));
+    const changes = new Set(previous.shards.flatMap(({ changes }) => changes.map(({ id }) => id)));
+    for (const row of inventory.initiatives) {
+      if (row.lawIds.some((id) => !laws.has(id)) || row.articleIds.some((id) => !articles.has(id)) ||
+          row.rightsIds.some((id) => !changes.has(id)) || row.effects.some(({ articleIds }) => articleIds.some((id) => !articles.has(id)))) {
+        throw new Error('Vínculo del inventario parlamentario sin entidad en el catálogo: ' + row.id);
+      }
+    }
   }
   return previous;
 }

@@ -129,8 +129,8 @@ export function projectDataset(dataset: Dataset): Catalog {
 
       changes.push({
         id: change.id, title: change.title, summary: change.summary.text,
-        category: get(categories, change.categoryId).name,
-        collectives: change.collectiveIds.map((id) => get(collectives, id).name),
+        category: get(categories, change.categoryId).name, categoryId: change.categoryId,
+        collectives: change.collectiveIds.map((id) => get(collectives, id).name), collectiveIds: change.collectiveIds,
         legalReference: law.officialRef, lawTitle: law.title, lawRank: law.rank, legalStatus,
         affectedArticles: [...new Set(change.affected.map(({ articleId }) => get(articles, articleId).label))],
         jurisdiction: jurisdictions[law.jurisdiction] ?? law.jurisdiction,

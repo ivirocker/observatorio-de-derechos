@@ -1,5 +1,6 @@
 import { count, date, identifier, text } from '../validation/fields.ts';
-import { arrayOf, distinct, invalid, nullable, objectOf, oneOf } from '../validation/schema.ts';
+import { arrayOf, distinct, invalid, nullable, objectOf, oneOf, optional } from '../validation/schema.ts';
+import { comparisonValue } from './comparison.ts';
 import type { Infer, Schema } from '../validation/schema.ts';
 import { dataVersion, evidenceSchema, ids, SCOPE_START } from './dataset.ts';
 import { isRightsCategory, isSubcategory } from './rights-taxonomy.ts';
@@ -22,6 +23,7 @@ const dateFact = objectOf({
 const scopeEffect = objectOf({
   collectiveIds: ids, articleIds: ids, conditions: nullable(statement),
   before: nullable(statement), proposed: nullable(statement), resulting: nullable(statement),
+  comparison: optional(objectOf({ before: comparisonValue, proposed: comparisonValue, resulting: nullable(comparisonValue), evidenceIds: requiredEvidence })),
   proposedDirection: oneOf('expansion', 'restriction', 'unchanged', 'mixed', 'undetermined'),
   materialEffect: oneOf('expansion', 'restriction', 'unchanged', 'mixed', 'undetermined', 'no-direct-effect'),
   evidenceIds: ids,
@@ -146,6 +148,7 @@ export function parseParliamentaryInventory(value: unknown): ParliamentaryInvent
     for (const entry of [row.summary, row.description, row.proposer, row.before, row.proposed, row.resulting]) checkStatement(entry, path);
     for (const effect of row.effects) {
       checkReferences(effect.evidenceIds, path);
+      if (effect.comparison) checkReferences(effect.comparison.evidenceIds, path);
       for (const entry of [effect.conditions, effect.before, effect.proposed, effect.resulting]) checkStatement(entry, path);
       if (effect.materialEffect !== 'undetermined' && !effect.evidenceIds.length) invalid(path, 'efecto sin evidencia.');
       if ((row.legalStatus === 'not-enacted' || row.binding !== 'binding') &&
@@ -158,7 +161,10 @@ export function parseParliamentaryInventory(value: unknown): ParliamentaryInvent
       checkReferences(correction.evidenceIds, path);
       if (correction.on > result.reviewedOn) invalid(path, 'corrección posterior al corte.');
     }
-    if (row.legalStatus === 'not-enacted' && row.entryIntoForce.state === 'known') invalid(path, 'iniciativa no promulgada con entrada en vigor.');
+    if (row.legalStatus === 'not-enacted' &&
+        (row.entryIntoForce.state === 'known' || row.publication.state === 'known')) {
+      invalid(path, 'iniciativa no promulgada con publicación o entrada en vigor.');
+    }
     if (row.binding === 'non-binding' && ['in-force', 'partly-in-force', 'not-yet-effective'].includes(row.legalStatus)) invalid(path, 'iniciativa no vinculante registrada como norma.');
     for (const voteId of row.voteIds) {
       const vote = votes.get(voteId);
@@ -177,6 +183,15 @@ export function parseParliamentaryInventory(value: unknown): ParliamentaryInvent
     for (const entry of [...row.groups, ...row.parties]) {
       validateTallies(entry.tallies, path);
       checkReferences(entry.evidenceIds, path);
+    }
+    for (const breakdown of [row.groups, row.parties]) {
+      for (const key of ['cast', 'for', 'against', 'abstentions', 'other', 'notCast'] as const) {
+        const total = row.tallies[key];
+        const subtotal = breakdown.reduce((sum, entry) => sum + (entry.tallies[key] ?? 0), 0);
+        if (!Number.isSafeInteger(subtotal) || (total !== null && subtotal > total)) {
+          invalid(path, 'el desglose supera el total oficial.');
+        }
+      }
     }
     for (const entry of row.parties) checkReferences(entry.affiliationEvidenceIds, path);
     checkStatement(row.forMeaning, path);
