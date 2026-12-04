@@ -2,7 +2,7 @@
 
 **Actualizado el 2026-12-04.**
 
-La portada y las fichas muestran la explicación y el recuento por grupo en el recorrido de [Votaciones del Congreso](PROJECT_STATUS.md#votaciones-del-congreso). El [lote diario](UPDATE_PIPELINE.md#lote-diario-e-histórico) ya tiene un registro local validado. Cuando se autorice publicar, integra la revisión, comprueba el SHA en Pages, ejecuta `backfill` y confirma el primer evento de las 05:41. Los puntos de control históricos de F4 y F11 se conservan para el trabajo editorial.
+La portada y las fichas rediseñadas están publicadas. El [ensayo del lote diario](PROJECT_STATUS.md#fichas-y-registro-diario) verificó el guardado en Git, Pages y el aumento del registro. El siguiente hito de operación es confirmar el primer evento de las 05:41 y registrar su resultado en [KI-005](KNOWN_ISSUES.md). Los puntos de control de F4 y F11 permiten continuar el histórico y preparar explicaciones para nuevas fichas.
 
 La reconstrucción histórica de F4 conserva los puntos de control locales del BOE en `local/historical/boe/` y las pruebas de cobertura en el nuevo corte. Se añadió el calendario oficial, el inventario de índices XML del Senado y el cotejo documental de cambios de 2020 a 2026. Véanse el [estado](PROJECT_STATUS.md), la [guía histórica](HISTORICAL_BACKFILL.md) y la [ADR-011](DECISIONS.md).
 
