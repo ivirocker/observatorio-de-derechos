@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-04 · Tarjetas del catálogo
+
+- Las tarjetas de normas e iniciativas incorporan un bloque adaptable de resultado parlamentario, impacto y vigencia, junto a la fecha, el resumen, los colectivos y el acceso a la ficha. [Sistema de diseño](docs/DESIGN_SYSTEM.md#tarjetas-del-catálogo)
+
 ## 2026-12-04 · Ampliación del corte F11
 
 - Se conservan ambos cortes parlamentarios con enlaces estables. El corte 2026-12-04.2 amplía la muestra revisada con pensiones de 2025, una moción de sanidad y dos expedientes de cotización de autónomos. Incluye una votación de trámite y un proyecto caducado.

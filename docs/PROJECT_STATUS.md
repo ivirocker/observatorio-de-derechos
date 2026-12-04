@@ -90,3 +90,9 @@ Los [indicadores del BOE](../public/data/boe-review-coverage.json) y del [Parlam
 ## Identidad visual unificada
 
 El logotipo aprobado el 4 de diciembre de 2026 sustituye los recursos de marca anteriores en la web, Pages y la PWA. Se conserva el original en Git y se publican 12 archivos derivados que suman unos 230 kB. El artefacto comprueba dimensiones, geometría común, metadatos de instalación y precache. La publicación conserva la política de contenido `img-src 'self'` y verifica los recursos por HTTPS. [Sistema de diseño](DESIGN_SYSTEM.md#logotipo-oficial)
+
+## Tarjetas del catálogo
+
+El [rediseño del explorador](DESIGN_SYSTEM.md#tarjetas-del-catálogo) se verificó con los cortes normativo `2026-12-03.3` y parlamentario `2026-12-04.3`. Los recorridos comprueban que los dos resultados parciales del permiso por donación en vivo aparecen con su fase, que el proyecto de jornada rechazada conserva su efecto y su vigencia por separado y que se puede abrir la ficha por teclado. [Pruebas de normas](../tests/e2e/public-site.spec.ts) · [Pruebas de iniciativas](../tests/e2e/parliamentary.spec.ts)
+
+En Windows pasaron 117 pruebas de Vitest y 60 recorridos de Playwright sobre el artefacto de Pages con lint, tipos y validación de datos. En Chromium se revisaron las capturas, el foco, el tamaño del enlace y el ancho a 320, 390, 800 y 1440 px en los dos temas. Axe-core 4.14.1 completó 24 comprobaciones de las tarjetas sin incidencias en las reglas WCAG 2.2 A y AA aplicables. La aceptación con lector de pantalla y otros motores sigue en [KI-009](KNOWN_ISSUES.md).

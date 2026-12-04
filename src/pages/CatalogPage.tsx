@@ -180,7 +180,7 @@ export function CatalogPage({ changes, evidence, params, version }: {
       <section aria-label="Resultados del catálogo" className="result-list">
         <h2 className="visually-hidden">Fichas encontradas</h2>
         {rows.slice((page - 1) * pageSize, page * pageSize).map(({ kind, row }) => kind === 'change' ?
-          <ChangeCard key={row.id} change={row} /> : <InitiativeCard key={row.id} row={row} />)}
+          <ChangeCard key={row.id} change={row} inCatalog /> : <InitiativeCard key={row.id} row={row} />)}
       </section>
       {rows.length > pageSize && <nav className="actions" aria-label="Páginas de resultados">
         {page > 1 && <a className="button" href={withParams(paths.catalog, { ...current, page: String(page - 1) })}>Página anterior</a>}

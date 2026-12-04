@@ -1,10 +1,11 @@
 import type { IndependentVote, ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
 import { categoryLabel, chamberLabel, collectiveLabel, effectLabel, groupLabel, initiativeDate, initiativeStatus,
-  legalLabel, proposalLabel, verificationLabel, voteStageLabel } from '../data/parliamentary';
+  legalLabel, proposalLabel, voteStageLabel } from '../data/parliamentary';
 import { voteOutcomes } from '../data/views';
-import { formatDate, formatNumber, shortDate } from '../design-system/format';
+import { formatDate, formatNumber } from '../design-system/format';
 import { initiativePath, votePath } from '../navigation/routes';
+import { CatalogCard } from './ChangeCard';
 import { EvidenceLinks } from './ImpactAssessment';
 import { comparisonDelta, comparisonNumber } from '../data/parliamentary-comparison';
 
@@ -52,21 +53,18 @@ export function InitiativeComparison({ row, sources }: { row: ParliamentaryIniti
 }
 
 export function InitiativeCard({ row }: { row: ParliamentaryInitiative }) {
-  const day = initiativeDate(row);
-  return <article className="change-card">
-    <div className="card-meta">
-      <span className="category">{row.categories.map(({ categoryId }) => categoryLabel(categoryId)).join(' · ')}</span>
-      {day && <time dateTime={day}>Último hito · {shortDate(day)}</time>}
-    </div>
-    <h3><a href={initiativePath(row.id)}>{row.title}</a></h3>
-    {row.summary && <p>{row.summary.text}</p>}
-    <p className="initiative-collectives">{row.collectiveIds.map(collectiveLabel).join(', ')}</p>
-    <div className="card-facts">
-      <span className="status-chip">{initiativeStatus(row)}</span>
-      <span>{effectLabel[classifyInitiative(row).materialEffect]}</span>
-      <span>{verificationLabel[row.verification.status]}</span>
-    </div>
-  </article>;
+  return <CatalogCard
+    category={row.categories.map(({ categoryId }) => categoryLabel(categoryId)).join(' / ')}
+    title={row.title}
+    summary={row.summary?.text}
+    collectives={row.collectiveIds.map(collectiveLabel)}
+    date={initiativeDate(row)}
+    dateLabel="Último hito"
+    result={initiativeStatus(row)}
+    impact={effectLabel[classifyInitiative(row).materialEffect]}
+    validity={legalLabel[row.legalStatus]}
+    href={initiativePath(row.id)}
+  />;
 }
 
 const tallyColumns = [

@@ -7,7 +7,11 @@ const path = './#/iniciativas/congreso-xv-121-000058';
 test('abre la iniciativa rechazada, acredita el sentido de la devolución y compara los tres estados', async ({ page }) => {
   await page.goto('./#/cambios?q=reduccion+jornadas&category=laboral&outcome=rejected&group=congreso-xv-popular&direction=for');
   await expect(page.getByRole('status')).toHaveText('1 resultado');
-  await page.getByRole('link', { name: title }).click();
+  const card = page.getByRole('region', { name: 'Resultados del catálogo' }).getByRole('article');
+  await expect(card.getByText('Proyecto rechazado', { exact: true })).toBeVisible();
+  await expect(card.getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
+  await expect(card.getByText('Sin promulgación', { exact: true })).toBeVisible();
+  await card.getByRole('link', { name: title }).click();
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   await expect(page.getByText('Proyecto rechazado', { exact: true })).toBeVisible();
   await expect(page.getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();

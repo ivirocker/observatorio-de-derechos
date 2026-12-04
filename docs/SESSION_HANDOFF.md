@@ -60,3 +60,7 @@ Prioridades pendientes. Cotejar las sesiones en cola y ampliar la recuperación 
 ## Identidad visual unificada (2026-12-04)
 
 El [original aprobado](../design/brand/original.jpg) identifica la marca vigente. Para reproducir los derivados, instala el Chromium de Playwright con `npm.cmd run e2e:install` y ejecuta `node automation/brand/generate.ts`. Sirve los SVG desde `public/brand/` para que la CSP los acepte como recursos del mismo origen. Las pruebas de marca comprueban ancho a 320 y 800 px entre otras medidas, lo que cubre las regresiones de las ejecuciones anteriores. El [estado](PROJECT_STATUS.md#identidad-visual-unificada) reúne la evidencia. La rama anterior de fichas `feat/f11-fichas-ciudadanas` conserva su commit local `3f3d4ba` para su revisión independiente.
+
+## Tarjetas del catálogo (2026-12-04)
+
+La rama `feat/tarjetas-catalogo` parte de `70b28d9`. El nuevo diseño se aplica a los resultados del explorador. Para continuar la revisión, abre un resultado normativo y una iniciativa y comprueba los tres campos del panel en ambos temas. Usa el [estado](PROJECT_STATUS.md#tarjetas-del-catálogo) para reproducir los casos y el [sistema de diseño](DESIGN_SYSTEM.md#tarjetas-del-catálogo) para recuperar el significado de cada campo. Los pendientes jurídicos y de cobertura se mantienen en [F11](KNOWN_ISSUES.md#ampliación-f11).

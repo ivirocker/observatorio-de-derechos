@@ -85,6 +85,20 @@ test('distingue la convalidación parlamentaria de la publicación de la norma',
   await expect(page.getByText('297', { exact: true })).toBeVisible();
 });
 
+test('el catálogo distingue los resultados parciales de la vigencia de la norma', async ({ page }) => {
+  await page.goto('./#/cambios?q=donacion+vivo&selection=normas');
+  const card = page.getByRole('region', { name: 'Resultados del catálogo' }).getByRole('article').filter({ hasText: 'Permiso retribuido' });
+  await expect(card.getByText('Resultado parlamentario', { exact: true })).toBeVisible();
+  await expect(card.getByText('Aprobada', { exact: true })).toBeVisible();
+  await expect(card.getByText('Rechazada', { exact: true })).toBeVisible();
+  await expect(card.getByText('Votación parcial o de dictamen', { exact: false })).toHaveCount(2);
+  await expect(card.getByText('Vigente en la fecha de revisión', { exact: true })).toBeVisible();
+  const detail = card.getByRole('link', { name: /Permiso retribuido.*Abrir ficha completa/ });
+  await detail.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: /Permiso retribuido/ })).toBeVisible();
+});
+
 test('muestra la publicación originaria autonómica y la evidencia parlamentaria pendiente', async ({ page }) => {
   await page.goto('./#/cambios/edad-acceso-rgi-euskadi-2022');
   await expect(page.getByRole('heading', { name: 'Descenso del umbral general de edad para acceder a la renta de garantía de ingresos vasca' })).toBeVisible();
