@@ -8,6 +8,15 @@ const themes = [
   ['vivienda', /\b(vivienda(?:s)?|alquiler(?:es)?|arrendamiento(?:s)?|desahucio(?:s)?)\b/],
   ['igualdad-y-no-discriminacion', /\b(igualdad|discriminacion|discapacidad|lgtbi\w*|accesibilidad|esterilizacion)\b/],
   ['derechos-ciudadanos', /\b(derechos de (?:los ciudadanos|la ciudadania)|autonomia del paciente|salud sexual|libertad sindical|proteccion de datos|eutanasia|regimen electoral general|sufragio|voto rogado)\b/],
+  ['autonomos', /\b(autonomos|autonomas|cuenta propia|cese de actividad)\b/],
+  ['sanitarios', /\b(asistencia sanitaria|sistema nacional de salud|salud publica|derechos de los pacientes|autonomia del paciente|eutanasia)\b/],
+  ['educativos', /\b(derecho a la educacion|becas|educacion inclusiva|sistema educativo|ensenanza obligatoria)\b/],
+  ['consumidores', /\b(consumidores|usuarios de servicios|servicios de atencion al cliente|suministros basicos|credito al consumo)\b/],
+  ['colectivos', /\b(negociacion colectiva|libertad sindical|representacion sindical|huelga|convenio colectivo)\b/],
+  ['fiscales-y-economicos', /\b(deducciones fiscales|beneficios fiscales|impuesto sobre la renta de las personas fisicas|obligaciones tributarias)\b/],
+  ['infancia', /\b(infancia|proteccion de (?:los )?menores|derechos del nino|bienestar infantil)\b/],
+  ['digitales', /\b(proteccion de datos|desconexion digital|accesibilidad digital|derechos digitales|privacidad digital)\b/],
+  ['medioambientales', /\b(salud ambiental|informacion ambiental|calidad del aire|contaminacion acustica|riesgos ambientales)\b/],
 ] as const;
 
 export type Theme = typeof themes[number][0];

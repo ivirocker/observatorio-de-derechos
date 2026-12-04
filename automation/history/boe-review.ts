@@ -5,6 +5,8 @@ import { writeJson } from './checkpoints.ts';
 import { count, date, list, object, text } from '../../shared/validation/fields.ts';
 import { isRightsCategory } from '../../shared/model/rights-taxonomy.ts';
 import { parseBoeReviewCoverage } from '../../shared/data/parliamentary.ts';
+import { extendBoeTail, type BoeCandidate, type BoeTail } from './boe-tail.ts';
+import { madridDay } from './period.ts';
 
 const directory = 'data/history';
 const file = 'boe-review.json';
@@ -13,17 +15,21 @@ type Checkpoint = {
   metadata?: { source: SourceReference; rank: string | null; published: string | null; consolidated: string | null };
   analysis?: { source: SourceReference; subjects: string[]; previous: string[]; following: string[] };
 };
-type Queue = { schemaVersion: 1; items: Record<string, Checkpoint> };
+type Queue = { schemaVersion: 1; items: Record<string, Checkpoint>; days?: BoeTail };
 
 async function inventory() {
   const sources = (await readdir(directory)).filter((name) => /^\d{4}\.json$/.test(name)).sort();
-  const candidates = new Map<string, { id: string; day: string; rank: number; amendment: boolean }>();
+  const candidates = new Map<string, BoeCandidate>();
   const years = [];
+  let archivedThrough: string | undefined;
   for (const source of sources) {
     const row = object(JSON.parse(await readFile(directory + '/' + source, 'utf8')), source);
     if (row.schemaVersion !== 1) throw new Error('Inventario histórico incompatible.');
     const totals = object(row.totals, 'totales de adquisición');
+    const period = object(row.period, 'periodo de adquisición');
     const year = source.slice(0, 4);
+    archivedThrough = date(period.to, 'fin del inventario');
+    if (!archivedThrough.startsWith(year + '-')) throw new Error('Fecha fuera del año del inventario.');
     let countForYear = 0;
     for (const value of list(row.candidates, 'candidatos del inventario')) {
       const [rawDay, rawId, rawThemes, rank, amendment] = list(value, 'candidato documental');
@@ -39,26 +45,58 @@ async function inventory() {
         countForYear += 1;
       }
     }
-    years.push({ year, acquired: count(totals.retrieved, 'sumarios'), noEdition: count(totals['not-published'], 'sin edición'), candidates: countForYear });
+    years.push({ year, acquired: count(totals.retrieved, 'sumarios'), noEdition: count(totals['not-published'], 'sin edición'), candidates: countForYear, acquisitionErrors: 0 });
   }
-  return { candidates: [...candidates.values()], years };
+  if (!archivedThrough) throw new Error('No se encuentra el inventario histórico del BOE.');
+  return { candidates, years, archivedThrough };
 }
 
 export async function reviewBoe(limit: number) {
-  const { candidates, years } = await inventory();
+  const { candidates, years, archivedThrough } = await inventory();
   let queue: Queue = { schemaVersion: 1, items: {} };
   try { queue = JSON.parse(await readFile(directory + '/' + file, 'utf8')) as Queue; }
   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   if (queue.schemaVersion !== 1) throw new Error('Versión de revisión del BOE incompatible.');
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid', dateStyle: 'short' }).format(new Date());
+  const today = madridDay();
   const client = createSourceClient({ attempts: 1, maxRequests: limit, timeoutMs: 8_000 });
   const boe = createBoeConnector(client);
+  const tail = queue.days ??= {};
+  const spent = await extendBoeTail(client, tail, archivedThrough, today, Math.floor(limit / 2));
+  const recent = new Set<string>();
+  const yearRows = new Map(years.map((row) => [row.year, row]));
+  let latestResolved = archivedThrough;
+  for (const [day, value] of Object.entries(tail)) {
+    if (date(day, 'día del inventario posterior') <= archivedThrough) continue;
+    const year = day.slice(0, 4);
+    const row = yearRows.get(year) ?? { year, acquired: 0, noEdition: 0, candidates: 0, acquisitionErrors: 0 };
+    yearRows.set(year, row);
+    if (value.state === 'failed') {
+      row.acquisitionErrors += 1;
+      continue;
+    }
+    if (day > latestResolved) latestResolved = day;
+    if (value.state === 'not-published') {
+      row.noEdition += 1;
+      continue;
+    }
+    row.acquired += 1;
+    for (const entry of value.candidates) {
+      if (entry.day !== day || !/^BOE-A-\d{4}-\d+$/.test(entry.id)) throw new Error('Candidato del sumario posterior inválido.');
+      if (candidates.has(entry.id)) continue;
+      candidates.set(entry.id, entry);
+      recent.add(entry.id);
+      row.candidates += 1;
+    }
+  }
   const items = queue.items;
-  const ordered = candidates.filter(({ id }) => !items[id]?.analysis).sort((a, b) => {
+  const ordered = [...candidates.values()].filter(({ id }) => !items[id]?.analysis).sort((a, b) => {
     const priority = (id: string) => items[id]?.error ? -(items[id]?.attempts ?? 1) : items[id]?.metadata ? 1 : 0;
     return priority(b.id) - priority(a.id) || b.rank - a.rank || Number(b.amendment) - Number(a.amendment) || a.day.localeCompare(b.day);
   });
-  for (const { id } of ordered.slice(0, limit)) {
+  const remaining = limit - spent;
+  const fresh = ordered.find(({ id }) => recent.has(id) && !items[id]?.error);
+  const batch = fresh ? [fresh, ...ordered.filter(({ id }) => id !== fresh.id)] : ordered;
+  for (const { id } of batch.slice(0, remaining)) {
     const entry = items[id] ?? { attempts: 0, attemptedOn: today };
     entry.attempts += 1;
     entry.attemptedOn = today;
@@ -78,12 +116,12 @@ export async function reviewBoe(limit: number) {
     }
     items[id] = entry;
   }
-  const byYear = years.map((row) => {
-    const records = candidates.filter(({ day }) => day.startsWith(row.year + '-')).flatMap(({ id }) => items[id] ?? []);
+  const byYear = [...yearRows.values()].sort((a, b) => a.year.localeCompare(b.year)).map((row) => {
+    const records = [...candidates.values()].filter(({ day }) => day.startsWith(row.year + '-')).flatMap(({ id }) => items[id] ?? []);
     return { ...row, metadata: records.filter(({ metadata }) => metadata).length, analyses: records.filter(({ analysis }) => analysis).length,
       errors: records.filter(({ error }) => error).length };
   });
-  const report = parseBoeReviewCoverage({ schemaVersion: 1, lastAttempt: today, years: byYear });
+  const report = parseBoeReviewCoverage({ schemaVersion: 1, lastAttempt: today, latestResolved, years: byYear });
   await writeJson(directory, file, queue);
   await writeJson('public/data', 'boe-review-coverage.json', report);
   return report;

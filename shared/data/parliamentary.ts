@@ -1,7 +1,7 @@
 import { parseParliamentaryInventory } from '../model/parliamentary-inventory.ts';
 import { dataVersion, SCOPE_START } from '../model/dataset.ts';
 import { count, date, text } from '../validation/fields.ts';
-import { arrayOf, invalid, nullable, objectOf, oneOf } from '../validation/schema.ts';
+import { arrayOf, invalid, nullable, objectOf, oneOf, optional } from '../validation/schema.ts';
 import type { Infer } from '../validation/schema.ts';
 
 export const parliamentaryIndexPath = 'parliamentary/index.json';
@@ -37,16 +37,20 @@ const coverageSchema = objectOf({
 export type ParliamentaryCoverage = Infer<typeof coverageSchema>;
 
 const boeCoverage = objectOf({
-  schemaVersion: oneOf(1), lastAttempt: date,
-  years: arrayOf(objectOf({ year: text, acquired: count, noEdition: count, candidates: count, metadata: count, analyses: count, errors: count })),
+  schemaVersion: oneOf(1), lastAttempt: date, latestResolved: optional(date),
+  years: arrayOf(objectOf({ year: text, acquired: count, noEdition: count,
+    candidates: count, metadata: count, analyses: count, errors: count, acquisitionErrors: optional(count) })),
 });
 export const boeReviewCoveragePath = 'boe-review-coverage.json';
 export type BoeReviewCoverage = Infer<typeof boeCoverage>;
 export function parseBoeReviewCoverage(value: unknown): BoeReviewCoverage {
   const result = boeCoverage(value, 'cobertura del cribado BOE');
+  if (result.latestResolved && (result.latestResolved < SCOPE_START || result.latestResolved > result.lastAttempt)) {
+    invalid('cobertura del cribado BOE', 'fecha de adquisición incompatible.');
+  }
   const years = new Set<string>();
   for (const row of result.years) {
-    if (!/^\d{4}$/.test(row.year) || years.has(row.year) || row.acquired + row.noEdition > 366 ||
+    if (!/^\d{4}$/.test(row.year) || years.has(row.year) || row.acquired + row.noEdition + (row.acquisitionErrors ?? 0) > 366 ||
         row.candidates < row.metadata || row.metadata < row.analyses || row.errors > row.candidates) {
       invalid('cobertura del cribado BOE', 'recuentos o años incompatibles.');
     }

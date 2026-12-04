@@ -60,6 +60,10 @@ Para extender la revisión, elige un trimestre y una materia. Revisa primero las
 
 ## Lotes F11 a partir de los inventarios existentes
 
+El cribado del BOE conserva el inventario diario archivado hasta el 2 de diciembre de 2026. A partir de esa fecha, `npm run history:boe-review -- 8` incorpora jornadas completas, con un máximo de cuatro peticiones para calendario y sumarios. La otra mitad del lote investiga candidatos del histórico y reserva un hueco para novedades cuando las hay. El punto de control versionado guarda fechas, huellas y candidatos derivados. Un fallo sigue pendiente y se reintenta otro día. Una fecha sin edición se cierra cuando la acredita el calendario oficial.
+
+El cribado inicial aplica las 16 categorías a las incorporaciones. Los inventarios anteriores conservan la selección original. La investigación posterior contrasta metadatos y relaciones normativas. La fecha documental más reciente acreditada puede ser posterior a un hueco de adquisición y no acredita que el análisis jurídico esté terminado.
+
 - npm run history:boe-review -- 8 vuelve a usar las referencias de los siete inventarios anuales. Lee metadatos y relaciones normativas vía BOE en trabajos distintos. Conserva cada acierto y el motivo de los fallos en [la cola del BOE](../data/history/boe-review.json).
 - npm run history:parliament -- 12 localiza los días con votación en el calendario publicado por el Congreso, lee los enlaces anunciados por cada sesión y guarda resultados estructurados. Usa el catálogo de iniciativas para localizar exportaciones y el índice del Senado por expediente. Guarda identidades y estados en [la cola parlamentaria](../data/history/parliamentary/acquisition.json).
 - Los lotes limitan tiempo y peticiones. Los datos en revisión se guardan fuera del directorio público. Los archivos públicos de cobertura recogen sumarios, documentos localizados, resultados recuperados y pendientes sin porcentajes de cobertura jurídica.
