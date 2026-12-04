@@ -20,12 +20,14 @@ on:
   schedule:
     - cron: '23 7 * * 1'
       timezone: Europe/Madrid
+    - cron: '41 5 * * 2,4,6'
+      timezone: Europe/Madrid
   workflow_dispatch:
     inputs:
       operation:
         description: Actualizar, ensayar, desplegar, recuperar o preparar un borrador editorial
         type: choice
-        options: [update, preview, deploy, rollback, editorial]
+        options: [update, preview, deploy, rollback, editorial, backfill]
         default: update
       revision:
         description: SHA completo de una versión anterior para rollback
@@ -75,7 +77,7 @@ jobs:
       - run: npm ci
       - name: Preparar la adquisición semanal o la ficha editorial
         id: weekly
-        if: github.event_name == 'schedule' || contains(fromJSON('["update", "preview", "editorial"]'), inputs.operation)
+        if: github.event.schedule == '23 7 * * 1' || contains(fromJSON('["update", "preview", "editorial"]'), inputs.operation)
         env:
           OPERATION: ${{ inputs.operation }}
           EDITORIAL_CHANGE: ${{ inputs.change_id }}
@@ -102,6 +104,11 @@ jobs:
             echo 'ai_candidate=true' >> "$GITHUB_OUTPUT"
             echo "utc_day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
           fi
+      - name: Reanudar inventario parlamentario
+        if: github.event.schedule == '41 5 * * 2,4,6' || inputs.operation == 'backfill'
+        run: |
+          npm run history:parliament -- 12
+          npm run history:boe-review -- 8
       - name: Comprobar la clave de archivo editorial
         id: ai-archive-key
         continue-on-error: true
@@ -243,7 +250,7 @@ jobs:
           base=$(git rev-parse HEAD)
           echo "base=$base" >> "$GITHUB_OUTPUT"
           if [[ "$OPERATION" != rollback && "$OPERATION" != preview ]]; then
-            git add -- public/data/weekly
+            git add -- public/data/weekly public/data/parliamentary-coverage.json public/data/boe-review-coverage.json data/history/parliamentary/acquisition.json data/history/boe-review.json
             if ! git diff --cached --quiet; then
               git diff --cached --check
               git -c user.name='Observatorio de Derechos' -c user.email=observatorio@project.invalid commit -m 'Actualiza el registro de fuentes oficiales'
@@ -297,7 +304,7 @@ jobs:
           [[ "$(git rev-parse FETCH_HEAD)" == "$REVISION" ]]
           [[ "$(git log -1 --format=%P "$REVISION")" == "$BASE" ]]
           git diff-tree --no-commit-id --name-status --no-renames -r "$BASE" "$REVISION" | awk '
-            !/^[AM]\tpublic\/data\/weekly\/[0-9a-z.\/-]+\.json$/ { exit 1 }
+            !/^[AM]\t(public\/data\/weekly\/[0-9a-z.\/-]+\.json|public\/data\/parliamentary-coverage\.json|public\/data\/boe-review-coverage\.json|data\/history\/parliamentary\/acquisition\.json|data\/history\/boe-review\.json)$/ { exit 1 }
             END { if (NR == 0) exit 1 }'
       - name: Guardar solo el commit semanal validado
         env:
