@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { brandAsset } from './BrandMark';
 
 type Theme = 'light' | 'dark';
 
@@ -30,7 +31,8 @@ export function ThemeButton() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#171f22' : '#f5f6f1');
-  }, [theme]);
+    document.getElementById('brand-favicon')?.setAttribute('href', brandAsset(selection ? `logo-${selection}.svg` : 'favicon.svg'));
+  }, [theme, selection]);
 
   function toggle() {
     const next = theme === 'dark' ? 'light' : 'dark';

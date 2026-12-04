@@ -5,6 +5,7 @@ import { loadCatalog } from './data/catalog';
 import type { CatalogResult } from './data/catalog';
 import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
 import { formatDate } from './design-system/format';
+import { BrandMark, BrandedLoading } from './design-system/BrandMark';
 import { pageParams, parseRoute, paths } from './navigation/routes';
 import type { Route } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
@@ -207,11 +208,11 @@ export function App() {
           </div>
         </div>}
         {catalog.status === 'ready' && <PageBoundary key={pathname}>
-          <Suspense fallback={<p className="shell content-section" role="status">Cargando la vista…</p>}>
+          <Suspense fallback={<BrandedLoading>Cargando la vista…</BrandedLoading>}>
             {renderPage(route, catalog.catalog, pageParams(hash))}
           </Suspense>
         </PageBoundary>}
-        {catalog.status === 'loading' && <p className="shell content-section" role="status">Cargando el catálogo…</p>}
+        {catalog.status === 'loading' && <BrandedLoading>Cargando el catálogo…</BrandedLoading>}
         {(catalog.status === 'failed' || catalog.status === 'expired') && (
           <section className="shell content-section page">
             <h1>No se pudo cargar el catálogo</h1>
@@ -227,7 +228,7 @@ export function App() {
       </main>
       <footer className="site-footer">
         <div className="shell footer-layout">
-          <a className="footer-brand" href={paths.home}>Observatorio de Derechos</a>
+          <a className="footer-brand" href={paths.home}><BrandMark />Observatorio de Derechos</a>
           <nav aria-label="Enlaces de información">
             <a href={paths.compare}>Comparador</a>
             <a href={paths.radar}>Radar parlamentario</a>

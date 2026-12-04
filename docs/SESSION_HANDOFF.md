@@ -39,9 +39,9 @@ El modo `update` guardó y publicó el SHA `5723483` en la [ejecución manual](h
 Para el relevo de [KI-003](KNOWN_ISSUES.md), usa el [modo editorial](WORKERS_AI.md#ensayar-una-ficha-publicada-en-github) y el estado del último ensayo. Continúa la revisión acotada del RDL 42/2026 y de las resoluciones de los RDL 28/2026 y 29/2026 sobre vivienda. El inventario los identifica como candidatos. Verifica sus normas originarias y su alcance antes de ampliar el catálogo.
 
 
-### Identidad visual (3 de diciembre de 2026)
+### Antecedentes de identidad visual (3 de diciembre de 2026)
 
-Se incorpora el emblema del nuevo logo en la cabecera mediante un WebP optimizado, manteniendo el nombre accesible y la identidad cromática del sitio. Se añade una prueba de carga y anchura en ambos temas. La comprobación de compilación y navegación queda pendiente de GitHub Actions; los iconos PWA y favicon anteriores permanecen sin cambios.
+Los commits `2cc419e` y `adc13f5` incorporaron un emblema WebP en la cabecera. La identidad unificada del 4 de diciembre sustituye esa decisión.
 
 La primera publicación del emblema falló en tres pruebas E2E ([ejecución 47207828040](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47207828040)): CSP bloqueaba el WebP incrustado como data URI y la cabecera excedía el ancho de tableta. Se fuerza un archivo local con `?no-inline`, se incluye en el precache PWA y en la validación del artefacto, y se recupera el ancho de marca anterior en pantallas estrechas. Se conserva CSP sin cambios. La [siguiente ejecución](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47208329752) confirmó la carga del emblema y dejó un fallo a 320 píxeles. La reproducción local aisló el desbordamiento en el titular de portada. Se redujo su tamaño mínimo para pantallas estrechas. En Windows pasaron la compilación para Pages, 102 pruebas de Vitest con dos procesos y los 42 recorridos de Playwright. [GitHub](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47224344347) confirmó la corrección del desbordamiento y detectó una carrera en la prueba de actualización de la PWA. La prueba espera ahora a la navegación principal antes de consultar la caché de la nueva versión. El [informe de migración](../GITHUB_MIGRATION_REPORT.md) registra el despliegue correcto de `82815c6` y las pruebas sobre la URL pública.
 
@@ -56,3 +56,7 @@ La copia de trabajo se ha recuperado del remoto y el [encargo 029](../prompts/02
 Consulta el [informe de entrega F11](F11_DELIVERY.md) para conservar las pruebas y cifras verificadas.
 
 Prioridades pendientes. Cotejar las sesiones en cola y ampliar la recuperación de resultados del Senado a partir de sus diarios. Completar los casos prioritarios y las afiliaciones por fecha. Documentar el paso de cribado a análisis jurídico y las exclusiones editoriales. El ensayo cifrado previo de Workers AI sigue sujeto a revisión de custodia. Las tareas históricas de adquisición no invocan inferencias.
+
+## Identidad visual unificada (2026-12-04)
+
+El [original aprobado](../design/brand/original.jpg) identifica la marca vigente. Para reproducir los derivados, instala el Chromium de Playwright con `npm.cmd run e2e:install` y ejecuta `node automation/brand/generate.ts`. Sirve los SVG desde `public/brand/` para que la CSP los acepte como recursos del mismo origen. Las pruebas de marca comprueban ancho a 320 y 800 px entre otras medidas, lo que cubre las regresiones de las ejecuciones anteriores. El [estado](PROJECT_STATUS.md#identidad-visual-unificada) reúne la evidencia. La rama anterior de fichas `feat/f11-fichas-ciudadanas` conserva su commit local `3f3d4ba` para su revisión independiente.

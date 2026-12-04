@@ -86,3 +86,7 @@ El catálogo normativo 2026-12-03.3 conserva 16 fichas y 15 votos vinculados. La
 El [informe de entrega F11](F11_DELIVERY.md) detalla las cifras por fuente y año, las comprobaciones y el estado de publicación.
 
 Los [indicadores del BOE](../public/data/boe-review-coverage.json) y del [Parlamento](../public/data/parliamentary-coverage.json) son el resultado reproducible de los lotes. El BOE conserva 2.181 sumarios y 348 días sin edición entre 2020 y el 3 de diciembre de 2026. Los 13.209 candidatos del BOE siguen un cribado diferenciado de la revisión jurídica. Los pendientes se conservan en [KI-011](KNOWN_ISSUES.md).
+
+## Identidad visual unificada
+
+El logotipo aprobado el 4 de diciembre de 2026 sustituye los recursos de marca anteriores en la web, Pages y la PWA. Se conserva el original en Git y se publican 12 archivos derivados que suman unos 230 kB. El artefacto comprueba dimensiones, geometría común, metadatos de instalación y precache. La publicación conserva la política de contenido `img-src 'self'` y verifica los recursos por HTTPS. [Sistema de diseño](DESIGN_SYSTEM.md#logotipo-oficial)

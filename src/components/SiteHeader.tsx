@@ -1,4 +1,4 @@
-import emblem from '../design-system/observatorio-emblema.webp?no-inline';
+import { BrandMark } from '../design-system/BrandMark';
 import { ThemeButton } from '../design-system/ThemeButton';
 import { paths } from '../navigation/routes';
 import type { Route } from '../navigation/routes';
@@ -37,9 +37,9 @@ export function SiteHeader({ page }: { page: Route['page'] }) {
         >
           Saltar al contenido
         </a>
-        <a href={paths.home} className="brand" translate="no" aria-current={page === 'home' ? 'page' : undefined}>
-          <img className="brand-mark" src={emblem} width={112} height={72} alt="" />
-          <span>Observatorio<br />de Derechos</span>
+        <a href={paths.home} className="brand" translate="no" aria-label="Observatorio de Derechos" aria-current={page === 'home' ? 'page' : undefined}>
+          <BrandMark />
+          <span className="brand-name">Observatorio<br />de Derechos</span>
         </a>
         <nav className="site-nav desktop-nav" aria-label="Navegación principal">
           <Navigation page={page} />

@@ -6,7 +6,8 @@
     <meta name="robots" content="noindex" />
     <meta http-equiv="Content-Security-Policy" content="%CONTENT_POLICY%" />
     <meta name="theme-color" content="#f5f6f1" />
-    <link rel="icon" type="image/png" href="%SITE_BASE%favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%SITE_BASE%brand/icon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="%SITE_BASE%brand/favicon.svg" />
     <title>Página no encontrada | Observatorio de Derechos</title>
     <style>
       :root { color-scheme: light dark; background: #f5f6f1; color: #172725; font: 1rem/1.6 system-ui, sans-serif; }
@@ -24,7 +25,13 @@
   </head>
   <body>
     <main>
-      <p class="brand"><img src="%SITE_BASE%favicon.png" width="36" height="36" alt="" /> Observatorio de Derechos</p>
+      <p class="brand">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="%SITE_BASE%brand/logo-dark.svg" />
+          <img src="%SITE_BASE%brand/logo-light.svg" width="44" height="44" alt="" />
+        </picture>
+        Observatorio de Derechos
+      </p>
       <h1>Página no encontrada</h1>
       <p>La dirección solicitada no está disponible. Puedes abrir el catálogo desde el inicio.</p>
       <nav aria-label="Volver al Observatorio">

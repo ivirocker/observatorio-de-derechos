@@ -350,9 +350,12 @@ jobs:
           grep -Fq "rel=\"canonical\" href=\"$public_url\"" "$RUNNER_TEMP/observatorio.html"
           curl --fail --silent --show-error --max-time 15 "${public_url}sitemap.xml" | grep -F "<loc>$public_url</loc>"
           curl --fail --silent --show-error --max-time 15 "${public_url}data/manifest.json" | jq -e '.schemaVersion == 2'
-          curl --fail --silent --show-error --max-time 15 "${public_url}favicon.png" > /dev/null
           if [[ "$OPERATION" != rollback ]]; then
-            curl --fail --silent --show-error --max-time 15 "${public_url}manifest.webmanifest" | jq -e '.display == "standalone" and .scope == "./" and .id == "/observatorio-de-derechos/"'
+            grep -Fq "href=\"/observatorio-de-derechos/brand/favicon.svg\"" "$RUNNER_TEMP/observatorio.html"
+            for resource in favicon.svg logo-light.svg logo-dark.svg icon-180.png icon-192.png icon-maskable-512.png social.png; do
+              curl --fail --silent --show-error --max-time 15 "${public_url}brand/$resource" > /dev/null
+            done
+            curl --fail --silent --show-error --max-time 15 "${public_url}manifest.webmanifest" | jq -e '.display == "standalone" and .scope == "./" and .id == "/observatorio-de-derechos/" and any(.icons[]; .src == "brand/icon-maskable-512.png" and .purpose == "maskable")'
             curl --fail --silent --show-error --max-time 15 "${public_url}service-worker.js" > /dev/null
             parliament_index="$RUNNER_TEMP/observatorio-parliamentary-index.json"
             parliament_cut="$RUNNER_TEMP/observatorio-parliamentary-cut.json"
@@ -370,6 +373,10 @@ jobs:
               }
               console.log("Corte parlamentario " + cut.dataVersion + " · " + cut.initiatives.length + " iniciativas · " + cut.votes.length + " votaciones");
             ' "$parliament_index" "$parliament_cut" >> "$GITHUB_STEP_SUMMARY"
+          elif grep -Fq 'brand/favicon.svg' "$RUNNER_TEMP/observatorio.html"; then
+            curl --fail --silent --show-error --max-time 15 "${public_url}brand/favicon.svg" > /dev/null
+          else
+            curl --fail --silent --show-error --max-time 15 "${public_url}favicon.png" > /dev/null
           fi
           status=$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/observatorio-404.html" --write-out '%{http_code}' "${public_url}comprobacion-pagina-ausente-publicacion")
           [[ "$status" == 404 ]]
