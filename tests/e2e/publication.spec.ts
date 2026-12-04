@@ -50,6 +50,7 @@ test('recarga un enlace directo en escritorio y móvil con datos, fuentes y tipo
       await page.goto('./#/cambios/reforma-articulo-49-2024');
       const title = page.getByRole('heading', { name: 'Reforma del artículo 49 de la Constitución', exact: true });
       await expect(title).toBeVisible();
+      await page.evaluate(async () => { await document.fonts.ready; });
       await page.reload();
       await expect(title).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Fuentes oficiales' })).toBeVisible();
