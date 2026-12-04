@@ -54,3 +54,5 @@ La [metodología de análisis](ANALYSIS_METHOD.md) documenta el motor puro compa
 ## Ampliación F11
 
 El catálogo v2 mantiene sus puntos de entrada y archivos por año. El corte parlamentario se carga como suplemento por versión y se coteja con su manifiesto. Los puntos de control históricos quedan fuera del artefacto de Pages y la interfaz recibe recuentos compactos. Las rutas de iniciativa y votación usan los enlaces con fragmento de la aplicación existente.
+
+El inventario del BOE reúne un archivo de jornadas ya resueltas y un punto de control incremental para fechas posteriores. El despliegue coteja el SHA de publicación y descarga el manifiesto y el corte parlamentario desde Pages para verificar su contenido.

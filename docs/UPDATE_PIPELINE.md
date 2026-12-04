@@ -78,3 +78,5 @@ La [reconstrucción histórica](HISTORICAL_BACKFILL.md) usa un flujo manual de a
 ## Ampliación F11
 
 En la rama F11, el flujo añade la operación manual backfill y una ventana de martes, jueves y sábado a las 05:41 de Madrid. Cada lote consulta hasta 12 recursos parlamentarios y 8 del BOE. El lunes a las 07:23 conserva el circuito semanal. Backfill usa el bloqueo de publicación compartido y el mismo traspaso por bundle con una lista cerrada de rutas derivadas.
+
+El presupuesto del BOE incluye la continuación de los sumarios desde el fin del archivo y el cribado de referencias. El workflow persiste el punto de control y los indicadores de cobertura junto al código. La promoción de una ficha parlamentaria al corte público se hace con evidencia editorial versionada según el contrato de datos.

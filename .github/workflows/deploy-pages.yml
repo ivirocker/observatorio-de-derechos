@@ -354,6 +354,22 @@ jobs:
           if [[ "$OPERATION" != rollback ]]; then
             curl --fail --silent --show-error --max-time 15 "${public_url}manifest.webmanifest" | jq -e '.display == "standalone" and .scope == "./" and .id == "/observatorio-de-derechos/"'
             curl --fail --silent --show-error --max-time 15 "${public_url}service-worker.js" > /dev/null
+            parliament_index="$RUNNER_TEMP/observatorio-parliamentary-index.json"
+            parliament_cut="$RUNNER_TEMP/observatorio-parliamentary-cut.json"
+            curl --fail --silent --show-error --max-time 15 "${public_url}data/parliamentary/index.json?revision=$SITE_REVISION" > "$parliament_index"
+            parliament_version=$(jq -er '.dataVersion | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[1-9][0-9]{0,8}$"))' "$parliament_index")
+            curl --fail --silent --show-error --max-time 15 "${public_url}data/parliamentary/$parliament_version.json" > "$parliament_cut"
+            node -e '
+              const { readFileSync } = require("node:fs");
+              const { createHash } = require("node:crypto");
+              const index = JSON.parse(readFileSync(process.argv[1]));
+              const cut = JSON.parse(readFileSync(process.argv[2]));
+              const hash = createHash("sha256").update(JSON.stringify(cut)).digest("hex");
+              if (index.schemaVersion !== 1 || cut.schemaVersion !== 1 || cut.dataVersion !== index.dataVersion || hash !== index.sha256) {
+                throw Error("El corte parlamentario publicado no coincide con su manifiesto.");
+              }
+              console.log("Corte parlamentario " + cut.dataVersion + " · " + cut.initiatives.length + " iniciativas · " + cut.votes.length + " votaciones");
+            ' "$parliament_index" "$parliament_cut" >> "$GITHUB_STEP_SUMMARY"
           fi
           status=$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/observatorio-404.html" --write-out '%{http_code}' "${public_url}comprobacion-pagina-ausente-publicacion")
           [[ "$status" == 404 ]]
