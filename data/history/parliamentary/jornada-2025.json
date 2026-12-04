@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026-12-04.1",
+  "scopeStart": "2020-01-01",
+  "reviewedOn": "2026-12-04",
+  "evidence": [
+    {
+      "id": "et-34-2025",
+      "institution": "boe",
+      "kind": "consolidated",
+      "documentRef": "BOE-A-2015-11430",
+      "title": "Estatuto de los Trabajadores: versión histórica",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430&lang=es&p=20250730&tn=0",
+      "locator": "Artículo 34.1",
+      "documentDate": "2025-07-30",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-expediente",
+      "institution": "congress",
+      "kind": "official-register",
+      "documentRef": "121/000058 XV",
+      "title": "Expediente del proyecto de reducción de jornada",
+      "url": "https://www.congreso.es/es/iniciativas-organo?_iniciativas_id=121%2F000058&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Presentación, autor, tramitación y votación",
+      "documentDate": null,
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-proyecto",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "BOCG-15-A-58-1",
+      "title": "Texto del proyecto publicado en el BOCG",
+      "url": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-A-58-1.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Artículo primero, apartado tres; disposición adicional tercera; disposiciones transitorias",
+      "documentDate": "2025-05-16",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-devolucion",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "BOCG-15-A-58-3",
+      "title": "Acuerdo de devolución del proyecto",
+      "url": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-3.PDF#page=1",
+      "locator": "Página 1; acuerdo de 10 de septiembre",
+      "documentDate": "2025-09-16",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-voto",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "XV, sesión 130, votación 10",
+      "title": "Resultado oficial de las enmiendas de devolución",
+      "url": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213533.pdf#page=1",
+      "locator": "Página 1, resultado agregado",
+      "documentDate": "2025-09-10",
+      "consultedOn": "2026-12-04"
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "congreso-xv-121-000058",
+      "officialTitle": "Proyecto de Ley para la reducción de la duración máxima de la jornada ordinaria de trabajo y la garantía del registro de jornada y el derecho a la desconexión",
+      "title": "Reducción de la jornada laboral a 37,5 horas",
+      "summary": {
+        "text": "El Gobierno propuso reducir el máximo legal de jornada sin rebajar el salario. El Congreso aprobó las enmiendas de devolución, por lo que este proyecto no se convirtió en ley.",
+        "evidenceIds": [
+          "jornada-proyecto",
+          "jornada-devolucion"
+        ]
+      },
+      "description": {
+        "text": "El texto incluía asimismo reformas del registro horario y la desconexión digital. Esta revisión se limita al máximo de jornada y a la consecuencia de la devolución; no cuantifica los demás efectos propuestos.",
+        "evidenceIds": [
+          "jornada-proyecto",
+          "jornada-devolucion"
+        ]
+      },
+      "categories": [
+        {
+          "categoryId": "laboral",
+          "subcategoryIds": [
+            "jornada"
+          ]
+        },
+        {
+          "categoryId": "digitales",
+          "subcategoryIds": [
+            "desconexion-digital"
+          ]
+        }
+      ],
+      "collectiveIds": [
+        "trabajadores-cuenta-ajena"
+      ],
+      "chamber": "congress",
+      "legislature": "xv",
+      "dossier": "121/000058",
+      "type": "bill",
+      "binding": "binding",
+      "presented": {
+        "state": "known",
+        "date": "2025-05-09",
+        "evidenceIds": [
+          "jornada-expediente"
+        ],
+        "reason": null
+      },
+      "proposer": {
+        "text": "Gobierno",
+        "evidenceIds": [
+          "jornada-expediente"
+        ]
+      },
+      "proposerGroupIds": [],
+      "outcome": "rejected",
+      "legalStatus": "not-enacted",
+      "voteIds": [
+        "congreso-xv-130-10"
+      ],
+      "lawIds": [
+        "es-boe-a-2015-11430"
+      ],
+      "articleIds": [],
+      "rightsIds": [],
+      "before": {
+        "text": "El límite general era de 40 horas semanales de trabajo efectivo, como promedio anual.",
+        "evidenceIds": [
+          "et-34-2025"
+        ]
+      },
+      "proposed": {
+        "text": "El proyecto fijaba un máximo de 37,5 horas semanales en promedio anual y preservaba las retribuciones.",
+        "evidenceIds": [
+          "jornada-proyecto"
+        ]
+      },
+      "resulting": {
+        "text": "La devolución impidió que el nuevo límite se incorporase mediante este proyecto; no acredita el estado de reformas posteriores.",
+        "evidenceIds": [
+          "jornada-devolucion",
+          "jornada-expediente"
+        ]
+      },
+      "effects": [
+        {
+          "collectiveIds": [
+            "trabajadores-cuenta-ajena"
+          ],
+          "articleIds": [],
+          "conditions": {
+            "text": "Trabajadores comprendidos en el ámbito de la propuesta; la jornada pactada y las reglas transitorias condicionaban el cambio individual.",
+            "evidenceIds": [
+              "jornada-proyecto"
+            ]
+          },
+          "before": {
+            "text": "El límite general era de 40 horas semanales de trabajo efectivo, como promedio anual.",
+            "evidenceIds": [
+              "et-34-2025"
+            ]
+          },
+          "proposed": {
+            "text": "El proyecto fijaba un máximo de 37,5 horas semanales en promedio anual y preservaba las retribuciones.",
+            "evidenceIds": [
+              "jornada-proyecto"
+            ]
+          },
+          "resulting": {
+            "text": "La devolución impidió que el nuevo límite se incorporase mediante este proyecto; no acredita el estado de reformas posteriores.",
+            "evidenceIds": [
+              "jornada-devolucion",
+              "jornada-expediente"
+            ]
+          },
+          "proposedDirection": "expansion",
+          "materialEffect": "no-direct-effect",
+          "evidenceIds": [
+            "et-34-2025",
+            "jornada-proyecto",
+            "jornada-devolucion"
+          ]
+        }
+      ],
+      "approval": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "El proyecto fue rechazado."
+      },
+      "publication": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "La publicación parlamentaria no es una publicación de una ley en el BOE."
+      },
+      "entryIntoForce": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "El proyecto no entró en vigor."
+      },
+      "repeal": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "No se promulgó la medida."
+      },
+      "expiry": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "No se promulgó la medida."
+      },
+      "jurisdiction": "es",
+      "evidenceIds": [
+        "et-34-2025",
+        "jornada-expediente",
+        "jornada-proyecto",
+        "jornada-devolucion",
+        "jornada-voto"
+      ],
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "et-34-2025",
+          "jornada-expediente",
+          "jornada-proyecto",
+          "jornada-devolucion",
+          "jornada-voto"
+        ],
+        "uncertainties": [
+          "Revisión acotada al límite de jornada y a la devolución; faltan la evaluación del resto del articulado y los desgloses por grupos y partidos. No certifica la normativa vigente en fechas posteriores."
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "presentation",
+          "on": "2025-05-09",
+          "evidenceIds": [
+            "jornada-expediente"
+          ]
+        },
+        {
+          "kind": "debate",
+          "on": "2025-09-10",
+          "evidenceIds": [
+            "jornada-expediente"
+          ]
+        },
+        {
+          "kind": "vote",
+          "on": "2025-09-10",
+          "evidenceIds": [
+            "jornada-voto",
+            "jornada-devolucion"
+          ]
+        }
+      ],
+      "corrections": []
+    }
+  ],
+  "votes": [
+    {
+      "id": "congreso-xv-130-10",
+      "officialId": "XV/130/10",
+      "chamber": "congress",
+      "legislature": "xv",
+      "session": "130",
+      "heldOn": "2025-09-10",
+      "number": "10",
+      "dossier": "121/000058",
+      "initiativeIds": [
+        "congreso-xv-121-000058"
+      ],
+      "subject": "Votación conjunta de las enmiendas a la totalidad de devolución presentadas por Junts per Catalunya, VOX y el Grupo Popular al proyecto de reducción de jornada.",
+      "stage": "return-amendment",
+      "outcome": "approved",
+      "forMeaning": {
+        "text": "Aprobar las enmiendas de devolución y devolver el proyecto al Gobierno.",
+        "evidenceIds": [
+          "jornada-voto",
+          "jornada-devolucion"
+        ]
+      },
+      "againstMeaning": {
+        "text": "Oponerse a la devolución del proyecto; no equivale a aprobar definitivamente su texto.",
+        "evidenceIds": [
+          "jornada-voto",
+          "jornada-devolucion"
+        ]
+      },
+      "tallies": {
+        "cast": 348,
+        "for": 178,
+        "against": 170,
+        "abstentions": 0,
+        "other": null,
+        "notCast": 2
+      },
+      "groups": [],
+      "parties": [],
+      "individualAvailability": "pending-review",
+      "officialEvidenceId": "jornada-voto",
+      "retrievedOn": "2026-12-04",
+      "documentHash": null,
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "jornada-voto",
+          "jornada-devolucion"
+        ],
+        "uncertainties": [
+          "No se han recuperado los bytes del original para calcular su huella; pendiente el desglose por grupo y la evaluación de reutilización nominal."
+        ]
+      }
+    }
+  ]
+}
