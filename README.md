@@ -69,4 +69,4 @@ El validador parte del índice de Git y lee los archivos de trabajo. Revisa y a�
 
 ## Ampliación F11
 
-La [ampliación F11](docs/PROJECT_STATUS.md#f11--ampliación-integral-rama-de-trabajo-sin-integrar) incorpora un corte parlamentario independiente y dos operaciones de adquisición acotadas. Consulta el [manual de reconstrucción](docs/HISTORICAL_BACKFILL.md) para reanudar los lotes.
+La [ampliación F11](docs/PROJECT_STATUS.md#f11--ampliación-integral) incorpora un corte parlamentario independiente y operaciones de adquisición acotadas. Consulta el [manual de reconstrucción](docs/HISTORICAL_BACKFILL.md) para reanudar los lotes.

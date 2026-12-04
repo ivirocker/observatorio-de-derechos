@@ -6,4 +6,4 @@ El [repositorio de GitHub](https://github.com/ivirocker/observatorio-de-derechos
 
 ## Ampliación F11
 
-El encargo [030](../prompts/030-ampliacion-integral-observatorio-2020.md) extiende el ámbito estatal a expedientes que jamás se publicaron como ley. El catálogo conserva los antecedentes autonómicos y europeos, y el inventario distingue adquisición, análisis y verificación.
+El encargo [029](../prompts/029-ampliacion-integral-observatorio-2020.md) extiende el ámbito estatal a expedientes que jamás se publicaron como ley. El catálogo conserva los antecedentes autonómicos y europeos, y el inventario distingue adquisición, análisis y verificación.

@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-04 · Ampliación del corte F11
+
+- Se conservan ambos cortes parlamentarios con enlaces estables. El corte 2026-12-04.2 amplía la muestra revisada con pensiones de 2025, una moción de sanidad y dos expedientes de cotización de autónomos. Incluye una votación de trámite y un proyecto caducado.
+- Parlamento permite buscar por asunto o expediente y paginar las votaciones independientes. Fuentes muestra la fecha documental más reciente del BOE y los errores de adquisición y cribado.
+- El lote histórico continúa con los días posteriores al archivo; se acreditó el sumario del 3 de diciembre. El workflow coteja el corte parlamentario en la URL publicada.
+
 ## 2026-12-01
 
 - Se crea la memoria inicial del proyecto, el archivo de encargos originales y el procedimiento de relevo entre agentes.

@@ -47,4 +47,4 @@ Los requisitos siguientes proceden del [encargo 004](../prompts/004-definicion-o
 
 ## Ampliación F11
 
-El [encargo F11](../prompts/030-ampliacion-integral-observatorio-2020.md) exige la búsqueda de propuestas y normas desde 2020, cotejo por colectivo y fases legislativas, evidencia de cada recuento y cobertura pública por fuente. Las puertas editoriales y las pruebas de publicación siguen siendo criterios de aceptación.
+El [encargo F11](../prompts/029-ampliacion-integral-observatorio-2020.md) exige la búsqueda de propuestas y normas desde 2020, cotejo por colectivo y fases legislativas, evidencia de cada recuento y cobertura pública por fuente. Las puertas editoriales y las pruebas de publicación siguen siendo criterios de aceptación.

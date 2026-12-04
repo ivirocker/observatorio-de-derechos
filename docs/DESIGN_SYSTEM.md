@@ -22,3 +22,5 @@ La auditoría puntual de axe-core se ejecutó sobre el artefacto con las reglas 
 ## Ampliación F11
 
 La ficha parlamentaria mantiene Newsreader, Instrument Sans y los tokens del tema. Organiza antes, propuesta y resultado en paneles alineados y muestra cifras junto a barras neutrales. Las tablas de desglose tienen un contenedor desplazable y las fuentes y cautelas se consultan en las secciones de evidencia.
+
+El buscador de votaciones usa el mismo patrón de filtros, foco y navegación por teclado que el explorador. La paginación bilateral queda junto al recuento y conserva los filtros en la URL.

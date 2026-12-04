@@ -1,12 +1,12 @@
 # Ampliación F11 — entrega parcial
 
-Revisión de trabajo del 4 de diciembre de 2026. La [pull request 1](https://github.com/ivirocker/observatorio-de-derechos/pull/1) contiene los commits y archivos modificados. El encargo original se conserva en [030](../prompts/030-ampliacion-integral-observatorio-2020.md), dado que el número 029 ya se utilizó para Cloudflare.
+Revisión de trabajo del 4 de diciembre de 2026. La [pull request 1](https://github.com/ivirocker/observatorio-de-derechos/pull/1) contiene los commits y archivos modificados. El encargo original se conserva en [029](../prompts/029-ampliacion-integral-observatorio-2020.md).
 
 ## Implementación comprobada
 
 - Corte independiente con manifiesto y huellas SHA-256. Los enlaces del catálogo previo y las 16 fichas jurídicas se conservan. Se añaden enlaces para las votaciones vinculadas a esas fichas.
-- Tres fichas parlamentarias cotejadas con sus actas. La [ficha de jornada](../public/data/parliamentary/2026-12-04.1.json) acredita el proyecto 121/000058, la devolución por 178 votos a favor y 170 en contra y los totales de nueve grupos. El plazo del subsidio de desempleo se evalúa en los expedientes del RDL 7/2023 y del RDL 2/2024.
-- Taxonomía de 16 categorías y 26 colectivos generales, filtros en la URL, comparador de tres estados, cronología, exportación, seguimiento e impresión. La copia offline se valida mediante el manifiesto y está sujeta a caducidad.
+- Ocho fichas parlamentarias y ocho votaciones con huellas verificadas en el [corte ampliado](../public/data/parliamentary/2026-12-04.2.json). La jornada acredita el expediente 121/000058, la devolución por 178 votos a favor y 170 en contra y nueve desgloses por grupo. El corte incluye también los dos subsidios, los dos decretos de pensiones de 2025, la moción sanitaria de Canarias, el decreto de cotización de autónomos y su proyecto posterior caducado.
+- Taxonomía de 16 categorías y 27 colectivos, filtros en la URL, comparador de tres estados, cronología, exportación, seguimiento e impresión. Parlamento permite buscar por asunto o expediente y paginar las votaciones independientes. La copia offline se valida mediante el manifiesto y está sujeta a caducidad.
 - Lotes reanudables de adquisición y cribado con indicadores públicos. El workflow de la rama incorpora la operación manual backfill y conserva la actualización semanal del lunes a las 07:23 de Madrid.
 
 ## Cobertura acreditada
@@ -19,10 +19,10 @@ Revisión de trabajo del 4 de diciembre de 2026. La [pull request 1](https://git
 | 2023 | 312 | 53 | 1.830 | 75 | 1 |
 | 2024 | 314 | 52 | 1.839 | 0 | 0 |
 | 2025 | 313 | 52 | 2.284 | 0 | 0 |
-| 2026, hasta el 2 de diciembre para el BOE | 290 | 46 | 2.224 | 225 | 11 |
-| Total | 2.180 | 348 | 13.202 | 300 | 12 |
+| 2026, hasta el 3 de diciembre para el BOE | 291 | 46 | 2.231 | 225 | 11 |
+| Total | 2.181 | 348 | 13.209 | 300 | 12 |
 
-Los recuentos del Congreso de la tabla proceden del lote automático. La muestra cotejada de 2024 y 2025 se cuenta en el corte independiente. El Congreso proporcionó 488 expedientes de tres exportaciones y 317 fechas de sesión, de las que se procesaron 11. El Senado proporcionó 469 enlaces de expediente, 12 índices procesados y nueve enlaces de voto todavía sin resultado recuperado en el lote. El detalle HTML de dos casos devolvió HTTP 500 y sus ficheros XML enlazados devolvieron HTTP 404. La comprobación de actas y diarios sigue pendiente. Los [indicadores del Parlamento](../public/data/parliamentary-coverage.json) enumeran 1.051 trabajos de adquisición pendientes. El [cribado del BOE](../public/data/boe-review-coverage.json) obtuvo tres metadatos y dos conjuntos de relaciones normativas, con 11 errores registrados.
+Los recuentos de la tabla proceden del lote automático de la rama. Las ocho votaciones cotejadas de 2022, 2024 y 2025 se cuentan en el corte independiente. El Congreso proporcionó 488 expedientes de tres exportaciones y 317 fechas de sesión, de las que se procesaron 11. El Senado proporcionó 469 enlaces de expediente, 12 índices procesados y nueve enlaces de voto todavía sin resultado recuperado en el lote. El detalle HTML de dos casos devolvió HTTP 500 y sus ficheros XML enlazados devolvieron HTTP 404. La comprobación de actas y diarios sigue pendiente. Los [indicadores del Parlamento](../public/data/parliamentary-coverage.json) enumeran 1.051 trabajos de adquisición pendientes. El [cribado del BOE](../public/data/boe-review-coverage.json) obtuvo cuatro metadatos y tres conjuntos de relaciones normativas, con 15 errores de cribado. El lote incremental recuperó el sumario del 3 de diciembre.
 
 ## Verificación
 
