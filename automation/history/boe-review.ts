@@ -1,0 +1,96 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { createBoeConnector } from '../sources/boe.ts';
+import { createSourceClient, SourceError, type SourceReference } from '../sources/http.ts';
+import { writeJson } from './checkpoints.ts';
+import { count, date, list, object, text } from '../../shared/validation/fields.ts';
+import { isRightsCategory } from '../../shared/model/rights-taxonomy.ts';
+import { parseBoeReviewCoverage } from '../../shared/data/parliamentary.ts';
+
+const directory = 'data/history';
+const file = 'boe-review.json';
+type Checkpoint = {
+  attempts: number; attemptedOn: string; error?: string;
+  metadata?: { source: SourceReference; rank: string | null; published: string | null; consolidated: string | null };
+  analysis?: { source: SourceReference; subjects: string[]; previous: string[]; following: string[] };
+};
+type Queue = { schemaVersion: 1; items: Record<string, Checkpoint> };
+
+async function inventory() {
+  const sources = (await readdir(directory)).filter((name) => /^\d{4}\.json$/.test(name)).sort();
+  const candidates = new Map<string, { id: string; day: string; rank: number; amendment: boolean }>();
+  const years = [];
+  for (const source of sources) {
+    const row = object(JSON.parse(await readFile(directory + '/' + source, 'utf8')), source);
+    if (row.schemaVersion !== 1) throw new Error('Inventario histórico incompatible.');
+    const totals = object(row.totals, 'totales de adquisición');
+    const year = source.slice(0, 4);
+    let countForYear = 0;
+    for (const value of list(row.candidates, 'candidatos del inventario')) {
+      const [rawDay, rawId, rawThemes, rank, amendment] = list(value, 'candidato documental');
+      const id = text(rawId, 'identificador BOE');
+      const day = date(rawDay, 'fecha del sumario');
+      const themes = list(rawThemes, 'temas del inventario');
+      if (!/^BOE-A-\d{4}-\d+$/.test(id) || !day.startsWith(year + '-') || typeof amendment !== 'boolean' ||
+          !themes.every((theme) => typeof theme === 'string' && isRightsCategory(theme))) {
+        throw new Error('Candidato documental inválido.');
+      }
+      if (!candidates.has(id)) {
+        candidates.set(id, { id, day, rank: count(rank, 'prioridad'), amendment });
+        countForYear += 1;
+      }
+    }
+    years.push({ year, acquired: count(totals.retrieved, 'sumarios'), noEdition: count(totals['not-published'], 'sin edición'), candidates: countForYear });
+  }
+  return { candidates: [...candidates.values()], years };
+}
+
+export async function reviewBoe(limit: number) {
+  const { candidates, years } = await inventory();
+  let queue: Queue = { schemaVersion: 1, items: {} };
+  try { queue = JSON.parse(await readFile(directory + '/' + file, 'utf8')) as Queue; }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  if (queue.schemaVersion !== 1) throw new Error('Versión de revisión del BOE incompatible.');
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid', dateStyle: 'short' }).format(new Date());
+  const client = createSourceClient({ attempts: 1, maxRequests: limit, timeoutMs: 8_000 });
+  const boe = createBoeConnector(client);
+  const items = queue.items;
+  const ordered = candidates.filter(({ id }) => !items[id]?.analysis).sort((a, b) => {
+    const priority = (id: string) => items[id]?.error ? -(items[id]?.attempts ?? 1) : items[id]?.metadata ? 1 : 0;
+    return priority(b.id) - priority(a.id) || b.rank - a.rank || Number(b.amendment) - Number(a.amendment) || a.day.localeCompare(b.day);
+  });
+  for (const { id } of ordered.slice(0, limit)) {
+    const entry = items[id] ?? { attempts: 0, attemptedOn: today };
+    entry.attempts += 1;
+    entry.attemptedOn = today;
+    try {
+      if (!entry.metadata) {
+        const { source, data } = await boe.metadata(id);
+        entry.metadata = { source, rank: data.rank?.code ?? null, published: data.publicationDate, consolidated: data.consolidatedHtml };
+      } else {
+        const { source, data } = await boe.analysis(id);
+        const references = (entries: typeof data.previous) => [...new Set(entries.map(({ id }) => id).filter((value) => /^BOE-[A-Z]-\d{4}-\d+$/.test(value)))];
+        entry.analysis = { source, subjects: data.subjects.flatMap(({ code }) => code && /^\d+$/.test(code) ? [code] : []),
+          previous: references(data.previous), following: references(data.following) };
+      }
+      delete entry.error;
+    } catch (error) {
+      entry.error = error instanceof SourceError ? error.category + (error.status ? '-' + error.status : '') : 'format';
+    }
+    items[id] = entry;
+  }
+  const byYear = years.map((row) => {
+    const records = candidates.filter(({ day }) => day.startsWith(row.year + '-')).flatMap(({ id }) => items[id] ?? []);
+    return { ...row, metadata: records.filter(({ metadata }) => metadata).length, analyses: records.filter(({ analysis }) => analysis).length,
+      errors: records.filter(({ error }) => error).length };
+  });
+  const report = parseBoeReviewCoverage({ schemaVersion: 1, lastAttempt: today, years: byYear });
+  await writeJson(directory, file, queue);
+  await writeJson('public/data', 'boe-review-coverage.json', report);
+  return report;
+}
+
+if (import.meta.main) {
+  const argument = process.argv[2] ?? '8';
+  if (!/^(?:[1-9]|1\d|20)$/.test(argument)) throw new Error('El lote debe ser de 1 a 20 trabajos.');
+  console.log(JSON.stringify(await reviewBoe(Number(argument))));
+}
