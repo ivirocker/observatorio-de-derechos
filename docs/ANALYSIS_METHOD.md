@@ -32,3 +32,13 @@ npm.cmd run analysis -- salario-minimo-2026 --draft local/analysis/propuesta.jso
 El primer comando reproduce el resultado determinista y devuelve las referencias oficiales que lo sustentan. `--request` prepara el contexto de una sola ficha para un proveedor autorizado, con su artículo, colectivos y fuentes pertinentes. `--draft` comprueba una respuesta ya disponible y la devuelve como `pending-editorial-review`. El proceso solo lee el corte y el archivo indicado. El borrador admite observaciones y preguntas de revisión con identificadores de la solicitud. Una clasificación publicada requiere cotejar de forma independiente los originales e incorporar los hechos al corte validado.
 
 La lógica compartida funciona localmente y en el navegador estático sin servicios externos. Los [lotes de Workers AI](WORKERS_AI.md) ofrecen un circuito de propuestas con su propio esquema, control de cuota y validación antes del cotejo editorial. Los casos con datos reales y los límites de las reglas se comprueban en [Vitest](../tests/integration/assessment.test.ts) y en [Playwright](../tests/e2e/public-site.spec.ts).
+
+## Clasificación F11 (en desarrollo)
+
+El [clasificador de iniciativas](../shared/analysis/initiative-assessment.ts) distingue resultado parlamentario, efecto material y resultado de la propuesta. Una propuesta rechazada no produce por sí misma una pérdida o ganancia jurídica. Una aprobación sin entrada en vigor no acredita efecto efectivo. Se conservan estados separados para derogación y expiración. El [expediente editorial de jornada](../data/history/parliamentary/jornada-2025.json) es el primer caso de aceptación acotado: el voto afirmativo aprobó las enmiendas de devolución, no el proyecto. El clasificador todavía no sustituye al motor v2 ni constituye una puerta de publicación.
+
+## Ampliación F11
+
+En las pensiones de 2025, el RDL 9/2024 llegó a producir efectos económicos antes de su derogación. El RDL 1/2025 restableció la revalorización general con efectos económicos desde el 1 de enero. El efecto de la derogación se refiere a la pérdida de la base normativa de ese primer decreto durante el intervalo documentado. Una ficha puede acreditar un efecto histórico y mantener abierta la vigencia actual del conjunto de disposiciones.
+
+Una diferencia numérica compara dos observaciones acreditadas solo cuando unidad y base coinciden. En la jornada de 2025, el proyecto habría restado 150 minutos al máximo semanal en promedio anual. El resultado documentado de la devolución conserva el límite anterior para ese expediente. En el subsidio de 2024, el alcance evaluado es el mes de espera y sus supuestos transitorios.

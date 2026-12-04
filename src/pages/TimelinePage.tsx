@@ -2,10 +2,14 @@ import type { Catalog } from '../../shared/model/catalog.ts';
 import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
 import { options, timelineFor } from '../data/views';
 import { formatNumber, shortDate } from '../design-system/format';
-import { detailPath, paths, replaceParams } from '../navigation/routes';
+import { InitiativeChronology } from './ParliamentaryDetailPage';
+import { filteredInitiatives, useParliamentaryCut } from '../data/parliamentary';
+import { detailPath, initiativePath, paths, replaceParams } from '../navigation/routes';
 
 export function TimelinePage({ catalog, params }: { catalog: Catalog; params: URLSearchParams }) {
   const { changes, evidence } = catalog.release;
+  const parliament = useParliamentaryCut();
+  const initiative = params.get('initiative') ?? '';
   const selection = params.get('id') ?? '';
   const selected = changes.find(({ id }) => id === selection);
   const year = params.get('year') ?? '';
@@ -17,6 +21,18 @@ export function TimelinePage({ catalog, params }: { catalog: Catalog; params: UR
   const eventType = params.get('event') ?? '';
   const visible = events.filter(({ date, label }) => (!year || date.startsWith(year + '-')) && (!eventType || eventType === label));
   const sources = new Map(evidence.map((source) => [source.id, source]));
+  const eventFilters = new URLSearchParams(params);
+  eventFilters.delete('year');
+  const proposals = parliament.data && !selection ? filteredInitiatives(parliament.data, eventFilters)
+    .filter((row) => (!initiative || row.id === initiative) &&
+      (!year || row.chronology.some(({ on }) => on.startsWith(year + '-')))) : [];
+  if (initiative) return <section className="shell content-section page">
+    <PageIntro title="Cronología de la iniciativa" description={proposals[0]?.title} />
+    {proposals[0] && parliament.data ? <>
+      <a href={initiativePath(initiative)}>Abrir ficha de la iniciativa</a>
+      <InitiativeChronology row={proposals[0]} sources={parliament.data.evidence} />
+    </> : <p role="status">{parliament.state === 'loading' ? 'Cargando cronología…' : 'Cronología no disponible.'}</p>}
+  </section>;
   return (
     <section className="shell content-section page">
       <PageIntro title="Cronología" description={selected?.title ?? 'Consulta los hitos documentados, desde la iniciativa hasta la entrada en vigor.'}>
@@ -52,6 +68,13 @@ export function TimelinePage({ catalog, params }: { catalog: Catalog; params: UR
           </ol>
         </section>
       )) : <EmptyState>No hay hitos documentados con estos filtros.</EmptyState>}
+      {proposals.length > 0 && parliament.data && <section className="document-section">
+        <h2>Hitos de iniciativas parlamentarias</h2>
+        {proposals.map((row) => <div key={row.id}>
+          <h3><a href={initiativePath(row.id)}>{row.title}</a></h3>
+          <InitiativeChronology row={{ ...row, chronology: row.chronology.filter(({ on }) => !year || on.startsWith(year + '-')) }} sources={parliament.data!.evidence} />
+        </div>)}
+      </section>}
     </section>
   );
 }

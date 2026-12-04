@@ -66,3 +66,7 @@ python -X utf8 .github/workflows/check_memory.py
 ```
 
 El validador parte del índice de Git y lee los archivos de trabajo. Revisa y añade al índice los documentos nuevos antes de ejecutarlo. [Workflow de memoria](.github/workflows/check-memory.yml)
+
+## Ampliación F11
+
+La [ampliación F11](docs/PROJECT_STATUS.md#f11--ampliación-integral) incorpora un corte parlamentario independiente y operaciones de adquisición acotadas. Consulta el [manual de reconstrucción](docs/HISTORICAL_BACKFILL.md) para reanudar los lotes.

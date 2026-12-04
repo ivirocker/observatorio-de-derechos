@@ -12,9 +12,12 @@ export function ChangeCard({ change }: { change: Change }) {
       </div>
       <h3><a href={detailPath(change.id)}>{change.title}</a></h3>
       <p>{change.summary}</p>
+      <p className="initiative-collectives">{change.collectives.join(', ')}</p>
       <div className="card-facts">
         <span translate="no">{change.legalReference}</span>
         <span className="status-chip">{impactLabel(change)}</span>
+        <span>{change.validity}</span>
+        <span>Verificación documental</span>
       </div>
     </article>
   );

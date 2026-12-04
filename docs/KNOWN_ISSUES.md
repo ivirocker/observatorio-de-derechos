@@ -14,3 +14,7 @@
 | KI-010 | Abierto para rendimiento | La medición móvil del [informe de entrega](../INFORME_FINAL.md#informe-final-de-pruebas) supera el objetivo de LCP en laboratorio. | Repetir tres cargas en frío de panorama, explorador y ficha con el mismo perfil tras optimizar la secuencia de descarga y validación. Acreditar mediana de LCP ≤ 2,5 s y CLS ≤ 0,1. |
 
 Para nuevos problemas, registra impacto y evidencia cuando ayuden a reproducirlos y conserva la resolución cuando cierres el asunto.
+
+## Ampliación F11
+
+**KI-011 · Abierto.** F11 aún tiene cobertura parcial. Quedan la lectura y cotejo masivo de actas, la atribución por partido y representante donde sea reutilizable, las relaciones completas entre expedientes y normas, los casos de aceptación pendientes y el disparo alojado de backfill. Véase el [relevo](SESSION_HANDOFF.md#continuación-de-f11).

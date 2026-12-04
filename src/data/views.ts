@@ -34,7 +34,7 @@ export function publicationYears(changes: readonly Change[], from: string, to: s
   });
 }
 
-function normalized(value: string) {
+export function normalized(value: string) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es')
     .replace(/\barts?\.?\s+(?=\d)/g, 'articulo ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }

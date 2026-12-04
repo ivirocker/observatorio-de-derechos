@@ -52,7 +52,9 @@ export interface Change {
   title: string;
   summary: string;
   category: string;
+  categoryId?: string;
   collectives: string[];
+  collectiveIds?: string[];
   legalReference: string;
   lawTitle?: string;
   lawRank?: string;

@@ -271,3 +271,7 @@
 **Justificación.** La custodia de la clave privada queda fuera del workflow. El artefacto tiene tamaño y caducidad acotados, y permite recuperar el borrador desde otro equipo autorizado sin volver a consumir inferencia. Las funciones criptográficas proceden de Node y la publicación estática sigue usando solo el catálogo validado.
 
 **Consecuencia.** La activación de IA requiere una clave pública válida y una reserva diaria confirmada. La prueba alojada y el procedimiento de recuperación se registran en la [guía](WORKERS_AI.md#archivo-editorial-cifrado).
+
+## Ampliación F11
+
+El corte parlamentario usa un manifiesto propio para conservar la identidad y los cortes jurídicos ya publicados. La ruta de lectura se valida antes de renderizar y vuelve a cotejar la copia local. La automatización solo guarda material derivado e indicadores, con una lista cerrada de archivos autorizados para el traspaso.

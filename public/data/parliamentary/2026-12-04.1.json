@@ -1,0 +1,1142 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026-12-04.1",
+  "scopeStart": "2020-01-01",
+  "reviewedOn": "2026-12-04",
+  "evidence": [
+    {
+      "id": "et-34-2025",
+      "institution": "boe",
+      "kind": "consolidated",
+      "documentRef": "BOE-A-2015-11430",
+      "title": "Estatuto de los Trabajadores: versión histórica",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430&lang=es&p=20250730&tn=0",
+      "locator": "Artículo 34.1",
+      "documentDate": "2025-07-30",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-expediente",
+      "institution": "congress",
+      "kind": "official-register",
+      "documentRef": "121/000058 XV",
+      "title": "Expediente del proyecto de reducción de jornada",
+      "url": "https://www.congreso.es/es/iniciativas-organo?_iniciativas_id=121%2F000058&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Presentación, autor, tramitación y votación",
+      "documentDate": null,
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-proyecto",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "BOCG-15-A-58-1",
+      "title": "Texto del proyecto publicado en el BOCG",
+      "url": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-A-58-1.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Artículo primero, apartado tres; disposición adicional tercera; disposiciones transitorias",
+      "documentDate": "2025-05-16",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-devolucion",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "BOCG-15-A-58-3",
+      "title": "Acuerdo de devolución del proyecto",
+      "url": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-3.PDF#page=1",
+      "locator": "Página 1; acuerdo de 10 de septiembre",
+      "documentDate": "2025-09-16",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-voto",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "XV, sesión 130, votación 10",
+      "title": "Resultado oficial de las enmiendas de devolución",
+      "url": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213533.pdf#page=1",
+      "locator": "Página 1, resultado agregado",
+      "documentDate": "2025-09-10",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "jornada-grupos",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "XV, sesión 130, votación 10",
+      "title": "Desglose oficial de votos por grupo parlamentario",
+      "url": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213533.pdf#page=2",
+      "locator": "Páginas 2–10. Subtotales por grupo y sentido de voto.",
+      "documentDate": "2025-09-10",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-7-2023-anterior",
+      "institution": "boe",
+      "kind": "consolidated",
+      "documentRef": "BOE-A-2015-11724",
+      "title": "Ley General de la Seguridad Social: redacción anterior",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20231219&tn=1#a274",
+      "locator": "Artículos 274 y 276, redacción previa",
+      "documentDate": null,
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-7-2023-boe",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2023-25759",
+      "title": "Texto original del real decreto-ley",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
+      "locator": "Artículo segundo y disposición final novena",
+      "documentDate": "2023-12-20",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-7-2023-resolucion",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2024-664",
+      "title": "Acuerdo del Congreso publicado en el BOE",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
+      "locator": "Acuerdo del Pleno",
+      "documentDate": "2024-01-12",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-7-2023-expediente",
+      "institution": "congress",
+      "kind": "official-register",
+      "documentRef": "130/000002",
+      "title": "Expediente del real decreto-ley",
+      "url": "https://www.congreso.es/ca/busqueda-de-iniciativas?_iniciativas_id=130%2F000002&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Tramitación y resultado de la convalidación",
+      "documentDate": null,
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-7-2023-voto",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "XV, sesión 15, votación 3",
+      "title": "Recuento oficial de la convalidación",
+      "url": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion003/VOT_20240111114808.pdf#page=1",
+      "locator": "Página 1",
+      "documentDate": "2024-01-10",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-2-2024-anterior",
+      "institution": "boe",
+      "kind": "consolidated",
+      "documentRef": "BOE-A-2015-11724",
+      "title": "Ley General de la Seguridad Social: redacción anterior",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20240521&tn=1#a274",
+      "locator": "Artículos 274 y 276, redacción previa",
+      "documentDate": null,
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-2-2024-boe",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2024-10235",
+      "title": "Texto original del real decreto-ley",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
+      "locator": "Artículo segundo y disposiciones transitoria tercera y final decimocuarta",
+      "documentDate": "2024-05-22",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-2-2024-resolucion",
+      "institution": "boe",
+      "kind": "official-publication",
+      "documentRef": "BOE-A-2024-12945",
+      "title": "Acuerdo del Congreso publicado en el BOE",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
+      "locator": "Acuerdo del Pleno",
+      "documentDate": "2024-06-27",
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-2-2024-expediente",
+      "institution": "congress",
+      "kind": "official-register",
+      "documentRef": "130/000005",
+      "title": "Expediente del real decreto-ley",
+      "url": "https://www.congreso.es/es/iniciativas-organo?_iniciativas_id=130%2F000005&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "locator": "Tramitación y resultado de la convalidación",
+      "documentDate": null,
+      "consultedOn": "2026-12-04"
+    },
+    {
+      "id": "subsidio-2-2024-voto",
+      "institution": "congress",
+      "kind": "parliamentary-record",
+      "documentRef": "XV, sesión 49, votación 19",
+      "title": "Recuento oficial de la convalidación",
+      "url": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion049/20240620/Votacion019/VOT_20240620132727.pdf#page=1",
+      "locator": "Página 1",
+      "documentDate": "2024-06-20",
+      "consultedOn": "2026-12-04"
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "congreso-xv-121-000058",
+      "officialTitle": "Proyecto de Ley para la reducción de la duración máxima de la jornada ordinaria de trabajo y la garantía del registro de jornada y el derecho a la desconexión",
+      "title": "Reducción de la jornada laboral a 37,5 horas",
+      "summary": {
+        "text": "El Gobierno propuso reducir el máximo legal de jornada sin rebajar el salario. El Congreso aprobó las enmiendas de devolución, por lo que este proyecto no se convirtió en ley.",
+        "evidenceIds": [
+          "jornada-proyecto",
+          "jornada-devolucion"
+        ]
+      },
+      "description": {
+        "text": "El texto incluía asimismo reformas del registro horario y la desconexión digital. Esta revisión se limita al máximo de jornada y a la consecuencia de la devolución; no cuantifica los demás efectos propuestos.",
+        "evidenceIds": [
+          "jornada-proyecto",
+          "jornada-devolucion"
+        ]
+      },
+      "categories": [
+        {
+          "categoryId": "laboral",
+          "subcategoryIds": [
+            "jornada"
+          ]
+        },
+        {
+          "categoryId": "digitales",
+          "subcategoryIds": [
+            "desconexion-digital"
+          ]
+        }
+      ],
+      "collectiveIds": [
+        "trabajadores-cuenta-ajena"
+      ],
+      "chamber": "congress",
+      "legislature": "xv",
+      "dossier": "121/000058",
+      "type": "bill",
+      "binding": "binding",
+      "presented": {
+        "state": "known",
+        "date": "2025-05-09",
+        "evidenceIds": [
+          "jornada-expediente"
+        ],
+        "reason": null
+      },
+      "proposer": {
+        "text": "Gobierno",
+        "evidenceIds": [
+          "jornada-expediente"
+        ]
+      },
+      "proposerGroupIds": [],
+      "outcome": "rejected",
+      "legalStatus": "not-enacted",
+      "voteIds": [
+        "congreso-xv-130-10"
+      ],
+      "lawIds": [
+        "es-boe-a-2015-11430"
+      ],
+      "articleIds": [],
+      "rightsIds": [],
+      "before": {
+        "text": "El límite general era de 40 horas semanales de trabajo efectivo, como promedio anual.",
+        "evidenceIds": [
+          "et-34-2025"
+        ]
+      },
+      "proposed": {
+        "text": "El proyecto fijaba un máximo de 37,5 horas semanales en promedio anual y preservaba las retribuciones.",
+        "evidenceIds": [
+          "jornada-proyecto"
+        ]
+      },
+      "resulting": {
+        "text": "La devolución impidió que el nuevo límite se incorporase mediante este proyecto; no acredita el estado de reformas posteriores.",
+        "evidenceIds": [
+          "jornada-devolucion",
+          "jornada-expediente"
+        ]
+      },
+      "effects": [
+        {
+          "collectiveIds": [
+            "trabajadores-cuenta-ajena"
+          ],
+          "articleIds": [],
+          "conditions": {
+            "text": "Trabajadores comprendidos en el ámbito de la propuesta; la jornada pactada y las reglas transitorias condicionaban el cambio individual.",
+            "evidenceIds": [
+              "jornada-proyecto"
+            ]
+          },
+          "before": {
+            "text": "El límite general era de 40 horas semanales de trabajo efectivo, como promedio anual.",
+            "evidenceIds": [
+              "et-34-2025"
+            ]
+          },
+          "proposed": {
+            "text": "El proyecto fijaba un máximo de 37,5 horas semanales en promedio anual y preservaba las retribuciones.",
+            "evidenceIds": [
+              "jornada-proyecto"
+            ]
+          },
+          "resulting": {
+            "text": "La devolución impidió que el nuevo límite se incorporase mediante este proyecto; no acredita el estado de reformas posteriores.",
+            "evidenceIds": [
+              "jornada-devolucion",
+              "jornada-expediente"
+            ]
+          },
+          "proposedDirection": "expansion",
+          "materialEffect": "no-direct-effect",
+          "evidenceIds": [
+            "et-34-2025",
+            "jornada-proyecto",
+            "jornada-devolucion"
+          ],
+          "comparison": {
+            "before": {
+              "kind": "quantity",
+              "amount": 2400,
+              "unit": "minute",
+              "basis": "jornada ordinaria semanal en promedio anual"
+            },
+            "proposed": {
+              "kind": "quantity",
+              "amount": 2250,
+              "unit": "minute",
+              "basis": "jornada ordinaria semanal en promedio anual"
+            },
+            "resulting": {
+              "kind": "quantity",
+              "amount": 2400,
+              "unit": "minute",
+              "basis": "jornada ordinaria semanal en promedio anual"
+            },
+            "evidenceIds": [
+              "et-34-2025",
+              "jornada-proyecto",
+              "jornada-devolucion"
+            ]
+          }
+        }
+      ],
+      "approval": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "El proyecto fue rechazado."
+      },
+      "publication": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "La publicación parlamentaria no es una publicación de una ley en el BOE."
+      },
+      "entryIntoForce": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "El proyecto no entró en vigor."
+      },
+      "repeal": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "No se promulgó la medida."
+      },
+      "expiry": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [
+          "jornada-devolucion"
+        ],
+        "reason": "No se promulgó la medida."
+      },
+      "jurisdiction": "es",
+      "evidenceIds": [
+        "et-34-2025",
+        "jornada-expediente",
+        "jornada-proyecto",
+        "jornada-devolucion",
+        "jornada-voto",
+        "jornada-grupos"
+      ],
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "et-34-2025",
+          "jornada-expediente",
+          "jornada-proyecto",
+          "jornada-devolucion",
+          "jornada-voto"
+        ],
+        "uncertainties": [
+          "Revisión acotada al límite de jornada y a la devolución. Queda por evaluar el resto del articulado y contrastar la normativa aplicable en fechas posteriores."
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "presentation",
+          "on": "2025-05-09",
+          "evidenceIds": [
+            "jornada-expediente"
+          ]
+        },
+        {
+          "kind": "debate",
+          "on": "2025-09-10",
+          "evidenceIds": [
+            "jornada-expediente"
+          ]
+        },
+        {
+          "kind": "vote",
+          "on": "2025-09-10",
+          "evidenceIds": [
+            "jornada-voto",
+            "jornada-devolucion"
+          ]
+        }
+      ],
+      "corrections": []
+    },
+    {
+      "id": "congreso-xv-130-000002",
+      "officialTitle": "Real Decreto-ley 7/2023, de 19 de diciembre, sobre conciliación y nivel asistencial de la protección por desempleo",
+      "title": "Primera reforma del subsidio por desempleo: decreto derogado",
+      "summary": {
+        "text": "El Congreso rechazó la convalidación del decreto. Su reforma general del subsidio quedó sin efecto antes de la fecha prevista para aplicarla.",
+        "evidenceIds": [
+          "subsidio-7-2023-boe",
+          "subsidio-7-2023-resolucion"
+        ]
+      },
+      "description": null,
+      "categories": [
+        {
+          "categoryId": "proteccion-social",
+          "subcategoryIds": []
+        }
+      ],
+      "collectiveIds": [
+        "desempleados"
+      ],
+      "chamber": "congress",
+      "legislature": "xv",
+      "dossier": "130/000002",
+      "type": "decree-law",
+      "binding": "binding",
+      "presented": {
+        "state": "pending",
+        "date": null,
+        "evidenceIds": [],
+        "reason": "Fecha de presentación pendiente de cotejo."
+      },
+      "proposer": {
+        "text": "Gobierno",
+        "evidenceIds": [
+          "subsidio-7-2023-boe"
+        ]
+      },
+      "proposerGroupIds": [],
+      "outcome": "rejected",
+      "legalStatus": "repealed",
+      "voteIds": [
+        "congreso-xv-15-3"
+      ],
+      "lawIds": [],
+      "articleIds": [],
+      "rightsIds": [],
+      "before": {
+        "text": "En el régimen anterior, para acceder al subsidio por agotamiento de la prestación contributiva se exigía un mes de espera.",
+        "evidenceIds": [
+          "subsidio-7-2023-anterior",
+          "subsidio-7-2023-boe"
+        ]
+      },
+      "proposed": {
+        "text": "El texto preveía eliminar el mes de espera en los supuestos reformados. Para el artículo segundo se fijó, como regla general, el 1 de junio de 2024.",
+        "evidenceIds": [
+          "subsidio-7-2023-boe"
+        ]
+      },
+      "resulting": {
+        "text": "La derogación dejó sin efecto la supresión del mes de espera antes de la fecha en que debía aplicarse. La reforma posterior se aprobó mediante otro decreto.",
+        "evidenceIds": [
+          "subsidio-7-2023-boe",
+          "subsidio-7-2023-resolucion"
+        ]
+      },
+      "effects": [
+        {
+          "collectiveIds": [
+            "desempleados"
+          ],
+          "articleIds": [],
+          "conditions": {
+            "text": "La comparación se refiere al plazo de espera para el subsidio por agotamiento de la prestación contributiva. Otras disposiciones del decreto ya habían entrado en vigor.",
+            "evidenceIds": [
+              "subsidio-7-2023-boe"
+            ]
+          },
+          "before": {
+            "text": "En el régimen anterior, para acceder al subsidio por agotamiento de la prestación contributiva se exigía un mes de espera.",
+            "evidenceIds": [
+              "subsidio-7-2023-anterior",
+              "subsidio-7-2023-boe"
+            ]
+          },
+          "proposed": {
+            "text": "El texto preveía eliminar el mes de espera en los supuestos reformados. Para el artículo segundo se fijó, como regla general, el 1 de junio de 2024.",
+            "evidenceIds": [
+              "subsidio-7-2023-boe"
+            ]
+          },
+          "resulting": {
+            "text": "La derogación dejó sin efecto la supresión del mes de espera antes de la fecha en que debía aplicarse. La reforma posterior se aprobó mediante otro decreto.",
+            "evidenceIds": [
+              "subsidio-7-2023-boe",
+              "subsidio-7-2023-resolucion"
+            ]
+          },
+          "proposedDirection": "expansion",
+          "materialEffect": "no-direct-effect",
+          "evidenceIds": [
+            "subsidio-7-2023-anterior",
+            "subsidio-7-2023-boe",
+            "subsidio-7-2023-resolucion"
+          ]
+        }
+      ],
+      "approval": {
+        "state": "known",
+        "date": "2023-12-19",
+        "evidenceIds": [
+          "subsidio-7-2023-boe"
+        ],
+        "reason": null
+      },
+      "publication": {
+        "state": "known",
+        "date": "2023-12-20",
+        "evidenceIds": [
+          "subsidio-7-2023-boe"
+        ],
+        "reason": null
+      },
+      "entryIntoForce": {
+        "state": "known",
+        "date": "2023-12-21",
+        "evidenceIds": [
+          "subsidio-7-2023-boe"
+        ],
+        "reason": null
+      },
+      "repeal": {
+        "state": "known",
+        "date": "2024-01-12",
+        "evidenceIds": [
+          "subsidio-7-2023-resolucion"
+        ],
+        "reason": null
+      },
+      "expiry": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [],
+        "reason": "Sin fecha general de caducidad en la ficha."
+      },
+      "jurisdiction": "es",
+      "evidenceIds": [
+        "subsidio-7-2023-anterior",
+        "subsidio-7-2023-boe",
+        "subsidio-7-2023-resolucion",
+        "subsidio-7-2023-expediente",
+        "subsidio-7-2023-voto"
+      ],
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "subsidio-7-2023-anterior",
+          "subsidio-7-2023-boe",
+          "subsidio-7-2023-resolucion",
+          "subsidio-7-2023-expediente",
+          "subsidio-7-2023-voto"
+        ],
+        "uncertainties": [
+          "Evaluación acotada al requisito del mes de espera. El resto de los efectos del decreto queda pendiente de revisión."
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "approval",
+          "on": "2023-12-19",
+          "evidenceIds": [
+            "subsidio-7-2023-boe"
+          ]
+        },
+        {
+          "kind": "publication",
+          "on": "2023-12-20",
+          "evidenceIds": [
+            "subsidio-7-2023-boe"
+          ]
+        },
+        {
+          "kind": "entry-into-force",
+          "on": "2023-12-21",
+          "evidenceIds": [
+            "subsidio-7-2023-boe"
+          ]
+        },
+        {
+          "kind": "vote",
+          "on": "2024-01-10",
+          "evidenceIds": [
+            "subsidio-7-2023-voto",
+            "subsidio-7-2023-resolucion"
+          ]
+        },
+        {
+          "kind": "repeal",
+          "on": "2024-01-12",
+          "evidenceIds": [
+            "subsidio-7-2023-resolucion"
+          ]
+        }
+      ],
+      "corrections": []
+    },
+    {
+      "id": "congreso-xv-130-000005",
+      "officialTitle": "Real Decreto-ley 2/2024, de 21 de mayo, por el que se adoptan medidas urgentes para la simplificación y mejora del nivel asistencial de la protección por desempleo, y para completar la transposición de la Directiva (UE) 2019/1158 del Parlamento Europeo y del Consejo, de 20 de junio de 2019, relativa a la conciliación de la vida familiar y la vida profesional de los progenitores y los cuidadores, y por la que se deroga la Directiva 2010/18/UE del Consejo.",
+      "title": "Reforma del subsidio por desempleo: supresión del mes de espera",
+      "summary": {
+        "text": "El Congreso convalidó la reforma del subsidio. En los supuestos sujetos al nuevo régimen se suprimió el mes de espera tras agotar la prestación contributiva.",
+        "evidenceIds": [
+          "subsidio-2-2024-boe",
+          "subsidio-2-2024-resolucion"
+        ]
+      },
+      "description": null,
+      "categories": [
+        {
+          "categoryId": "proteccion-social",
+          "subcategoryIds": []
+        }
+      ],
+      "collectiveIds": [
+        "desempleados"
+      ],
+      "chamber": "congress",
+      "legislature": "xv",
+      "dossier": "130/000005",
+      "type": "decree-law",
+      "binding": "binding",
+      "presented": {
+        "state": "known",
+        "date": "2024-05-28",
+        "evidenceIds": [
+          "subsidio-2-2024-expediente"
+        ],
+        "reason": null
+      },
+      "proposer": {
+        "text": "Gobierno",
+        "evidenceIds": [
+          "subsidio-2-2024-boe"
+        ]
+      },
+      "proposerGroupIds": [],
+      "outcome": "approved",
+      "legalStatus": "in-force",
+      "voteIds": [
+        "congreso-xv-49-19"
+      ],
+      "lawIds": [],
+      "articleIds": [],
+      "rightsIds": [],
+      "before": {
+        "text": "En el régimen anterior, para acceder al subsidio por agotamiento de la prestación contributiva se exigía un mes de espera.",
+        "evidenceIds": [
+          "subsidio-2-2024-anterior",
+          "subsidio-2-2024-boe"
+        ]
+      },
+      "proposed": {
+        "text": "El régimen reformado suprimió ese mes de espera para los supuestos sujetos a la nueva regulación.",
+        "evidenceIds": [
+          "subsidio-2-2024-boe"
+        ]
+      },
+      "resulting": {
+        "text": "La reforma se convalidó. Desde el 1 de noviembre de 2024, el acceso sujeto al nuevo régimen prescinde del mes de espera tras agotar la prestación contributiva.",
+        "evidenceIds": [
+          "subsidio-2-2024-boe",
+          "subsidio-2-2024-resolucion"
+        ]
+      },
+      "effects": [
+        {
+          "collectiveIds": [
+            "desempleados"
+          ],
+          "articleIds": [],
+          "conditions": {
+            "text": "La disposición transitoria tercera conserva el régimen anterior en determinados expedientes y contempla a quienes todavía no habían completado el plazo de espera. Siguen siendo exigibles los demás requisitos del subsidio.",
+            "evidenceIds": [
+              "subsidio-2-2024-boe"
+            ]
+          },
+          "before": {
+            "text": "En el régimen anterior, para acceder al subsidio por agotamiento de la prestación contributiva se exigía un mes de espera.",
+            "evidenceIds": [
+              "subsidio-2-2024-anterior",
+              "subsidio-2-2024-boe"
+            ]
+          },
+          "proposed": {
+            "text": "El régimen reformado suprimió ese mes de espera para los supuestos sujetos a la nueva regulación.",
+            "evidenceIds": [
+              "subsidio-2-2024-boe"
+            ]
+          },
+          "resulting": {
+            "text": "La reforma se convalidó. Desde el 1 de noviembre de 2024, el acceso sujeto al nuevo régimen prescinde del mes de espera tras agotar la prestación contributiva.",
+            "evidenceIds": [
+              "subsidio-2-2024-boe",
+              "subsidio-2-2024-resolucion"
+            ]
+          },
+          "proposedDirection": "expansion",
+          "materialEffect": "expansion",
+          "evidenceIds": [
+            "subsidio-2-2024-anterior",
+            "subsidio-2-2024-boe",
+            "subsidio-2-2024-resolucion"
+          ]
+        }
+      ],
+      "approval": {
+        "state": "known",
+        "date": "2024-05-21",
+        "evidenceIds": [
+          "subsidio-2-2024-boe"
+        ],
+        "reason": null
+      },
+      "publication": {
+        "state": "known",
+        "date": "2024-05-22",
+        "evidenceIds": [
+          "subsidio-2-2024-boe"
+        ],
+        "reason": null
+      },
+      "entryIntoForce": {
+        "state": "known",
+        "date": "2024-05-23",
+        "evidenceIds": [
+          "subsidio-2-2024-boe"
+        ],
+        "reason": null
+      },
+      "repeal": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [],
+        "reason": "No consta un acuerdo de derogación en las fuentes de la ficha."
+      },
+      "expiry": {
+        "state": "not-applicable",
+        "date": null,
+        "evidenceIds": [],
+        "reason": "Sin fecha general de caducidad en la ficha."
+      },
+      "jurisdiction": "es",
+      "evidenceIds": [
+        "subsidio-2-2024-anterior",
+        "subsidio-2-2024-boe",
+        "subsidio-2-2024-resolucion",
+        "subsidio-2-2024-expediente",
+        "subsidio-2-2024-voto"
+      ],
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "subsidio-2-2024-anterior",
+          "subsidio-2-2024-boe",
+          "subsidio-2-2024-resolucion",
+          "subsidio-2-2024-expediente",
+          "subsidio-2-2024-voto"
+        ],
+        "uncertainties": [
+          "Evaluación acotada al requisito del mes de espera. El resto de los efectos del decreto queda pendiente de revisión."
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "presentation",
+          "on": "2024-05-28",
+          "evidenceIds": [
+            "subsidio-2-2024-expediente"
+          ]
+        },
+        {
+          "kind": "approval",
+          "on": "2024-05-21",
+          "evidenceIds": [
+            "subsidio-2-2024-boe"
+          ]
+        },
+        {
+          "kind": "publication",
+          "on": "2024-05-22",
+          "evidenceIds": [
+            "subsidio-2-2024-boe"
+          ]
+        },
+        {
+          "kind": "entry-into-force",
+          "on": "2024-05-23",
+          "evidenceIds": [
+            "subsidio-2-2024-boe"
+          ]
+        },
+        {
+          "kind": "vote",
+          "on": "2024-06-20",
+          "evidenceIds": [
+            "subsidio-2-2024-voto",
+            "subsidio-2-2024-resolucion"
+          ]
+        },
+        {
+          "kind": "modification",
+          "on": "2024-11-01",
+          "evidenceIds": [
+            "subsidio-2-2024-boe"
+          ]
+        }
+      ],
+      "corrections": []
+    }
+  ],
+  "votes": [
+    {
+      "id": "congreso-xv-130-10",
+      "officialId": "XV/130/10",
+      "chamber": "congress",
+      "legislature": "xv",
+      "session": "130",
+      "heldOn": "2025-09-10",
+      "number": "10",
+      "dossier": "121/000058",
+      "initiativeIds": [
+        "congreso-xv-121-000058"
+      ],
+      "subject": "Votación conjunta de las enmiendas a la totalidad de devolución al Proyecto de Ley para la reducción de la duración máxima de la jornada ordinaria de trabajo y la garantía del registro de jornada y el derecho a la desconexión, presentadas por los Grupos Parlamentarios Junts per Catalunya, VOX y Popular en el Congreso.",
+      "stage": "return-amendment",
+      "outcome": "approved",
+      "forMeaning": {
+        "text": "Aprobar las enmiendas de devolución y devolver el proyecto al Gobierno.",
+        "evidenceIds": [
+          "jornada-voto",
+          "jornada-devolucion"
+        ]
+      },
+      "againstMeaning": {
+        "text": "Oponerse a la devolución del proyecto; no equivale a aprobar definitivamente su texto.",
+        "evidenceIds": [
+          "jornada-voto",
+          "jornada-devolucion"
+        ]
+      },
+      "tallies": {
+        "cast": 348,
+        "for": 178,
+        "against": 170,
+        "abstentions": 0,
+        "other": null,
+        "notCast": 2
+      },
+      "groups": [
+        {
+          "id": "congreso-xv-popular",
+          "tallies": {
+            "cast": 137,
+            "for": 137,
+            "against": 0,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-socialista",
+          "tallies": {
+            "cast": 119,
+            "for": 0,
+            "against": 119,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 1
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-vox",
+          "tallies": {
+            "cast": 33,
+            "for": 33,
+            "against": 0,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-sumar",
+          "tallies": {
+            "cast": 26,
+            "for": 0,
+            "against": 26,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-junts",
+          "tallies": {
+            "cast": 7,
+            "for": 7,
+            "against": 0,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-republicano",
+          "tallies": {
+            "cast": 7,
+            "for": 0,
+            "against": 7,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-eh-bildu",
+          "tallies": {
+            "cast": 5,
+            "for": 0,
+            "against": 5,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 1
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-vasco",
+          "tallies": {
+            "cast": 5,
+            "for": 0,
+            "against": 5,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        },
+        {
+          "id": "congreso-xv-mixto",
+          "tallies": {
+            "cast": 9,
+            "for": 1,
+            "against": 8,
+            "abstentions": 0,
+            "other": null,
+            "notCast": 0
+          },
+          "evidenceIds": [
+            "jornada-grupos"
+          ]
+        }
+      ],
+      "parties": [],
+      "individualAvailability": "pending-review",
+      "officialEvidenceId": "jornada-voto",
+      "retrievedOn": "2026-12-04",
+      "documentHash": "4bc26df406cab5ed7cd6640474dd1a715366676730658cbd85bf458df6330200",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "jornada-voto",
+          "jornada-devolucion",
+          "jornada-grupos"
+        ],
+        "uncertainties": [
+          "La atribución por partido y la reutilización nominal quedan pendientes de cotejo."
+        ]
+      }
+    },
+    {
+      "id": "congreso-xv-15-3",
+      "officialId": "XV/15/3",
+      "chamber": "congress",
+      "legislature": "xv",
+      "session": "15",
+      "heldOn": "2024-01-10",
+      "number": "3",
+      "dossier": "130/000002",
+      "initiativeIds": [
+        "congreso-xv-130-000002"
+      ],
+      "subject": "Convalidación o derogación del Real Decreto-ley 7/2023, de 19 de diciembre, sobre conciliación y nivel asistencial de la protección por desempleo",
+      "stage": "ratification",
+      "outcome": "rejected",
+      "forMeaning": {
+        "text": "Votar a favor de la convalidación del real decreto-ley.",
+        "evidenceIds": [
+          "subsidio-7-2023-voto",
+          "subsidio-7-2023-expediente"
+        ]
+      },
+      "againstMeaning": {
+        "text": "Votar en contra de su convalidación.",
+        "evidenceIds": [
+          "subsidio-7-2023-voto",
+          "subsidio-7-2023-expediente"
+        ]
+      },
+      "tallies": {
+        "cast": 343,
+        "for": 167,
+        "against": 176,
+        "abstentions": 0,
+        "other": null,
+        "notCast": 7
+      },
+      "groups": [],
+      "parties": [],
+      "individualAvailability": "pending-review",
+      "officialEvidenceId": "subsidio-7-2023-voto",
+      "retrievedOn": "2026-12-04",
+      "documentHash": "4f6fe59bde503204808ad9c43fb34eefca19312536ef4ccb06ca10b793cad7e4",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "subsidio-7-2023-voto",
+          "subsidio-7-2023-resolucion"
+        ],
+        "uncertainties": [
+          "Desglose por representación y reutilización nominal pendientes de revisión."
+        ]
+      }
+    },
+    {
+      "id": "congreso-xv-49-19",
+      "officialId": "XV/49/19",
+      "chamber": "congress",
+      "legislature": "xv",
+      "session": "49",
+      "heldOn": "2024-06-20",
+      "number": "19",
+      "dossier": "130/000005",
+      "initiativeIds": [
+        "congreso-xv-130-000005"
+      ],
+      "subject": "Convalidación o derogación del Real Decreto-ley 2/2024, de 21 de mayo, por el que se adoptan medidas urgentes para la simplificación y mejora del nivel asistencial de la protección por desempleo, y para completar la transposición de la Directiva (UE) 2019/1158 del Parlamento Europeo y del Consejo, de 20 de junio de 2019, relativa a la conciliación de la vida familiar y la vida profesional de los progenitores y los cuidadores, y por la que se deroga la Directiva 2010/18/UE del Consejo.",
+      "stage": "ratification",
+      "outcome": "approved",
+      "forMeaning": {
+        "text": "Votar a favor de la convalidación del real decreto-ley.",
+        "evidenceIds": [
+          "subsidio-2-2024-voto",
+          "subsidio-2-2024-expediente"
+        ]
+      },
+      "againstMeaning": {
+        "text": "Votar en contra de su convalidación.",
+        "evidenceIds": [
+          "subsidio-2-2024-voto",
+          "subsidio-2-2024-expediente"
+        ]
+      },
+      "tallies": {
+        "cast": 349,
+        "for": 178,
+        "against": 0,
+        "abstentions": 171,
+        "other": null,
+        "notCast": 1
+      },
+      "groups": [],
+      "parties": [],
+      "individualAvailability": "pending-review",
+      "officialEvidenceId": "subsidio-2-2024-voto",
+      "retrievedOn": "2026-12-04",
+      "documentHash": "67819aed529267b056110bcd8a0a2d056579c01a08c4ce192b8aced337a7c6c5",
+      "verification": {
+        "status": "verified",
+        "reviewedOn": "2026-12-04",
+        "evidenceIds": [
+          "subsidio-2-2024-voto",
+          "subsidio-2-2024-resolucion"
+        ],
+        "uncertainties": [
+          "Desglose por representación y reutilización nominal pendientes de revisión."
+        ]
+      }
+    }
+  ]
+}

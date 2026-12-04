@@ -74,3 +74,9 @@ El mismo workflow verifica la memoria, ejecuta pruebas, compila, prueba Chromium
 El esquema v2 incorpora dos modos de validación. Usa el modo editorial para candidatos conservados fuera de `public/data/` y el de publicación para el corte verificado. El comando de compilación pasa por la validación del inventario público, los cortes archivados y sus transiciones. Véase el [contrato v2](DATA_SPEC.md).
 
 La [reconstrucción histórica](HISTORICAL_BACKFILL.md) usa un flujo manual de adquisición y preparación de cortes compatible con las mismas puertas de publicación. Los puntos de control permiten reanudar un periodo sin repetir las consultas completadas.
+
+## Ampliación F11
+
+En la rama F11, el flujo añade la operación manual backfill y una ventana de martes, jueves y sábado a las 05:41 de Madrid. Cada lote consulta hasta 12 recursos parlamentarios y 8 del BOE. El lunes a las 07:23 conserva el circuito semanal. Backfill usa el bloqueo de publicación compartido y el mismo traspaso por bundle con una lista cerrada de rutas derivadas.
+
+El presupuesto del BOE incluye la continuación de los sumarios desde el fin del archivo y el cribado de referencias. El workflow persiste el punto de control y los indicadores de cobertura junto al código. La promoción de una ficha parlamentaria al corte público se hace con evidencia editorial versionada según el contrato de datos.

@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-04 · Ampliación del corte F11
+
+- Se conservan ambos cortes parlamentarios con enlaces estables. El corte 2026-12-04.2 amplía la muestra revisada con pensiones de 2025, una moción de sanidad y dos expedientes de cotización de autónomos. Incluye una votación de trámite y un proyecto caducado.
+- Parlamento permite buscar por asunto o expediente y paginar las votaciones independientes. Fuentes muestra la fecha documental más reciente del BOE y los errores de adquisición y cribado.
+- El lote histórico continúa con los días posteriores al archivo; se acreditó el sumario del 3 de diciembre. El workflow coteja el corte parlamentario en la URL publicada.
+
 ## 2026-12-01
 
 - Se crea la memoria inicial del proyecto, el archivo de encargos originales y el procedimiento de relevo entre agentes.
@@ -48,3 +54,13 @@
 
 - Se ajusta el tamaño mínimo del titular de portada para evitar el desbordamiento en móviles de 320 píxeles. La prueba de actualización de la PWA espera a la recarga antes de comprobar la caché.
 - Se documenta el acceso opcional de Codex a Cloudflare. Se corrige la lectura de la paginación de suscripciones, se verifican los secretos y una inferencia real y se registra el [ensayo pendiente de Workers AI en GitHub](docs/KNOWN_ISSUES.md).
+
+## 2026-12-04 — F11 en rama de trabajo (no publicado)
+
+- Contrato editorial de inventario parlamentario, taxonomía de 16 categorías y 26 colectivos generales, clasificación de propuestas y nueve pruebas añadidas.
+- Candidato documental acotado de reducción de jornada de 2025, sin publicar en catálogo. Pendientes integración, pruebas completas, ampliación histórica y despliegue. Véase [estado](docs/PROJECT_STATUS.md) y [relevo](docs/SESSION_HANDOFF.md).
+
+## Ampliación F11
+
+- Corte parlamentario independiente con la devolución de la jornada y los dos expedientes de subsidio. Explorador, fichas, comparación, cronología, exportación y consulta sin conexión.
+- Lotes reanudables del Congreso, Senado y BOE con cobertura pública y operación backfill en la rama F11.

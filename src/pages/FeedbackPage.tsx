@@ -3,12 +3,15 @@ import type { FormEvent } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { PageIntro } from '../components/Interface';
 import { correctionDraft, correctionMailto, editorialAddress } from '../data/corrections';
-import { detailPath, paths } from '../navigation/routes';
+import { detailPath, initiativePath, paths } from '../navigation/routes';
+import { useParliamentaryCut } from '../data/parliamentary';
 
 const mailbox = editorialAddress(import.meta.env.VITE_OBSERVATORIO_CORRECTIONS_EMAIL);
 
 export function FeedbackPage({ catalog, id }: { catalog: Catalog; id: string }) {
   const change = catalog.release.changes.find((entry) => entry.id === id);
+  const parliament = useParliamentaryCut();
+  const initiative = parliament.data?.initiatives.find((entry) => entry.id === id);
   const [result, setResult] = useState<{ draft: ReturnType<typeof correctionDraft> } | { error: string } | null>(null);
   const [copyStatus, setCopyStatus] = useState('');
   const draft = result && 'draft' in result ? result.draft : null;
@@ -20,7 +23,8 @@ export function FeedbackPage({ catalog, id }: { catalog: Catalog; id: string }) 
     const data = new FormData(event.currentTarget);
     try {
       setResult({ draft: correctionDraft({
-        version: catalog.manifest.dataVersion, reference: change?.legalReference, title: change?.title,
+        version: initiative && parliament.data ? parliament.data.dataVersion : catalog.manifest.dataVersion,
+        reference: change?.legalReference ?? initiative?.dossier, title: change?.title ?? initiative?.title,
         topic: String(data.get('topic') ?? ''), issue: String(data.get('issue') ?? ''), evidence: String(data.get('evidence') ?? ''),
       }) });
       setCopyStatus('');
@@ -39,6 +43,7 @@ export function FeedbackPage({ catalog, id }: { catalog: Catalog; id: string }) 
     <section className="shell content-section page">
       <PageIntro title="Comunicar un posible error" description="Indica qué dato habría que revisar y, si la tienes, añade la fuente que lo contradice." />
       {change && <p>Ficha <a href={detailPath(change.id)}>{change.title}</a></p>}
+      {initiative && <p>Iniciativa <a href={initiativePath(initiative.id)}>{initiative.title}</a></p>}
       <p className="lead">El equipo editorial coteja los avisos con las fuentes. Las correcciones verificadas aparecen en el <a href={paths.sources}>historial público</a>.</p>
       {mailbox ? <p>El aviso se prepara en tu navegador. Puedes revisarlo antes de abrir tu aplicación de correo.</p> :
         <p>El buzón editorial está pendiente de activación. Puedes preparar y copiar el aviso mientras tanto.</p>}

@@ -73,3 +73,16 @@ El [despliegue de GitHub](https://github.com/ivirocker/observatorio-de-derechos/
 La [ejecución editorial manual](WORKERS_AI.md#ensayar-una-ficha-publicada-en-github) comparte la reserva, la comprobación de Workers Free y el archivo cifrado con el modo semanal. El plan de las dos fichas nuevas estimó 378 y 379 neuronas por intento, respectivamente. La ejecución real depende de los secretos y la clave editorial autorizada.
 
 El 4 de diciembre de 2026 se reanudó la conexión de Cloudflare. Se verificaron 24 skills oficiales instaladas en el perfil de Codex y se registró el MCP oficial. La primera solicitud de OAuth caducó. La segunda se completó y el panel mostró el formulario de revisión del token de cuenta con Workers AI Read y Billing Read. GitHub confirmó que aún faltaba la configuración de producción. Pasaron 27 pruebas dirigidas de inferencia, archivo, actualización y automatización. El operador creó el token y GitHub confirmó los dos secretos. Se corrigió el rechazo de la primera página completa de suscripciones cuando Cloudflare devuelve un indicador de página siguiente en vez de un total. Pasaron 30 pruebas dirigidas y una llamada real de hasta 24 tokens de salida devolvió HTTP 200 y el JSON esperado. El operador entregó la clave pública RSA. Se validó y se comprobó su registro en GitHub junto a la activación del flujo semanal de IA. El [ensayo editorial alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47232420749) del 4 de diciembre completó la reserva de cuota, la inferencia y la entrega del artefacto cifrado. Se descargó el sobre y se comprobó su coincidencia con la clave pública. El cotejo por la custodia y el primer uso programado con una comparación elegible siguen en [KI-003](KNOWN_ISSUES.md).
+
+## F11 — Ampliación integral
+
+- El [encargo 029](../prompts/029-ampliacion-integral-observatorio-2020.md) conserva el texto de la ampliación. El [modelo independiente](../shared/model/parliamentary-inventory.ts) y el [clasificador](../shared/analysis/initiative-assessment.ts) preservan el corte v2 y distinguen la tramitación de la situación jurídica.
+- La PR conserva [ocho iniciativas y ocho votos cotejados](../public/data/parliamentary/2026-12-04.2.json). Incluye jornada, subsidio, pensiones, una moción sanitaria y el decreto y proyecto de cotización de autónomos. Las ocho votaciones tienen huellas verificadas. La atribución por partido y representante sigue pendiente; los nueve desgloses de jornada son de grupos.
+
+## Continuación de F11
+
+El catálogo normativo 2026-12-03.3 conserva 16 fichas y 15 votos vinculados. La [PR 1](https://github.com/ivirocker/observatorio-de-derechos/pull/1) contiene además el corte parlamentario.
+
+El [informe de entrega F11](F11_DELIVERY.md) detalla las cifras por fuente y año, las comprobaciones y el estado de publicación.
+
+Los [indicadores del BOE](../public/data/boe-review-coverage.json) y del [Parlamento](../public/data/parliamentary-coverage.json) son el resultado reproducible de los lotes. El BOE conserva 2.181 sumarios y 348 días sin edición entre 2020 y el 3 de diciembre de 2026. Los 13.209 candidatos del BOE siguen un cribado diferenciado de la revisión jurídica. Los pendientes se conservan en [KI-011](KNOWN_ISSUES.md).

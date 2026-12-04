@@ -19,3 +19,9 @@ Abre la dirección que aparece como publicada en el [informe de entrega](../INFO
 - En **Seguir temas** puedes elegir o quitar temas. El navegador conserva la selección cuando permite el almacenamiento. En **¿Cómo me afecta esta ley?** elige una ficha y un colectivo para consultar información general con evidencias. Si faltan datos, la vista indica qué no pudo determinarse.
 - Usa el botón **Modo oscuro** para cambiar la presentación. En móviles, **Menú de navegación** agrupa los enlaces. La [guía PWA](PWA.md) describe la instalación, la fecha de la copia sin red y su caducidad.
 - Para comunicar un posible error, abre **Avisar de un error en la ficha** o el enlace del pie. Describe el problema sin incluir datos personales, añade una fuente si la tienes y pulsa **Preparar aviso**. Puedes copiar el borrador. Con el buzón editorial configurado puedes abrirlo en tu aplicación de correo y decidir si lo envías. El estado del canal figura en el [informe](../INFORME_FINAL.md#informe-de-limitaciones).
+
+## Ampliación F11
+
+En el explorador, abre Propuestas rechazadas o combina el tema, la cámara, el expediente y el sentido del voto. La ficha de jornada permite comparar tres estados, abrir la votación, consultar la evidencia, seguir el tema y guardar la vista imprimible. CSV y JSON descargan el conjunto filtrado con la versión y los enlaces.
+
+En **Actividad parlamentaria**, busca por el asunto exacto sometido a votación o por un número de expediente, como `173/000073`. Combina la búsqueda con el año o la cámara. La ficha del voto enlaza su recuento y la iniciativa relacionada. En una moción, el texto aprobado se encuentra en el Boletín Oficial de las Cortes Generales.

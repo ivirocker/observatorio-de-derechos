@@ -18,3 +18,9 @@ La portada enlaza al panorama, el explorador y las novedades. Cada ficha conserv
 Ejecuta `npm.cmd run test:e2e` según el [README](../README.md#ejecutar-la-aplicación-en-windows). Los [recorridos de diseño](../tests/e2e/design.spec.ts) cargan las diez vistas, comprueban navegación, filtros, teclado, foco, contraste y blancos táctiles, y generan capturas en los resultados locales de Playwright. Cada evidencia se refiere a Chromium y a los componentes verificados. Los criterios de contraste y tamaño de objetivos provienen de WCAG 2.2. [Contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Tamaño de objetivos](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 
 La auditoría puntual de axe-core se ejecutó sobre el artefacto con las reglas WCAG A y AA aplicables, en escritorio claro y móvil oscuro. Su resultado y la revisión manual pendiente figuran en el [estado](PROJECT_STATUS.md). [Reglas de axe-core](https://github.com/dequelabs/axe-core#the-accessibility-rules)
+
+## Ampliación F11
+
+La ficha parlamentaria mantiene Newsreader, Instrument Sans y los tokens del tema. Organiza antes, propuesta y resultado en paneles alineados y muestra cifras junto a barras neutrales. Las tablas de desglose tienen un contenedor desplazable y las fuentes y cautelas se consultan en las secciones de evidencia.
+
+El buscador de votaciones usa el mismo patrón de filtros, foco y navegación por teclado que el explorador. La paginación bilateral queda junto al recuento y conserva los filtros en la URL.

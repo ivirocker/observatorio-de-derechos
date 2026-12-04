@@ -20,12 +20,14 @@ on:
   schedule:
     - cron: '23 7 * * 1'
       timezone: Europe/Madrid
+    - cron: '41 5 * * 2,4,6'
+      timezone: Europe/Madrid
   workflow_dispatch:
     inputs:
       operation:
         description: Actualizar, ensayar, desplegar, recuperar o preparar un borrador editorial
         type: choice
-        options: [update, preview, deploy, rollback, editorial]
+        options: [update, preview, deploy, rollback, editorial, backfill]
         default: update
       revision:
         description: SHA completo de una versión anterior para rollback
@@ -75,7 +77,7 @@ jobs:
       - run: npm ci
       - name: Preparar la adquisición semanal o la ficha editorial
         id: weekly
-        if: github.event_name == 'schedule' || contains(fromJSON('["update", "preview", "editorial"]'), inputs.operation)
+        if: github.event.schedule == '23 7 * * 1' || contains(fromJSON('["update", "preview", "editorial"]'), inputs.operation)
         env:
           OPERATION: ${{ inputs.operation }}
           EDITORIAL_CHANGE: ${{ inputs.change_id }}
@@ -102,6 +104,11 @@ jobs:
             echo 'ai_candidate=true' >> "$GITHUB_OUTPUT"
             echo "utc_day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
           fi
+      - name: Reanudar inventario parlamentario
+        if: github.event.schedule == '41 5 * * 2,4,6' || inputs.operation == 'backfill'
+        run: |
+          npm run history:parliament -- 12
+          npm run history:boe-review -- 8
       - name: Comprobar la clave de archivo editorial
         id: ai-archive-key
         continue-on-error: true
@@ -243,7 +250,7 @@ jobs:
           base=$(git rev-parse HEAD)
           echo "base=$base" >> "$GITHUB_OUTPUT"
           if [[ "$OPERATION" != rollback && "$OPERATION" != preview ]]; then
-            git add -- public/data/weekly
+            git add -- public/data/weekly public/data/parliamentary-coverage.json public/data/boe-review-coverage.json data/history/parliamentary/acquisition.json data/history/boe-review.json
             if ! git diff --cached --quiet; then
               git diff --cached --check
               git -c user.name='Observatorio de Derechos' -c user.email=observatorio@project.invalid commit -m 'Actualiza el registro de fuentes oficiales'
@@ -297,7 +304,7 @@ jobs:
           [[ "$(git rev-parse FETCH_HEAD)" == "$REVISION" ]]
           [[ "$(git log -1 --format=%P "$REVISION")" == "$BASE" ]]
           git diff-tree --no-commit-id --name-status --no-renames -r "$BASE" "$REVISION" | awk '
-            !/^[AM]\tpublic\/data\/weekly\/[0-9a-z.\/-]+\.json$/ { exit 1 }
+            !/^[AM]\t(public\/data\/weekly\/[0-9a-z.\/-]+\.json|public\/data\/parliamentary-coverage\.json|public\/data\/boe-review-coverage\.json|data\/history\/parliamentary\/acquisition\.json|data\/history\/boe-review\.json)$/ { exit 1 }
             END { if (NR == 0) exit 1 }'
       - name: Guardar solo el commit semanal validado
         env:
@@ -347,6 +354,22 @@ jobs:
           if [[ "$OPERATION" != rollback ]]; then
             curl --fail --silent --show-error --max-time 15 "${public_url}manifest.webmanifest" | jq -e '.display == "standalone" and .scope == "./" and .id == "/observatorio-de-derechos/"'
             curl --fail --silent --show-error --max-time 15 "${public_url}service-worker.js" > /dev/null
+            parliament_index="$RUNNER_TEMP/observatorio-parliamentary-index.json"
+            parliament_cut="$RUNNER_TEMP/observatorio-parliamentary-cut.json"
+            curl --fail --silent --show-error --max-time 15 "${public_url}data/parliamentary/index.json?revision=$SITE_REVISION" > "$parliament_index"
+            parliament_version=$(jq -er '.dataVersion | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[1-9][0-9]{0,8}$"))' "$parliament_index")
+            curl --fail --silent --show-error --max-time 15 "${public_url}data/parliamentary/$parliament_version.json" > "$parliament_cut"
+            node -e '
+              const { readFileSync } = require("node:fs");
+              const { createHash } = require("node:crypto");
+              const index = JSON.parse(readFileSync(process.argv[1]));
+              const cut = JSON.parse(readFileSync(process.argv[2]));
+              const hash = createHash("sha256").update(JSON.stringify(cut)).digest("hex");
+              if (index.schemaVersion !== 1 || cut.schemaVersion !== 1 || cut.dataVersion !== index.dataVersion || hash !== index.sha256) {
+                throw Error("El corte parlamentario publicado no coincide con su manifiesto.");
+              }
+              console.log("Corte parlamentario " + cut.dataVersion + " · " + cut.initiatives.length + " iniciativas · " + cut.votes.length + " votaciones");
+            ' "$parliament_index" "$parliament_cut" >> "$GITHUB_STEP_SUMMARY"
           fi
           status=$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/observatorio-404.html" --write-out '%{http_code}' "${public_url}comprobacion-pagina-ausente-publicacion")
           [[ "$status" == 404 ]]

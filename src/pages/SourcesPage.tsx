@@ -1,6 +1,8 @@
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { EditorialHistory } from '../components/EditorialHistory';
 import { PageIntro } from '../components/Interface';
+import { ParliamentaryCoverage } from '../components/ParliamentaryCoverage';
+import { BoeReviewCoverage } from '../components/BoeReviewCoverage';
 import { impactLabel } from '../design-system/impact-label';
 import { uniqueVotes } from '../data/views';
 import { formatDate, formatNumber } from '../design-system/format';
@@ -75,6 +77,8 @@ export function SourcesPage({ catalog }: { catalog: Catalog }) {
           </table>
         </div> : <p>El corte no dispone de indicadores detallados por fuente.</p>}
       </section>
+      <BoeReviewCoverage />
+      <ParliamentaryCoverage />
       <section className="document-section" aria-labelledby="transparency-history">
         <h2 id="transparency-history">Actualizaciones y correcciones</h2>
         <EditorialHistory catalog={catalog} />
