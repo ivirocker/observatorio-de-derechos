@@ -8,8 +8,11 @@ const directions = [
 
 export function VoteOutcome({ vote }: { vote: CongressVote }) {
   const { outcome } = vote;
+  const isReturn = 'inventory' in vote.record && vote.record.inventory.stage === 'return-amendment';
+  const label = isReturn && (outcome === 'approved' || outcome === 'rejected') ? 'Devolución ' + voteOutcomes[outcome].toLowerCase()
+    : outcome === 'unknown' && 'register' in vote.record ? 'Recuento oficial' : voteOutcomes[outcome];
   return <span className="vote-outcome" data-outcome={outcome}>
-    {outcome === 'unknown' && 'register' in vote.record ? 'Recuento oficial' : voteOutcomes[outcome]}
+    {label}
   </span>;
 }
 
@@ -30,7 +33,10 @@ export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
     <h2 id="vote-groups-heading">Votos por grupo parlamentario</h2>
     {sorted.length ? <table aria-label="Recuento por grupo parlamentario">
       <thead><tr><th scope="col">Grupo</th>{directions.map(([key, label]) =>
-        <th key={key} scope="col" data-direction={key}>{label}</th>)}</tr></thead>
+        <th key={key} scope="col" data-direction={key} aria-label={label}>{key === 'abstentions' ? <>
+          <span className="group-abstentions-full">{label}</span>
+          <abbr className="group-abstentions-short" title={label}>Abst.</abbr>
+        </> : label}</th>)}</tr></thead>
       <tbody>{sorted.map(({ id, label, tallies }) => <tr key={id}>
         <th scope="row">{label}</th>
         {directions.map(([key]) => <td key={key} data-direction={key}>

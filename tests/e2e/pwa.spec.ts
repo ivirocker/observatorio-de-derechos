@@ -174,7 +174,8 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
   try {
     const page = await context.newPage();
     await openReady(page);
-    const previous = await page.evaluate(() => caches.keys());
+    const shellCaches = () => page.evaluate(async () => (await caches.keys()).filter((name) => name.startsWith('observatorio-shell:')));
+    const previous = await shellCaches();
     expect(previous).toHaveLength(1);
     newWorker = true;
     await page.evaluate(async () => { const registration = await navigator.serviceWorker.ready; await registration.update(); });
@@ -185,7 +186,7 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
       update.click(),
     ]);
     await expect(page.getByRole('heading', { name: record })).toBeVisible();
-    await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([
+    await expect.poll(shellCaches).toEqual([
       expect.stringContaining(':prueba-segunda-version'),
     ]);
     await context.setOffline(true);

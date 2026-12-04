@@ -130,7 +130,7 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
   const explanation = initiatives[0]?.summary?.text ?? vote.changes[0]?.summary;
   const meanings = [record?.forMeaning, record?.againstMeaning];
   return <article className="shell page content-section parliamentary-detail vote-detail">
-    <a className="breadcrumb" href={back}>← Volver a las votaciones</a>
+    <a className="breadcrumb" href={back}>Volver a las votaciones</a>
     <header className="vote-hero">
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
       <h1>{vote.title}</h1>

@@ -11,6 +11,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await page.getByRole('link', { name: title }).click();
   await expect(page).toHaveURL(/parlamento\/votaciones\/congreso-xv-130-10\?volver=/);
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  await expect(page.getByText('Devolución aprobada', { exact: true })).toBeVisible();
   await expect(page.getByText('Qué significaba votar a favor')).toBeVisible();
   await expect(page.getByText('178', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();

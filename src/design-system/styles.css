@@ -267,6 +267,9 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
   color: var(--vote-indigo);
 }
 .vote-index-header h1, .vote-hero h1 { margin: 0; max-width: 33ch; text-wrap: balance; }
+.vote-index.content-section, .vote-detail.content-section { padding-block-start: clamp(1.1rem, 3.2vw, 2.25rem); }
+.vote-index-header { padding: clamp(1rem, 3vw, 2.25rem); }
+.vote-index-header h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); }
 .vote-index-header .lead { color: inherit; margin: .65rem 0 0; }
 .vote-coverage { font-size: .86rem; margin-block: .8rem 0; }
 .vote-source-note { color: var(--muted); }
@@ -318,6 +321,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .congress-groups tbody :is(th, td) { border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .group-vote-count { display: inline-block; min-width: 2.2em; padding: .1rem .22rem; border-radius: .2rem; background: var(--sense-bg); color: var(--sense); font-weight: 700; }
 .group-vote-missing { font-size: .75rem; color: var(--muted); }
+.group-abstentions-short { display: none; text-decoration: none; }
 .vote-source { margin-top: 1.25rem; }
 .vote-legislation { margin-top: 1.75rem; }
 .vote-technical { margin-block: 1rem; }
@@ -326,6 +330,8 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
   .vote-search-fields { grid-template-columns: minmax(0, 1fr); }
   .congress-groups tbody th { font-size: .88rem; }
   .congress-groups th[data-direction] { overflow-wrap: anywhere; }
+  .group-abstentions-full { display: none; }
+  .group-abstentions-short { display: inline; }
 }
 
 .filters { display: grid; gap: .9rem; padding: var(--space-4); background: var(--paper); border: 1px solid var(--line); border-radius: .3rem; }
