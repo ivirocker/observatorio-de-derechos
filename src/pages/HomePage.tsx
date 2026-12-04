@@ -5,12 +5,19 @@ import { WeeklyNews } from '../components/WeeklyNews';
 import { byPublication, frequencies, publicationYears, uniqueVotes } from '../data/views';
 import { formatNumber, shortDate } from '../design-system/format';
 import { paths, withParams } from '../navigation/routes';
+import { rightsTaxonomy } from '../../shared/model/rights-taxonomy.ts';
+import { useParliamentaryCut } from '../data/parliamentary';
+import { InitiativeCard } from '../components/ParliamentaryRecord';
 
 export function HomePage({ catalog }: { catalog: Catalog }) {
   const { manifest, release } = catalog;
   const changes = release.changes;
   const years = publicationYears(changes, manifest.scopeStart, manifest.reviewedOn);
-  const categories = [...frequencies(changes, (entry) => entry.category)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
+  const categories = frequencies(changes, (entry) => entry.category);
+  const parliament = useParliamentaryCut();
+  const rejected = parliament.data?.initiatives.filter(({ outcome }) => outcome === 'rejected').slice(0, 3) ?? [];
+  const upcoming = changes.filter(({ effectiveOn }) => effectiveOn > manifest.reviewedOn)
+    .sort((a, b) => a.effectiveOn.localeCompare(b.effectiveOn)).slice(0, 3);
   const latest = [...changes].sort(byPublication).slice(0, 4);
   return (
     <>
@@ -20,6 +27,14 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
             <p className="section-label"><span className="status-dot" aria-hidden="true" />Legislación y actividad parlamentaria</p>
             <h1 id="home-heading">Derechos en España, documentados.</h1>
             <p className="lead">Qué cambió en la ley, cómo se votó y qué fuentes lo acreditan.</p>
+            <form className="home-search" role="search" aria-label="Buscar derechos" onSubmit={(event) => {
+              event.preventDefault();
+              const value = new FormData(event.currentTarget).get('q');
+              location.hash = withParams(paths.catalog, { q: String(value ?? '').trim() });
+            }}>
+              <label className="field"><span>Buscar derechos y propuestas</span><input type="search" name="q" maxLength={180} placeholder="Ej. jornada, vivienda o pensiones" /></label>
+              <div className="actions"><button type="submit" className="button">Buscar</button></div>
+            </form>
             <div className="actions">
               <a className="button button-primary" href={paths.catalog}>Explorar los derechos <span aria-hidden="true">↗</span></a>
               <a className="text-link" href={paths.methodology}>Cómo verificamos</a>
@@ -53,14 +68,23 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
         </section>
         <section className="topic-index" aria-labelledby="topic-heading">
           <h2 id="topic-heading">Temas</h2>
-          {categories.length ? <ul>
-            {categories.map(([category, count]) => (
-              <li key={category}><a href={withParams(paths.catalog, { category })}>{category}<span>{formatNumber(count)}</span></a></li>
-            ))}
-          </ul> : <p>Aún no hay temas con fichas publicadas.</p>}
+          <ul>{Object.entries(rightsTaxonomy).map(([category, { label }]) => (
+            <li key={category}><a href={withParams(paths.catalog, { category })}>{label}
+              {categories.has(label) && <span>{formatNumber(categories.get(label) ?? 0)}</span>}
+            </a></li>
+          ))}</ul>
           <a className="text-link" href={paths.following}>Elegir los temas que sigo</a>
         </section>
       </div>
+      {!!rejected.length && <section className="shell content-section">
+        <div className="section-heading"><h2>Propuestas rechazadas</h2>
+          <a href={withParams(paths.catalog, { outcome: 'rejected' })}>Ver todas</a></div>
+        {rejected.map((row) => <InitiativeCard key={row.id} row={row} />)}
+      </section>}
+      {!!upcoming.length && <section className="shell content-section">
+        <h2>Entradas en vigor documentadas tras el corte</h2>
+        {upcoming.map((row) => <ChangeCard key={row.id} change={row} />)}
+      </section>}
       <WeeklyNews />
     </>
   );

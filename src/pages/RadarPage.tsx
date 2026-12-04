@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { parseRadar, radarPath, type Radar } from '../../shared/model/radar.ts';
 import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
+import { InitiativeCard } from '../components/ParliamentaryRecord';
+import { useParliamentaryCut } from '../data/parliamentary';
 import { readPublicSupplement } from '../data/public-supplement';
 import { byPublication } from '../data/views';
 import { formatDate } from '../design-system/format';
@@ -13,6 +15,8 @@ type RadarState = { status: 'loading' } | { status: 'error' } | { status: 'ready
 export function RadarPage({ catalog, params }: { catalog: Catalog; params: URLSearchParams }) {
   const [state, setState] = useState<RadarState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  const parliament = useParliamentaryCut();
+  const pending = parliament.data?.initiatives.filter(({ outcome }) => outcome === 'pending') ?? [];
   const selection = params.get('type') ?? '';
   const proposals = selection === '' || selection === kinds[0];
   const published = selection !== kinds[0];
@@ -40,6 +44,7 @@ export function RadarPage({ catalog, params }: { catalog: Catalog; params: URLSe
       </div>
       {proposals && <section className="document-section" aria-labelledby="radar-proposals">
         <h2 id="radar-proposals">Propuestas legislativas</h2>
+        {pending.map((row) => <InitiativeCard key={row.id} row={row} />)}
         <p>La muestra incluye expedientes históricos. Cada fase corresponde al último acto de tramitación cotejado.</p>
         {state.status === 'loading' && <p role="status">Cargando expedientes…</p>}
         {state.status === 'error' && <EmptyState>

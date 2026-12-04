@@ -5,11 +5,17 @@ import { frequencies, publicationYears, uniqueVotes } from '../data/views';
 import { formatNumber, shortDate } from '../design-system/format';
 import { impactLabel } from '../design-system/impact-label';
 import { paths, replaceParams, withParams } from '../navigation/routes';
+import { useParliamentaryCut, initiativeDate, effectLabel } from '../data/parliamentary';
+import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
 
 export function DashboardPage({ catalog, params }: { catalog: Catalog; params: URLSearchParams }) {
   const { manifest, release } = catalog;
   const years = publicationYears(release.changes, manifest.scopeStart, manifest.reviewedOn);
   const year = params.get('year') ?? '';
+  const parliament = useParliamentaryCut();
+  const initiatives = parliament.data?.initiatives.filter((row) => !year || initiativeDate(row)?.startsWith(year + '-')) ?? [];
+  const votes = parliament.data?.votes.filter(({ heldOn }) => !year || heldOn.startsWith(year + '-')) ?? [];
+  const initiativeImpact = [...frequencies(initiatives, (row) => effectLabel[classifyInitiative(row).materialEffect])];
   const changes = year ? release.changes.filter(({ publishedOn }) => publishedOn.startsWith(year + '-')) : release.changes;
   const groups = [...frequencies(changes, (entry) => entry.category)].map(([label, count]) => ({ label, count }))
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'es'));
@@ -25,6 +31,18 @@ export function DashboardPage({ catalog, params }: { catalog: Catalog; params: U
         <div><dt>Votaciones vinculadas</dt><dd>{formatNumber(uniqueVotes(changes).length)}</dd></div>
         <div><dt>Revisión del corte</dt><dd><time dateTime={manifest.reviewedOn}>{shortDate(manifest.reviewedOn)}</time></dd></div>
       </dl>
+      {parliament.data && <section className="document-section">
+        <h2>Inventario parlamentario verificado</h2>
+        <dl className="record-metadata">
+          <div><dt>Iniciativas</dt><dd>{formatNumber(initiatives.length)}</dd></div>
+          <div><dt>Votaciones independientes</dt><dd>{formatNumber(votes.length)}</dd></div>
+          <div><dt>Iniciativas rechazadas</dt><dd>{formatNumber(initiatives.filter(({ outcome }) => outcome === 'rejected').length)}</dd></div>
+          <div><dt>Decretos o normas derogadas</dt><dd>{formatNumber(initiatives.filter(({ legalStatus }) => legalStatus === 'repealed').length)}</dd></div>
+        </dl>
+        {initiativeImpact.length > 0 && <ul className="metrics-by-label" aria-label="Iniciativas por efecto jurídico">
+          {initiativeImpact.map(([label, count]) => <li key={label}><span>{label}</span><strong>{formatNumber(count)}</strong></li>)}
+        </ul>}
+      </section>}
       <div className="dashboard-layout">
         <section className="data-panel" aria-labelledby="annual-chart">
           <h2 id="annual-chart">Fichas por año</h2>

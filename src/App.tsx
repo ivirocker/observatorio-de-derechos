@@ -22,6 +22,8 @@ const TimelinePage = lazy(() => import('./pages/TimelinePage').then((module) => 
 
 const ComparePage = lazy(() => import('./pages/ComparePage').then((module) => ({ default: module.ComparePage })));
 
+const ParliamentaryDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.ParliamentaryDetailPage })));
+
 const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then((module) => ({ default: module.ParliamentPage })));
 
 const NewsPage = lazy(() => import('./pages/NewsPage').then((module) => ({ default: module.NewsPage })));
@@ -56,6 +58,7 @@ const titles: Record<Route['page'], string> = {
   home: 'Observatorio de Derechos', dashboard: 'Panorama de los derechos', catalog: 'Explorador de derechos', detail: 'Ficha jurídica',
   timeline: 'Cronología', compare: 'Comparador antes y después', parliament: 'Actividad parlamentaria', news: 'Novedades semanales',
   methodology: 'Metodología', sources: 'Fuentes y transparencia', missing: 'Página no encontrada',
+  initiative: 'Iniciativa parlamentaria', vote: 'Votación parlamentaria',
   radar: 'Radar parlamentario', assistant: '¿Cómo me afecta esta ley?', following: 'Seguir temas', feedback: 'Comunicar un posible error',
 };
 
@@ -64,7 +67,7 @@ function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
     case 'home':
       return <HomePage catalog={catalog} />;
     case 'catalog':
-      return <CatalogPage changes={catalog.release.changes} evidence={catalog.release.evidence} params={params} />;
+      return <CatalogPage changes={catalog.release.changes} evidence={catalog.release.evidence} params={params} version={catalog.manifest.dataVersion} />;
     case 'dashboard':
       return <DashboardPage catalog={catalog} params={params} />;
     case 'timeline':
@@ -87,6 +90,9 @@ function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
       return <FollowingPage catalog={catalog} />;
     case 'feedback':
       return <FeedbackPage key={params.get('id')} catalog={catalog} id={params.get('id') ?? ''} />;
+    case 'initiative':
+    case 'vote':
+      return <ParliamentaryDetailPage id={route.id} kind={route.page} />;
     case 'detail': {
       const record = catalog.release.changes.find(({ id }) => id === route.id);
       if (record) return <DetailPage change={record} evidence={catalog.release.evidence} />;

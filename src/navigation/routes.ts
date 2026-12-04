@@ -15,7 +15,10 @@ export const paths = {
 } as const;
 
 type PrimaryPage = keyof typeof paths;
-export type Route = { page: PrimaryPage | 'missing' } | { page: 'detail'; id: string };
+export type Route = { page: PrimaryPage | 'missing' } | { page: 'detail' | 'initiative' | 'vote'; id: string };
+
+export const initiativePath = (id: string) => '#/iniciativas/' + encodeURIComponent(id);
+export const votePath = (id: string) => paths.parliament + '/votaciones/' + encodeURIComponent(id);
 
 export function detailPath(id: string): string {
   return paths.catalog + '/' + encodeURIComponent(id);
@@ -26,7 +29,11 @@ export function parseRoute(pathname: string): Route {
   const page = (Object.keys(paths) as PrimaryPage[]).find((key) => paths[key] === pathname);
   if (page) return { page };
   const match = /^#\/cambios\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
-  return match?.[1] ? { page: 'detail', id: match[1] } : { page: 'missing' };
+  if (match?.[1]) return { page: 'detail', id: match[1] };
+  const initiative = /^#\/iniciativas\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
+  if (initiative?.[1]) return { page: 'initiative', id: initiative[1] };
+  const vote = /^#\/parlamento\/votaciones\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
+  return vote?.[1] ? { page: 'vote', id: vote[1] } : { page: 'missing' };
 }
 
 export function pageParams(hash: string) {

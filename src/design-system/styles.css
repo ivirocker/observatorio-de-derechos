@@ -66,6 +66,51 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.55; }
+
+.parliamentary-hero { padding-block: 1.5rem; border-block-end: 1px solid var(--line); }
+.parliamentary-hero h1 { max-inline-size: 20ch; }
+.parliamentary-detail { max-inline-size: 68rem; }
+.parliamentary-detail :is(h1, h2, h3, dt, dd, p) { overflow-wrap: anywhere; }
+.record-summary { max-inline-size: var(--measure); font-size: 1.15rem; }
+.record-status { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 0; list-style: none; align-items: center; }
+.record-status li { font-size: .9rem; }
+.initiative-states { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.initiative-states > section { background: var(--paper); border: 1px solid var(--line); border-block-start: 3px solid var(--control-line); padding: 1.15rem; }
+.initiative-states > section:last-child { border-block-start-color: var(--accent); background: var(--accent-wash); }
+.initiative-states h3, .record-effect h3 { margin-block-end: .6rem; }
+.record-disclosure { border-block-start: 1px solid var(--line); padding-block: .35rem; margin-block: .5rem; }
+.record-disclosure summary { min-block-size: 2.75rem; padding: .6rem .15rem; color: var(--accent); font-weight: 650; }
+.record-disclosure caption { text-align: start; padding: .6rem; font-weight: 650; }
+.record-vote-counts, .record-metadata, .record-vote-meaning {
+  display: grid; gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  margin-block: 1rem;
+}
+.record-vote-counts > div, .record-metadata > div, .record-vote-meaning > div { background: var(--paper); padding: .85rem; border: 1px solid var(--line); min-inline-size: 0; }
+.record-vote-counts dd { font-size: 1.35rem; }
+.record-vote-meaning dd { font-weight: 400; }
+.record-vote-bar { display: block; inline-size: 100%; block-size: .55rem; margin-block-start: .4rem; }
+.record-vote-bar::-webkit-meter-bar { background: var(--line); border: 0; }
+.record-vote-bar::-webkit-meter-optimum-value { background: var(--muted); }
+.record-vote-bar::-moz-meter-bar { background: var(--muted); }
+.record-breakdown { min-inline-size: 43rem; }
+.record-chronology { list-style: none; padding-inline-start: 0; }
+.record-chronology li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; padding: .75rem; border-block-end: 1px solid var(--line); }
+.record-chronology time { color: var(--muted); }
+.record-actions { margin-block-start: 1.5rem; }
+.record-copy { color: var(--muted); }
+.initiative-collectives { color: var(--muted); font-size: .9rem; }
+.catalog-shortcuts { display: flex; gap: .35rem .85rem; flex-wrap: wrap; align-items: center; margin-block: .7rem; }
+.catalog-shortcuts a { display: inline-flex; min-block-size: 2.75rem; align-items: center; }
+.catalog-extra { margin-block: .65rem; }
+.home-search { margin-block-start: 1.35rem; max-inline-size: 31rem; }
+.home-search .actions { margin-block-start: .65rem; }
+
+@media print {
+  .parliamentary-detail { inline-size: 100%; color: #000; }
+  body:has(.parliamentary-detail) :is(.site-header, footer, .record-actions, .breadcrumb) { display: none; }
+  .parliamentary-detail :is(.initiative-states > section, .record-vote-counts, .record-chronology li) { break-inside: avoid; }
+}
 button, input, select { font: inherit; }
 button, summary { cursor: pointer; }
 a, button, summary, select { touch-action: manipulation; }

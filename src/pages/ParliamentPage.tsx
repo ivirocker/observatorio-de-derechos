@@ -3,14 +3,26 @@ import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
 import { VoteBreakdown } from '../components/VoteBreakdown';
 import { options, uniqueVotes, voteKey, voteOutcomes, voteStages } from '../data/views';
 import { formatNumber, shortDate } from '../design-system/format';
-import { detailPath, paths, replaceParams } from '../navigation/routes';
+import { detailPath, initiativePath, paths, replaceParams, votePath } from '../navigation/routes';
+import { chamberLabel, groupLabel, useParliamentaryCut, voteStageLabel } from '../data/parliamentary';
 
 export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: URLSearchParams }) {
+  const parliament = useParliamentaryCut();
+  const parliamentary = parliament.data;
   const { changes, evidence } = catalog.release;
   const senateOrCongress = params.get('chamber') ?? '';
   const year = params.get('year') ?? '';
+  const group = params.get('group') ?? '';
+  const legislature = params.get('legislature') ?? '';
+  const groups = options(parliamentary?.votes.flatMap((vote) => vote.groups.map(({ id }) => id)) ?? []);
+  const independent = parliamentary?.votes ?? [];
+  const independentVisible = independent.filter((vote) =>
+    (!senateOrCongress || senateOrCongress.startsWith(chamberLabel[vote.chamber])) &&
+    (!year || vote.heldOn.startsWith(year + '-')) && (!legislature || vote.legislature === legislature) &&
+    (!group || vote.groups.some(({ id }) => id === group)));
   const votes = uniqueVotes(changes);
   const visible = votes.filter(({ vote }) =>
+    !group && (!legislature || vote.legislature?.toLowerCase() === legislature) &&
     (!senateOrCongress || vote.chamber === senateOrCongress) && (!year || vote.date.startsWith(year + '-')));
   const sources = new Map(evidence.map((source) => [source.id, source]));
   const initiatives = changes.flatMap((change) =>
@@ -19,7 +31,7 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
 
   return (
     <section className="shell page content-section">
-      <PageIntro title="Actividad parlamentaria" description="Votaciones vinculadas a las fichas del corte y acreditadas con fuentes de cada cámara.">
+      <PageIntro title="Actividad parlamentaria" description="Votaciones acreditadas por las cámaras, también de propuestas que no llegaron a convertirse en ley.">
         <div className="actions">
           <a className="button" href={paths.radar}>Abrir radar parlamentario</a>
           <a className="text-link" href={paths.methodology}>Criterios de atribución</a>
@@ -27,10 +39,29 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
       </PageIntro>
       <div className="filters filters-inline" role="group" aria-label="Filtrar votaciones">
         <FilterSelect name="chamber" label="Cámara" empty="Todas" value={senateOrCongress} options={options(votes.map(({ vote }) => vote.chamber))}
-          onChange={(value) => replaceParams({ chamber: value, year })} />
+          onChange={(value) => replaceParams({ chamber: value, year, group, legislature })} />
         <FilterSelect name="year" label="Año de votación" empty="Todo el periodo" value={year} options={options(votes.map(({ vote }) => vote.date.slice(0, 4))).reverse()}
-          onChange={(value) => replaceParams({ chamber: senateOrCongress, year: value })} />
+          onChange={(value) => replaceParams({ chamber: senateOrCongress, year: value, group, legislature })} />
+        <FilterSelect name="legislature" label="Legislatura" empty="Todas" value={legislature}
+          options={options([...votes.flatMap(({ vote }) => vote.legislature?.toLowerCase() ?? []), ...independent.map((vote) => vote.legislature)])}
+          onChange={(value) => replaceParams({ chamber: senateOrCongress, year, group, legislature: value })} />
+        <label className="field"><span>Grupo parlamentario</span><select name="group" value={group}
+          onChange={(event) => replaceParams({ chamber: senateOrCongress, year, group: event.target.value, legislature })}>
+          <option value="">Todos</option>{groups.map((id) => <option key={id} value={id}>{groupLabel(id)}</option>)}
+        </select></label>
       </div>
+      {independentVisible.length > 0 && <section className="document-section">
+        <h2>Votaciones del inventario parlamentario</h2>
+        <p>{independentVisible.length} votos documentados en el inventario independiente para esta selección.</p>
+        <ul className="evidence-list">{independentVisible.map((vote) => <li key={vote.id}>
+          <time dateTime={vote.heldOn}>{shortDate(vote.heldOn)}</time>
+          <h3><a href={votePath(vote.id)}>{voteStageLabel[vote.stage]}</a></h3>
+          <p>{vote.subject}</p>
+          {parliamentary?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)).map((row) =>
+            <a key={row.id} href={initiativePath(row.id)}>{row.title}</a>)}
+        </li>)}</ul>
+      </section>}
+      {parliament.state === 'failed' && <p role="status">Inventario independiente temporalmente no disponible.</p>}
       <p className="result-count" role="status">{formatNumber(visible.length)} {visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'}</p>
       {visible.length ? (
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Votaciones con resultado documentado">
@@ -64,7 +95,7 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
             })}</tbody>
           </table>
         </div>
-      ) : <EmptyState>No hay votaciones documentadas con estos filtros.</EmptyState>}
+      ) : !independentVisible.length && <EmptyState>No hay votaciones documentadas con estos filtros.</EmptyState>}
       <section className="document-section" aria-labelledby="initiatives-heading">
         <h2 id="initiatives-heading">Iniciativas documentadas</h2>
         <p>El <a href={paths.radar}>radar parlamentario</a> muestra la fase de los expedientes revisados. El desglose de votos se publica por grupo cuando existe evidencia documental.</p>
