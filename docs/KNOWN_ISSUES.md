@@ -17,4 +17,4 @@ Para nuevos problemas, registra impacto y evidencia cuando ayuden a reproducirlo
 
 ## Ampliación F11
 
-**KI-011 · Abierto.** F11 aún tiene cobertura parcial. Quedan la lectura y cotejo masivo de actas, la atribución por partido y representante donde sea reutilizable, las relaciones completas entre expedientes y normas, los casos de aceptación pendientes y el disparo alojado de backfill. Véase el [relevo](SESSION_HANDOFF.md#continuación-de-f11).
+**KI-011 · Abierto.** F11 tiene cobertura parcial. El [backfill manual alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47312132061) guardó y publicó los puntos de control. Quedan el primer disparo programado, el cotejo de actas, la atribución por partido y representante donde sea reutilizable, las relaciones entre expedientes y normas y los casos de aceptación pendientes. Véase el [relevo](SESSION_HANDOFF.md#continuación-de-f11).

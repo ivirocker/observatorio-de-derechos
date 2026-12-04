@@ -47,7 +47,7 @@ La primera publicación del emblema falló en tres pruebas E2E ([ejecución 4720
 
 ## Relevo F11 (2026-12-04)
 
-La rama `feat/f11-ampliacion-integral-2020` conserva la entrega incremental y el [encargo F11](../prompts/029-ampliacion-integral-observatorio-2020.md). La integración de este corte se comprueba en la PR y en el workflow de Pages. La reconstrucción documental y el análisis jurídico siguen abiertos. Mantén el flujo semanal, los controles de coste y la custodia editorial.
+La ampliación incremental y el [encargo F11](../prompts/029-ampliacion-integral-observatorio-2020.md) están en `main`. El [backfill alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47312132061) comprobó persistencia y publicación en `82d8e10`. Reanuda desde los puntos de control de `origin/main`. La reconstrucción documental y el análisis jurídico siguen abiertos. Mantén el flujo semanal, los controles de coste y la custodia editorial.
 
 ## Continuación de F11
 

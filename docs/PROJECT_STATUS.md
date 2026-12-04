@@ -81,7 +81,7 @@ El 4 de diciembre de 2026 se reanudó la conexión de Cloudflare. Se verificaron
 
 ## Continuación de F11
 
-El catálogo normativo 2026-12-03.3 conserva 16 fichas y 15 votos vinculados. La [PR 1](https://github.com/ivirocker/observatorio-de-derechos/pull/1) contiene además el corte parlamentario.
+El catálogo normativo 2026-12-03.3 conserva 16 fichas y 15 votos vinculados. La [PR 1](https://github.com/ivirocker/observatorio-de-derechos/pull/1) y la [PR 2](https://github.com/ivirocker/observatorio-de-derechos/pull/2) quedaron integradas. El [backfill alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47312132061) guardó el avance y publicó el SHA `82d8e10`. La prueba anónima verificó la huella del corte, la ficha de jornada y su recarga offline en Chromium móvil.
 
 El [informe de entrega F11](F11_DELIVERY.md) detalla las cifras por fuente y año, las comprobaciones y el estado de publicación.
 
