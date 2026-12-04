@@ -72,6 +72,11 @@ export const independentVoteSchema = objectOf({
   forMeaning: nullable(statement), againstMeaning: nullable(statement),
   tallies, groups: arrayOf(breakdown), parties: arrayOf(partyBreakdown),
   individualAvailability: oneOf('not-available', 'pending-review', 'restricted', 'available'),
+  individual: optional(arrayOf(objectOf({
+    representativeId: identifier, name: text, groupId: nullable(identifier), partyId: nullable(identifier),
+    direction: oneOf('for', 'against', 'abstentions', 'other', 'notCast'),
+    evidenceIds: requiredEvidence, affiliationEvidenceIds: ids,
+  }))),
   officialEvidenceId: identifier, retrievedOn: date, documentHash: nullable(sha256), verification,
 });
 
@@ -194,6 +199,22 @@ export function parseParliamentaryInventory(value: unknown): ParliamentaryInvent
       }
     }
     for (const entry of row.parties) checkReferences(entry.affiliationEvidenceIds, path);
+    if (Boolean(row.individual?.length) !== (row.individualAvailability === 'available')) {
+      invalid(path, 'el desglose nominal requiere un estado de reutilización compatible.');
+    }
+    const individuals = row.individual ?? [];
+    distinct(individuals, ({ representativeId }) => representativeId, path + '.individual');
+    for (const entry of individuals) {
+      checkReferences(entry.evidenceIds, path);
+      checkReferences(entry.affiliationEvidenceIds, path);
+      if (entry.partyId && !entry.affiliationEvidenceIds.length) invalid(path, 'afiliación nominal sin evidencia fechada.');
+    }
+    for (const key of ['for', 'against', 'abstentions', 'other', 'notCast'] as const) {
+      const total = row.tallies[key];
+      if (total !== null && individuals.filter(({ direction }) => direction === key).length > total) {
+        invalid(path, 'el recuento nominal supera el resultado oficial.');
+      }
+    }
     checkStatement(row.forMeaning, path);
     checkStatement(row.againstMeaning, path);
     if (row.verification.status === 'verified' && ['return-amendment', 'veto', 'veto-override', 'repeal'].includes(row.stage) &&

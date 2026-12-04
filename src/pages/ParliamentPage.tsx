@@ -13,16 +13,31 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
   const senateOrCongress = params.get('chamber') ?? '';
   const year = params.get('year') ?? '';
   const group = params.get('group') ?? '';
+  const party = params.get('party') ?? '';
+  const representative = params.get('representative') ?? '';
+  const direction = params.get('direction') ?? '';
+  const sense = direction === 'for' || direction === 'against' || direction === 'abstentions' ? direction : undefined;
+  const set = (key: string, value: string) => replaceParams({ ...Object.fromEntries(params), [key]: value });
   const legislature = params.get('legislature') ?? '';
-  const groups = options(parliamentary?.votes.flatMap((vote) => vote.groups.map(({ id }) => id)) ?? []);
+  const votes = uniqueVotes(changes);
+  const oldGroups = votes.flatMap(({ vote }) => vote.groups?.map(({ name }) => name) ?? []);
+  const groups = options([...oldGroups, ...(parliamentary?.votes.flatMap((vote) => vote.groups.map(({ id }) => id)) ?? [])]);
+  const parties = options([...votes.flatMap(({ vote }) => vote.parties ?? []),
+    ...(parliamentary?.votes.flatMap((vote) => vote.parties.map(({ id }) => id)) ?? [])]);
+  const identities = new Map(parliamentary?.votes.flatMap((vote) => vote.individual?.map((row) => [row.representativeId, row.name] as const) ?? []));
   const independent = parliamentary?.votes ?? [];
   const independentVisible = independent.filter((vote) =>
     (!senateOrCongress || senateOrCongress.startsWith(chamberLabel[vote.chamber])) &&
     (!year || vote.heldOn.startsWith(year + '-')) && (!legislature || vote.legislature === legislature) &&
-    (!group || vote.groups.some(({ id }) => id === group)));
-  const votes = uniqueVotes(changes);
+    (!group || vote.groups.some(({ id, tallies }) => id === group && (!sense || (tallies[sense] ?? 0) > 0))) &&
+    (!party || vote.parties.some(({ id, tallies }) => id === party && (!sense || (tallies[sense] ?? 0) > 0))) &&
+    (!representative || vote.individual?.some((person) => person.representativeId === representative &&
+      (!sense || person.direction === sense) && (!group || person.groupId === group) && (!party || person.partyId === party))) &&
+    (!sense || (vote.tallies[sense] ?? 0) > 0));
   const visible = votes.filter(({ vote }) =>
-    !group && (!legislature || vote.legislature?.toLowerCase() === legislature) &&
+    !representative && (!group || vote.groups?.some((row) => row.name === group && (!sense || (row[sense] ?? 0) > 0))) &&
+    (!party || vote.groups?.some((row) => row.parties.includes(party) && (!sense || row.parties.length === 1 && (row[sense] ?? 0) > 0))) &&
+    (!sense || (vote[sense] ?? 0) > 0) && (!legislature || vote.legislature?.toLowerCase() === legislature) &&
     (!senateOrCongress || vote.chamber === senateOrCongress) && (!year || vote.date.startsWith(year + '-')));
   const sources = new Map(evidence.map((source) => [source.id, source]));
   const initiatives = changes.flatMap((change) =>
@@ -39,16 +54,23 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
       </PageIntro>
       <div className="filters filters-inline" role="group" aria-label="Filtrar votaciones">
         <FilterSelect name="chamber" label="Cámara" empty="Todas" value={senateOrCongress} options={options(votes.map(({ vote }) => vote.chamber))}
-          onChange={(value) => replaceParams({ chamber: value, year, group, legislature })} />
+          onChange={(value) => set('chamber', value)} />
         <FilterSelect name="year" label="Año de votación" empty="Todo el periodo" value={year} options={options(votes.map(({ vote }) => vote.date.slice(0, 4))).reverse()}
-          onChange={(value) => replaceParams({ chamber: senateOrCongress, year: value, group, legislature })} />
+          onChange={(value) => set('year', value)} />
         <FilterSelect name="legislature" label="Legislatura" empty="Todas" value={legislature}
           options={options([...votes.flatMap(({ vote }) => vote.legislature?.toLowerCase() ?? []), ...independent.map((vote) => vote.legislature)])}
-          onChange={(value) => replaceParams({ chamber: senateOrCongress, year, group, legislature: value })} />
+          onChange={(value) => set('legislature', value)} />
         <label className="field"><span>Grupo parlamentario</span><select name="group" value={group}
-          onChange={(event) => replaceParams({ chamber: senateOrCongress, year, group: event.target.value, legislature })}>
+          onChange={(event) => set('group', event.target.value)}>
           <option value="">Todos</option>{groups.map((id) => <option key={id} value={id}>{groupLabel(id)}</option>)}
         </select></label>
+        <FilterSelect name="party" label="Partido acreditado" empty="Todos" value={party} options={parties} onChange={(value) => set('party', value)} />
+        <label className="field"><span>Sentido del voto</span><select name="direction" value={direction} onChange={(event) => set('direction', event.target.value)}>
+          <option value="">Todos</option><option value="for">A favor</option><option value="against">En contra</option><option value="abstentions">Abstención</option>
+        </select></label>
+        {identities.size > 0 && <label className="field"><span>Representante</span><select name="representative" value={representative} onChange={(event) => set('representative', event.target.value)}>
+          <option value="">Todos</option>{[...identities].map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select></label>}
       </div>
       {independentVisible.length > 0 && <section className="document-section">
         <h2>Votaciones del inventario parlamentario</h2>
@@ -89,6 +111,7 @@ export function ParliamentPage({ catalog, params }: { catalog: Catalog; params: 
                 <td className="source-links" role="cell">
                   {act ? <a href={act.url}>Consultar el acta <span className="visually-hidden">de {vote.chamber} del {shortDate(vote.date)}</span></a>
                     : <span>Acta pendiente de enlazar.</span>}
+                  {vote.id && <a href={votePath(vote.id)}>Ficha de la votación</a>}
                   {records.map((change) => <a key={change.id} href={detailPath(change.id)}>{change.title}</a>)}
                 </td>
               </tr>;

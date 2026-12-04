@@ -21,6 +21,15 @@ test('abre la iniciativa rechazada, acredita el sentido de la devolución y comp
   await page.getByRole('link', { name: 'Abrir comparador' }).click();
   await expect(page.getByRole('heading', { name: 'Situación resultante', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Cambio propuesto', exact: true })).toBeVisible();
+  await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
+  await expect(page.getByText('0 horas · jornada ordinaria semanal en promedio anual', { exact: true })).toBeVisible();
+});
+
+test('conserva una URL propia para una votación vinculada al catálogo anterior', async ({ page }) => {
+  await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
+  await expect(page.getByRole('heading', { name: 'Resultado de la votación' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Consultar el acta oficial' })).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
+  await expect(page.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución', exact: true })).toBeVisible();
 });
 
 test('exporta el resultado filtrado con la versión, las fuentes y el enlace directo', async ({ page }) => {

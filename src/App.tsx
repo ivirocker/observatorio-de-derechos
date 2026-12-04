@@ -10,6 +10,7 @@ import type { Route } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
 import { DetailPage } from './pages/DetailPage';
 import { HomePage } from './pages/HomePage';
+import { uniqueVotes } from './data/views';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
 const CatalogPage = lazy(() => import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })));
@@ -23,6 +24,8 @@ const TimelinePage = lazy(() => import('./pages/TimelinePage').then((module) => 
 const ComparePage = lazy(() => import('./pages/ComparePage').then((module) => ({ default: module.ComparePage })));
 
 const ParliamentaryDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.ParliamentaryDetailPage })));
+
+const LegacyVoteDetail = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.LegacyVoteDetail })));
 
 const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then((module) => ({ default: module.ParliamentPage })));
 
@@ -91,8 +94,12 @@ function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
     case 'feedback':
       return <FeedbackPage key={params.get('id')} catalog={catalog} id={params.get('id') ?? ''} />;
     case 'initiative':
-    case 'vote':
       return <ParliamentaryDetailPage id={route.id} kind={route.page} />;
+    case 'vote': {
+      const existing = uniqueVotes(catalog.release.changes).find(({ vote }) => vote.id === route.id);
+      if (existing) return <LegacyVoteDetail vote={existing.vote} records={existing.changes} sources={catalog.release.evidence} />;
+      return <ParliamentaryDetailPage id={route.id} kind={route.page} />;
+    }
     case 'detail': {
       const record = catalog.release.changes.find(({ id }) => id === route.id);
       if (record) return <DetailPage change={record} evidence={catalog.release.evidence} />;

@@ -12,8 +12,12 @@ type Sources = ParliamentaryInventory['evidence'];
 type Statement = ParliamentaryInitiative['before'];
 type Tallies = IndependentVote['tallies'];
 
+export function RecordSources(props: { sources: Sources; ids: readonly string[] }) {
+  return props.ids.length ? <div className="source-links record-source-links"><EvidenceLinks {...props} /></div> : null;
+}
+
 export function RecordStatement({ value, sources }: { value: Statement; sources: Sources }) {
-  return value ? <><p>{value.text}</p><EvidenceLinks sources={sources} ids={value.evidenceIds} /></> : <p>Pendiente de documentar.</p>;
+  return value ? <><p>{value.text}</p><RecordSources sources={sources} ids={value.evidenceIds} /></> : <p>Pendiente de documentar.</p>;
 }
 
 export function InitiativeComparison({ row, sources }: { row: ParliamentaryInitiative; sources: Sources }) {
@@ -41,7 +45,7 @@ export function InitiativeComparison({ row, sources }: { row: ParliamentaryIniti
           {proposal && <div><dt>Si se aplicara la propuesta</dt><dd>{comparisonNumber(proposal)}</dd></div>}
           {resulting && <div><dt>Con el resultado documentado</dt><dd>{comparisonNumber(resulting)}</dd></div>}
         </dl>
-        <EvidenceLinks sources={sources} ids={comparison.evidenceIds} />
+        <RecordSources sources={sources} ids={comparison.evidenceIds} />
       </section>];
     })}
   </section>;
@@ -75,7 +79,9 @@ function BreakdownTable({ rows, label, sources }: {
   rows: IndependentVote['groups'] | IndependentVote['parties']; label: string; sources: Sources;
 }) {
   if (!rows.length) return <p>Desglose pendiente de acreditar.</p>;
-  return <div className="table-scroll" tabIndex={0} role="region" aria-label={label}>
+  return <>
+    <p className="record-scroll-hint">Desplaza la tabla para consultar todas las columnas.</p>
+    <div className="table-scroll" tabIndex={0} role="region" aria-label={label}>
     <table className="data-table record-breakdown">
       <caption>{label}</caption>
       <thead><tr><th scope="col">Representación</th>{tallyColumns.map(([key, title]) =>
@@ -87,7 +93,8 @@ function BreakdownTable({ rows, label, sources }: {
           [...new Set([...entry.evidenceIds, ...entry.affiliationEvidenceIds])] : entry.evidenceIds} /></td>
       </tr>)}</tbody>
     </table>
-  </div>;
+    </div>
+  </>;
 }
 
 function VoteTotals({ tallies }: { tallies: Tallies }) {
@@ -128,7 +135,14 @@ export function IndependentVoteRecord({ vote, sources, standalone = false }: { v
     </details>
     <details className="record-disclosure">
       <summary>Voto individual</summary>
-      <p>{vote.individualAvailability === 'pending-review' ? 'La reutilización de datos nominales está pendiente de revisión.' : 'Consulta la fuente oficial para comprobar la disponibilidad de datos nominales.'}</p>
+      {vote.individual?.length ? <ul className="evidence-list">{vote.individual.map((entry) => <li key={entry.representativeId}>
+        <strong>{entry.name}</strong>
+        <span>{tallyColumns.find(([key]) => key === entry.direction)?.[1]}</span>
+        {entry.groupId && <span>{groupLabel(entry.groupId)}</span>}
+        {entry.partyId && <span>{entry.partyId}</span>}
+        <RecordSources sources={sources} ids={[...new Set([...entry.evidenceIds, ...entry.affiliationEvidenceIds])]} />
+      </li>)}</ul> : <p>{vote.individualAvailability === 'pending-review' ?
+        'La reutilización de datos nominales está pendiente de revisión.' : 'Consulta la fuente oficial para comprobar la disponibilidad de datos nominales.'}</p>}
       {official && <a href={official.url}>Consultar documento oficial</a>}
     </details>
   </section>;

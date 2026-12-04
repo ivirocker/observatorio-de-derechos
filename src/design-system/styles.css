@@ -94,6 +94,14 @@ body { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.55; }
 .record-vote-bar::-webkit-meter-optimum-value { background: var(--muted); }
 .record-vote-bar::-moz-meter-bar { background: var(--muted); }
 .record-breakdown { min-inline-size: 43rem; }
+.record-breakdown :is(th, td) { padding: .55rem .65rem; }
+.record-breakdown td:last-child { max-inline-size: 18rem; }
+.record-source-links a { font-size: .9rem; font-weight: 500; }
+.record-scroll-hint { display: none; font-size: .875rem; color: var(--muted); }
+@media (max-width: 700px) {
+  .record-vote-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-scroll-hint { display: block; }
+}
 .record-chronology { list-style: none; padding-inline-start: 0; }
 .record-chronology li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; padding: .75rem; border-block-end: 1px solid var(--line); }
 .record-chronology time { color: var(--muted); }

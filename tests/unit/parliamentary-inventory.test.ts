@@ -94,6 +94,21 @@ describe('F11: taxonomía y expediente parlamentario independiente', () => {
     expect(() => parseParliamentaryInventory(invented)).toThrow(/no promulgada/);
   });
 
+  it('protege los recuentos por grupo y bloquea un desglose nominal sin revisión de reutilización', () => {
+    const data = candidate();
+    const vote = data.votes[0]!;
+    vote.groups[0]!.tallies.for = 500;
+    vote.groups[0]!.tallies.cast = 500;
+    expect(() => parseParliamentaryInventory(data)).toThrow(/desglose supera/);
+
+    const draft = candidate();
+    draft.votes[0]!.individual = [{
+      representativeId: 'representante-sintetico', name: 'Representante de prueba',
+      groupId: null, partyId: null, direction: 'for', evidenceIds: ['jornada-voto'], affiliationEvidenceIds: [],
+    }];
+    expect(() => parseParliamentaryInventory(draft)).toThrow(/reutilización/);
+  });
+
   it('exige afiliación acreditada y explicación de voto de devolución', () => {
     const data = candidate();
     const vote = data.votes[0]!;
