@@ -44,5 +44,7 @@
 
 ## 2026-12-04
 
+- Se registra la clave pública de custodia, se habilita Workers AI y se verifica la primera [ejecución editorial cifrada](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47232420749) en GitHub Actions.
+
 - Se ajusta el tamaño mínimo del titular de portada para evitar el desbordamiento en móviles de 320 píxeles. La prueba de actualización de la PWA espera a la recarga antes de comprobar la caché.
 - Se documenta el acceso opcional de Codex a Cloudflare. Se corrige la lectura de la paginación de suscripciones, se verifican los secretos y una inferencia real y se registra el [ensayo pendiente de Workers AI en GitHub](docs/KNOWN_ISSUES.md).
