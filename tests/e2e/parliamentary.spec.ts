@@ -32,6 +32,17 @@ test('conserva una URL propia para una votación vinculada al catálogo anterior
   await expect(page.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución', exact: true })).toBeVisible();
 });
 
+test('encuentra una moción por expediente y distingue su aprobación de la entrada en vigor', async ({ page }) => {
+  await page.goto('./#/parlamento?q=173%2F000073&year=2025');
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await page.getByRole('link', { name: 'Votación final' }).click();
+  await expect(page.getByRole('heading', { name: 'Votación final', exact: true })).toBeVisible();
+  await expect(page.getByText('315', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Financiación de la atención sanitaria a migrantes que llegan a Canarias' }).click();
+  await expect(page.getByText('Iniciativa no vinculante', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Sin efecto jurídico directo', { exact: true }).first()).toBeVisible();
+});
+
 test('exporta el resultado filtrado con la versión, las fuentes y el enlace directo', async ({ page }) => {
   await page.goto('./#/cambios?q=jornada&outcome=rejected');
   await expect(page.getByRole('link', { name: title })).toBeVisible();
@@ -43,7 +54,7 @@ test('exporta el resultado filtrado con la versión, las fuentes y el enlace dir
     const body = await readFile(await file.path(), 'utf8');
     expect(body).toContain('congreso-xv-121-000058');
     expect(body).toContain('congreso.es');
-    expect(body).toContain('2026-12-04.1');
+    expect(body).toContain('2026-12-04.2');
     if (format === 'JSON') expect(JSON.parse(body).results).toHaveLength(1);
   }
 });

@@ -23,3 +23,5 @@ Abre la dirección que aparece como publicada en el [informe de entrega](../INFO
 ## Ampliación F11
 
 En el explorador, abre Propuestas rechazadas o combina el tema, la cámara, el expediente y el sentido del voto. La ficha de jornada permite comparar tres estados, abrir la votación, consultar la evidencia, seguir el tema y guardar la vista imprimible. CSV y JSON descargan el conjunto filtrado con la versión y los enlaces.
+
+En **Actividad parlamentaria**, busca por el asunto exacto sometido a votación o por un número de expediente, como `173/000073`. Combina la búsqueda con el año o la cámara. La ficha del voto enlaza su recuento y la iniciativa relacionada. En una moción, el texto aprobado se encuentra en el Boletín Oficial de las Cortes Generales.
