@@ -20,7 +20,7 @@ on:
   schedule:
     - cron: '23 7 * * 1'
       timezone: Europe/Madrid
-    - cron: '41 5 * * 2,4,6'
+    - cron: '41 5 * * *'
       timezone: Europe/Madrid
   workflow_dispatch:
     inputs:
@@ -104,11 +104,12 @@ jobs:
             echo 'ai_candidate=true' >> "$GITHUB_OUTPUT"
             echo "utc_day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
           fi
-      - name: Reanudar inventario parlamentario
-        if: github.event.schedule == '41 5 * * 2,4,6' || inputs.operation == 'backfill'
+      - name: Actualizar el registro diario y reanudar el histórico
+        if: github.event.schedule == '41 5 * * *' || inputs.operation == 'backfill' || inputs.operation == 'update'
         run: |
-          npm run history:parliament -- 12
-          npm run history:boe-review -- 8
+          npm run history:parliament -- 20
+          npm run history:boe-review -- 12
+          node -e 'const p = require("./public/data/congress/index.json"); console.log("Registro oficial: " + p.years.reduce((total, year) => total + year.count, 0) + " votaciones · Consulta del " + p.checkedOn);' >> "$GITHUB_STEP_SUMMARY"
       - name: Comprobar la clave de archivo editorial
         id: ai-archive-key
         continue-on-error: true
@@ -250,7 +251,7 @@ jobs:
           base=$(git rev-parse HEAD)
           echo "base=$base" >> "$GITHUB_OUTPUT"
           if [[ "$OPERATION" != rollback && "$OPERATION" != preview ]]; then
-            git add -- public/data/weekly public/data/parliamentary-coverage.json public/data/boe-review-coverage.json data/history/parliamentary/acquisition.json data/history/boe-review.json
+            git add -- public/data/weekly public/data/congress public/data/parliamentary-coverage.json public/data/boe-review-coverage.json data/history/parliamentary/acquisition.json data/history/boe-review.json
             if ! git diff --cached --quiet; then
               git diff --cached --check
               git -c user.name='Observatorio de Derechos' -c user.email=observatorio@project.invalid commit -m 'Actualiza el registro de fuentes oficiales'
@@ -304,7 +305,7 @@ jobs:
           [[ "$(git rev-parse FETCH_HEAD)" == "$REVISION" ]]
           [[ "$(git log -1 --format=%P "$REVISION")" == "$BASE" ]]
           git diff-tree --no-commit-id --name-status --no-renames -r "$BASE" "$REVISION" | awk '
-            !/^[AM]\t(public\/data\/weekly\/[0-9a-z.\/-]+\.json|public\/data\/parliamentary-coverage\.json|public\/data\/boe-review-coverage\.json|data\/history\/parliamentary\/acquisition\.json|data\/history\/boe-review\.json)$/ { exit 1 }
+            !/^[AM]\t(public\/data\/weekly\/[0-9a-z.\/-]+\.json|public\/data\/congress\/(index|20[0-9][0-9])\.json|public\/data\/parliamentary-coverage\.json|public\/data\/boe-review-coverage\.json|data\/history\/parliamentary\/acquisition\.json|data\/history\/boe-review\.json)$/ { exit 1 }
             END { if (NR == 0) exit 1 }'
       - name: Guardar solo el commit semanal validado
         env:
@@ -356,6 +357,7 @@ jobs:
               curl --fail --silent --show-error --max-time 15 "${public_url}brand/$resource" > /dev/null
             done
             curl --fail --silent --show-error --max-time 15 "${public_url}manifest.webmanifest" | jq -e '.display == "standalone" and .scope == "./" and .id == "/observatorio-de-derechos/" and any(.icons[]; .src == "brand/icon-maskable-512.png" and .purpose == "maskable")'
+            curl --fail --silent --show-error --max-time 15 "${public_url}data/congress/index.json?revision=$SITE_REVISION" | jq -e '.schemaVersion == 1 and (.years | length > 0)'
             curl --fail --silent --show-error --max-time 15 "${public_url}service-worker.js" > /dev/null
             parliament_index="$RUNNER_TEMP/observatorio-parliamentary-index.json"
             parliament_cut="$RUNNER_TEMP/observatorio-parliamentary-cut.json"

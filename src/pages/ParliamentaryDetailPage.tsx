@@ -1,17 +1,16 @@
 import { useId } from 'react';
-import type { Catalog, Evidence, Vote } from '../../shared/model/catalog.ts';
+import type { Catalog } from '../../shared/model/catalog.ts';
+import { congressSourceKey } from '../../shared/data/congress-register.ts';
 import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
-import { VoteBreakdown, VoteTally } from '../components/VoteBreakdown';
+import { CongressGroups, CongressTally, VoteOutcome } from '../components/CongressResult';
 import type { CongressVote } from '../data/congress-votes';
-import { voteOutcomes } from '../data/views';
 import type { ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
-import { IndependentVoteRecord, InitiativeComparison, RecordSources, RecordStatement } from '../components/ParliamentaryRecord';
+import { InitiativeComparison, RecordSources, RecordStatement } from '../components/ParliamentaryRecord';
 import { RightDates, RightSources } from '../components/RightDetailParts';
 import { impactTone } from '../components/ImpactAssessment';
 import { categoryLabel, collectiveLabel, effectLabel, initiativeStatus, legalLabel, proposalLabel, typeLabel,
   verificationLabel } from '../data/parliamentary';
 import { formatDate } from '../design-system/format';
-import { paths } from '../navigation/routes';
 import { LinkedLaw } from './DetailPage';
 
 const milestones = {
@@ -122,44 +121,59 @@ function LinkedInitiative({ row, inventory }: { row: ParliamentaryInitiative; in
   </details>;
 }
 
-function LegacyVoteRecord({ vote, sources }: { vote: Vote; sources: readonly Evidence[] }) {
-  const act = sources.find(({ id }) => id === vote.reference);
-  return <section className="document-section">
-    <h2>Resultado de la votación</h2>
-    <p><strong>{voteOutcomes[vote.outcome ?? 'unknown']}</strong></p>
-    <VoteTally tallies={{ cast: vote.total, for: vote.for, against: vote.against, abstentions: vote.abstentions }} />
-    <VoteBreakdown vote={vote} evidence={sources} />
-    {act && <p><a href={act.url}>Consultar el acta oficial</a></p>}
-  </section>;
-}
-
-export function VoteDetailPage({ vote, catalog, inventory }: {
-  vote: CongressVote; catalog?: Catalog; inventory?: ParliamentaryInventory;
+export function VoteDetailPage({ vote, catalog, inventory, back }: {
+  vote: CongressVote; catalog?: Catalog; inventory?: ParliamentaryInventory; back: string;
 }) {
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
-  const legacy = 'legacy' in vote.record ? vote.record.legacy : undefined;
+  const registration = 'register' in vote.record ? vote.record.register : undefined;
   const initiatives = inventory?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)) ?? [];
-  const session = record?.session ?? legacy?.sessionKey;
+  const explanation = initiatives[0]?.summary?.text ?? vote.changes[0]?.summary;
+  const meanings = [record?.forMeaning, record?.againstMeaning];
   return <article className="shell page content-section parliamentary-detail vote-detail">
-    <a className="breadcrumb" href={paths.parliament}>Volver a las votaciones</a>
-    <header className="detail-header parliamentary-hero">
-      <p className="category">Congreso de los Diputados{vote.legislature && <> · {vote.legislature} legislatura</>}</p>
+    <a className="breadcrumb" href={back}>← Volver a las votaciones</a>
+    <header className="vote-hero">
+      <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
       <h1>{vote.title}</h1>
-      <p>{vote.stage} · <time dateTime={vote.date}>{formatDate(vote.date)}</time></p>
-      {(session || record?.dossier) && <p>
-        {session && (session.startsWith('pleno-') ? 'Sesión plenaria' : 'Sesión ' + session)}
-        {record?.number && <> · Votación {record.number}</>}
-        {record?.dossier && <>{session && ' · '}Expediente {record.dossier}</>}
-      </p>}
-      {vote.subject && vote.subject !== vote.title && <p>{vote.subject}</p>}
+      <div className="vote-hero-meta"><VoteOutcome vote={vote} />
+        {vote.dossier && <span>Expediente {vote.dossier}</span>}
+      </div>
     </header>
-    {record && inventory && <IndependentVoteRecord vote={record} sources={inventory.evidence} />}
-    {legacy && catalog && <LegacyVoteRecord vote={legacy} sources={catalog.release.evidence} />}
-    {record && <Verification review={record.verification} />}
-    {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section">
+    <section className="vote-explainer" aria-labelledby="vote-explanation-heading">
+      <h2 id="vote-explanation-heading">Qué se votó</h2>
+      {registration ? <>
+        {vote.subject && <p>{vote.subject}</p>}
+        <p className="vote-source-note">Descripción del Congreso. La explicación de la medida está pendiente.</p>
+      </> : <p>{explanation ?? (vote.subject || vote.title)}</p>}
+      {!registration && !record && vote.subject && vote.subject !== vote.title && <p className="vote-source-note">{vote.subject}</p>}
+      {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
+        {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
+          <dt>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning.text}</dd>
+        </div>)}
+      </dl>}
+    </section>
+    <section className="vote-result" aria-labelledby="vote-result-heading">
+      <h2 id="vote-result-heading">Resultado de la votación</h2>
+      {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
+        ? <p>Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} />}
+      {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
+    </section>
+    <CongressGroups groups={vote.groups} />
+    {vote.officialUrl && <p className="vote-source"><a href={vote.officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a></p>}
+    {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section vote-legislation">
       <h2>Contexto legislativo</h2>
       {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}
       {catalog && vote.changes.map((change) => <LinkedLaw key={change.id} change={change} catalog={catalog} />)}
     </section>}
+    {record && <details className="right-disclosure vote-technical">
+      <summary>Datos de la sesión y verificación</summary>
+      <p>{vote.legislature} legislatura · {record.session}{record.number && ` · Votación ${record.number}`}</p>
+      <Verification review={record.verification} />
+    </details>}
+    {registration && <details className="right-disclosure vote-technical">
+      <summary>Datos de la sesión y fuente</summary>
+      <p>{vote.legislature} legislatura · Sesión {congressSourceKey(registration.url)?.session} · Votación {congressSourceKey(registration.url)?.number}</p>
+      {registration.heading && registration.heading !== vote.title && <p>{registration.heading}</p>}
+      <p>Fuente consultada el <time dateTime={registration.retrievedOn}>{formatDate(registration.retrievedOn)}</time>.</p>
+    </details>}
   </article>;
 }

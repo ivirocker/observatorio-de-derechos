@@ -2,6 +2,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { count, date, object, text } from '../../shared/validation/fields.ts';
 import { createSourceClient, publicSourceUrl, referenceFor, SourceError, type SourceClient } from './http.ts';
 import { optionalText, readJson, records } from './records.ts';
+import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 
 const congressHosts = ['www.congreso.es', 'congreso.es'];
 const voteOptions = { accept: 'application/json', maxBytes: 2_000_000 };
@@ -104,6 +105,28 @@ function totals(fields: { present?: unknown; cast: unknown; yes: unknown; agains
   return result;
 }
 
+function groupTotals(input: unknown, official: ReturnType<typeof totals> | null): CongressRegisterVote['groups'] {
+  const rows = Array.isArray(input) ? input : input && typeof input === 'object' && 'votacion' in input ? input.votacion : null;
+  if (!Array.isArray(rows) || rows.length === 0 || !official) return [];
+  const groups = new Map<string, { for: number; against: number; abstentions: number }>();
+  const counted = { for: 0, against: 0, abstentions: 0 };
+  for (const raw of rows) {
+    if (!raw || typeof raw !== 'object') return [];
+    const label = typeof raw.grupo === 'string' ? raw.grupo.trim().replace(/\s+/g, ' ') : null;
+    const direction = typeof raw.voto === 'string' ? raw.voto.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '') : '';
+    const key = direction === 'si' ? 'for' : direction === 'no' ? 'against' : direction === 'abstencion' ? 'abstentions' : undefined;
+    if (['no vota', 'no votan', 'no-vota', 'no emitido', 'ausente'].includes(direction)) continue;
+    if (!key || label === null) return [];
+    const group = label || 'Grupo sin identificar';
+    const row = groups.get(group) ?? { for: 0, against: 0, abstentions: 0 };
+    row[key] += 1;
+    counted[key] += 1;
+    groups.set(group, row);
+  }
+  if (counted.for !== official.yes || counted.against !== official.against || counted.abstentions !== official.abstentions) return [];
+  return [...groups].map(([label, tallies]) => ({ label, tallies }));
+}
+
 function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
   const row = object(input, 'respuesta de votación');
   const data = Object.hasOwn(row, 'data') ? object(row.data, 'datos de votación') : row;
@@ -121,6 +144,10 @@ function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
   const assent = optionalText(official.asentimiento);
   const hasNumbers = [official.presentes, official.afavor, official.enContra, official.abstenciones, official.noVotan]
     .some((value) => value !== undefined && value !== null && value !== '');
+  const byAssent = assent?.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '') === 'si';
+  const tallies = !hasNumbers && byAssent ? null : totals({
+    present: official.presentes, cast: null, yes: official.afavor, against: official.enContra, abstentions: official.abstenciones, notVoting: official.noVotan,
+  });
   return {
     id: 'congreso-' + expected.legislature + '-s' + session + '-v' + number,
     kind: 'vote' as const,
@@ -133,9 +160,9 @@ function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
     heading,
     subgroup: [optionalText(information.tituloSubGrupo), optionalText(information.textoSubGrupo)].filter((value) => value !== null),
     assent,
-    totals: !hasNumbers && assent === 'Sí' ? null : totals({
-      present: official.presentes, cast: null, yes: official.afavor, against: official.enContra, abstentions: official.abstenciones, notVoting: official.noVotan,
-    }),
+    byAssent,
+    totals: tallies,
+    groups: groupTotals(data.votaciones, tallies),
   };
 }
 

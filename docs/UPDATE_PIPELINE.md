@@ -1,8 +1,8 @@
-# Especificación de actualización semanal
+# Actualización diaria de fuentes
 
 ## Entradas y ejecución
 
-El [workflow](../.github/workflows/deploy-pages.yml) define una actualización semanal y un disparo manual en la rama `main`. El horario es lunes a las 07:23 en Europe/Madrid. GitHub programa sobre la rama predeterminada y puede retrasar o desactivar el evento programado si un repositorio público pasa 60 días sin actividad. [Eventos programados de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) La operación habitual se ejecuta en runners estándar de GitHub. El control operativo se basa en el último intervalo publicado y en el último intento que registra Actions.
+El [workflow](../.github/workflows/deploy-pages.yml) comprueba las fuentes todos los días a las 05:41 en Europe/Madrid. El lunes a las 07:23 también ejecuta el circuito semanal de comparaciones y preparación editorial. GitHub ejecuta los horarios desde la rama predeterminada y puede retrasar o desactivar el evento programado si un repositorio público pasa 60 días sin actividad. El resumen de Actions y la portada muestran el último intento registrado. [Eventos programados de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 | Paso | Operación y evidencia |
 | --- | --- |
@@ -10,7 +10,7 @@ El [workflow](../.github/workflows/deploy-pages.yml) define una actualización s
 | 2 · Detectar | Normalizar identificadores, contrastar huellas y versiones, separar cambios de formato y de contenido y deduplicar antes del análisis. Enlazar la versión anterior y la modificadora por artículo o iniciativa. La recuperación histórica y la lectura semanal comparten este procesamiento. |
 | 3 · Extraer y analizar | Seleccionar un máximo de seis originales y ocho comparaciones por intervalo. El lote semanal de IA tiene hasta cuatro tareas. Las demás conservan su lugar según antigüedad y estado de revisión. La selección deduplica por norma, bloque y huellas de ambas redacciones. Verifica las dos huellas antes de enviar el material a Workers AI. La autenticación y la inferencia se ejecutan en el paso de IA, cuando el plan gratuito y la reserva se han comprobado. |
 | 4 · Validar | Ejecutar las puertas de abajo. Separar candidatos ambiguos y registrar qué evidencia o revisión falta. Generar los JSON y el historial mediante lógica determinista. |
-| 5 · Publicar | Compilar y probar con permiso de lectura. Si hay cambios, transferir únicamente el commit de los JSON semanales a un trabajo con permiso de escritura. Comprobar el padre, el SHA y los archivos permitidos. Hacer push de avance rápido. Desplegar el artefacto probado en el mismo workflow y cotejar el SHA publicado por HTTPS. |
+| 5 · Publicar | Compilar y probar con permiso de lectura. Si hay cambios, transferir el commit de los JSON autorizados a un trabajo con permiso de escritura. Comprobar el padre, el SHA y los archivos permitidos. Hacer push de avance rápido. Desplegar el artefacto probado en el mismo workflow y cotejar el SHA publicado por HTTPS. |
 
 ## Actualización manual
 
@@ -19,7 +19,8 @@ En un repositorio activo y autorizado, abre **Actions → Actualizar y publicar 
 | Operación | Resultado esperado |
 | --- | --- |
 | `preview` | Consulta fuentes, valida, compila y ejecuta la batería. Usa permisos de lectura y omite IA autenticada, guardado y despliegue. En privado puede consumir la asignación de la cuenta. |
-| `update` | Procesa el siguiente intervalo y un posible reintento, pasa las pruebas, guarda un commit si hay cambios y publica la revisión. Puede preparar borradores de IA cuando se activa el proveedor autorizado. |
+| `update` | Ejecuta el lote diario y procesa el siguiente intervalo semanal y un posible reintento. Puede preparar borradores de IA cuando se activa el proveedor autorizado. |
+| `backfill` | Ejecuta el lote diario, valida el registro y publica el avance histórico. |
 | `deploy` | Compila, prueba y publica el `main` actual sin adquirir un intervalo nuevo. |
 | `rollback` | Compila una revisión anterior comprobada. Usa `revision` con el SHA completo y sigue la [guía de recuperación](RECOVERY.md). |
 | `editorial` | Prepara un borrador cifrado de una sola ficha publicada indicada en `change_id`. Reutiliza el bloqueo y la cuota de IA. [Ensayo manual](WORKERS_AI.md#ensayar-una-ficha-publicada-en-github) |
@@ -75,8 +76,10 @@ El esquema v2 incorpora dos modos de validación. Usa el modo editorial para can
 
 La [reconstrucción histórica](HISTORICAL_BACKFILL.md) usa un flujo manual de adquisición y preparación de cortes compatible con las mismas puertas de publicación. Los puntos de control permiten reanudar un periodo sin repetir las consultas completadas.
 
-## Ampliación F11
+## Lote diario e histórico
 
-En la rama F11, el flujo añade la operación manual backfill y una ventana de martes, jueves y sábado a las 05:41 de Madrid. Cada lote consulta hasta 12 recursos parlamentarios y 8 del BOE. El lunes a las 07:23 conserva el circuito semanal. Backfill usa el bloqueo de publicación compartido y el mismo traspaso por bundle con una lista cerrada de rutas derivadas.
+Cada lote consulta hasta 20 recursos parlamentarios y 12 del BOE. Refresca el catálogo del Congreso, alterna sesiones recientes e históricas y vuelve a tomar trabajos pendientes de distintos años desde 2020. Conserva los puntos de control entre ejecuciones y continúa en el siguiente lote cuando una solicitud falla. La fuente puede publicar sesiones, corregir archivos o pasar jornadas sin actividad.
 
-El presupuesto del BOE incluye la continuación de los sumarios desde el fin del archivo y el cribado de referencias. El workflow persiste el punto de control y los indicadores de cobertura junto al código. La promoción de una ficha parlamentaria al corte público se hace con evidencia editorial versionada según el contrato de datos.
+El registro en `public/data/congress/` publica los textos oficiales, fechas, expedientes identificados y resultados que se pueden verificar automáticamente. La agregación por grupo exige que los tres totales coincidan con el fichero oficial. Los votos sin grupo identificado conservan esa condición. Los nombres de diputados se descartan durante el procesamiento. Cada año se valida con la huella registrada en el índice. La aplicación conserva una copia local válida durante siete días.
+
+El presupuesto del BOE incluye la continuación de sumarios y el cribado de referencias. El cotejo jurídico y las explicaciones de nuevas medidas siguen el circuito editorial. Las fichas automáticas permiten consultar los datos y la fuente del Congreso mientras esa explicación está pendiente. Para comprobar un lote en producción, ejecuta `backfill` y coteja el resumen, el índice público y la revisión servida por Pages. El primer evento programado acredita la operación diaria.

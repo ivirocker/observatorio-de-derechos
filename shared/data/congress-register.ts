@@ -1,0 +1,88 @@
+import { SCOPE_START } from '../model/dataset.ts';
+import { count, date, text } from '../validation/fields.ts';
+import { arrayOf, distinct, invalid, nullable, objectOf, oneOf, type Infer } from '../validation/schema.ts';
+
+export const congressRegisterPath = 'congress/index.json';
+export const congressYearPath = (year: string) => 'congress/' + year + '.json';
+export const congressYearMaxBytes = 6_000_000;
+
+const hash = (value: unknown, path: string) => {
+  const parsed = text(value, path);
+  return /^[a-f0-9]{64}$/.test(parsed) ? parsed : invalid(path, 'huella inválida.');
+};
+const yearValue = (value: unknown, path: string) => {
+  const parsed = text(value, path);
+  return /^20\d\d$/.test(parsed) && parsed >= SCOPE_START.slice(0, 4) ? parsed : invalid(path, 'año fuera del ámbito.');
+};
+const directionCounts = objectOf({ for: nullable(count), against: nullable(count), abstentions: nullable(count) });
+const rowSchema = objectOf({
+  url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
+  dossier: nullable(text), byAssent: oneOf('yes', 'no'), retrievedOn: date, tallies: directionCounts,
+  groups: arrayOf(objectOf({ label: text, tallies: directionCounts })),
+});
+const indexSchema = objectOf({
+  schemaVersion: oneOf(1), checkedOn: date, years: arrayOf(objectOf({ year: yearValue, sha256: hash, count })),
+});
+export type CongressRegisterVote = Infer<typeof rowSchema>;
+export type CongressRegisterIndex = Infer<typeof indexSchema>;
+
+export function congressSourceKey(address: string) {
+  try {
+    const url = new URL(address);
+    if (url.protocol !== 'https:' || !['www.congreso.es', 'congreso.es'].includes(url.host) || url.username || url.password) return undefined;
+    const match = /^\/webpublica\/opendata\/votaciones\/Leg(\d+)\/Sesion(\d+)\/(\d{4})(\d{2})(\d{2})\/Votacion(\d+)\/VOT_\d+\.(?:json|pdf|xml)$/i.exec(url.pathname);
+    if (!match) return undefined;
+    const [, legislature, session, year, month, day, number] = match;
+    return { legislature: Number(legislature), session: Number(session), number: Number(number), date: [year, month, day].join('-'),
+      id: 'congreso-' + Number(legislature) + '-' + [year, month, day].join('') + '-s' + Number(session) + '-v' + Number(number) };
+  } catch { return undefined; }
+}
+
+export function parseCongressRegisterIndex(value: unknown) {
+  const index = indexSchema(value, 'índice de votaciones');
+  distinct(index.years, ({ year }) => year, 'años de votaciones');
+  if (index.checkedOn < SCOPE_START || index.years.some(({ year, count }) => year > index.checkedOn.slice(0, 4) || count === 0)) {
+    invalid('índice de votaciones', 'cobertura incoherente.');
+  }
+  return index;
+}
+
+export function parseCongressYear(value: unknown, year: string) {
+  const rows = arrayOf(rowSchema)(value, 'votaciones del Congreso de ' + year);
+  distinct(rows, ({ url }) => congressSourceKey(url)?.id ?? url, 'votaciones del Congreso');
+  for (const row of rows) {
+    const source = congressSourceKey(row.url);
+    if (!source || !row.url.endsWith('.json') || /[?#]/.test(row.url) || row.date !== source.date || !row.date.startsWith(year + '-') ||
+        row.date < SCOPE_START || row.retrievedOn < row.date || (row.dossier && !/^\d{3}\/\d{6}$/.test(row.dossier))) {
+      invalid('votación del Congreso', 'la identidad de la fuente no coincide.');
+    }
+    distinct(row.groups, ({ label }) => label, 'grupos parlamentarios');
+    for (const key of ['for', 'against', 'abstentions'] as const) {
+      const total = row.tallies[key];
+      if ((total !== null && total > 350) || (row.groups.length && (total === null ||
+          row.groups.some(({ tallies }) => tallies[key] === null) ||
+          row.groups.reduce((sum, { tallies }) => sum + (tallies[key] ?? 0), 0) !== total))) {
+        invalid('votación del Congreso', 'el recuento por grupo no concuerda con el global.');
+      }
+    }
+  }
+  return rows;
+}
+
+export async function readCongressRegister(read: (path: string) => Promise<string>) {
+  const index = parseCongressRegisterIndex(JSON.parse(await read(congressRegisterPath)));
+  const years = await Promise.all(index.years.map(async ({ year, sha256, count }) => {
+    const content = await read(congressYearPath(year));
+    const encoder = new TextEncoder();
+    if (encoder.encode(content).length > congressYearMaxBytes) invalid(year, 'archivo anual demasiado grande.');
+    const payload: unknown = JSON.parse(content);
+    const bytes = encoder.encode(JSON.stringify(payload));
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    const digestHex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    if (digestHex !== sha256) invalid(year, 'la huella no coincide.');
+    const rows = parseCongressYear(payload, year);
+    if (rows.length !== count || rows.some(({ retrievedOn }) => retrievedOn > index.checkedOn)) invalid(year, 'cobertura incoherente.');
+    return rows;
+  }));
+  return { index, votes: years.flat() };
+}

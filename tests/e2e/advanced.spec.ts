@@ -2,16 +2,16 @@ import { expect, test } from './fixtures';
 
 test('combina el año, el grupo y el sentido de voto y muestra la fuente del recuento', async ({ page }) => {
   await page.goto('./#/parlamento?year=2020');
+  await page.getByText('Más filtros', { exact: true }).click();
   await page.getByLabel('Grupo parlamentario').selectOption({ label: 'Grupo Parlamentario Vasco (EAJ-PNV)' });
   await page.getByLabel('Sentido del voto').selectOption('for');
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('status')).toHaveText(/[1-9][0-9.]* votaci/);
   await page.reload();
   await expect(page.getByLabel('Sentido del voto')).toHaveValue('for');
   await page.getByRole('link', { name: /esterilización no consentida/i }).click();
-  const group = page.locator('.record-disclosure');
-  await group.getByText('Votos por grupo parlamentario', { exact: true }).click();
+  const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });
   await expect(group.getByText('Grupo Parlamentario Vasco (EAJ-PNV)', { exact: true })).toBeVisible();
-  await expect(group.getByRole('link').first()).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
+  await expect(group.getByRole('link', { name: /Fuente del recuento/ }).first()).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
 });
 
 test('las secciones retiradas quedan fuera de la navegación y sus rutas antiguas', async ({ page }) => {

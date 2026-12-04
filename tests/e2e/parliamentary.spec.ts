@@ -9,11 +9,11 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await page.goto('./#/parlamento?q=121%2F000058&group=congreso-xv-popular&direction=for');
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
   await page.getByRole('link', { name: title }).click();
-  await expect(page).toHaveURL(/parlamento\/votaciones\/congreso-xv-130-10$/);
+  await expect(page).toHaveURL(/parlamento\/votaciones\/congreso-xv-130-10\?volver=/);
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   await expect(page.getByText('Qué significaba votar a favor')).toBeVisible();
   await expect(page.getByText('178', { exact: true })).toBeVisible();
-  await page.getByText('Votos por grupo parlamentario', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
   await expect(page.getByRole('row', { name: /^Mixto/ })).toContainText('8');
   await expect(page.getByRole('link', { name: 'Consultar el acta oficial' })).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
   await page.locator('.vote-context > summary').click();
@@ -21,6 +21,8 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByRole('region', { name: 'Impacto por colectivo' }).getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
   await page.getByText('Ver diferencias cuantificadas', { exact: true }).click();
   await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
+  await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
+  await expect(page.getByLabel('Grupo parlamentario')).toHaveValue('congreso-xv-popular');
 });
 
 test('encuentra una moción por expediente y distingue su aprobación de la entrada en vigor', async ({ page }) => {
@@ -78,6 +80,23 @@ test('abre la votación sin red tras descargar el corte parlamentario', async ({
   await expect(page.getByText('Copia parlamentaria sin conexión', { exact: false })).toBeVisible();
 });
 
+test('consulta una votación incorporada desde el registro oficial y la conserva sin red', async ({ page, context }) => {
+  const route = './#/parlamento/votaciones/congreso-15-20260930-s202-v1';
+  await page.goto(route);
+  const title = page.getByRole('heading', { level: 1, name: /Pacto Europeo sobre Migración y Asilo/ });
+  await expect(title).toBeVisible();
+  const groups = page.getByRole('table', { name: 'Recuento por grupo parlamentario' });
+  await expect(groups.getByRole('row', { name: /^Popular/ })).toContainText('136');
+  await expect(groups.getByRole('row', { name: /^VOX/ })).toContainText('32');
+  await expect(page.getByText('Resultado formal pendiente', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Consultar el registro oficial' })).toHaveAttribute('href', /VOT_20260930153547\.json$/);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(title).toBeVisible();
+  await expect(groups).toBeVisible();
+});
+
 for (const width of [320, 360, 390, 800, 1440]) {
   test('ficha y desglose accesibles sin desbordamiento a ' + width + ' px', async ({ page }, info) => {
     await page.setViewportSize({ width, height: width < 800 ? 860 : 1000 });
@@ -85,9 +104,7 @@ for (const width of [320, 360, 390, 800, 1440]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    const groups = page.getByText('Votos por grupo parlamentario', { exact: true });
-    await groups.focus();
-    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
     await expect(page.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
     await page.locator('.vote-context > summary').click();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

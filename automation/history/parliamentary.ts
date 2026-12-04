@@ -6,6 +6,8 @@ import { createSourceClient, publicSourceUrl, sourceText, SourceError, type Sour
 import { congressVoteLinks } from '../weekly/parliament.ts';
 import { date } from '../../shared/validation/fields.ts';
 import { SCOPE_START } from '../../shared/model/dataset.ts';
+import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
+import { collectCongressRecord, publishCongressRegister } from './congress-register.ts';
 
 const congressPage = 'https://www.congreso.es/es/opendata/votaciones';
 const statePath = 'data/history/parliamentary/acquisition.json';
@@ -13,8 +15,10 @@ const roman = ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
 const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives'] as const;
 type Kind = typeof kinds[number];
+const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
+  'congress-vote', 'congress-session', 'congress-vote', 'senate-dossier', 'congress-vote', 'congress-initiatives'];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string };
-type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[] };
+type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
 
 function congressCatalogue(legislature?: string, day?: string) {
@@ -78,21 +82,36 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   }
   for (const job of Object.values(state.jobs)) checkJob(job);
 
-  const attempted = new Set<string>();
+  const activeLegislature = roman.filter((label) => Object.values(state.jobs)
+    .some((job) => job.kind === 'congress-catalog' && job.legislature === label)).at(-1);
+  const refreshDaily = (job: Job) => job.kind === 'congress-catalog' && (!job.legislature || job.legislature === activeLegislature);
+  const historicalYears = [...new Set(Object.values(state.jobs).flatMap(({ day }) => day ? [day.slice(0, 4)] : []))].sort();
+  const dayIndex = Math.floor(Date.parse(today) / 86_400_000);
   for (let index = 0; index < limit; index += 1) {
     const next = Object.values(state.jobs).filter((job) => {
-      if (attempted.has(identity(job))) return false;
+      if (job.attemptedOn === today) return false;
       if (!job.hash || job.error || !job.attemptedOn) return true;
+      if (job.kind === 'congress-vote' && !job.vote) return true;
       if (!job.kind.endsWith('catalog')) return false;
-      return !job.attemptedOn || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
+      return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
     }).sort((a, b) => {
-      const preferred: Kind = index % 3 === 0 ? 'congress-session' : index % 3 === 1 ? 'congress-vote' : 'senate-dossier';
-      const priority = (job: Job) => (job.kind.endsWith('catalog') && index < 3) ||
-        (job.kind === 'congress-initiatives' && index % 4 === 3) ? 0 : job.kind === preferred ? 1 : 2;
-      return priority(a) - priority(b) || a.attempts - b.attempts || (b.day ?? '').localeCompare(a.day ?? '');
+      const preferred = slots[index % slots.length];
+      const recent = index === 2 || index === 3 || index === 4;
+      const historicalYear = historicalYears[(dayIndex + index) % historicalYears.length];
+      const priority = (job: Checkpoint) => {
+        if (job.kind === preferred) {
+          if (index === 0 && !job.legislature) return 0;
+          if (index === 1 && job.legislature === activeLegislature) return 0;
+          if (index === 18 && job.error) return 0;
+          if (!recent && historicalYear && job.day?.startsWith(historicalYear)) return 0;
+          return 1;
+        }
+        return job.kind.endsWith('catalog') ? 2 : 3;
+      };
+      return priority(a) - priority(b) || a.attempts - b.attempts ||
+        (recent ? (b.day ?? '').localeCompare(a.day ?? '') : (a.day ?? '').localeCompare(b.day ?? ''));
     })[0];
     if (!next) break;
-    attempted.add(identity(next));
     next.attempts += 1;
     next.attemptedOn = today;
     try {
@@ -119,10 +138,8 @@ export async function acquireParliament(client: SourceClient, state: State, toda
             ({ id, legislature, dossier, type, filedOn, state, outcome }));
         next.hash = source.sha256;
       } else if (next.kind === 'congress-vote') {
-        const { data, source } = await congress.vote(next.url);
-        const { id, date, session, number, legislature, totals, assent } = data;
-        next.records = [{ id, date, session, number, legislature, totals, assent }];
-        next.hash = source.sha256;
+        next.vote = await collectCongressRecord(congress, next.url, today, next.dossier);
+        next.hash = next.vote.sha256;
       } else {
         const { bytes, source } = await client.get(next.url, htmlOptions);
         const html = sourceText(bytes);
@@ -230,6 +247,8 @@ async function main() {
   const report = parliamentaryCoverage(state, today);
   await writeJson('data/history/parliamentary', 'acquisition.json', state);
   await writeJson('public/data', 'parliamentary-coverage.json', report);
+  await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier }) =>
+    vote ? [{ ...vote, dossier: dossier ?? vote.dossier }] : []), today);
   console.log(JSON.stringify(report));
 }
 

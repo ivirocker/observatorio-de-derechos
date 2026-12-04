@@ -25,7 +25,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
 });
 
 test('muestra el fallo de las dos fuentes y permite reintentar', async ({ page }) => {
-  const patterns = ['**/data/manifest.json', '**/data/parliamentary/index.json'];
+  const patterns = ['**/data/manifest.json', '**/data/parliamentary/index.json', '**/data/congress/index.json'];
   for (const pattern of patterns) await page.route(pattern, (route) => route.fulfill({ status: 503 }));
   await page.goto('./');
   await expect(page.getByRole('alert')).toBeVisible();
@@ -57,7 +57,7 @@ test('un corte editorial no se muestra como publicado', async ({ page }) => {
 test('los enlaces históricos abren las votaciones vinculadas y excluyen las votaciones del Senado', async ({ page }) => {
   await page.goto('./#/cambios/reforma-articulo-49-2024');
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
-  await expect(page.getByRole('link', { name: record })).toHaveAttribute('href', votePath.slice(2));
+  await expect(page.getByRole('link', { name: record })).toHaveAttribute('href', new RegExp(votePath.slice(2) + '\\?volver='));
   await page.goto('./#/iniciativas/congreso-xiv-130-000085');
   await expect(page.getByRole('status')).toHaveText('2 votaciones documentadas');
   await page.goto('./#/cambios/revalorizacion-pensiones-ipc-2021');

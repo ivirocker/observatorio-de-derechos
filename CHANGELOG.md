@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-04 · Fichas y registro diario
+
+- La ficha abre con la explicación de la medida y muestra los totales y el voto por grupo en tres columnas de color. La portada simplifica los filtros y cada ficha conserva la búsqueda de origen. [Manual de usuario](docs/USER_GUIDE.md)
+- El lote diario publica recuentos oficiales y continúa el histórico desde 2020. La primera proyección local contiene 55 votaciones con totales por grupo cotejados con sus ficheros. [Actualización diaria](docs/UPDATE_PIPELINE.md)
+
 ## 2026-12-04 · Votaciones del Congreso
 
 - La portada reúne las votaciones del Congreso de los dos cortes. Las fichas conservan los resultados, los desgloses por grupo, las fuentes y el contexto legislativo. Se retiran de la interfaz las votaciones del Senado, «Cómo me afecta» y las demás vistas independientes. [Manual de usuario](docs/USER_GUIDE.md)

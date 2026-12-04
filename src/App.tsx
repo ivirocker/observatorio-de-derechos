@@ -3,6 +3,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { loadCatalog, type CatalogResult } from './data/catalog';
 import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
 import { congressVotes } from './data/congress-votes';
+import { useCongressRegister } from './data/congress-register';
 import { useParliamentaryCut } from './data/parliamentary';
 import { formatDate } from './design-system/format';
 import { BrandMark, BrandedLoading } from './design-system/BrandMark';
@@ -33,21 +34,26 @@ export function App() {
   const hash = useRouteHash();
   const pathname = hash.split('?')[0] ?? '';
   const route = parseRoute(pathname);
+  const params = pageParams(hash);
   const previousPath = useRef(pathname);
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const online = useConnectivity();
   const pwa = usePwa();
   const parliament = useParliamentaryCut();
+  const register = useCongressRegister();
   const legacy = catalog.status === 'ready' ? catalog.catalog : undefined;
-  const votes = useMemo(() => congressVotes(legacy?.release.changes ?? [], parliament.data), [legacy, parliament.data]);
+  const votes = useMemo(() => congressVotes(legacy?.release.changes ?? [], parliament.data, register.data?.votes,
+    legacy?.release.evidence), [legacy, parliament.data, register.data]);
   const vote = route.page === 'vote' ? votes.find(({ id }) => id === route.id) : undefined;
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
   const showList = atIndex || Boolean(related);
-  const loading = catalog.status === 'loading' || parliament.state === 'loading';
-  const available = Boolean(legacy || parliament.data);
+  const loading = catalog.status === 'loading' || parliament.state === 'loading' || (register.loading && !vote);
+  const available = Boolean(legacy || parliament.data || register.data?.votes.length);
   const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed');
+  const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
+  const parliamentCopy = parliament.state === 'ready' && parliament.copy;
   const title = showList ? 'Votaciones del Congreso' : vote?.title ?? 'Ficha no encontrada';
   const unavailable = catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
     online ? 'Las fuentes de datos no están disponibles o no superan la validación.' :
@@ -123,8 +129,13 @@ export function App() {
       <p role="alert">{unavailable}</p>
       <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
     </section>;
-    if (showList) return <ParliamentPage votes={votes} params={pageParams(hash)} related={related} />;
-    if (vote) return <VoteDetailPage vote={vote} catalog={legacy} inventory={parliament.data} />;
+    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} />;
+    if (vote) {
+      const back = params.get('volver') ?? '';
+      const target = parseRoute(back.split('?')[0] ?? '');
+      const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative'].includes(target.page);
+      return <VoteDetailPage vote={vote} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} />;
+    }
     return <section className="shell content-section page">
       <h1>{partial ? 'Votación no disponible' : 'Votación no encontrada'}</h1>
       {partial && <p role="alert">{unavailable}</p>}
@@ -136,18 +147,16 @@ export function App() {
     <>
       <SiteHeader atIndex={atIndex} />
       <main id="contenido" tabIndex={-1}>
-        {(available || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
+        {(catalogNotice || (partial && !loading) || parliamentCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
           <div className="shell pwa-bar-inner">
-            {catalog.status === 'ready' && <div>
+            {catalogNotice && <div>
               {(!online || catalog.source === 'copy') && <p role="status">{online ? 'El catálogo en línea no está disponible.' : 'Sin conexión.'}
                 {' '}La información corresponde a la última sincronización disponible.</p>}
               {!catalog.offlineAvailable && <p role="status">El navegador no pudo guardar el catálogo para consultarlo sin conexión.</p>}
-              <p>Última sincronización del catálogo <time dateTime={new Date(catalog.syncedAt).toISOString()}>{syncTime.format(catalog.syncedAt)}</time>.
-                {' '}Revisión jurídica del corte <time dateTime={catalog.catalog.manifest.reviewedOn}>{formatDate(catalog.catalog.manifest.reviewedOn)}</time>.</p>
             </div>}
             {partial && !loading &&
               <p role="status">Una de las fuentes de datos no está disponible. Se muestran las votaciones recuperadas.</p>}
-            {parliament.state === 'ready' && parliament.copy && <p role="status">Copia parlamentaria sin conexión · Corte del {formatDate(parliament.data.reviewedOn)}</p>}
+            {parliamentCopy && <p role="status">Copia parlamentaria sin conexión · Corte del {formatDate(parliament.data.reviewedOn)}</p>}
             {pwa.canInstall && <button className="button" type="button" onClick={pwa.install}>Instalar Observatorio</button>}
             {pwa.updateAvailable && <button className="button" type="button" onClick={pwa.activateUpdate}>Nueva versión disponible. Actualizar</button>}
           </div>
@@ -161,6 +170,8 @@ export function App() {
       <footer className="site-footer">
         <div className="shell footer-layout">
           <a className="footer-brand" href={paths.home}><BrandMark />Observatorio de Derechos</a>
+          {catalog.status === 'ready' && <p>Última sincronización del catálogo <time dateTime={new Date(catalog.syncedAt).toISOString()}>{syncTime.format(catalog.syncedAt)}</time>.
+            {' '}Revisión jurídica del corte <time dateTime={catalog.catalog.manifest.reviewedOn}>{formatDate(catalog.catalog.manifest.reviewedOn)}</time>.</p>}
         </div>
       </footer>
     </>

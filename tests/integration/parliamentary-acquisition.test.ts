@@ -1,8 +1,35 @@
 import { describe, expect, it } from 'vitest';
 import { acquireParliament } from '../../automation/history/parliamentary.ts';
 import { createSourceClient } from '../../automation/sources/http.ts';
+import { createCongressConnector } from '../../automation/sources/congress.ts';
+import { collectCongressRecord } from '../../automation/history/congress-register.ts';
 
 describe('reconstrucción parlamentaria', () => {
+  it('publica recuentos agregados sin datos nominales y omite desgloses que no cuadran', async () => {
+    const nominal = [
+      { diputado: 'Dato nominal de prueba 1', grupo: 'GP', voto: 'Sí' },
+      { diputado: 'Dato nominal de prueba 2', grupo: 'GP', voto: 'No' },
+      { diputado: 'Dato nominal de prueba 3', grupo: 'GS', voto: 'Abstención' },
+    ];
+    const request = async () => Response.json({
+      informacion: { fecha: '04/01/2020', sesion: 1, numeroVotacion: 1, textoExpediente: 'Medida de prueba' },
+      totales: { presentes: 3, afavor: 1, enContra: 1, abstenciones: 1, noVotan: 0 },
+      votaciones: nominal,
+    });
+    const url = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion001/20200104/Votacion001/VOT_20200104120000.json';
+    const query = () => collectCongressRecord(createCongressConnector(createSourceClient({ attempts: 1, request })), url, '2026-12-04');
+    const result = await query();
+    expect(result.groups).toEqual([
+      { label: 'GP', tallies: { for: 1, against: 1, abstentions: 0 } },
+      { label: 'GS', tallies: { for: 0, against: 0, abstentions: 1 } },
+    ]);
+    expect(JSON.stringify(result)).not.toContain('Dato nominal');
+    nominal.pop();
+    const incomplete = await query();
+    expect(incomplete.groups).toEqual([]);
+    expect(incomplete.tallies).toEqual(result.tallies);
+  });
+
   it('reanuda, deduplica fechas y conserva el fallo con su categoría', async () => {
     const requested: string[] = [];
     const client = createSourceClient({ attempts: 1, minIntervalMs: 0, request: async (input) => {
@@ -17,8 +44,9 @@ describe('reconstrucción parlamentaria', () => {
     expect(Object.values(first.jobs).filter(({ day }) => day === '2020-01-04')).toHaveLength(1);
     expect(Object.values(first.jobs).some(({ day }) => day === '2019-12-12')).toBe(false);
     const restored = JSON.parse(JSON.stringify(first)) as typeof first;
-    const second = await acquireParliament(client, restored, '2026-12-02', 5);
-    expect(requested.slice(2)).not.toContain('https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XIV');
+    const second = await acquireParliament(client, restored, '2026-12-02', 12);
+    const historicalCatalog = second.jobs['congress-catalog:https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XIV'];
+    expect(historicalCatalog?.attempts).toBe(1);
     expect(Object.values(second.jobs).some(({ error }) => error === 'http-503')).toBe(true);
     expect(Object.values(second.jobs).some(({ day, error }) => day?.startsWith('2020-01-') && error === 'format')).toBe(true);
   });

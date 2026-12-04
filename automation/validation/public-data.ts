@@ -5,6 +5,7 @@ import { releasePath } from '../../shared/model/catalog.ts';
 import { archiveManifestPath, compareVersions, dataVersion, historyPath, shardPath, tablesPath } from '../../shared/model/dataset.ts';
 import type { Dataset } from '../../shared/model/dataset.ts';
 import { parseParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
+import { congressRegisterPath, congressYearPath, readCongressRegister } from '../../shared/data/congress-register.ts';
 import { parseManifest, parseRelease } from '../../shared/validation/catalog.ts';
 import { indexById, parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
 import { object } from '../../shared/validation/fields.ts';
@@ -112,6 +113,11 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
     .map((path) => /^releases\/([^/]+)\/manifest\.json$/.exec(path)?.[1])
     .filter((version): version is string => Boolean(version));
   const expected = new Set(['manifest.json']);
+  if (files.includes(congressRegisterPath)) {
+    const { index } = await readCongressRegister((path) => readFile(new URL(path, dataRoot), 'utf8'));
+    expected.add(congressRegisterPath);
+    for (const { year } of index.years) expected.add(congressYearPath(year));
+  }
   let previous: Parameters<typeof verifyTransition>[1] = null;
   const inventory = files.includes(parliamentaryIndexPath)
     ? await readParliamentaryCut((path) => readFile(new URL(path, dataRoot), 'utf8')) : null;

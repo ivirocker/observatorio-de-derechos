@@ -19,4 +19,4 @@ Para nuevos problemas, registra impacto y evidencia cuando ayuden a reproducirlo
 
 **KI-011 · Abierto.** F11 tiene cobertura parcial. El [backfill manual alojado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47312132061) guardó y publicó los puntos de control. Quedan el primer disparo programado, el cotejo de actas, la atribución por partido y representante donde sea reutilizable, las relaciones entre expedientes y normas y los casos de aceptación pendientes. Véase el [relevo](SESSION_HANDOFF.md#continuación-de-f11).
 
-En la interfaz vigente, la cobertura pendiente se aprecia en los desgloses por grupo que todavía carecen de evidencia suficiente. La aceptación local de APP-016 usa las votaciones ya acreditadas. [Alcance de la interfaz](REQUIREMENTS.md#alcance-del-producto)
+El registro oficial validado incorpora una muestra con datos por grupo de cada año desde 2020. Los expedientes con evidencia insuficiente muestran el dato pendiente. Quedan la cobertura histórica completa, el cotejo del resultado formal cuando solo consta el recuento y las explicaciones de nuevas medidas. [Lote diario](UPDATE_PIPELINE.md#lote-diario-e-histórico)
