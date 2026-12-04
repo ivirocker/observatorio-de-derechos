@@ -1,8 +1,38 @@
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
-import { EvidenceLinks } from './ImpactAssessment';
+import { EvidenceLinks, impactTone } from './ImpactAssessment';
+import { impactLabel } from '../design-system/impact-label';
 
-export function BeforeAfter({ change, sources }: { change: Change; sources: readonly Evidence[] }) {
+export function ReadingComparison({ before, proposed, resulting, sources, resultTone }: {
+  before: Change['before'] | null; proposed: Change['before'] | null; resulting: Change['after'] | null;
+  sources: readonly Evidence[]; resultTone?: string;
+}) {
+  const stages = [['Antes', before], ['Propuesta', proposed], ['Resultado real', resulting]] as const;
+  return <section className="right-section" aria-labelledby="right-comparison-heading">
+    <h2 id="right-comparison-heading">Antes, propuesta y resultado real</h2>
+    <div className="right-comparison">
+      {stages.map(([label, statement], index) => <section key={label} className="right-stage" aria-label={label}
+        data-tone={statement && index === 2 ? resultTone : undefined} data-pending={!statement || undefined}>
+        <h3>{label}</h3>
+        <p>{statement?.text ?? 'Pendiente de documentación.'}</p>
+        {statement && sources.some(({ id }) => statement.references.includes(id)) &&
+          <details className="right-disclosure"><summary>Fuentes de esta etapa</summary>
+            <div className="source-links"><EvidenceLinks sources={sources} ids={statement.references} /></div>
+          </details>}
+      </section>)}
+    </div>
+  </section>;
+}
+
+export function BeforeAfter({ change, sources, detailed = false }: { change: Change; sources: readonly Evidence[]; detailed?: boolean }) {
+  if (detailed) {
+    const proposals = change.documentedActions?.filter(({ role }) => role === 'initiative') ?? [];
+    const proposed = proposals.length ? {
+      text: 'Contenido de la propuesta pendiente de documentación. ' + proposals.map(({ actor, text }) => `${actor}. ${text}`).join(' '),
+      references: proposals.flatMap(({ references }) => references),
+    } : null;
+    return <ReadingComparison before={change.before} proposed={proposed} resulting={change.after} sources={sources} resultTone={impactTone(impactLabel(change))} />;
+  }
   const columns = [{ label: 'Antes', statement: change.before }, { label: 'Después', statement: change.after }];
   return (
     <section aria-labelledby="comparison-heading">

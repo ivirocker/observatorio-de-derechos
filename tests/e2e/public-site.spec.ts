@@ -14,7 +14,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
   await search.fill('BOE-A-2024-3099');
   await page.getByRole('link', { name: record }).click();
   await expect(page.getByRole('heading', { name: record, exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Antes y después' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Antes, propuesta y resultado real' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Votaciones parlamentarias' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución Española', exact: true }).last())
     .toHaveAttribute('href', 'https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099');
@@ -74,22 +74,23 @@ test('muestra la cobertura parcial y permite abrir la ficha histórica de 2020',
   await page.getByRole('link', { name: 'Ver fichas y fuentes' }).click();
   await page.getByRole('searchbox').fill('BOE-A-2020-16345');
   await page.getByRole('link', { name: 'Supresión de la excepción penal para la esterilización no consentida' }).click();
-  await expect(page.getByRole('heading', { name: 'Antes y después' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Antes, propuesta y resultado real' })).toBeVisible();
   await expect(page.getByText('348', { exact: true }).first()).toBeVisible();
 });
 
 test('distingue la convalidación parlamentaria de la publicación de la norma', async ({ page }) => {
   await page.goto('./#/cambios/creacion-ingreso-minimo-vital-2020');
   await expect(page.getByRole('heading', { name: 'Creación del ingreso mínimo vital' })).toBeVisible();
-  await expect(page.getByText('Convalidación del real decreto-ley', { exact: true })).toBeVisible();
-  await expect(page.getByText('297', { exact: true })).toBeVisible();
+  const votes = page.getByRole('region', { name: 'Votaciones parlamentarias' });
+  await expect(votes.getByText('Convalidación del real decreto-ley', { exact: true })).toBeVisible();
+  await expect(votes.getByText('297', { exact: true })).toBeVisible();
 });
 
 test('muestra la publicación originaria autonómica y la evidencia parlamentaria pendiente', async ({ page }) => {
   await page.goto('./#/cambios/edad-acceso-rgi-euskadi-2022');
   await expect(page.getByRole('heading', { name: 'Descenso del umbral general de edad para acceder a la renta de garantía de ingresos vasca' })).toBeVisible();
   await expect(page.getByText('País Vasco', { exact: true })).toBeVisible();
-  await expect(page.locator('time[datetime="2022-12-29"]').first()).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Fechas clave' }).locator('time[datetime="2022-12-29"]')).toBeVisible();
   await expect(page.getByText('Sin votación documentada en este corte.')).toBeVisible();
 });
 
@@ -99,6 +100,8 @@ test('muestra el resultado mixto y sus dos efectos con fuentes oficiales', async
   const section = page.getByRole('region', { name: 'Impacto por colectivo' });
   await expect(section.getByText('Ganancia', { exact: true })).toBeVisible();
   await expect(section.getByText('Pérdida', { exact: true })).toBeVisible();
+  await expect(section.getByText('Ausente', { exact: true }).first()).toBeHidden();
+  await section.getByText('Ver comparaciones y justificaciones', { exact: true }).click();
   await expect(section.getByText('Ausente', { exact: true }).first()).toBeVisible();
   await expect(section.getByText('Presente', { exact: true }).first()).toBeVisible();
   await expect(section.locator('a[href*="BOE-A-2023-12203"]').first()).toBeVisible();
@@ -110,6 +113,7 @@ test('muestra el resultado mixto y sus dos efectos con fuentes oficiales', async
 test('permite abrir la sentencia de ajustes razonables desde dos fuentes oficiales', async ({ page }) => {
   await page.goto('./#/cambios/ajustes-incapacidad-permanente-2025');
   const references = page.getByRole('heading', { name: 'Fuentes oficiales' }).locator('..');
+  await references.getByText('Consultar fuentes y localizadores', { exact: false }).click();
   await expect(references.getByRole('link', { name: 'Sentencia del Tribunal de Justicia', exact: false }))
     .toHaveAttribute('href', /^https:\/\/eur-lex\.europa\.eu\//);
   await expect(references.getByRole('link', { name: 'PDF oficial del asunto C-631/22 (UE)' }))
@@ -118,6 +122,7 @@ test('permite abrir la sentencia de ajustes razonables desde dos fuentes oficial
 
 test('distingue la iniciativa y la ejecución de la aprobación y de los votos', async ({ page }) => {
   await page.goto('./#/cambios/supresion-voto-rogado-2022');
+  await page.getByText('Consultar hitos y actuaciones', { exact: true }).click();
   const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });
   await expect(acts.getByText('Iniciativa legislativa', { exact: true })).toBeVisible();
   await expect(acts.getByText('Aprobación de la disposición', { exact: true })).toBeVisible();
@@ -139,7 +144,8 @@ test('la metodología y la ficha distinguen pruebas documentales de incertidumbr
   const status = page.getByLabel('Estado y contexto de la ficha');
   await expect(status.getByText('Hechos verificados documentalmente')).toBeVisible();
   await expect(status.getByText('Evaluación sin resolver')).toBeVisible();
-  await expect(page.getByText('Grupo Parlamentario Popular y Grupo Parlamentario Socialista')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Propuesta', exact: true })
+    .getByText('Grupo Parlamentario Popular y Grupo Parlamentario Socialista')).toBeVisible();
 });
 
 test('mantiene el catálogo disponible si fallan las novedades semanales', async ({ page }) => {

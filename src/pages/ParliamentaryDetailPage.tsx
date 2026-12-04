@@ -1,15 +1,15 @@
-import { useState } from 'react';
 import type { Change, Evidence, Vote } from '../../shared/model/catalog.ts';
+import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
 import { VoteBreakdown } from '../components/VoteBreakdown';
 import { voteOutcomes, voteStages } from '../data/views';
 import type { ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
-import { IndependentVoteRecord, InitiativeBadges, InitiativeComparison, RecordSources, RecordStatement } from '../components/ParliamentaryRecord';
-import { EvidenceLink } from '../components/EvidenceLink';
-import { categoryLabel, chamberLabel, collectiveLabel, initiativeDate, legalLabel, typeLabel,
+import { IndependentVoteRecord, InitiativeComparison, RecordSources, RecordStatement } from '../components/ParliamentaryRecord';
+import { RightActions, RightDates, RightOpening, RightSources } from '../components/RightDetailParts';
+import { impactTone } from '../components/ImpactAssessment';
+import { categoryLabel, chamberLabel, collectiveLabel, effectLabel, initiativeDate, initiativeStatus, legalLabel, proposalLabel, typeLabel,
   useParliamentaryCut, verificationLabel, voteStageLabel } from '../data/parliamentary';
 import { formatDate } from '../design-system/format';
-import { useTopicPreferences } from '../data/preferences';
-import { detailPath, initiativePath, paths, withParams } from '../navigation/routes';
+import { detailPath, initiativePath, paths } from '../navigation/routes';
 
 const milestones = {
   presentation: 'Presentación', debate: 'Debate', vote: 'Votación', approval: 'Aprobación', publication: 'Publicación',
@@ -37,84 +37,96 @@ function Verification({ review }: { review: ParliamentaryInitiative['verificatio
 }
 
 function InitiativeDetail({ row, inventory }: { row: ParliamentaryInitiative; inventory: ParliamentaryInventory }) {
-  const sources = inventory.evidence.filter(({ id }) => row.evidenceIds.includes(id));
+  const votes = inventory.votes.filter(({ id }) => row.voteIds.includes(id));
+  const sourceIds = new Set([...row.evidenceIds, ...votes.map(({ officialEvidenceId }) => officialEvidenceId),
+    ...row.corrections.flatMap(({ evidenceIds }) => evidenceIds)]);
+  const sources = inventory.evidence.filter(({ id }) => sourceIds.has(id));
   const day = initiativeDate(row);
-  const title = row.title;
-  const [copied, setCopied] = useState('');
-  const { topics, toggle } = useTopicPreferences();
-  const topic = row.categories[0] && categoryLabel(row.categories[0].categoryId);
+  const categories = row.categories.map(({ categoryId }) => categoryLabel(categoryId));
+  const { materialEffect, proposalResult } = classifyInitiative(row);
+  const impact = effectLabel[materialEffect];
+  const conditions = row.effects.filter(({ conditions }) => conditions !== null);
   const dates = [
     ['Aprobación', row.approval], ['Publicación en el BOE', row.publication], ['Entrada en vigor', row.entryIntoForce],
     ['Derogación', row.repeal], ['Fin de vigencia', row.expiry],
   ] as const;
-  return <article className="shell page content-section parliamentary-detail">
+  const outcomeTones = { approved: 'gain', rejected: 'loss', pending: 'pending', lapsed: 'repealed', withdrawn: 'repealed', other: 'partial' };
+  return <article className="shell page content-section right-detail" data-detail="iniciativa">
     <a className="breadcrumb" href={paths.catalog}>Explorador de derechos</a>
-    <header className="detail-header parliamentary-hero">
-      <p className="category">{row.categories.map(({ categoryId }) => categoryLabel(categoryId)).join(' · ')}</p>
-      <h1>{title}</h1>
-      <p>{chamberLabel[row.chamber]} · {row.legislature.toUpperCase()} legislatura · {row.dossier}
-        {day && <> · <time dateTime={day}>{formatDate(day)}</time></>}</p>
-      <InitiativeBadges row={row} />
-    </header>
-    <section className="document-section">
-      <h2>Qué se propuso</h2>
-      <div className="record-summary"><RecordStatement value={row.summary} sources={sources} /></div>
-      {row.description && <details className="record-disclosure"><summary>Leer el alcance de la ficha</summary>
-        <RecordStatement value={row.description} sources={sources} /></details>}
+    <RightOpening title={row.title} category={categories.join(' / ')} status={initiativeStatus(row)} impact={impact}
+      tone={row.legalStatus === 'repealed' ? 'repealed' : outcomeTones[row.outcome]} summary={row.summary?.text ?? null}
+      context={<><span>{chamberLabel[row.chamber]}</span><span translate="no">{row.dossier}</span><span>{legalLabel[row.legalStatus]}</span>
+        {day && <span>Último hito <time dateTime={day}>{formatDate(day)}</time></span>}</>}>
+      {row.summary && <details className="right-disclosure"><summary>Fuentes del resumen</summary>
+        <RecordSources sources={sources} ids={row.summary.evidenceIds} />
+      </details>}
+    </RightOpening>
+    <InitiativeComparison row={row} sources={sources} detailed />
+    <section className="right-section right-personal" aria-labelledby="right-personal-heading">
+      <h2 id="right-personal-heading">¿Cómo me afecta?</h2>
+      <RecordStatement value={row.resulting} sources={sources} />
     </section>
-    <InitiativeComparison row={row} sources={sources} />
-    <section className="document-section">
-      <h2>¿Qué significa para mí?</h2>
-      {row.effects.length ? row.effects.map((effect, index) => <section key={index} className="record-effect">
-        <h3>{effect.collectiveIds.map(collectiveLabel).join(', ') || 'Ámbito por determinar'}</h3>
+    <section className="right-section" aria-labelledby="right-collectives-heading">
+      <h2 id="right-collectives-heading">Impacto por colectivo</h2>
+      <p>{row.collectiveIds.map(collectiveLabel).join(', ') || 'Colectivos pendientes de documentación.'}</p>
+      {row.effects.length ? <ul className="right-effect-list">{row.effects.map((effect, index) => <li key={index}>
+        <strong>{effect.collectiveIds.map(collectiveLabel).join(', ') || 'Ámbito pendiente de documentación'}</strong>
+        <span className="right-badge" data-tone={impactTone(effect.materialEffect)}>{effectLabel[effect.materialEffect]}</span>
         <RecordStatement value={effect.resulting} sources={sources} />
-        {effect.conditions && <details className="record-disclosure"><summary>Condiciones, requisitos y límites</summary>
-          <RecordStatement value={effect.conditions} sources={sources} /></details>}
-      </section>) : <p>Efectos por colectivo pendientes de documentar.</p>}
+      </li>)}</ul> : <p>Evaluación por colectivo pendiente de documentación.</p>}
     </section>
-    {inventory.votes.filter(({ id }) => row.voteIds.includes(id)).map((vote) =>
-      <IndependentVoteRecord key={vote.id} vote={vote} sources={inventory.evidence} />)}
-    <section className="document-section">
-      <h2>Cronología legislativa</h2>
-      <InitiativeChronology row={row} sources={sources} />
+    <section className="right-section" aria-labelledby="right-limits-heading">
+      <h2 id="right-limits-heading">Requisitos, excepciones y límites</h2>
+      {conditions.length ? <details className="right-disclosure"><summary>Consultar condiciones documentadas</summary>
+        {row.legalStatus === 'not-enacted' && <p>Estas condiciones pertenecen al expediente de la propuesta.</p>}
+        <ul className="evidence-list">{conditions.map((effect, index) => <li key={index}>
+          <strong>{effect.collectiveIds.map(collectiveLabel).join(', ') || 'Condiciones de la iniciativa'}</strong>
+          <RecordStatement value={effect.conditions} sources={sources} />
+        </li>)}</ul>
+      </details> : <p>Pendientes de documentación.</p>}
     </section>
-    <section className="document-section">
-      <h2>Expediente, normas y fuentes oficiales</h2>
-      <dl className="record-metadata">
-        <div><dt>Tipo de iniciativa</dt><dd>{typeLabel[row.type]}</dd></div>
-        <div><dt>Proponente</dt><dd>{row.proposer?.text ?? 'Pendiente de documentar'}</dd></div>
-        <div><dt>Ámbito territorial</dt><dd>{row.jurisdiction === 'es' ? 'España' : row.jurisdiction}</dd></div>
-      </dl>
-      <details className="record-disclosure"><summary>{row.officialTitle}</summary>
-        <ul className="evidence-list">{sources.map((source) => <li key={source.id}><EvidenceLink source={source} /><span>{source.locator}</span></li>)}</ul>
+    <section className="right-section" aria-labelledby="right-votes-heading">
+      <h2 id="right-votes-heading">Votaciones parlamentarias</h2>
+      {votes.length ? <div className="right-votes">{votes.map((vote) =>
+        <IndependentVoteRecord key={vote.id} vote={vote} sources={inventory.evidence} detailed />)}</div> : <p>Sin votación documentada en este corte.</p>}
+    </section>
+    <section className="right-section" aria-labelledby="right-chronology-heading">
+      <h2 id="right-chronology-heading">Cronología legislativa</h2>
+      <details className="right-disclosure"><summary>Consultar hitos del expediente</summary>
+        <InitiativeChronology row={row} sources={sources} />
       </details>
     </section>
-    <section className="document-section">
-      <h2>Vigencia</h2>
-      <p>{legalLabel[row.legalStatus]}</p>
-      <dl className="record-metadata">{dates.filter(([, fact]) => fact.state !== 'not-applicable' || fact.evidenceIds.length > 0).map(([label, fact]) =>
-        <div key={label}><dt>{label}</dt><dd>{fact.date ? <time dateTime={fact.date}>{formatDate(fact.date)}</time> : fact.reason}
-          <RecordSources ids={fact.evidenceIds} sources={sources} /></dd></div>)}</dl>
+    <RightDates entries={dates.map(([label, fact]) => ({ label, date: fact.date, references: fact.evidenceIds, reason: fact.reason }))} sources={sources} />
+    <RightSources sources={sources} />
+    <section className="right-section" aria-label="Estado y contexto de la ficha">
+      <h2>Vigencia, verificación e incertidumbres</h2>
+      <dl className="right-dates">
+        <div><dt>Vigencia</dt><dd>{legalLabel[row.legalStatus]}</dd></div>
+        <div><dt>Verificación documental</dt><dd>{verificationLabel[row.verification.status]}</dd></div>
+        <div><dt>Última revisión</dt><dd><time dateTime={row.verification.reviewedOn}>{formatDate(row.verification.reviewedOn)}</time></dd></div>
+        <div><dt>Tipo de iniciativa</dt><dd>{typeLabel[row.type]}</dd></div>
+        <div><dt>Alcance de la propuesta</dt><dd>{proposalLabel[proposalResult]}</dd></div>
+        <div><dt>Proponente</dt><dd>{row.proposer?.text ?? 'Pendiente de documentación'}</dd></div>
+        <div><dt>Ámbito territorial</dt><dd>{row.jurisdiction === 'es' ? 'España' : row.jurisdiction}</dd></div>
+      </dl>
+      {row.verification.uncertainties.length > 0 ? <ul>{row.verification.uncertainties.map((note) => <li key={note}>{note}</li>)}</ul> :
+        <p className="right-note">El corte carece de incertidumbres registradas para este expediente.</p>}
+      <details className="right-disclosure"><summary>Denominación oficial y alcance del expediente</summary>
+        <p>{row.officialTitle}</p>
+        <RecordStatement value={row.description} sources={sources} />
+      </details>
     </section>
-    <Verification review={row.verification} />
-    <details className="record-disclosure"><summary>Historial de correcciones</summary>
-      {row.corrections.length ? <ul>{row.corrections.map((entry) => <li key={entry.on + entry.reason}>
-        {formatDate(entry.on)} · {entry.reason}<RecordSources ids={entry.evidenceIds} sources={sources} />
-      </li>)}</ul> : <p>Sin correcciones registradas.</p>}
-    </details>
-    <div className="actions record-actions">
-      <button type="button" className="button" onClick={() => {
-        if (!navigator.clipboard) { setCopied('Puedes copiar el enlace desde la barra de direcciones.'); return; }
-        void navigator.clipboard.writeText(location.href).then(() => setCopied('Enlace copiado.'),
-          () => setCopied('Puedes copiar el enlace desde la barra de direcciones.'));
-      }}>Copiar enlace</button>
-      {topic && <button type="button" className="button" aria-pressed={topics.includes(topic)} onClick={() => toggle(topic)}>Seguir {topic.toLowerCase()}</button>}
-      <button type="button" className="button" onClick={() => window.print()}>Imprimir o guardar PDF</button>
-      <a className="text-link" href={withParams(paths.compare, { initiative: row.id })}>Abrir comparador</a>
-      <a className="text-link" href={withParams(paths.timeline, { initiative: row.id })}>Abrir cronología</a>
-      <a className="text-link" href={withParams(paths.feedback, { id: row.id })}>Comunicar un error</a>
-      {copied && <span role="status">{copied}</span>}
-    </div>
+    <section className="right-section" aria-labelledby="right-corrections-heading">
+      <h2 id="right-corrections-heading">Historial de correcciones</h2>
+      <details className="right-disclosure"><summary>Consultar correcciones de esta ficha</summary>
+        {row.corrections.length ? <ul className="evidence-list">{row.corrections.map((entry) => <li key={entry.on + entry.reason}>
+          <strong><time dateTime={entry.on}>{formatDate(entry.on)}</time></strong>
+          <p>{entry.reason}</p><RecordSources ids={entry.evidenceIds} sources={sources} />
+        </li>)}</ul> : <p>Sin correcciones registradas.</p>}
+      </details>
+    </section>
+    <RightActions id={row.id} categories={categories} version={inventory.dataVersion} record={{ ...row, votes }} sources={sources}
+      selection={{ initiative: row.id }} />
   </article>;
 }
 
@@ -155,7 +167,7 @@ export function ParliamentaryDetailPage({ kind, id }: { kind: 'initiative' | 'vo
   const notice = result.copy && <p role="status" className="shell record-copy">Copia parlamentaria sin conexión · Corte del {formatDate(data.reviewedOn)}</p>;
   if (kind === 'initiative') {
     const row = data.initiatives.find((entry) => entry.id === id);
-    if (row) return <>{notice}<InitiativeDetail row={row} inventory={data} /></>;
+    if (row) return <>{notice}<InitiativeDetail key={row.id} row={row} inventory={data} /></>;
   }
   if (kind === 'vote') {
     const vote = data.votes.find((entry) => entry.id === id);

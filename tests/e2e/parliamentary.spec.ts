@@ -10,7 +10,7 @@ test('abre la iniciativa rechazada, acredita el sentido de la devolución y comp
   await page.getByRole('link', { name: title }).click();
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   await expect(page.getByText('Proyecto rechazado', { exact: true })).toBeVisible();
-  await expect(page.getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Impacto por colectivo' }).getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
   await expect(page.getByText('Qué significaba votar a favor')).toBeVisible();
   await expect(page.getByText('178', { exact: true })).toBeVisible();
   await page.getByText('Votos por grupo parlamentario', { exact: true }).click();

@@ -5,8 +5,10 @@ import { categoryLabel, chamberLabel, collectiveLabel, effectLabel, groupLabel, 
 import { voteOutcomes } from '../data/views';
 import { formatDate, formatNumber, shortDate } from '../design-system/format';
 import { initiativePath, votePath } from '../navigation/routes';
-import { EvidenceLinks } from './ImpactAssessment';
+import { EvidenceLinks, impactTone } from './ImpactAssessment';
 import { comparisonDelta, comparisonNumber } from '../data/parliamentary-comparison';
+import { ReadingComparison } from './BeforeAfter';
+import { VoteTally } from './VoteBreakdown';
 
 type Sources = ParliamentaryInventory['evidence'];
 type Statement = ParliamentaryInitiative['before'];
@@ -20,7 +22,32 @@ export function RecordStatement({ value, sources }: { value: Statement; sources:
   return value ? <><p>{value.text}</p><RecordSources sources={sources} ids={value.evidenceIds} /></> : <p>Pendiente de documentar.</p>;
 }
 
-export function InitiativeComparison({ row, sources }: { row: ParliamentaryInitiative; sources: Sources }) {
+export function InitiativeComparison({ row, sources, detailed = false }: { row: ParliamentaryInitiative; sources: Sources; detailed?: boolean }) {
+  const differences = row.effects.flatMap(({ comparison, collectiveIds }, index) => {
+    if (!comparison) return [];
+    const proposal = comparisonDelta(comparison.before, comparison.proposed);
+    const resulting = comparisonDelta(comparison.before, comparison.resulting);
+    if (!proposal && !resulting) return [];
+    return [<section className="document-section" key={index}>
+      <h3>Diferencia respecto a la situación anterior</h3>
+      <p>{collectiveIds.map(collectiveLabel).join(', ')}</p>
+      <dl className="record-metadata">
+        {proposal && <div><dt>Si se aplicara la propuesta</dt><dd>{comparisonNumber(proposal)}</dd></div>}
+        {resulting && <div><dt>Con el resultado documentado</dt><dd>{comparisonNumber(resulting)}</dd></div>}
+      </dl>
+      <RecordSources sources={sources} ids={comparison.evidenceIds} />
+    </section>];
+  });
+  if (detailed) {
+    const statement = (value: Statement) => value && ({ text: value.text, references: value.evidenceIds });
+    return <>
+      <ReadingComparison before={statement(row.before)} proposed={statement(row.proposed)} resulting={statement(row.resulting)} sources={sources}
+        resultTone={impactTone(classifyInitiative(row).materialEffect)} />
+      {differences.length > 0 && <details className="right-disclosure right-comparison-notes">
+        <summary>Ver diferencias cuantificadas</summary>{differences}
+      </details>}
+    </>;
+  }
   return <section className="document-section">
     <h2>Antes, propuesta y resultado</h2>
     <div className="initiative-states">
@@ -28,26 +55,12 @@ export function InitiativeComparison({ row, sources }: { row: ParliamentaryIniti
         ['Antes de la propuesta', row.before],
         ['Cambio propuesto', row.proposed],
         ['Situación resultante', row.resulting],
-      ] as const).map(([label, statement]) => <section key={label}>
+      ] as const).map(([label, value]) => <section key={label}>
         <h3>{label}</h3>
-        <RecordStatement value={statement} sources={sources} />
+        <RecordStatement value={value} sources={sources} />
       </section>)}
     </div>
-    {row.effects.flatMap(({ comparison, collectiveIds }, index) => {
-      if (!comparison) return [];
-      const proposal = comparisonDelta(comparison.before, comparison.proposed);
-      const resulting = comparisonDelta(comparison.before, comparison.resulting);
-      if (!proposal && !resulting) return [];
-      return [<section className="document-section" key={index}>
-        <h3>Diferencia respecto a la situación anterior</h3>
-        <p>{collectiveIds.map(collectiveLabel).join(', ')}</p>
-        <dl className="record-metadata">
-          {proposal && <div><dt>Si se aplicara la propuesta</dt><dd>{comparisonNumber(proposal)}</dd></div>}
-          {resulting && <div><dt>Con el resultado documentado</dt><dd>{comparisonNumber(resulting)}</dd></div>}
-        </dl>
-        <RecordSources sources={sources} ids={comparison.evidenceIds} />
-      </section>];
-    })}
+    {differences}
   </section>;
 }
 
@@ -111,16 +124,19 @@ function VoteTotals({ tallies }: { tallies: Tallies }) {
   </dl>;
 }
 
-export function IndependentVoteRecord({ vote, sources, standalone = false }: { vote: IndependentVote; sources: Sources; standalone?: boolean }) {
+export function IndependentVoteRecord({ vote, sources, standalone = false, detailed = false }: {
+  vote: IndependentVote; sources: Sources; standalone?: boolean; detailed?: boolean;
+}) {
   const official = sources.find(({ id }) => id === vote.officialEvidenceId);
-  return <section className="document-section parliamentary-vote">
+  const VoteHeading = detailed ? 'h3' : 'h2';
+  return <section className={detailed ? 'right-vote parliamentary-vote' : 'document-section parliamentary-vote'}>
     <div className="section-heading">
-      <h2>{standalone ? 'Resultado de la votación' : voteStageLabel[vote.stage]}</h2>
+      <VoteHeading>{standalone ? 'Resultado de la votación' : voteStageLabel[vote.stage]}</VoteHeading>
       {!standalone && <a className="text-link" href={votePath(vote.id)}>Ficha de la votación</a>}
     </div>
     <p>{vote.subject}</p>
     <p><strong>{voteOutcomes[vote.outcome]}</strong> · {chamberLabel[vote.chamber]} · <time dateTime={vote.heldOn}>{formatDate(vote.heldOn)}</time></p>
-    <VoteTotals tallies={vote.tallies} />
+    {detailed ? <VoteTally tallies={vote.tallies} /> : <VoteTotals tallies={vote.tallies} />}
     {(vote.forMeaning || vote.againstMeaning) && <dl className="record-vote-meaning">
       {vote.forMeaning && <div><dt>Qué significaba votar a favor</dt><dd><RecordStatement value={vote.forMeaning} sources={sources} /></dd></div>}
       {vote.againstMeaning && <div><dt>Qué significaba votar en contra</dt><dd><RecordStatement value={vote.againstMeaning} sources={sources} /></dd></div>}
@@ -142,7 +158,8 @@ export function IndependentVoteRecord({ vote, sources, standalone = false }: { v
         {entry.partyId && <span>{entry.partyId}</span>}
         <RecordSources sources={sources} ids={[...new Set([...entry.evidenceIds, ...entry.affiliationEvidenceIds])]} />
       </li>)}</ul> : <p>{vote.individualAvailability === 'pending-review' ?
-        'La reutilización de datos nominales está pendiente de revisión.' : 'Consulta la fuente oficial para comprobar la disponibilidad de datos nominales.'}</p>}
+        'La reutilización de datos nominales está pendiente de revisión.' : detailed && vote.individualAvailability === 'restricted' ?
+          'El corte registra restricciones para reutilizar los votos individuales.' : 'Consulta la fuente oficial para comprobar la disponibilidad de datos nominales.'}</p>}
       {official && <a href={official.url}>Consultar documento oficial</a>}
     </details>
   </section>;

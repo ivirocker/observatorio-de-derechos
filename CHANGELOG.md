@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-04 · Fichas detalladas de derechos
+
+- Las fichas de normas e iniciativas abren con el resumen, la comparación de tres etapas y el efecto por colectivo. Incorporan barras neutrales de votos, desplegables de evidencia y correcciones por ficha, y acciones de seguimiento y exportación. [Sistema de diseño](docs/DESIGN_SYSTEM.md#fichas-detalladas-de-derechos)
+
 ## 2026-12-04 · Ampliación del corte F11
 
 - Se conservan ambos cortes parlamentarios con enlaces estables. El corte 2026-12-04.2 amplía la muestra revisada con pensiones de 2025, una moción de sanidad y dos expedientes de cotización de autónomos. Incluye una votación de trámite y un proyecto caducado.

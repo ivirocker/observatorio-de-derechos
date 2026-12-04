@@ -33,4 +33,10 @@ La auditoría puntual de axe-core se ejecutó sobre el artefacto con las reglas 
 
 La ficha parlamentaria mantiene Newsreader, Instrument Sans y los tokens del tema. Organiza antes, propuesta y resultado en paneles alineados y muestra cifras junto a barras neutrales. Las tablas de desglose tienen un contenedor desplazable y las fuentes y cautelas se consultan en las secciones de evidencia.
 
+## Fichas detalladas de derechos
+
+Las normas y las iniciativas comparten una cabecera con categoría, estado y efecto, un resumen, la comparación de tres etapas y la explicación por colectivo. Los tres paneles se apilan en pantallas estrechas. Cada etiqueta conserva su significado en claro y oscuro. El color acompaña al texto de estado o impacto. Los gráficos de votos usan la misma tinta neutra para todos los sentidos y las cifras indican su valor exacto.
+
+Las condiciones, los desgloses, la cronología, las fuentes y las correcciones usan desplegables nativos. Los cuatro hitos normativos tienen campos propios y las fechas sin acreditar conservan el motivo que figura en el corte, cuando existe. El registro de correcciones de una norma consulta el archivo de cortes al abrirse y muestra las rectificaciones vinculadas a la ficha. Las acciones conservan las rutas del comparador, la cronología y los avisos, guardan los temas que se siguen en el navegador y exportan el registro en JSON con sus fuentes y la versión del corte.
+
 El buscador de votaciones usa el mismo patrón de filtros, foco y navegación por teclado que el explorador. La paginación bilateral queda junto al recuento y conserva los filtros en la URL.

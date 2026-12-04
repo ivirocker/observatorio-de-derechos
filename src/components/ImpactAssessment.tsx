@@ -27,46 +27,60 @@ export function EvidenceLinks({ sources, ids }: { sources: readonly Evidence[]; 
   return sources.filter(({ id }) => ids.includes(id)).map((source) => <EvidenceLink key={source.id} source={source} />);
 }
 
-export function ImpactAssessment({ change, sources }: { change: Change; sources: readonly Evidence[] }) {
+export function impactTone(classification: string) {
+  const tones: Record<string, string> = {
+    Ganancia: 'gain', Ampliación: 'gain', expansion: 'gain', Pérdida: 'loss', Restricción: 'loss', restriction: 'loss',
+    Mixto: 'mixed', mixed: 'mixed', 'Pendiente de evaluación': 'pending', undetermined: 'pending',
+    'Ampliación de derechos': 'gain', 'Reducción de derechos': 'loss', 'Impacto mixto': 'mixed', 'Impacto indeterminado': 'pending',
+  };
+  return tones[classification];
+}
+
+export function ImpactAssessment({ change, sources, detailed = false }: { change: Change; sources: readonly Evidence[]; detailed?: boolean }) {
   const { assessment, scopedImpacts } = change;
-  if (!assessment) return null;
+  if (!assessment && !detailed) return null;
+  const assessments = assessment?.byCollective ?? [];
+  const scoped = scopedImpacts?.length ? (
+    <ul className="evidence-list">
+      {scopedImpacts.map(({ id, collectives, status, documentaryStatus, direction, comparison, method, explanation, references }) => (
+        <li key={id}>
+          <strong>{comparison ? dimensionLabels[comparison.dimension] : collectives.join(', ')}</strong>
+          <span>{documentaryLabels[documentaryStatus]}</span>
+          <span>{status === 'Verificado' ? direction : status === 'Ambiguo' ? 'Pendiente por ambigüedad' : status} · {method === 'deterministic' ? 'Regla determinista' : 'Valoración jurídica'}</span>
+          {comparison && <p>{comparison.article}. {comparison.scope} · {collectives.join(', ')}</p>}
+          {comparison?.before && comparison.after ? (
+            <dl className="comparison">
+              <div className="comparison-panel"><dt>Antes</dt>
+                <dd><p>{describeComparisonValue(comparison.before.value)}</p><EvidenceLinks sources={sources} ids={comparison.before.evidenceIds} /></dd>
+              </div>
+              <div className="comparison-panel"><dt>Después</dt>
+                <dd><p>{describeComparisonValue(comparison.after.value)}</p><EvidenceLinks sources={sources} ids={comparison.after.evidenceIds} /></dd>
+              </div>
+            </dl>
+          ) : <EvidenceLinks sources={sources} ids={references} />}
+          <p>{explanation}</p>
+        </li>
+      ))}
+    </ul>
+  ) : null;
   return (
-    <section aria-labelledby="impact-heading">
+    <section aria-labelledby="impact-heading" className={detailed ? 'right-section' : undefined}>
       <h2 id="impact-heading">Impacto por colectivo</h2>
-      <ul className="evidence-list">
-        {assessment.byCollective.map((entry) => (
+      {detailed && change.collectives.length > 0 && <p>{change.collectives.join(', ')}</p>}
+      {assessments.length > 0 && <ul className={detailed ? 'right-effect-list' : 'evidence-list'}>
+        {assessments.map((entry) => (
           <li key={entry.collectiveId}>
             <strong>{entry.name}</strong>
-            <span>{entry.classification}</span>
+            <span className={detailed ? 'right-badge' : undefined} data-tone={detailed ? impactTone(entry.classification) : undefined}>{entry.classification}</span>
             <span>{interpretationLabels[entry.interpretation]}</span>
             <p>{entry.justification}</p>
-            <EvidenceLinks sources={sources} ids={entry.evidenceIds} />
+            {detailed ? <div className="source-links"><EvidenceLinks sources={sources} ids={entry.evidenceIds} /></div> :
+              <EvidenceLinks sources={sources} ids={entry.evidenceIds} />}
           </li>
         ))}
-      </ul>
-      {scopedImpacts && scopedImpacts.length > 0 && (
-        <ul className="evidence-list">
-          {scopedImpacts.map(({ id, collectives, status, documentaryStatus, direction, comparison, method, explanation, references }) => (
-            <li key={id}>
-              <strong>{comparison ? dimensionLabels[comparison.dimension] : collectives.join(', ')}</strong>
-              <span>{documentaryLabels[documentaryStatus]}</span>
-              <span>{status === 'Verificado' ? direction : status === 'Ambiguo' ? 'Pendiente por ambigüedad' : status} · {method === 'deterministic' ? 'Regla determinista' : 'Valoración jurídica'}</span>
-              {comparison && <p>{comparison.article}. {comparison.scope} · {collectives.join(', ')}</p>}
-              {comparison?.before && comparison.after ? (
-                  <dl className="comparison">
-                    <div className="comparison-panel"><dt>Antes</dt>
-                      <dd><p>{describeComparisonValue(comparison.before.value)}</p><EvidenceLinks sources={sources} ids={comparison.before.evidenceIds} /></dd>
-                    </div>
-                    <div className="comparison-panel"><dt>Después</dt>
-                      <dd><p>{describeComparisonValue(comparison.after.value)}</p><EvidenceLinks sources={sources} ids={comparison.after.evidenceIds} /></dd>
-                    </div>
-                  </dl>
-              ) : <EvidenceLinks sources={sources} ids={references} />}
-              <p>{explanation}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+      </ul>}
+      {detailed && !assessments.length && <p>Evaluación por colectivo pendiente de documentación.</p>}
+      {detailed && scoped ? <details className="right-disclosure"><summary>Ver comparaciones y justificaciones</summary>{scoped}</details> : scoped}
     </section>
   );
 }
