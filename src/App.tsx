@@ -103,7 +103,7 @@ function renderPage(route: Route, catalog: Catalog, params: URLSearchParams) {
     }
     case 'detail': {
       const record = catalog.release.changes.find(({ id }) => id === route.id);
-      if (record) return <DetailPage change={record} evidence={catalog.release.evidence} />;
+      if (record) return <DetailPage key={record.id} change={record} catalog={catalog} />;
       break;
     }
   }

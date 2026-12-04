@@ -90,3 +90,9 @@ Los [indicadores del BOE](../public/data/boe-review-coverage.json) y del [Parlam
 ## Identidad visual unificada
 
 El logotipo aprobado el 4 de diciembre de 2026 sustituye los recursos de marca anteriores en la web, Pages y la PWA. Se conserva el original en Git y se publican 12 archivos derivados que suman unos 230 kB. El artefacto comprueba dimensiones, geometría común, metadatos de instalación y precache. La publicación conserva la política de contenido `img-src 'self'` y verifica los recursos por HTTPS. [Sistema de diseño](DESIGN_SYSTEM.md#logotipo-oficial)
+
+## Fichas detalladas de derechos
+
+La ficha jurídica y la de iniciativa usan el mismo orden de lectura y conservan sus rutas públicas y los contratos de los dos cortes. Los resultados políticos mantienen la fase, la cámara y el sentido documentado. La prueba de jornada coteja el rechazo, el efecto vigente, los desgloses pendientes y los datos de grupo. La reforma del artículo 49 comprueba el historial de correcciones archivado y la descarga de la ficha con sus fuentes. [Sistema de diseño](DESIGN_SYSTEM.md#fichas-detalladas-de-derechos) · [Pruebas de ficha](../tests/e2e/right-detail.spec.ts)
+
+En Windows pasaron 117 pruebas de Vitest y 61 recorridos de Playwright sobre el artefacto de Pages. La inspección en Chromium cubrió cinco fichas reales a 320, 390 y 1440 px, en claro y oscuro. Se comprobaron el foco por teclado, el ancho de las fichas y la apertura de fuentes y desgloses. Axe-core 4.14.1 comprobó las 30 combinaciones sin incidencias en las reglas WCAG 2.2 A y AA aplicables. El estado de la publicación se puede cotejar en el [flujo de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/workflows/deploy-pages.yml).
