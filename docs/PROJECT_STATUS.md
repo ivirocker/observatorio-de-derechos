@@ -79,3 +79,11 @@ El 4 de diciembre de 2026 se reanudó la conexión de Cloudflare. Se verificaron
 - F11.1 iniciada: comprobado acceso al repositorio, manifiesto 2026-12-03.3, 16 fichas verificadas, 15 votos, siete categorías, 19 colectivos específicos y 2.291 referencias de evidencia. No se repitió la descarga histórica del BOE. El encargo 030 es un resumen pendiente de transcripción literal.
 - F11.2 parcial: añadidos [taxonomía](../shared/model/rights-taxonomy.ts), [modelo independiente](../shared/model/parliamentary-inventory.ts), [clasificador](../shared/analysis/initiative-assessment.ts) y [pruebas](../tests/unit/parliamentary-inventory.test.ts). El [candidato editorial de jornada](../data/history/parliamentary/jornada-2025.json) conserva el expediente 121/000058 y su votación de devolución, sin inventar publicación en BOE. No forma parte del corte público. Pendientes: verificación de huella, desgloses, evaluación completa del texto, migración, integridad cruzada con v2, integración frontend y validadores de publicación.
 - F11.3–F11.10 pendientes. El entorno de esta sesión no tiene clon ni acceso de red por Git o npm; se utilizó el conector de GitHub para los commits. Pruebas completas y publicación no acreditadas.
+
+## Continuación de F11
+
+La rama de [la PR 1](https://github.com/ivirocker/observatorio-de-derechos/pull/1) integra el corte parlamentario 2026-12-04.1 con la jornada de 2025 y los dos expedientes de subsidio. El catálogo normativo 2026-12-03.3 conserva 16 fichas y 15 votos vinculados. Las fichas parlamentarias incorporan sus tres actas con huellas verificadas. La jornada incluye nueve grupos y mantiene pendiente la atribución por partido y la reutilización nominal.
+
+El [informe de entrega F11](F11_DELIVERY.md) detalla las cifras por fuente y año, las comprobaciones y el estado de publicación.
+
+Los [indicadores del BOE](../public/data/boe-review-coverage.json) y del [Parlamento](../public/data/parliamentary-coverage.json) son el resultado reproducible de los lotes. La adquisición del BOE entre 2020 y el 2 de diciembre de 2026 conserva 2.180 sumarios y 348 días sin edición. Los 13.202 candidatos del BOE siguen un cribado diferenciado de la revisión jurídica. Sigue pendiente completar el inventario histórico, documentar todas las vinculaciones con artículos y ejecutar el calendario F11 alojado.

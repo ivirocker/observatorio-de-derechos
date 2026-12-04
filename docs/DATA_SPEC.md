@@ -82,3 +82,7 @@ El corte `2026-12-01.2` migra la ficha del artículo 49 y conserva el [anteceden
 ## Extensión F11 en desarrollo
 
 El [modelo de inventario independiente](../shared/model/parliamentary-inventory.ts) utiliza una versión propia de esquema de inventario (1), distinta del catálogo v2. Es un contrato editorial de trabajo, no una migración publicada. Admite iniciativas sin norma promulgada, votaciones con sentido explícito, nulos, fechas con evidencia, clasificación y relaciones recíprocas. La [taxonomía](../shared/model/rights-taxonomy.ts) conserva los siete IDs existentes, añade nueve categorías y define 26 colectivos generales sin sustituir los ámbitos específicos. No asignar automáticamente un colectivo general sin evidencia. Antes de publicar, completar referencias cruzadas con v2, integridad y transición de cortes, granularidad de verificación y cobertura, carga selectiva y comprobaciones de publicación.
+
+## Ampliación F11
+
+El [manifiesto parlamentario](../public/data/parliamentary/index.json) declara un corte autónomo. Su SHA-256 se calcula sobre JSON compacto en UTF‑8, de modo que la indentación de Git y la compactación de Vite comparten la misma huella. Las huellas de las actas se calculan sobre sus bytes originales. Los vínculos declarados a normas, artículos o fichas se comprueban contra el catálogo v2. Los desgloses parciales conservan nulos y sus sumas conocidas deben caber dentro del resultado oficial.

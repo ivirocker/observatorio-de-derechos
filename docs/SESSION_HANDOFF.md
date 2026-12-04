@@ -48,3 +48,11 @@ La primera publicación del emblema falló en tres pruebas E2E ([ejecución 4720
 ## Relevo F11 (2026-12-04)
 
 Rama `feat/f11-ampliacion-integral-2020`, no integrar hasta completar comprobaciones y alcance. Leer el [registro de requisitos F11](../prompts/030-ampliacion-integral-observatorio-2020.md) y recuperar la transcripción literal del encargo si está disponible. Partir del HEAD de esa rama y reconciliar cambios posteriores de main sin perder datos. Próximo paso: ejecutar npm ci, npm run lint, npm run typecheck, npm run validate:data y npm test; corregir cualquier fallo del nuevo modelo. A continuación terminar la validación de referencias entre el inventario independiente y v2, definir fragmentación, migración y puertas de publicación. Revisar la evidencia y reutilización del expediente de jornada, incluida la huella y agregación por grupos; no publicar su candidato sin esas puertas. Continuar F11.3 a F11.10 en orden. No repetir adquisición BOE resuelta. Mantener el flujo semanal, credenciales y custodia existentes. El corte activo sigue sin cambios de F11.
+
+## Continuación de F11
+
+La copia de trabajo se ha recuperado del remoto y el [encargo 030](../prompts/030-ampliacion-integral-observatorio-2020.md) conserva el original. Su número se mantiene por el encargo de Cloudflare ya archivado como 029. Para retomar, usa la punta de [la PR 1](https://github.com/ivirocker/observatorio-de-derechos/pull/1), comprueba los resultados de Actions y recupera ambas colas con los comandos del [histórico](HISTORICAL_BACKFILL.md#lotes-f11-a-partir-de-los-inventarios-existentes).
+
+Consulta el [informe de entrega F11](F11_DELIVERY.md) para conservar las pruebas y cifras verificadas.
+
+Prioridades pendientes. Cotejar el periodo y procedencia de las sesiones que aún quedan en cola y ampliar los resultados del Senado. Verificar los expedientes de pensiones y protección social de 2025 con sus normas sucesoras. Registrar resoluciones de los casos prioritarios pendientes y abrir el cotejo de afiliaciones por fecha. Validar en GitHub la transferencia de los puntos de control y cotejar el SHA publicado una vez aceptado el alcance de la ampliación. El ensayo cifrado previo de Workers AI sigue sujeto a revisión de custodia. La cola F11 no ejecuta inferencias.

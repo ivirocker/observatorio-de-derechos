@@ -44,3 +44,7 @@ Los requisitos siguientes proceden del [encargo 004](../prompts/004-definicion-o
 - **Seguridad y datos.** Revisar el artefacto publicado para excluir secretos, datos personales y datos de prueba. Verificar las URLs de evidencia, referencias internas, integridad de JSON, entradas malformadas, escape del contenido no confiable y permisos mínimos de automatización.
 - **Rendimiento.** Medir el panel, la búsqueda y una ficha en un artefacto de producción con un perfil móvil y condiciones repetibles. Como presupuesto inicial de laboratorio, usar mediana de tres ejecuciones, LCP de hasta 2,5 s y CLS de hasta 0,1. Registrar tamaño transferido y el perfil usado para facilitar comparaciones.
 - **Cierre funcional.** Ejecutar los recorridos desde el navegador y registrar versión de datos, entorno, resultado y limitaciones. El estado de producción exige que los flujos esenciales funcionen con evidencia real. La PWA se verifica en su fase adicional.
+
+## Ampliación F11
+
+El [encargo F11](../prompts/030-ampliacion-integral-observatorio-2020.md) exige la búsqueda de propuestas y normas desde 2020, cotejo por colectivo y fases legislativas, evidencia de cada recuento y cobertura pública por fuente. Las puertas editoriales y las pruebas de publicación siguen siendo criterios de aceptación.

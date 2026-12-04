@@ -36,3 +36,7 @@ La lógica compartida funciona localmente y en el navegador estático sin servic
 ## Clasificación F11 (en desarrollo)
 
 El [clasificador de iniciativas](../shared/analysis/initiative-assessment.ts) distingue resultado parlamentario, efecto material y resultado de la propuesta. Una propuesta rechazada no produce por sí misma una pérdida o ganancia jurídica. Una aprobación sin entrada en vigor no acredita efecto efectivo. Se conservan estados separados para derogación y expiración. El [expediente editorial de jornada](../data/history/parliamentary/jornada-2025.json) es el primer caso de aceptación acotado: el voto afirmativo aprobó las enmiendas de devolución, no el proyecto. El clasificador todavía no sustituye al motor v2 ni constituye una puerta de publicación.
+
+## Ampliación F11
+
+Una diferencia numérica compara dos observaciones acreditadas solo cuando unidad y base coinciden. En la jornada de 2025, el proyecto habría restado 150 minutos al máximo semanal en promedio anual. El resultado documentado de la devolución conserva el límite anterior para ese expediente. En el subsidio de 2024, el alcance evaluado es el mes de espera y sus supuestos transitorios.

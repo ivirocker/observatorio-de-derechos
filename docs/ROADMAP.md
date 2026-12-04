@@ -39,3 +39,7 @@ En las fases de implementación distingue la comprobación de tipos y compilaci�
 ## Etiqueta estable
 
 La etiqueta estable requiere que la [matriz de entrega](../INFORME_FINAL.md#estado-de-las-funcionalidades-y-criterios) acredite los criterios esenciales, incluidas las comprobaciones públicas y la recuperación. Una vez acreditados, comprueba el historial de versiones y crea una etiqueta Git anotada para el SHA validado. La sincronización de esa etiqueta y una publicación de GitHub requieren autorización.
+
+## Ampliación F11
+
+En la [PR de F11](https://github.com/ivirocker/observatorio-de-derechos/pull/1) se comprueban el corte independiente, la navegación y los lotes. La aceptación del software requiere cubrir los flujos pendientes y verificar el SHA de publicación. La aceptación histórica requiere cotejar los periodos y expedientes pendientes con denominadores documentados.

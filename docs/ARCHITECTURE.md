@@ -50,3 +50,7 @@ Centraliza cada cálculo y validación en el módulo responsable. Reutiliza las 
 El frontend solo importa contratos y lógica puros de `shared/`. ESLint rechaza dependencias del frontend hacia la automatización. Vite expone como configuración propia únicamente el buzón editorial público, si cumple su formato. Las credenciales de [.env.example](../.env.example) se resuelven en procesos Node o Actions. React y React DOM son las dependencias de ejecución. Las demás dependencias corresponden a compilación, tipos, linting y pruebas.
 
 La [metodología de análisis](ANALYSIS_METHOD.md) documenta el motor puro compartido entre la terminal y la proyección pública. Las razones de diseño se documentan en [decisiones](DECISIONS.md).
+
+## Ampliación F11
+
+El catálogo v2 mantiene sus puntos de entrada y archivos por año. El corte parlamentario se carga como suplemento por versión y se coteja con su manifiesto. Los puntos de control históricos quedan fuera del artefacto de Pages y la interfaz recibe recuentos compactos. Las rutas de iniciativa y votación usan los enlaces con fragmento de la aplicación existente.

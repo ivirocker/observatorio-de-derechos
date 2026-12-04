@@ -34,3 +34,7 @@ Los cotejos también comprobaron las convalidaciones del [ingreso mínimo vital]
 La ruta `#/metodologia` publica los criterios y enlaza el corte, el historial y los portales oficiales. Las pruebas verifican fuentes de actos e hitos, vigencia parcial, fases y recuentos, identidad de grupos, ambigüedad, impactos opuestos y ausencia de evidencia en el asistente. Los casos se reproducen con los [comandos del README](../README.md), las [pruebas de catálogo](../tests/integration/advanced.test.ts), [evaluación](../tests/integration/assessment.test.ts), [cribado](../tests/integration/history.test.ts) y [navegación](../tests/e2e/public-site.spec.ts).
 
 Para un nuevo corte consulta el [procedimiento de análisis](ANALYSIS_METHOD.md). Mantén fechada la fuente de vigencia, identifica el expediente y el objeto de cada votación, y añade una corrección versionada si cambia un dato publicado. Los pendientes de ampliación y acceso están en [KI-002 y KI-006](KNOWN_ISSUES.md).
+
+## Ampliación F11
+
+En la devolución de jornada se muestran por separado el rechazo del expediente y la aprobación de las enmiendas. Los nueve desgloses corresponden a grupos parlamentarios. Los votos del Grupo Mixto se muestran en conjunto. La comparación de subsidios separa la fecha de derogación en enero y la convalidación de una norma distinta en junio.

@@ -35,3 +35,7 @@ Remove-Item Env:PLAYWRIGHT_PUBLIC_URL
 ```
 
 En **Actions**, coteja el intervalo, las fuentes pendientes, las pruebas y el estado de IA en el resumen de `update`. Si hubo cambios, compara el mismo SHA en `persist`, `deploy` y `observatorio-release.json`. Comprueba el indicador de frescura y los JSON desde la sesión anónima. Registra el ensayo manual, la recuperación y el primer evento programado en el [informe de migración](../GITHUB_MIGRATION_REPORT.md). Continúa con el [ensayo de instalación real](PWA.md#verificación-y-mantenimiento) y las comprobaciones del [informe final](../INFORME_FINAL.md#acciones-manuales-pendientes).
+
+## Ampliación F11
+
+Ensaya los lotes con npm.cmd run history:parliament -- 12 y npm.cmd run history:boe-review -- 8. Para una futura ejecución en GitHub tras la integración, selecciona backfill en el workflow de publicación. Revisa las cifras, el padre del commit persistido y el SHA de Pages. El lote histórico opera sin invocar Workers AI.

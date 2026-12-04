@@ -53,3 +53,8 @@
 
 - Contrato editorial de inventario parlamentario, taxonomía de 16 categorías y 26 colectivos generales, clasificación de propuestas y nueve pruebas añadidas.
 - Candidato documental acotado de reducción de jornada de 2025, sin publicar en catálogo. Pendientes integración, pruebas completas, ampliación histórica y despliegue. Véase [estado](docs/PROJECT_STATUS.md) y [relevo](docs/SESSION_HANDOFF.md).
+
+## Ampliación F11
+
+- Corte parlamentario independiente con la devolución de la jornada y los dos expedientes de subsidio. Explorador, fichas, comparación, cronología, exportación y consulta sin conexión.
+- Lotes reanudables del Congreso, Senado y BOE con cobertura pública y operación backfill en la rama F11.
