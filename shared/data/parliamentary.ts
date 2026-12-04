@@ -28,7 +28,7 @@ export async function readParliamentaryCut(read: (path: string) => Promise<strin
 
 const coverageSchema = objectOf({
   schemaVersion: oneOf(1), scopeStart: oneOf(SCOPE_START), lastAttempt: date,
-  status: oneOf('partial'), sessionsLocated: count, sessionsProcessed: count,
+  status: oneOf('partial'), congressInitiativesLocated: count, lastSuccess: nullable(date), sessionsLocated: count, sessionsProcessed: count,
   dossiersLocated: count, dossiersProcessed: count, pending: count,
   breakdown: arrayOf(objectOf({
     chamber: oneOf('congress', 'senate'), year: nullable(text), located: count, processed: count, errors: count,
@@ -57,7 +57,8 @@ export function parseBoeReviewCoverage(value: unknown): BoeReviewCoverage {
 
 export function parseParliamentaryCoverage(value: unknown) {
   const result = coverageSchema(value, 'cobertura parlamentaria');
-  if (result.sessionsProcessed > result.sessionsLocated || result.dossiersProcessed > result.dossiersLocated ||
+  if ((result.lastSuccess && result.lastSuccess > result.lastAttempt) ||
+      result.sessionsProcessed > result.sessionsLocated || result.dossiersProcessed > result.dossiersLocated ||
       result.breakdown.some(({ located, processed }) => processed > located)) {
     invalid('cobertura parlamentaria', 'un recuento supera su inventario.');
   }

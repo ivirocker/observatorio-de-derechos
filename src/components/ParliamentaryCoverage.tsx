@@ -19,7 +19,9 @@ export function ParliamentaryCoverage() {
     <p>Cobertura parcial. La adquisición documental y la revisión jurídica se contabilizan por separado.</p>
     {coverage ? <>
       <p>Último intento de adquisición · <time dateTime={coverage.lastAttempt}>{formatDate(coverage.lastAttempt)}</time></p>
+      {coverage.lastSuccess && <p>Última consulta con datos · <time dateTime={coverage.lastSuccess}>{formatDate(coverage.lastSuccess)}</time></p>}
       <dl className="record-metadata">
+        <div><dt>Iniciativas localizadas en exportaciones del Congreso</dt><dd>{formatNumber(coverage.congressInitiativesLocated)}</dd></div>
         <div><dt>Fechas de sesión del Congreso localizadas</dt><dd>{formatNumber(coverage.sessionsLocated)}</dd></div>
         <div><dt>Fechas de sesión del Congreso procesadas</dt><dd>{formatNumber(coverage.sessionsProcessed)}</dd></div>
         <div><dt>Expedientes con índice del Senado localizados</dt><dd>{formatNumber(coverage.dossiersLocated)}</dd></div>

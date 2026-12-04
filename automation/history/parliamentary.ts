@@ -102,7 +102,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         next.hash = source.sha256;
       } else if (next.kind === 'senate-dossier') {
         const { data, source } = await senate.votesForDossier(next.url);
-        next.records = [{ dossier: data.dossier, url: data.initiativeUrl, votes: data.votes.map(({ url }) => ({ url })) }];
+        next.records = [{ dossier: data.dossier, url: data.initiativeUrl, votes: data.votes.map(({ url, files }) => ({ url, files })) }];
         next.hash = source.sha256;
       } else if (next.kind === 'congress-initiative-catalog') {
         const { bytes, source } = await client.get(next.url, htmlOptions);
@@ -127,8 +127,10 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         const { bytes, source } = await client.get(next.url, htmlOptions);
         const html = sourceText(bytes);
         if (!next.legislature) {
-          for (const legislature of roman) {
-            if (new RegExp('(?:[=">\\s]|targetLegislatura=)' + legislature + '(?=[<"&\\s])', 'i').test(html)) {
+          const selector = /<select\b[^>]*\bid="_votaciones_legislatura"[^>]*>([\s\S]*?)<\/select>/i.exec(html)?.[1];
+          for (const match of selector?.matchAll(/<option\b[^>]*>\s*([IVX]+)\s+Legislatura\b/gi) ?? []) {
+            const legislature = match[1]?.toUpperCase();
+            if (legislature && roman.includes(legislature)) {
               enqueue(state, { kind: 'congress-catalog', url: congressCatalogue(legislature), legislature });
             }
           }
@@ -169,10 +171,11 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   return state;
 }
 
-function coverage(state: State, today: string) {
+export function parliamentaryCoverage(state: State, today: string) {
   const jobs = Object.values(state.jobs);
   const breakdown = new Map<string, { chamber: 'congress' | 'senate'; year: string | null; located: number; processed: number; errors: number }>();
   const senateVotes = new Set<string>();
+  const congressInitiatives = new Set<string>();
   for (const job of jobs) {
     const chamber = job.kind.startsWith('congress') ? 'congress' : 'senate';
     const year = job.day?.slice(0, 4) ?? null;
@@ -181,6 +184,9 @@ function coverage(state: State, today: string) {
     if (job.kind === 'congress-vote') {
       row.located += 1;
       if (job.hash) row.processed += 1;
+    }
+    if (job.kind === 'congress-initiatives') {
+      for (const entry of (job.records ?? []) as { id: string }[]) congressInitiatives.add(entry.id);
     }
     if (job.kind === 'senate-dossier') {
       for (const entry of (job.records ?? []) as { votes: { url: string }[] }[]) {
@@ -199,6 +205,8 @@ function coverage(state: State, today: string) {
   return {
     schemaVersion: 1, scopeStart: SCOPE_START, lastAttempt: attempts.sort().at(-1) ?? today,
     status: 'partial',
+    congressInitiativesLocated: congressInitiatives.size,
+    lastSuccess: jobs.filter(({ hash, error }) => hash && !error).flatMap(({ attemptedOn }) => attemptedOn ?? []).sort().at(-1) ?? null,
     sessionsLocated: sessions.length, sessionsProcessed: sessions.filter(({ hash }) => hash).length,
     dossiersLocated: dossiers.length, dossiersProcessed: dossiers.filter(({ hash }) => hash).length,
     pending: jobs.filter(({ hash, error }) => !hash || error).length,
@@ -219,7 +227,7 @@ async function main() {
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid', dateStyle: 'short' }).format(new Date());
   const client = createSourceClient({ attempts: 1, timeoutMs: 8_000, maxRequests: Number(argument) });
   await acquireParliament(client, state, today, Number(argument));
-  const report = coverage(state, today);
+  const report = parliamentaryCoverage(state, today);
   await writeJson('data/history/parliamentary', 'acquisition.json', state);
   await writeJson('public/data', 'parliamentary-coverage.json', report);
   console.log(JSON.stringify(report));
