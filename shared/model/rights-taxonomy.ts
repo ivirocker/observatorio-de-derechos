@@ -48,6 +48,7 @@ export const generalCollectives = {
   propietarios: 'Propietarios',
   consumidores: 'Consumidores',
   vulnerabilidad: 'Personas en situación de vulnerabilidad',
+  'personas-migrantes': 'Personas migrantes',
   'pequenas-empresas': 'Pequeñas empresas (cuando afecte a derechos de las personas)',
 } as const;
 

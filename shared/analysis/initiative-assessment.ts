@@ -26,7 +26,10 @@ export function classifyInitiative(initiative: ParliamentaryInitiative) {
   if (binding === 'non-binding' || binding === 'procedural' || legalStatus === 'not-enacted' ||
       legalStatus === 'not-yet-effective') {
     materialEffect = 'no-direct-effect';
-  } else if (binding === 'binding' && ['in-force', 'partly-in-force', 'repealed', 'expired'].includes(legalStatus)) {
+  } else if (binding === 'binding' && (['in-force', 'partly-in-force', 'repealed', 'expired'].includes(legalStatus) ||
+      (legalStatus === 'unknown' && initiative.entryIntoForce.date !== null &&
+        initiative.entryIntoForce.date <= initiative.verification.reviewedOn))) {
+    // La vigencia actual indeterminada no borra un efecto histórico acreditado.
     materialEffect = aggregate(initiative.effects.map((effect) => effect.materialEffect));
   }
 

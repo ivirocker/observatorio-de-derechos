@@ -85,4 +85,6 @@ El [modelo de inventario independiente](../shared/model/parliamentary-inventory.
 
 ## Ampliación F11
 
+El manifiesto parlamentario apunta al último corte revisado y verifica su huella. Los cortes previos se conservan en su URL versionada. El validador comprueba sus esquemas y la continuidad de los identificadores públicos. Una votación acreditada por el Diario de Sesiones o el acta puede conservar número o huella nulos mientras se obtiene el fichero específico. La aprobación de una moción se acredita con el BOCG y el acta, con las fechas jurídicas reservadas para los casos en que sean aplicables.
+
 El [manifiesto parlamentario](../public/data/parliamentary/index.json) declara un corte autónomo. Su SHA-256 se calcula sobre JSON compacto en UTF‑8, de modo que la indentación de Git y la compactación de Vite comparten la misma huella. Las huellas de las actas se calculan sobre sus bytes originales. Los vínculos declarados a normas, artículos o fichas se comprueban contra el catálogo v2. Los desgloses parciales conservan nulos y sus sumas conocidas deben caber dentro del resultado oficial.

@@ -39,4 +39,6 @@ El [clasificador de iniciativas](../shared/analysis/initiative-assessment.ts) di
 
 ## Ampliación F11
 
+En las pensiones de 2025, el RDL 9/2024 llegó a producir efectos económicos antes de su derogación. El RDL 1/2025 restableció la revalorización general con efectos económicos desde el 1 de enero. El efecto de la derogación se refiere a la pérdida de la base normativa de ese primer decreto durante el intervalo documentado. Una ficha puede acreditar un efecto histórico y mantener abierta la vigencia actual del conjunto de disposiciones.
+
 Una diferencia numérica compara dos observaciones acreditadas solo cuando unidad y base coinciden. En la jornada de 2025, el proyecto habría restado 150 minutos al máximo semanal en promedio anual. El resultado documentado de la devolución conserva el límite anterior para ese expediente. En el subsidio de 2024, el alcance evaluado es el mes de espera y sus supuestos transitorios.

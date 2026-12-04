@@ -37,4 +37,6 @@ Para un nuevo corte consulta el [procedimiento de análisis](ANALYSIS_METHOD.md)
 
 ## Ampliación F11
 
+La moción sobre financiación de la asistencia sanitaria en Canarias se registra como iniciativa no vinculante. La ficha informa de lo que aprobó el Pleno y limita el colectivo a las personas migrantes que llegan a las costas canarias. Los recuentos se acreditan con la ficha electrónica y se conserva la atribución al grupo proponente.
+
 En la devolución de jornada se muestran por separado el rechazo del expediente y la aprobación de las enmiendas. Los nueve desgloses corresponden a grupos parlamentarios. Los votos del Grupo Mixto se muestran en conjunto. La comparación de subsidios separa la fecha de derogación en enero y la convalidación de una norma distinta en junio.

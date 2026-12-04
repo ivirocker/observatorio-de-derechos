@@ -10,9 +10,9 @@ function candidate() {
 }
 
 describe('F11: taxonomía y expediente parlamentario independiente', () => {
-  it('conserva los identificadores de v2 y admite 16 categorías y 26 colectivos generales', () => {
+  it('conserva los identificadores de v2 y admite 16 categorías y colectivos de los expedientes', () => {
     expect(Object.keys(rightsTaxonomy)).toHaveLength(16);
-    expect(Object.keys(generalCollectives)).toHaveLength(26);
+    expect(Object.keys(generalCollectives)).toHaveLength(27);
     for (const id of ['laboral', 'familia-y-conciliacion', 'pensiones', 'proteccion-social', 'vivienda', 'igualdad-y-no-discriminacion', 'derechos-ciudadanos']) {
       expect(Object.hasOwn(rightsTaxonomy, id)).toBe(true);
     }
