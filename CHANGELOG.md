@@ -48,3 +48,8 @@
 
 - Se ajusta el tamaño mínimo del titular de portada para evitar el desbordamiento en móviles de 320 píxeles. La prueba de actualización de la PWA espera a la recarga antes de comprobar la caché.
 - Se documenta el acceso opcional de Codex a Cloudflare. Se corrige la lectura de la paginación de suscripciones, se verifican los secretos y una inferencia real y se registra el [ensayo pendiente de Workers AI en GitHub](docs/KNOWN_ISSUES.md).
+
+## 2026-12-04 — F11 en rama de trabajo (no publicado)
+
+- Contrato editorial de inventario parlamentario, taxonomía de 16 categorías y 26 colectivos generales, clasificación de propuestas y nueve pruebas añadidas.
+- Candidato documental acotado de reducción de jornada de 2025, sin publicar en catálogo. Pendientes integración, pruebas completas, ampliación histórica y despliegue. Véase [estado](docs/PROJECT_STATUS.md) y [relevo](docs/SESSION_HANDOFF.md).
