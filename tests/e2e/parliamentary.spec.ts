@@ -46,6 +46,9 @@ test('encuentra una moción por expediente y distingue su aprobación de la entr
 test('exporta el resultado filtrado con la versión, las fuentes y el enlace directo', async ({ page }) => {
   await page.goto('./#/cambios?q=jornada&outcome=rejected');
   await expect(page.getByRole('link', { name: title })).toBeVisible();
+  const index = await page.request.get('./data/parliamentary/index.json');
+  await expect(index).toBeOK();
+  const { dataVersion } = await index.json() as { dataVersion: string };
   for (const format of ['CSV', 'JSON']) {
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Exportar ' + format }).click();
@@ -54,7 +57,7 @@ test('exporta el resultado filtrado con la versión, las fuentes y el enlace dir
     const body = await readFile(await file.path(), 'utf8');
     expect(body).toContain('congreso-xv-121-000058');
     expect(body).toContain('congreso.es');
-    expect(body).toContain('2026-12-04.2');
+    expect(body).toContain(dataVersion);
     if (format === 'JSON') expect(JSON.parse(body).results).toHaveLength(1);
   }
 });

@@ -8,9 +8,10 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
   expect(response?.ok()).toBe(true);
   await expect(page.getByRole('heading', { name: 'Derechos en España, documentados.' })).toBeVisible();
   await page.getByRole('link', { name: 'Explorar los derechos' }).click();
-  await page.getByRole('searchbox').fill('sin coincidencia');
+  const search = page.getByRole('searchbox', { name: 'Buscar en el catálogo' });
+  await search.fill('sin coincidencia');
   await expect(page.getByText('No hay fichas que coincidan con la búsqueda.')).toBeVisible();
-  await page.getByRole('searchbox').fill('BOE-A-2024-3099');
+  await search.fill('BOE-A-2024-3099');
   await page.getByRole('link', { name: record }).click();
   await expect(page.getByRole('heading', { name: record, exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Antes y después' })).toBeVisible();

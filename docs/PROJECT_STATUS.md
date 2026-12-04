@@ -77,7 +77,7 @@ El 4 de diciembre de 2026 se reanudó la conexión de Cloudflare. Se verificaron
 ## F11 — Ampliación integral
 
 - El [encargo 029](../prompts/029-ampliacion-integral-observatorio-2020.md) conserva el texto de la ampliación. El [modelo independiente](../shared/model/parliamentary-inventory.ts) y el [clasificador](../shared/analysis/initiative-assessment.ts) preservan el corte v2 y distinguen la tramitación de la situación jurídica.
-- La PR conserva [ocho iniciativas y ocho votos cotejados](../public/data/parliamentary/2026-12-04.2.json). Incluye jornada, subsidio, pensiones, una moción sanitaria y el decreto y proyecto de cotización de autónomos. Las ocho votaciones tienen huellas verificadas. La atribución por partido y representante sigue pendiente; los nueve desgloses de jornada son de grupos.
+- El corte conserva [ocho iniciativas y ocho votos cotejados](../public/data/parliamentary/2026-12-04.3.json). Incluye jornada, subsidio, pensiones, una moción sanitaria y el decreto y proyecto de cotización de autónomos. Las ocho votaciones tienen huellas verificadas. La atribución por partido y representante sigue pendiente. Los nueve desgloses de jornada son de grupos.
 
 ## Continuación de F11
 
