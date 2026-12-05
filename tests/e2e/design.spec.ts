@@ -134,3 +134,45 @@ for (const width of [320, 390, 768, 800, 1024, 1280, 1920]) {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 }
+
+
+test('mantiene legibles los títulos largos y el resultado en móvil y escritorio', async ({ page }, info) => {
+  await page.goto('./#/parlamento');
+  await expect(page.locator('.vote-card').first()).toBeVisible();
+  const link = await page.locator('.vote-card h2 a').evaluateAll(nodes =>
+    [...nodes].sort((a, b) => (b.textContent?.length ?? 0) - (a.textContent?.length ?? 0))[0]?.getAttribute('href'));
+  expect(link).toBeTruthy();
+  await page.goto('./' + link);
+  const title = page.locator('.vote-hero h1');
+  await expect(title).toBeVisible();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+      const measured = await title.evaluate(node => ({ size: parseFloat(getComputedStyle(node).fontSize), line: parseFloat(getComputedStyle(node).lineHeight), width: document.documentElement.scrollWidth }));
+      expect(measured.width).toBe(width);
+      expect(measured.size).toBeLessThanOrEqual(width <= 768 ? 26 : 36);
+      expect(measured.line / measured.size).toBeGreaterThanOrEqual(1.2);
+      await expect(page.getByRole('heading', { name: 'Resultado de la votación', exact: true })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await page.screenshot({ path: info.outputPath('ficha-larga-' + width + '-' + colorScheme + '.png'), fullPage: true, animations: 'disabled' });
+    }
+  }
+  // Comprueba texto al 200 % con espacio equivalente a 320 px a escala normal.
+  // CSSOM permite cambiar la propiedad sin introducir estilos inline bloqueados por CSP.
+  await page.setViewportSize({ width: 640, height: 900 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await expect(title).toBeVisible();
+  const enlarged = await title.evaluate(node => ({ size: parseFloat(getComputedStyle(node).fontSize),
+    rootSize: parseFloat(getComputedStyle(document.documentElement).fontSize),
+    width: document.documentElement.scrollWidth, clipped: node.scrollHeight > node.clientHeight + 1 }));
+  expect(enlarged.rootSize).toBe(32);
+  expect(enlarged.size).toBeGreaterThanOrEqual(44);
+  const overflowing = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.right > innerWidth + 1;
+  }).slice(0, 12).map(el => el.tagName + '.' + el.className + ': ' + Math.round(el.getBoundingClientRect().right)));
+  expect(enlarged.width, overflowing.join(', ')).toBe(640);
+  expect(enlarged.clipped).toBe(false);
+});
