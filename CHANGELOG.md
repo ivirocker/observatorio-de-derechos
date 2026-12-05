@@ -86,3 +86,7 @@
 ## 2026-12-05 — Identidad de votaciones
 
 - Unifica identidad de actos del Congreso, consolida reintentos, conserva enlaces y fuentes y valida duplicados antes de publicar. PR 7, revisión publicada `c57fb339`.
+
+## 2026-12-05 — Cobertura documental
+
+- Mejora las notas parciales, localizadores, documentación y recuperación automática de publicaciones oficiales; distingue el registro de la interpretación pendiente.

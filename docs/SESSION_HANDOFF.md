@@ -73,4 +73,8 @@ La auditoría inicial de main `d9656a2` encontró 71 actos distintos en el regis
 
 ## Explicaciones y fuentes (2026-12-05)
 
-Se revisaron los 71 actos del registro de partida, con 25 explicaciones parciales que requieren el texto exacto de enmiendas o mociones. La rama `feat/vote-explanations-sources` incorpora resúmenes, enlace a la sesión, significado de votos por fase, captura de enlaces PDF/expediente y reglas de futuras fichas. La explicación automática es documental, no una evaluación jurídica. Pendiente comprobar CI y publicación.
+Se revisaron los 71 actos del registro de partida, con 25 explicaciones parciales que requieren el texto exacto de enmiendas o mociones. La rama `feat/vote-explanations-sources` incorpora resúmenes, enlace a la sesión, significado de votos por fase, captura de enlaces PDF/expediente y reglas de futuras fichas. La explicación automática es documental, no una evaluación jurídica. La PR 8 superó 126 pruebas unitarias/de integración y 40 recorridos Playwright, y el [despliegue](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47498089459) terminó correctamente. Se redujo a 21 el número de notas parciales.
+
+## Cotejo de notas parciales
+
+Se añadieron localizadores y evidencia a las 21 notas parciales, incluida la documentación de enmiendas financieras (BOCG A 134-5/7), reforma penal (B 167-4), eutanasia y mociones. Los contenidos exactos que no se han podido cotejar siguen indicados como parciales. Se incorpora recuperación de publicaciones del expediente, texto original visible y comprobación con un lote real en la integración. Pendiente verificar ejecución y despliegue.

@@ -144,7 +144,11 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
       <p>{explanation?.summary ?? editorial ?? (vote.subject || vote.title)}</p>
       {editorial && explanation && editorial !== explanation.summary && <p>{editorial}</p>}
       {explanation && <p className="vote-source-note">{explanation.scope}</p>}
-      {explanation?.detailPending && <p className="vote-source-note">El objeto y la fase constan en la fuente oficial. El detalle del texto o de las medidas concretas está pendiente de cotejo; no se ha inferido.</p>}
+      {explanation?.detailPending && <div className="vote-source-note"><strong>Qué está confirmado y qué falta</strong><p>{explanation.detailReason}</p>
+        <p>Los votos publicados corresponden a este acto, no necesariamente a la totalidad de la iniciativa. No es posible atribuirle otros efectos jurídicos sin el texto exacto.</p></div>}
+      {explanation?.locator && <p className="vote-source-note">Localizador oficial: {explanation.locator}</p>}
+      {explanation?.officialText && <details className="right-disclosure vote-technical"><summary>Texto original del registro oficial</summary>
+        {explanation.officialText.split('\n').map((line, index) => <p key={index}>{line}</p>)}</details>}
       {!explanation && vote.subject && vote.subject !== vote.title && <p className="vote-source-note">Objeto oficial: {vote.subject}</p>}
       {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
         {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
@@ -162,11 +166,12 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
     {vote.sessionUrl && <p className="vote-source"><a href={vote.sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
       {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
     {vote.officialUrl && <p className="vote-source"><a href={vote.officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a></p>}
-    {vote.sourceUrls.some((url) => url !== vote.officialUrl) && <details className="right-disclosure vote-technical">
-      <summary>Otras fuentes de esta misma votación</summary>
-      <ul>{vote.sourceUrls.filter((url) => url !== vote.officialUrl).map((url, index) =>
-        <li key={url}><a href={url}>Fuente documental {index + 1}</a></li>)}</ul>
-    </details>}
+    {vote.sourceUrls.some((url) => url !== vote.officialUrl && url !== vote.sessionUrl) && <section className="document-section" aria-label="Documentación oficial de esta votación">
+      <h2>Documentación oficial</h2>
+      <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos del registro se conservan aquí.</p>
+      <ul>{vote.sourceUrls.filter((url) => url !== vote.officialUrl && url !== vote.sessionUrl).map((url, index) =>
+        <li key={url}><a href={url}>{/\.json(?:$|[?#])/i.test(url) ? 'Datos originales de la votación (JSON)' : /DSCD-/i.test(url) ? 'Diario de Sesiones' : /BOCG-/i.test(url) ? 'Boletín de las Cortes Generales' : /boe\.es/i.test(url) ? 'Consultar norma en el BOE' : 'Documento oficial'} · {index + 1}</a></li>)}</ul>
+    </section>}
     {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section vote-legislation">
       <h2>Contexto legislativo</h2>
       {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}

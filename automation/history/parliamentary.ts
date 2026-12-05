@@ -13,10 +13,10 @@ const congressPage = 'https://www.congreso.es/es/opendata/votaciones';
 const statePath = 'data/history/parliamentary/acquisition.json';
 const roman = ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
-const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives'] as const;
+const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail'] as const;
 type Kind = typeof kinds[number];
 const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
-  'congress-vote', 'congress-session', 'congress-vote', 'senate-dossier', 'congress-vote', 'congress-initiatives'];
+  'congress-vote', 'congress-session', 'congress-vote', 'senate-dossier', 'congress-vote', 'congress-initiative-detail', 'congress-initiatives'];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
 type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
@@ -86,6 +86,10 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   }
   for (const job of Object.values(state.jobs)) checkJob(job);
 
+  // Reutiliza el expediente realmente enlazado desde la sesión; no adivina números de expediente.
+  for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote' && job.initiativeUrl && job.dossier) {
+    enqueue(state, { kind: 'congress-initiative-detail', url: job.initiativeUrl, legislature: job.legislature, dossier: job.dossier });
+  }
   const activeLegislature = roman.filter((label) => Object.values(state.jobs)
     .some((job) => job.kind === 'congress-catalog' && job.legislature === label)).at(-1);
   const refreshDaily = (job: Job) => job.kind === 'congress-catalog' && (!job.legislature || job.legislature === activeLegislature);
@@ -146,6 +150,14 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         next.records = data.filter(({ legislature }) => legislature >= 14)
           .map(({ id, legislature, dossier, type, filedOn, state, outcome }) =>
             ({ id, legislature, dossier, type, filedOn, state, outcome }));
+        next.hash = source.sha256;
+      } else if (next.kind === 'congress-initiative-detail') {
+        const { bytes, source } = await client.get(next.url, htmlOptions);
+        const html = sourceText(bytes);
+        if (!next.dossier || !html.includes(next.dossier)) throw new SourceError('format', 'El expediente no consta en el documento recuperado.');
+        const publications = extractCongressPublications(html, Number(next.legislature));
+        if (!publications.length) throw new SourceError('format', 'El expediente todavía no ofrece publicaciones PDF reconocidas.');
+        next.records = [{ publications }];
         next.hash = source.sha256;
       } else if (next.kind === 'congress-vote') {
         next.vote = await collectCongressRecord(congress, next.url, today, next.dossier);
@@ -258,6 +270,20 @@ export function parliamentaryCoverage(state: State, today: string) {
   };
 }
 
+/** Extrae solo enlaces publicados en el expediente de la legislatura correcta. */
+export function extractCongressPublications(html: string, legislature: number) {
+  const links = new Set<string>();
+  for (const match of html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) {
+    try {
+      const url = new URL((match[1] ?? '').replaceAll('&amp;', '&'), congressPage);
+      if (url.protocol === 'https:' && ['www.congreso.es', 'congreso.es'].includes(url.host) &&
+          !url.username && !url.password && url.pathname.startsWith('/public_oficiales/L' + legislature + '/CONG/') &&
+          /\.pdf$/i.test(url.pathname)) links.add(url.href);
+    } catch { /* enlace ajeno a la documentación */ }
+  }
+  return [...links].slice(0, 40);
+}
+
 async function main() {
   const argument = process.argv[2] ?? '12';
   if (!/^(?:[1-9]|1\d|20)$/.test(argument)) throw new Error('El lote debe ser de 1 a 20 trabajos.');
@@ -274,8 +300,14 @@ async function main() {
   const report = parliamentaryCoverage(state, today);
   await writeJson('data/history/parliamentary', 'acquisition.json', state);
   await writeJson('public/data', 'parliamentary-coverage.json', report);
-  await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier, detailUrl, initiativeUrl }) =>
-    vote ? [{ ...vote, dossier: dossier ?? vote.dossier, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: initiativeUrl ?? vote.initiativeUrl }] : []), today);
+  await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier, detailUrl, initiativeUrl }) => {
+    if (!vote) return [];
+    const detail = initiativeUrl && state.jobs['congress-initiative-detail:' + initiativeUrl];
+    const records = detail ? detail.records as { publications?: string[] }[] | undefined : undefined;
+    const publications = records?.[0]?.publications;
+    return [{ ...vote, dossier: dossier ?? vote.dossier, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: initiativeUrl ?? vote.initiativeUrl,
+      publicationUrls: [...new Set([...(vote.publicationUrls ?? []), ...(publications ?? [])])] }];
+  }), today);
   console.log(JSON.stringify(report));
 }
 

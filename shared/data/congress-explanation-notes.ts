@@ -1,6 +1,6 @@
-// Resúmenes del registro a 2026-12-05, por identidad oficial. Fuente base: registro y página de sesión.
-// Las notas parciales no atribuyen a una enmienda o punto el contenido general del expediente.
-export const reviewedCongressNotes: Record<string, { summary: string; detailPending?: boolean; sources?: string[] }> = {
+// Notas documentales por identidad oficial. Los localizadores identifican el material y no acreditan por sí solos su redacción completa.
+export type CongressNote = { summary: string; detailPending?: boolean; sources?: string[]; dossier?: string; locator?: string; detailReason?: string };
+export const reviewedCongressNotes: Record<string, CongressNote> = {
   "congreso-14-20201015-s50-v16": {
     "summary": "Se votó la reforma penal para eliminar la excepción que permitía autorizar la esterilización de personas con discapacidad sin su consentimiento."
   },
@@ -23,8 +23,15 @@ export const reviewedCongressNotes: Record<string, { summary: string; detailPend
     ]
   },
   "congreso-14-20210318-s85-v1": {
-    "summary": "Se votó conjuntamente el bloque de cambios introducidos por el Senado en la propuesta de ley de eutanasia, no la aprobación de toda la ley.",
-    "detailPending": true
+    "summary": "Se votó el bloque de cambios que el Senado había introducido en la proposición de eutanasia. Entre ellos, la precisión del acceso del médico a las instrucciones previas del paciente. El bloque fue aprobado, por separado de la votación final de conjunto.",
+    "detailPending": true,
+    "dossier": "122/000020",
+    "locator": "BOCG 46-8, enmiendas del Senado; Diario de Sesiones 89, votación en bloque.",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF"
+    ],
+    "detailReason": "Se acredita la aprobación del bloque; no se ha cotejado individualmente toda la redacción de las enmiendas."
   },
   "congreso-14-20210318-s85-v2": {
     "summary": "Se propuso que las leyes y las políticas públicas tuvieran en cuenta las consecuencias para los pueblos y las zonas rurales. Se votó un texto acordado entre varios grupos."
@@ -33,40 +40,54 @@ export const reviewedCongressNotes: Record<string, { summary: string; detailPend
     "summary": "Se propuso fomentar en la enseñanza la libertad de pensamiento y la capacidad del alumnado para formarse su propio criterio, mediante un texto acordado entre varios grupos."
   },
   "congreso-14-20210318-s85-v4": {
-    "summary": "Se votó una moción sobre los traslados de personas condenadas por delitos de ETA y la transferencia de competencias penitenciarias al País Vasco, con cambios negociados por sus proponentes.",
-    "detailPending": true
+    "summary": "El Congreso votó y rechazó el texto transaccional de Ciudadanos y VOX sobre traslados de presos condenados por delitos de ETA y transferencia de competencias penitenciarias al País Vasco (153 a favor, 193 en contra y una abstención). No se votaba directamente la ejecución de un traslado individual.",
+    "detailPending": true,
+    "locator": "Diario de Sesiones 89, páginas 4 y 31; BOCG 246, mociones.",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-246.PDF"
+    ],
+    "detailReason": "Consta el resultado y la identificación de la transaccional; falta cotejar su redacción completa."
   },
   "congreso-14-20210318-s85-v5": {
     "summary": "Punto 1: ampliar la oferta de alquiler mediante incentivos fiscales y seguros, favorecer las mejoras de las viviendas arrendadas y permitir fraccionar el IVA de la primera vivienda. El punto fue rechazado.",
     "sources": [
-      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-14-20210318-s85-v6": {
     "summary": "Punto 2: modificar las normas urbanísticas para acelerar licencias, facilitar cambios de uso y mejorar la seguridad jurídica del planeamiento. El punto fue rechazado.",
     "sources": [
-      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-14-20210318-s85-v7": {
     "summary": "Punto 3: simplificar los permisos de construcción, movilizar suelo público para vivienda social y promover acuerdos público-privados para aumentar el alquiler asequible. El punto fue rechazado.",
     "sources": [
-      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-14-20210318-s85-v8": {
     "summary": "Punto 4: desarrollar reglamentariamente las compensaciones a propietarios y arrendadores previstas en el Real Decreto-ley 37/2020, utilizando recursos del Plan Estatal de Vivienda. El punto fue rechazado.",
     "sources": [
-      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-14-20210318-s85-v9": {
-    "summary": "Se debatió una petición al Gobierno relativa al trato institucional a las víctimas del terrorismo de ETA.",
-    "detailPending": true
+    "summary": "Se votó una moción que solicitaba actuaciones del Gobierno respecto del trato a las víctimas del terrorismo de ETA. Se trataba de una petición política, no de un cambio automático de las indemnizaciones ni de otros derechos legales. El pleno rechazó la moción.",
+    "detailPending": true,
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-246.PDF",
+      "https://www.congreso.es/es/web/guest/busqueda-de-iniciativas?_iniciativas_id=173%2F000059&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "locator": "Diario de Sesiones 89 y BOCG 246, apartado de mociones.",
+    "detailReason": "La petición concreta debe cotejarse en el texto íntegro de la moción y sus enmiendas.",
+    "dossier": "173/000059"
   },
   "congreso-14-20210318-s85-v10": {
     "summary": "Se sometió a votación el texto preparado por la comisión para adaptar la legislación judicial y penal a la reforma del Registro Civil."
@@ -87,18 +108,25 @@ export const reviewedCongressNotes: Record<string, { summary: string; detailPend
     "summary": "Se votó el conjunto de la reforma electoral destinada a facilitar que los españoles residentes en el extranjero ejercieran el derecho de voto."
   },
   "congreso-14-20220203-s149-v1": {
-    "summary": "Se votó exclusivamente la enmienda número 7 del Grupo Vasco a la propuesta que buscaba sancionar penalmente el acoso a mujeres que acudían a clínicas para abortar.",
+    "summary": "La enmienda 7 del Grupo Vasco proponía añadir una disposición final a la reforma penal sobre acoso en clínicas de interrupción del embarazo. Se votó esa disposición, no la totalidad del nuevo delito.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/web/guest/proposiciones-de-ley?_iniciativas_id=122%2F000143&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=15",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=28"
+    ],
+    "dossier": "122/000143",
+    "locator": "BOCG B 167-4, páginas 15 y 28, enmienda 7.",
+    "detailReason": "Identificada la disposición final nueva; el alcance de su redacción íntegra requiere cotejo."
   },
   "congreso-14-20220203-s149-v2": {
-    "summary": "Se votó en bloque el conjunto de enmiendas del Grupo Popular a esa propuesta penal sobre acoso en clínicas de interrupción del embarazo. No fue una votación final de toda la ley.",
+    "summary": "Se votó en bloque las modificaciones del Grupo Popular a la reforma penal sobre acoso en clínicas de interrupción del embarazo. El índice oficial identifica propuestas sobre la exposición de motivos (8), el artículo que creaba el nuevo delito (9) y las disposiciones finales (10 y 11). No era una aprobación de toda la ley.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/web/guest/proposiciones-de-ley?_iniciativas_id=122%2F000143&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=28"
+    ],
+    "dossier": "122/000143",
+    "locator": "BOCG B 167-4, índice de enmiendas al articulado, página 28.",
+    "detailReason": "El índice permite localizar las propuestas; falta confirmar cuáles quedaron vivas y cotejar su texto exacto."
   },
   "congreso-14-20220201-s147-v1": {
     "summary": "Se decidió si iniciar la tramitación de la propuesta asturiana para reconocer como estratégica la industria española que consume grandes cantidades de electricidad."
@@ -155,76 +183,110 @@ export const reviewedCongressNotes: Record<string, { summary: string; detailPend
     ]
   },
   "congreso-14-20230518-s262-v1": {
-    "summary": "Se sometieron a votación las enmiendas 85 del Grupo Vasco al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas 85 del Grupo Vasco al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 85: apartado 5 del artículo 35.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 1.",
+    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v2": {
-    "summary": "Se sometieron a votación las enmiendas 86 del Grupo Vasco al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas 86 del Grupo Vasco al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 86: artículo 42.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 2.",
+    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v3": {
-    "summary": "Se sometieron a votación las enmiendas 117 y 142 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas 117 y 142 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 117 y 142: artículos 2 y 44. En la enmienda 142 se proponía recabar previamente la opinión del supervisor financiero competente al establecer un criterio común para resolver reclamaciones. El texto exacto de la 117 no se ha cotejado.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 3.",
+    "detailReason": "Está documentada la enmienda 142; la 117 solo está localizada en el artículo 2."
   },
   "congreso-14-20230518-s262-v4": {
-    "summary": "Se sometieron a votación las enmiendas 119 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas 119 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 119: artículo 2.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 4.",
+    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v5": {
-    "summary": "Se sometieron a votación las enmiendas 125 y 134 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas 125 y 134 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 125 y 134: artículos 5 y 38.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 5.",
+    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v6": {
-    "summary": "Se sometieron a votación las enmiendas 133 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas 133 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 133: artículo 20.5.b.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 6.",
+    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v7": {
-    "summary": "Se sometieron a votación las enmiendas 151 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
-    "detailPending": true,
+    "summary": "La enmienda 151 de Ciudadanos proponía incorporar automáticamente a la nueva autoridad de defensa del cliente financiero al personal de los servicios de reclamaciones de los supervisores. Podría solicitar permanecer en su organismo anterior en un plazo de quince días hábiles, sujeto a aceptación. También preveía compatibilizar funciones para tramitar reclamaciones ya iniciadas. Se votó esa disposición transitoria, no el conjunto del proyecto.",
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=107",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5, páginas 106-107, enmienda 151; Diario de Sesiones 271, votación 7."
   },
   "congreso-14-20230518-s262-v8": {
-    "summary": "Se sometieron a votación las enmiendas restantes de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas restantes de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: restantes: artículos 13, 42, 43, 53 y apartados IV y V de la exposición de motivos, según el listado de enmiendas mantenidas, excluidas las votadas por separado.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 8.",
+    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v9": {
-    "summary": "Se sometieron a votación las enmiendas 18, 19 y 26 del Grupo Plural al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo.",
+    "summary": "Se sometieron a votación las enmiendas 18, 19 y 26 del Grupo Plural al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 18, 19 y 26: artículos 3.2.a, 3.2.d y 10.2 (nueva letra).",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
+    ],
+    "dossier": "121/000134",
+    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 9.",
+    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-15-20240620-s49-v19": {
     "summary": "Se votó mantener o derogar la reforma de los subsidios por desempleo y de determinadas medidas de conciliación familiar y laboral."
@@ -254,50 +316,74 @@ export const reviewedCongressNotes: Record<string, { summary: string; detailPend
     "summary": "Se votó el punto 1 de una moción sobre las subidas del precio de la energía y sus efectos en la economía familiar. La fuente de resultados no reproduce la medida concreta de ese punto.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+    ],
+    "dossier": "173/000194",
+    "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 3, expediente 173/000194.",
+    "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
   },
   "congreso-15-20260930-s202-v4": {
     "summary": "Se votó el punto 2 de una moción sobre las subidas del precio de la energía y sus efectos en la economía familiar. La fuente de resultados no reproduce la medida concreta de ese punto.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+    ],
+    "dossier": "173/000194",
+    "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 4, expediente 173/000194.",
+    "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
   },
   "congreso-15-20260930-s202-v5": {
     "summary": "Se votó el punto 3 de una moción sobre las subidas del precio de la energía y sus efectos en la economía familiar. La fuente de resultados no reproduce la medida concreta de ese punto.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+    ],
+    "dossier": "173/000194",
+    "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 5, expediente 173/000194.",
+    "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
   },
   "congreso-15-20260930-s202-v6": {
     "summary": "Se votó una moción sobre la actuación gubernamental en relación con la situación de seguridad en Ceuta.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+    ],
+    "dossier": "173/000195",
+    "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 6, expediente 173/000195.",
+    "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
   },
   "congreso-15-20260930-s202-v7": {
-    "summary": "Se votaron juntos los puntos 1, 2 y 4 del primer bloque de una moción sobre la gestión de Defensa en Ceuta. No se votaba el resto de la moción.",
+    "summary": "Se votaron juntos los puntos 1, 2 y 4 del primer bloque de una moción sobre la gestión de Defensa en Ceuta. No se votaba el resto de la moción. Este bloque fue rechazado. El expediente oficial consta como aprobado con modificaciones.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=173/000196&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "173/000196",
+    "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 7, expediente 173/000196.",
+    "detailReason": "El expediente y el resultado de este bloque están confirmados; el texto concreto de las medidas no se ha recuperado."
   },
   "congreso-15-20260930-s202-v8": {
-    "summary": "Se votó por separado el punto 3 del primer bloque de la moción sobre la gestión de Defensa en Ceuta.",
+    "summary": "Se votó por separado el punto 3 del primer bloque de la moción sobre la gestión de Defensa en Ceuta. Este punto fue aprobado. El expediente oficial consta como aprobado con modificaciones.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=173/000196&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "173/000196",
+    "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 8, expediente 173/000196.",
+    "detailReason": "El expediente y el resultado de este bloque están confirmados; el texto concreto de las medidas no se ha recuperado."
   },
   "congreso-15-20260930-s202-v9": {
-    "summary": "Se votó el segundo bloque de la moción sobre la gestión de Defensa en Ceuta, por separado del primer bloque.",
+    "summary": "Se votó el segundo bloque de la moción sobre la gestión de Defensa en Ceuta, por separado del primer bloque. Este bloque fue aprobado. El expediente oficial consta como aprobado con modificaciones.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=173/000196&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "173/000196",
+    "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 9, expediente 173/000196.",
+    "detailReason": "El expediente y el resultado de este bloque están confirmados; el texto concreto de las medidas no se ha recuperado."
   },
   "congreso-15-20260930-s202-v10": {
     "summary": "Se votó si devolver al Gobierno el proyecto de medidas contra la violencia vicaria. Rechazar la devolución permitía que continuara su tramitación, sin aprobar todavía la ley.",

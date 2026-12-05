@@ -287,3 +287,7 @@ La ficha reúne el contexto legislativo y el recuento por grupo. Los cortes vers
 ## Identidad documental compartida de las votaciones (2026-12-05)
 
 La ficha pública se agrupa por legislatura, fecha, sesión y número acreditados; los IDs editoriales previos se conservan como alias. No se usa similitud de títulos ni expediente como identidad. El registro consolida reintentos y la puerta de publicación bloquea recuentos incompatibles y posibles coincidencias sin número acreditado. Alternativa descartada: deduplicar solo en la interfaz por título, que perdería actos distintos y no protegería las actualizaciones. Véase [flujo de actualización](UPDATE_PIPELINE.md#identidad-de-votación-y-prevención-de-duplicados).
+
+## Evidencia accesible y límites de explicación (2026-12-05)
+
+Se muestra el texto original del registro y los localizadores del acto cuando el documento íntegro no es accesible. Los enlaces descubiertos en el expediente oficial se guardan por legislatura, sin generar PDF por sustitución de extensión. Los resúmenes parciales no se convierten en hechos jurídicos verificados por el mero hecho de localizar un boletín.

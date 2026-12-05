@@ -123,3 +123,7 @@ El [ensayo del lote diario en GitHub](https://github.com/ivirocker/observatorio-
 
 La [PR 7](https://github.com/ivirocker/observatorio-de-derechos/pull/7) se integró en `main` como `c57fb339`. La [verificación de aplicación](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47496204392) superó 122 pruebas unitarias/de integración y 40 recorridos Playwright, lint, tipos, datos y compilación. El [despliegue](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47496310594) verificó la misma revisión por HTTPS. La adquisición diaria real del nuevo código queda pendiente del siguiente lote; los casos sin identidad suficiente o recuentos incompatibles requieren cotejo, sin fusionar por similitud de título.
 La consolidación aplica una identidad oficial común a las tres fuentes, preserva alias, evidencia y contexto, y bloquea conflictos antes de publicar. Auditoría de partida: 71 registros únicos y 11 coincidencias documentadas entre fuentes; no se retiraron actos ni archivos históricos.
+
+## Cobertura documental de las fichas (2026-12-05)
+
+La PR 8 fue publicada con 126 pruebas unitarias/de integración y 40 recorridos de navegador. La siguiente mejora amplía las 21 notas parciales con referencias oficiales y localizadores, explica el límite de lo acreditado y recupera publicaciones de expedientes en el lote diario. No se declara completo el texto de una enmienda que no se haya cotejado.

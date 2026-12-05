@@ -146,7 +146,7 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
       .filter((entry) => entry && entry !== record.title).join(' · '), date: record.date, stage: 'Votación del Pleno',
       legislature: ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'][legislature - 14] ?? String(legislature),
       groups, tallies: record.tallies, outcome: record.byAssent === 'yes' ? 'approved' : 'unknown',
-      changes: [], initiativeIds: [], officialUrl: record.detailUrl ?? sessionUrl ?? record.url, dossier: record.dossier ?? undefined, record: { register: record } });
+      changes: [], initiativeIds: [], officialUrl: record.detailUrl ?? sessionUrl ?? record.url, dossier: explanation.dossier, record: { register: record } });
   }
   return [...rows.values()].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'es'));
 }
