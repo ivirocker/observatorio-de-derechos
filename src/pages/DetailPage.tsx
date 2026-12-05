@@ -70,6 +70,10 @@ export function LinkedLaw({ change, catalog }: { change: Change; catalog: Catalo
     <div className="vote-context-body">
     <p>{change.legalReference} · {change.jurisdiction} · {change.category}</p>
     <p>{change.summary}</p>
+    <section className="right-section" aria-labelledby={sectionId + '-affected'}>
+      <h2 id={sectionId + '-affected'}>¿A quién afecta esta medida?</h2>
+      <p>{change.collectives.join(', ') || 'Colectivos pendientes de identificar documentalmente.'}</p>
+    </section>
     <BeforeAfter change={change} sources={sources} detailed />
     <ImpactAssessment change={change} sources={sources} detailed />
     <section className="right-section" aria-labelledby={sectionId + '-limits'}>

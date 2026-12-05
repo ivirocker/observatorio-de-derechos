@@ -4,6 +4,8 @@ import type { CongressVote } from './congress-votes';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
 import type { ComparisonValue } from '../../shared/model/comparison.ts';
 import { collectiveLabel } from './parliamentary';
+import { readableSourceUrl } from './readable-sources';
+import { reviewedVoteCollectives } from './reviewed-vote-collectives';
 
 type Quantity = Extract<ComparisonValue, { kind: 'quantity' }>;
 type Comparison = { before: string; proposed: string; basis: string };
@@ -14,6 +16,7 @@ export type CitizenVoteSummary = {
   outcome: string;
   consequence: string;
   context?: string;
+  affectedSource?: string;
   scope?: string;
   verification: { level: 'documented' | 'partial' | 'pending'; label: string; detail: string };
   comparison?: Comparison;
@@ -68,9 +71,25 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : isConsideration ? 'El Congreso ' + verb + ' iniciar la tramitación de la propuesta.'
     : isAmendment ? 'El Congreso ' + verb + ' los cambios sometidos a esta votación.'
     : 'El Congreso ' + verb + ' el texto o la decisión sometida a esta votación.';
-  const affected = row?.collectiveIds.length ? row.collectiveIds.map(collectiveLabel).join(', ')
-    : vote.changes.length ? [...new Set(vote.changes.flatMap(change => change.collectives))].join(', ') || 'Pendiente de identificar.'
-    : fact?.affected ?? 'Colectivos concretos pendientes de identificar documentalmente.';
+  // The official identity survives reconciliations with the catalogue and verified initiatives.
+  const review = vote.identity ? reviewedVoteCollectives[vote.identity] : undefined;
+  const factAffected = explanation?.fact;
+  const affected = review?.text
+    ?? (row?.collectiveIds.length ? row.collectiveIds.map(collectiveLabel).join(', ') : undefined)
+    ?? factAffected?.affected
+    ?? ([...new Set(vote.changes.flatMap(change => change.collectives))].join(', ') || 'Colectivos concretos pendientes de identificar documentalmente.');
+  const context = review?.scope === 'apartado' ? 'Se muestra el alcance general. Falta confirmar los colectivos de este apartado concreto.'
+    : review?.scope === 'enmienda' ? 'Se muestra el alcance general del expediente. Falta confirmar los colectivos de las enmiendas exactas.'
+    : review?.scope === 'decreto' ? 'El voto era sobre el decreto completo. Los requisitos dependían de cada medida.'
+    : review?.scope === 'trámite' ? 'El trámite no cambió por sí mismo los derechos de estos colectivos.'
+    : review || row ? undefined
+    : factAffected?.contentPending ? 'La documentación es parcial. El alcance concreto puede requerir cotejar el texto íntegro del acto.'
+    : !factAffected && vote.changes.length ? 'Los colectivos indicados corresponden a las normas vinculadas. No acreditan el alcance completo de esta votación.'
+    : undefined;
+  const affectedSource = review || factAffected
+    ? readableSourceUrl(review?.source ?? factAffected?.sources[0] ?? factAffected?.resultSource)
+      ?? readableSourceUrl(vote.sessionUrl)
+    : undefined;
   // Use one clear statement about the act, leaving the measure and subsequent effect to separate rows.
   const act = row && isReturn ? 'Se votó si devolver el proyecto al Gobierno, no la aprobación definitiva de la ley.'
     : row && isRatification ? 'Se votó si mantener el decreto-ley o rechazar su convalidación.'
@@ -89,12 +108,12 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     verification: citizenExplanationLevel(vote,initiatives) === 'documented'
       ? { level: 'documented', label: 'Resumen con respaldo documental', detail: 'Propuesta y consecuencia acreditadas en el expediente revisado. No garantiza una revisión de todas las medidas ni de su vigencia actual.' }
       : citizenExplanationLevel(vote,initiatives) === 'partial'
-        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: fact ? fact.contentPending ? 'El resultado formal está acreditado, pero falta completar el contenido de la propuesta. Consulta el apartado de documentación pendiente.' : 'El resultado formal y el alcance histórico descrito están acreditados; la revisión de todos los artículos y de su vigencia actual puede estar pendiente.' : 'El asunto cuenta con una explicación editorial; pueden faltar colectivos, resultado formal o efectos jurídicos.' }
+        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: fact ? fact.contentPending ? 'El resultado formal está acreditado, pero falta completar el contenido de la propuesta. Consulta el apartado de documentación pendiente.' : 'El resultado formal y el alcance histórico descrito están acreditados; la revisión de todos los artículos y de su vigencia actual puede estar pendiente.' : 'El asunto cuenta con una explicación editorial; puede faltar documentación sobre el alcance, el resultado formal o los efectos jurídicos.' }
         : { level: 'pending', label: 'Resumen pendiente de completar', detail: 'La información disponible identifica el acto, pero faltan comprobaciones de su contenido o efectos.' },
     scope: (row || fact) && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
       : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'
       : undefined,
-    context: row ? undefined : vote.changes.length ? 'Los colectivos indicados corresponden a las normas vinculadas; no acreditan el alcance completo de esta votación.' : undefined,
+    context, affectedSource,
     comparison: row && !isBillProcedure ? comparison(row) : undefined,
   };
 }

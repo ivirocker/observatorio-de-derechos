@@ -27,7 +27,7 @@ export function CitizenVoteOverview({ summary }: { summary: CitizenVoteSummary }
           <p>{summary.comparison.basis}. La propuesta no equivale al resultado.</p>
         </dd>
       </div>}
-      <div><dt>¿A quién afectaba?</dt><dd>{summary.affected}{summary.context && <p className="vote-source-note">{summary.context}</p>}</dd></div>
+      <div><dt>¿A quién afectaba?</dt><dd>{summary.affected}{summary.context && <p className="vote-source-note">{summary.context}</p>}{summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource}>Fuente sobre los colectivos</a></p>}</dd></div>
       <div><dt>¿Qué ocurrió?</dt><dd>{summary.outcome}</dd></div>
       <div><dt>¿Qué supuso en la práctica?</dt><dd><HighlightedText value={summary.consequence} /></dd></div>
     </dl>

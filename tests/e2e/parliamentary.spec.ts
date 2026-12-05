@@ -166,7 +166,7 @@ test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten
   await expect(summary).toContainText('convalidó el real decreto-ley');
   await expect(page.getByRole('link', { name: /primer decreto derogado/ })).toBeVisible();
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-3');
-  await expect(summary).toContainText('Trabajadores autónomos');
+  await expect(summary).toContainText('Personas trabajadoras autónomas');
   await expect(summary).toContainText('El proyecto caducó');
   await expect(summary).toContainText('no derogó');
   await expect(summary).toContainText('trámite del proyecto');
