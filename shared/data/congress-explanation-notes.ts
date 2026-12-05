@@ -34,7 +34,14 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "detailReason": "Se acredita la aprobación del bloque; no se ha cotejado individualmente toda la redacción de las enmiendas."
   },
   "congreso-14-20210318-s85-v2": {
-    "summary": "Se propuso que las leyes y las políticas públicas tuvieran en cuenta las consecuencias para los pueblos y las zonas rurales. Se votó un texto acordado entre varios grupos."
+    "summary": "Se votó una propuesta transaccional para considerar el medio rural en las políticas públicas. El Diario de Sesiones corregido declara aprobada la propuesta, pero el número de abstenciones difiere del registro agregado.",
+    "detailPending": true,
+    "dossier": "162/000552",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=30"
+    ],
+    "locator": "Diario de Sesiones 89-C1, página 30.",
+    "detailReason": "El registro indica 197 votos a favor, 0 en contra y 149 abstenciones. El Diario corregido indica 197 a favor, 0 en contra y 150 abstenciones. Se mantienen los recuentos del fichero oficial y queda pendiente reconciliar el desglose; el resultado formal del acta es aprobación."
   },
   "congreso-14-20210318-s85-v3": {
     "summary": "Se propuso fomentar en la enseñanza la libertad de pensamiento y la capacidad del alumnado para formarse su propio criterio, mediante un texto acordado entre varios grupos."

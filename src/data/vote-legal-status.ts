@@ -77,10 +77,10 @@ export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInv
   const fact=vote.explanation?.fact;
   if(fact?.law && fact.outcome===vote.outcome) {
     const law=fact.law;
-    return [{status:law.repealedOn?'repealed':'unknown',title:law.title,scope:'Instrumento vinculado a la convalidación',
+    return [{status:law.repealedOn?'repealed':'unknown',title:law.title,scope:'Instrumento vinculado al acto parlamentario',
       reviewedOn:congressFactsReviewedOn,dates:[{label:'Publicación en el BOE',date:law.publishedOn},...(law.repealedOn?[{label:'Derogación',date:law.repealedOn}]:[])],
       sources:readableSourceUrls([law.source,fact.resultSource]),note:fact.consequence,
-      uncertainties:law.repealedOn?['El estado posterior de las medidas individualmente requiere revisar las normas que pudieron sustituirlas.']:['La convalidación acredita la decisión parlamentaria, no la vigencia actual de cada artículo.']}];
+      uncertainties:law.repealedOn?['El estado posterior de las medidas individualmente requiere revisar las normas que pudieron sustituirlas.']:['La decisión parlamentaria y la publicación no acreditan por sí solas la vigencia actual de cada artículo.']}];
   }
   return [pending('Medida sometida a votación', 'El recuento o el resultado parlamentario no acredita por sí solo la entrada en vigor, derogación ni el estado actual. Falta vincular evidencia jurídica suficiente.')];
 }

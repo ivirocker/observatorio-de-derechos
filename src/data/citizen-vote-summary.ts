@@ -39,7 +39,7 @@ function comparison(row: ParliamentaryInitiative): Comparison | undefined {
 export function citizenExplanationLevel(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]): CitizenVoteSummary['verification']['level'] {
   const row = documentedInitiative(vote,initiatives);
   if (row && row.proposed && row.resulting && vote.outcome !== 'unknown') return 'documented';
-  return vote.explanation && !vote.explanation.detailPending ? 'partial' : 'pending';
+  return vote.explanation && (vote.explanation.fact?.outcome === vote.outcome || !vote.explanation.detailPending) ? 'partial' : 'pending';
 }
 
 export function citizenVoteSummary(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]): CitizenVoteSummary {
@@ -89,7 +89,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     verification: citizenExplanationLevel(vote,initiatives) === 'documented'
       ? { level: 'documented', label: 'Resumen con respaldo documental', detail: 'Propuesta y consecuencia acreditadas en el expediente revisado. No garantiza una revisión de todas las medidas ni de su vigencia actual.' }
       : citizenExplanationLevel(vote,initiatives) === 'partial'
-        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: fact ? 'El resultado formal y el alcance histórico descrito están acreditados; la revisión de todos los artículos y de su vigencia actual puede estar pendiente.' : 'El asunto cuenta con una explicación editorial; pueden faltar colectivos, resultado formal o efectos jurídicos.' }
+        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: fact ? fact.contentPending ? 'El resultado formal está acreditado, pero falta completar el contenido de la propuesta. Consulta el apartado de documentación pendiente.' : 'El resultado formal y el alcance histórico descrito están acreditados; la revisión de todos los artículos y de su vigencia actual puede estar pendiente.' : 'El asunto cuenta con una explicación editorial; pueden faltar colectivos, resultado formal o efectos jurídicos.' }
         : { level: 'pending', label: 'Resumen pendiente de completar', detail: 'La información disponible identifica el acto, pero faltan comprobaciones de su contenido o efectos.' },
     scope: (row || fact) && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
       : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'

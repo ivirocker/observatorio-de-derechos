@@ -69,3 +69,13 @@ it('vincula resultados cotejados con el acto exacto y no con el mero recuento',(
   const commission=matched.find(row=>reviewedCongressFact(row)?.tallies);
   expect(reviewedCongressFact({...commission!,tallies:{...commission!.tallies,for:0}})).toBeUndefined();
 });
+
+it('conserva una divergencia documentada sin alterar recuentos',()=>{
+  const rows=parseCongressYear(JSON.parse(readFileSync('public/data/congress/2021.json','utf8')),'2021');
+  const row=rows.find(row=>row.url.includes('/Sesion085/20210318/Votacion002/'))!;
+  expect(row.tallies.abstentions).toBe(149);
+  const exp=explainCongressRecord(row);
+  expect(exp.detailPending).toBe(true);
+  expect(exp.detailReason).toContain('150 abstenciones');
+  expect(exp.fact).toBeUndefined();
+});

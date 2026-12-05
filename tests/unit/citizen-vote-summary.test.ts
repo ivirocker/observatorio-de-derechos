@@ -87,3 +87,17 @@ it('el filtro de explicaciones comparte el nivel real de la ficha incluso para r
   expect(documented).toBeDefined();
   expect(citizenExplanationLevel({...documented!,explanation:{...documented!.explanation!,detailPending:false}},[])).toBe('partial');
 });
+
+it('diferencia la certeza del resultado y el contenido parcial de una enmienda',()=>{
+  const rows=parseCongressYear(JSON.parse(readFileSync('public/data/congress/2023.json','utf8')),'2023');
+  const votes=congressVotes([],undefined,rows);
+  const a=votes.find(v=>v.identity==='congreso-14-20230518-s262-v1')!;
+  const b=votes.find(v=>v.identity==='congreso-14-20230518-s262-v2')!;
+  expect(a.outcome).toBe('rejected');
+  expect(citizenVoteSummary(a,[]).proposal).toContain('seis años');
+  expect(b.outcome).toBe('rejected');
+  expect(b.explanation?.detailPending).toBe(true);
+  expect(b.explanation?.detailReason).toContain('umbral exacto');
+  expect(citizenVoteSummary(b,[]).verification.level).toBe('partial');
+  expect(citizenVoteSummary(b,[]).verification.detail).toContain('falta completar');
+});
