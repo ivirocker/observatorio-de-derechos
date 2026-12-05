@@ -13,3 +13,7 @@ export function newsEventDate(params:URLSearchParams,today:string) {
 export function newsEventPath(item:NewsItem) {
   return withParams(paths.news,{on:item.date,event:item.id,view:item.kind==='historical'||item.kind==='correction'?'archive':'',type:item.kind});
 }
+
+export function newsStart(today: string, days: number) {
+  return new Date(Date.parse(today + 'T00:00:00Z') - (days - 1) * 86_400_000).toISOString().slice(0,10);
+}
