@@ -111,3 +111,7 @@ El listado de Novedades reutiliza `VoteCard` y `.vote-list`, con los mismos toke
 ## Novedades: propuesta de rediseño fase 1
 
 En la rama de revisión, el encabezado breve precede a los botones de periodo. El resumen del intervalo distingue Actualidad (votaciones y hitos de normas) de Archivo y mejoras (altas históricas y correcciones), y sus indicadores actúan como filtros. La ficha comparte superficie, tipografía y gestos con Votaciones, pero prioriza el título y el hecho fechado. Los recuentos parlamentarios solo se muestran en las tarjetas de votaciones recientes; el resto remite a la ficha relacionada. Las fuentes y la metodología se mantienen accesibles en desplegables. Los recuentos son de hechos, no de leyes ni derechos ganados. La aprobación y pruebas de navegador están pendientes.
+
+## Novedades: síntesis ciudadana
+
+La fase 2 propone explicar la propuesta, colectivos y consecuencia de cada votación con la síntesis ya utilizada en su detalle. Los hitos legales muestran su tipo específico y, cuando hay evidencia, contexto de la medida fechado; no se presenta la consecuencia de la votación como efecto del hito. Los avisos de alcance se mantienen visibles y las fuentes de contexto se diferencian de las del hecho. No se truncan las cautelas. Pendiente de validación y publicación.

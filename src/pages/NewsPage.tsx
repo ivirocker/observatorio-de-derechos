@@ -7,7 +7,7 @@ import { newsStart, newsTypes, weeklyNewsSummary, type NewsKind } from '../data/
 import { madridDay } from '../data/recent-votes';
 import { EmptyState } from '../components/Interface';
 import { formatDate, formatNumber } from '../design-system/format';
-import { VoteCard, NewsCardSources } from '../components/VoteCard';
+import { VoteCard, NewsCardContent } from '../components/VoteCard';
 import { voteLegalStatus } from '../data/vote-legal-status';
 import type { PersonalLibrary } from '../data/personal-library';
 import { paths, replaceParams, votePath, withParams } from '../navigation/routes';
@@ -84,9 +84,9 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
     </div>
     {items.length ? <ul className="vote-list news-feed">{items.slice((currentPage-1)*pageSize, currentPage*pageSize).map(item => {
       const vote = item.voteId ? voteById.get(item.voteId) : undefined;
-      return <li key={item.id}>{vote ? <VoteCard vote={vote} news={item} personal={personal} legalItems={voteLegalStatus(vote, inventory, catalog)} href={withParams(votePath(vote.id), {volver:back})}/> : <article className="vote-card news-card-static">
-        <div className="card-meta"><span className="news-kind">{newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
-        <h3>{item.title}</h3><p className="news-card-description">{item.description}</p><NewsCardSources item={item}/>
+      return <li key={item.id}>{vote ? <VoteCard vote={vote} news={item} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote, inventory, catalog)} href={withParams(votePath(vote.id), {volver:back})}/> : <article className="vote-card news-card-static">
+        <div className="card-meta"><span className="news-kind">{item.milestone ?? newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
+        <h3>{item.title}</h3><NewsCardContent item={item}/>
       </article>}</li>;
     })}</ul> : !pending && <EmptyState>
       <strong>{news.partial ? 'No hay resultados con los datos disponibles' : 'No hay novedades registradas'}</strong>

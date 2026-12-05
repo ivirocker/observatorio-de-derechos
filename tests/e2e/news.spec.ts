@@ -76,6 +76,9 @@ test('las novedades conservan la tarjeta, las acciones y las fechas sin confundi
     expect(await newsCard.evaluate(element=>{const s=getComputedStyle(element);return [s.paddingInlineStart,s.borderRadius,s.backgroundColor,getComputedStyle(element.querySelector('h2')!).fontSize];})).toEqual(styles);
     await expect(newsCard.locator('.news-kind')).toHaveText('Votaciones recientes');
     await expect(newsCard.locator('.vote-legal-preview')).toBeVisible();
+    await expect(newsCard.locator('.news-affected')).toContainText('A quién afecta la propuesta');
+    await expect(newsCard.locator('.news-consequence')).toContainText('Qué supuso la votación');
+    await expect(newsCard.locator('.news-card-description')).toContainText('Qué se proponía');
     await expect(newsCard.locator('h2 a')).toHaveCSS('text-decoration-line','none');
     expect(await newsCard.evaluate(el=>Boolean(el.querySelector('h2')!.compareDocumentPosition(el.querySelector('.card-facts')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     const href=(await newsCard.locator('h2 a').getAttribute('href'))!;
@@ -110,6 +113,9 @@ test('las novedades conservan la tarjeta, las acciones y las fechas sin confundi
       await expect(event.locator('.news-related-vote time')).toHaveCount(1);
       await expect(event.locator('.congress-tally-panel')).toHaveCount(0);
       await expect(event.locator('.vote-decision')).toHaveCount(0);
+      await expect(event.locator('.news-card-description')).toContainText('Qué ha ocurrido');
+      await expect(event.locator('.news-affected')).toBeVisible();
+      await expect(event.locator('.news-context-notes')).toBeVisible();
     }
   }
 });

@@ -1265,3 +1265,13 @@ summary:hover { text-decoration: underline; }
 @media (max-width: 360px) {
   .news-page .news-types .button { flex-direction: column; align-items: flex-start; justify-content: center; }
 }
+
+/* Novedades: síntesis ciudadana y alcance documental, sin truncar el significado. */
+.news-citizen-content { display: grid; gap: .55rem; min-inline-size: 0; margin-block: .2rem .55rem; }
+.news-citizen-content p { margin: 0; line-height: 1.5; font-size: .88rem; overflow-wrap: anywhere; }
+.news-citizen-content strong { color: var(--ink); font-weight: 650; }
+.news-citizen-content .news-card-description { margin: 0; color: var(--ink); }
+.news-citizen-content .news-context-title, .news-citizen-content .vote-source-note { color: var(--muted); font-size: .8rem; }
+.news-citizen-content .news-context-notes { border-inline-start: 2px solid var(--line); padding-inline-start: .55rem; display: grid; gap: .3rem; }
+.news-citizen-content .news-context-notes p, .news-source-group { font-size: .78rem; color: var(--muted); }
+.news-source-group { margin: .4rem 0 .1rem; font-weight: 650; }

@@ -353,3 +353,10 @@ Se extrae `VoteCard` y su superficie de interacción a un componente común. Nov
 - Conserva catálogo, fuentes, navegación, gestos y enlaces antiguos. Pruebas Playwright actualizadas para siete anchos y ambos temas; ejecución en GitHub Actions y aprobación de publicación pendientes.
 
 La rama `review/novedades-fase-1` contiene la propuesta; no se ha integrado en main ni desplegado. El entorno del asistente no permite clonar el repositorio ni ejecutar npm con sus dependencias. El workflow de verificación de PR es la comprobación pendiente; no se declara superada.
+
+## 2026-12-05 · Novedades, fase 2 (propuesta)
+
+- Síntesis ciudadana reutilizada de la ficha detallada: propuesta, colectivos, consecuencia de la votación y cautelas de alcance. Los hitos legales se etiquetan por su hecho específico y muestran contexto de la medida solo con respaldo documental, sin atribuirles la consecuencia de otra votación. Archivo y correcciones se mantienen como hechos editoriales.
+- Fuentes del hecho y del contexto diferenciadas, textos sin truncado y pruebas de regresión de rechazo, hitos y cobertura pendiente. Sin nuevas afirmaciones jurídicas ni modificación del catálogo. Pruebas y publicación pendientes de comprobación y autorización.
+
+Rama de revisión `review/novedades-fase-2`. Reutiliza el contenido documentado existente; no constituye un nuevo cotejo jurídico ficha por ficha. El despliegue de la fase 1 se verificó en https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47565522360. La fase 2 se valida mediante CI de PR; no se declara superada antes del resultado.

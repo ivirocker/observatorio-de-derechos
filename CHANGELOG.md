@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-05 · Novedades, fase 2 (propuesta)
+
+- Síntesis ciudadana reutilizada de la ficha detallada: propuesta, colectivos, consecuencia de la votación y cautelas de alcance. Los hitos legales se etiquetan por su hecho específico y muestran contexto de la medida solo con respaldo documental, sin atribuirles la consecuencia de otra votación. Archivo y correcciones se mantienen como hechos editoriales.
+- Fuentes del hecho y del contexto diferenciadas, textos sin truncado y pruebas de regresión de rechazo, hitos y cobertura pendiente. Sin nuevas afirmaciones jurídicas ni modificación del catálogo. Pruebas y publicación pendientes de comprobación y autorización.
+
 ## 2026-12-05 · Novedades, rediseño fase 1 (propuesta sin publicar)
 
 - Separación de actualidad y archivo editorial, con periodos de 7/30/90 días, recuentos filtrables y sin repetir titulares en el resumen.

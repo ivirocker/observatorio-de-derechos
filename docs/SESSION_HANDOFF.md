@@ -279,3 +279,7 @@ Estilo de enlaces publicado en `f6d9721`, HTTPS confirmado en [47561676998](http
 ## Novedades: revisión de fase 1
 
 La propuesta se prepara en `review/novedades-fase-1`. No fusionar ni desplegar sin confirmación explícita. Revisar las comprobaciones de la PR (incluidas las capturas y pruebas de Novedades), resolver cualquier fallo y solicitar aceptación. Las fases posteriores de contenidos, búsqueda y optimización del contador no forman parte de esta rama.
+
+## Novedades: fase 2
+
+Fase 1 publicada y verificada por HTTPS en la ejecución 47565522360. Revisar la propuesta `review/novedades-fase-2`: verificar CI, comprobar los textos de las cuatro categorías y resolver fallos antes de solicitar aprobación de publicación. No confundir la consecuencia de una votación con un hito legal. La fase 3 (búsqueda y filtros temáticos) queda fuera del alcance.
