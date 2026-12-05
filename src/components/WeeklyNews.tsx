@@ -108,7 +108,7 @@ function OperationDetails({ news, end }: { news: Extract<News, { status: 'ready'
 }
 
 function BatchNews({ batch, expanded }: { batch: WeeklyBatch; expanded?: boolean }) {
-  const { from, to, days, comparisons, sampled, congress, senate, pendingBoe } = batch;
+  const { from, to, days, comparisons, sampled, congress, pendingBoe } = batch;
   const editions = days.filter(({ outcome }) => outcome === 'edition').length;
   const candidates = days.reduce((total, row) => total + row.candidates.length, 0);
   return (
@@ -136,7 +136,6 @@ function BatchNews({ batch, expanded }: { batch: WeeklyBatch; expanded?: boolean
       </details>}
       <ul aria-label="Muestra parlamentaria">
         <li>Congreso, {congress.status === 'pending' ? 'consulta pendiente o parcial' : 'muestra consultada'} ({congress.votes.length} votaciones con recuento en el periodo).</li>
-        <li>Senado, {senate.status === 'pending' ? 'consulta pendiente o parcial' : 'muestra consultada'} ({senate.sources.length} expedientes consultados).</li>
       </ul>
     </>
   );

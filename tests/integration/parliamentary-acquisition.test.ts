@@ -35,7 +35,8 @@ describe('reconstrucción parlamentaria', () => {
     const client = createSourceClient({ attempts: 1, minIntervalMs: 0, request: async (input) => {
       const url = new URL(String(input));
       requested.push(url.href);
-      if (url.hostname.endsWith('senado.es')) return new Response('Error temporal', { status: 503 });
+      if (url.hostname.endsWith('senado.es')) throw new Error('No debe consultar el Senado');
+      if (url.searchParams.get('targetDate') === '05/01/2020') return new Response('Error temporal', { status: 503 });
       const html = '<script>var diasVotaciones = [20191212, 20200104, 20200104, 20200105]</script><option> XIV Legislatura</option>';
       return new Response(html, { headers: { 'content-type': 'text/html' } });
     } });
@@ -44,9 +45,12 @@ describe('reconstrucción parlamentaria', () => {
     expect(Object.values(first.jobs).filter(({ day }) => day === '2020-01-04')).toHaveLength(1);
     expect(Object.values(first.jobs).some(({ day }) => day === '2019-12-12')).toBe(false);
     const restored = JSON.parse(JSON.stringify(first)) as typeof first;
+    restored.jobs['senate-catalog:https://www.senado.es/'] = { kind: 'senate-catalog', url: 'https://www.senado.es/', legislature: '', attempts: 0 };
     const second = await acquireParliament(client, restored, '2026-12-02', 12);
     const historicalCatalog = second.jobs['congress-catalog:https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XIV'];
     expect(historicalCatalog?.attempts).toBe(1);
+    expect(requested.some(url => new URL(url).hostname.endsWith('senado.es'))).toBe(false);
+    expect(second.jobs['senate-catalog:https://www.senado.es/']?.attempts).toBe(0);
     expect(Object.values(second.jobs).some(({ error }) => error === 'http-503')).toBe(true);
     expect(Object.values(second.jobs).some(({ day, error }) => day?.startsWith('2020-01-') && error === 'format')).toBe(true);
   });

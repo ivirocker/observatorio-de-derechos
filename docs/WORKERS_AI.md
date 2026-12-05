@@ -121,3 +121,7 @@ writeFileSync(publicFile, publicKey, { flag: 'wx' });
     Remove-Item Env:OBSERVATORIO_AI_ARCHIVE_PASSPHRASE
 }
 ```
+
+## Comprobación diaria de la cuenta
+
+El flujo diario y los lotes autorizados verifican el plan gratuito y los requisitos de archivo con `automation/ai/health.ts`; registra únicamente indicadores booleanos y presupuesto, nunca claves. Se prepara el material elegible del BOE también en la ejecución diaria. Si falla la preparación, se conserva la actualización parlamentaria; el resultado de IA permanece pendiente hasta que exista comparación verificable y se supere el bloqueo de cuota y archivo. La comprobación del plan no equivale a una inferencia. Las explicaciones de votaciones siguen el circuito de evidencia parlamentaria independiente.

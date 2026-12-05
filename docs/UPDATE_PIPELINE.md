@@ -78,7 +78,7 @@ La [reconstrucción histórica](HISTORICAL_BACKFILL.md) usa un flujo manual de a
 
 ## Lote diario e histórico
 
-Cada lote consulta hasta 20 recursos parlamentarios y 12 del BOE. Refresca el catálogo del Congreso, alterna sesiones recientes e históricas y vuelve a tomar trabajos pendientes de distintos años desde 2020. Conserva los puntos de control entre ejecuciones y continúa en el siguiente lote cuando una solicitud falla. La fuente puede publicar sesiones, corregir archivos o pasar jornadas sin actividad.
+Cada lote consulta hasta 40 recursos del Congreso y 20 del BOE. Refresca el catálogo del Congreso, alterna sesiones recientes e históricas y vuelve a tomar trabajos pendientes de distintos años desde 2020. Conserva los puntos de control entre ejecuciones y continúa en el siguiente lote cuando una solicitud falla. La fuente puede publicar sesiones, corregir archivos o pasar jornadas sin actividad.
 
 El registro en `public/data/congress/` publica los textos oficiales, fechas, expedientes identificados y resultados que se pueden verificar automáticamente. La agregación por grupo exige que los tres totales coincidan con el fichero oficial. Los votos sin grupo identificado conservan esa condición. Los nombres de diputados se descartan durante el procesamiento. Cada año se valida con la huella registrada en el índice. La aplicación conserva una copia local válida durante siete días.
 
@@ -101,3 +101,9 @@ La integración con `[backfill]` ejecuta también una auditoría HTTP de enlaces
 ## Fuentes legibles en la interfaz
 
 Cada actualización conserva la evidencia técnica original en el registro, pero el filtro central `src/data/readable-sources.ts` impide publicarla como enlace ciudadano. Las pruebas unitarias y de navegación comprueban las fichas del corte, incluidas las secciones plegadas. No se sustituye un JSON por un PDF supuesto.
+
+## Refuerzo de la actualización autónoma (2026-12-05)
+
+Se duplica el presupuesto parlamentario de 20 a 40 consultas y se eleva el del BOE de 12 a 20. No se consultan nuevas fuentes del Senado en los procesos automáticos; se conservan los puntos de control históricos. El trabajo diario también intenta adquirir comparaciones oficiales para IA, dentro de un límite de cuatro minutos y sin impedir el lote parlamentario si falla. La comprobación de Workers AI informa exclusivamente de configuración, plan gratuito, clave de archivo y presupuesto, sin imprimir credenciales. La inferencia sigue limitada por el bloqueo diario, material elegible y revisión editorial; no se publican borradores como hechos. Se intenta recuperar el objeto literal explícitamente rotulado del expediente oficial, sin equipararlo al texto de una enmienda. La preparación tiene un techo de 25 minutos en runner público; sin servicios de pago.
+
+El lote incorpora también recuperación de fragmentos literales de enmiendas individuales desde BOCG oficiales, únicamente si el documento identifica un único expediente y el número y grupo coinciden de forma explícita. Conserva huella, página y cita acotada; los bloques, textos ambiguos, documentos escaneados o sin coincidencia quedan pendientes de cotejo. No se convierte el fragmento en una conclusión jurídica automática. Se usa `pdftotext` disponible en el runner; un fallo no detiene la adquisición.

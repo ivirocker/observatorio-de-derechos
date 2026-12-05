@@ -13,7 +13,7 @@ import { select } from '../history/selection.ts';
 import { selectBoeVersions } from '../legislation/boe-versions.ts';
 import { createBoeConnector } from '../sources/boe.ts';
 import { createSourceClient, SourceError, type SourceClient } from '../sources/http.ts';
-import { collectCongress, collectSenate } from './parliament.ts';
+import { collectCongress } from './parliament.ts';
 import { openWeeklyState, prepareAiSelection, writeWeeklyJson } from './state.ts';
 
 const publicData = new URL('../../public/data/', import.meta.url);
@@ -120,16 +120,15 @@ export async function collectBoe(client: SourceClient, from: string, to: string)
 }
 
 async function collectWindow(from: string, to: string) {
-  const [boe, congress, senate] = await Promise.all([
+  const [boe, congress] = await Promise.all([
     collectBoe(createSourceClient({ maxRequests: 60, attempts: 2,
       cacheDirectory: process.env.GITHUB_ACTIONS === 'true' ? sourceCache : undefined }), from, to),
     collectCongress(createSourceClient({ maxRequests: 14, attempts: 2 }), from, to),
-    collectSenate(createSourceClient({ maxRequests: 12, attempts: 2 })),
   ]);
-  return { ...boe, congress, senate };
+  return { ...boe, congress, senate: { status: 'pending', entries: 0, sources: [] } as WeeklyBatch['senate'] };
 }
 
-const pending = (batch: WeeklyBatch) => batch.congress.status === 'pending' || batch.senate.status === 'pending' || Boolean(batch.pendingBoe?.length);
+const pending = (batch: WeeklyBatch) => batch.congress.status === 'pending' || Boolean(batch.pendingBoe?.length);
 
 function recoverEvidence(previous: WeeklyBatch, observed: WeeklyBatch): WeeklyBatch {
   const includes = (old: readonly string[], current: readonly string[]) => {
