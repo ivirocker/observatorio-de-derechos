@@ -122,6 +122,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   const attempted = new Set<string>();
   for (let index = 0; index < limit; index += 1) {
     queueDetails();
+    const slot=dailySlot(index,today);
     const next = Object.values(state.jobs).filter((job) => {
       if (!job.kind.startsWith('congress') || attempted.has(identity(job)) || (job.day && (job.day < SCOPE_START || job.day > today))) return false;
       if (documentsOnly) return (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && (!job.hash || Boolean(job.error));
@@ -134,7 +135,6 @@ export async function acquireParliament(client: SourceClient, state: State, toda
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
     }).sort((a,b)=>{
-      const slot=dailySlot(index,today);
       const laneRank=(job:Checkpoint)=>{
         const lane=dailyLane(job,today);
         return lane===slot.lane?0:lane==='shared'?2:1;

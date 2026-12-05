@@ -59,7 +59,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   const shown = items.slice(0,pages*pageSize);
   const groups=groupNews(shown);
   const [traceRequested,setTraceRequested]=useState(false);
-  const traceEvents=useMemo(()=>traceRequested?buildNews({votes,register,catalog,inventory,today,days:Math.floor((Date.parse(today)-Date.parse('2020-01-01'))/86_400_000)+1}):[],[traceRequested,votes,register,catalog,inventory,today]);
+  const traceEvents=useMemo(()=>traceRequested?[...new Map([...buildNews({votes,register,catalog,inventory,today,days:Math.floor((Date.parse(today)-Date.parse('2020-01-01'))/86_400_000)+1}),...news.items].map(item=>[item.id,item])).values()]:[],[traceRequested,votes,register,catalog,inventory,today,news.items]);
   const query = (d: Period, v: NewsView, k: NewsKind | '', p = 1) => ({
     days: d === 7 ? '' : String(d), view: v === 'archive' ? 'archive' : '', type: k, page: p > 1 ? String(p) : '',
     q,topic,followed:followed?'1':'',on:eventDate??'',event:eventId,
