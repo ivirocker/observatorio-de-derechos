@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-06 · Observatorio del Congreso
+
+- El nuevo nombre se aplica a la interfaz, el nombre de instalación, la página 404 y las vistas al compartir. Se mantienen la dirección, los enlaces y los datos guardados.
+
 ## 2026-12-06 · Lenguaje ciudadano en Cobertura y calidad de los datos (revisión)
 
 - Se reorganizan todos los textos del desplegable de Votaciones en cinco bloques: qué puedes consultar, qué queda fuera y por qué, cuándo se revisó la información, búsqueda de información en el Congreso y revisión del BOE. Etiquetas y avisos explican la diferencia entre localizar, obtener datos y verificar un cambio de derechos. Las cifras no cambian. Las consultas pendientes no equivalen a votaciones faltantes; latestResolved es la fecha más reciente con adquisición resuelta (incluye días sin edición), no la verificación jurídica de todos los días previos. Se mantiene la carga bajo demanda y la alternativa de reconsulta ante un fallo. Sin cambios en datos, automatización ni otras secciones.

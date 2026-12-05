@@ -1,3 +1,4 @@
+import { siteName } from '../config/site-identity';
 import { usePersonalLibrary } from './data/personal-library';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SiteHeader } from './components/SiteHeader';
@@ -22,7 +23,6 @@ const VoteFeedbackPage = lazy(() => import('./pages/VoteFeedbackPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
 const GroupComparisonPage = lazy(() => import('./pages/GroupComparisonPage'));
 const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.VoteDetailPage })));
-const brand = 'Observatorio de Derechos';
 const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 type CatalogState = { status: 'loading' } | CatalogResult;
 type VoteBuilder = typeof import('./data/congress-votes').publicCongressVotes;
@@ -144,7 +144,7 @@ export function App() {
   }, [pathname]);
 
   useEffect(() => {
-    document.title = title + ' | ' + brand;
+    document.title = title + ' | ' + siteName;
   }, [title]);
 
   function renderPage() {
@@ -206,7 +206,7 @@ export function App() {
       </main>
       <footer className="site-footer">
         <div className="shell footer-layout">
-          <a className="footer-brand" href={paths.home}><BrandMark />Observatorio de Derechos</a>
+          <a className="footer-brand" href={paths.home}><BrandMark />{siteName}</a>
           <p className="footer-credit"><a href={paths.about}>Una iniciativa de Iván López Matesanz <span>· Conoce el origen del proyecto</span></a></p>
           {catalog.status === 'ready' && <p>Última sincronización del catálogo <time dateTime={new Date(catalog.syncedAt).toISOString()}>{syncTime.format(catalog.syncedAt)}</time>.
             {' '}Revisión jurídica del corte <time dateTime={catalog.catalog.manifest.reviewedOn}>{formatDate(catalog.catalog.manifest.reviewedOn)}</time>.</p>}

@@ -1,3 +1,4 @@
+import { siteName, siteNameLead, siteNameQualifier } from '../../config/site-identity';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BrandMark } from '../design-system/BrandMark';
 import { ThemeButton, useAppearance, type Appearance } from '../design-system/ThemeButton';
@@ -108,7 +109,7 @@ export function SiteHeader({ atIndex, readingKey, updateInfo, pwa }: { atIndex: 
     setShareState('');
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Observatorio de Derechos', url: shareUrl });
+        await navigator.share({ title: siteName, url: shareUrl });
         return;
       }
     } catch (error) {
@@ -137,9 +138,9 @@ export function SiteHeader({ atIndex, readingKey, updateInfo, pwa }: { atIndex: 
           event.preventDefault();
           document.getElementById('contenido')?.focus();
         }}>Saltar al contenido</a>
-        <a href={paths.home} className="brand" translate="no" aria-label="Observatorio de Derechos" aria-current={atIndex ? 'page' : undefined}>
+        <a href={paths.home} className="brand" translate="no" aria-label={siteName} aria-current={atIndex ? 'page' : undefined}>
           <BrandMark />
-          <span className="brand-name">Observatorio<br />de Derechos</span>
+          <span className="brand-name">{siteNameLead}<br />{siteNameQualifier}</span>
         </a>
         <div className="header-controls">
           <button type="button" className="header-icon-button" aria-label="Buscar en el Observatorio" title="Buscar en el Observatorio" aria-haspopup="dialog" aria-controls="header-search-dialog" onClick={openSearch}><HeaderIcon name="search"/></button>
@@ -158,7 +159,7 @@ export function SiteHeader({ atIndex, readingKey, updateInfo, pwa }: { atIndex: 
         </form>
       </dialog>
       <dialog ref={menuDialog} id="header-menu-dialog" className="header-dialog header-menu-dialog" aria-labelledby="header-menu-title">
-        <div className="header-dialog-heading"><h2 id="header-menu-title">Observatorio de Derechos</h2><button className="header-icon-button" type="button" aria-label="Cerrar opciones" onClick={closeMenu}><HeaderIcon name="close"/></button></div>
+        <div className="header-dialog-heading"><h2 id="header-menu-title">{siteName}</h2><button className="header-icon-button" type="button" aria-label="Cerrar opciones" onClick={closeMenu}><HeaderIcon name="close"/></button></div>
         <div className="header-menu-links">
           <a href={paths.about} onClick={closeMenu}><HeaderIcon name="info"/><span>Acerca del Observatorio</span><HeaderIcon name="chevron"/></a>
           <a href={paths.methodology} onClick={closeMenu}><HeaderIcon name="book"/><span>Metodología y criterios</span><HeaderIcon name="chevron"/></a>

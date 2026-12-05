@@ -4,6 +4,11 @@ import { expect, test } from './fixtures';
 test('publica los metadatos y los recursos estáticos bajo el prefijo del proyecto', async ({ page }) => {
   const response = await page.goto('./');
   expect(response?.ok()).toBe(true);
+  await expect(page).toHaveTitle(/Observatorio del Congreso$/);
+  await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute('content', 'Observatorio del Congreso');
+  await expect(page.locator('head meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'Observatorio del Congreso');
+  const app = await (await page.request.get('./manifest.webmanifest')).json();
+  expect(app).toMatchObject({ name: 'Observatorio del Congreso', id: '/observatorio-de-derechos/', start_url: './', scope: './' });
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', pagesSite);
   await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute('content', pagesSite);
   await expect(page.locator('head meta[name="description"]')).toHaveAttribute('content', /fuentes parlamentarias/);
@@ -87,7 +92,7 @@ test('gestiona rutas ausentes con una página que permite volver al sitio sin Ja
     await expect.poll(() => page.locator('main picture img').evaluate((image: HTMLImageElement) =>
       image.naturalWidth > 0 && image.currentSrc.endsWith('/brand/logo-dark.svg'))).toBe(true);
     await page.getByRole('link', { name: 'Volver al inicio' }).click();
-    await expect(page.getByRole('heading', { name: 'Observatorio de Derechos' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Observatorio del Congreso' })).toBeVisible();
     await expect.poll(() => page.locator('main img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(48);
   } finally {
     await page.close();

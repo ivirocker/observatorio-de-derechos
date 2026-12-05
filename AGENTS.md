@@ -1,4 +1,4 @@
-# Observatorio de Derechos
+# Observatorio del Congreso
 
 Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autorizado. Léelo antes de trabajar en el repositorio, aunque la herramienta ya haya cargado parte del contexto.
 

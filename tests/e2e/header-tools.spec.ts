@@ -29,7 +29,7 @@ test('la autoría y las páginas de información son accesibles desde el menú y
   await expect(page.getByRole('heading',{name:'Votaciones del Congreso',exact:true})).toBeVisible();
   const more = page.getByRole('button',{name:'Más opciones'});
   await more.click();
-  const menu = page.getByRole('dialog',{name:'Observatorio de Derechos'});
+  const menu = page.getByRole('dialog',{name:'Observatorio del Congreso'});
   await expect(menu).toBeVisible();
   await menu.getByRole('link',{name:'Acerca del Observatorio'}).click();
   await expect(page.getByRole('heading',{name:'Acerca del Observatorio',exact:true,level:1})).toBeVisible();
@@ -64,7 +64,7 @@ test('el menú permite tres apariencias, consulta documental, compartir e instal
   await expect(page.getByRole('heading',{name:'Votaciones del Congreso',exact:true})).toBeVisible();
   const more = page.getByRole('button',{name:'Más opciones'});
   await more.click();
-  const menu = page.getByRole('dialog',{name:'Observatorio de Derechos'});
+  const menu = page.getByRole('dialog',{name:'Observatorio del Congreso'});
   await expect(menu.getByRole('radio',{name:'Automático'})).toBeChecked();
   await menu.getByRole('radio',{name:'Oscuro',exact:true}).check();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
