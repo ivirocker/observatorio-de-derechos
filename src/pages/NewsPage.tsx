@@ -7,12 +7,14 @@ import { newsStart, newsTypes, weeklyNewsSummary, type NewsKind } from '../data/
 import { madridDay } from '../data/recent-votes';
 import { EmptyState } from '../components/Interface';
 import { formatDate, formatNumber } from '../design-system/format';
-import { sourceLabel } from '../data/readable-sources';
+import { VoteCard, NewsCardSources } from '../components/VoteCard';
+import { voteLegalStatus } from '../data/vote-legal-status';
+import type { PersonalLibrary } from '../data/personal-library';
 import { paths, replaceParams, votePath, withParams } from '../navigation/routes';
 
 const pageSize = 20;
-export default function NewsPage({ votes, register, checkedOn, catalog, inventory, params }: {
-  votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; checkedOn?: string; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams;
+export default function NewsPage({ votes, register, checkedOn, catalog, inventory, params, personal }: {
+  votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; checkedOn?: string; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams; personal: PersonalLibrary;
 }) {
   const today = madridDay();
   const period = params.get('days');
@@ -24,6 +26,7 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
   const all = news.items;
   const weekly = weeklyNewsSummary(news.week);
   const items = kind ? all.filter(item=>item.kind===kind) : all;
+  const voteById = new Map(votes.map(vote=>[vote.id,vote]));
   const pageCount = Math.max(1,Math.ceil(items.length/pageSize));
   const requestedPage = Number(params.get('page') ?? '1');
   const currentPage = Number.isSafeInteger(requestedPage)&&requestedPage>0?Math.min(requestedPage,pageCount):1;
@@ -51,11 +54,13 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
       </div>
     </div>
     <p role="status">{formatNumber(items.length)} {items.length===1?'novedad documentada':'novedades documentadas'}</p>
-    {items.length ? <ul className="news-feed">{items.slice((currentPage-1)*pageSize,currentPage*pageSize).map(item=><li key={item.id}>
-      <div className="news-meta"><span className="news-kind">{newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
-      <h2>{item.voteId?<a href={withParams(votePath(item.voteId),{volver:back})}>{item.title}</a>:item.title}</h2><p>{item.description}</p>
-      {item.sources.length>0 && <details className="right-disclosure"><summary>Fuentes oficiales</summary><ul className="news-source-list">{item.sources.map((url,index)=><li key={url}><a href={url}>{sourceLabel(url)} · {index+1}</a></li>)}</ul></details>}
-    </li>)}</ul>:<EmptyState>No hay novedades documentadas de este tipo en el periodo elegido. Esto no significa que no haya habido actividad parlamentaria. Amplía el periodo o consulta todas las votaciones.</EmptyState>}
+    {items.length ? <ul className="vote-list news-feed">{items.slice((currentPage-1)*pageSize,currentPage*pageSize).map(item=>{
+      const vote = item.voteId ? voteById.get(item.voteId) : undefined;
+      return <li key={item.id}>{vote ? <VoteCard vote={vote} news={item} personal={personal} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/> : <article className="vote-card news-card-static">
+        <div className="card-meta"><span className="news-kind">{newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
+        <h2>{item.title}</h2><p>{item.description}</p><NewsCardSources item={item}/>
+      </article>}</li>;
+    })}</ul>:<EmptyState>No hay novedades documentadas de este tipo en el periodo elegido. Esto no significa que no haya habido actividad parlamentaria. Amplía el periodo o consulta todas las votaciones.</EmptyState>}
     {pageCount>1 && <div className="actions vote-pagination" role="group" aria-label="Páginas de novedades"><button type="button" className="button" disabled={currentPage===1} onClick={()=>set('page',String(currentPage-1))}>Anterior</button><span>Página {currentPage} de {pageCount}</span><button type="button" className="button" disabled={currentPage===pageCount} onClick={()=>set('page',String(currentPage+1))}>Siguiente</button></div>}
     <div className="news-data-notes"><h2>Cómo se construyen las novedades</h2><p>Una votación reciente se fecha por su celebración. Las incorporaciones históricas requieren fecha registrada de primera inclusión al menos siete días después de la votación; no se utiliza la fecha de consulta. Si ambas fechas entran en el periodo, se muestran dos hechos distintos, la celebración y la incorporación. Las fichas anteriores sin esa fecha quedan fuera de ese apartado. Los cambios jurídicos se fechan por hitos acreditados del BOE y las correcciones por su registro documental.</p>
       <p>Solo se incluyen hechos vinculados a votaciones del Congreso presentes en el catálogo, no noticias de prensa ni toda la actividad legislativa. Una novedad puede tener varios hitos distintos.</p>
