@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { congressSessionUrl, explainCongressRecord } from '../../shared/data/congress-explanations.ts';
-import { extractCongressPublications, extractInitiativeObject } from '../../automation/history/parliamentary.ts';
+import { extractCongressPublications, extractInitiativeObject, canonicalCongressInitiative } from '../../automation/history/parliamentary.ts';
 import { parseCongressYear, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
 const url = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion202/20260930/Votacion010/VOT_20260930153547.json';
 const row: CongressRegisterVote = { url, sha256: 'a'.repeat(64), date: '2026-09-30', title: 'Votación de la enmienda a la totalidad de devolución a un proyecto',
@@ -32,6 +32,12 @@ describe('explicación de los actos y fuentes oficiales', () => {
     expect(result.detailPending).toBe(true);
     expect(result.locator).toContain('votación 3');
     expect(result.officialText).toContain('Punto 1.');
+  });
+  it('normaliza la ruta de un expediente exacto sin permitir destinos ajenos', () => {
+    const address = 'https://www.congreso.es/busqueda-de-iniciativas?_iniciativas_id=121/000058&_iniciativas_legislatura=XV';
+    expect(canonicalCongressInitiative(address, '121/000058')).toContain('/es/busqueda-de-iniciativas?');
+    expect(canonicalCongressInitiative(address, '121/000059')).toBeUndefined();
+    expect(canonicalCongressInitiative(address.replace('www.congreso.es', 'example.com'), '121/000058')).toBeUndefined();
   });
   it('solo extrae un objeto rotulado de un expediente exacto y no lo confunde con la enmienda', () => {
     const html = '<p>121/000058</p><dl><dt>Objeto:</dt><dd>Proyecto de ley para reducir la jornada laboral ordinaria.</dd></dl>';

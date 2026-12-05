@@ -1,3 +1,4 @@
+import { SourceError } from '../sources/http.ts';
 import { execFileSync } from 'node:child_process';
 import { singleAmendment } from '../../shared/data/amendment-identity.ts';
 import { congressSourceKey, type CongressRegisterVote, type CongressPublicationExcerpt } from '../../shared/data/congress-register.ts';
@@ -15,9 +16,14 @@ export function amendmentPublication(address: string, legislature: number) {
 
 export function pdfText(bytes: Uint8Array) {
   // Sin instalación ni red adicional. Si el runner carece de poppler, la tarea queda pendiente.
-  return execFileSync('pdftotext', ['-layout', '-', '-'], {
-    input: Buffer.from(bytes), encoding: 'utf8', maxBuffer: 8_000_000, timeout: 15_000, stdio: ['pipe', 'pipe', 'pipe'],
-  });
+  try {
+    return execFileSync('pdftotext', ['-layout', '-', '-'], {
+      input: Buffer.from(bytes), encoding: 'utf8', maxBuffer: 8_000_000, timeout: 15_000, stdio: ['pipe', 'pipe', 'pipe'],
+    });
+  } catch (error) {
+    throw new SourceError('format', (error as NodeJS.ErrnoException).code === 'ENOENT'
+      ? 'El runner no dispone de pdftotext.' : 'No se pudo extraer texto del PDF en el presupuesto admitido.');
+  }
 }
 
 /** Conserva solo una cita documental localizada, no un resumen jurídico inventado.
