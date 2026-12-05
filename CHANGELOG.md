@@ -82,3 +82,7 @@
 
 - Se adopta el símbolo aprobado del ojo, la balanza, el libro abierto y las tres líneas. Sus variantes de tema y sus derivados para navegador, instalación, accesos directos y compartición proceden del mismo trazado. [Sistema de diseño](docs/DESIGN_SYSTEM.md#logotipo-oficial)
 - Se verifican geometría, accesibilidad, dimensiones, ruta de Pages, CSP y actualización de precache. Los recursos de marca se pueden consultar sin conexión.
+
+## 2026-12-05 — Identidad de votaciones
+
+- Unifica identidad de actos del Congreso, consolida reintentos, conserva enlaces y fuentes y valida duplicados antes de publicar. PR 7, revisión publicada `c57fb339`.

@@ -283,3 +283,7 @@ El corte parlamentario usa un manifiesto propio para conservar la identidad y lo
 La portada y los enlaces directos usan la misma selección de votaciones del Congreso. La selección combina el inventario parlamentario y el catálogo jurídico. Cuando ambos comparten un identificador, la ficha usa el acta del inventario y conserva las normas vinculadas. Los enlaces históricos de normas e iniciativas abren la lista de votaciones relacionadas.
 
 La ficha reúne el contexto legislativo y el recuento por grupo. Los cortes versionados, sus esquemas y la recopilación de fuentes siguen siendo la base del trabajo editorial. La instrucción se aplica a la interfaz y sus rutas. Los resultados de aceptación figuran en el [estado](PROJECT_STATUS.md#votaciones-del-congreso).
+
+## Identidad documental compartida de las votaciones (2026-12-05)
+
+La ficha pública se agrupa por legislatura, fecha, sesión y número acreditados; los IDs editoriales previos se conservan como alias. No se usa similitud de títulos ni expediente como identidad. El registro consolida reintentos y la puerta de publicación bloquea recuentos incompatibles y posibles coincidencias sin número acreditado. Alternativa descartada: deduplicar solo en la interfaz por título, que perdería actos distintos y no protegería las actualizaciones. Véase [flujo de actualización](UPDATE_PIPELINE.md#identidad-de-votación-y-prevención-de-duplicados).
