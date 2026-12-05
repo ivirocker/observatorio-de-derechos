@@ -123,7 +123,7 @@ for (const width of [320, 390, 768, 800, 1024, 1280, 1920]) {
         const image = link.locator('img:visible');
         await expect(image).toHaveCount(1);
         await expect(image).toHaveAttribute('src', new RegExp(`/brand/logo-${colorScheme}\\.svg$`));
-        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(1100);
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(96);
         const box = (await image.boundingBox())!;
         expect(Math.abs(box.width - box.height)).toBeLessThan(1);
       }
@@ -141,7 +141,7 @@ for (const width of [320, 390, 768, 800, 1024, 1280, 1920]) {
     await expect(page.locator('#brand-favicon')).toHaveAttribute('href', /\/brand\/favicon\.svg$/);
     await page.getByRole('button', { name: 'Modo oscuro' }).click();
     await expect(brand.locator('img:visible')).toHaveClass('brand-light');
-    await expect(page.locator('#brand-favicon')).toHaveAttribute('href', /\/brand\/logo-light\.svg$/);
+    await expect(page.locator('#brand-favicon')).toHaveAttribute('href', /\/brand\/favicon\.svg$/);
     expect(await page.evaluate(() => performance.timeOrigin)).toBe(navigations);
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

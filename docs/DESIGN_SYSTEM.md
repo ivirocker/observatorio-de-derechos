@@ -6,11 +6,9 @@ Los controles de «Más filtros» conservan sus ayudas adyacentes y vinculadas a
 
 ## Logotipo oficial
 
-El símbolo aprobado el 4 de diciembre de 2026 reúne el ojo, la balanza, el libro abierto y tres líneas de atención. El [original](../design/brand/original.jpg) se conserva byte a byte. Los [recursos de marca](../public/brand/) se generan con `node automation/brand/generate.ts` y el Chromium de Playwright. La geometría vectorial se traza una sola vez. Las dos variantes transparentes usan azul luminoso `#008abf` y alternan azul marino `#042849` y blanco azulado `#f1f8ff`.
+La identidad aprobada el 6 de diciembre de 2026 en Madrid es una O inspirada en el hemiciclo del Congreso. La PWA, el favicon, los accesos del sistema y la vista previa social usan la O sola. La cabecera, el pie, la página 404 y los estados de carga muestran la versión con ojo, con un contorno sutil que delimita el fondo azul marino en modo oscuro. La cabecera conserva el nombre accesible en pantallas estrechas.
 
-La cabecera, el pie y los estados de carga principales comparten el mismo componente. La cabecera usa Instrument Sans para el nombre y muestra solo el símbolo hasta 336 px, con el nombre accesible «Observatorio de Derechos». La opción de tema actualiza el símbolo y el favicon de inmediato. El favicon SVG se adapta al tema del sistema cuando no hay una selección manual.
-
-Los PNG usan un fondo claro sólido. Se incluyen tamaños de 16, 32, 48, 180, 192, 512 y 1024 px, un icono adaptable de 512 px y una imagen social de 1200 × 630 px. En el icono adaptable el símbolo cabe en el círculo seguro cuyo radio mide el 40 % del ancho. El manifiesto de instalación, el acceso directo al explorador, el icono de Apple y las etiquetas sociales usan estos recursos. Los SVG y PNG publicados son archivos del mismo origen bajo la base de Pages.
+La geometría de ambas variantes vive en [el módulo de marca](../config/brand-mark.ts). Se regenera con `node automation/brand/generate.ts` y el Chromium de Playwright. El icono adaptable mantiene el símbolo completo en el círculo seguro; el icono para iOS usa fondo opaco. El favicon no cambia al alternar tema. Se conserva el [original anterior](../design/brand/original.jpg) sin modificar.
 
 ## Tipografía y componentes
 
