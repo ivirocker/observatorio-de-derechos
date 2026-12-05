@@ -22,6 +22,12 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await page.goto('./' + link);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Qué se votó', exact: true })).toBeVisible();
+    const citizen = page.locator('.citizen-summary');
+    await expect(citizen).toBeVisible();
+    for (const question of ['¿Qué se proponía?', '¿A quién afectaba?', '¿Qué ocurrió?', '¿Qué supuso en la práctica?']) {
+      await expect(citizen.getByText(question, { exact: true })).toBeVisible();
+    }
+    expect(await citizen.locator('dd').evaluateAll(nodes => nodes.every(node => Boolean(node.textContent?.trim())))).toBe(true);
     await expect(page.getByRole('heading', { name: 'Resultado de la votación', exact: true })).toBeVisible();
     const layout = await page.locator('.vote-detail').evaluate(node => {
       const title = node.querySelector('h1')!;

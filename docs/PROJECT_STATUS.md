@@ -152,3 +152,10 @@ Se reduce el titular en móvil, se conserva íntegro el título oficial y se dis
 ## Lema de portada (2026-12-05)
 
 Se incorpora «Lo que votan. Lo que te afecta.» bajo el titular de la portada, conservando la descripción del listado, el aviso de cobertura y la fecha de consulta. Sin cambios en los datos, filtros ni automatización. Se añade una comprobación de visibilidad al recorrido E2E público; la ejecución y publicación se verifican en GitHub Actions.
+
+
+## Evolución incremental de la experiencia ciudadana (2026-12-05)
+
+Encargo: entregar y publicar cada una de las siete mejoras por separado, con revisión del usuario antes de comenzar la siguiente. Orden: 1) resumen ciudadano; 2) accesos rápidos por temas; 3) gráficos de votaciones; 4) comparador de grupos; 5) situación jurídica; 6) novedades de la semana; 7) personalización y aportaciones. Al cerrar cada fase, proponer refinamientos adicionales sin ejecutarlos sin aprobación.
+
+Fase 1: se añade un resumen común a toda ficha del Congreso, incluidas las futuras. Distingue acto, propuesta, colectivos, resultado formal y consecuencia documentada; las comparaciones numéricas solo se muestran para una iniciativa verificada vinculada inequívocamente y una dimensión comparable. No se infieren beneficiarios a partir del tema ni la vigencia a partir de una mayoría. Se conserva el detalle original de votos, fuentes y contexto; la comprobación E2E recorre todas las fichas a 320 px. Se han añadido pruebas unitarias. Pendiente comprobar CI/publicación y revisión del usuario antes de iniciar la fase 2.

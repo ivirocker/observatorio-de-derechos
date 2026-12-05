@@ -1,3 +1,5 @@
+import { CitizenVoteOverview } from '../components/CitizenVoteOverview';
+import { citizenVoteSummary } from '../data/citizen-vote-summary';
 import { voteTopics } from '../../shared/model/vote-topics.ts';
 import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../data/readable-sources';
 import { useId } from 'react';
@@ -129,7 +131,7 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
   const registration = 'register' in vote.record ? vote.record.register : undefined;
   const initiatives = inventory?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)) ?? [];
-  const editorial = initiatives[0]?.summary?.text ?? vote.changes[0]?.summary;
+  const citizenSummary = citizenVoteSummary(vote, initiatives);
   const explanation = vote.explanation;
   const meanings = [record?.forMeaning?.text ?? explanation?.forMeaning, record?.againstMeaning?.text ?? explanation?.againstMeaning];
   const sessionUrl = readableSourceUrl(vote.sessionUrl);
@@ -148,8 +150,7 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
     </header>
     <section className="vote-explainer" aria-labelledby="vote-explanation-heading">
       <h2 id="vote-explanation-heading">Qué se votó</h2>
-      <p>{explanation?.summary ?? editorial ?? (vote.subject || vote.title)}</p>
-      {editorial && explanation && editorial !== explanation.summary && <p>{editorial}</p>}
+      <CitizenVoteOverview summary={citizenSummary} />
       {explanation && <p className="vote-source-note vote-scope">{explanation.scope}</p>}
       {!explanation && vote.subject && vote.subject !== vote.title && <p className="vote-source-note">Objeto oficial: {vote.subject}</p>}
       {(meanings[0] || meanings[1]) && <dl className="vote-meaning">

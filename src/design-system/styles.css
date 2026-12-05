@@ -718,3 +718,20 @@ summary:hover { text-decoration: underline; }
 .header-layout .brand-name { min-inline-size: 0; overflow-wrap: anywhere; }
 .header-controls { flex-shrink: 0; }
 .footer-layout > * { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+
+/* Resumen ciudadano: lectura editorial, cifras comparables sin atribuirles un resultado. */
+.citizen-summary { max-inline-size: 68ch; min-inline-size: 0; overflow-wrap: anywhere; }
+.citizen-summary-kicker { color: var(--vote-indigo); font-size: .75rem; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; margin: 0 0 .4rem; }
+.citizen-summary-act { font-size: 1.05rem; line-height: 1.6; margin: 0 0 .85rem; }
+.citizen-summary-facts { margin: 0; }
+.citizen-summary-facts > div { border-block-start: 1px solid var(--line); padding-block: .75rem; min-inline-size: 0; }
+.citizen-summary-facts dt { font-weight: 700; font-size: .94rem; line-height: 1.4; margin-block-end: .25rem; }
+.citizen-summary-facts dd { margin: 0; font-weight: 400; font-size: .95rem; line-height: 1.6; }
+.citizen-summary-facts dd > p { margin: .4rem 0 0; }
+.citizen-compare-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.citizen-compare-values > div { border: 1px solid var(--line); border-radius: .35rem; padding: .65rem; background: var(--canvas); min-inline-size: 0; }
+.citizen-compare-values span { display: block; color: var(--muted); font-size: .8rem; }
+.citizen-compare-values strong { display: block; font-size: clamp(1.3rem, 3.8vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.citizen-comparison dd > p { color: var(--muted); font-size: .85rem; }
+.citizen-summary-source { margin-block: .45rem .8rem; }
+@media (max-width: 360px) { .citizen-compare-values > div { padding: .45rem; } }
