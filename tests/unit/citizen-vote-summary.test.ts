@@ -45,7 +45,7 @@ describe('refinamiento del resumen ciudadano', () => {
   it('escoge el expediente del trámite de autónomos aunque también esté vinculado al decreto', () => {
     const vote = find('congreso-xiv-196-3');
     const summary = citizenVoteSummary(vote, inventory.initiatives);
-    expect(summary.affected).toBe('Autónomos');
+    expect(summary.affected).toBe('Trabajadores autónomos');
     expect(summary.outcome).toContain('tramitar el decreto-ley como proyecto de ley');
     expect(summary.consequence).toContain('El proyecto caducó');
     expect(summary.consequence).toContain('no derogó');
