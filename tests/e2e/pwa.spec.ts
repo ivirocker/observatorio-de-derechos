@@ -47,7 +47,7 @@ test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha s
     await page.getByRole('button', { name: 'Modo oscuro' }).click();
     const logo = page.locator('.brand img:visible');
     await expect(logo).toHaveClass('brand-dark');
-    await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
+    await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
     await expect(page.getByText('Última sincronización del catálogo').locator('time').first()).toHaveAttribute('datetime', storedAt!);
     await context.setOffline(false);
     await expect(page.getByText(snapshot, { exact: false })).toHaveCount(0, { timeout: 12_000 });
@@ -58,7 +58,7 @@ test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha s
 
 test('el icono adaptable conserva toda la marca dentro de la zona segura', async ({ page }) => {
   await page.goto('./');
-  const { outside, ink, transparent } = await page.evaluate(async () => {
+  const { outside, ink, transparent, center } = await page.evaluate(async () => {
     const size = 512;
     const image = new Image();
     image.src = new URL('brand/icon-maskable-512.png', document.baseURI).href;
@@ -73,16 +73,18 @@ test('el icono adaptable conserva toda la marca dentro de la zona segura', async
     let transparent = 0;
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3] !== 255) transparent += 1;
-      if (data[i] === 253 && data[i + 1] === 254 && data[i + 2] === 250) continue;
+      if (data[i] === 8 && data[i + 1] === 36 && data[i + 2] === 61) continue;
       ink += 1;
       const pixel = i / 4;
       if (Math.hypot(pixel % size + 0.5 - size / 2, Math.floor(pixel / size) + 0.5 - size / 2) > size * 0.4) outside += 1;
     }
-    return { outside, ink, transparent };
+    const centerIndex = (size / 2 * size + size / 2) * 4;
+    return { outside, ink, transparent, center: Array.from(data.subarray(centerIndex, centerIndex + 4)) };
   });
   expect(ink).toBeGreaterThan(10_000);
   expect(outside).toBe(0);
   expect(transparent).toBe(0);
+  expect(center).toEqual([8, 36, 61, 255]);
 });
 
 test('reutiliza por huella los fragmentos validados con una sola consulta del manifiesto', async ({ page }) => {
@@ -195,7 +197,7 @@ test('avisa de un Service Worker nuevo, activa el cambio y retira la caché ante
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole('heading', { name: record })).toBeVisible();
-    await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
+    await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
     await page.goto('./#/parlamento');
     await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
   } finally {

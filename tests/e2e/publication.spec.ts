@@ -14,7 +14,13 @@ test('publica los metadatos y los recursos estáticos bajo el prefijo del proyec
   await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute('href', /\/brand\/icon-180\.png$/);
   const ico = await page.request.get('./brand/favicon.svg');
   expect(ico.headers()['content-type']).toContain('image/svg+xml');
-  expect(await ico.text()).toContain('prefers-color-scheme:dark');
+  const favicon = await ico.text();
+  expect(favicon).toContain('data-mark="app"');
+  expect(favicon).not.toContain('data-motif="eye"');
+  for (const tone of ['light', 'dark']) {
+    const logo = await page.request.get('./brand/logo-' + tone + '.svg');
+    expect(await logo.text()).toContain('data-motif="eye"');
+  }
   for (const name of ['icon-16.png', 'icon-32.png', 'icon-48.png', 'icon-180.png', 'social.png']) {
     const png = await page.request.get('./brand/' + name);
     expect(png.headers()['content-type']).toContain('image/png');
@@ -32,9 +38,9 @@ test('aplica la política de contenido sin bloquear la carga diferida de las fic
   await expect(page.getByRole('heading', { name: 'Resultado de la votación' })).toBeVisible();
   const policy = page.locator('head meta[http-equiv="Content-Security-Policy"]');
   await expect(policy).toHaveAttribute('content', /default-src 'none'.*img-src 'self';.*script-src 'self'.*connect-src 'self'/);
-  await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
+  await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
   await page.getByRole('button', { name: 'Modo oscuro' }).click();
-  await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1100);
+  await expect.poll(() => page.locator('.brand img:visible').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
   await expect(page.locator('html')).not.toHaveAttribute('data-blocked-by-policy');
 });
 

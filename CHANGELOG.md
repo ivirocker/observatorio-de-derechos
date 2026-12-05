@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-06 · O parlamentaria
+
+- La O identifica el icono instalable y el favicon; la variante con ojo acompaña al nombre en la cabecera. Adaptación a modo claro, oscuro y máscaras de icono.
+
 ## 2026-12-05 · Simplificación de Más filtros (revisión)
 
 - Votaciones conserva Tema como selector principal y solo Asunto o expediente, Año, Resultado y Situación jurídica como criterios adicionales. Se eliminan los selectores de grupo y la casilla de explicación; Situación jurídica ocupa una fila completa. No se restringe por documentación o grupo en nuevas búsquedas, ni se cambian datos, indicadores documentales, fichas o Comparar.

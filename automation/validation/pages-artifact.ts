@@ -4,6 +4,7 @@ import { catalogTransport } from '../../shared/data/catalog-manifest.ts';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { appContentPolicy } from '../../config/pages-publication.ts';
 import { pagesSite, projectBase, siteBase } from '../../config/site-base.ts';
+import { brandArtwork } from '../../config/brand-mark.ts';
 import { brandFiles, brandRasters, brandVectors, installIcons } from '../../config/brand-assets.ts';
 import { validatePublicData } from './public-data.ts';
 
@@ -18,14 +19,9 @@ async function checkBrand(html: string, errorPage: string, base: string) {
     if (!errorPage.includes(`"${base}brand/${name}"`)) throw new Error('Falta una referencia de marca en la página de error: ' + name);
   }
 
-  const vectors = await Promise.all(brandVectors.map((name) => readFile(new URL('brand/' + name, root), 'utf8')));
-  const vectorFormat = /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="1100" height="1100" viewBox="90 92 1100 1100">(?:<style>@media\(prefers-color-scheme:dark\)\{path:first-of-type\{fill:#[\da-f]{6}\}\}<\/style>)?<path fill="#[\da-f]{6}" fill-rule="evenodd" d="([\d.MLZ ]+)"\/><path fill="#[\da-f]{6}" fill-rule="evenodd" d="([\d.MLZ ]+)"\/><\/svg>\s*$/;
-  const light = vectorFormat.exec(vectors[0] ?? '');
-  if (!light || vectors.some((svg) => {
-    const shape = vectorFormat.exec(svg);
-    return !shape || shape[1] !== light[1] || shape[2] !== light[2];
-  }) || vectors[0] === vectors[1] || !vectors[2]?.includes('prefers-color-scheme:dark')) {
-    throw new Error('Los SVG de marca deben ser autónomos y conservar la misma geometría en los dos temas.');
+  for (const [name, expected] of Object.entries(brandArtwork)) {
+    const svg = await readFile(new URL('brand/' + name, root), 'utf8');
+    if (svg !== expected) throw new Error('El SVG no coincide con la variante de marca prevista: ' + name);
   }
 
   for (const { name, width, height } of brandRasters) {
