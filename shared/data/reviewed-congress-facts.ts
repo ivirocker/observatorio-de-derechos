@@ -1219,6 +1219,240 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "dossier": "121/000134",
     "contentPending": true,
     "detailReason": "Falta el contenido íntegro de las tres enmiendas."
+  },
+  "congreso-14-20220825-s196-v2": {
+    "subject": "Real Decreto-ley 13/2022,",
+    "heading": "Convalidación o derogación",
+    "outcome": "approved",
+    "resultText": "El Congreso acordó convalidar el real decreto-ley.",
+    "proposal": "Establecer desde 2023 un sistema de cotización de autónomos basado en tramos de rendimientos netos, con bases provisionales y regularización posterior (artículo 308 de la Ley General de la Seguridad Social), y reformar la protección por cese de actividad.",
+    "affected": "Personas trabajadoras por cuenta propia comprendidas en el régimen y beneficiarios de la protección por cese que cumplan los requisitos.",
+    "consequence": "Se mantuvo la reforma. La cuota individual depende de los rendimientos, la base aplicable y las reglas de regularización; no supone una rebaja universal.",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 13/2022",
+      "publishedOn": "2022-07-27",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482"
+    },
+    "contentPending": true,
+    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+  },
+  "congreso-15-20240620-s49-v19": {
+    "subject": "Real Decreto-ley 2/2024,",
+    "heading": "Convalidación o derogación",
+    "outcome": "approved",
+    "resultText": "El Congreso acordó convalidar el real decreto-ley.",
+    "proposal": "Reformar el subsidio por desempleo: con carácter general, 95 % del IPREM durante los primeros 180 días, 90 % durante los siguientes 180 y 80 % después (art. 278 LGSS); el subsidio para mayores de 52 años mantiene el 80 %. El artículo 1 modifica el art. 37.4 ET para permitir acumular el permiso de lactancia sin depender de un acuerdo previo.",
+    "affected": "Personas desempleadas que reúnan las condiciones del subsidio y personas trabajadoras titulares del permiso de lactancia.",
+    "consequence": "La convalidación mantuvo el decreto. Las medidas tienen fechas de aplicación y regímenes transitorios distintos; no todas las personas desempleadas perciben el mismo subsidio.",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 2/2024",
+      "publishedOn": "2024-05-22",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235"
+    },
+    "contentPending": true,
+    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+  },
+  "congreso-15-20240110-s15-v3": {
+    "subject": "Real Decreto-ley 7/2023,",
+    "heading": "Convalidación o derogación",
+    "outcome": "rejected",
+    "resultText": "El Congreso acordó derogar el real decreto-ley.",
+    "proposal": "Reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
+    "affected": "Personas desempleadas y trabajadoras con derechos de conciliación, en los supuestos previstos.",
+    "consequence": "El decreto fue derogado tras la votación, con publicación del acuerdo el 12 de enero de 2024. Parte de las medidas se recuperaron en otro instrumento, el RDL 2/2024; no se puede atribuir a este rechazo una pérdida permanente de todas ellas.",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 7/2023",
+      "publishedOn": "2023-12-20",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
+      "repealedOn": "2024-01-12"
+    },
+    "contentPending": true,
+    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+  },
+  "congreso-15-20250212-s91-v12": {
+    "subject": "Real Decreto-ley 1/2025,",
+    "heading": "Convalidación o derogación",
+    "outcome": "approved",
+    "resultText": "El Congreso acordó convalidar el real decreto-ley.",
+    "proposal": "Recuperar medidas de protección social y transporte; entre ellas la revalorización general del 2,8 % de las pensiones contributivas y de Clases Pasivas en 2025, con excepciones y especialidades.",
+    "affected": "Pensionistas, usuarios de transporte y hogares que cumplan las condiciones de las medidas de vulnerabilidad.",
+    "consequence": "La convalidación mantuvo el conjunto de medidas del RDL 1/2025. Los importes, plazos y requisitos dependen de cada disposición; no establece por sí solo las cuantías de ejercicios posteriores.",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 1/2025",
+      "publishedOn": "2025-01-29",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560"
+    },
+    "contentPending": true,
+    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+  },
+  "congreso-15-20250122-s89-v1": {
+    "subject": "Real Decreto-ley 9/2024,",
+    "heading": "Convalidación o derogación",
+    "outcome": "rejected",
+    "resultText": "El Congreso acordó derogar el real decreto-ley.",
+    "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación, y establecer, entre otras disposiciones, una revalorización general del 2,8 % de pensiones contributivas y de Clases Pasivas para 2025.",
+    "affected": "Pensionistas, usuarios de transporte, contribuyentes y hogares incluidos en las medidas.",
+    "consequence": "El Congreso derogó este decreto; el acuerdo se publicó el 23 de enero de 2025. El RDL 1/2025 recuperó posteriormente medidas como la revalorización de pensiones; la derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 9/2024",
+      "publishedOn": "2024-12-24",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+      "repealedOn": "2025-01-23"
+    },
+    "contentPending": true,
+    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+  },
+  "congreso-14-20200211-s6-v11": {
+    "subject": "relativa a paliar los daños producidos por catástrofes naturales",
+    "heading": "Proposiciones no de Ley",
+    "tallies": [
+      343,
+      0,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Pleno aprobó la proposición no de ley por unanimidad.",
+    "proposal": "Impulsar medidas para paliar los daños de los temporales Amelie, Bernardo, Cecile, Daniel, Elsa, Fabián y Gloria; se votó con tres enmiendas incorporadas de los grupos Plural y Republicano.",
+    "affected": "Personas, actividades y territorios afectados por los temporales.",
+    "consequence": "La Cámara respaldó una iniciativa de impulso político; no concedió por sí sola indemnizaciones ni aprobó una nueva ley.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=71",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=71"
+    ],
+    "dossier": "162/000078",
+    "contentPending": true,
+    "detailReason": "El Diario acredita el objeto y el resultado del acto; falta cotejar íntegramente el texto definitivo y las enmiendas incorporadas."
+  },
+  "congreso-14-20200211-s6-v12": {
+    "subject": "revisión del sistema de financiación de las Comunidades Autónomas",
+    "heading": "Proposiciones no de Ley",
+    "tallies": [
+      104,
+      180,
+      52
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó la proposición no de ley.",
+    "proposal": "Instar a revisar la financiación de las comunidades autónomas de régimen común y las haciendas locales; se votó la propuesta en sus propios términos.",
+    "affected": "Administraciones autonómicas y locales; indirectamente, usuarios de los servicios financiados.",
+    "consequence": "La iniciativa no prosperó; la votación no modificó las reglas de financiación por sí sola.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=71",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=71"
+    ],
+    "dossier": "162/000050",
+    "contentPending": true,
+    "detailReason": "El Diario acredita el objeto y el resultado del acto; falta cotejar íntegramente el texto definitivo y las enmiendas incorporadas."
+  },
+  "congreso-14-20200218-s8-v2": {
+    "subject": "derogación del plazo máximo previsto para la instrucción",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      251,
+      1,
+      90
+    ],
+    "outcome": "approved",
+    "resultText": "El Pleno tomó en consideración la proposición de ley.",
+    "proposal": "Abrir la tramitación de una reforma de los plazos de instrucción penal.",
+    "affected": "Personas investigadas, víctimas y partes de los procesos penales.",
+    "consequence": "La votación permitió tramitar la iniciativa, no modificó directamente los plazos. Como contexto posterior, la Ley 2/2020 modificó el artículo 324 LECrim: plazo de 12 meses y prórrogas judiciales de hasta seis meses cada una, con entrada en vigor el 29 de julio de 2020.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=75",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=75",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-8633"
+    ],
+    "contentPending": true,
+    "detailReason": "Falta cotejar el texto inicial de la proposición con el texto finalmente promulgado."
+  },
+  "congreso-14-20200218-s8-v4": {
+    "subject": "modificación del Real Decreto Legislativo 2/2011",
+    "heading": "Proposiciones no de Ley",
+    "tallies": [
+      191,
+      148,
+      1
+    ],
+    "outcome": "approved",
+    "resultText": "El Pleno aprobó la proposición no de ley.",
+    "proposal": "Instar a modificar el texto refundido de la Ley de Puertos del Estado y de la Marina Mercante; se votó con una enmienda conjunta de los grupos Socialista y Confederal incorporada.",
+    "affected": "Personas y entidades relacionadas con el ámbito portuario y marítimo; el alcance preciso depende del texto.",
+    "consequence": "El acuerdo parlamentario de impulso no modifica por sí mismo el Real Decreto Legislativo 2/2011.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=76",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=76"
+    ],
+    "contentPending": true,
+    "detailReason": "El Diario acredita el objeto y el resultado del acto; falta cotejar íntegramente el texto definitivo y las enmiendas incorporadas."
+  },
+  "congreso-14-20200218-s8-v5": {
+    "subject": "reunión con Delcy Rodríguez",
+    "heading": "Mociones consecuencia de interpelaciones urgentes",
+    "tallies": [
+      148,
+      190,
+      0
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó la moción.",
+    "proposal": "Debatir y someter a decisión las peticiones del Grupo Popular relativas a la reunión del ministro de Transportes con Delcy Rodríguez y a las relaciones exteriores, con la enmienda del propio grupo incorporada.",
+    "affected": "Instituciones responsables de la actuación exterior; no se acredita un colectivo titular de un nuevo derecho individual.",
+    "consequence": "No se aprobó la petición parlamentaria. La votación no establece por sí sola hechos controvertidos ni modifica derechos.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=77",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=77"
+    ],
+    "contentPending": true,
+    "detailReason": "El Diario acredita el objeto y el resultado del acto; falta cotejar íntegramente el texto definitivo y las enmiendas incorporadas."
+  },
+  "congreso-14-20200218-s8-v6": {
+    "subject": "situación que atraviesa el sector frutícola",
+    "heading": "Mociones consecuencia de interpelaciones urgentes",
+    "tallies": [
+      340,
+      0,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Pleno aprobó la moción por unanimidad.",
+    "proposal": "Impulsar medidas relativas a la situación del sector frutícola mediante una enmienda transaccional de varios grupos.",
+    "affected": "Productores y otras personas vinculadas al sector frutícola; las condiciones concretas requieren revisar el acuerdo.",
+    "consequence": "La moción fue aprobada como iniciativa de impulso; no crea por sí sola una prestación económica exigible.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=77",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=77"
+    ],
+    "contentPending": true,
+    "detailReason": "El Diario acredita el objeto y el resultado del acto; falta cotejar íntegramente el texto definitivo y las enmiendas incorporadas."
   }
 };
 const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
