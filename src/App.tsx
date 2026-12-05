@@ -57,7 +57,9 @@ export function App() {
   const showList = atIndex || Boolean(related);
   const loading = catalog.status === 'loading' || parliament.state === 'loading' || (register.loading && !vote);
   const available = Boolean(legacy || parliament.data || register.data?.votes.length);
-  const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed');
+  const registerUnavailable = !register.loading && !register.data;
+  const registerCopy = register.source === 'copy' && register.data;
+  const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed' || registerUnavailable);
   const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
   const parliamentCopy = parliament.state === 'ready' && parliament.copy;
   const title = showList ? 'Votaciones del Congreso' : route.page === 'compare' ? 'Cómo vota cada partido' : route.page === 'news' ? 'Noticias y novedades' : route.page === 'following' ? 'Mi Observatorio' : route.page === 'feedback' ? 'Comunicar un error o aportar una fuente' : vote?.title ?? 'Ficha no encontrada';
@@ -157,7 +159,7 @@ export function App() {
     <>
       <SiteHeader atIndex={atIndex} />
       <main id="contenido" tabIndex={-1}>
-        {(catalogNotice || (partial && !loading) || parliamentCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
+        {(catalogNotice || (partial && !loading) || parliamentCopy || registerCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
           <div className="shell pwa-bar-inner">
             {catalogNotice && <div>
               {(!online || catalog.source === 'copy') && <p role="status">{online ? 'El catálogo en línea no está disponible.' : 'Sin conexión.'}
@@ -165,8 +167,9 @@ export function App() {
               {!catalog.offlineAvailable && <p role="status">El navegador no pudo guardar el catálogo para consultarlo sin conexión.</p>}
             </div>}
             {partial && !loading &&
-              <p role="status">Una de las fuentes de datos no está disponible. Se muestran las votaciones recuperadas.</p>}
+              <p role="status">Una de las fuentes de datos no está disponible. Se muestran las votaciones recuperadas.{registerUnavailable && ' No se ha podido cargar el registro automático del Congreso.'}</p>}
             {parliamentCopy && <p role="status">Copia parlamentaria sin conexión · Corte del {formatDate(parliament.data.reviewedOn)}</p>}
+            {registerCopy && <p role="status">Copia del registro del Congreso · Última consulta documentada del {formatDate(registerCopy.index.checkedOn)}. No se pudo recuperar el registro en línea.</p>}
             {pwa.canInstall && <button className="button" type="button" onClick={pwa.install}>Instalar Observatorio</button>}
             {pwa.updateAvailable && <button className="button" type="button" onClick={pwa.activateUpdate}>Nueva versión disponible. Actualizar</button>}
           </div>

@@ -27,3 +27,15 @@ test('novedades distingue categorías, conserva filtros y enlaza las fichas',asy
   await page.getByRole('button',{name:/Incorporaciones históricas/}).click();
   await expect(page.getByRole('button',{name:/Incorporaciones históricas/})).toHaveAttribute('aria-pressed','true');
 });
+
+test('el resumen semanal conserva los filtros vigentes al regresar de una ficha',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+  await page.goto('./#/novedades?days=90&type=historical');
+  const summary=page.getByRole('region',{name:'Resumen semanal'});
+  const link=summary.locator('.news-weekly-latest a').first();
+  await expect(link).toBeVisible();
+  await link.click();
+  await page.getByRole('link',{name:'Volver a las novedades',exact:true}).click();
+  await expect(page.getByLabel('Periodo de novedades')).toHaveValue('90');
+  await expect(page.getByRole('button',{name:/Incorporaciones históricas/})).toHaveAttribute('aria-pressed','true');
+});

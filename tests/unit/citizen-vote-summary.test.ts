@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { congressVotes } from '../../src/data/congress-votes';
 import { citizenVoteTitle } from '../../src/data/citizen-vote-title';
-import { citizenVoteSummary, relatedCitizenVotes } from '../../src/data/citizen-vote-summary';
+import { citizenVoteSummary, relatedCitizenVotes, citizenExplanationLevel } from '../../src/data/citizen-vote-summary';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { parseCongressYear } from '../../shared/data/congress-register.ts';
 
@@ -74,4 +74,15 @@ it('el título y la verificación preservan el acto concreto y no elevan un regi
   const pending = congressVotes([], undefined, rows).find(row => row.id === 'congreso-15-20260930-s202-v3')!;
   expect(citizenVoteTitle(pending)).toContain('punto 1');
   expect(citizenVoteSummary(pending, []).verification.level).not.toBe('documented');
+});
+
+it('el filtro de explicaciones comparte el nivel real de la ficha incluso para registros oficiales',()=>{
+  const rows=parseCongressYear(JSON.parse(readFileSync('public/data/congress/2026.json','utf8')),'2026');
+  const votes=congressVotes([],inventory,rows);
+  for(const vote of votes)expect(citizenExplanationLevel(vote,inventory.initiatives)).toBe(citizenVoteSummary(vote,inventory.initiatives).verification.level);
+  const registry=votes.filter(vote=>'register' in vote.record);
+  expect(registry.some(vote=>citizenExplanationLevel(vote,[])==='pending')).toBe(true);
+  const documented=registry.find(vote=>vote.explanation);
+  expect(documented).toBeDefined();
+  expect(citizenExplanationLevel({...documented!,explanation:{...documented!.explanation!,detailPending:false}},[])).toBe('partial');
 });

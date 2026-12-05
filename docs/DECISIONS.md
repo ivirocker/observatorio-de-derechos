@@ -299,3 +299,7 @@ Separar URL técnica almacenada de URL documental visible. La interfaz emplea un
 ## Alcance automático y presupuesto (2026-12-05)
 
 La adquisición automática solo consulta el Congreso y el BOE; se conservan los registros históricos del Senado sin invertir nuevas solicitudes. Se aumenta a 40/20 y se habilita preparación editorial diaria, sin eludir revisión ni límites de Workers Free. Un fallo del proceso editorial no debe bloquear la adquisición diaria.
+
+## Consolidación funcional (auditoría fase 1)
+
+Se elige umbral fijo de siete días entre celebración e incorporación, inclusivo, para evitar que cambiar el periodo cambie el tipo de un hecho. La deduplicación jurídica requiere identificador BOE inequívoco del instrumento publicado y coincidencia de hito y fecha; se mantienen registros separados si no consta identidad. Los tres cortes no son una transacción atómica y no se presume sincronía de sus fechas. El filtro documental utiliza el nivel del resumen ciudadano.

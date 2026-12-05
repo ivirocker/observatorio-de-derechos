@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Consolidación funcional de auditoría
+
+- Avisos de registro parcial o en copia, novedades de categoría estable, deduplicación documental de hitos, filtro de explicaciones, retorno y validación de filtros guardados.
+
 ## 2026-12-05 · Mi Observatorio
 
 - Buzón editorial privado desactivado expresamente y anunciado como mejora en proceso; se conserva el canal público voluntario.

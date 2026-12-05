@@ -1,3 +1,5 @@
+import { readSearchValue } from '../data/search-criteria';
+import { citizenExplanationLevel } from '../data/citizen-vote-summary';
 import { FavoriteButton } from '../components/PersonalActions';
 import { savedSearchPath,type PersonalLibrary } from '../data/personal-library';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
@@ -31,16 +33,16 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const [filtersExpanded, setFiltersExpanded] = useState<boolean | undefined>(undefined);
   const available = useMemo(() => relatedId ? votes.filter((vote) => relatedKind === 'initiative'
     ? vote.initiativeIds.includes(relatedId) : vote.changes.some((change) => change.id === relatedId)) : votes, [votes, relatedKind, relatedId]);
-  const year = params.get('year') ?? '';
+  const year = readSearchValue(params,'year');
   const requestedTopic = params.get('topic') ?? '';
   const topic = isVoteTopic(requestedTopic) ? requestedTopic : '';
-  const legislature = params.get('legislature')?.toUpperCase() ?? '';
-  const group = params.get('group') ?? '';
-  const outcome = params.get('outcome') ?? '';
+  const legislature = readSearchValue(params,'legislature');
+  const group = readSearchValue(params,'group');
+  const outcome = readSearchValue(params,'outcome');
   const requestedLegal = params.get('legal') ?? '';
   const legal = Object.hasOwn(legalStatusLabels, requestedLegal) ? requestedLegal as VoteLegalStatus : '';
   const explained = params.get('explained') === 'yes';
-  const query = (params.get('q') ?? '').slice(0, 180);
+  const query = (readSearchValue(params,'q')).slice(0, 180);
   const groupAliases = useMemo(() => new Map(votes.flatMap((vote) =>
     vote.groups.map(({ id, label }) => [id, congressGroupFilterKey(label)] as const))), [votes]);
   const groupKey = groupAliases.get(group) ?? group;
@@ -65,7 +67,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   // Facets reflect every active filter except the topic itself.
   const matching = documents.filter(({ vote, groupEntries, searchable }) => {
     if (!terms.every((term) => searchable.includes(term))) return false;
-    if (explained && 'register' in vote.record) return false;
+    if (explained && citizenExplanationLevel(vote,inventory?.initiatives??[]) === 'pending') return false;
     if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== vote.outcome)) return false;
     if (legal && !legalByVote.get(vote.id)?.some(item => item.status === legal)) return false;
     return !groupKey || groupEntries.includes(groupKey);
@@ -137,6 +139,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </details>
       <label className="vote-explained"><input type="checkbox" checked={explained}
         onChange={(event) => set('explained', event.target.checked ? 'yes' : '')} /> Solo fichas con explicación</label>
+      <p className="vote-topic-help">Incluye explicaciones documentadas o parcialmente documentadas. Excluye los resúmenes pendientes de completar.</p>
     </div>
     {filtered && !related && <div className="personal-save-search"><button type="button" className="button" disabled={saved||personal.library.searches.length>=40} onClick={()=>personal.saveSearch(searchPath,searchTitle)}>{saved?'Búsqueda guardada':'Guardar búsqueda'}</button>{saved&&<a className="text-link" href={paths.following}>Ver búsquedas guardadas</a>}{!saved&&personal.library.searches.length>=40&&<p className="vote-source-note">Límite de 40 búsquedas. Elimina una desde Mi Observatorio.</p>}</div>}
     {!personal.persistent&&<p className="vote-source-note">Almacenamiento restringido: las selecciones solo duran esta sesión.</p>}

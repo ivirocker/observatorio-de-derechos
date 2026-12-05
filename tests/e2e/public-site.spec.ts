@@ -164,3 +164,13 @@ test('la situación jurídica se filtra de forma independiente y conserva los cr
   await expect(legal).toHaveValue('');
   await expect(cards.first()).toBeVisible();
 });
+
+test('la pérdida exclusiva del registro automático informa del corte parcial',async({page})=>{
+  await page.route('**/data/congress/index.json',route=>route.fulfill({status:503}));
+  await page.goto('./');
+  await expect(page.getByRole('heading',{name:'Votaciones del Congreso'})).toBeVisible();
+  await expect(page.getByText('No se ha podido cargar el registro automático del Congreso.',{exact:false})).toBeVisible();
+  await expect(page.locator('.vote-card').first()).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/no-disponible');
+  await expect(page.getByRole('heading',{name:'Votación no disponible'})).toBeVisible();
+});

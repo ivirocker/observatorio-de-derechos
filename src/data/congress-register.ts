@@ -5,7 +5,8 @@ type Register = Awaited<ReturnType<typeof readCongressRegister>>;
 const copyPath = new URL(import.meta.env.BASE_URL + 'data/congress/index.json', location.origin);
 const maxAge = 7 * 86_400_000;
 
-async function load(): Promise<Register | undefined> {
+type RegisterResult = { data?: Register; source: 'network' | 'copy' | 'unavailable' };
+async function load(): Promise<RegisterResult> {
   const cache = await globalThis.caches?.open('observatorio-congress-v1').catch(() => undefined);
   try {
     const bodies: Record<string, string> = {};
@@ -19,22 +20,23 @@ async function load(): Promise<Register | undefined> {
       return body;
     });
     if (cache) await cache.put(copyPath, new Response(JSON.stringify({ at: Date.now(), bodies }))).catch(() => undefined);
-    return register;
+    return { data: register, source: 'network' };
   } catch {
     try {
       const copy = await (await cache?.match(copyPath))?.json() as { at: number; bodies: Record<string, string> } | undefined;
-      if (!copy || !Number.isFinite(copy.at) || copy.at > Date.now() || Date.now() - copy.at >= maxAge) return undefined;
-      return await readCongressRegister(async (path) => {
+      if (!copy || !Number.isFinite(copy.at) || copy.at > Date.now() || Date.now() - copy.at >= maxAge) return { source: 'unavailable' };
+      const data = await readCongressRegister(async (path) => {
         const body = copy.bodies[path];
         if (typeof body !== 'string' || body.length > congressYearMaxBytes) throw new Error('Copia incompleta.');
         return body;
       });
-    } catch { return undefined; }
+      return { data, source: 'copy' };
+    } catch { return { source: 'unavailable' }; }
   }
 }
 
 export function useCongressRegister() {
-  const [result, setResult] = useState<{ loading: boolean; data?: Register }>({ loading: true });
+  const [result, setResult] = useState<{ loading: boolean; data?: Register; source?: RegisterResult['source'] }>({ loading: true });
   useEffect(() => {
     let active = true;
     let pending = false;
@@ -42,8 +44,8 @@ export function useCongressRegister() {
       if (pending) return;
       pending = true;
       try {
-        const data = await load();
-        if (active) setResult({ loading: false, data });
+        const loaded = await load();
+        if (active) setResult({ loading: false, ...loaded });
       } finally { pending = false; }
     };
     const interval = window.setInterval(() => {

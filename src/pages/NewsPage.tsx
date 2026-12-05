@@ -23,7 +23,6 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
   const news = useDocumentedNews({votes,register,catalog,inventory,today,days});
   const all = news.items;
   const weekly = weeklyNewsSummary(news.week);
-  const weeklyBack = withParams(paths.news,{});
   const items = kind ? all.filter(item=>item.kind===kind) : all;
   const pageCount = Math.max(1,Math.ceil(items.length/pageSize));
   const requestedPage = Number(params.get('page') ?? '1');
@@ -41,7 +40,7 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
       {news.state==='loading' && <p className="vote-source-note">Completando el resumen con el historial editorial…</p>}
       {news.partial && <p className="vote-source-note">Resumen parcial: alguna fuente o el historial no está disponible.</p>}
       <dl className="news-weekly-counts">{Object.entries(newsTypes).map(([id,label])=><div key={id}><dt>{label}</dt><dd>{formatNumber(weekly.counts[id as NewsKind])}</dd></div>)}</dl>
-      {weekly.latest.length ? <><h3>Últimos hechos documentados por tipo</h3><ul className="news-weekly-latest">{weekly.latest.map(item=><li key={item.id}><span className="news-kind">{newsTypes[item.kind]} · {formatDate(item.date)}</span><p>{item.voteId?<a href={withParams(votePath(item.voteId),{volver:weeklyBack})}>{item.title}</a>:item.title}</p><p>{item.description}</p></li>)}</ul></>:<p>No hay novedades documentadas durante estos siete días. La cobertura del catálogo es parcial.</p>}
+      {weekly.latest.length ? <><h3>Últimos hechos documentados por tipo</h3><ul className="news-weekly-latest">{weekly.latest.map(item=><li key={item.id}><span className="news-kind">{newsTypes[item.kind]} · {formatDate(item.date)}</span><p>{item.voteId?<a href={withParams(votePath(item.voteId),{volver:back})}>{item.title}</a>:item.title}</p><p>{item.description}</p></li>)}</ul></>:<p>No hay novedades documentadas durante estos siete días. La cobertura del catálogo es parcial.</p>}
       <p className="vote-source-note">Resumen automático basado en el catálogo, independiente del periodo y tipo elegidos abajo. No mide la importancia política ni afirma que se haya revisado toda la actividad del Congreso.</p>
     </section>
     <div className="news-controls">
@@ -59,7 +58,7 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
       {item.sources.length>0 && <details className="right-disclosure"><summary>Fuentes oficiales</summary><ul className="news-source-list">{item.sources.map((url,index)=><li key={url}><a href={url}>{sourceLabel(url)} · {index+1}</a></li>)}</ul></details>}
     </li>)}</ul>:<EmptyState>No hay novedades documentadas de este tipo en el periodo elegido. Esto no significa que no haya habido actividad parlamentaria. Amplía el periodo o consulta todas las votaciones.</EmptyState>}
     {pageCount>1 && <div className="actions vote-pagination" role="group" aria-label="Páginas de novedades"><button type="button" className="button" disabled={currentPage===1} onClick={()=>set('page',String(currentPage-1))}>Anterior</button><span>Página {currentPage} de {pageCount}</span><button type="button" className="button" disabled={currentPage===pageCount} onClick={()=>set('page',String(currentPage+1))}>Siguiente</button></div>}
-    <div className="news-data-notes"><h2>Cómo se construyen las novedades</h2><p>Una votación reciente se fecha por su celebración. Las incorporaciones históricas requieren fecha registrada de primera inclusión en el registro; no se utiliza la fecha de consulta. Las fichas anteriores sin esa fecha quedan fuera de ese apartado. Los cambios jurídicos se fechan por hitos acreditados del BOE y las correcciones por su registro documental.</p>
+    <div className="news-data-notes"><h2>Cómo se construyen las novedades</h2><p>Una votación reciente se fecha por su celebración. Las incorporaciones históricas requieren fecha registrada de primera inclusión al menos siete días después de la votación; no se utiliza la fecha de consulta. Si ambas fechas entran en el periodo, se muestran dos hechos distintos, la celebración y la incorporación. Las fichas anteriores sin esa fecha quedan fuera de ese apartado. Los cambios jurídicos se fechan por hitos acreditados del BOE y las correcciones por su registro documental.</p>
       <p>Solo se incluyen hechos vinculados a votaciones del Congreso presentes en el catálogo, no noticias de prensa ni toda la actividad legislativa. Una novedad puede tener varios hitos distintos.</p>
       {news.state==='loading'&&<p>Consultando el historial editorial…</p>}{news.state==='partial'&&<p>Historial editorial incompleto o no disponible. Las correcciones antiguas pueden faltar.</p>}{!register&&<p>Registro automático no disponible: las incorporaciones históricas pueden faltar.</p>}
     </div>

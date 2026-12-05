@@ -36,6 +36,12 @@ function comparison(row: ParliamentaryInitiative): Comparison | undefined {
 }
 
 
+export function citizenExplanationLevel(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]): CitizenVoteSummary['verification']['level'] {
+  const row = documentedInitiative(vote,initiatives);
+  if (row && row.proposed && row.resulting && vote.outcome !== 'unknown') return 'documented';
+  return vote.explanation && !vote.explanation.detailPending ? 'partial' : 'pending';
+}
+
 export function citizenVoteSummary(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]): CitizenVoteSummary {
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
   const registered = 'register' in vote.record ? vote.record.register : undefined;
@@ -79,9 +85,9 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
       : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.');
   return {
     act, proposal, affected, outcome, consequence,
-    verification: row && row.proposed && row.resulting && vote.outcome !== 'unknown'
+    verification: citizenExplanationLevel(vote,initiatives) === 'documented'
       ? { level: 'documented', label: 'Resumen con respaldo documental', detail: 'Propuesta y consecuencia acreditadas en el expediente revisado. No garantiza una revisión de todas las medidas ni de su vigencia actual.' }
-      : explanation && !explanation.detailPending
+      : citizenExplanationLevel(vote,initiatives) === 'partial'
         ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: 'El asunto cuenta con una explicación editorial; pueden faltar colectivos, resultado formal o efectos jurídicos.' }
         : { level: 'pending', label: 'Resumen pendiente de completar', detail: 'La información disponible identifica el acto, pero faltan comprobaciones de su contenido o efectos.' },
     scope: row && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'

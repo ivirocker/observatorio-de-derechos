@@ -1,3 +1,4 @@
+import { searchKeys,validSearchValue } from './search-criteria';
 import { isVoteTopic,type VoteTopic } from '../../shared/model/vote-topics.ts';
 import { useState, useEffect, useRef } from 'react';
 import { paths, withParams } from '../navigation/routes';
@@ -10,13 +11,16 @@ export type Library = { favorites: SavedVote[]; searches: SavedSearch[]; topics:
 const empty = (): Library => ({favorites:[],searches:[],topics:[]});
 const bounded = (value:unknown,max:number):value is string => typeof value==='string' && value.trim().length>0 && value.length<=max;
 const object = (value:unknown):value is Record<string,unknown> => !!value && typeof value==='object' && !Array.isArray(value);
-const searchKeys = ['q','year','topic','legislature','group','outcome','legal','explained'] as const;
 export function savedSearchPath(criteria:Record<string,string>) {
   return withParams(paths.parliament,Object.fromEntries(searchKeys.map(key=>[key,(criteria[key]??'').slice(0,180)])));
 }
 export function normalizeSearchPath(path:string):string|undefined {
   if (path.length>2200 || path.split('?')[0]!==paths.parliament) return undefined;
   const params=new URLSearchParams(path.split('?')[1]??'');
+  for (const key of searchKeys) {
+    const values=params.getAll(key);
+    if(values.length>1 || (values[0]!==undefined && !validSearchValue(key,values[0])))return undefined;
+  }
   const normalized=savedSearchPath(Object.fromEntries(params));
   return normalized===paths.parliament?undefined:normalized;
 }

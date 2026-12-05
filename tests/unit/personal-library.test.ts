@@ -33,3 +33,8 @@ it('exporta e importa una copia versionada y rechaza rutas externas o datos corr
   expect(()=>importLibrary(JSON.stringify({format:'observatorio-preferencias',version:1,library:{...library,searches:[{path:'https://example.com',title:'Externa'}]}}))).toThrow('copia válida');
   expect(()=>importLibrary('x'.repeat(250001))).toThrow('250 kB');
 });
+
+it('rechaza valores de filtros inválidos y conserva grupos legítimos sin coincidencias',()=>{
+  for(const path of ['#/parlamento?year=2019','#/parlamento?topic=inventado','#/parlamento?legal=no-existe','#/parlamento?outcome=__proto__','#/parlamento?explained=no','#/parlamento?year=2025&year=2026','#/parlamento?group=https%3A%2F%2Fexample.com'])expect(normalizeSearchPath(path)).toBeUndefined();
+  expect(normalizeSearchPath('#/parlamento?group=grupo%3Avasco+eaj+pnv&year=2025')).toBe('#/parlamento?year=2025&group=grupo%3Avasco+eaj+pnv');
+});

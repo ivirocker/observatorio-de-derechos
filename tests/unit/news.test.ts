@@ -47,3 +47,15 @@ it('el resumen cuenta hechos distintos y selecciona el último por tipo sin valo
   expect(weeklyNewsSummary(items)).toEqual({total:3,counts:{vote:2,historical:1,legal:0,correction:0},latest:[newest,historic]});
   expect(weeklyNewsSummary([])).toEqual({total:0,counts:{vote:0,historical:0,legal:0,correction:0},latest:[]});
 });
+
+it('la incorporación histórica mantiene su categoría y fecha al ampliar el intervalo',()=>{
+  const delayed={...row,date:'2026-11-15',url:row.url.replace('20250122','20261115'),firstRecordedOn:'2026-12-04'};
+  const votes=congressVotes([],undefined,[delayed]);
+  const week=buildNews({votes,register:[delayed],today:'2026-12-05',days:7});
+  const month=buildNews({votes,register:[delayed],today:'2026-12-05',days:30});
+  expect(week).toHaveLength(1);
+  expect(week[0]).toMatchObject({kind:'historical',date:'2026-12-04'});
+  expect(month).toContainEqual(week[0]);
+  expect(month).toHaveLength(2);
+  expect(month.find(item=>item.kind==='vote')?.date).toBe('2026-11-15');
+});
