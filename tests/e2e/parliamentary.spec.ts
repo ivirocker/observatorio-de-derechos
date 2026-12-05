@@ -25,7 +25,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByRole('row', { name: /^Mixto/ })).toContainText('8');
   await expect(page.getByRole('link', { name: 'Consultar el acta oficial' })).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
   await page.locator('.vote-context > summary').click();
-  await expect(page.getByText('Proyecto rechazado', { exact: true })).toBeVisible();
+  await expect(page.locator('.vote-hero .vote-outcome')).toHaveText('Proyecto rechazado');
   await expect(page.getByRole('region', { name: 'Impacto por colectivo' }).getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
   await page.getByText('Ver diferencias cuantificadas', { exact: true }).click();
   await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
@@ -217,4 +217,19 @@ test('la selección material es común a listados, enlaces antiguos, favoritos y
   await expect(page.getByRole('table',{name:'Votaciones por grupos seleccionados'})).not.toContainText('Pacto de Toledo');
   await page.goto('./#/parlamento/votaciones/congreso-15-20260930-s202-v15');
   await expect(page.getByRole('heading',{name:'Votación pendiente de revisión de alcance'})).toBeVisible();
+});
+
+test('clasifica devolución aprobada como proyecto rechazado y separa la devolución rechazada', async ({page}) => {
+  await page.goto('./#/parlamento?outcome=rejected');
+  const jornada = page.locator('.vote-card').filter({hasText:'Reducción de la jornada laboral a 37,5 horas'});
+  await expect(jornada.locator('.vote-outcome')).toHaveText('Proyecto rechazado');
+  await expect(jornada.locator('.vote-formal-outcome')).toHaveText('Devolución aprobada');
+  await expect(page.locator('.vote-card').filter({hasText:'Violencia vicaria: enmienda de devolución'})).toHaveCount(0);
+  await page.getByLabel('Resultado', {exact:true}).selectOption('continues');
+  const violencia = page.locator('.vote-card').filter({hasText:'Violencia vicaria: enmienda de devolución'});
+  await expect(violencia.locator('.vote-outcome')).toHaveText('Devolución rechazada (tramitación)');
+  await expect(jornada).toHaveCount(0);
+  await violencia.getByRole('heading', {level:2}).getByRole('link').click();
+  await expect(page.locator('.vote-result .vote-return-explanation')).toContainText('No equivale a su aprobación definitiva');
+  await expect(page.locator('.vote-return-explanation a')).toHaveAttribute('href','https://www.congreso.es/es/cem/tit5');
 });

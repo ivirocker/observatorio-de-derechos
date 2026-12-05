@@ -3,7 +3,7 @@ import { isVoteTopic } from '../../shared/model/vote-topics.ts';
 export const searchKeys = ['q','year','topic','legislature','group','outcome','legal','explained'] as const;
 export type SearchKey = typeof searchKeys[number];
 const legal = new Set(['in-force','partly-in-force','not-yet-effective','repealed','expired','rejected','lapsed','withdrawn','not-enacted','non-binding','unknown']);
-const outcomes = new Set(['approved','rejected','other','unknown']);
+const outcomes = new Set(['approved','rejected','continues','other','unknown']);
 
 export function validSearchValue(key:SearchKey,value:string):boolean {
   if (!value) return true;

@@ -145,3 +145,5 @@
 - Carga diferida del contador de novedades para respetar el presupuesto inicial y ajuste de su posición. La primera ejecución bloqueó correctamente el exceso de tamaño; no se omiten validaciones.
 
 - Cabecera fija al desplazar la página, margen de anclaje según altura efectiva y retirada de enlaces de regreso redundantes. Las fichas vuelven a su sección de procedencia por la barra inferior; se conservan enlaces de contexto y recuperación de la página 404 independiente.
+
+- Clasificación de devolución aprobada como proyecto rechazado, devolución rechazada como trámite diferenciado; resultado formal y votos intactos. Regla común, filtro y auditoría automática del catálogo público.

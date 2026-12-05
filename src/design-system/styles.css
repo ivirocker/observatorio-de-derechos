@@ -1036,3 +1036,9 @@ summary:hover { text-decoration: underline; }
   .primary-nav { display: none; }
   #root { padding-bottom: 0; }
 }
+
+/* Parliamentary decision and the literal result of a return amendment. */
+.vote-decision { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .2rem; max-width: 100%; }
+.vote-formal-outcome { color: var(--muted); font-size: .77rem; line-height: 1.35; }
+.vote-return-explanation { border-inline-start: 3px solid var(--vote-indigo); padding: .65rem .85rem; background: var(--paper); margin-block: .6rem 1rem; overflow-wrap: anywhere; }
+.vote-return-explanation p { margin: .3rem 0; }

@@ -239,3 +239,5 @@ Revisar el resultado de Actions para el commit de navegación principal, incluid
 La primera ejecución falló en el presupuesto de JavaScript, antes de Playwright. El contador se carga ahora de forma diferida; conservar el límite de 115 kB y verificar el nuevo despliegue.
 
 Verificada la publicación de la barra inferior en [47536454021](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47536454021). Siguiente ajuste: cabecera fija y navegación inferior como único retorno general; mantener el contexto de los enlaces de ficha, los filtros y los destinos del índice interno. Revisar la nueva CI y SHA público.
+
+Cabecera y barra publicadas en [47537123520](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47537123520). Corrección siguiente: `voteDecision` separa la devolución del resultado formal; revisar las pruebas del catálogo completo y del filtro, y confirmar el despliegue.

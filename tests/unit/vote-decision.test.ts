@@ -1,0 +1,48 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { readCatalog } from '../../shared/data/read-catalog.ts';
+import { parseCongressYear } from '../../shared/data/congress-register.ts';
+import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
+import { publicCongressVotes } from '../../src/data/congress-votes';
+import { isProjectReturn, voteDecision } from '../../src/data/vote-decision';
+import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
+import { voteLegalStatus } from '../../src/data/vote-legal-status';
+
+it('audita todas las fichas del catálogo público y conserva los resultados formales', async () => {
+  const catalog=await readCatalog(async path=>JSON.parse(readFileSync('public/data/'+path,'utf8')));
+  const rows=Array.from({length:7},(_,i)=>String(2020+i)).flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
+  const index=JSON.parse(readFileSync('public/data/parliamentary/index.json','utf8'));
+  const inventory=JSON.parse(readFileSync('public/data/parliamentary/'+index.dataVersion+'.json','utf8')) as ParliamentaryInventory;
+  const {votes}=publicCongressVotes(catalog.release.changes,inventory,rows,catalog.release.evidence);
+  const returns=[];
+  for(const vote of votes) {
+    const formal=vote.outcome;
+    const decision=voteDecision(vote);
+    const summary=citizenVoteSummary(vote,inventory.initiatives);
+    expect(summary.outcome.length,vote.id).toBeGreaterThan(0);
+    if(isProjectReturn(vote)) {
+      returns.push({id:vote.id,formal,classification:decision.outcome});
+      if(formal==='approved') {
+        expect(decision.outcome,vote.id).toBe('rejected');
+        expect(decision.label,vote.id).toBe('Proyecto rechazado');
+        expect(summary.consequence).toContain('proyecto quedó rechazado');
+      } else if(formal==='rejected') {
+        expect(decision.outcome,vote.id).toBe('continues');
+        expect(summary.consequence).toContain('No equivale a su aprobación definitiva');
+      } else expect(decision.outcome).toBe(formal);
+      expect(voteDecision({...vote,outcome:'unknown'}).outcome).toBe('unknown');
+    } else {
+      expect(decision.outcome,vote.id).toBe(formal);
+      expect(decision.formalLabel,vote.id).toBeUndefined();
+    }
+    expect(vote.outcome).toBe(formal);
+  }
+  const jornada=votes.find(v=>v.aliases.includes('congreso-xv-130-10'))!;
+  const violencia=votes.find(v=>v.identity==='congreso-15-20260930-s202-v10')!;
+  expect(voteDecision(jornada).outcome).toBe('rejected');
+  expect(jornada.outcome).toBe('approved');
+  expect(voteLegalStatus(jornada,inventory,catalog).some(item=>item.status==='rejected')).toBe(true);
+  expect(voteDecision(violencia).outcome).toBe('continues');
+  expect(violencia.outcome).toBe('rejected');
+  console.log('Auditoría de decisiones: '+JSON.stringify({total:votes.length,returns}));
+});

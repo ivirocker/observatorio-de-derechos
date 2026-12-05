@@ -1,3 +1,4 @@
+import { voteDecision, returnRuleSource } from '../data/vote-decision';
 import { VoteTopicMark,VoteSectionIndex,VoteReadingPanel,LegalMilestoneTimeline,DetailSourceLink,DetailIcon } from '../components/VoteDetailVisual';
 import { congressFactsReviewedOn } from '../../shared/data/reviewed-congress-facts.ts';
 import { VoteActions } from '../components/PersonalActions';
@@ -135,6 +136,7 @@ function LinkedInitiative({ row, inventory }: { row: ParliamentaryInitiative; in
 export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal }: {
   vote: CongressVote; votes: readonly CongressVote[]; catalog?: Catalog; inventory?: ParliamentaryInventory; back: string; personal: PersonalLibrary;
 }) {
+  const decision = voteDecision(vote);
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
   const registration = 'register' in vote.record ? vote.record.register : undefined;
   const initiatives = inventory?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)) ?? [];
@@ -177,6 +179,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
     </section>
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
+      {decision.formalLabel && <div className="vote-return-explanation"><strong>{decision.label}</strong><p>Resultado formal: {decision.formalLabel}.</p><p>{decision.consequence}</p><a href={returnRuleSource}>Reglamento del Congreso · artículo 112</a></div>}
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
@@ -185,7 +188,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
     <CongressGroups groups={vote.groups} />
     <LegalStatusOverview items={legalItems} />
     <LegalMilestoneTimeline vote={vote} items={legalItems} />
-<RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome }} back={back} />
+<RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome, decisionLabel: decision.formalLabel ? decision.label : undefined }} back={back} />
     <details className="right-disclosure vote-documentary-check" aria-label="Estado de la documentación">
       <summary id="vote-documentary-check">Estado de la documentación</summary>
       <dl className="vote-documentary-facts">

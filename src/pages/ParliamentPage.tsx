@@ -17,7 +17,8 @@ import { EmptyState, FilterSelect } from '../components/Interface';
 import { CongressTally, VoteOutcome } from '../components/CongressResult';
 import { congressGroupDisplayLabel, congressGroupFilterKey } from '../data/congress-groups';
 import type { CongressVote } from '../data/congress-votes';
-import { normalized, options, voteOutcomes } from '../data/views';
+import { normalized, options } from '../data/views';
+import { voteDecision, voteDecisionLabels } from '../data/vote-decision';
 import { formatDate, formatNumber, shortDate } from '../design-system/format';
 import { detailPath, initiativePath, paths, replaceParams, votePath, withParams } from '../navigation/routes';
 
@@ -68,7 +69,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const matching = documents.filter(({ vote, groupEntries, searchable }) => {
     if (!terms.every((term) => searchable.includes(term))) return false;
     if (explained && citizenExplanationLevel(vote,inventory?.initiatives??[]) === 'pending') return false;
-    if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== vote.outcome)) return false;
+    if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== voteDecision(vote).outcome)) return false;
     if (legal && !legalByVote.get(vote.id)?.some(item => item.status === legal)) return false;
     return !groupKey || groupEntries.includes(groupKey);
   }).map(({ vote }) => vote);
@@ -85,7 +86,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const filtered = Boolean(query || year || topic || legislature || group || outcome || legal || explained);
   const searchPath = savedSearchPath({q:query,year,topic,legislature,group:groupKey,outcome,legal,explained:explained?'yes':''});
   const saved = personal.library.searches.some(item=>item.path===searchPath);
-  const searchTitle = [query,topic?voteTopics[topic]:'',year,legislature,groupKey?groups.get(groupKey)??groupKey:'',outcome?voteOutcomes[outcome as keyof typeof voteOutcomes]??outcome:'',legal?legalStatusLabels[legal]:'',explained?'Con explicación':''].filter(Boolean).join(' · ');
+  const searchTitle = [query,topic?voteTopics[topic]:'',year,legislature,groupKey?groups.get(groupKey)??groupKey:'',outcome?voteDecisionLabels[outcome as keyof typeof voteDecisionLabels]??outcome:'',legal?legalStatusLabels[legal]:'',explained?'Con explicación':''].filter(Boolean).join(' · ');
   const goToPage = (next: number) => {
     set('page', String(next));
     resultCount.current?.focus();
@@ -127,8 +128,9 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </select></label>
       <label className="field"><span>Resultado</span><select name="outcome" value={outcome} onChange={(event) => set('outcome', event.target.value)}>
         <option value="">Todos</option>
-        {Object.entries(voteOutcomes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        {Object.entries(voteDecisionLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
+      <p className="vote-topic-help">Resultado del acto y su consecuencia: una devolución aprobada cuenta como proyecto rechazado; una devolución rechazada no equivale a ley aprobada.</p>
       <label className="field"><span>Situación jurídica</span><select name="legal" aria-label="Situación jurídica" value={legal} onChange={(event) => set('legal', event.target.value)}>
         <option value="">Todas</option>
         {Object.entries(legalStatusLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}

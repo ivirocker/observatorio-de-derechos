@@ -1,7 +1,7 @@
 import { readableSourceUrls } from '../data/readable-sources';
 import type { CongressVote } from '../data/congress-votes';
 import { congressGroupDisplayLabel } from '../data/congress-groups';
-import { voteOutcomes } from '../data/views';
+import { voteDecision } from '../data/vote-decision';
 import { formatNumber } from '../design-system/format';
 import { voteDirections as directions, voteDistribution, type VoteTallies } from '../data/vote-distribution';
 
@@ -16,12 +16,10 @@ function VoteDistributionBar({ tallies, compact = false }: { tallies: VoteTallie
 }
 
 export function VoteOutcome({ vote }: { vote: CongressVote }) {
-  const { outcome } = vote;
-  const isReturn = 'inventory' in vote.record && vote.record.inventory.stage === 'return-amendment';
-  const label = isReturn && (outcome === 'approved' || outcome === 'rejected') ? 'Devolución ' + voteOutcomes[outcome].toLowerCase()
-    : outcome === 'unknown' && 'register' in vote.record ? 'Recuento oficial' : voteOutcomes[outcome];
-  return <span className="vote-outcome" data-outcome={outcome}>
-    {label}
+  const decision = voteDecision(vote);
+  return <span className="vote-decision" data-formal-outcome={vote.outcome}>
+    <span className="vote-outcome" data-outcome={decision.outcome}>{decision.label}</span>
+    {decision.formalLabel && <span className="vote-formal-outcome">{decision.formalLabel}</span>}
   </span>;
 }
 

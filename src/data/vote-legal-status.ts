@@ -3,6 +3,7 @@ import type { Catalog, Change } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import type { CongressVote } from './congress-votes';
 import { documentedInitiative } from './documented-initiative';
+import { voteDecision, returnRuleSource } from './vote-decision';
 import { readableSourceUrls } from './readable-sources';
 
 export const legalStatusLabels = {
@@ -73,6 +74,17 @@ function linkedLawStatus(change: Change, catalog: Catalog): LegalStatusItem {
 export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
   const row = documentedInitiative(vote, inventory?.initiatives ?? []);
   if (row && inventory) return [initiativeStatus(row, inventory)];
+  const decision = voteDecision(vote);
+  const returnFact = vote.explanation?.fact;
+  if (decision.formalLabel === 'Devolución aprobada') {
+    const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
+    const evidence = readableSourceUrls([
+      returnFact?.outcome === 'approved' ? returnFact.resultSource : undefined,
+      record?.verification.status === 'verified' ? vote.officialUrl : undefined,
+    ]).filter(officialCongress);
+    if (evidence.length) return [{ status: 'rejected', title: vote.title, scope: 'Proyecto rechazado en este acto · artículo 112.4', dates: [],
+      sources: [...evidence, returnRuleSource], note: decision.consequence ?? '', uncertainties: ['No acredita el estado de otros proyectos ni de las normas anteriores o posteriores.'] }];
+  }
   if (catalog && vote.changes.length) return vote.changes.map(change => linkedLawStatus(change, catalog));
   const fact=vote.explanation?.fact;
   if(fact?.law && fact.outcome===vote.outcome) {

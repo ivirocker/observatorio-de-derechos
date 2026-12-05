@@ -1,4 +1,5 @@
 import { documentedInitiative } from './documented-initiative';
+import { isProjectReturn, voteDecision } from './vote-decision';
 import { citizenVoteTitle } from './citizen-vote-title';
 import type { CongressVote } from './congress-votes';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
@@ -52,7 +53,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
   const explanation = vote.explanation;
   const fact = explanation?.fact?.outcome === vote.outcome ? explanation?.fact : undefined;
   const scope = explanation?.scope ?? '';
-  const isReturn = record?.stage === 'return-amendment' || scope.startsWith('Devolución del proyecto');
+  const isReturn = isProjectReturn(vote);
   const isRatification = record?.stage === 'ratification' || scope.startsWith('Convalidación de un decreto-ley');
   const isBillProcedure = (record?.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)) || scope.startsWith('Tramitación urgente como ley');
   const isMotion = row?.binding === 'non-binding' || scope.includes('no modifica por sí sola una ley');
@@ -91,7 +92,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
       ?? readableSourceUrl(vote.sessionUrl)
     : undefined;
   // Use one clear statement about the act, leaving the measure and subsequent effect to separate rows.
-  const act = row && isReturn ? 'Se votó si devolver el proyecto al Gobierno, no la aprobación definitiva de la ley.'
+  const act = isReturn ? 'Se votó si devolver el proyecto al Gobierno, no la aprobación definitiva de la ley.'
     : row && isRatification ? 'Se votó si mantener el decreto-ley o rechazar su convalidación.'
     : row && isBillProcedure ? 'Se votó abrir una tramitación legislativa urgente, distinta de la convalidación del decreto.'
     : row && isMotion ? 'Se votó una petición parlamentaria no vinculante.'
@@ -99,7 +100,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
   const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
     ? 'El contenido documentado se describe en «Qué se votó».'
     : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
-  const consequence = row?.resulting?.text ?? fact?.consequence ??
+  const consequence = voteDecision(vote).consequence ?? row?.resulting?.text ?? fact?.consequence ??
     (isMotion ? 'Esta petición parlamentaria no modifica por sí sola una ley. Su ejecución requiere comprobación independiente.'
       : isBillProcedure ? 'Este trámite no sustituye la convalidación ni modifica por sí solo el régimen del decreto. Falta documentar los hitos posteriores.'
       : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.');
@@ -123,7 +124,7 @@ const documentedPairs = [
   ['congreso-xv-89-1', 'congreso-xv-91-12'],
   ['congreso-xv-15-3', 'congreso-xv-49-19'],
 ] as const;
-export type RelatedVote = { id: string; title: string; date: string; reason: string; stage: string; outcome: CongressVote['outcome'] };
+export type RelatedVote = { id: string; title: string; date: string; reason: string; stage: string; outcome: CongressVote['outcome']; decisionLabel?: string };
 export function relatedCitizenVotes(vote: CongressVote, votes: readonly CongressVote[]): RelatedVote[] {
   const ids = new Set([vote.id, ...vote.aliases]);
   const paired = new Set<string>();
@@ -140,6 +141,6 @@ export function relatedCitizenVotes(vote: CongressVote, votes: readonly Congress
     const title = record?.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)
       ? citizenVoteTitle(other)
       : record?.stage === 'ratification' ? 'Convalidación · ' + citizenVoteTitle(other) : citizenVoteTitle(other);
-    return [{ id: other.id, title, date: other.date, stage: other.stage, outcome: other.outcome, reason: curated ? 'Reforma posterior o antecedente documentado' : 'Mismo expediente o iniciativa vinculada' }];
+    return [{ id: other.id, title, date: other.date, stage: other.stage, outcome: other.outcome, decisionLabel: voteDecision(other).formalLabel ? voteDecision(other).label : undefined, reason: curated ? 'Reforma posterior o antecedente documentado' : 'Mismo expediente o iniciativa vinculada' }];
   }).sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'es'));
 }

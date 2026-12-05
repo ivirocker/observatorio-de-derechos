@@ -36,7 +36,7 @@ export function CitizenVoteOverview({ summary }: { summary: CitizenVoteSummary }
   </div>;
 }
 
-type TimelineCurrent = Pick<RelatedVote, 'id' | 'title' | 'date' | 'stage' | 'outcome'>;
+type TimelineCurrent = Pick<RelatedVote, 'id' | 'title' | 'date' | 'stage' | 'outcome' | 'decisionLabel'>;
 const outcomeLabels = { approved: 'Acto aprobado', rejected: 'Acto rechazado', unknown: 'Resultado formal pendiente', other: 'Otro resultado' } as const;
 export function RelatedCitizenVotes({ rows, current, back }: { rows: readonly RelatedVote[]; current: TimelineCurrent; back: string }) {
   const timeline = [...rows, { ...current, reason: 'Votación que estás consultando' }].sort((a,b) => a.date.localeCompare(b.date) || (a.id === current.id ? 0 : a.id.localeCompare(b.id)));
@@ -46,7 +46,7 @@ export function RelatedCitizenVotes({ rows, current, back }: { rows: readonly Re
     <ol>{timeline.map(row => <li key={row.id} data-current={row.id === current.id || undefined}>
       <time dateTime={row.date}>{formatDate(row.date)}</time>
       {row.id === current.id ? <p className="citizen-timeline-current" aria-current="step">{row.title}</p> : <a href={withParams(votePath(row.id), { volver: back })}>{row.title}</a>}
-      <p>{row.stage} · {outcomeLabels[row.outcome]} · {row.reason}</p>
+      <p>{row.stage} · {row.decisionLabel ?? outcomeLabels[row.outcome]} · {row.reason}</p>
     </li>)}</ol>
     {rows.length === 0 && <p className="vote-source-note">No constan otras votaciones relacionadas en este corte.</p>}
   </section>;
