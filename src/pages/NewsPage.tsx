@@ -1,9 +1,12 @@
-import { useDocumentedNews } from '../data/use-documented-news';
+import type { DocumentedNews } from '../data/use-documented-news';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
+import { newsPeriod, newsEventDate, newsEventPath, newsSearchIndex, filterNews, groupNews } from '../data/news-filters';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import type { CongressVote } from '../data/congress-votes';
-import { newsStart, newsTypes, weeklyNewsSummary, type NewsKind } from '../data/news';
+import { newsStart, newsTypes, weeklyNewsSummary, type NewsKind, type NewsItem } from '../data/news';
 import { madridDay } from '../data/recent-votes';
 import { EmptyState } from '../components/Interface';
 import { formatDate, formatNumber } from '../design-system/format';
@@ -22,12 +25,18 @@ const viewKinds: Record<NewsView, readonly NewsKind[]> = {
 };
 const viewNames = { actual: 'Actualidad', archive: 'Archivo y mejoras' } as const;
 
-export default function NewsPage({ votes, register, checkedOn, catalog, inventory, params, personal }: {
-  votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; checkedOn?: string; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams; personal: PersonalLibrary;
+export default function NewsPage({ news, votes, register, checkedOn, catalog, inventory, params, personal }: {
+  news: DocumentedNews; votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; checkedOn?: string; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams; personal: PersonalLibrary;
 }) {
   const today = madridDay();
-  const period = params.get('days');
-  const days: Period = period === '30' ? 30 : period === '90' ? 90 : 7;
+  const days: Period = newsPeriod(params);
+  const eventDate = newsEventDate(params,today);
+  const eventId = eventDate ? (params.get('event')??'').slice(0,600) : '';
+  const end = eventDate??today;
+  const q = (params.get('q')??'').slice(0,180);
+  const requestedTopic=params.get('topic')??'';
+  const topic=isVoteTopic(requestedTopic)?requestedTopic:'';
+  const followed=params.get('followed')==='1';
   const requested = params.get('type') ?? '';
   const requestedKind = Object.hasOwn(newsTypes, requested) ? requested as NewsKind : '';
   // Old links with a type but no view keep their meaning.
@@ -35,23 +44,50 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
     (requestedKind === 'historical' || requestedKind === 'correction')) ? 'archive' : 'actual';
   const kinds = viewKinds[view];
   const kind = requestedKind && kinds.includes(requestedKind) ? requestedKind : '';
-  const start = newsStart(today, days);
-  const news = useDocumentedNews({votes, register, catalog, inventory, today, days});
-  const summary = weeklyNewsSummary(news.items);
+  const start = newsStart(end, days);
+  const voteById = useMemo(()=>new Map(votes.map(vote=>[vote.id,vote])),[votes]);
+  const index = useMemo(()=>newsSearchIndex(news.items,voteById,inventory?.initiatives??[]),[news.items,voteById,inventory]);
+  const matching = useMemo(()=>filterNews(index,q,topic,personal.library.topics,followed,eventId),[index,q,topic,personal.library.topics,followed,eventId]);
+  const summary = weeklyNewsSummary(matching);
   const countFor = (v: NewsView) => viewKinds[v].reduce((total, key) => total + summary.counts[key], 0);
-  const all = news.items.filter(item => kinds.includes(item.kind));
+  const all = matching.filter(item => kinds.includes(item.kind));
   const items = kind ? all.filter(item => item.kind === kind) : all;
-  const voteById = new Map(votes.map(vote => [vote.id, vote]));
-  const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
   const requestedPage = Number(params.get('page') ?? '1');
-  const currentPage = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, pageCount) : 1;
+  const pages = Number.isSafeInteger(requestedPage)&&requestedPage>0?Math.min(requestedPage,100):1;
+  const shown = items.slice(0,pages*pageSize);
+  const groups=groupNews(shown);
   const query = (d: Period, v: NewsView, k: NewsKind | '', p = 1) => ({
     days: d === 7 ? '' : String(d), view: v === 'archive' ? 'archive' : '', type: k, page: p > 1 ? String(p) : '',
+    q,topic,followed:followed?'1':'',on:eventDate??'',event:eventId,
   });
   const set = (d: Period, v: NewsView, k: NewsKind | '', p = 1) => replaceParams(query(d, v, k, p));
-  const back = withParams(paths.news, query(days, view, kind, currentPage));
+  const change=(patch:Record<string,string>)=>replaceParams({...query(days,view,kind),...patch});
+  const back = withParams(paths.news, query(days,view,kind,pages));
   const pending = news.state === 'loading';
   const displayCount = (n: number) => pending ? '…' : formatNumber(n);
+  const activeFilters=Boolean(q||topic||followed||kind||eventId||days!==7||view!=='actual');
+  const restored=useRef(false);
+  useEffect(()=>{
+    if(pending||restored.current)return;
+    try{
+      const raw=sessionStorage.getItem('observatorio-news-scroll');
+      if(!raw){restored.current=true;return;}
+      const saved=JSON.parse(raw) as {path?:string;y?:number;id?:string;offset?:number};
+      if(saved.path!==back){restored.current=true;return;}
+      const frame=requestAnimationFrame(()=>{
+        restored.current=true;
+        try{sessionStorage.removeItem('observatorio-news-scroll');}catch{/* restricted storage */}
+        const card=[...document.querySelectorAll<HTMLElement>('[data-news-id]')].find(el=>el.dataset.newsId===saved.id);
+        const y=card&&Number.isFinite(saved.offset)?window.scrollY+card.getBoundingClientRect().top-saved.offset!:saved.y;
+        if(typeof y==='number'&&Number.isFinite(y))window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+      });
+      return ()=>cancelAnimationFrame(frame);
+    }catch{return;}
+  },[back,pending]);
+  const remember=(item:NewsItem,el:HTMLElement)=>{
+    try{sessionStorage.setItem('observatorio-news-scroll',JSON.stringify({path:back,y:window.scrollY,id:item.id,offset:el.getBoundingClientRect().top}));}catch{/* restricted storage */}
+  };
+  const dateLabel=(date:string)=>date===today?'Hoy':date===newsStart(today,2)?'Ayer':formatDate(date);
   return <section className="shell page content-section news-page">
     <header className="vote-index-header news-heading">
       <h1>Novedades</h1>
@@ -59,43 +95,56 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
       <p className="vote-coverage">Registro parcial desde 2020.{checkedOn && <> Última consulta del Congreso: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</>}</p>
     </header>
     <div className="news-controls">
+      {eventId&&<div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
+      <label className="field news-search"><span>Buscar novedades</span><input type="search" value={q} maxLength={180} placeholder="Título, tema o colectivo…" onChange={event=>change({q:event.currentTarget.value,event:'',on:''})}/></label>
       <p className="news-filter-label" aria-hidden="true">Periodo</p>
       <div className="news-periods" role="group" aria-label="Periodo de novedades">
-        {periods.map(d => <button key={d} type="button" className="button" aria-pressed={days === d} onClick={() => set(d, view, kind)}>{d} días</button>)}
+        {periods.map(d => <button key={d} type="button" className="button" aria-pressed={days === d} onClick={() => replaceParams({...query(d,view,kind),event:'',on:''})}>{d} días</button>)}
       </div>
-      <p className="news-meta">Del {formatDate(start)} al {formatDate(today)} · hora de Madrid</p>
+      <p className="news-meta">Del {formatDate(start)} al {formatDate(end)} · hora de Madrid</p>
       <section className="news-weekly-summary news-period-summary" aria-label="Resumen del periodo">
         <div className="news-views" role="group" aria-label="Sección de novedades">
-          {(Object.keys(viewNames) as NewsView[]).map(v => <button key={v} type="button" className="button" aria-pressed={view === v} onClick={() => set(days, v, '')}>
+          {(Object.keys(viewNames) as NewsView[]).map(v => <button key={v} type="button" className="button" aria-pressed={view === v} onClick={() => replaceParams({...query(days,v,''),event:'',on:''})}>
             <span>{viewNames[v]}</span><strong className="news-view-count">{displayCount(countFor(v))}</strong>
           </button>)}
         </div>
         <p className="news-view-explanation">{view === 'actual' ? 'Votaciones recientes y fechas clave de las normas.' : 'Fichas antiguas incorporadas y correcciones del Observatorio. No son nuevos cambios legales.'}</p>
-        <p className="news-filter-label" aria-hidden="true">Tipo de novedad</p>
-        <div className="news-types" role="group" aria-label="Tipo de novedad">
-          <button type="button" className="button" aria-pressed={!kind} onClick={() => set(days, view, '')}><span>Todas</span><strong>{displayCount(all.length)}</strong></button>
-          {kinds.map(id => <button type="button" className="button" key={id} aria-pressed={kind === id} onClick={() => set(days, view, kind === id ? '' : id)}><span>{newsTypes[id]}</span><strong>{displayCount(summary.counts[id])}</strong></button>)}
+        <div className="news-selects">
+          <label className="field"><span>Tema</span><select aria-label="Tema" value={topic} onChange={event=>change({topic:event.currentTarget.value,event:'',on:''})}><option value="">Todos los temas</option>{voteTopicEntries.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+          <label className="field news-types"><span>Tipo de novedad</span><select aria-label="Tipo de novedad" value={kind} onChange={event=>change({type:event.currentTarget.value,event:'',on:''})}><option value="">Todos los tipos ({displayCount(all.length)})</option>{kinds.map(id=><option key={id} value={id}>{newsTypes[id]} ({displayCount(summary.counts[id])})</option>)}</select></label>
         </div>
+        <div className="news-followed-controls">
+          <label><input type="checkbox" checked={followed} onChange={event=>change({followed:event.currentTarget.checked?'1':'',event:'',on:''})}/> Solo mis temas ({personal.library.topics.length})</label>
+          {topic&&topic!=='pendiente'&&<button type="button" className="button" aria-pressed={personal.library.topics.includes(topic)} onClick={()=>personal.toggleTopic(topic)}>{personal.library.topics.includes(topic)?'Dejar de seguir tema':'Seguir este tema'}</button>}
+          <a href={paths.following}>Gestionar mis temas</a>
+        </div>
+        {followed&&!personal.library.topics.length&&<p className="vote-source-note">Aún no sigues ningún tema. Elige uno o desactiva este filtro.</p>}
+        {activeFilters&&<button type="button" className="button news-reset" onClick={()=>replaceParams({})}>Restablecer filtros</button>}
         {pending ? <p role="status" className="vote-source-note">Completando el resumen con el historial editorial…</p> :
           news.partial && <p role="status" className="vote-source-note">Recuento parcial: falta información de alguna fuente o del historial.</p>}
       </section>
     </div>
     <div className="news-feed-heading">
       <h2>{view === 'actual' ? 'Lo más reciente' : 'Actualizaciones del archivo'}</h2>
-      <p role="status">{pending ? 'Cargando novedades…' : formatNumber(items.length) + (items.length === 1 ? ' novedad registrada' : ' novedades registradas')}</p>
+      <p role="status">{pending ? 'Cargando novedades…' : formatNumber(items.length) + (items.length === 1 ? ' novedad encontrada' : ' novedades encontradas')}</p>
     </div>
-    {items.length ? <ul className="vote-list news-feed">{items.slice((currentPage-1)*pageSize, currentPage*pageSize).map(item => {
-      const vote = item.voteId ? voteById.get(item.voteId) : undefined;
-      return <li key={item.id}>{vote ? <VoteCard vote={vote} news={item} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote, inventory, catalog)} href={withParams(votePath(vote.id), {volver:back})}/> : <article className="vote-card news-card-static">
-        <div className="card-meta"><span className="news-kind">{item.milestone ?? newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
-        <h3>{item.title}</h3><NewsCardContent item={item}/>
-      </article>}</li>;
-    })}</ul> : !pending && <EmptyState>
-      <strong>{news.partial ? 'No hay resultados con los datos disponibles' : 'No hay novedades registradas'}</strong>
-      <p>{news.partial ? 'El registro está incompleto; pueden faltar novedades.' : 'No se han registrado novedades de este tipo en el periodo elegido. Esto no descarta actividad parlamentaria.'}</p>
-      <div className="actions">{days < 90 && <button type="button" className="button" onClick={() => set(days === 7 ? 30 : 90, view, kind)}>Consultar {days === 7 ? 30 : 90} días</button>}{kind && <button type="button" className="button" onClick={() => set(days, view, '')}>Ver todos los tipos</button>}<a className="button" href={paths.parliament}>Ver votaciones</a></div>
+    {items.length ? <div className="news-chronology">{groups.map(([date,entries])=><section className="news-day" key={date} aria-label={'Novedades del '+formatDate(date)}>
+      <h3 className="news-day-heading"><time dateTime={date}>{dateLabel(date)}</time><span>{formatNumber(entries.length)} {entries.length===1?'novedad mostrada':'novedades mostradas'}</span></h3>
+      <ul className="vote-list news-feed">{entries.map(item=>{
+        const vote=item.voteId?voteById.get(item.voteId):undefined;
+        return <li key={item.id} data-news-id={item.id} onClickCapture={event=>{
+          if(event.target instanceof Element&&event.target.closest('h2 a'))remember(item,event.currentTarget);
+        }}>{vote?<VoteCard vote={vote} news={item} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<article className="vote-card news-card-static">
+          <div className="card-meta"><span className="news-kind">{item.milestone??newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
+          <h3>{item.title}</h3><NewsCardContent item={item}/>
+        </article>}<NewsShare item={item}/></li>;
+      })}</ul>
+    </section>)}</div> : !pending && <EmptyState>
+      <strong>{eventId?'Novedad compartida no disponible':activeFilters?'No hay novedades con estos filtros':news.partial?'No hay resultados con los datos disponibles':'No hay novedades registradas'}</strong>
+      <p>{eventId?'El hecho puede haber sido corregido, retirado o no estar disponible en el corte actual.':news.partial?'El registro está incompleto; pueden faltar novedades.':'No se han registrado novedades que coincidan. Esto no descarta actividad parlamentaria.'}</p>
+      <div className="actions">{days<90&&!eventId&&<button type="button" className="button" onClick={()=>set(days===7?30:90,view,kind)}>Consultar {days===7?30:90} días</button>}{activeFilters&&<button type="button" className="button" onClick={()=>replaceParams({})}>Quitar filtros</button>}<a className="button" href={paths.parliament}>Ver votaciones</a></div>
     </EmptyState>}
-    {pageCount > 1 && <div className="actions vote-pagination" role="group" aria-label="Páginas de novedades"><button type="button" className="button" disabled={currentPage === 1} onClick={() => set(days, view, kind, currentPage-1)}>Anterior</button><span>Página {currentPage} de {pageCount}</span><button type="button" className="button" disabled={currentPage === pageCount} onClick={() => set(days, view, kind, currentPage+1)}>Siguiente</button></div>}
+    {items.length>shown.length&&<div className="news-load-more"><p>Mostrando {formatNumber(shown.length)} de {formatNumber(items.length)}</p><button className="button" type="button" onClick={()=>set(days,view,kind,pages+1)}>Cargar más novedades</button></div>}
     <details className="right-disclosure news-data-notes">
       <summary>Cómo obtenemos esta información</summary>
       <p>Las votaciones se fechan el día en que se celebraron. Las fichas históricas se muestran por su primera incorporación acreditada, al menos siete días después de la votación, no por la fecha de consulta. Si ambas fechas entran en el periodo, son dos hechos distintos. Las incorporaciones sin esa fecha no se contabilizan. Los hitos legales se fechan por hechos acreditados del BOE y las correcciones por su registro documental.</p>
@@ -103,4 +152,20 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
       {pending && <p>Consultando el historial editorial…</p>}{news.state === 'partial' && <p>Historial editorial incompleto o no disponible. Las correcciones antiguas pueden faltar.</p>}{!register && <p>Registro automático no disponible: las incorporaciones históricas pueden faltar.</p>}
     </details>
   </section>;
+}
+
+// Share a dated event, not the current user's filters or followed topics.
+function NewsShare({item}:{item:NewsItem}){
+  const [message,setMessage]=useState('');
+  const [manual,setManual]=useState(false);
+  const url=new URL(newsEventPath(item),location.origin+location.pathname).href;
+  async function share(){
+    if(navigator.share){try{await navigator.share({title:item.title,url});return;}catch(error){if(error instanceof DOMException&&error.name==='AbortError')return;}}
+    try{await navigator.clipboard.writeText(url);setMessage('Enlace copiado.');setManual(false);}
+    catch{setManual(true);setMessage('Copia el enlace de esta novedad.');}
+  }
+  return <div className="news-share"><button type="button" className="button" onClick={()=>void share()} aria-label={'Compartir novedad: '+item.title}><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg>Compartir</button>
+    {manual&&<label className="field"><span>Enlace a la novedad</span><input readOnly value={url} onFocus={event=>event.currentTarget.select()}/></label>}
+    {message&&<p className="vote-source-note" role="status">{message}</p>}
+  </div>;
 }

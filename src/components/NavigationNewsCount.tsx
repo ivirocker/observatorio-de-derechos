@@ -1,10 +1,10 @@
-import { useDocumentedNews } from '../data/use-documented-news';
+import type { DocumentedNews } from '../data/use-documented-news';
 import { formatNumber } from '../design-system/format';
 
-export type NewsInput = Parameters<typeof useDocumentedNews>[0];
+export type NewsInput = DocumentedNews;
 
 export default function NavigationNewsCount({ input }: { input: NewsInput }) {
-  const news = useDocumentedNews(input);
+  const news = input;
   const pending = news.state === 'loading';
   const description = pending ? 'Consultando novedades de los últimos 7 días' :
     formatNumber(news.week.length) + ' novedades documentadas en los últimos 7 días' + (news.partial ? '; recuento parcial: alguna fuente o el historial no está disponible' : '');

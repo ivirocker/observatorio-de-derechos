@@ -289,3 +289,15 @@ Fase 1 publicada y verificada por HTTPS en la ejecución 47565522360. Revisar la
 
 - Se corrige el ancho ajustado al contenido heredado por los botones: los periodos ocupan su celda completa, las secciones separan título y recuento en pantallas estrechas y los tipos de novedad se organizan en filas de ancho completo en móvil. Selección de alto contraste, textos y márgenes interiores, sin truncar etiquetas.
 - Se añaden pruebas de geometría de texto y controles a siete anchos, en temas claro y oscuro y ambas vistas. Validación y publicación pendientes; se integra en la rama de revisión de fase 2.
+
+## 2026-12-05 · Novedades, fase 3 (revisión)
+
+- Búsqueda sin tildes y por todos los términos; filtros combinables de tema, tipo, periodo y temas seguidos. Recuentos de la sección sobre resultados filtrados y contador general semanal independiente, compartido desde App. Selectores nativos etiquetados, cronología por fecha real y carga progresiva; los enlaces antiguos de página se interpretan como número de bloques visibles.
+- Retorno con filtros y posición local de sesión; compartir el hecho por su identificador y fecha, con API nativa o copia de enlace. Los enlaces no contienen preferencias. Mi espacio enlaza a las novedades de temas seguidos. Sin nuevos datos, dependencias ni servicios externos.
+- Se añaden pruebas unitarias y de navegador. Pendientes CI y autorización de publicación. Fase 2 publicada y verificada por HTTPS en la ejecución 47567721256.
+
+La primera CI de fase 3 (47569030451) superó 194 pruebas unitarias/de integración, lint, tipos, datos y compilación, pero el artefacto excedió el presupuesto de 115 kB gzip de JavaScript inicial. La revisión difiere la importación del constructor de novedades y del historial, manteniendo el límite sin modificarlo. Verificar de nuevo el artefacto y la suite de navegador antes de fusionar.
+
+La CI 47569545733 confirmó 194 pruebas unitarias/de integración y el presupuesto inicial (102247 bytes gzip), con 88/93 pruebas de navegador. Se corrigen etiquetas accesibles explícitas, el argumento numérico de la comprobación de desplazamiento y la reutilización persistente del historial inmutable con validación en cada lectura; caché limitada y descartada ante fallo. Pendiente nueva CI.
+
+La revisión 5730835 superó CI 47570056837 y memoria 47570056823. Se reconcilia con main 1c5376f, que reordena la navegación y ajusta Más filtros en Votaciones, conservando ambas modificaciones y sus pruebas. Validar la integración antes de publicar.

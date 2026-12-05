@@ -9,6 +9,7 @@ import { citizenVoteTitle } from './citizen-vote-title';
 import { documentedInitiative } from './documented-initiative';
 import { readableSourceUrls } from './readable-sources';
 import { collectiveLabel } from './parliamentary';
+import { newsStart } from './news-links';
 
 export const newsTypes = { vote: 'Votaciones recientes', historical: 'Fichas del archivo', legal: 'Hitos de normas', correction: 'Correcciones' } as const;
 export type NewsKind = keyof typeof newsTypes;
@@ -17,9 +18,7 @@ export type NewsMilestone = 'Publicación en el BOE' | 'Entrada en vigor' | 'Der
 export type NewsMeasure = { title: string; affected?: string; detail: string; reviewedOn: string; sources: string[] };
 export type NewsItem = { id: string; kind: NewsKind; date: string; title: string; description: string; voteId?: string; sources: string[]; milestone?: NewsMilestone; measure?: NewsMeasure };
 
-export function newsStart(today: string, days: number) {
-  return new Date(Date.parse(today + 'T00:00:00Z') - (days - 1) * 86_400_000).toISOString().slice(0,10);
-}
+export { newsStart } from './news-links';
 
 export function buildNews({ votes, register = [], catalog, inventory, editions = [], today, days }: {
   votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; catalog?: Catalog; inventory?: ParliamentaryInventory;
