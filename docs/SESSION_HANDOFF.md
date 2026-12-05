@@ -255,3 +255,5 @@ La portada superó 65/66 E2E; se corrige la altura excesiva en móvil estrecho d
 En 47541851000 la altura de portada en claro a 320 px pasó; contraste oscuro falló por el analizador de hex abreviado de la prueba (la cifra coincide con tratar #fff como rojo). Se normaliza y se añade regresión; conservar todos los umbrales, esperar validación completa de Actions y confirmar HTTPS antes de declarar publicado.
 
 Portada validada: 185/185 unitarias y 67/67 navegador en 47542127290 (intento 2); publicación bloqueada por artefacto duplicado. Se separan nombres de paquete Pages por intento de preparación y se enlaza el output al despliegue. Comprobar nuevo flujo y SHA HTTPS; no confundir validación con publicación.
+
+Portada editorial publicada en [47543408372](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47543408372). Nueva fase: cabecera de utilidades y autoría autorizada. Verificar `tests/e2e/header-tools.spec.ts`, los recorridos existentes de marca, PWA, fuentes y navegación, el presupuesto de tamaño y el SHA de publicación. La instalación depende del navegador y la comprobación en Android físico sigue abierta.

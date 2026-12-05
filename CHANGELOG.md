@@ -149,3 +149,5 @@
 - Clasificación de devolución aprobada como proyecto rechazado, devolución rechazada como trámite diferenciado; resultado formal y votos intactos. Regla común, filtro y auditoría automática del catálogo público.
 
 - Portada editorial: lema protagonista, degradado claro/oscuro, ilustración vectorial del Congreso, recuento dinámico del catálogo y año de alcance; se mantiene el h1 funcional y la cobertura parcial.
+
+- Cabecera de utilidades: búsqueda global, menú de información y estado documental, tres apariencias, compartir, instalación PWA e indicador de lectura; autoría y origen accesibles desde el menú y el pie.

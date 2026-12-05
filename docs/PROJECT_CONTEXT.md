@@ -7,3 +7,7 @@ El [repositorio de GitHub](https://github.com/ivirocker/observatorio-de-derechos
 ## Ampliación F11
 
 El encargo [029](../prompts/029-ampliacion-integral-observatorio-2020.md) extiende el ámbito estatal a expedientes que jamás se publicaron como ley. El catálogo conserva los antecedentes autonómicos y europeos, y el inventario distingue adquisición, análisis y verificación.
+
+## Origen y autoría
+
+El creador autoriza expresamente la mención pública discreta «Iván López Matesanz» en el pie y la página Acerca del Observatorio. Su motivación declarada es el exceso de ruido y desinformación sobre lo que los partidos políticos aportan a la sociedad. El relato aprobado, en primera persona, está en `src/pages/AboutPage.tsx`; su lema secundario es «Menos ruido. Más información. Más criterio propio.» No incorporar fotografías, datos de contacto ni otros datos personales sin autorización expresa. La finalidad es facilitar información documentada y criterio propio, no orientar el voto.

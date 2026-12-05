@@ -6,6 +6,7 @@ export const paths = {
   compare: '#/comparador',
   parliament: '#/parlamento',
   news: '#/novedades',
+  about: '#/acerca',
   methodology: '#/metodologia',
   sources: '#/fuentes',
   radar: '#/radar',

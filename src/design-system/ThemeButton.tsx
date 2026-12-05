@@ -1,7 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { brandAsset } from './BrandMark';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
+export type Appearance = Theme | 'system';
 
 function storedTheme(): Theme | null {
   try {
@@ -23,7 +24,7 @@ function subscribeTheme(listener: () => void) {
   return () => media.removeEventListener('change', listener);
 }
 
-export function ThemeButton() {
+export function useAppearance() {
   const [selection, selectTheme] = useState(storedTheme);
   const preference = useSyncExternalStore(subscribeTheme, systemTheme);
   const theme = selection ?? preference;
@@ -34,17 +35,22 @@ export function ThemeButton() {
     document.getElementById('brand-favicon')?.setAttribute('href', brandAsset(selection ? `logo-${selection}.svg` : 'favicon.svg'));
   }, [theme, selection]);
 
-  function toggle() {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    selectTheme(next);
+  function choose(next: Appearance) {
+    selectTheme(next === 'system' ? null : next);
     try {
-      localStorage.setItem('observatorio-theme', next);
+      if (next === 'system') localStorage.removeItem('observatorio-theme');
+      else localStorage.setItem('observatorio-theme', next);
     } catch {
       // La selección permanece disponible durante la sesión.
     }
   }
+  return { theme, selection: selection ?? 'system', choose };
+}
 
-  return <button className="theme-button" type="button" aria-label="Modo oscuro" aria-pressed={theme === 'dark'} onClick={toggle}>
-    <span className="theme-icon" aria-hidden="true" /><span className="theme-label">Modo oscuro</span>
+export function ThemeButton({ theme, choose }: { theme: Theme; choose: (value: Appearance) => void }) {
+  return <button className="theme-button header-icon-button" type="button" aria-label="Modo oscuro" aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'} onClick={() => choose(theme === 'dark' ? 'light' : 'dark')}>
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {theme === 'dark' ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></> : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/>}
+    </svg>
   </button>;
 }

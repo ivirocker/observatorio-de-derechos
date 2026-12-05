@@ -56,7 +56,8 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         return key;
       });
       return { vote, groupEntries, searchable: normalized([citizenVoteTitle(vote), vote.title, vote.subject, vote.dossier,
-        ...vote.changes.flatMap(({ title, legalReference }) => [title, legalReference])].join(' ')) };
+        ...vote.initiativeIds, ...vote.topics.map(topic => voteTopics[topic]),
+        ...vote.changes.flatMap(({ title, lawTitle, legalReference, affectedArticles }) => [title, lawTitle, legalReference, ...affectedArticles])].join(' ')) };
     });
     return { groups, documents };
   }, [available]);

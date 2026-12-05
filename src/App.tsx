@@ -13,6 +13,7 @@ import { pageParams, parseRoute, paths } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then(module => ({ default: module.ParliamentPage })));
 const PersonalPage = lazy(() => import('./pages/PersonalPage'));
 const VoteFeedbackPage = lazy(() => import('./pages/VoteFeedbackPage'));
@@ -68,6 +69,7 @@ export function App() {
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
   const showList = atIndex || Boolean(related);
+  const informationPage = route.page === 'about' || route.page === 'methodology' || route.page === 'sources';
   const loading = !buildVotes || catalog.status === 'loading' || parliament.state === 'loading' || (register.loading && !vote);
   const available = Boolean(legacy || parliament.data || register.data?.votes.length);
   const registerUnavailable = !register.loading && !register.data;
@@ -75,7 +77,8 @@ export function App() {
   const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed' || registerUnavailable);
   const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
   const parliamentCopy = parliament.state === 'ready' && parliament.copy;
-  const title = showList ? 'Votaciones del Congreso' : route.page === 'compare' ? 'Cómo vota cada partido' : route.page === 'news' ? 'Noticias y novedades' : route.page === 'following' ? 'Mi Observatorio' : route.page === 'feedback' ? 'Comunicar un error o aportar una fuente' : vote?.title ?? 'Ficha no encontrada';
+  const updateInfo = { online, partial, loading, checkedOn: register.data?.index.checkedOn, inventoryReviewedOn: parliament.data?.reviewedOn, legalReviewedOn: legacy?.manifest.reviewedOn, cached: Boolean(registerCopy || parliamentCopy || (catalog.status === 'ready' && catalog.source === 'copy')) };
+  const title = route.page === 'about' ? 'Acerca del Observatorio' : route.page === 'methodology' ? 'Metodología y criterios' : route.page === 'sources' ? 'Fuentes y fiabilidad' : showList ? 'Votaciones del Congreso' : route.page === 'compare' ? 'Cómo vota cada partido' : route.page === 'news' ? 'Noticias y novedades' : route.page === 'following' ? 'Mi Observatorio' : route.page === 'feedback' ? 'Comunicar un error o aportar una fuente' : vote?.title ?? 'Ficha no encontrada';
   const unavailable = catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
     online ? 'Las fuentes de datos no están disponibles o no superan la validación.' :
     'No hay una copia válida guardada. Conéctate para descargar el catálogo.';
@@ -140,6 +143,7 @@ export function App() {
   }, [title]);
 
   function renderPage() {
+    if (informationPage) return <AboutPage section={route.page === 'sources' ? 'sources' : route.page === 'methodology' ? 'methodology' : 'about'} updateInfo={updateInfo} votes={votes} scopeCounts={selection?.counts} />;
     if (!showList && route.page !== 'vote' && route.page !== 'compare' && route.page !== 'news' && route.page !== 'following' && route.page !== 'feedback') return <section className="shell content-section page">
       <h1>Página no encontrada</h1>
     </section>;
@@ -171,7 +175,7 @@ export function App() {
 
   return (
     <>
-      <SiteHeader atIndex={atIndex} />
+      <SiteHeader atIndex={atIndex} readingKey={route.page === 'vote' && vote ? pathname : undefined} updateInfo={updateInfo} pwa={pwa} />
       <PrimaryNavigation route={route} hash={hash} params={params} newsInput={showList && available && !loading && !builderFailed ? { votes, register: register.data?.votes, catalog: legacy, inventory: parliament.data, today: madridDay(), days: 7 } : undefined} />
       <main id="contenido" tabIndex={-1}>
         {(catalogNotice || (partial && !loading) || parliamentCopy || registerCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
@@ -198,6 +202,7 @@ export function App() {
       <footer className="site-footer">
         <div className="shell footer-layout">
           <a className="footer-brand" href={paths.home}><BrandMark />Observatorio de Derechos</a>
+          <p className="footer-credit"><a href={paths.about}>Una iniciativa de Iván López Matesanz <span>· Conoce el origen del proyecto</span></a></p>
           {catalog.status === 'ready' && <p>Última sincronización del catálogo <time dateTime={new Date(catalog.syncedAt).toISOString()}>{syncTime.format(catalog.syncedAt)}</time>.
             {' '}Revisión jurídica del corte <time dateTime={catalog.catalog.manifest.reviewedOn}>{formatDate(catalog.catalog.manifest.reviewedOn)}</time>.</p>}
         </div>
