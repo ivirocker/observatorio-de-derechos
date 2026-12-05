@@ -44,7 +44,7 @@ describe('alcance material del Observatorio',()=>{
   it('las noticias y comparaciones solo reciben actos de la selección pública',()=>{
     const news=buildNews({votes:selection.votes,register:rows,inventory,today:'2026-12-05',days:3650});
     for(const item of news)if(item.voteId)expect(selection.excluded.has(item.voteId)).toBe(false);
-    const compare=compareCongressGroups(selection.votes,['grupo:popular','grupo:socialista']);
+    const compare=compareCongressGroups(selection.votes,[{key:'grupo:popular',label:'Popular (PP)'},{key:'grupo:socialista',label:'Socialista (PSOE)'}]);
     for(const item of compare.rows)expect(selection.excluded.has(item.vote.id)).toBe(false);
   });
 });
