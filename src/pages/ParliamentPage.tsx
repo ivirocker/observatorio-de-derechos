@@ -31,7 +31,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     const counts = new Map<string, number>();
     for (const { label } of groups.values()) counts.set(label, 1 + (counts.get(label) ?? 0));
     const groupLabels = new Map([...groups].map(([id, { label, legislature }]) =>
-      [id, (counts.get(label) ?? 0) > 1 && legislature ? label + ' (' + legislature + ')' : label]));
+      [id, (counts.get(label) ?? 0) > 1 && legislature ? `${label} · Legislatura ${legislature}` : label]));
     const documents = available.map((vote) => ({ vote, searchable: normalized([vote.title, vote.subject, vote.dossier,
       ...vote.changes.flatMap(({ title, legalReference }) => [title, legalReference])].join(' ')) }));
     return { groups: groupLabels, documents };
