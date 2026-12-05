@@ -67,3 +67,28 @@ test('los enlaces históricos abren las votaciones vinculadas y excluyen las vot
   await page.goto('./#/parlamento?year=2021');
   await expect(page.getByText('garantía del poder adquisitivo de las pensiones', { exact: false })).toHaveCount(0);
 });
+
+test('el filtro temático combina año y búsqueda, se conserva al volver y muestra el tema en la ficha', async ({ page }) => {
+  await page.goto('./');
+  const topic = page.getByLabel('Tema', { exact: true });
+  const year = page.getByLabel('Año de votación');
+  const search = page.getByRole('searchbox', { name: 'Asunto o expediente' });
+  await expect(topic).toBeVisible();
+  await year.selectOption('2024');
+  await search.fill('BOE-A-2024-3099');
+  await topic.selectOption('igualdad-y-no-discriminacion');
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('link', { name: record })).toBeVisible();
+  await topic.selectOption('vivienda');
+  await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
+  await topic.selectOption('igualdad-y-no-discriminacion');
+  await page.getByRole('link', { name: record }).click();
+  await expect(page.getByText('Tema principal: Igualdad y discapacidad', { exact: false })).toBeVisible();
+  await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
+  await expect(topic).toHaveValue('igualdad-y-no-discriminacion');
+  await expect(year).toHaveValue('2024');
+  await expect(search).toHaveValue('BOE-A-2024-3099');
+  await page.getByRole('link', { name: 'Borrar filtros' }).click();
+  await expect(topic).toHaveValue('');
+  await expect(year).toHaveValue('');
+});

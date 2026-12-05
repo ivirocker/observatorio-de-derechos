@@ -274,7 +274,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-coverage { font-size: .86rem; margin-block: .8rem 0; }
 .vote-source-note { color: var(--muted); }
 .vote-search { background: var(--paper); border: 1px solid var(--line); padding: clamp(.85rem, 2.5vw, 1.65rem); margin-block: 1rem; border-radius: .45rem; }
-.vote-search-fields { display: grid; grid-template-columns: minmax(0, 3fr) minmax(9rem, 1fr); gap: .75rem; }
+.vote-search-fields { display: grid; grid-template-columns: minmax(0, 3fr) minmax(9rem, 1fr) minmax(0, 2fr); gap: .75rem; }
 .vote-search summary { min-height: 2.75rem; padding-block: .62rem; font-weight: 650; color: var(--accent); cursor: pointer; }
 .vote-more-filters { margin-top: .35rem; }
 .vote-more-filters .filter-grid { margin-top: .35rem; }
