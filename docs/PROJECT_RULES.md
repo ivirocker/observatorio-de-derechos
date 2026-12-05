@@ -119,3 +119,9 @@ Revisión complementaria: la primera CI 47534499081 superó 62 pruebas de navega
 ## Devolución de proyectos de ley (2026-12-05)
 
 Conservar el resultado formal y los recuentos sin alteración. La clasificación ciudadana de una devolución explícita aprobada es «Proyecto rechazado» (art. 112.4 del [Reglamento del Congreso](https://www.congreso.es/es/cem/tit5)); una devolución rechazada se clasifica separadamente como trámite, sin inferir aprobación definitiva ni vigencia. No aplicar esta inversión a enmiendas al articulado ni a enmiendas de totalidad con texto alternativo. No inferir el resultado formal a partir de mayorías. Aplicar el mismo criterio en tarjetas, ficha, comparador, cronología y filtro Resultado, y preservar las fuentes y el resultado del acto. Auditar el catálogo reconciliado completo en cada ejecución.
+
+## 2026-12-05 · Apariencia activa y simplificación de filtros (revisión)
+
+- El botón de cabecera muestra sol en claro y luna en oscuro, incluso cuando se sigue el sistema. Conserva el nombre accesible estable «Modo oscuro», `aria-pressed` y un título que indica el estado y la acción. No cambia la persistencia ni el menú de apariencia.
+- Se retira el selector Legislatura de Más filtros. Asunto a ancho completo; año y grupo en la primera fila, resultado y situación jurídica en la segunda, dos columnas iguales desde 576 px y una en móvil estrecho. Los enlaces y búsquedas antiguas con legislatura conservan su semántica y muestran un aviso con acción explícita para eliminar ese criterio sin perder los demás; no se ofrecen nuevas selecciones de legislatura. Sin cambio en el registro ni la identidad parlamentaria.
+- Pruebas de iconos, cambios de sistema, persistencia, compatibilidad de rutas antiguas y retícula en seis perfiles. Desglose visible de la ficha publicado y verificado por HTTPS en la ejecución 47575813722. Pendientes CI y autorización de publicación de estos dos ajustes.
