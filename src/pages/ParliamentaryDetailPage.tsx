@@ -133,7 +133,8 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
   const meanings = [record?.forMeaning?.text ?? explanation?.forMeaning, record?.againstMeaning?.text ?? explanation?.againstMeaning];
   const sessionUrl = readableSourceUrl(vote.sessionUrl);
   const officialUrl = readableSourceUrl(vote.officialUrl) ?? sessionUrl;
-  const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl);
+  const groupSources = readableSourceUrls(vote.groups.flatMap(group => group.sources ?? []));
+  const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl && !groupSources.includes(url));
   return <article className="shell page content-section parliamentary-detail vote-detail">
     <a className="breadcrumb" href={back}>Volver a las votaciones</a>
     <header className="vote-hero">

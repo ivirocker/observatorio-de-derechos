@@ -10,6 +10,7 @@ export function readableSourceUrl(address: string | null | undefined): string | 
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return;
   const host = url.hostname.replace(/^www\./, '');
   const path = url.pathname;
+  if (['json', 'xml', 'csv', 'zip', 'rss', 'atom'].some(format => ['format', 'output', 'type', 'tipo'].some(key => url.searchParams.get(key)?.toLowerCase() === format))) return;
   if (host === 'congreso.es') {
     const identity = congressSourceKey(address);
     if (identity && /\.(json|xml)$/i.test(path)) return congressSessionUrl(identity.date, identity.legislature);
@@ -18,7 +19,7 @@ export function readableSourceUrl(address: string | null | undefined): string | 
     const article = /^\/datosabiertos\/api\/legislacion-consolidada\/id\/(BOE-A-\d{4}-\d+)\/texto\/bloque\/(a\d+[a-z]*)$/i.exec(path);
     if (article) return 'https://www.boe.es/buscar/act.php?id=' + article[1] + '&tn=1#' + article[2];
     const day = /^\/datosabiertos\/api\/boe\/sumario\/(\d{4})(\d{2})(\d{2})$/.exec(path);
-    if (day) return 'https://www.boe.es/diario_boe/index.php?fecha=' + day.slice(1).join('-');
+    if (day) return 'https://www.boe.es/boe/dias/' + day.slice(1).join('/') + '/';
   }
   if (/\.(json|jsonl|xml|csv|xlsx?|zip|gz|rss|atom)(?:\/|$)/i.test(path) ||
       /\/(?:api|datosabiertos|datos-abiertos|catalogodatos)(?:\/|$)/i.test(path) ||
@@ -35,7 +36,7 @@ export function readableSourceUrl(address: string | null | undefined): string | 
   }
   if (host === 'boe.es') {
     if (/^\/(?:buscar\/(?:act|doc)|diario_boe\/txt)\.php$/.test(path) && /^BOE-[A-Z]-\d{4}-\d+$/.test(url.searchParams.get('id') ?? '')) return url.href;
-    if (/^\/diario_boe\/index\.php$/.test(path) && /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('fecha') ?? '')) return url.href;
+    if (/^\/boe\/dias\/\d{4}\/\d{2}\/\d{2}\/?$/.test(path)) return url.href;
     if (/^\/eli\//.test(path) || /^\/boe\/dias\/\d{4}\/\d{2}\/\d{2}\/pdfs\/[^/]+\.pdf$/i.test(path)) return url.href;
     return;
   }

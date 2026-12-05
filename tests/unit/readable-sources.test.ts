@@ -13,6 +13,11 @@ describe('fuentes legibles para ciudadanía', () => {
     expect(readableSourceUrl(boe)).toBe(boe);
     expect(readableSourceUrl('https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1995-25444/texto/bloque/a156')).toBe('https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444&tn=1#a156');
   });
+  it('enlaza el sumario humano del día, no la portada de hoy', () => {
+    const human = 'https://www.boe.es/boe/dias/2026/12/04/';
+    expect(readableSourceUrl('https://www.boe.es/datosabiertos/api/boe/sumario/20261204')).toBe(human);
+    expect(readableSourceUrl(human)).toBe(human);
+  });
   it('oculta archivos técnicos, portadas y buscadores genéricos', () => {
     for (const address of ['/data/manifest.json', 'https://www.boe.es/datosabiertos/api/api.php',
       'https://www.congreso.es/', 'https://www.congreso.es/es/opendata/votaciones',
