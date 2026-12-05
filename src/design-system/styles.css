@@ -1354,3 +1354,7 @@ summary:hover { text-decoration: underline; }
 
 /* La situación jurídica tiene una fila completa para estados de longitud variable. */
 .vote-more-filters .vote-filter-legal { grid-column: 1 / -1; }
+
+/* Cobertura: bloques de lectura y cifras con etiquetas que pueden ocupar varias líneas. */
+.documentary-coverage h3 { font-family: var(--sans); font-size: 1.05rem; line-height: 1.4; margin-block: 1.1rem .5rem; }
+.documentary-coverage .vote-documentary-facts > div { min-inline-size: 0; overflow-wrap: anywhere; }
