@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { congressSessionUrl, explainCongressRecord } from '../../shared/data/congress-explanations.ts';
+import { extractCongressPublications } from '../../automation/history/parliamentary.ts';
 import { parseCongressYear, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
 const url = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion202/20260930/Votacion010/VOT_20260930153547.json';
 const row: CongressRegisterVote = { url, sha256: 'a'.repeat(64), date: '2026-09-30', title: 'Votación de la enmienda a la totalidad de devolución a un proyecto',
@@ -20,6 +21,17 @@ describe('explicación de los actos y fuentes oficiales', () => {
     expect(result.summary).toContain('Punto 3.');
     expect(result.detailPending).toBe(true);
     expect(result.scope).toContain('no modifica por sí sola una ley');
+  });
+  it('extrae publicaciones del expediente y descarta documentos ajenos', () => {
+    const html = '<a href="/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-1-2.PDF">Texto</a><a href="/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-1-2.PDF">Otro</a><a href="https://example.com/public_oficiales/L15/CONG/a.pdf">Ajeno</a>';
+    expect(extractCongressPublications(html, 15)).toEqual(['https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-1-2.PDF']);
+  });
+  it('hace visibles el apartado y localizador de una votación parcialmente documentada', () => {
+    const result = explainCongressRecord({ ...row, url: url.replace('Votacion010', 'Votacion003'), title: 'Moción sobre energía', subsection: ['Punto 1.'] });
+    expect(result.dossier).toBe('173/000194');
+    expect(result.detailPending).toBe(true);
+    expect(result.locator).toContain('votación 3');
+    expect(result.officialText).toContain('Punto 1.');
   });
   it('rechaza PDF de otro acto', () => {
     expect(() => parseCongressYear([{ ...row, detailUrl: url.replace('Votacion010', 'Votacion011').replace('.json', '.pdf') }], '2026')).toThrow('no corresponde');

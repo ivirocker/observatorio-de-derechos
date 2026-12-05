@@ -19,12 +19,12 @@ const rowSchema = objectOf({
   url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
   dossier: nullable(text), byAssent: oneOf('yes', 'no'), retrievedOn: date, tallies: directionCounts,
   groups: arrayOf(objectOf({ label: text, tallies: directionCounts })),
-  detailUrl: optional(text), initiativeUrl: optional(text),
+  detailUrl: optional(text), initiativeUrl: optional(text), publicationUrls: optional(arrayOf(text)),
 });
 const indexSchema = objectOf({
   schemaVersion: oneOf(1), checkedOn: date, years: arrayOf(objectOf({ year: yearValue, sha256: hash, count })),
 });
-export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'detailUrl' | 'initiativeUrl'> & { detailUrl?: string; initiativeUrl?: string };
+export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'detailUrl' | 'initiativeUrl' | 'publicationUrls'> & { detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[] };
 export type CongressRegisterIndex = Infer<typeof indexSchema>;
 
 export function congressSourceKey(address: string) {
@@ -64,6 +64,11 @@ export function parseCongressYear(value: unknown, year: string) {
       const address = new URL(row.initiativeUrl);
       if (address.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(address.host) || address.username || address.password ||
           address.searchParams.get('_iniciativas_id') !== row.dossier) invalid('votación del Congreso', 'expediente oficial incoherente.');
+    }
+    for (const address of row.publicationUrls ?? []) {
+      const link = new URL(address);
+      if (link.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(link.host) || link.username || link.password ||
+          !link.pathname.startsWith('/public_oficiales/L' + source?.legislature + '/CONG/') || !/\.pdf$/i.test(link.pathname)) invalid('votación del Congreso', 'publicación parlamentaria incoherente.');
     }
     distinct(row.groups, ({ label }) => label, 'grupos parlamentarios');
     for (const key of ['for', 'against', 'abstentions'] as const) {

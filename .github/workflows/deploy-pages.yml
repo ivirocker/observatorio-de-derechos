@@ -105,7 +105,7 @@ jobs:
             echo "utc_day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
           fi
       - name: Actualizar el registro diario y reanudar el histórico
-        if: github.event.schedule == '41 5 * * *' || inputs.operation == 'backfill' || inputs.operation == 'update'
+        if: github.event.schedule == '41 5 * * *' || inputs.operation == 'backfill' || inputs.operation == 'update' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[backfill]'))
         run: |
           npm run history:parliament -- 20
           npm run history:boe-review -- 12
