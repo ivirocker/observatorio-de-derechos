@@ -137,3 +137,9 @@ Se centraliza la selección de enlaces públicos y se retiran los accesos a arch
 ## Refuerzo autónomo (2026-12-05)
 
 El [evento diario programado](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47484521661) funcionó y publicó 71 actos (`d9656a2`). La nueva mejora amplía los lotes a 40/20, elimina las consultas automáticas al Senado y prepara el circuito editorial diario con diagnóstico de IA y recuperación del objeto del expediente. Pendiente verificar la nueva ejecución y publicación.
+
+
+### Resultado verificado del lote autónomo ampliado — 2026-12-05
+- PR #11: https://github.com/ivirocker/observatorio-de-derechos/pull/11. Lote real https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47503479827: 105 votaciones registradas (+26), 112 fichas visibles, 616 votaciones localizadas y 317 sesiones (43 procesadas). Sin consultas nuevas al Senado. Cloudflare confirmó credenciales, modalidad gratuita, clave de archivo y presupuesto 4000; no hubo candidatos elegibles para inferencia.
+- PR #13: https://github.com/ivirocker/observatorio-de-derechos/pull/13. Reintento https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47504326394: 3 expedientes y 2 PDF recuperados; 4 extractos de enmienda en el estado de adquisición. 139 pruebas unitarias/integración y 41 E2E superadas; publicación HTTPS verificada. Revisión publicada 27bd8b8b985d38c29d5c68ac88db1daee2df588d.
+- Pendientes: 511 votaciones de las ya localizadas, 274 sesiones, 785 trabajos activos de distintas clases; cobertura no exhaustiva. Explicaciones jurídicas completas y enmiendas ambiguas requieren contraste documental. La IA de BOE no sustituye la revisión editorial ni analiza todos los votos. Primera ejecución programada con los cambios todavía por observar; auditoría previa de enlaces: 165 accesibles, 2 fallos temporales, 19 sin comprobar por límite de tiempo.
