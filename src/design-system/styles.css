@@ -940,7 +940,7 @@ summary:hover { text-decoration: underline; }
 .vote-detail .detail-icon{width:1.15rem;height:1.15rem;flex:none;vertical-align:middle}
 .vote-topic-mark{display:flex;align-items:center;gap:.65rem;color:var(--vote-indigo);font-weight:700;font-size:.84rem;margin-block-end:.8rem}
 .vote-topic-mark .detail-icon{width:2.6rem;height:2.6rem;padding:.4rem;border:1px solid currentColor;border-radius:.65rem;background:var(--paper)}
-.vote-detail .vote-brief{background:var(--vote-panel);border-inline-start:3px solid var(--vote-indigo);margin-block:1rem}
+.vote-detail .vote-brief{background:var(--vote-panel);border-inline-start:3px solid var(--vote-indigo);border-radius:.45rem;padding:clamp(.9rem, 2.5vw, 1.4rem);margin-block:1rem}
 .vote-brief h2,.vote-result h2,.vote-more-body h2{font-size:clamp(1.15rem, 3vw, 1.45rem);line-height:1.3}
 .vote-brief h2{margin-block:0 .5rem}
 .vote-brief p{margin-block:.45rem;max-inline-size:72ch;overflow-wrap:anywhere}
@@ -1174,4 +1174,20 @@ summary:hover { text-decoration: underline; }
   .primary-nav { padding-block-start: .25rem; padding-block-end: calc(.25rem + env(safe-area-inset-bottom, 0px)); }
   .primary-nav-link { flex-direction: row; min-height: 2.75rem; gap: .35rem; padding: .3rem .25rem; }
   .primary-nav-link:has(.primary-nav-news) { padding-inline-end: 1.5rem; }
+}
+
+/* Reading surfaces: preserve inner gutters even for long legal text and narrow screens. */
+.vote-card { cursor: pointer; touch-action: manipulation; }
+.vote-card:focus-within { border-color: var(--vote-indigo); }
+.vote-detail { min-inline-size: 0; overflow-wrap: anywhere; }
+.vote-card > *, .vote-detail :is(.vote-brief, .vote-more-body, .vote-result, .vote-legal-item, .vote-law-timeline, .congress-tally > div, .vote-legal-dates > div) { min-inline-size: 0; max-inline-size: 100%; }
+.vote-detail :is(.vote-brief-sources a, .vote-legal-label, .vote-decision, .vote-formal-outcome, .right-disclosure > summary) { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+.vote-detail .vote-topic-mark > :not(svg), .vote-card .card-meta > *, .vote-card .card-facts > * { min-inline-size: 0; }
+.vote-detail :is(.vote-more,.vote-group-disclosure) > summary { padding-inline: .5rem; }
+.vote-detail .congress-tally > div { padding-inline: clamp(.45rem, 1.8vw, .9rem); }
+@media (max-width: 600px) {
+  .vote-card { padding-inline: .95rem; }
+  .vote-detail .congress-groups tbody td { padding-inline: .35rem; min-inline-size: 0; overflow-wrap: anywhere; }
+  .vote-detail .congress-groups tbody th:first-child { padding-inline: .35rem; }
+  .vote-detail .vote-brief { padding-inline: .9rem; }
 }
