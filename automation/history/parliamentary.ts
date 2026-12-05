@@ -1,3 +1,6 @@
+import { reviewedCongressNotes } from '../../shared/data/congress-explanation-notes.ts';
+import { singleAmendment } from '../../shared/data/amendment-identity.ts';
+import { amendmentPublication, extractAmendmentExcerpt, pdfText } from './amendment-excerpts.ts';
 import { readFile } from 'node:fs/promises';
 import { writeJson } from './checkpoints.ts';
 import { createCongressConnector } from '../sources/congress.ts';
@@ -5,17 +8,17 @@ import { createSourceClient, publicSourceUrl, sourceText, SourceError, type Sour
 import { congressVoteLinks } from '../weekly/parliament.ts';
 import { date } from '../../shared/validation/fields.ts';
 import { SCOPE_START } from '../../shared/model/dataset.ts';
-import { congressSourceKey, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
+import { congressSourceKey, type CongressRegisterVote, type CongressPublicationExcerpt } from '../../shared/data/congress-register.ts';
 import { collectCongressRecord, publishCongressRegister } from './congress-register.ts';
 
 const congressPage = 'https://www.congreso.es/es/opendata/votaciones';
 const statePath = 'data/history/parliamentary/acquisition.json';
 const roman = ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
-const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail'] as const;
+const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail', 'congress-publication'] as const;
 type Kind = typeof kinds[number];
 const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
-  'congress-vote', 'congress-session', 'congress-vote', 'congress-vote', 'congress-session', 'congress-initiative-detail', 'congress-initiatives', 'congress-vote', 'congress-initiative-detail'];
+  'congress-vote', 'congress-session', 'congress-vote', 'congress-vote', 'congress-session', 'congress-initiative-detail', 'congress-initiatives', 'congress-vote', 'congress-initiative-detail', 'congress-publication'];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
 type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
@@ -81,9 +84,30 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   for (const job of Object.values(state.jobs)) checkJob(job);
 
   // Reutiliza solo expedientes realmente enlazados en la sesión.
+  function amendmentSources(job: Checkpoint) {
+    if (!job.vote || !singleAmendment(job.vote.subsection)) return;
+    const identity = congressSourceKey(job.vote.url);
+    if (!identity) return;
+    const note = reviewedCongressNotes[identity.id];
+    if (note && !note.detailPending) return;
+    const dossier = job.dossier ?? job.vote.dossier ?? note?.dossier;
+    if (!dossier || (note?.dossier && note.dossier !== dossier)) return;
+    const detail = job.initiativeUrl ? state.jobs['congress-initiative-detail:' + job.initiativeUrl] : undefined;
+    const publications = (detail?.records?.[0] as { publications?: string[] } | undefined)?.publications ?? [];
+    const urls = [...new Set([...(note?.sources ?? []), ...publications].flatMap(address => {
+      const url = amendmentPublication(address, identity.legislature);
+      return url ? [url] : [];
+    }))];
+    return { identity, dossier, urls };
+  }
   const queueDetails = () => {
     for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote' && job.vote && job.initiativeUrl && job.dossier) {
       enqueue(state, { kind: 'congress-initiative-detail', url: job.initiativeUrl, legislature: job.legislature, dossier: job.dossier });
+    }
+    for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote') {
+      const info = amendmentSources(job);
+      if (!info) continue;
+      for (const url of info.urls.slice(0, 4)) enqueue(state, { kind: 'congress-publication', url, legislature: String(info.identity.legislature), dossier: info.dossier });
     }
   };
   queueDetails();
@@ -104,7 +128,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
       if (job.kind === 'congress-vote' && !job.vote) return true;
       if (job.kind === 'congress-session' && missingDetailDays.has(job.day) &&
           Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000) return true;
-      if (job.kind === 'congress-initiative-detail' && Date.parse(today) - Date.parse(job.attemptedOn) >= 14 * 86_400_000) return true;
+      if ((job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && Date.parse(today) - Date.parse(job.attemptedOn) >= 14 * 86_400_000) return true;
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
     }).sort((a, b) => {
@@ -150,6 +174,19 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         const excerpt = extractInitiativeObject(html, next.dossier);
         if (!publications.length && !excerpt) throw new SourceError('format', 'El expediente todavía no ofrece texto o publicaciones reconocidas.');
         next.records = [{ publications, ...(excerpt ? { excerpt } : {}) }];
+        next.hash = source.sha256;
+      } else if (next.kind === 'congress-publication') {
+        if (!next.dossier || !amendmentPublication(next.url, Number(next.legislature))) throw new SourceError('format', 'Publicación no identificada.');
+        const { bytes, source } = await client.get(next.url, { accept: 'application/pdf', maxBytes: 6_000_000 });
+        const document = pdfText(bytes);
+        const excerpts: Record<string, CongressPublicationExcerpt> = {};
+        for (const candidate of Object.values(state.jobs)) {
+          const info = amendmentSources(candidate);
+          if (!candidate.vote || !info || info.dossier !== next.dossier || !info.urls.includes(next.url)) continue;
+          const excerpt = extractAmendmentExcerpt(document, candidate.vote, info.dossier, next.url, source.sha256);
+          if (excerpt) excerpts[info.identity.id] = excerpt;
+        }
+        next.records = [{ excerpts }];
         next.hash = source.sha256;
       } else if (next.kind === 'congress-vote') {
         next.vote = await collectCongressRecord(congress, next.url, today, next.dossier);
@@ -296,14 +333,21 @@ async function main() {
   const report = parliamentaryCoverage(state, today);
   await writeJson('data/history/parliamentary', 'acquisition.json', state);
   await writeJson('public/data', 'parliamentary-coverage.json', report);
+  const excerpts = new Map<string, CongressPublicationExcerpt>();
+  for (const job of Object.values(state.jobs)) if (job.kind === 'congress-publication') {
+    const found = (job.records?.[0] as { excerpts?: Record<string, CongressPublicationExcerpt> } | undefined)?.excerpts ?? {};
+    for (const [id, excerpt] of Object.entries(found)) if (!excerpts.has(id)) excerpts.set(id, excerpt);
+  }
   await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier, detailUrl, initiativeUrl }) => {
     if (!vote) return [];
     const detail = initiativeUrl && state.jobs['congress-initiative-detail:' + initiativeUrl];
     const records = detail ? detail.records as { publications?: string[]; excerpt?: string }[] | undefined : undefined;
     const publications = records?.[0]?.publications;
-    return [{ ...vote, dossier: dossier ?? vote.dossier, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: initiativeUrl ?? vote.initiativeUrl,
+    const excerpt = excerpts.get(congressSourceKey(vote.url)?.id ?? '') ?? vote.publicationExcerpt;
+    return [{ ...vote, dossier: dossier ?? vote.dossier ?? excerpt?.dossier ?? null, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: initiativeUrl ?? vote.initiativeUrl,
       publicationUrls: [...new Set([...(vote.publicationUrls ?? []), ...(publications ?? [])])],
-      ...(records?.[0]?.excerpt && initiativeUrl ? { initiativeObject: records[0].excerpt } : {}) }];
+      ...(records?.[0]?.excerpt && initiativeUrl ? { initiativeObject: records[0].excerpt } : {}),
+      ...(excerpt && (!dossier || dossier === excerpt.dossier) ? { publicationExcerpt: excerpt } : {}) }];
   }), today);
   console.log(JSON.stringify(report));
 }

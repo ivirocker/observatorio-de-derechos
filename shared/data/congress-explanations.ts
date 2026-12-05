@@ -1,4 +1,4 @@
-import { congressSourceKey, type CongressRegisterVote } from './congress-register.ts';
+import { congressSourceKey, type CongressRegisterVote, type CongressPublicationExcerpt } from './congress-register.ts';
 import { reviewedCongressNotes } from './congress-explanation-notes.ts';
 
 const legislatures = ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
@@ -12,7 +12,7 @@ export function congressSessionUrl(day: string, legislature: string | number) {
 }
 
 export type VoteExplanation = { summary: string; forMeaning?: string; againstMeaning?: string;
-  scope: string; sources: string[]; detailPending: boolean; dossier?: string; locator?: string; detailReason?: string; officialText?: string; initiativeObject?: string };
+  scope: string; sources: string[]; detailPending: boolean; dossier?: string; locator?: string; detailReason?: string; officialText?: string; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt };
 
 /** No infiere el contenido de una enmienda ni su resultado formal a partir del título de la iniciativa. */
 export function explainCongressRecord(row: CongressRegisterVote): VoteExplanation {
@@ -56,7 +56,8 @@ export function explainCongressRecord(row: CongressRegisterVote): VoteExplanatio
     locator: note?.locator ?? (source ? 'Legislatura ' + source.legislature + ' · sesión ' + source.session + ' · votación ' + source.number : undefined),
     detailReason: note?.detailReason ?? 'El registro oficial identifica el asunto y el apartado; falta cotejar el texto íntegro para explicar las medidas concretas.',
     initiativeObject: row.initiativeObject,
+    publicationExcerpt: row.publicationExcerpt,
     officialText: [row.heading, row.subject ?? row.title, ...row.subsection].filter(Boolean).join('\n'),
-    sources: [...new Set([...(note?.sources ?? []), ...(row.initiativeUrl ? [row.initiativeUrl] : [])])],
+    sources: [...new Set([...(note?.sources ?? []), ...(row.initiativeUrl ? [row.initiativeUrl] : []), ...(row.publicationExcerpt ? [row.publicationExcerpt.url] : [])])],
   };
 }

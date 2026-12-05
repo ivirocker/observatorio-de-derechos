@@ -86,3 +86,5 @@ Se incorpora un filtro central de fuentes para todas las fichas y componentes de
 ## Refuerzo autónomo (2026-12-05)
 
 Se amplían los lotes a 40 recursos del Congreso y 20 del BOE; se preservan los archivos históricos del Senado pero se excluyen de la cola activa y la cobertura actual. Se prepara la comparación BOE diaria sin bloquear la adquisición principal y se registra el diagnóstico seguro de Workers AI. El objeto explícito del expediente se muestra como contexto, no como explicación íntegra de enmienda. Próximo paso: verificar CI, lote real, estado de IA y Pages. Sigue pendiente el cotejo exacto de las enmiendas y la revisión editorial de borradores.
+
+La recuperación literal de enmiendas usa un expediente, grupo y número inequívocos y documento BOCG, con huella y localizador de página. Si no hay correspondencia o el PDF no se puede leer, no inventa la cita. Verificar los resultados reales de extracción.

@@ -151,6 +151,10 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
       {explanation && <p className="vote-source-note">{explanation.scope}</p>}
       {explanation?.initiativeObject && <details className="right-disclosure"><summary>Objeto publicado del expediente</summary>
         <p>{explanation.initiativeObject}</p><p className="vote-source-note">Contexto de la iniciativa; no acredita por sí solo el texto de cada enmienda o apartado votado.</p></details>}
+      {explanation?.publicationExcerpt && <section className="vote-source-note" aria-label="Extracto de la enmienda"><strong>Extracto oficial de la enmienda {explanation.publicationExcerpt.amendment}</strong>
+        <p>{explanation.publicationExcerpt.text}{explanation.publicationExcerpt.truncated ? '…' : ''}</p>
+        <p>Fragmento documental localizado automáticamente. La interpretación jurídica completa sigue pendiente de cotejo.</p>
+        <a href={readableSourceUrl(explanation.publicationExcerpt.url)}>Consultar el fragmento en el BOCG (PDF)</a></section>}
       {explanation?.detailPending && <div className="vote-source-note"><strong>Qué está confirmado y qué falta</strong><p>{explanation.detailReason}</p>
         <p>Los votos publicados corresponden a este acto, no necesariamente a la totalidad de la iniciativa. No es posible atribuirle otros efectos jurídicos sin el texto exacto.</p></div>}
       {explanation?.locator && <p className="vote-source-note">Localizador oficial: {explanation.locator}</p>}
