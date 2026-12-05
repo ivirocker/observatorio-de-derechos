@@ -32,22 +32,17 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular$/);
-  const groupFilter = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
-  await expect(groupFilter).toHaveValue('grupo:popular');
-  await expect(groupFilter.locator('option[value="grupo:republicano"]')).toHaveText('Republicano (ERC)');
-  await expect(groupFilter.getByRole('option', { name: 'Republicano (ERC)', exact: true })).toHaveCount(1);
-  await expect(groupFilter.locator('option[value="grupo:popular"]')).toHaveText('Popular (PP)');
+  await expect(page.locator('select[name="group"]')).toHaveCount(0);
+  await expect(page.locator('.vote-legacy-filter')).toContainText('Popular (PP)');
+  await page.getByRole('button', { name: 'Quitar criterio de grupo' }).click();
+  await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058$/);
 });
 
-test('unifica un grupo entre legislaturas y permite consultar todos sus sentidos de voto', async ({ page }) => {
-  await page.goto('./#/parlamento');
-  await page.getByText('Más filtros', { exact: true }).click();
-  const group = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
+test('los enlaces antiguos de grupo conservan la identidad entre legislaturas y permiten limpiar el criterio', async ({ page }) => {
+  await page.goto('./#/parlamento?group=grupo%3Apopular');
   const year = page.getByRole('combobox', { name: 'Año de votación', exact: true });
-  const popular = group.getByRole('option', { name: 'Popular (PP)', exact: true });
-  await expect(popular).toHaveCount(1);
-  await expect(group.getByRole('option', { name: /Popular.*Legislatura/ })).toHaveCount(0);
-  await group.selectOption({ label: 'Popular (PP)' });
+  await expect(page.locator('select[name="group"]')).toHaveCount(0);
+  await expect(page.locator('.vote-legacy-filter')).toContainText('Popular (PP)');
   await year.selectOption('2020');
   await expect(page.locator('.vote-card time[datetime^="2020-"]').first()).toBeVisible();
   await year.selectOption('2025');
@@ -61,8 +56,11 @@ test('unifica un grupo entre legislaturas y permite consultar todos sus sentidos
   await page.goto('./#/parlamento?q=121%2F000058&group=congreso-xv-popular&direction=against');
   await expect(page.getByRole('link', { name: title })).toBeVisible();
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
-  await group.selectOption({ label: 'Republicano (ERC)' });
-  await expect(group).toHaveValue('grupo:republicano');
+  await page.goto('./#/parlamento?q=121%2F000058&group=grupo%3Arepublicano');
+  await expect(page.locator('.vote-legacy-filter')).toContainText('Republicano (ERC)');
+  await expect(page.getByRole('link', { name: title })).toBeVisible();
+  await page.getByRole('button', { name: 'Quitar criterio de grupo' }).click();
+  await expect(page.locator('.vote-legacy-filter')).toHaveCount(0);
   await expect(page.getByRole('link', { name: title })).toBeVisible();
 });
 

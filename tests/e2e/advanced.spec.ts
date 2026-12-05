@@ -1,16 +1,16 @@
 import { expect, test } from './fixtures';
 
-test('combina el año y el grupo y muestra la fuente del recuento', async ({ page }) => {
-  await page.goto('./#/parlamento?year=2020');
+test('conserva una búsqueda antigua por año y grupo y muestra la fuente del recuento', async ({ page }) => {
+  await page.goto('./#/parlamento?year=2020&group=grupo%3Avasco+eaj+pnv');
   // Un enlace con año seleccionado abre automáticamente los filtros adicionales.
   await expect(page.locator('.vote-more-filters')).toHaveAttribute('open', '');
   const groups = page.locator('select[name="group"]');
-  await expect(groups.locator('option[value="grupo:vasco eaj pnv"]')).toHaveCount(1);
-  await groups.selectOption('grupo:vasco eaj pnv');
+  await expect(groups).toHaveCount(0);
+  await expect(page.locator('.vote-legacy-filter')).toContainText('Vasco (EAJ-PNV)');
   await expect(page.locator('select[name="direction"]')).toHaveCount(0);
   await expect(page.getByRole('status')).toHaveText(/[1-9][0-9.]* votaci/);
   await page.reload();
-  await expect(groups).toHaveValue('grupo:vasco eaj pnv');
+  await expect(page.locator('.vote-legacy-filter')).toContainText('Vasco (EAJ-PNV)');
   await expect(page.getByLabel('Año de votación')).toHaveValue('2020');
   await page.getByRole('link', { name: /esterilización (?:sin consentimiento|no consentida)/i }).click();
   const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });

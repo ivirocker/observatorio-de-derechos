@@ -64,16 +64,22 @@ for (const profile of profiles) {
     await page.getByText('Más filtros', { exact: true }).click();
     const filters = page.locator('.vote-more-filters');
     await expect(filters.locator('select[name="legislature"]')).toHaveCount(0);
-    await expect(filters.locator('.vote-refine-grid select')).toHaveCount(4);
+    await expect(filters.locator('.vote-refine-grid select')).toHaveCount(3);
+    await expect(filters.locator('select[name="group"], input[type="checkbox"]')).toHaveCount(0);
     const result = filters.getByLabel('Resultado', {exact:true});
     const legal = filters.getByLabel('Situación jurídica', {exact:true});
     await expect(legal).toBeVisible();
     const resultBox = (await result.boundingBox())!;
     const legalBox = (await legal.boundingBox())!;
-    expect(legalBox.width).toBeCloseTo(resultBox.width,0);
+    const gridBox = (await filters.locator('.vote-refine-grid').boundingBox())!;
+    expect(legalBox.width).toBeCloseTo(gridBox.width,0);
     expect(legalBox.x + legalBox.width).toBeLessThanOrEqual(profile.width);
-    if(profile.width >= 576) expect(legalBox.y).toBeCloseTo(resultBox.y,0);
-    else expect(legalBox.y).toBeGreaterThan(resultBox.y);
+    expect(legalBox.y).toBeGreaterThan(resultBox.y);
+    const yearBox = (await filters.getByLabel('Año de votación', {exact:true}).boundingBox())!;
+    if(profile.width >= 576) {
+      expect(yearBox.width).toBeCloseTo(resultBox.width,0);
+      expect(yearBox.y).toBeCloseTo(resultBox.y,0);
+    } else expect(resultBox.y).toBeGreaterThan(yearBox.y);
     await check('filtros');
     await page.getByRole('button', { name: 'Más opciones' }).click();
     const menu = page.locator('#header-menu-dialog');
