@@ -42,6 +42,7 @@ export function consolidateCongressRegister(votes: readonly CongressRegisterVote
     rows.set(key, { ...latest, dossier: latest.dossier ?? older.dossier,
       ...(latest.detailUrl || older.detailUrl ? { detailUrl: latest.detailUrl ?? older.detailUrl } : {}),
       ...(latest.initiativeUrl || older.initiativeUrl ? { initiativeUrl: latest.initiativeUrl ?? older.initiativeUrl } : {}),
+      ...(latest.initiativeObject || older.initiativeObject ? { initiativeObject: latest.initiativeObject ?? older.initiativeObject } : {}),
       ...(latest.publicationUrls || older.publicationUrls ? { publicationUrls: [...new Set([...(latest.publicationUrls ?? []), ...(older.publicationUrls ?? [])])] } : {}) });
   }
   return [...rows.values()];

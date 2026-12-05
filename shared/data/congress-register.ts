@@ -19,12 +19,12 @@ const rowSchema = objectOf({
   url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
   dossier: nullable(text), byAssent: oneOf('yes', 'no'), retrievedOn: date, tallies: directionCounts,
   groups: arrayOf(objectOf({ label: text, tallies: directionCounts })),
-  detailUrl: optional(text), initiativeUrl: optional(text), publicationUrls: optional(arrayOf(text)),
+  detailUrl: optional(text), initiativeUrl: optional(text), publicationUrls: optional(arrayOf(text)), initiativeObject: optional(text),
 });
 const indexSchema = objectOf({
   schemaVersion: oneOf(1), checkedOn: date, years: arrayOf(objectOf({ year: yearValue, sha256: hash, count })),
 });
-export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'detailUrl' | 'initiativeUrl' | 'publicationUrls'> & { detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[] };
+export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'detailUrl' | 'initiativeUrl' | 'publicationUrls' | 'initiativeObject'> & { detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[]; initiativeObject?: string };
 export type CongressRegisterIndex = Infer<typeof indexSchema>;
 
 export function congressSourceKey(address: string) {
@@ -65,6 +65,7 @@ export function parseCongressYear(value: unknown, year: string) {
       if (address.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(address.host) || address.username || address.password ||
           address.searchParams.get('_iniciativas_id') !== row.dossier) invalid('votación del Congreso', 'expediente oficial incoherente.');
     }
+    if (row.initiativeObject && (!row.initiativeUrl || !row.dossier || row.initiativeObject.length > 1200)) invalid('votación del Congreso', 'objeto del expediente sin localizador válido.');
     for (const address of row.publicationUrls ?? []) {
       const link = new URL(address);
       if (link.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(link.host) || link.username || link.password ||

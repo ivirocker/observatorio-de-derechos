@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { writeJson } from './checkpoints.ts';
 import { createCongressConnector } from '../sources/congress.ts';
-import { createSenateConnector } from '../sources/senate.ts';
 import { createSourceClient, publicSourceUrl, sourceText, SourceError, type SourceClient } from '../sources/http.ts';
 import { congressVoteLinks } from '../weekly/parliament.ts';
 import { date } from '../../shared/validation/fields.ts';
@@ -16,7 +15,7 @@ const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
 const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail'] as const;
 type Kind = typeof kinds[number];
 const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
-  'congress-vote', 'congress-session', 'congress-vote', 'senate-dossier', 'congress-vote', 'congress-initiative-detail', 'congress-initiatives'];
+  'congress-vote', 'congress-session', 'congress-vote', 'congress-vote', 'congress-session', 'congress-initiative-detail', 'congress-initiatives', 'congress-vote', 'congress-initiative-detail'];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
 type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
@@ -74,22 +73,20 @@ function enqueue(state: State, job: Job) {
 
 export async function acquireParliament(client: SourceClient, state: State, today: string, limit: number) {
   const congress = createCongressConnector(client);
-  const senate = createSenateConnector(client);
   enqueue(state, { kind: 'congress-catalog', url: congressPage, legislature: '' });
   for (const legislature of roman.slice(0, 2)) {
     enqueue(state, { kind: 'congress-catalog', url: congressCatalogue(legislature), legislature });
   }
   enqueue(state, { kind: 'congress-initiative-catalog', url: 'https://www.congreso.es/es/opendata/iniciativas', legislature: '' });
-  const senateIndex = 'https://www.senado.es/web/relacionesciudadanos/datosabiertos/catalogodatos/votaciones/index.html';
-  for (const legislature of ['', '14', '15']) {
-    enqueue(state, { kind: 'senate-catalog', url: senateIndex + (legislature ? '?legis=' + legislature : ''), legislature });
-  }
   for (const job of Object.values(state.jobs)) checkJob(job);
 
-  // Reutiliza el expediente realmente enlazado desde la sesión; no adivina números de expediente.
-  for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote' && job.initiativeUrl && job.dossier) {
-    enqueue(state, { kind: 'congress-initiative-detail', url: job.initiativeUrl, legislature: job.legislature, dossier: job.dossier });
-  }
+  // Reutiliza solo expedientes realmente enlazados en la sesión.
+  const queueDetails = () => {
+    for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote' && job.vote && job.initiativeUrl && job.dossier) {
+      enqueue(state, { kind: 'congress-initiative-detail', url: job.initiativeUrl, legislature: job.legislature, dossier: job.dossier });
+    }
+  };
+  queueDetails();
   const activeLegislature = roman.filter((label) => Object.values(state.jobs)
     .some((job) => job.kind === 'congress-catalog' && job.legislature === label)).at(-1);
   const refreshDaily = (job: Job) => job.kind === 'congress-catalog' && (!job.legislature || job.legislature === activeLegislature);
@@ -100,23 +97,25 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   const historicalYears = [...new Set(Object.values(state.jobs).flatMap(({ day }) => day ? [day.slice(0, 4)] : []))].sort();
   const dayIndex = Math.floor(Date.parse(today) / 86_400_000);
   for (let index = 0; index < limit; index += 1) {
+    queueDetails();
     const next = Object.values(state.jobs).filter((job) => {
-      if (job.attemptedOn === today) return false;
+      if (!job.kind.startsWith('congress') || job.attemptedOn === today) return false;
       if (!job.hash || job.error || !job.attemptedOn) return true;
       if (job.kind === 'congress-vote' && !job.vote) return true;
       if (job.kind === 'congress-session' && missingDetailDays.has(job.day) &&
           Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000) return true;
+      if (job.kind === 'congress-initiative-detail' && Date.parse(today) - Date.parse(job.attemptedOn) >= 14 * 86_400_000) return true;
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
     }).sort((a, b) => {
       const preferred = slots[index % slots.length];
-      const recent = index === 2 || index === 3 || index === 4;
+      const recent = index % slots.length === 2 || index % slots.length === 3;
       const historicalYear = historicalYears[(dayIndex + index) % historicalYears.length];
       const priority = (job: Checkpoint) => {
         if (job.kind === preferred) {
           if (index === 0 && !job.legislature) return 0;
           if (index === 1 && job.legislature === activeLegislature) return 0;
-          if (index === 18 && job.error) return 0;
+          if (index % slots.length === 9 && job.error) return 0;
           if (!recent && historicalYear && job.day?.startsWith(historicalYear)) return 0;
           return 1;
         }
@@ -129,15 +128,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     next.attempts += 1;
     next.attemptedOn = today;
     try {
-      if (next.kind === 'senate-catalog') {
-        const { data, source } = await senate.catalog(next.legislature || undefined);
-        for (const { url } of data.dossiers) enqueue(state, { kind: 'senate-dossier', url, legislature: data.legislature });
-        next.hash = source.sha256;
-      } else if (next.kind === 'senate-dossier') {
-        const { data, source } = await senate.votesForDossier(next.url);
-        next.records = [{ dossier: data.dossier, url: data.initiativeUrl, votes: data.votes.map(({ url, files }) => ({ url, files })) }];
-        next.hash = source.sha256;
-      } else if (next.kind === 'congress-initiative-catalog') {
+      if (next.kind === 'congress-initiative-catalog') {
         const { bytes, source } = await client.get(next.url, htmlOptions);
         const links = [...sourceText(bytes).matchAll(/\bhref\s*=\s*['"]((?:https:\/\/www\.congreso\.es)?\/webpublica\/opendata\/iniciativas\/(?:PropuestasDeReforma|ProyectosDeLey|ProposicionesDeLey)__\d{14}\.json)['"]/g)];
         if (!links.length) throw new SourceError('format', 'El catálogo no ofrece exportaciones de iniciativas reconocidas.');
@@ -156,8 +147,9 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         const html = sourceText(bytes);
         if (!next.dossier || !html.includes(next.dossier)) throw new SourceError('format', 'El expediente no consta en el documento recuperado.');
         const publications = extractCongressPublications(html, Number(next.legislature));
-        if (!publications.length) throw new SourceError('format', 'El expediente todavía no ofrece publicaciones PDF reconocidas.');
-        next.records = [{ publications }];
+        const excerpt = extractInitiativeObject(html, next.dossier);
+        if (!publications.length && !excerpt) throw new SourceError('format', 'El expediente todavía no ofrece texto o publicaciones reconocidas.');
+        next.records = [{ publications, ...(excerpt ? { excerpt } : {}) }];
         next.hash = source.sha256;
       } else if (next.kind === 'congress-vote') {
         next.vote = await collectCongressRecord(congress, next.url, today, next.dossier);
@@ -228,9 +220,8 @@ export async function acquireParliament(client: SourceClient, state: State, toda
 }
 
 export function parliamentaryCoverage(state: State, today: string) {
-  const jobs = Object.values(state.jobs);
+  const jobs = Object.values(state.jobs).filter(job => job.kind.startsWith('congress'));
   const breakdown = new Map<string, { chamber: 'congress' | 'senate'; year: string | null; located: number; processed: number; errors: number }>();
-  const senateVotes = new Set<string>();
   const congressInitiatives = new Set<string>();
   for (const job of jobs) {
     const chamber = job.kind.startsWith('congress') ? 'congress' : 'senate';
@@ -244,19 +235,11 @@ export function parliamentaryCoverage(state: State, today: string) {
     if (job.kind === 'congress-initiatives') {
       for (const entry of (job.records ?? []) as { id: string }[]) congressInitiatives.add(entry.id);
     }
-    if (job.kind === 'senate-dossier') {
-      for (const entry of (job.records ?? []) as { votes: { url: string }[] }[]) {
-        for (const vote of entry.votes) if (!senateVotes.has(vote.url)) {
-          senateVotes.add(vote.url);
-          row.located += 1;
-        }
-      }
-    }
     if (job.error) row.errors += 1;
     breakdown.set(key, row);
   }
   const sessions = jobs.filter(({ kind }) => kind === 'congress-session');
-  const dossiers = jobs.filter(({ kind }) => kind === 'senate-dossier');
+  const dossiers = jobs.filter(({ kind }) => kind === 'congress-initiative-detail');
   const attempts = jobs.flatMap(({ attemptedOn }) => attemptedOn ?? []);
   return {
     schemaVersion: 1, scopeStart: SCOPE_START, lastAttempt: attempts.sort().at(-1) ?? today,
@@ -284,9 +267,22 @@ export function extractCongressPublications(html: string, legislature: number) {
   return [...links].slice(0, 40);
 }
 
+/** Solo conserva un objeto explícitamente rotulado en la página del expediente.
+ * No usa el cuerpo indiscriminado ni presenta el objeto como texto de una enmienda. */
+export function extractInitiativeObject(html: string, dossier: string): string | undefined {
+  if (!/^\d{3}\/\d{6}$/.test(dossier) || !html.includes(dossier)) return;
+  const clean = (value: string) => value.replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ').trim();
+  const candidates = [...html.matchAll(/<(?:dt|th|strong|label)\b[^>]*>\s*Objeto\s*:?\s*<\/(?:dt|th|strong|label)>\s*(?:<\/tr>\s*<tr[^>]*>\s*)?<(?:dd|td|p|div|span)\b[^>]*>([\s\S]{20,6000}?)<\/(?:dd|td|p|div|span)>/gi)]
+    .map(match => clean(match[1] ?? '')).filter(value => value.length >= 30 && value.length <= 1200 && !/&[a-z#0-9]+;/i.test(value));
+  const distinct = [...new Set(candidates)];
+  return distinct.length === 1 ? distinct[0] : undefined;
+}
+
 async function main() {
   const argument = process.argv[2] ?? '12';
-  if (!/^(?:[1-9]|1\d|20)$/.test(argument)) throw new Error('El lote debe ser de 1 a 20 trabajos.');
+  if (!/^(?:[1-9]|[1-4]\d|50)$/.test(argument)) throw new Error('El lote debe ser de 1 a 50 trabajos.');
   let state: State = { schemaVersion: 1, jobs: {} };
   try {
     state = JSON.parse(await readFile(statePath, 'utf8')) as State;
@@ -303,10 +299,11 @@ async function main() {
   await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier, detailUrl, initiativeUrl }) => {
     if (!vote) return [];
     const detail = initiativeUrl && state.jobs['congress-initiative-detail:' + initiativeUrl];
-    const records = detail ? detail.records as { publications?: string[] }[] | undefined : undefined;
+    const records = detail ? detail.records as { publications?: string[]; excerpt?: string }[] | undefined : undefined;
     const publications = records?.[0]?.publications;
     return [{ ...vote, dossier: dossier ?? vote.dossier, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: initiativeUrl ?? vote.initiativeUrl,
-      publicationUrls: [...new Set([...(vote.publicationUrls ?? []), ...(publications ?? [])])] }];
+      publicationUrls: [...new Set([...(vote.publicationUrls ?? []), ...(publications ?? [])])],
+      ...(records?.[0]?.excerpt && initiativeUrl ? { initiativeObject: records[0].excerpt } : {}) }];
   }), today);
   console.log(JSON.stringify(report));
 }
