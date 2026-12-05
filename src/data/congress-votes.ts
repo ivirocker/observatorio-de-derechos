@@ -137,7 +137,7 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
       const suffix = (legislature === 14 || legislature === 15) && Object.hasOwn(officialGroupCodes, code) ? officialGroupCodes[code] : undefined;
       const id = suffix ? 'congreso-' + (legislature === 14 ? 'xiv' : 'xv') + '-' + suffix : 'oficial-' + legislature + '-' + label;
       const name = suffix ? formerGroupLabels[suffix] ?? groupLabel('congreso-xv-' + suffix) : label;
-      return { id, label: name, tallies, sources: [record.detailUrl ?? congressSessionUrl(record.date, legislature) ?? record.url] };
+      return { id, label: name, tallies, sources: unique([record.detailUrl ?? congressSessionUrl(record.date, legislature) ?? record.url, record.url]) };
     });
     const sessionUrl = congressSessionUrl(record.date, legislature);
     const explanation = explainCongressRecord(record);
