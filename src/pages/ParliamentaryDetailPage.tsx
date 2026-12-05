@@ -1,5 +1,5 @@
-import { CitizenVoteOverview } from '../components/CitizenVoteOverview';
-import { citizenVoteSummary } from '../data/citizen-vote-summary';
+import { CitizenVoteOverview, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
+import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
 import { voteTopics } from '../../shared/model/vote-topics.ts';
 import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../data/readable-sources';
 import { useId } from 'react';
@@ -125,8 +125,8 @@ function LinkedInitiative({ row, inventory }: { row: ParliamentaryInitiative; in
   </details>;
 }
 
-export function VoteDetailPage({ vote, catalog, inventory, back }: {
-  vote: CongressVote; catalog?: Catalog; inventory?: ParliamentaryInventory; back: string;
+export function VoteDetailPage({ vote, votes, catalog, inventory, back }: {
+  vote: CongressVote; votes: readonly CongressVote[]; catalog?: Catalog; inventory?: ParliamentaryInventory; back: string;
 }) {
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
   const registration = 'register' in vote.record ? vote.record.register : undefined;
@@ -151,8 +151,9 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
     <section className="vote-explainer" aria-labelledby="vote-explanation-heading">
       <h2 id="vote-explanation-heading">Qué se votó</h2>
       <CitizenVoteOverview summary={citizenSummary} />
-      {explanation && <p className="vote-source-note vote-scope">{explanation.scope}</p>}
-      {!explanation && vote.subject && vote.subject !== vote.title && <p className="vote-source-note">Objeto oficial: {vote.subject}</p>}
+      <RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} back={back} />
+      {explanation && !citizenSummary.scope && <p className="vote-source-note vote-scope">{explanation.scope}</p>}
+      {!explanation && vote.subject && vote.subject !== vote.title && vote.subject !== citizenSummary.act && <details className="right-disclosure vote-technical"><summary>Objeto oficial de la votación</summary><p>{vote.subject}</p></details>}
       {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
         {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
           <dt>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning}</dd>

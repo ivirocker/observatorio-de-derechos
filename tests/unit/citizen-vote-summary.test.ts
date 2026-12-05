@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { congressVotes } from '../../src/data/congress-votes';
-import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
+import { citizenVoteSummary, relatedCitizenVotes } from '../../src/data/citizen-vote-summary';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { parseCongressYear } from '../../shared/data/congress-register.ts';
 
@@ -36,5 +36,31 @@ describe('resumen ciudadano', () => {
   it('muestra la consecuencia documentada de una moción sin atribuirle vigencia', () => {
     const vote = congressVotes([], inventory).find(row => row.initiativeIds.includes('congreso-xv-173-000073'))!;
     expect(citizenVoteSummary(vote, inventory.initiatives).consequence).toContain('por sí sola no concede financiación');
+  });
+});
+
+describe('refinamiento del resumen ciudadano', () => {
+  const votes = congressVotes([], inventory);
+  const find = (id: string) => votes.find(row => row.id === id)!;
+  it('escoge el expediente del trámite de autónomos aunque también esté vinculado al decreto', () => {
+    const vote = find('congreso-xiv-196-3');
+    const summary = citizenVoteSummary(vote, inventory.initiatives);
+    expect(summary.affected).toBe('Autónomos');
+    expect(summary.outcome).toContain('tramitar el decreto-ley como proyecto de ley');
+    expect(summary.consequence).toContain('El proyecto caducó');
+    expect(summary.consequence).toContain('no derogó');
+    expect(summary.scope).toContain('trámite del proyecto');
+    expect(summary.comparison).toBeUndefined();
+  });
+  it('distingue la convalidación de los decretos y enlaza las dos votaciones de pensiones', () => {
+    const first = find('congreso-xv-89-1');
+    const second = find('congreso-xv-91-12');
+    expect(citizenVoteSummary(first, inventory.initiatives).outcome).toContain('rechazó la convalidación');
+    expect(citizenVoteSummary(second, inventory.initiatives).outcome).toContain('convalidó el real decreto-ley');
+    expect(citizenVoteSummary(second, inventory.initiatives).scope).toContain('decreto-ley completo');
+    expect(relatedCitizenVotes(first, votes).map(row => row.id)).toContain(second.id);
+    expect(relatedCitizenVotes(second, votes).map(row => row.id)).toContain(first.id);
+    expect(relatedCitizenVotes(find('congreso-xiv-196-2'), votes).map(row => row.id)).toContain('congreso-xiv-196-3');
+    expect(relatedCitizenVotes(first, votes).map(row => row.id)).not.toContain('congreso-xv-130-10');
   });
 });

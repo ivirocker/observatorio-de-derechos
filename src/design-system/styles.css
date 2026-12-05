@@ -735,3 +735,12 @@ summary:hover { text-decoration: underline; }
 .citizen-comparison dd > p { color: var(--muted); font-size: .85rem; }
 .citizen-summary-source { margin-block: .45rem .8rem; }
 @media (max-width: 360px) { .citizen-compare-values > div { padding: .45rem; } }
+
+.citizen-quantity { color: var(--ink); font-weight: 750; font-variant-numeric: tabular-nums; }
+.citizen-scope { border-inline-start: 3px solid var(--control-line); padding-inline-start: .7rem; color: var(--muted); font-size: .88rem; line-height: 1.5; margin-block: .5rem .85rem; }
+.citizen-related { max-inline-size: 68ch; margin-block: .85rem; border-block-start: 1px solid var(--line); padding-block-start: .75rem; min-inline-size: 0; }
+.citizen-related ul { list-style: none; padding: 0; margin: 0; }
+.citizen-related li { padding-block: .4rem; overflow-wrap: anywhere; }
+.citizen-related li + li { border-block-start: 1px solid var(--line); }
+.citizen-related a { display: inline-flex; min-block-size: 2.75rem; align-items: center; font-weight: 650; }
+.citizen-related p { margin: 0 0 .25rem; font-size: .85rem; color: var(--muted); }

@@ -148,3 +148,23 @@ for (const width of [320, 360, 390, 800, 1440]) {
     }
   });
 }
+
+test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten navegar entre actos relacionados', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/parlamento/votaciones/congreso-xv-89-1');
+  const summary = page.locator('.citizen-summary');
+  await expect(summary).toContainText('rechazó la convalidación');
+  await expect(summary).toContainText('decreto-ley completo');
+  await expect(summary.locator('.citizen-quantity').filter({ hasText: '2,8 %' }).first()).toBeVisible();
+  await page.getByRole('link', { name: /segundo decreto convalidado/ }).click();
+  await expect(summary).toContainText('convalidó el real decreto-ley');
+  await expect(page.getByRole('link', { name: /primer decreto derogado/ })).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/congreso-xiv-196-3');
+  await expect(summary).toContainText('Autónomos');
+  await expect(summary).toContainText('El proyecto caducó');
+  await expect(summary).toContainText('no derogó');
+  await expect(summary).toContainText('trámite del proyecto');
+  await page.locator('.citizen-related a').filter({ hasText: 'Convalidación' }).click();
+  await expect(summary).toContainText('convalidó el real decreto-ley');
+  await expect(summary).toContainText('1 de enero de 2023');
+});

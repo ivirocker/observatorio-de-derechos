@@ -134,7 +134,7 @@ export function App() {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');
       const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative'].includes(target.page);
-      return <VoteDetailPage vote={vote} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} />;
+      return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} />;
     }
     return <section className="shell content-section page">
       <h1>{partial ? 'Votación no disponible' : 'Votación no encontrada'}</h1>

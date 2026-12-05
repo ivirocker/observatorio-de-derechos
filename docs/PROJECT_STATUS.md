@@ -159,3 +159,8 @@ Se incorpora «Lo que votan. Lo que te afecta.» bajo el titular de la portada, 
 Encargo: entregar y publicar cada una de las siete mejoras por separado, con revisión del usuario antes de comenzar la siguiente. Orden: 1) resumen ciudadano; 2) accesos rápidos por temas; 3) gráficos de votaciones; 4) comparador de grupos; 5) situación jurídica; 6) novedades de la semana; 7) personalización y aportaciones. Al cerrar cada fase, proponer refinamientos adicionales sin ejecutarlos sin aprobación.
 
 Fase 1: se añade un resumen común a toda ficha del Congreso, incluidas las futuras. Distingue acto, propuesta, colectivos, resultado formal y consecuencia documentada; las comparaciones numéricas solo se muestran para una iniciativa verificada vinculada inequívocamente y una dimensión comparable. No se infieren beneficiarios a partir del tema ni la vigencia a partir de una mayoría. Se conserva el detalle original de votos, fuentes y contexto; la comprobación E2E recorre todas las fichas a 320 px. Se han añadido pruebas unitarias. Pendiente comprobar CI/publicación y revisión del usuario antes de iniciar la fase 2.
+
+
+### Refinamiento de fase 1 (2026-12-05)
+
+Se corrigen las seis observaciones de la revisión: selección del expediente del trámite de autónomos, resultados concretos según el acto, enlaces recíprocos de pensiones/autónomos y otros actos documentados, cantidades destacadas, alcance de decretos completos y separación de contenido repetido (objeto oficial plegado). Las fuentes y cifras de origen no se modifican. Se añaden pruebas unitarias y de navegador sobre pensiones y autónomos. Pendiente verificar el despliegue y obtener revisión del usuario antes de fase 2.

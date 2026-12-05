@@ -12,6 +12,7 @@ export type CitizenVoteSummary = {
   outcome: string;
   consequence: string;
   context?: string;
+  scope?: string;
   comparison?: Comparison;
 };
 
@@ -31,38 +32,94 @@ function comparison(row: ParliamentaryInitiative): Comparison | undefined {
   return { before: quantity(item.before), proposed: quantity(item.proposed), basis: item.before.basis };
 }
 
+function documentedInitiative(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]) {
+  const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
+  if (!record || record.verification.status !== 'verified') return undefined;
+  const verified = initiatives.filter(row => row.verification.status === 'verified' && row.chamber === 'congress' &&
+    record.initiativeIds.includes(row.id) && row.voteIds.includes(record.id));
+  // A vote to open a bill's procedure is not a vote on the underlying decree's substance.
+  if (record.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)) {
+    const bills = verified.filter(row => row.type === 'bill' && row.dossier.startsWith('121/'));
+    return bills.length === 1 ? bills[0] : undefined;
+  }
+  if (verified.length === 1) return verified[0];
+  const exact = verified.filter(row => row.dossier === record.dossier);
+  return exact.length === 1 && record.stage !== 'procedural' && record.stage !== 'partial' ? exact[0] : undefined;
+}
+
 export function citizenVoteSummary(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]): CitizenVoteSummary {
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
   const registered = 'register' in vote.record ? vote.record.register : undefined;
-  const verified = record && record.verification.status === 'verified' ? initiatives.filter(row =>
-    row.verification.status === 'verified' && row.chamber === 'congress' && row.voteIds.includes(record.id)) : [];
-  // The initiative-level consequence is only surfaced for an unambiguous linked act.
-  const row = verified.length === 1 ? verified[0] : undefined;
+  const row = documentedInitiative(vote, initiatives);
   const explanation = vote.explanation;
-  const outcome = registered?.byAssent === 'yes' && vote.outcome === 'approved' ? 'El acto fue aprobado por asentimiento.'
-    : record?.stage === 'return-amendment' && vote.outcome === 'approved' ? 'El Congreso aprobó la devolución del proyecto.'
-    : record?.stage === 'return-amendment' && vote.outcome === 'rejected' ? 'El Congreso rechazó la devolución del proyecto.'
-    : vote.outcome === 'approved' ? 'Se aprobó el acto sometido a votación.'
-    : vote.outcome === 'rejected' ? 'Se rechazó el acto sometido a votación.'
-    : vote.outcome === 'other' ? 'El acto tiene otro resultado documentado.'
-    : 'Consta el recuento disponible; la decisión formal requiere confirmación documental.';
+  const scope = explanation?.scope ?? '';
+  const isReturn = record?.stage === 'return-amendment' || scope.startsWith('Devolución del proyecto');
+  const isRatification = record?.stage === 'ratification' || scope.startsWith('Convalidación de un decreto-ley');
+  const isBillProcedure = (record?.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)) || scope.startsWith('Tramitación urgente como ley');
+  const isMotion = row?.binding === 'non-binding' || scope.includes('no modifica por sí sola una ley');
+  const isConsideration = scope.startsWith('Inicio de tramitación');
+  const isAmendment = record?.stage === 'partial' || scope.startsWith('Votación de cambios concretos');
+  const approved = vote.outcome === 'approved';
+  const decided = approved || vote.outcome === 'rejected';
+  const verb = approved ? 'aprobó' : 'rechazó';
+  const outcome = registered?.byAssent === 'yes' && approved ? 'El acto fue aprobado por asentimiento.'
+    : !decided ? vote.outcome === 'other' ? 'El acto tiene otro resultado documentado.'
+      : 'Consta el recuento disponible; la decisión formal requiere confirmación documental.'
+    : isReturn ? 'El Congreso ' + verb + ' la devolución del proyecto.'
+    : isRatification ? approved ? 'El Congreso convalidó el real decreto-ley.' : 'El Congreso rechazó la convalidación del real decreto-ley.'
+    : isBillProcedure ? 'El Congreso ' + verb + ' tramitar el decreto-ley como proyecto de ley.'
+    : isMotion ? 'El Congreso ' + verb + ' la petición sometida a votación.'
+    : isConsideration ? 'El Congreso ' + verb + ' iniciar la tramitación de la propuesta.'
+    : isAmendment ? 'El Congreso ' + verb + ' los cambios sometidos a esta votación.'
+    : 'El Congreso ' + verb + ' el texto o la decisión sometida a esta votación.';
   const affected = row?.collectiveIds.length ? row.collectiveIds.map(collectiveLabel).join(', ')
     : vote.changes.length ? [...new Set(vote.changes.flatMap(change => change.collectives))].join(', ') || 'Pendiente de identificar.'
     : 'Colectivos concretos pendientes de identificar documentalmente.';
-  // A title, theme or numerical majority never establishes the legal effect of an amendment.
-  const act = explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
+  // Use one clear statement about the act, leaving the measure and subsequent effect to separate rows.
+  const act = row && isReturn ? 'Se votó si devolver el proyecto al Gobierno, no la aprobación definitiva de la ley.'
+    : row && isRatification ? 'Se votó si mantener el decreto-ley o rechazar su convalidación.'
+    : row && isBillProcedure ? 'Se votó abrir una tramitación legislativa urgente, distinta de la convalidación del decreto.'
+    : row && isMotion ? 'Se votó una petición parlamentaria no vinculante.'
+    : explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
+  const proposal = row?.proposed?.text ?? (explanation && !explanation.detailPending
+    ? 'El contenido documentado se describe en «Qué se votó».'
+    : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
+  const consequence = row?.resulting?.text ??
+    (isMotion ? 'Esta petición parlamentaria no modifica por sí sola una ley. Su ejecución requiere comprobación independiente.'
+      : isBillProcedure ? 'Este trámite no sustituye la convalidación ni modifica por sí solo el régimen del decreto. Falta documentar los hitos posteriores.'
+      : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.');
   return {
-    act,
-    proposal: row?.proposed?.text ?? (explanation && !explanation.detailPending
-      ? 'El contenido documentado se describe en «Qué se votó».'
-      : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.'),
-    affected,
-    outcome,
-    consequence: row?.resulting?.text ??
-      (explanation?.scope.includes('no modifica por sí sola una ley')
-        ? 'Esta petición parlamentaria no modifica por sí sola una ley. Su ejecución requiere comprobación independiente.'
-        : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.'),
+    act, proposal, affected, outcome, consequence,
+    scope: row && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
+      : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'
+      : undefined,
     context: row ? undefined : vote.changes.length ? 'Los colectivos indicados corresponden a las normas vinculadas; no acreditan el alcance completo de esta votación.' : undefined,
-    comparison: row ? comparison(row) : undefined,
+    comparison: row && !isBillProcedure ? comparison(row) : undefined,
   };
+}
+
+// Related acts are selected by stable identity or an explicitly shared dossier, never by topic alone.
+const documentedPairs = [
+  ['congreso-xv-89-1', 'congreso-xv-91-12'],
+  ['congreso-xv-15-3', 'congreso-xv-49-19'],
+] as const;
+export type RelatedVote = { id: string; title: string; date: string; reason: string };
+export function relatedCitizenVotes(vote: CongressVote, votes: readonly CongressVote[]): RelatedVote[] {
+  const ids = new Set([vote.id, ...vote.aliases]);
+  const paired = new Set<string>();
+  for (const pair of documentedPairs) if (pair.some(id => ids.has(id))) {
+    for (const id of pair) if (!ids.has(id)) paired.add(id);
+  }
+  return votes.flatMap(other => {
+    if (other.id === vote.id || other.aliases.some(id => ids.has(id))) return [];
+    const curated = [other.id, ...other.aliases].some(id => paired.has(id));
+    const shared = vote.initiativeIds.some(id => other.initiativeIds.includes(id));
+    const dossier = Boolean(vote.dossier && other.dossier === vote.dossier && other.legislature === vote.legislature);
+    if (!curated && !shared && !dossier) return [];
+    const record = 'inventory' in other.record ? other.record.inventory : undefined;
+    const title = record?.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)
+      ? 'Tramitación como proyecto de ley · ' + other.title
+      : record?.stage === 'ratification' ? 'Convalidación · ' + other.title : other.title;
+    return [{ id: other.id, title, date: other.date, reason: curated ? 'Reforma posterior o antecedente documentado' : 'Mismo expediente o iniciativa vinculada' }];
+  }).sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'es'));
 }
