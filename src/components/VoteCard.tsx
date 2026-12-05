@@ -9,7 +9,10 @@ import type { CongressVote } from '../data/congress-votes';
 import type { PersonalLibrary } from '../data/personal-library';
 import { newsTypes, type NewsItem } from '../data/news';
 import { formatNumber, shortDate } from '../design-system/format';
-import { sourceLabel } from '../data/readable-sources';
+import { readableSourceUrls, sourceLabel } from '../data/readable-sources';
+import { newsCitizenSummary } from '../data/news-citizen-summary';
+import { citizenVoteSummary } from '../data/citizen-vote-summary';
+import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
 
 // A single semantic link remains the keyboard and assistive-technology target.
 // The surrounding surface is a pointer shortcut, not a second focusable control.
@@ -57,30 +60,50 @@ export function VoteCardSurface({ children }: { children: ReactNode }) {
     }}>{children}</article>;
 }
 
-export function NewsCardSources({ item }: { item: NewsItem }) {
-  return item.sources.length > 0 ? <details className="right-disclosure news-card-sources">
+export function NewsCardSources({ item, contextSources = [] }: { item: NewsItem; contextSources?: readonly string[] }) {
+  const sources = readableSourceUrls(item.sources).filter(url => !/(^|\.)senado\.es$/i.test(new URL(url).hostname));
+  const context = readableSourceUrls(contextSources).filter(url => !/(^|\.)senado\.es$/i.test(new URL(url).hostname) && !sources.includes(url));
+  const links = (urls: string[]) => <ul className="news-source-list">{urls.map(url => <li key={url}><DetailSourceLink url={url}>{sourceLabel(url)}</DetailSourceLink></li>)}</ul>;
+  return sources.length || context.length ? <details className="right-disclosure news-card-sources">
     <summary>Fuentes oficiales</summary>
-    <ul className="news-source-list">{item.sources.map((url, index) => <li key={url}><DetailSourceLink url={url}>{sourceLabel(url)} · {index + 1}</DetailSourceLink></li>)}</ul>
-  </details> : null;
+    {sources.length ? <>{context.length > 0 && <p className="news-source-group">Fuentes del hecho</p>}{links(sources)}</> : <p className="vote-source-note">Fuente legible del hecho pendiente de incorporar.</p>}
+    {context.length > 0 && <><p className="news-source-group">Documentación del contexto</p>{links(context)}</>}
+  </details> : <p className="vote-source-note">Fuente legible pendiente de incorporar.</p>;
+}
+
+export function NewsCardContent({item, vote, initiatives = []}: {item: NewsItem; vote?: CongressVote; initiatives?: readonly ParliamentaryInitiative[]}) {
+  const content = newsCitizenSummary(item, vote ? citizenVoteSummary(vote, initiatives) : undefined);
+  const contextSources = [...content.sources, ...(item.kind === 'vote' ? vote?.sourceUrls ?? [] : [])];
+  return <>
+    <div className="news-citizen-content">
+      <p className="news-card-description"><strong>{item.kind === 'vote' ? 'Qué se proponía' : 'Qué ha ocurrido'}:</strong> {content.what}</p>
+      {content.contextTitle && content.contextTitle !== item.title && <p className="news-context-title">Medida de referencia: {content.contextTitle}</p>}
+      {content.affected && <p className="news-affected"><strong>{content.affected.label}:</strong> {content.affected.text}</p>}
+      {content.consequence && <p className="news-consequence"><strong>{content.consequence.label}:</strong> {content.consequence.text}</p>}
+      {content.reviewedOn && <p className="vote-source-note">Contexto revisado el <time dateTime={content.reviewedOn}>{shortDate(content.reviewedOn)}</time>.</p>}
+      {content.notes.length > 0 && <div className="news-context-notes">{content.notes.map(note => <p key={note}>{note}</p>)}</div>}
+      {content.verification && content.verification !== 'documented' && <p className="vote-source-note">{content.verification === 'pending' ? 'Explicación pendiente de completar.' : 'Explicación parcial; puede faltar información sobre el alcance o los efectos.'}</p>}
+    </div>
+    <NewsCardSources item={item} contextSources={contextSources}/>
+  </>;
 }
 
 // News events keep their own title/date; outcome and tally describe the linked vote, not the event.
-export function VoteCard({ vote, href, legalItems, personal, news }: {
-  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem;
+export function VoteCard({ vote, href, legalItems, personal, news, initiatives }: {
+  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; initiatives?: readonly ParliamentaryInitiative[];
 }) {
   const reviewedOn = legalItems.length === 1 ? legalItems[0]?.reviewedOn : undefined;
   if (news) return <VoteCardSurface>
-    <div className="card-meta"><span className="news-kind">{newsTypes[news.kind]}</span><div className="card-meta-actions"><time dateTime={news.date}>{shortDate(news.date)}</time><FavoriteButton vote={vote} personal={personal} compact/></div></div>
+    <div className="card-meta"><span className="news-kind">{news.milestone ?? newsTypes[news.kind]}</span><div className="card-meta-actions"><time dateTime={news.date}>{shortDate(news.date)}</time><FavoriteButton vote={vote} personal={personal} compact/></div></div>
     <h2><a href={href}>{news.title}</a></h2>
     <p className="vote-card-subject">{vote.topics.map(id => voteTopics[id]).join(' · ')}</p>
     {news.kind === 'vote' && <div className="card-facts"><VoteOutcome vote={vote}/></div>}
-    <p className="news-card-description">{news.description}</p>
+    <NewsCardContent item={news} vote={vote} initiatives={initiatives}/>
     {news.kind === 'vote' ? <>
       <p className="vote-legal-preview">Estado de la medida: <strong>{[...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown}</strong>{reviewedOn && <> · revisión <time dateTime={reviewedOn}>{shortDate(reviewedOn)}</time></>}</p>
       {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every(count => !count)
         ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies}/>}
     </> : <p className="vote-card-subject news-related-vote">Votación relacionada: <time dateTime={vote.date}>{shortDate(vote.date)}</time> · {vote.stage}</p>}
-    <NewsCardSources item={news}/>
     <span className="news-card-cta" aria-hidden="true">Ver ficha completa <span>›</span></span>
   </VoteCardSurface>;
   return <VoteCardSurface>
