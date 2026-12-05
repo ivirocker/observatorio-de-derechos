@@ -1067,7 +1067,7 @@ summary:hover { text-decoration: underline; }
 .vote-home-art-orbits { opacity: .48; }
 .vote-home-art-baseline { opacity: .55; }
 .vote-home-copy { grid-column: 1 / -1; min-inline-size: 0; }
-.vote-home-hero .vote-tagline { margin: 0; font: 720 clamp(1.7rem, 5vw, 3.75rem)/1.08 var(--sans); letter-spacing: -.042em; color: var(--home-hero-ink); text-wrap: balance; overflow-wrap: anywhere; }
+.vote-home-hero .vote-tagline { margin: 0; font: 700 clamp(1.7rem, 5vw, 3.75rem)/1.08 var(--sans); letter-spacing: -.042em; color: var(--home-hero-ink); text-wrap: balance; overflow-wrap: anywhere; }
 .vote-home-hero .vote-tagline span { display: block; }
 .vote-home-hero .vote-tagline span + span { color: var(--home-hero-accent); }
 .vote-home-rule { inline-size: 2.75rem; block-size: .2rem; border-radius: 2rem; background: var(--home-hero-accent); margin-block: .75rem; }
@@ -1088,4 +1088,20 @@ summary:hover { text-decoration: underline; }
 }
 @media print {
   .vote-home-hero { background: white; color: black; --home-hero-ink: #172d50; --home-hero-accent: #254a85; --home-hero-muted: #405778; }
+}
+
+/* Compactar la portada en pantallas estrechas sin ocultar la cobertura ni la fecha. */
+@media (max-width: 30rem) {
+  .vote-home-hero { grid-template-columns: minmax(0, 1fr) 2.75rem; gap: .3rem .55rem; padding: .7rem .75rem; }
+  .vote-home-kicker { font-size: .69rem; letter-spacing: .035em; }
+  .vote-home-hero .vote-tagline { font-size: clamp(1.55rem, 5.5vw, 1.85rem); line-height: 1.08; letter-spacing: -.035em; }
+  .vote-home-rule { margin-block: .4rem; block-size: .15rem; }
+  .vote-home-hero h1 { font-size: 1rem; line-height: 1.2; }
+  .vote-home-hero .vote-index-description { margin-block-start: .25rem; font-size: .875rem; line-height: 1.35; text-wrap: wrap; }
+  .vote-home-metrics { gap: .5rem; padding-top: .45rem; margin-top: .2rem; }
+  .vote-home-metrics > div { gap: .1rem; }
+  .vote-home-metrics > div + div { padding-inline-start: .5rem; }
+  .vote-home-metrics dt { font-size: .75rem; line-height: 1.2; }
+  .vote-home-metrics dd { font-size: 1.5rem; }
+  .vote-home-coverage { margin: .15rem 0 0; gap: .1rem .5rem; line-height: 1.3; }
 }

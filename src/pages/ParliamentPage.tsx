@@ -120,7 +120,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         <p className="vote-tagline"><span>Lo que votan.</span>{' '}<span>Lo que te afecta.</span></p>
         <div className="vote-home-rule" aria-hidden="true"/>
         <h1>Votaciones del Congreso</h1>
-        <p className="vote-index-description">Descubre qué decisiones parlamentarias afectan a tus derechos, obligaciones y prestaciones, y cómo vota cada grupo.</p>
+        <p className="vote-index-description">Consulta las decisiones sobre tus derechos, obligaciones y prestaciones y cómo vota cada grupo.</p>
       </div>
       <dl className="vote-home-metrics" aria-label="Alcance del catálogo">
         <div><dt>Votaciones en el catálogo</dt><dd>{formatNumber(votes.length)}</dd></div>

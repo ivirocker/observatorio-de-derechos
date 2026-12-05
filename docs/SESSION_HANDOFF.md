@@ -249,3 +249,5 @@ Corregidos los dos fallos E2E de 47539181083: etiqueta accesible Resultado y exc
 Devoluciones publicadas en [47539801410](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47539801410). Portada editorial implementada conforme al diseño aprobado; comprobar la matriz de capturas, contraste y métricas en `tests/e2e/design.spec.ts`, el presupuesto de tamaño y el SHA de publicación. La revisión de dispositivo Android físico sigue abierta.
 
 Corregido el doble escape de la expresión regular de la prueba del contador de portada; mantener la comparación con cobertura, el contraste y la matriz responsive. Comprobar la ejecución nueva y el SHA servido.
+
+La portada superó 65/66 E2E; se corrige la altura excesiva en móvil estrecho detectada en 47541577943. No se modifica la prueba ni se ocultan datos. Confirmar nueva CI y HTTPS antes de declarar publicado.
