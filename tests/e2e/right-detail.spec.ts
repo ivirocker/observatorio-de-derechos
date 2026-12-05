@@ -3,6 +3,7 @@ import { expect, test } from './fixtures';
 test('el contexto de la votación conserva la comparación, la corrección histórica y las fuentes de la norma', async ({ page }) => {
   await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
   const context = page.locator('.vote-context');
+  await page.getByText('Ver detalles', { exact: true }).click();
   await context.locator(':scope > summary').click();
   await expect(context.getByRole('region', { name: '¿A quién afecta esta medida?' })).toContainText(/personas con discapacidad/i);
   const proposal = context.getByRole('region', { name: 'Propuesta', exact: true });
@@ -25,6 +26,7 @@ test('el contexto de la votación conserva la comparación, la corrección hist�
 test('distingue el voto del Congreso de los hitos de iniciativa, aprobación y ejecución', async ({ page }) => {
   await page.goto('./#/parlamento/votaciones/congreso-xiv-voto-exterior-sesion-186-068');
   await expect(page.getByText('339', { exact: true })).toBeVisible();
+  await page.getByText('Ver detalles', { exact: true }).click();
   await page.locator('.vote-context > summary').click();
   await page.getByText('Consultar hitos y actuaciones', { exact: true }).click();
   const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });
@@ -41,7 +43,7 @@ test('distingue el voto del Congreso de los hitos de iniciativa, aprobación y e
 test('la ficha móvil muestra el colectivo de la enmienda y su fuente, sin heredarlo del tema', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('./#/parlamento/votaciones/congreso-14-20220203-s149-v1');
-  const scope = page.locator('.citizen-summary-facts > div').filter({ has: page.getByText('¿A quién afectaba?', { exact: true }) });
+  const scope = page.locator('.citizen-summary-facts > div').filter({ has: page.getByText('¿A quién afecta?', { exact: true }) });
   await expect(scope).toContainText('Mujeres que acuden a centros acreditados para interrumpir un embarazo');
   await expect(scope.getByRole('link', { name: 'Fuente sobre los colectivos' })).toHaveAttribute('href', /BOCG-14-B-167-4/);
   await page.goto('./#/parlamento/votaciones/congreso-14-20230518-s262-v2');

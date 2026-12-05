@@ -149,7 +149,7 @@ test('la situación jurídica se filtra de forma independiente y conserva los cr
   await expect(cards.first()).toBeVisible();
   for (const card of await cards.all()) await expect(card.locator('.vote-legal-preview')).toContainText('Derogada');
   await cards.first().getByRole('heading', { level: 2 }).getByRole('link').click();
-  await expect(page.getByRole('region', { name: 'Situación jurídica de la medida' })).toContainText('Derogada');
+  await expect(page.locator('.vote-brief-status')).toContainText('Derogada');
   const back = page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true });
   await expect(back).toHaveAttribute('href', /legal=repealed/);
   await back.click();

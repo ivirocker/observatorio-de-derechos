@@ -10,30 +10,40 @@ function HighlightedText({ value }: { value: string }) {
     ? <strong className="citizen-quantity" key={index}>{part}</strong> : part)}</>;
 }
 
-export function CitizenVoteOverview({ summary }: { summary: CitizenVoteSummary }) {
-  return <div className="citizen-summary" aria-label="Resumen ciudadano">
-    <p className="citizen-summary-kicker">En pocas palabras</p>
-    <div className="citizen-verification" data-level={summary.verification.level}><strong>{summary.verification.label}</strong><p>{summary.verification.detail}</p></div>
-    <p className="citizen-summary-act"><HighlightedText value={summary.act} /></p>
-    {summary.scope && <p className="citizen-scope">{summary.scope}</p>}
+export function CitizenVoteOverview({ summary, legalStatus }: { summary: CitizenVoteSummary; legalStatus: string }) {
+  return <section className="citizen-summary vote-brief" aria-labelledby="vote-explanation-heading">
+    <h2 id="vote-explanation-heading">Qué pasó y qué cambia</h2>
+    <p className="citizen-summary-act"><HighlightedText value={summary.outcome} /></p>
+    {summary.proposal && <p><HighlightedText value={summary.proposal} /></p>}
+    <p><HighlightedText value={summary.consequence} /></p>
+    <p className="vote-brief-status"><strong>Situación jurídica:</strong> {legalStatus}</p>
+    {summary.scope && <p className="vote-source-note vote-scope">{summary.scope}</p>}
+    {summary.verification.level === 'pending' &&
+      <p className="vote-review">{summary.verification.detail}</p>}
     <dl className="citizen-summary-facts">
-      <div><dt><DetailIcon name="doc"/>¿Qué se proponía?</dt><dd><HighlightedText value={summary.proposal} /></dd></div>
-      {summary.comparison && <div className="citizen-comparison">
-        <dt>Antes y propuesta</dt>
-        <dd>
-          <div className="citizen-compare-values">
-            <div><span>Antes del proyecto</span><strong>{summary.comparison.before}</strong></div>
-            <div><span>Propuesta</span><strong>{summary.comparison.proposed}</strong></div>
-          </div>
-          <p>{summary.comparison.basis}. La propuesta no equivale al resultado.</p>
+      <div>
+        <dt><DetailIcon name="people"/>¿A quién afecta?</dt>
+        <dd>{summary.affected}
+          {summary.context && <p className="vote-source-note">{summary.context}</p>}
+          {summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource}>Fuente sobre los colectivos</a></p>}
         </dd>
-      </div>}
-      <div><dt><DetailIcon name="people"/>¿A quién afectaba?</dt><dd>{summary.affected}{summary.context && <p className="vote-source-note">{summary.context}</p>}{summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource}>Fuente sobre los colectivos</a></p>}</dd></div>
-      <div><dt><DetailIcon name="ballot"/>¿Qué ocurrió?</dt><dd>{summary.outcome}</dd></div>
-      <div><dt><DetailIcon name="scale"/>¿Qué supuso en la práctica?</dt><dd><HighlightedText value={summary.consequence} /></dd></div>
+      </div>
     </dl>
-    <p className="vote-source-note citizen-summary-source">Consulta la documentación oficial y el contexto legislativo disponibles más abajo.</p>
-  </div>;
+  </section>;
+}
+
+export function VoteExplanationDetails({ summary }: { summary: CitizenVoteSummary }) {
+  return <>
+    {summary.act !== summary.proposal && <p><HighlightedText value={summary.act} /></p>}
+    {summary.comparison && <div className="citizen-comparison">
+      <h3>Antes y propuesta</h3>
+      <div className="citizen-compare-values">
+        <div><span>Antes del proyecto</span><strong>{summary.comparison.before}</strong></div>
+        <div><span>Propuesta</span><strong>{summary.comparison.proposed}</strong></div>
+      </div>
+      <p>{summary.comparison.basis}. La propuesta no equivale al resultado.</p>
+    </div>}
+  </>;
 }
 
 type TimelineCurrent = Pick<RelatedVote, 'id' | 'title' | 'date' | 'stage' | 'outcome' | 'decisionLabel'>;

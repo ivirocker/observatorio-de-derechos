@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Fichas de votación más directas
+
+- Un único resumen inicial con resultado, efecto y colectivo, seguido del recuento y sus fuentes legibles. Desglose por grupos y detalle jurídico en desplegables accesibles. Sin modificar el catálogo ni los recuentos.
+
 ## 2026-12-05 · Fichas visuales
 
 - Lectura individual de las 42 fichas seleccionadas, seis nuevos resultados contrastados, magnitudes con alcance explícito, índice interno, iconos temáticos, resumen, cronología y grupos adaptados a móvil.

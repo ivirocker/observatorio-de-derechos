@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
 import type { CongressVote } from '../data/congress-votes';
-import type { CitizenVoteSummary } from '../data/citizen-vote-summary';
 import type { LegalStatusItem } from '../data/vote-legal-status';
-import { legalStatusLabels } from '../data/vote-legal-status';
 import { voteTopics,type VoteTopic } from '../../shared/model/vote-topics.ts';
 import { voteReadingAid } from '../data/vote-reading-aids';
 import { formatDate } from '../design-system/format';
@@ -35,25 +33,6 @@ export function DetailIcon({name}:{name:IconName}) {
  return <svg className="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={shapes[name]}/></svg>;
 }
 export function VoteTopicMark({topic}:{topic:VoteTopic}){return <div className="vote-topic-mark"><DetailIcon name={topicIcons[topic]}/><span>{voteTopics[topic]}</span></div>;}
-export function VoteSectionIndex({hasDocuments,hasContext}:{hasDocuments:boolean;hasContext:boolean}) {
- const sections=[['vote-explanation-heading','Qué se votó'],['vote-result-heading','Resultado'],['vote-groups-heading','Por grupos'],['vote-legal-heading','Situación jurídica'],['citizen-related-heading','Cronología'],['vote-documentary-check','Documentación'],...(hasDocuments?[['vote-documents-heading','Fuentes']]:[]),...(hasContext?[['vote-context-heading','Contexto']]:[])];
- function navigate(id:string){const element=document.getElementById(id);if(element){element.setAttribute('tabindex','-1');element.focus({preventScroll:true});element.scrollIntoView({block:'start'});}}
- return <nav className="vote-section-index" aria-label="Contenido de la ficha">{sections.map(([id,label])=><button type="button" className="button" key={id} onClick={()=>navigate(id!)}>{label}</button>)}</nav>;
-}
-export function VoteReadingPanel({vote,summary,legal}:{vote:CongressVote;summary:CitizenVoteSummary;legal:readonly LegalStatusItem[]}) {
- const aid=voteReadingAid(vote,legal);
- return <section className="vote-reading-panel" aria-labelledby="vote-essential-heading">
-  <h2 id="vote-essential-heading">Lo esencial</h2>
-  <div className="vote-reading-lead" data-reviewed={aid?true:undefined}><DetailIcon name="info"/><div><h3>{aid?.headline??"Resumen del acto"}</h3>{aid?.metric&&<p className="vote-reading-metric"><strong>{aid.metric.value}</strong><span>{aid.metric.label}</span></p>}<p>{aid?.point??summary.act}</p></div></div>
-  <dl className="vote-essential-grid">
-   <div><dt><DetailIcon name="ballot"/>Decisión parlamentaria</dt><dd>{summary.outcome}</dd></div>
-   <div><dt><DetailIcon name="people"/>Colectivos afectados</dt><dd>{summary.affected}</dd></div>
-   <div><dt><DetailIcon name="scale"/>Estado jurídico</dt><dd>{[...new Set(legal.map(item=>legalStatusLabels[item.status]))].join(' · ')}</dd></div>
-   <div><dt><DetailIcon name="doc"/>Documentación</dt><dd>{summary.verification.label}</dd></div>
-  </dl>
-  <div className="vote-reading-limit"><DetailIcon name="shield"/><div><strong>Qué no significa esta votación</strong><p>{aid?.limit??"El resultado de un acto parlamentario no acredita por sí solo la aplicación o vigencia de la medida. Consulta el alcance, el resultado y las fuentes de esta ficha."}</p>{aid?<details className="right-disclosure"><summary>Fuentes de esta explicación</summary><ul>{aid.sources.map((url,i)=><li key={url}><a href={url}>{sourceLabel(url)} · {i+1}</a></li>)}</ul></details>:<p className="vote-source-note">Lectura individual pendiente de revisión.</p>}</div></div>
- </section>;
-}
 export function LegalMilestoneTimeline({vote,items}:{vote:CongressVote;items:readonly LegalStatusItem[]}) {
  const date=vote.date;
  const base=items.flatMap(item=>item.dates.map(event=>({...event,title:item.title,sources:item.sources})));

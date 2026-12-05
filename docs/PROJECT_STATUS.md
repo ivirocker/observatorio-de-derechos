@@ -103,6 +103,8 @@ La [PR 5](https://github.com/ivirocker/observatorio-de-derechos/pull/5) integró
 
 ## Votaciones del Congreso
 
+La lectura de ficha parte de un único resumen ciudadano y del recuento con acceso directo a la fuente oficial. «Ver votos por grupo» y «Ver detalles» conservan el desglose, situación jurídica, cronología, contexto y evidencia. El examen de la ficha no implica ningún cambio en las fuentes o en la cobertura.
+
 Sobre `44f17cb`, el encargo de simplificación dejó preparados la portada unificada, la selección por cámara y el detalle con contexto integrado. La interrupción se produjo antes de validar los recorridos y actualizar el relevo. Se corrigió la importación sin uso detectada por TypeScript y ESLint, y se adaptaron la PWA, las pruebas y la documentación al alcance [APP-016](REQUIREMENTS.md#alcance-del-producto).
 
 APP-016 queda completado localmente. La portada reúne 18 votaciones del Congreso de los cortes `2026-12-03.3` y `2026-12-04.3`. Se verificaron el acceso por enlace, el filtrado, la disponibilidad parcial, el contexto y la exclusión de las votaciones del Senado, los votos por partido, los votos individuales y «Cómo me afecta». Un ensayo con datos de prueba aislados comprobó las exclusiones también en el inventario parlamentario. [ADR-024](DECISIONS.md#adr-024--aplicación-centrada-en-las-votaciones-del-congreso) · [Pruebas parlamentarias](../tests/e2e/parliamentary.spec.ts)
