@@ -103,3 +103,7 @@ En portada, el desplegable «Cobertura y calidad de los datos» se sitúa fuera 
 ## Enlaces editoriales de las fichas (2026-12-05)
 
 Los títulos de las tarjetas se presentan sin subrayado permanente, con flecha discreta y color de interacción, manteniendo el foco y enlace nativo. Los accesos principales a fuentes utilizan filas con pictograma de documento y flecha; las votaciones relacionadas tienen flecha de navegación. Los enlaces en texto corrido conservan el subrayado para distinguirlos sin depender solo del color. Se mantienen los destinos y las señales de foco, ambos temas y reflujo en móvil.
+
+## Tarjetas de novedades (2026-12-05)
+
+El listado de Novedades reutiliza `VoteCard` y `.vote-list`, con los mismos tokens, jerarquía, recuentos, márgenes y comportamiento de Votaciones. La etiqueta superior identifica el tipo de hecho y la fecha se refiere al hecho; si no es una votación celebrada se explicita la fecha del acto vinculado y a qué corresponde su recuento. La descripción y fuentes de cada novedad se conservan; el desplegable no activa la tarjeta. El resumen semanal permanece compacto para no duplicar el listado. Sin nuevos colores políticos ni dependencias.
