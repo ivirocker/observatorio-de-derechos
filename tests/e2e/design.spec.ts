@@ -169,6 +169,10 @@ test('mantiene legibles los títulos largos y el resultado en móvil y escritori
     width: document.documentElement.scrollWidth, clipped: node.scrollHeight > node.clientHeight + 1 }));
   expect(enlarged.rootSize).toBe(32);
   expect(enlarged.size).toBeGreaterThanOrEqual(44);
-  expect(enlarged.width).toBe(640);
+  const overflowing = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.right > innerWidth + 1;
+  }).slice(0, 12).map(el => el.tagName + '.' + el.className + ': ' + Math.round(el.getBoundingClientRect().right)));
+  expect(enlarged.width, overflowing.join(', ')).toBe(640);
   expect(enlarged.clipped).toBe(false);
 });

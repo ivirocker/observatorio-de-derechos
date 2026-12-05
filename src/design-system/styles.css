@@ -707,3 +707,12 @@ summary:hover { text-decoration: underline; }
   .vote-detail .vote-hero { background: white; color: black; }
   .vote-detail :is(.vote-result, .vote-meaning > div, .vote-review) { break-inside: avoid; }
 }
+
+/* El aumento de texto puede hacer estrechas las columnas incluso en una tableta. */
+.congress-groups :is(th, td) { overflow-wrap: anywhere; }
+.congress-groups .group-vote-count { max-inline-size: 100%; }
+.vote-detail :is(.vote-documentation a, .congress-groups a, .vote-context-body a) { max-inline-size: 100%; overflow-wrap: anywhere; }
+.header-layout .brand { flex: 0 1 auto; min-inline-size: 0; }
+.header-layout .brand-name { min-inline-size: 0; overflow-wrap: anywhere; }
+.header-controls { flex-shrink: 0; }
+.footer-layout > * { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
