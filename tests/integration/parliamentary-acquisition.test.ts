@@ -59,7 +59,9 @@ describe('reconstrucción parlamentaria', () => {
 it('reserva trabajo de recuperación para los dos bloques y no vuelve a intentar el mismo día',async()=>{
   const requested:string[]=[];
   const today='2026-12-05';
-  const client=createSourceClient({attempts:1,minIntervalMs:0,maxRequests:40,request:async input=>{
+  // Advance a virtual clock for the simulated HTTP backoff; production delays remain intact.
+  let now=Date.parse(today+'T12:00:00Z');
+  const client=createSourceClient({attempts:1,minIntervalMs:0,maxRequests:40,now:()=>now,wait:async ms=>{now+=ms;},request:async input=>{
     const url=new URL(String(input));requested.push(url.href);
     if(url.hostname!=='www.congreso.es')throw Error('Fuente inesperada');
     if(url.searchParams.get('targetDate'))return new Response('Error temporal',{status:503});
