@@ -100,7 +100,8 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
   const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
     ? 'El contenido documentado se describe en «Qué se votó».'
     : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
-  const consequence = voteDecision(vote).consequence ?? row?.resulting?.text ?? fact?.consequence ??
+  const returnConsequence = voteDecision(vote).consequence;
+  const consequence = (returnConsequence ? returnConsequence + (!row && !fact ? ' No se puede determinar el cambio efectivo de derechos ni la situación jurídica de otras medidas sin evidencia adicional.' : '') : undefined) ?? row?.resulting?.text ?? fact?.consequence ??
     (isMotion ? 'Esta petición parlamentaria no modifica por sí sola una ley. Su ejecución requiere comprobación independiente.'
       : isBillProcedure ? 'Este trámite no sustituye la convalidación ni modifica por sí solo el régimen del decreto. Falta documentar los hitos posteriores.'
       : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.');

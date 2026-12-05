@@ -241,3 +241,5 @@ La primera ejecución falló en el presupuesto de JavaScript, antes de Playwrigh
 Verificada la publicación de la barra inferior en [47536454021](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47536454021). Siguiente ajuste: cabecera fija y navegación inferior como único retorno general; mantener el contexto de los enlaces de ficha, los filtros y los destinos del índice interno. Revisar la nueva CI y SHA público.
 
 Cabecera y barra publicadas en [47537123520](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47537123520). Corrección siguiente: `voteDecision` separa la devolución del resultado formal; revisar las pruebas del catálogo completo y del filtro, y confirmar el despliegue.
+
+Auditoría de 42 fichas superada en 47539099702; corregida la advertencia de incertidumbre de la iniciativa en el resumen. No se suprimen pruebas. Revisar CI y Pages.
