@@ -1,6 +1,7 @@
 import type { Change, Vote } from '../../shared/model/catalog.ts';
 import type { IndependentVote, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { congressSourceKey, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
+import { congressSessionUrl, explainCongressRecord, type VoteExplanation } from '../../shared/data/congress-explanations.ts';
 import { congressIdentity, sameKnownTallies } from '../../shared/data/congress-identity.ts';
 import type { Evidence } from '../../shared/model/catalog.ts';
 import { groupLabel, voteStageLabel } from './parliamentary';
@@ -14,6 +15,8 @@ export type CongressVote = {
   aliases: string[];
   identity?: string;
   sourceUrls: string[];
+  sessionUrl?: string;
+  explanation?: VoteExplanation;
   title: string;
   subject: string;
   date: string;
@@ -66,6 +69,7 @@ function mergeVotes(prior: CongressVote, next: CongressVote): CongressVote {
     tallies, groups, changes: [...new Map([...prior.changes, ...next.changes].map((change) => [change.id, change])).values()],
     initiativeIds: unique([...prior.initiativeIds, ...next.initiativeIds]),
     dossier: preferred.dossier ?? secondary.dossier, officialUrl: preferred.officialUrl ?? secondary.officialUrl,
+    sessionUrl: preferred.sessionUrl ?? secondary.sessionUrl, explanation: preferred.explanation ?? secondary.explanation,
     outcome: preferred.outcome === 'unknown' && compatible ? secondary.outcome : preferred.outcome };
 }
 
@@ -100,7 +104,8 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
     const identity = congressIdentity({ id, date: vote.date, legislature: vote.legislature ?? '',
       session: vote.sessionKey, number: vote.itemKey, urls: sourceUrls });
     add({
-      id, identity, aliases: unique([id, ...(identity ? [identity] : [])]), sourceUrls, title: records[0]?.title ?? vote.subject ?? stage, subject: vote.subject ?? '',
+      id, identity, aliases: unique([id, ...(identity ? [identity] : [])]), sourceUrls,
+      sessionUrl: congressSessionUrl(vote.date, vote.legislature ?? ''), title: records[0]?.title ?? vote.subject ?? stage, subject: vote.subject ?? '',
       date: vote.date, stage, legislature: vote.legislature?.toUpperCase() ?? '', outcome: vote.outcome ?? 'unknown',
       tallies: vote, groups: (vote.groups ?? []).map((group) => ({ id: group.name, label: group.name, tallies: group,
         sources: group.references.flatMap((id) => legacyUrls.get(id) ?? []) })),
@@ -113,7 +118,8 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
     const identity = congressIdentity({ id: vote.id, date: vote.heldOn, legislature: vote.legislature,
       session: vote.session, number: vote.number, urls: sourceUrls });
     add({
-      id: vote.id, identity, aliases: unique([vote.id, ...(identity ? [identity] : [])]), sourceUrls, title: initiatives.get(vote.initiativeIds[0] ?? '')?.title ?? vote.subject,
+      id: vote.id, identity, aliases: unique([vote.id, ...(identity ? [identity] : [])]), sourceUrls,
+      sessionUrl: congressSessionUrl(vote.heldOn, vote.legislature), title: initiatives.get(vote.initiativeIds[0] ?? '')?.title ?? vote.subject,
       subject: vote.subject, date: vote.heldOn, stage: voteStageLabel[vote.stage], legislature: vote.legislature.toUpperCase(),
       outcome: vote.outcome, tallies: vote.tallies,
       groups: vote.groups.map(({ id, tallies, evidenceIds }) => ({ id, label: groupLabel(id), tallies,
@@ -131,13 +137,16 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
       const suffix = (legislature === 14 || legislature === 15) && Object.hasOwn(officialGroupCodes, code) ? officialGroupCodes[code] : undefined;
       const id = suffix ? 'congreso-' + (legislature === 14 ? 'xiv' : 'xv') + '-' + suffix : 'oficial-' + legislature + '-' + label;
       const name = suffix ? formerGroupLabels[suffix] ?? groupLabel('congreso-xv-' + suffix) : label;
-      return { id, label: name, tallies, sources: [record.url] };
+      return { id, label: name, tallies, sources: unique([record.detailUrl ?? congressSessionUrl(record.date, legislature) ?? record.url, record.url]) };
     });
-    add({ id, identity: id, aliases: [id], sourceUrls: [record.url], title: record.title, subject: [record.subject, ...record.subsection]
+    const sessionUrl = congressSessionUrl(record.date, legislature);
+    const explanation = explainCongressRecord(record);
+    add({ id, identity: id, aliases: [id], sourceUrls: unique([record.url, ...(record.detailUrl ? [record.detailUrl] : []), ...explanation.sources]),
+      sessionUrl, explanation, title: record.title, subject: [record.subject, ...record.subsection]
       .filter((entry) => entry && entry !== record.title).join(' · '), date: record.date, stage: 'Votación del Pleno',
       legislature: ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'][legislature - 14] ?? String(legislature),
       groups, tallies: record.tallies, outcome: record.byAssent === 'yes' ? 'approved' : 'unknown',
-      changes: [], initiativeIds: [], officialUrl: record.url, dossier: record.dossier ?? undefined, record: { register: record } });
+      changes: [], initiativeIds: [], officialUrl: record.detailUrl ?? sessionUrl ?? record.url, dossier: record.dossier ?? undefined, record: { register: record } });
   }
   return [...rows.values()].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'es'));
 }
