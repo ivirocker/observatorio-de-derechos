@@ -225,8 +225,8 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
 .vote-card { height: 100%; padding: 1.15rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--paper); }
 .vote-card h2 { margin: .55rem 0; font-size: clamp(1.45rem, 2.4vw, 2rem); }
-.vote-card h2 a { color: var(--ink); text-decoration-color: var(--control-line); text-underline-offset: .15em; }
-.vote-card h2 a:hover { color: var(--accent); }
+.vote-card h2 a { color: var(--ink); text-decoration: none; position: relative; padding-inline-end: 1.35rem; }
+.vote-card h2 a:hover { color: var(--vote-indigo); }
 .vote-card p { color: var(--muted); }
 .vote-context { margin-block: 1rem; }
 .vote-context > summary { font-weight: 650; }
@@ -965,7 +965,7 @@ summary:hover { text-decoration: underline; }
 .vote-law-timeline time{font-size:.79rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .vote-law-timeline li p{margin:.15rem 0;font-size:.85rem}
 .vote-documentation .vote-document-link{display:flex;align-items:center;gap:.65rem;text-decoration:none;padding:.75rem .4rem;min-height:2.75rem}
-.vote-document-link>span{flex:1;min-width:0;text-decoration:underline;text-underline-offset:.2em}
+.vote-document-link>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .vote-document-link>.detail-icon{color:var(--vote-indigo)}
 .group-mobile-direction{display:none}
 @media(max-width:600px){
@@ -1191,3 +1191,26 @@ summary:hover { text-decoration: underline; }
   .vote-detail .congress-groups tbody th:first-child { padding-inline: .35rem; }
   .vote-detail .vote-brief { padding-inline: .9rem; }
 }
+
+
+/* Editorial links: the card and document rows are already recognizable actions.
+   Keep the underline on inline links in prose, not on long card titles. */
+.vote-card h2 a::after, .vote-detail .citizen-related a::after {
+  content: '';
+  display: inline-block;
+  inline-size: .48rem;
+  block-size: .48rem;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg);
+  color: var(--vote-indigo);
+}
+.vote-card h2 a::after { position: absolute; inset-inline-end: .25rem; inset-block-start: .45em; }
+.vote-detail .citizen-related a { position: relative; display: block; padding: .5rem 1.35rem .5rem 0; color: var(--vote-indigo); text-decoration: none; }
+.vote-detail .citizen-related a::after { position: absolute; inset-inline-end: .25rem; inset-block-start: 1rem; }
+.vote-detail .vote-brief-sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .4rem; }
+.vote-detail .vote-document-link { display: flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; min-inline-size: 0; padding: .6rem .5rem; border-radius: .3rem; color: var(--vote-indigo); font-weight: 600; text-decoration: none; }
+.vote-detail .vote-brief-sources .vote-document-link { border: 1px solid var(--line); background: var(--canvas); }
+.vote-detail .vote-document-link:hover, .vote-detail .citizen-related a:hover { background: var(--vote-panel); }
+.vote-detail .vote-document-link:focus-visible, .vote-detail .citizen-related a:focus-visible { outline-offset: 2px; }
+.vote-detail .vote-document-link > span { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
