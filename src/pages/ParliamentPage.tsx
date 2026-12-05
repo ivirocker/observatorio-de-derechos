@@ -86,7 +86,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
       <label className="field"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
       <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
         options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
-      <label className="field"><span>Tema</span><select name="topic" value={topic} onChange={(event) => set('topic', event.target.value)}>
+      <label className="field"><span>Tema</span><select name="topic" aria-label="Tema" value={topic} onChange={(event) => set('topic', event.target.value)}>
         <option value="">Todos los temas</option>
         {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
