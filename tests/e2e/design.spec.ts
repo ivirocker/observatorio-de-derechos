@@ -234,3 +234,32 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
   await expect(count).toHaveText(baseline!);
   await expect(page.getByRole('combobox',{name:'Año de votación'})).toHaveValue('2024');
 });
+
+
+test('cobertura documental queda debajo de los accesos por temas y antes de los filtros', async ({ page }) => {
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('./');
+    const topics = page.locator('.topic-shortcuts');
+    const coverage = page.locator('.documentary-coverage');
+    const filters = page.locator('.vote-search-fields');
+    await expect(topics).toBeVisible();
+    await expect(coverage).toBeVisible();
+    await expect(coverage).toHaveJSProperty('open', false);
+    await expect(coverage).toHaveCount(1);
+    const order = await coverage.evaluate(element => {
+      const topics = document.querySelector('.topic-shortcuts')!;
+      const filters = document.querySelector('.vote-search-fields')!;
+      return topics.nextElementSibling === element && element.nextElementSibling === filters;
+    });
+    expect(order).toBe(true);
+    expect((await coverage.boundingBox())!.y).toBeGreaterThanOrEqual((await topics.boundingBox())!.y + (await topics.boundingBox())!.height - 1);
+    await coverage.locator('summary').click();
+    await expect(coverage).toHaveJSProperty('open', true);
+    await expect(coverage.getByText('Votaciones visibles', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await coverage.locator('summary').click();
+    await expect(coverage).toHaveJSProperty('open', false);
+    await expect(filters.getByRole('combobox', { name: 'Tema', exact: true })).toBeVisible();
+  }
+});
