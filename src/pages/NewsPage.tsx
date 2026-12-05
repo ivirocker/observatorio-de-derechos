@@ -110,8 +110,8 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
         </div>
         <p className="news-view-explanation">{view === 'actual' ? 'Votaciones recientes y fechas clave de las normas.' : 'Fichas antiguas incorporadas y correcciones del Observatorio. No son nuevos cambios legales.'}</p>
         <div className="news-selects">
-          <label className="field"><span>Tema</span><select value={topic} onChange={event=>change({topic:event.currentTarget.value,event:'',on:''})}><option value="">Todos los temas</option>{voteTopicEntries.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
-          <label className="field news-types"><span>Tipo de novedad</span><select value={kind} onChange={event=>change({type:event.currentTarget.value,event:'',on:''})}><option value="">Todos los tipos ({displayCount(all.length)})</option>{kinds.map(id=><option key={id} value={id}>{newsTypes[id]} ({displayCount(summary.counts[id])})</option>)}</select></label>
+          <label className="field"><span>Tema</span><select aria-label="Tema" value={topic} onChange={event=>change({topic:event.currentTarget.value,event:'',on:''})}><option value="">Todos los temas</option>{voteTopicEntries.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+          <label className="field news-types"><span>Tipo de novedad</span><select aria-label="Tipo de novedad" value={kind} onChange={event=>change({type:event.currentTarget.value,event:'',on:''})}><option value="">Todos los tipos ({displayCount(all.length)})</option>{kinds.map(id=><option key={id} value={id}>{newsTypes[id]} ({displayCount(summary.counts[id])})</option>)}</select></label>
         </div>
         <div className="news-followed-controls">
           <label><input type="checkbox" checked={followed} onChange={event=>change({followed:event.currentTarget.checked?'1':'',event:'',on:''})}/> Solo mis temas ({personal.library.topics.length})</label>

@@ -225,5 +225,5 @@ test('mantiene consulta y posición de la ficha al regresar',async({page})=>{
   await expect(page).toHaveURL(/page=2/);
   const returned=page.locator('.news-feed > li').filter({has:page.locator('h2 a')}).last();
   await expect(returned).toHaveAttribute('data-news-id',id!);
-  await expect.poll(()=>returned.evaluate(el=>Math.abs(el.getBoundingClientRect().top-top))).toBeLessThan(30);
+  await expect.poll(()=>returned.evaluate((el,expectedTop)=>Math.abs(el.getBoundingClientRect().top-expectedTop),top)).toBeLessThan(30);
 });
