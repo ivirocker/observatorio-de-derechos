@@ -38,7 +38,7 @@ export function explainCongressRecord(row: CongressRegisterVote): VoteExplanatio
     'Apoyar el texto sometido a votación.', 'Rechazar ese texto.');
   else if (/enmienda/.test(sub.toLowerCase()) && !/dictamen/.test(sub.toLowerCase())) stage = meanings('Votación de cambios concretos, no de toda la ley.',
     'Aceptar las enmiendas sometidas a votación.', 'Rechazar esas enmiendas.');
-  else if (/proposici[oó]n no de ley|moci[oó]n consecuencia/.test(all)) stage = meanings('Iniciativa de impulso político; no modifica por sí sola una ley.',
+  else if (/proposici(?:[oó]n|ones) no de ley|moci(?:[oó]n|ones)(?:\s|$)/.test(all)) stage = meanings('Iniciativa de impulso político; no modifica por sí sola una ley.',
     'Apoyar la petición concreta sometida a votación.', 'Rechazar esa petición concreta.');
   else if (/avocaci[oó]n/.test(all)) stage = meanings('Competencia para deliberar y votar el proyecto.',
     'Que el Pleno asuma la deliberación y votación final.', 'No asumir esa competencia mediante esta solicitud.');
