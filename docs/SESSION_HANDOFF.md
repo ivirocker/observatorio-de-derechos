@@ -253,3 +253,5 @@ Corregido el doble escape de la expresión regular de la prueba del contador de 
 La portada superó 65/66 E2E; se corrige la altura excesiva en móvil estrecho detectada en 47541577943. No se modifica la prueba ni se ocultan datos. Confirmar nueva CI y HTTPS antes de declarar publicado.
 
 En 47541851000 la altura de portada en claro a 320 px pasó; contraste oscuro falló por el analizador de hex abreviado de la prueba (la cifra coincide con tratar #fff como rojo). Se normaliza y se añade regresión; conservar todos los umbrales, esperar validación completa de Actions y confirmar HTTPS antes de declarar publicado.
+
+Portada validada: 185/185 unitarias y 67/67 navegador en 47542127290 (intento 2); publicación bloqueada por artefacto duplicado. Se separan nombres de paquete Pages por intento de preparación y se enlaza el output al despliegue. Comprobar nuevo flujo y SHA HTTPS; no confundir validación con publicación.
