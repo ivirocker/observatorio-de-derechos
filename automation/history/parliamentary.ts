@@ -89,6 +89,10 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   const activeLegislature = roman.filter((label) => Object.values(state.jobs)
     .some((job) => job.kind === 'congress-catalog' && job.legislature === label)).at(-1);
   const refreshDaily = (job: Job) => job.kind === 'congress-catalog' && (!job.legislature || job.legislature === activeLegislature);
+  // Revisitamos sesiones antiguas si falta el enlace humano al acta, sin superar el presupuesto del lote.
+  const missingDetailDays = new Set(Object.values(state.jobs)
+    .filter((job) => job.kind === 'congress-vote' && job.vote && !job.detailUrl && !job.vote.detailUrl)
+    .map((job) => job.day));
   const historicalYears = [...new Set(Object.values(state.jobs).flatMap(({ day }) => day ? [day.slice(0, 4)] : []))].sort();
   const dayIndex = Math.floor(Date.parse(today) / 86_400_000);
   for (let index = 0; index < limit; index += 1) {
@@ -96,6 +100,8 @@ export async function acquireParliament(client: SourceClient, state: State, toda
       if (job.attemptedOn === today) return false;
       if (!job.hash || job.error || !job.attemptedOn) return true;
       if (job.kind === 'congress-vote' && !job.vote) return true;
+      if (job.kind === 'congress-session' && missingDetailDays.has(job.day) &&
+          Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000) return true;
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
     }).sort((a, b) => {
@@ -178,7 +184,9 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         const initiatives = new Map<string, string>();
         if (next.kind === 'congress-session') {
           for (const card of html.split(/<div\s+id="accordionEst\d+"/i).slice(1)) {
-            const dossier = /_iniciativas_id=(\d{3}(?:\/|%2f)\d{6})["&]/i.exec(card)?.[1]?.replace(/%2f/i, '/');
+            const candidates = [...new Set([...card.matchAll(/_iniciativas_id=(\d{3}(?:\/|%2f)\d{6})["&]/gi)]
+              .map((match) => match[1]?.replace(/%2f/i, '/')))];
+            const dossier = candidates.length === 1 ? candidates[0] : undefined;
             const cardLinks = congressVoteLinks(card);
             const href = [...card.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1] ?? '').find((value) => /_iniciativas_id=/i.test(value));
             if (dossier) for (const link of cardLinks) {

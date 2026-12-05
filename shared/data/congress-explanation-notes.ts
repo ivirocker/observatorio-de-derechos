@@ -37,20 +37,32 @@ export const reviewedCongressNotes: Record<string, { summary: string; detailPend
     "detailPending": true
   },
   "congreso-14-20210318-s85-v5": {
-    "summary": "Se votó por separado el punto 1 de una moción sobre la estrategia de desarrollo sostenible y su relación con la futura ley de vivienda. El registro identifica el punto pero no reproduce su contenido.",
-    "detailPending": true
+    "summary": "Punto 1: ampliar la oferta de alquiler mediante incentivos fiscales y seguros, favorecer las mejoras de las viviendas arrendadas y permitir fraccionar el IVA de la primera vivienda. El punto fue rechazado.",
+    "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
   },
   "congreso-14-20210318-s85-v6": {
-    "summary": "Se votó por separado el punto 2 de una moción sobre la estrategia de desarrollo sostenible y su relación con la futura ley de vivienda. El registro identifica el punto pero no reproduce su contenido.",
-    "detailPending": true
+    "summary": "Punto 2: modificar las normas urbanísticas para acelerar licencias, facilitar cambios de uso y mejorar la seguridad jurídica del planeamiento. El punto fue rechazado.",
+    "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
   },
   "congreso-14-20210318-s85-v7": {
-    "summary": "Se votó por separado el punto 3 de una moción sobre la estrategia de desarrollo sostenible y su relación con la futura ley de vivienda. El registro identifica el punto pero no reproduce su contenido.",
-    "detailPending": true
+    "summary": "Punto 3: simplificar los permisos de construcción, movilizar suelo público para vivienda social y promover acuerdos público-privados para aumentar el alquiler asequible. El punto fue rechazado.",
+    "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
   },
   "congreso-14-20210318-s85-v8": {
-    "summary": "Se votó por separado el punto 4 de una moción sobre la estrategia de desarrollo sostenible y su relación con la futura ley de vivienda. El registro identifica el punto pero no reproduce su contenido.",
-    "detailPending": true
+    "summary": "Punto 4: desarrollar reglamentariamente las compensaciones a propietarios y arrendadores previstas en el Real Decreto-ley 37/2020, utilizando recursos del Plan Estatal de Vivienda. El punto fue rechazado.",
+    "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-D-246.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-89-C1.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
   },
   "congreso-14-20210318-s85-v9": {
     "summary": "Se debatió una petición al Gobierno relativa al trato institucional a las víctimas del terrorismo de ETA.",
