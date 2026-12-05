@@ -266,3 +266,6 @@ CI 47545148524: 70/71 E2E; las nuevas utilidades pasan, pero la prueba históric
 ## Auditoría responsive integral (2026-12-05)
 
 Revisión estática sobre `6d37ea8e`, cuyo despliegue [47551154453](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47551154453) superó la validación y HTTPS. Se prepara ajuste de zonas seguras, reserva inferior según altura real y barras compactas en paisaje, sin modificar datos ni rutas. La nueva matriz Playwright recorre portada, ficha y desplegables, comparación con grupos seleccionados, novedades, preferencias, avisos y páginas informativas, con ambos temas y seis tamaños. Pendiente ejecución de CI de esta rama, revisión visual y verificación física de Safari/iOS, Android/PWA y otros motores; no se da por aprobada la matriz antes de obtener los resultados.
+
+
+La revisión responsive `88795b0` quedó publicada y verificada por HTTPS en [47552948544](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47552948544), con 262 pruebas superadas. Nueva fase 2026-12-05: `fix/vote-card-touch-and-spacing`, restauración de relleno en `.vote-brief`, ajustes de reflujo y apertura de tarjeta por toque sin arrastre. Revisar CI de `tests/e2e/vote-card-touch.spec.ts`, conservar enlace nativo, favoritos y selección de texto; no integrar si falla. Pendiente validación física y aprobación de publicación.
