@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-05 — Márgenes y gestos de fichas
+
+- Restaurado el relleno de la síntesis ciudadana y reforzado el reflujo de textos y recuentos en móvil.
+- Superficie de tarjeta pulsable, con enlace semántico, favorito independiente y protección frente a arrastre y selección de texto.
+- Pruebas de márgenes y gestos añadidas; publicación pendiente de CI y autorización.
+
+
 ## 2026-12-05 · Fichas de votación más directas
 
 - Un único resumen inicial con resultado, efecto y colectivo, seguido del recuento y sus fuentes legibles. Desglose por grupos y detalle jurídico en desplegables accesibles. Sin modificar el catálogo ni los recuentos.
