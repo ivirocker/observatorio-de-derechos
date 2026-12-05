@@ -712,7 +712,7 @@ summary:hover { text-decoration: underline; }
 }
 @media print {
   .vote-detail .vote-hero { background: white; color: black; }
-  .vote-detail :is(.vote-result, .vote-meaning > div, .vote-review) { break-inside: avoid; }
+  .vote-detail :is(.congress-tally-panel, .congress-groups tr, .vote-meaning > div, .vote-review) { break-inside: avoid; }
 }
 
 /* El aumento de texto puede hacer estrechas las columnas incluso en una tableta. */
@@ -953,7 +953,7 @@ summary:hover { text-decoration: underline; }
 .vote-brief .citizen-summary-facts dd{margin-inline:0}
 .vote-brief-sources{display:flex;flex-wrap:wrap;column-gap:1rem}
 .vote-brief-sources a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap:anywhere}
-.vote-detail :is(.vote-more,.vote-group-disclosure)>summary{min-height:2.75rem;padding-block:.65rem;color:var(--vote-indigo);font-weight:700;cursor:pointer}
+.vote-detail .vote-more>summary{min-height:2.75rem;padding-block:.65rem;color:var(--vote-indigo);font-weight:700;cursor:pointer}
 .vote-more-body{margin-block-start:.65rem;min-width:0}
 .vote-audit-reading a,.vote-law-timeline a{overflow-wrap:anywhere}
 .vote-detail .vote-distribution-bar:not(.group-distribution-bar){height:1rem}
@@ -1183,7 +1183,7 @@ summary:hover { text-decoration: underline; }
 .vote-card > *, .vote-detail :is(.vote-brief, .vote-more-body, .vote-result, .vote-legal-item, .vote-law-timeline, .congress-tally > div, .vote-legal-dates > div) { min-inline-size: 0; max-inline-size: 100%; }
 .vote-detail :is(.vote-brief-sources a, .vote-legal-label, .vote-decision, .vote-formal-outcome, .right-disclosure > summary) { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 .vote-detail .vote-topic-mark > :not(svg), .vote-card .card-meta > *, .vote-card .card-facts > * { min-inline-size: 0; }
-.vote-detail :is(.vote-more,.vote-group-disclosure) > summary { padding-inline: .5rem; }
+.vote-detail .vote-more > summary { padding-inline: .5rem; }
 .vote-detail .congress-tally > div { padding-inline: clamp(.45rem, 1.8vw, .9rem); }
 @media (max-width: 600px) {
   .vote-card { padding-inline: .95rem; }
@@ -1344,3 +1344,7 @@ summary:hover { text-decoration: underline; }
 .news-status-grid dd { margin-block:.3rem; }
 .news-status-body { min-inline-size:0; overflow-wrap:anywhere; }
 .news-status-body h3 { font-size:1rem; }
+
+/* El desglose es parte visible del resultado, sin un segundo panel plegable. */
+.vote-detail .vote-result > .congress-groups { margin-block: 1.15rem .8rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); min-inline-size: 0; }
+.vote-detail .vote-result > .congress-groups h2 { font-size: clamp(1.05rem, 2.5vw, 1.3rem); }

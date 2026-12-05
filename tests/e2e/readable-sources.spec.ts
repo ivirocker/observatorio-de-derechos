@@ -35,7 +35,17 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await expect(page.getByRole('navigation', { name: 'Contenido de la ficha' })).toHaveCount(0);
     const more = page.locator('.vote-more');
     await expect(more).not.toHaveAttribute('open', '');
-    await expect(page.locator('.vote-group-disclosure')).not.toHaveAttribute('open', '');
+    await expect(page.locator('.vote-group-disclosure')).toHaveCount(0);
+    const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });
+    await expect(group).toBeVisible();
+    const groupLayout = await group.evaluate(node => {
+      const result = node.closest('.vote-result');
+      const tally = result?.querySelector('.congress-tally-panel, .vote-assent');
+      return Boolean(result && tally && (tally.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) && !node.closest('details'));
+    });
+    expect(groupLayout, link).toBe(true);
+    if (await group.getByRole('table').count()) await expect(group.getByRole('table')).toBeVisible();
+    else await expect(group).toContainText('Aún no hay un recuento por grupo documentado');
     await more.locator(':scope > summary').click();
     const legal = page.getByRole('region', { name: 'Situación jurídica de la medida' });
     await expect(legal).toBeVisible();
@@ -71,15 +81,16 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   console.log('Fichas con lectura individual: '+individual+' / '+links.size);
 });
 
-test('los detalles y el desglose se abren con teclado sin cambiar de ruta', async ({ page }) => {
+test('el desglose es visible y los detalles se abren con teclado sin cambiar de ruta', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./#/parlamento/votaciones/congreso-xv-130-10');
   const before = page.url();
   const tally = page.locator('.vote-result');
   await expect(tally).toContainText('El recuento corresponde a la enmienda de devolución');
   await expect(tally.getByRole('link', { name: 'Consultar el acta oficial' })).toBeVisible();
+  await expect(tally.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
+  await expect(page.getByText('Ver votos por grupo', { exact: true })).toHaveCount(0);
   for (const [label, heading] of [
-    ['Ver votos por grupo', 'Votos por grupo parlamentario'],
     ['Ver detalles', 'Cronología y contexto'],
   ]) {
     const control = page.getByText(label!, { exact: true });

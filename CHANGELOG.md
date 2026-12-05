@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-05 · Desglose de votos visible en la ficha (revisión)
+
+- Se elimina el desplegable «Ver votos por grupo». El componente `CongressGroups` aparece directamente debajo del resultado general, antes de los accesos documentales. Mantiene el diseño de tabla en escritorio y tarjetas en móvil, cifras, barras, fuentes y el mensaje explícito cuando no hay desglose. «Ver detalles» conserva su comportamiento. Se ajusta la impresión para permitir que la tabla larga pagine por filas.
+- Se actualizan las pruebas de todas las fichas, orden de lectura, teclado, recarga sin conexión y adaptación a dispositivos. No se modifican votos ni datos. Pendiente CI y autorización de publicación.
+
 ## 2026-12-05 · Novedades, fase 4 (revisión)
 
 - Distribución diaria de los 40 trabajos del Congreso: 16 para el año vigente, 15 para años anteriores (desde 2025 hasta 2020 en 2026, rotación por año), 9 para catálogos y documentación. Las cuotas son preferencias de selección: se presta capacidad no utilizada a otros bloques. El año vigente cambia automáticamente en enero; el año anterior pasa al histórico. Se conserva el registro y sus puntos de control, el límite de llamadas, el ámbito desde 2020, la exclusión del Senado de la adquisición parlamentaria pública y el horario existente. No se aumenta la cuota de IA ni se automatiza la validación jurídica humana. El flujo semanal sigue preparando borradores, no leyes verificadas.

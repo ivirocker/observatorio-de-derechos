@@ -310,3 +310,8 @@ La revisión 5730835 superó CI 47570056837 y memoria 47570056823. Se reconcilia
 - Pendientes CI y publicación autorizada. Fase 3 publicada y verificada por HTTPS en la ejecución 47571967634. La primera ejecución real del nuevo reparto requiere comprobar el informe tras activar la revisión en main; los ensayos de PR no consultan fuentes reales ni escriben en el registro público.
 
 La CI 47573590652 superó 198 de 199 pruebas. El ensayo simulado del reparto diario agotó los cinco segundos al esperar los intervalos reales de recuperación HTTP 503; se utiliza ahora un reloj virtual que conserva la semántica de espera sin retrasar la prueba. No se modifican las pausas de producción ni las aserciones. Pendiente nueva CI.
+
+## 2026-12-05 · Desglose de votos visible en la ficha (revisión)
+
+- Se elimina el desplegable «Ver votos por grupo». El componente `CongressGroups` aparece directamente debajo del resultado general, antes de los accesos documentales. Mantiene el diseño de tabla en escritorio y tarjetas en móvil, cifras, barras, fuentes y el mensaje explícito cuando no hay desglose. «Ver detalles» conserva su comportamiento. Se ajusta la impresión para permitir que la tabla larga pagine por filas.
+- Se actualizan las pruebas de todas las fichas, orden de lectura, teclado, recarga sin conexión y adaptación a dispositivos. No se modifican votos ni datos. Pendiente CI y autorización de publicación.
