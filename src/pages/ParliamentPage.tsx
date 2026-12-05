@@ -141,34 +141,40 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       {topic && topic!=='pendiente' && <button type="button" className="button follow-topic" aria-pressed={personal.library.topics.includes(topic)} onClick={()=>personal.toggleTopic(topic)}>{personal.library.topics.includes(topic)?'Dejar de seguir este tema':'Seguir este tema'}</button>}
       <p className="vote-topic-help">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       </div>
-      <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome || legal)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
+      <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome || legal || explained)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
         <summary>Más filtros</summary>
         <div className="filter-grid">
-      <label className="field"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
-      <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
-        options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
-      <FilterSelect name="legislature" label="Legislatura" empty="Todas" value={legislature}
-        options={options(available.map((vote) => vote.legislature).filter(Boolean))} onChange={(value) => set('legislature', value)} />
-      <label className="field"><span>Grupo parlamentario</span><select name="group" value={groupKey} onChange={(event) => set('group', event.target.value)}>
-        <option value="">Todos</option>
-        {groupKey && !groups.has(groupKey) && <option value={groupKey}>Grupo sin coincidencias</option>}
-        {[...groups].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select></label>
-      <label className="field"><span>Resultado</span><select name="outcome" aria-label="Resultado" value={outcome} onChange={(event) => set('outcome', event.target.value)}>
-        <option value="">Todos</option>
-        {Object.entries(voteDecisionLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select></label>
-      <p className="vote-topic-help">Resultado del acto y su consecuencia: una devolución aprobada cuenta como proyecto rechazado; una devolución rechazada no equivale a ley aprobada.</p>
-      <label className="field"><span>Situación jurídica</span><select name="legal" aria-label="Situación jurídica" value={legal} onChange={(event) => set('legal', event.target.value)}>
-        <option value="">Todas</option>
-        {Object.entries(legalStatusLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select></label>
+          <label className="field vote-filter-query"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
+          <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
+            options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
+          <FilterSelect name="legislature" label="Legislatura" empty="Todas" value={legislature}
+            options={options(available.map((vote) => vote.legislature).filter(Boolean))} onChange={(value) => set('legislature', value)} />
+          <label className="field"><span>Grupo parlamentario</span><select name="group" value={groupKey} onChange={(event) => set('group', event.target.value)}>
+            <option value="">Todos</option>
+            {groupKey && !groups.has(groupKey) && <option value={groupKey}>Grupo sin coincidencias</option>}
+            {[...groups].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          </select></label>
+          <div className="vote-filter-with-help">
+            <label className="field"><span>Resultado</span><select name="outcome" value={outcome} aria-describedby="vote-outcome-help" onChange={(event) => set('outcome', event.target.value)}>
+              <option value="">Todos</option>
+              {Object.entries(voteDecisionLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select></label>
+            <p id="vote-outcome-help" className="vote-topic-help">Una devolución aprobada rechaza el proyecto. Una devolución rechazada permite que siga su tramitación.</p>
+          </div>
+          <div className="vote-filter-with-help">
+            <label className="field"><span>Situación jurídica</span><select name="legal" value={legal} aria-describedby="vote-legal-help" onChange={(event) => set('legal', event.target.value)}>
+              <option value="">Todas</option>
+              {Object.entries(legalStatusLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select></label>
+            <p id="vote-legal-help" className="vote-topic-help">Según la última revisión. Si hay varias normas vinculadas, basta con que una coincida.</p>
+          </div>
         </div>
-        <p className="vote-topic-help">Situación jurídica según la última revisión documental. Si hay varias normas vinculadas, basta con que una coincida.</p>
+        <div className="vote-filter-option">
+          <label className="vote-explained"><input type="checkbox" checked={explained} aria-describedby="vote-explained-help"
+            onChange={(event) => set('explained', event.target.checked ? 'yes' : '')} /><span>Solo fichas con explicación</span></label>
+          <p id="vote-explained-help" className="vote-topic-help">Incluye explicaciones documentadas o parcialmente documentadas. Excluye los resúmenes pendientes de completar.</p>
+        </div>
       </details>
-      <label className="vote-explained"><input type="checkbox" checked={explained}
-        onChange={(event) => set('explained', event.target.checked ? 'yes' : '')} /> Solo fichas con explicación</label>
-      <p className="vote-topic-help">Incluye explicaciones documentadas o parcialmente documentadas. Excluye los resúmenes pendientes de completar.</p>
     </div>
     {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
     {filtered && !related && <div className="personal-save-search"><button type="button" className="button" disabled={saved||personal.library.searches.length>=40} onClick={()=>personal.saveSearch(searchPath,searchTitle)}>{saved?'Búsqueda guardada':'Guardar búsqueda'}</button>{saved&&<a className="text-link" href={paths.following}>Ver búsquedas guardadas</a>}{!saved&&personal.library.searches.length>=40&&<p className="vote-source-note">Límite de 40 búsquedas. Elimina una desde Mi Observatorio.</p>}</div>}
