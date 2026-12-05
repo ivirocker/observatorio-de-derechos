@@ -66,3 +66,7 @@ El indicador «recientes» cuenta actos celebrados durante hoy y los seis días 
 ## Gráficos de votaciones (fase 3)
 
 Representar a favor, en contra y abstenciones en una barra horizontal proporcional, con recuentos exactos y, en detalle, porcentajes sobre la suma de esas tres direcciones (no sobre escaños). Nunca calcular proporciones si algún recuento falta; distinguir cero de «Sin dato». En cada grupo la barra usa el total propio del grupo, no su peso en el pleno. Mantener la tabla semántica y las fuentes legibles. Paleta azul/violeta/ámbar para sentidos, neutral para resultado formal; ningún color califica derechos ganados/perdidos. SVG decorativo acompañado siempre por cifras accesibles, sin dependencias ni estilos inline.
+
+## Cómo vota cada partido (fase 4)
+
+Sección independiente de comparación de grupos, no un ranking de partidos. Usa los mismos actos deduplicados del Congreso y claves de grupos del filtro. Permite 2–4 grupos, tema y año o periodo completo. No presupone la existencia de un grupo ni imputa abstenciones a datos ausentes. Los recuentos exactos de cada acto están disponibles aunque no exista una muestra común completa. Los resúmenes cuentan actos, no diputados, exclusivamente sobre la intersección con tres sentidos completos en todos los grupos elegidos; separar voto dividido y cero documentado. No interpretar los sentidos como apoyo a derechos ni extrapolar cobertura parcial. Conservar enlaces y filtros al volver de la ficha. Sin fuentes nuevas ni cambios en adquisición.

@@ -12,6 +12,7 @@ import { useRouteHash } from './navigation/use-route';
 import { ParliamentPage } from './pages/ParliamentPage';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
+const GroupComparisonPage = lazy(() => import('./pages/GroupComparisonPage'));
 const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.VoteDetailPage })));
 const brand = 'Observatorio de Derechos';
 const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
@@ -54,7 +55,7 @@ export function App() {
   const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed');
   const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
   const parliamentCopy = parliament.state === 'ready' && parliament.copy;
-  const title = showList ? 'Votaciones del Congreso' : vote?.title ?? 'Ficha no encontrada';
+  const title = showList ? 'Votaciones del Congreso' : route.page === 'compare' ? 'Cómo vota cada partido' : vote?.title ?? 'Ficha no encontrada';
   const unavailable = catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
     online ? 'Las fuentes de datos no están disponibles o no superan la validación.' :
     'No hay una copia válida guardada. Conéctate para descargar el catálogo.';
@@ -119,7 +120,7 @@ export function App() {
   }, [title]);
 
   function renderPage() {
-    if (!showList && route.page !== 'vote') return <section className="shell content-section page">
+    if (!showList && route.page !== 'vote' && route.page !== 'compare') return <section className="shell content-section page">
       <h1>Página no encontrada</h1>
       <a href={paths.parliament}>Volver a las votaciones</a>
     </section>;
@@ -129,11 +130,12 @@ export function App() {
       <p role="alert">{unavailable}</p>
       <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
     </section>;
+    if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
     if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} />;
     if (vote) {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');
-      const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative'].includes(target.page);
+      const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative', 'compare'].includes(target.page);
       return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} />;
     }
     return <section className="shell content-section page">

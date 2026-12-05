@@ -189,3 +189,8 @@ Fase 2 publicada y verificada en [ejecución 47514015934](https://github.com/ivi
 ## Fase 3: gráficos de votaciones (2026-12-05)
 
 Autorizada por el usuario tras la fase 2. Se reemplazan los tres medidores independientes por una barra horizontal proporcional compacta en catálogo y ficha. La ficha añade porcentajes y denominador explícito; la tabla de grupos conserva cifras exactas y muestra una barra por grupo con recuento completo. Se omiten las barras/porcentajes en recuentos incompletos o suma cero. La paleta azul/violeta/ámbar distingue sentidos sin asignar valor político; resultado formal en color neutral. Pruebas unitarias de porcentajes, cero y ausencia de datos y prueba E2E sobre jornada. Pendiente verificar CI/publicación y revisión del usuario antes de fase 4.
+
+
+## Fase 4: Cómo vota cada partido (2026-12-05)
+
+Fase 3 publicada y verificada en [ejecución 47514688327](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47514688327). El usuario autoriza la fase 4 y el título «Cómo vota cada partido». Se habilita una sección independiente en #/comparador con entrada desde la portada, tema, año y elección de 2–4 grupos. Reutiliza fichas reconciliadas y etiquetas oficiales. La tabla compara actos idénticos, muestra las tres cifras exactas, identifica división y datos ausentes y enlaza cada ficha conservando filtros. Los gráficos estadísticos usan únicamente la muestra común con datos completos y cuentan actos por sentido único, división o cero; no se puntúan grupos ni se presupone su existencia. Se añaden pruebas unitarias y de navegación, retorno y diseño móvil. Pendiente CI, publicación y revisión antes de fase 5.

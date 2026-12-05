@@ -1,0 +1,30 @@
+import { expect, test } from './fixtures';
+
+test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comparación', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('./#/parlamento?topic=laboral&year=2025');
+  await page.getByRole('link', { name: 'Cómo vota cada partido' }).click();
+  await expect(page.getByRole('heading', { name: 'Cómo vota cada partido', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Tema', { exact: true })).toHaveValue('laboral');
+  await expect(page.getByLabel('Periodo')).toHaveValue('2025');
+  await expect(page.getByText('Selecciona al menos dos grupos para comparar sus votos.')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Popular (PP)', exact: true }).check();
+  await page.getByRole('checkbox', { name: 'Socialista (PSOE)', exact: true }).check();
+  const table = page.getByRole('table', { name: 'Votaciones por grupos seleccionados' });
+  const row = table.getByRole('row').filter({ hasText: 'Reducción de la jornada laboral a 37,5 horas' });
+  await expect(row.getByRole('cell').nth(0)).toContainText('Solo a favor');
+  await expect(row.getByRole('cell').nth(0)).toContainText('137');
+  await expect(row.getByRole('cell').nth(1)).toContainText('Solo en contra');
+  await expect(row.getByRole('cell').nth(1)).toContainText('119');
+  await expect(page.getByRole('heading', { name: 'Resumen sobre las mismas votaciones' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.reload();
+  await expect(page.getByRole('checkbox', { name: 'Popular (PP)', exact: true })).toBeChecked();
+  await row.getByRole('link').click();
+  await expect(page.getByRole('heading', { name: 'Reducción de la jornada laboral a 37,5 horas', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Volver a la comparación' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Socialista (PSOE)', exact: true })).toBeChecked();
+  await expect(page.getByLabel('Periodo')).toHaveValue('2025');
+  await page.getByRole('button', { name: 'Limpiar selección' }).click();
+  await expect(table).toHaveCount(0);
+});

@@ -52,3 +52,7 @@ Retícula compacta de tres columnas en móvil, cinco en tableta y nueve en escri
 ## Distribuciones de voto (fase 3)
 
 Barra SVG proporcional compacta, con orden estable a favor / en contra / abstenciones. Azul, violeta y ámbar con contrastes en ambos temas; etiquetas y cifras constituyen la alternativa textual. Los resultados formales mantienen texto explícito en tono neutro. En la tabla por grupo, la barra ocupa la celda del nombre y utiliza el total del grupo; se mantienen columnas de cifras exactas, cero y dato ausente. No dibujar distribuciones incompletas ni confundirlas con participación sobre escaños.
+
+## Comparación parlamentaria
+
+La entrada de portada usa una acción índigo discreta; vista separada con selección por tema, periodo y grupos. Resumen común con barras horizontales y cinco categorías explícitas, sin ranking. Tabla de recuentos exactos en orden de fecha, con región de desplazamiento horizontal confinada al componente en móvil, encabezados semánticos y enlaces a fichas. Sin nuevas dependencias y con variables de ambos temas.

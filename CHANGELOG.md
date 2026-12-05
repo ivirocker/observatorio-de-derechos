@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Cómo vota cada partido
+
+- Comparación de grupos parlamentarios por tema y periodo, cifras exactas por acto y resumen limitado a muestra común completa. Se conservan fuentes en las fichas y no se atribuyen votos ausentes ni puntuaciones políticas.
+
 ## 2026-12-04 · Fichas y registro diario
 
 - La ficha abre con la explicación de la medida y muestra los totales y el voto por grupo en tres columnas de color. La portada simplifica los filtros y cada ficha conserva la búsqueda de origen. [Manual de usuario](docs/USER_GUIDE.md)
