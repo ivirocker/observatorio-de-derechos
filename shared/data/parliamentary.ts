@@ -30,6 +30,7 @@ const coverageSchema = objectOf({
   schemaVersion: oneOf(1), scopeStart: oneOf(SCOPE_START), lastAttempt: date,
   status: oneOf('partial'), congressInitiativesLocated: count, lastSuccess: nullable(date), sessionsLocated: count, sessionsProcessed: count,
   dossiersLocated: count, dossiersProcessed: count, pending: count,
+  dailySearch: optional(objectOf({day:date,currentYear:text,lanes:arrayOf(objectOf({lane:oneOf('current','historical','shared'),attempted:count,success:count,errors:count,pending:count}))})),
   breakdown: arrayOf(objectOf({
     chamber: oneOf('congress', 'senate'), year: nullable(text), located: count, processed: count, errors: count,
   })),
@@ -61,6 +62,8 @@ export function parseBoeReviewCoverage(value: unknown): BoeReviewCoverage {
 
 export function parseParliamentaryCoverage(value: unknown) {
   const result = coverageSchema(value, 'cobertura parlamentaria');
+  const daily=result.dailySearch;
+  if(daily&&(daily.day!==result.lastAttempt||daily.currentYear!==daily.day.slice(0,4)||daily.lanes.length!==3||new Set(daily.lanes.map(row=>row.lane)).size!==3||daily.lanes.some(row=>row.success+row.errors>row.attempted)))invalid('cobertura parlamentaria','distribución diaria incoherente.');
   if ((result.lastSuccess && result.lastSuccess > result.lastAttempt) ||
       result.sessionsProcessed > result.sessionsLocated || result.dossiersProcessed > result.dossiersLocated ||
       result.breakdown.some(({ located, processed }) => processed > located)) {

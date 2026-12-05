@@ -15,7 +15,7 @@ export function newsSearchIndex(items:readonly NewsItem[],votes:ReadonlyMap<stri
     let summary=vote&&summaries.get(vote.id);
     if(vote&&!summary){summary=citizenVoteSummary(vote,initiatives);summaries.set(vote.id,summary);}
     const content=newsCitizenSummary(item,summary);
-    const topics=vote?.topics??[];
+    const topics=[...new Set([...(vote?.topics??[]),...(item.relatedVoteIds??[]).flatMap(id=>votes.get(id)?.topics??[])])];
     return {item,topics,text:normalized([item.title,item.description,item.milestone,item.measure?.title,content.what,content.affected?.text,content.consequence?.text,...topics.map(id=>voteTopics[id])].filter(Boolean).join(' '))};
   });
 }

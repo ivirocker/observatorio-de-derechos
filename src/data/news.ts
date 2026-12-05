@@ -16,7 +16,7 @@ export type NewsKind = keyof typeof newsTypes;
 export const historicalDelayDays = 7;
 export type NewsMilestone = 'Publicación en el BOE' | 'Entrada en vigor' | 'Derogación' | 'Fin de vigencia';
 export type NewsMeasure = { title: string; affected?: string; detail: string; reviewedOn: string; sources: string[] };
-export type NewsItem = { id: string; kind: NewsKind; date: string; title: string; description: string; voteId?: string; sources: string[]; milestone?: NewsMilestone; measure?: NewsMeasure };
+export type NewsItem = { id: string; kind: NewsKind; date: string; title: string; description: string; voteId?: string; relatedVoteIds?: string[]; recordedOn?: string; retrievedOn?: string; reviewedOn?: string; sources: string[]; milestone?: NewsMilestone; measure?: NewsMeasure };
 
 export { newsStart } from './news-links';
 
@@ -31,7 +31,7 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
     if (!recent(item.date)) return;
     const existing = items.get(item.id);
     if (!existing) items.set(item.id,item);
-    else items.set(item.id,{...existing,measure:existing.measure??item.measure,sources:[...new Set([...existing.sources,...item.sources])]});
+    else items.set(item.id,{...existing,measure:existing.measure??item.measure,relatedVoteIds:[...new Set([existing.voteId,item.voteId,...existing.relatedVoteIds??[],...item.relatedVoteIds??[]].filter((id):id is string=>Boolean(id)))],sources:[...new Set([...existing.sources,...item.sources])]});
   };
   const registry = new Map(register.flatMap(row => {
     const identity = congressSourceKey(row.url)?.id;
@@ -44,7 +44,7 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
   const instrumentId = (urls: readonly string[]) => {
     const ids = [...new Set(urls.flatMap(url=>{
       const address=new URL(url);
-      const id=address.searchParams.get('id');
+      const id=/(^|\.)boe\.es$/i.test(address.hostname)?address.searchParams.get('id'):null;
       return id && /^BOE-A-\d{4}-\d+$/.test(id)?[id]:[];
     }))];
     return ids.length===1 ? ids[0] : undefined;
@@ -52,10 +52,11 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
   for (const vote of votes) {
     const title = citizenVoteTitle(vote);
     const sources = withoutSenate(vote.sourceUrls);
-    if (recent(vote.date)) add({id:'vote:'+vote.id,kind:'vote',date:vote.date,title,description:vote.stage + '. Votación celebrada en el Congreso.',voteId:vote.id,sources});
-    const reg = [vote.identity ?? '',vote.id,...vote.aliases].map(id=>registry.get(id)).find(row=>row?.firstRecordedOn);
+    const records=[vote.identity??'',vote.id,...vote.aliases].map(id=>registry.get(id)).filter((row):row is CongressRegisterVote=>Boolean(row));
+    const reg=records.find(row=>row.firstRecordedOn)??records[0];
+    if (recent(vote.date)) add({id:'vote:'+vote.id,kind:'vote',date:vote.date,title,description:vote.stage + '. Votación celebrada en el Congreso.',voteId:vote.id,sources,recordedOn:reg?.firstRecordedOn,retrievedOn:reg?.retrievedOn});
     if (reg?.firstRecordedOn && vote.date <= newsStart(reg.firstRecordedOn,historicalDelayDays+1) && recent(reg.firstRecordedOn)) add({id:'historical:'+vote.id,kind:'historical',date:reg.firstRecordedOn,title,
-      description:'Se ha añadido al archivo una votación celebrada el '+vote.date.split('-').reverse().join('/')+'. No es una nueva votación ni un cambio legal reciente.',voteId:vote.id,sources});
+      description:'Se ha añadido al archivo una votación celebrada el '+vote.date.split('-').reverse().join('/')+'. No es una nueva votación ni un cambio legal reciente.',voteId:vote.id,sources,recordedOn:reg.firstRecordedOn,retrievedOn:reg.retrievedOn});
     const row = documentedInitiative(vote, inventory?.initiatives ?? []);
     if (row && inventory) {
       const resultSources = legalSources(row.resulting?.evidenceIds ?? [], inventory.evidence);
@@ -69,7 +70,7 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
         const proof = legalSources(fact.evidenceIds,inventory.evidence);
         const instrument = instrumentId(legalSources(row.publication.evidenceIds,inventory.evidence));
         if (proof.length) add({id:'legal:'+(instrument??row.id)+':'+label+':'+fact.date,kind:'legal',date:fact.date,title:row.title,
-          description:label+' de la norma vinculada.',milestone:label,measure,voteId:vote.id,sources:proof});
+          description:label+' de la norma vinculada.',milestone:label,measure,voteId:vote.id,sources:proof,reviewedOn:row.verification.reviewedOn});
       }
       for (const correction of row.corrections) {
         const proof = sourcesFor(correction.evidenceIds,inventory.evidence);
@@ -82,8 +83,8 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
       const publication=withoutSenate([law.source]);
       const instrument=instrumentId(publication);
       if (instrument && law.publishedOn<=congressFactsReviewedOn) {
-        add({id:'legal:'+instrument+':Publicación en el BOE:'+law.publishedOn,kind:'legal',date:law.publishedOn,title:law.title,description:'Publicación oficial de la norma.',milestone:'Publicación en el BOE',voteId:vote.id,sources:publication});
-        if(law.repealedOn && law.repealedOn<=congressFactsReviewedOn) add({id:'legal:'+instrument+':Derogación:'+law.repealedOn,kind:'legal',date:law.repealedOn,title:law.title,description:reviewed.consequence,milestone:'Derogación',voteId:vote.id,sources:withoutSenate([law.source,reviewed.resultSource])});
+        add({id:'legal:'+instrument+':Publicación en el BOE:'+law.publishedOn,kind:'legal',date:law.publishedOn,title:law.title,description:'Publicación oficial de la norma.',milestone:'Publicación en el BOE',voteId:vote.id,sources:publication,reviewedOn:congressFactsReviewedOn});
+        if(law.repealedOn && law.repealedOn<=congressFactsReviewedOn) add({id:'legal:'+instrument+':Derogación:'+law.repealedOn,kind:'legal',date:law.repealedOn,title:law.title,description:reviewed.consequence,milestone:'Derogación',voteId:vote.id,sources:withoutSenate([law.source,reviewed.resultSource]),reviewedOn:congressFactsReviewedOn});
       }
     }
     if (catalog) for (const change of vote.changes) {
@@ -98,7 +99,7 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
         const proof = legalSources(milestone.references,catalog.release.evidence);
         if (!proof.length) continue;
         const label = milestone.kind === 'publication' ? 'Publicación en el BOE' : milestone.kind === 'entryIntoForce' ? 'Entrada en vigor' : 'Derogación';
-        add({id:'legal:'+(instrument??change.id)+':'+label+':'+milestone.date,kind:'legal',date:milestone.date,title:change.title,description:label+' de la norma vinculada.',milestone:label,measure,voteId:vote.id,sources:proof});
+        add({id:'legal:'+(instrument??change.id)+':'+label+':'+milestone.date,kind:'legal',date:milestone.date,title:change.title,description:label+' de la norma vinculada.',milestone:label,measure,voteId:vote.id,sources:proof,reviewedOn:change.reviewedOn});
       }
     }
   }

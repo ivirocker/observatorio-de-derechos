@@ -1321,3 +1321,26 @@ summary:hover { text-decoration: underline; }
 .news-load-more p { color:var(--muted); font-size:.85rem; margin:0; }
 .news-shared-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; padding:.7rem; background:var(--vote-panel); color:var(--vote-indigo); border-radius:.5rem; margin-block-end:.8rem; }
 @media(max-width:600px){.news-selects{grid-template-columns:minmax(0,1fr);}}
+
+/* Novedades, fase 4: trazabilidad y estado documental sin valoración política. */
+.news-verification { margin:.4rem 0; padding:.45rem .6rem; border-inline-start:3px solid var(--vote-indigo); background:var(--vote-panel); color:var(--ink); font-size:.84rem; line-height:1.45; }
+.news-verification[data-level="partial"],.news-verification[data-level="pending"] { border-color:var(--control-line); background:var(--canvas); }
+.news-trace { margin-block:.45rem 0; min-inline-size:0; }
+.news-trace summary,.news-source-status summary { min-block-size:44px; padding-block:.65rem; overflow-wrap:anywhere; }
+.news-trace-dates,.news-status-grid { display:grid; gap:.6rem; margin:.6rem 0; }
+.news-trace-dates { grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+.news-trace-dates div,.news-status-grid div { min-inline-size:0; }
+.news-trace-dates dt,.news-status-grid dt { font-weight:650; font-size:.85rem; }
+.news-trace-dates dd,.news-status-grid dd { margin:0; font-size:.85rem; overflow-wrap:anywhere; }
+.news-trace-list { list-style:none; margin:.75rem 0; padding:0; border-inline-start:2px solid var(--line); }
+.news-trace-list li { position:relative; padding:.4rem .7rem; min-inline-size:0; overflow-wrap:anywhere; font-size:.85rem; }
+.news-trace-list li::before { content:""; position:absolute; inset-inline-start:-5px; inset-block-start:.8rem; inline-size:8px; block-size:8px; border-radius:50%; background:var(--vote-indigo); }
+.news-trace-list time { display:block; font-size:.8rem; color:var(--muted); }
+.news-trace-list a { display:block; padding-block:.3rem; }
+.news-source-status { margin-block:1rem .5rem; }
+.news-status-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.news-status-grid > div { padding:.65rem; background:var(--paper); border:1px solid var(--line); border-radius:.4rem; }
+.news-status-grid dt { color:var(--vote-indigo); margin-block-end:.35rem; }
+.news-status-grid dd { margin-block:.3rem; }
+.news-status-body { min-inline-size:0; overflow-wrap:anywhere; }
+.news-status-body h3 { font-size:1rem; }

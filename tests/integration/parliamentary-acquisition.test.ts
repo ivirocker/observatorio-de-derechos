@@ -55,3 +55,26 @@ describe('reconstrucción parlamentaria', () => {
     expect(Object.values(second.jobs).some(({ day, error }) => day?.startsWith('2020-01-') && error === 'format')).toBe(true);
   });
 });
+
+it('reserva trabajo de recuperación para los dos bloques y no vuelve a intentar el mismo día',async()=>{
+  const requested:string[]=[];
+  const today='2026-12-05';
+  // Advance a virtual clock for the simulated HTTP backoff; production delays remain intact.
+  let now=Date.parse(today+'T12:00:00Z');
+  const client=createSourceClient({attempts:1,minIntervalMs:0,maxRequests:40,now:()=>now,wait:async ms=>{now+=ms;},request:async input=>{
+    const url=new URL(String(input));requested.push(url.href);
+    if(url.hostname!=='www.congreso.es')throw Error('Fuente inesperada');
+    if(url.searchParams.get('targetDate'))return new Response('Error temporal',{status:503});
+    return new Response('<script>var diasVotaciones = [20260102,20250103,20240104,20230105,20220106,20210107,20200108,20270109]</script>',{headers:{'content-type':'text/html'}});
+  }});
+  const state=await acquireParliament(client,{schemaVersion:1,jobs:{}},today,20);
+  const dated=Object.values(state.jobs).filter(job=>job.kind==='congress-session'&&job.attemptedOn===today);
+  expect(dated.some(job=>job.day?.startsWith('2026'))).toBe(true);
+  expect(dated.some(job=>job.day?.startsWith('2025'))).toBe(true);
+  expect(dated.some(job=>job.day?.startsWith('2020'))).toBe(true);
+  expect(Object.values(state.jobs).some(job=>job.day==='2027-01-09')).toBe(false);
+  expect(new Set(requested).size).toBe(requested.length);
+  const earlier=Object.fromEntries(Object.entries(state.jobs).filter(([,job])=>job.attemptedOn===today).map(([id,job])=>[id,job.attempts]));
+  await acquireParliament(client,state,today,10);
+  expect(Object.entries(earlier).every(([id,count])=>(state.jobs[id]?.attempts??0)===count)).toBe(true);
+});
