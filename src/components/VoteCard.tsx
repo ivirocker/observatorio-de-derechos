@@ -82,7 +82,8 @@ export function NewsCardContent({item, vote, initiatives = []}: {item: NewsItem;
       {content.consequence && <p className="news-consequence"><strong>{content.consequence.label}:</strong> {content.consequence.text}</p>}
       {content.reviewedOn && <p className="vote-source-note">Contexto revisado el <time dateTime={content.reviewedOn}>{shortDate(content.reviewedOn)}</time>.</p>}
       {content.notes.length > 0 && <div className="news-context-notes">{content.notes.map(note => <p key={note}>{note}</p>)}</div>}
-      {content.verification && content.verification !== 'documented' && <p className="vote-source-note">{content.verification === 'pending' ? 'Explicación pendiente de completar.' : 'Explicación parcial; puede faltar información sobre el alcance o los efectos.'}</p>}
+      {content.verification && <p className="news-verification" data-level={content.verification}><strong>{content.verification==='documented'?'Explicación documentada':content.verification==='partial'?'Explicación parcialmente documentada':'Explicación pendiente de revisión'}</strong>{content.verification!=='documented'&&' · Puede faltar información sobre el alcance o los efectos.'}</p>}
+      {item.kind!=='vote'&&<p className="vote-source-note">{readableSourceUrls(item.sources).length?'Hecho con fuente documental legible.':'Fuente legible del hecho pendiente.'}{item.kind==='legal'?' No equivale a una revisión completa de los efectos jurídicos.':''}</p>}
     </div>
     <NewsCardSources item={item} contextSources={contextSources}/>
   </>;

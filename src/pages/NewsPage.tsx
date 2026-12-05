@@ -6,7 +6,7 @@ import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import type { CongressVote } from '../data/congress-votes';
-import { newsStart, newsTypes, weeklyNewsSummary, type NewsKind, type NewsItem } from '../data/news';
+import { buildNews, newsStart, newsTypes, weeklyNewsSummary, type NewsKind, type NewsItem } from '../data/news';
 import { madridDay } from '../data/recent-votes';
 import { EmptyState } from '../components/Interface';
 import { formatDate, formatNumber } from '../design-system/format';
@@ -14,6 +14,8 @@ import { VoteCard, NewsCardContent } from '../components/VoteCard';
 import { voteLegalStatus } from '../data/vote-legal-status';
 import type { PersonalLibrary } from '../data/personal-library';
 import { paths, replaceParams, votePath, withParams } from '../navigation/routes';
+import { NewsSourceStatus } from '../components/NewsSourceStatus';
+import { relatedNews } from '../data/news-trace';
 
 const pageSize = 20;
 const periods = [7, 30, 90] as const;
@@ -56,6 +58,8 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   const pages = Number.isSafeInteger(requestedPage)&&requestedPage>0?Math.min(requestedPage,100):1;
   const shown = items.slice(0,pages*pageSize);
   const groups=groupNews(shown);
+  const [traceRequested,setTraceRequested]=useState(false);
+  const traceEvents=useMemo(()=>traceRequested?buildNews({votes,register,catalog,inventory,today,days:Math.floor((Date.parse(today)-Date.parse('2020-01-01'))/86_400_000)+1}):[],[traceRequested,votes,register,catalog,inventory,today]);
   const query = (d: Period, v: NewsView, k: NewsKind | '', p = 1) => ({
     days: d === 7 ? '' : String(d), view: v === 'archive' ? 'archive' : '', type: k, page: p > 1 ? String(p) : '',
     q,topic,followed:followed?'1':'',on:eventDate??'',event:eventId,
@@ -137,7 +141,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
         }}>{vote?<VoteCard vote={vote} news={item} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<article className="vote-card news-card-static">
           <div className="card-meta"><span className="news-kind">{item.milestone??newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
           <h3>{item.title}</h3><NewsCardContent item={item}/>
-        </article>}<NewsShare item={item}/></li>;
+        </article>}<NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></li>;
       })}</ul>
     </section>)}</div> : !pending && <EmptyState>
       <strong>{eventId?'Novedad compartida no disponible':activeFilters?'No hay novedades con estos filtros':news.partial?'No hay resultados con los datos disponibles':'No hay novedades registradas'}</strong>
@@ -145,6 +149,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
       <div className="actions">{days<90&&!eventId&&<button type="button" className="button" onClick={()=>set(days===7?30:90,view,kind)}>Consultar {days===7?30:90} días</button>}{activeFilters&&<button type="button" className="button" onClick={()=>replaceParams({})}>Quitar filtros</button>}<a className="button" href={paths.parliament}>Ver votaciones</a></div>
     </EmptyState>}
     {items.length>shown.length&&<div className="news-load-more"><p>Mostrando {formatNumber(shown.length)} de {formatNumber(items.length)}</p><button className="button" type="button" onClick={()=>set(days,view,kind,pages+1)}>Cargar más novedades</button></div>}
+    <NewsSourceStatus checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn} historyState={news.state}/>
     <details className="right-disclosure news-data-notes">
       <summary>Cómo obtenemos esta información</summary>
       <p>Las votaciones se fechan el día en que se celebraron. Las fichas históricas se muestran por su primera incorporación acreditada, al menos siete días después de la votación, no por la fecha de consulta. Si ambas fechas entran en el periodo, son dos hechos distintos. Las incorporaciones sin esa fecha no se contabilizan. Los hitos legales se fechan por hechos acreditados del BOE y las correcciones por su registro documental.</p>
@@ -168,4 +173,23 @@ function NewsShare({item}:{item:NewsItem}){
     {manual&&<label className="field"><span>Enlace a la novedad</span><input readOnly value={url} onFocus={event=>event.currentTarget.select()}/></label>}
     {message&&<p className="vote-source-note" role="status">{message}</p>}
   </div>;
+}
+
+function NewsTrace({item,events,onOpen}:{item:NewsItem;events:readonly NewsItem[];onOpen:()=>void}){
+  const [open,setOpen]=useState(false);
+  const related=useMemo(()=>open?relatedNews(item,events):[],[open,item,events]);
+  return <details className="right-disclosure news-trace" onToggle={event=>{const value=event.currentTarget.open;setOpen(value);if(value)onOpen();}}>
+    <summary>Fechas y acontecimientos relacionados</summary>
+    {open&&<>
+      <p className="vote-source-note">Relaciones documentadas por votación vinculada o identificador de norma; no es una cronología exhaustiva ni una declaración de vigencia.</p>
+      <dl className="news-trace-dates">
+        <div><dt>Fecha del acontecimiento</dt><dd><time dateTime={item.date}>{formatDate(item.date)}</time></dd></div>
+        {item.recordedOn&&item.kind!=='historical'&&<div><dt>Incorporación al registro</dt><dd><time dateTime={item.recordedOn}>{formatDate(item.recordedOn)}</time></dd></div>}
+        {item.retrievedOn&&<div><dt>Consulta del registro oficial</dt><dd><time dateTime={item.retrievedOn}>{formatDate(item.retrievedOn)}</time></dd></div>}
+        {item.reviewedOn&&<div><dt>Revisión documental del hito</dt><dd><time dateTime={item.reviewedOn}>{formatDate(item.reviewedOn)}</time></dd></div>}
+      </dl>
+      <ol className="news-trace-list">{related.map(event=><li key={event.id}><time dateTime={event.date}>{formatDate(event.date)}</time><div><strong>{event.milestone??(event.kind==='vote'?'Votación en el Congreso':event.kind==='historical'?'Incorporación al archivo':'Corrección documental')}</strong><span>{event.id===item.id?' · Esta novedad':null}</span>{event.id!==item.id&&<a href={newsEventPath(event)}>{event.title}</a>}</div></li>)}</ol>
+      <p className="vote-source-note">El historial de correcciones archivadas puede ser parcial.</p>
+    </>}
+  </details>;
 }

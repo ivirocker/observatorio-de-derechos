@@ -227,3 +227,25 @@ test('mantiene consulta y posición de la ficha al regresar',async({page})=>{
   await expect(returned).toHaveAttribute('data-news-id',id!);
   await expect.poll(()=>returned.evaluate((el,expectedTop)=>Math.abs(el.getBoundingClientRect().top-expectedTop),top)).toBeLessThan(30);
 });
+
+test('trazabilidad y estado de fuentes se muestran bajo demanda sin alterar los resultados',async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+  await page.goto('./#/novedades?days=90&type=vote');
+  const first=page.locator('.news-feed > li').first();
+  await expect(first).toBeVisible();
+  const trace=first.locator('.news-trace');
+  await expect(trace).toHaveJSProperty('open',false);
+  const initial=page.url();
+  await trace.locator('summary').click();
+  await expect(trace).toContainText('Fecha del acontecimiento');
+  await expect(trace).toContainText('Esta novedad');
+  expect(page.url()).toBe(initial);
+  const status=page.locator('.news-source-status');
+  await expect(status).toHaveJSProperty('open',false);
+  await status.locator('summary').click();
+  await expect(status).toContainText('Último intento de cribado');
+  await expect(status).toContainText('05:41');
+  await expect(status).toContainText('La cobertura desde 2020 sigue siendo parcial');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});

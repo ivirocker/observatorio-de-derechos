@@ -11,6 +11,7 @@ import { SCOPE_START } from '../../shared/model/dataset.ts';
 import { congressSourceKey, type CongressRegisterVote, type CongressPublicationExcerpt } from '../../shared/data/congress-register.ts';
 import { registerScope } from '../../shared/data/congress-scope.ts';
 import { collectCongressRecord, publishCongressRegister } from './congress-register.ts';
+import { dailyLane, dailySlot, dailyJobReport } from './parliamentary-schedule.ts';
 
 const congressPage = 'https://www.congreso.es/es/opendata/votaciones';
 const statePath = 'data/history/parliamentary/acquisition.json';
@@ -18,8 +19,6 @@ const roman = ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
 const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail', 'congress-publication'] as const;
 type Kind = typeof kinds[number];
-const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
-  'congress-session', 'congress-vote', 'congress-session', 'congress-initiative-detail', 'congress-vote', 'congress-initiative-detail', 'congress-publication', 'congress-session', 'congress-vote', 'congress-initiatives'];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
 type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
@@ -120,13 +119,11 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     .filter((job) => job.kind === 'congress-vote' && job.vote && registerScope(job.vote).state!=='excluded' && !job.detailUrl && !job.vote.detailUrl)
     .map((job) => job.day));
   const missingDocumentDays = new Set(Object.values(state.jobs).filter(job=>job.kind==='congress-vote'&&job.vote&&registerScope(job.vote).state!=='excluded'&&(!job.dossier||!job.initiativeUrl)).map(job=>job.day));
-  const historicalYears = [...new Set(Object.values(state.jobs).flatMap(({ day }) => day ? [day.slice(0, 4)] : []))].sort();
-  const dayIndex = Math.floor(Date.parse(today) / 86_400_000);
   const attempted = new Set<string>();
   for (let index = 0; index < limit; index += 1) {
     queueDetails();
     const next = Object.values(state.jobs).filter((job) => {
-      if (!job.kind.startsWith('congress') || attempted.has(identity(job))) return false;
+      if (!job.kind.startsWith('congress') || attempted.has(identity(job)) || (job.day && (job.day < SCOPE_START || job.day > today))) return false;
       if (documentsOnly) return (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && (!job.hash || Boolean(job.error));
       if (job.attemptedOn === today) return false;
       if (!job.hash || job.error || !job.attemptedOn) return true;
@@ -136,25 +133,25 @@ export async function acquireParliament(client: SourceClient, state: State, toda
       if ((job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && Date.parse(today) - Date.parse(job.attemptedOn) >= 14 * 86_400_000) return true;
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
-    }).sort((a, b) => {
-      const preferred = slots[index % slots.length];
-      const slot = index % slots.length;
-      const recent = slot >= 2 && slot <= 5;
-      const documentation = slot === 6;
-      const historicalYear = historicalYears[(dayIndex + index) % historicalYears.length];
-      const priority = (job: Checkpoint) => {
-        if (job.kind === preferred) {
-          if (index === 0 && !job.legislature) return 0;
-          if (index === 1 && job.legislature === activeLegislature) return 0;
-          if (documentation && job.kind==='congress-session' && job.hash && (missingDetailDays.has(job.day)||missingDocumentDays.has(job.day))) return 0;
-          if (slot === 9 && job.error) return 0;
-          if (!recent && historicalYear && job.day?.startsWith(historicalYear)) return 0;
-          return 1;
-        }
-        return job.kind.endsWith('catalog') ? 2 : 3;
+    }).sort((a,b)=>{
+      const slot=dailySlot(index,today);
+      const laneRank=(job:Checkpoint)=>{
+        const lane=dailyLane(job,today);
+        return lane===slot.lane?0:lane==='shared'?2:1;
       };
-      return priority(a) - priority(b) || (recent ? (b.day ?? '').localeCompare(a.day ?? '') : 0) || a.attempts - b.attempts ||
-        (a.day ?? '').localeCompare(b.day ?? '');
+      const priority=(job:Checkpoint)=>{
+        if(documentsOnly)return job.error?0:1;
+        if(index===0&&job.kind==='congress-catalog'&&!job.legislature)return 0;
+        if(index===1&&job.kind==='congress-catalog'&&job.legislature===activeLegislature)return 0;
+        if(job.kind===slot.kind)return 1;
+        return 2;
+      };
+      const aLane=dailyLane(a,today),bLane=dailyLane(b,today);
+      return (documentsOnly?0:laneRank(a)-laneRank(b))||priority(a)-priority(b)||
+        (aLane==='historical'&&bLane==='historical'?slot.yearRank(a.day)-slot.yearRank(b.day):0)||
+        a.attempts-b.attempts||
+        (aLane==='current'&&bLane==='current'?(b.day??'').localeCompare(a.day??''):(a.day??'').localeCompare(b.day??''))||
+        identity(a).localeCompare(identity(b));
     })[0];
     if (!next) break;
     attempted.add(identity(next));
@@ -293,8 +290,10 @@ export function parliamentaryCoverage(state: State, today: string) {
   const sessions = jobs.filter(({ kind }) => kind === 'congress-session');
   const dossiers = jobs.filter(({ kind }) => kind === 'congress-initiative-detail');
   const attempts = jobs.flatMap(({ attemptedOn }) => attemptedOn ?? []);
+  const lastAttempt=attempts.sort().at(-1);
   return {
-    schemaVersion: 1, scopeStart: SCOPE_START, lastAttempt: attempts.sort().at(-1) ?? today,
+    schemaVersion: 1, scopeStart: SCOPE_START, lastAttempt: lastAttempt ?? today,
+    ...(lastAttempt?{dailySearch:dailyJobReport(jobs,lastAttempt)}:{}),
     status: 'partial',
     congressInitiativesLocated: congressInitiatives.size,
     lastSuccess: jobs.filter(({ hash, error }) => hash && !error).flatMap(({ attemptedOn }) => attemptedOn ?? []).sort().at(-1) ?? null,
