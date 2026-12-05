@@ -3,10 +3,17 @@ import type { CongressVote } from '../data/congress-votes';
 import { congressGroupDisplayLabel } from '../data/congress-groups';
 import { voteOutcomes } from '../data/views';
 import { formatNumber } from '../design-system/format';
+import { voteDirections as directions, voteDistribution, type VoteTallies } from '../data/vote-distribution';
 
-const directions = [
-  ['for', 'A favor'], ['against', 'En contra'], ['abstentions', 'Abstenciones'],
-] as const;
+const percentage = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+
+function VoteDistributionBar({ tallies, compact = false }: { tallies: VoteTallies; compact?: boolean }) {
+  const distribution = voteDistribution(tallies);
+  if (!distribution) return null;
+  return <svg className={compact ? 'vote-distribution-bar group-distribution-bar' : 'vote-distribution-bar'} viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {distribution.segments.filter(segment => segment.count > 0).map(segment => <rect key={segment.key} data-direction={segment.key} x={segment.start} y="0" width={segment.width} height="8" />)}
+  </svg>;
+}
 
 export function VoteOutcome({ vote }: { vote: CongressVote }) {
   const { outcome } = vote;
@@ -18,14 +25,22 @@ export function VoteOutcome({ vote }: { vote: CongressVote }) {
   </span>;
 }
 
-export function CongressTally({ tallies }: Pick<CongressVote, 'tallies'>) {
-  const total = directions.reduce((sum, [key]) => sum + (tallies[key] ?? 0), 0);
-  return <dl className="congress-tally" aria-label="Recuento por sentido de voto">
-    {directions.map(([key, label]) => <div key={key} data-direction={key}>
-      <dt>{label}</dt><dd data-missing={tallies[key] === null ? true : undefined}>{tallies[key] === null ? 'Sin dato' : formatNumber(tallies[key])}</dd>
-      {total > 0 && tallies[key] !== null && <meter aria-hidden="true" min={0} max={total} value={tallies[key]} />}
-    </div>)}
-  </dl>;
+export function CongressTally({ tallies, detailed = false }: Pick<CongressVote, 'tallies'> & { detailed?: boolean }) {
+  const distribution = voteDistribution(tallies);
+  const incomplete = directions.some(([key]) => tallies[key] === null);
+  return <div className="congress-tally-panel">
+    {detailed && distribution && <p className="vote-distribution-note">{formatNumber(distribution.total)} votos contabilizados entre los tres sentidos.</p>}
+    <VoteDistributionBar tallies={tallies} />
+    <dl className="congress-tally" aria-label="Recuento por sentido de voto">
+      {directions.map(([key, label], index) => <div key={key} data-direction={key}>
+        <dt>{label}</dt><dd data-missing={tallies[key] === null ? true : undefined}>{tallies[key] === null ? 'Sin dato' : formatNumber(tallies[key])}</dd>
+        {detailed && distribution && <dd className="vote-percentage">{percentage.format(distribution.segments[index]!.percent)} %</dd>}
+      </div>)}
+    </dl>
+    {detailed && <p className="vote-distribution-note">{incomplete ? 'Recuento incompleto: no se calcula un porcentaje ni se dibuja una barra proporcional.' :
+      distribution ? 'Porcentajes sobre la suma de a favor, en contra y abstenciones; no sobre el total de escaños. Los colores identifican el sentido del voto, no si una medida es buena o mala.' :
+      'No hay votos numéricos positivos con los que calcular porcentajes.'}</p>}
+  </div>;
 }
 
 export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
@@ -34,14 +49,14 @@ export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
   const sources = readableSourceUrls(sorted.flatMap((group) => group.sources ?? []));
   return <section className="congress-groups" aria-labelledby="vote-groups-heading">
     <h2 id="vote-groups-heading">Votos por grupo parlamentario</h2>
-    {sorted.length ? <><p className="vote-group-guide">Cada columna indica el número de votos de ese grupo. Un cero significa que no hubo votos en ese sentido; «Sin dato» indica que no consta el recuento.</p><table aria-label="Recuento por grupo parlamentario">
+    {sorted.length ? <><p className="vote-group-guide">Cada barra representa la distribución de los tres sentidos dentro de su grupo, no el tamaño del grupo. Las columnas muestran los recuentos exactos. Un cero significa que no hubo votos en ese sentido; «Sin dato» significa que no consta el recuento. Sin recuento completo no se dibuja la barra.</p><table aria-label="Recuento por grupo parlamentario">
       <thead><tr><th scope="col">Grupo</th>{directions.map(([key, label]) =>
         <th key={key} scope="col" data-direction={key} aria-label={label}>{key === 'abstentions' ? <>
           <span className="group-abstentions-full">{label}</span>
           <abbr className="group-abstentions-short" title={label}>Abst.</abbr>
         </> : label}</th>)}</tr></thead>
       <tbody>{sorted.map(({ id, label, tallies }) => <tr key={id}>
-        <th scope="row">{label}</th>
+        <th scope="row">{label}<VoteDistributionBar tallies={tallies} compact /></th>
         {directions.map(([key]) => <td key={key} data-direction={key}>
           {tallies[key] === null ? <span className="group-vote-missing">Sin dato</span> :
             <span className={tallies[key] > 0 ? 'group-vote-count' : undefined}>{formatNumber(tallies[key])}</span>}

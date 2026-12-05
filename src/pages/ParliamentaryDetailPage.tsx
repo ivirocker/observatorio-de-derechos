@@ -167,7 +167,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back }: {
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
-        ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} />}
+        ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
     </section>
     <CongressGroups groups={vote.groups} />

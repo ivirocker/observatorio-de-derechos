@@ -238,25 +238,25 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 :root {
   --vote-indigo: #223b78;
   --vote-panel: #e7edff;
-  --vote-for: #135c4a;
-  --vote-for-bg: #d7f0e5;
-  --vote-against: #8d293f;
-  --vote-against-bg: #f9e1e7;
+  --vote-for: #244884;
+  --vote-for-bg: #e0eaff;
+  --vote-against: #6c317c;
+  --vote-against-bg: #f2e4fa;
   --vote-abstain: #72500b;
   --vote-abstain-bg: #ffedc5;
 }
 :root[data-theme='dark'] {
   --vote-indigo: #d4dfff;
   --vote-panel: #253557;
-  --vote-for: #a0e3c9;
-  --vote-for-bg: #21483d;
-  --vote-against: #ffc0cc;
-  --vote-against-bg: #512e3b;
+  --vote-for: #c3d6ff;
+  --vote-for-bg: #25395c;
+  --vote-against: #edc3fa;
+  --vote-against-bg: #492e56;
   --vote-abstain: #ffdb91;
   --vote-abstain-bg: #4b3b20;
 }
-:is([data-direction='for'], [data-outcome='approved']) { --sense: var(--vote-for); --sense-bg: var(--vote-for-bg); }
-:is([data-direction='against'], [data-outcome='rejected']) { --sense: var(--vote-against); --sense-bg: var(--vote-against-bg); }
+[data-direction='for'] { --sense: var(--vote-for); --sense-bg: var(--vote-for-bg); }
+[data-direction='against'] { --sense: var(--vote-against); --sense-bg: var(--vote-against-bg); }
 [data-direction='abstentions'] { --sense: var(--vote-abstain); --sense-bg: var(--vote-abstain-bg); }
 
 .vote-index-header, .vote-hero {
@@ -779,3 +779,15 @@ summary:hover { text-decoration: underline; }
 
 .topic-recent { grid-column: 1 / -1; color: var(--vote-indigo); background: var(--vote-panel); border-radius: .2rem; padding: .12rem .25rem; font-size: .73rem; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; justify-self: start; }
 .topic-recent-guide { margin: .55rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+
+/* Phase 3: one proportional horizontal bar; use SVG geometry, not inline styles. */
+.congress-tally-panel { min-inline-size: 0; margin-block-start: .65rem; }
+.vote-card .congress-tally-panel { margin-top: auto; padding-block-start: .45rem; }
+.vote-distribution-bar { display: block; width: 100%; height: .7rem; border-radius: .2rem; overflow: hidden; background: var(--line); }
+.vote-distribution-bar rect { fill: var(--sense); }
+.vote-card .vote-distribution-bar { height: .45rem; }
+.vote-detail .vote-distribution-bar { height: .8rem; }
+.congress-tally-panel .congress-tally { margin-block-start: .45rem; }
+.vote-detail .congress-tally .vote-percentage { font-size: .85rem; line-height: 1.4; margin: 0; font-weight: 600; }
+.vote-distribution-note { font-size: .82rem; color: var(--muted); line-height: 1.5; margin-block: .4rem; }
+.congress-groups .group-distribution-bar { margin-block-start: .4rem; height: .4rem; }

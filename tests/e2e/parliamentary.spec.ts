@@ -14,6 +14,12 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByText('Devolución aprobada', { exact: true })).toBeVisible();
   await expect(page.getByText('Qué significaba votar a favor')).toBeVisible();
   await expect(page.getByText('178', { exact: true })).toBeVisible();
+  const chart = page.locator('.vote-result .vote-distribution-bar');
+  await expect(chart).toBeVisible();
+  await expect(chart.locator('rect')).toHaveCount(2);
+  await expect(page.locator('.vote-result .vote-percentage')).toHaveText(['51,1 %', '48,9 %', '0 %']);
+  await expect(page.locator('.vote-result')).toContainText('348 votos contabilizados');
+  await expect(page.locator('.congress-groups .group-distribution-bar').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Republicano (ERC)', exact: true })).toBeVisible();
   await expect(page.getByRole('row', { name: /^Mixto/ })).toContainText('8');

@@ -135,3 +135,8 @@ La fase 1.2 quedó publicada y verificada en [ejecución 47513199267](https://gi
 ### Fase 2.1: indicador de votaciones recientes (2026-12-05)
 
 Fase 2 publicada y verificada en [ejecución 47514015934](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47514015934). Se añade indicador de actos celebrados durante los últimos siete días naturales, incluidos hoy y seis días previos en Madrid, tanto en los accesos rápidos como en el selector completo. No se confunde la incorporación de una ficha histórica con una votación reciente. Los recuentos respetan filtros, se calculan sobre fichas reconciliadas y no requieren una IA ni nuevas fuentes. Se añade prueba de límites temporales y deduplicación de temas. El usuario autoriza avanzar a fase 3 después de esta mejora.
+
+
+## Fase 3: gráficos de votaciones (2026-12-05)
+
+Autorizada por el usuario tras la fase 2. Se reemplazan los tres medidores independientes por una barra horizontal proporcional compacta en catálogo y ficha. La ficha añade porcentajes y denominador explícito; la tabla de grupos conserva cifras exactas y muestra una barra por grupo con recuento completo. Se omiten las barras/porcentajes en recuentos incompletos o suma cero. La paleta azul/violeta/ámbar distingue sentidos sin asignar valor político; resultado formal en color neutral. Pruebas unitarias de porcentajes, cero y ausencia de datos y prueba E2E sobre jornada. Pendiente verificar CI/publicación y revisión del usuario antes de fase 4.

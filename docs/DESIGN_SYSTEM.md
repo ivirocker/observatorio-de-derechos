@@ -48,3 +48,7 @@ Las fichas y tarjetas usan una escala de lectura independiente de los titulares 
 ## Accesos rápidos por tema
 
 Retícula compacta de tres columnas en móvil, cinco en tableta y nueve en escritorio ancho, con pictogramas monocromos, recuentos y etiquetas breves. El estado seleccionado utiliza el panel índigo existente con borde reforzado y aria-pressed; ninguna categoría indica una valoración política. El desplegable completo es la alternativa accesible y exhaustiva. Se reutilizan las variables de ambos temas, sin imágenes externas ni nuevas dependencias.
+
+## Distribuciones de voto (fase 3)
+
+Barra SVG proporcional compacta, con orden estable a favor / en contra / abstenciones. Azul, violeta y ámbar con contrastes en ambos temas; etiquetas y cifras constituyen la alternativa textual. Los resultados formales mantienen texto explícito en tono neutro. En la tabla por grupo, la barra ocupa la celda del nombre y utiliza el total del grupo; se mantienen columnas de cifras exactas, cero y dato ausente. No dibujar distribuciones incompletas ni confundirlas con participación sobre escaños.
