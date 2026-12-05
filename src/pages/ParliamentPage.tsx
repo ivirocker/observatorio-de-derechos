@@ -108,6 +108,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         <option value="">Todos los temas ({formatNumber(matching.length)})</option>
         {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label} ({formatNumber(counts.get(id) ?? 0)}){(recent.get(id) ?? 0) > 0 ? ' · ' + formatNumber(recent.get(id)!) + ' recientes' : ''}</option>)}
       </select></label>
+      {topic && topic!=='pendiente' && <button type="button" className="button follow-topic" aria-pressed={personal.library.topics.includes(topic)} onClick={()=>personal.toggleTopic(topic)}>{personal.library.topics.includes(topic)?'Dejar de seguir este tema':'Seguir este tema'}</button>}
       <p className="vote-topic-help">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       </div>
       <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome || legal)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>

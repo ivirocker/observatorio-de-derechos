@@ -2,6 +2,7 @@
 
 ## 2026-12-05 · Mi Observatorio
 
+- Seguimiento temático, copia local de preferencias y borradores de incidencias públicas con consentimiento.
 - Favoritos, búsquedas guardadas, copia y WhatsApp, y borradores de avisos con fuentes oficiales. Preferencias locales sin cuenta.
 
 ## 2026-12-05 · Noticias y novedades

@@ -1,3 +1,4 @@
+import { isVoteTopic,type VoteTopic } from '../../shared/model/vote-topics.ts';
 import { useState, useEffect, useRef } from 'react';
 import { paths, withParams } from '../navigation/routes';
 import type { CongressVote } from './congress-votes';
@@ -5,8 +6,8 @@ import type { CongressVote } from './congress-votes';
 export const libraryKey = 'observatorio-library-v1';
 export type SavedVote = { id: string; title: string };
 export type SavedSearch = { path: string; title: string };
-export type Library = { favorites: SavedVote[]; searches: SavedSearch[] };
-const empty = (): Library => ({favorites:[],searches:[]});
+export type Library = { favorites: SavedVote[]; searches: SavedSearch[]; topics: VoteTopic[] };
+const empty = (): Library => ({favorites:[],searches:[],topics:[]});
 const bounded = (value:unknown,max:number):value is string => typeof value==='string' && value.trim().length>0 && value.length<=max;
 const object = (value:unknown):value is Record<string,unknown> => !!value && typeof value==='object' && !Array.isArray(value);
 const searchKeys = ['q','year','topic','legislature','group','outcome','legal','explained'] as const;
@@ -33,8 +34,28 @@ export function parseLibrary(raw:string|null):Library {
       const path=normalizeSearchPath(entry.path);
       if(path)searches.set(path,{path,title:entry.title});
     }
-    return {favorites:[...favorites.values()],searches:[...searches.values()]};
+    return {favorites:[...favorites.values()],searches:[...searches.values()],topics:[...new Set((Array.isArray(value.topics)?value.topics:[]).filter((entry):entry is VoteTopic=>typeof entry==='string'&&isVoteTopic(entry)&&entry!=='pendiente'))]};
   }catch{return empty();}
+}
+export const backupMaxBytes = 250000;
+export function exportLibrary(library:Library) {
+  return JSON.stringify({format:'observatorio-preferencias',version:1,library},null,2);
+}
+export function importLibrary(raw:string):Library {
+  const fail=()=>new Error('El archivo no es una copia válida de preferencias del Observatorio.');
+  if(new TextEncoder().encode(raw).length>backupMaxBytes)throw new Error('La copia supera el límite de 250 kB.');
+  let value:unknown;
+  try {value=JSON.parse(raw);}catch{throw fail();}
+  if(!object(value)||value.format!=='observatorio-preferencias'||value.version!==1||!object(value.library))throw fail();
+  const {favorites,searches,topics}=value.library;
+  if(!Array.isArray(favorites)||!Array.isArray(searches)||!Array.isArray(topics)||favorites.length>200||searches.length>40||topics.length>26)throw fail();
+  const parsed=parseLibrary(JSON.stringify(value.library));
+  if(parsed.favorites.length!==favorites.length||parsed.searches.length!==searches.length||parsed.topics.length!==topics.length)throw fail();
+  return parsed;
+}
+export function toggleSavedTopic(library:Library,topic:VoteTopic):Library {
+  if(!isVoteTopic(topic)||topic==='pendiente')return library;
+  return {...library,topics:library.topics.includes(topic)?library.topics.filter(id=>id!==topic):[...library.topics,topic]};
 }
 export function voteKeys(vote:Pick<CongressVote,'id'|'identity'|'aliases'>):string[] {
   return [...new Set([vote.identity??vote.id,vote.id,...vote.aliases])];
@@ -83,6 +104,8 @@ export function usePersonalLibrary() {
       return {...lib,searches:[{path:normalized,title:title.trim().slice(0,120)||'Búsqueda guardada'},...lib.searches.filter(item=>item.path!==normalized)]};
     }),
     removeSearch:(path:string)=>update(lib=>({...lib,searches:lib.searches.filter(item=>item.path!==path)})),
+    toggleTopic:(topic:VoteTopic)=>update(lib=>toggleSavedTopic(lib,topic)),
+    restore:(library:Library)=>update(()=>library),
     clear:()=>update(empty),
   };
 }

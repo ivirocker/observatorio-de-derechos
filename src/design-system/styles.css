@@ -915,3 +915,15 @@ summary:hover { text-decoration: underline; }
 .personal-clear { border:1px solid var(--line); padding:.75rem; margin-block:.6rem; }
 .feedback-page textarea,.vote-personal-actions input { max-width:100%; min-width:0; }
 @media(max-width:480px) { .vote-personal-actions .button { flex:1 1 8rem; justify-content:center; text-align:center; } }
+
+/* Preferencias portables y seguimiento temático. */
+.personal-topic-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.4rem; border:0; padding:.6rem 0; min-width:0; }
+.personal-topic-options label { display:flex; align-items:center; gap:.55rem; min-height:2.75rem; padding:.4rem; border:1px solid var(--line); border-radius:.25rem; overflow-wrap:anywhere; }
+.personal-topic-options label:has(input:checked) { background:var(--vote-panel); color:var(--vote-indigo); border-color:var(--vote-indigo); }
+.personal-topic-options input,.personal-public-report input { flex-shrink:0; accent-color:var(--vote-indigo); }
+.follow-topic { font-size:.85rem; margin-block:.3rem; }
+.follow-topic[aria-pressed="true"] { background:var(--vote-panel); color:var(--vote-indigo); }
+.personal-import { margin-block:.75rem; }
+.personal-import input { max-width:100%; min-width:0; }
+.personal-public-report { margin-block:.85rem; border-top:1px solid var(--line); padding-block-start:.7rem; }
+.personal-public-report label { display:flex; align-items:center; gap:.5rem; min-height:2.75rem; margin-block:.45rem; }

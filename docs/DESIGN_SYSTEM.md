@@ -72,3 +72,5 @@ El acceso a novedades incluye contador compacto de siete días; el resumen seman
 ## Mi Observatorio
 
 Marcador compacto con estado accesible en tarjetas, acciones de ficha agrupadas con foco visible y biblioteca de favoritos y búsquedas. Los enlaces de compartir y aportar evidencia son acciones, no fuentes documentales. Mantener botones táctiles y diseño adaptable.
+
+Seguimiento temático con controles táctiles y recuentos; copia local con selector de archivo, resumen y confirmación de sustitución. Aviso explícito de privacidad para canal público.

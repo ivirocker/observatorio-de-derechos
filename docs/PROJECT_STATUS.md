@@ -229,3 +229,8 @@ Fase 6 publicada y verificada en [ejecución 47520233972](https://github.com/ivi
 ## Fase 7: Mi Observatorio (2026-12-05)
 
 Fase 6.1 publicada y verificada en [ejecución 47520750492](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47520750492). El usuario autoriza fase 7. Biblioteca local versionada de favoritos y búsquedas, marcador en listado y ficha, recuperación de filtros, copia de enlace y WhatsApp por acción explícita, avisos con borrador revisable y fuente oficial. No se envían preferencias ni avisos automáticamente. Buzón editorial no configurado según última ejecución; preparar/copiar el aviso no equivale a recibirlo. Pruebas de límites, alias, rutas, persistencia, navegación y móvil. Pendiente CI y despliegue. Cobertura histórica completa y aceptación física móvil siguen pendientes.
+
+
+### Fase 7.1: temas, copia de preferencias y participación (2026-12-05)
+
+Fase 7 publicada y verificada en [ejecución 47521982135](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47521982135). Se añade seguimiento temático con recuentos, acceso desde filtro y Mi Observatorio, exportación e importación local versionada con vista previa y confirmación. Repositorio público con Issues habilitados: se ofrece abrir borrador de incidencia con aviso y consentimiento, sin publicar automáticamente. No se ha configurado buzón editorial privado: falta dirección autorizada y prueba de recepción; la consulta de variables privadas no está disponible por este conector. Pruebas de migración, copia, datos inválidos, persistencia, móvil y consentimiento. Pendiente nueva CI y publicación.
