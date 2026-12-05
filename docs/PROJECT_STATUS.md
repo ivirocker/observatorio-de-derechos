@@ -332,3 +332,9 @@ La corrección de tarjetas se publicó en `c1c8eff`: [47558797905](https://githu
 ## Posición de la cobertura documental (2026-12-05)
 
 Por petición del usuario, el desplegable «Cobertura y calidad de los datos» pasa de antes del explorador temático a después del cuadro completo de exploración, incluidos selector, filtros adicionales y casilla de explicación, fuera de dicho cuadro y antes del listado. Conserva su contenido, carga diferida y estado inicial cerrado. Se añade prueba de orden, apertura, cierre y ancho en 320, 390 y 1440 px. Pendiente CI y publicación.
+
+La nueva ubicación de cobertura se publicó en `312345e`: [47560724235](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47560724235), CI previa 185/185 unitarias/integración y 82/82 E2E; despliegue y HTTPS correctos.
+
+## Estilo editorial de enlaces de fichas (2026-12-05)
+
+A petición del usuario, se retira el subrayado permanente de títulos de tarjetas, accesos documentales principales y enlaces de votaciones relacionadas. Los títulos conservan su enlace nativo y una pequeña flecha; las fuentes principales reutilizan DetailSourceLink con pictograma y flecha; los enlaces en texto corrido conservan el subrayado. Se mantiene el foco visible, los destinos, el área táctil y el comportamiento sin activación por arrastre. Se añade prueba de estilos, foco, navegación y ancho en 320, 390 y 1440 px, ambos temas. Pendiente CI, publicación y comprobación física.
