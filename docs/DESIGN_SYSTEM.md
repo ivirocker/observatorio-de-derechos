@@ -44,3 +44,7 @@ El buscador de votaciones usa el mismo patrón de filtros, foco y navegación po
 ## Legibilidad de votaciones en móvil
 
 Las fichas y tarjetas usan una escala de lectura independiente de los titulares de portada. La ficha conserva el título oficial completo, sin truncar: 1,375–1,625 rem en móvil y máximo 2,25 rem en escritorio, interlineado 1,23. Las tarjetas utilizan 1,125–1,4 rem y muestran el apartado concreto cuando consta. Los encabezados de sección usan Instrument Sans. Qué se votó, significado del voto y cautela documental preceden al resultado y desglose; el registro original, extracto de enmienda y contexto legislativo se consultan mediante detalles nativos. Los recuentos se mantienen visibles, con tabla semántica y explicación de cero frente a dato ausente. Mantener contraste, navegación y reflujo de 320 px, sin ocultar títulos ni fuentes. La prueba de todas las fichas comprueba tamaño, orden, ausencia de recorte y desbordamiento en móvil; la matriz de título largo cubre ambos temas y ampliación de texto.
+
+## Accesos rápidos por tema
+
+Retícula compacta de tres columnas en móvil, cinco en tableta y nueve en escritorio ancho, con pictogramas monocromos, recuentos y etiquetas breves. El estado seleccionado utiliza el panel índigo existente con borde reforzado y aria-pressed; ninguna categoría indica una valoración política. El desplegable completo es la alternativa accesible y exhaustiva. Se reutilizan las variables de ambos temas, sin imágenes externas ni nuevas dependencias.

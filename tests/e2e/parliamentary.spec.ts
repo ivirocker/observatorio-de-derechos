@@ -24,7 +24,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await page.getByText('Ver diferencias cuantificadas', { exact: true }).click();
   await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
   await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
-  await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular&direction=for$/);
+  await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular$/);
   const groupFilter = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
   await expect(groupFilter).toHaveValue('grupo:popular');
   await expect(groupFilter.locator('option[value="grupo:republicano"]')).toHaveText('Republicano (ERC)');
@@ -32,7 +32,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(groupFilter.locator('option[value="grupo:popular"]')).toHaveText('Popular (PP)');
 });
 
-test('unifica un grupo entre legislaturas y mantiene el filtro por sentido', async ({ page }) => {
+test('unifica un grupo entre legislaturas y permite consultar todos sus sentidos de voto', async ({ page }) => {
   await page.goto('./#/parlamento');
   await page.getByText('Más filtros', { exact: true }).click();
   const group = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
@@ -47,13 +47,13 @@ test('unifica un grupo entre legislaturas y mantiene el filtro por sentido', asy
   await expect(page.locator('.vote-card time[datetime^="2025-"]').first()).toBeVisible();
 
   await page.getByRole('searchbox', { name: 'Asunto o expediente' }).fill('121/000058');
-  const direction = page.getByRole('combobox', { name: 'Sentido del voto', exact: true });
-  await direction.selectOption('for');
+  await expect(page.locator('select[name="direction"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: title })).toBeVisible();
-  await direction.selectOption('against');
-  await expect(page.getByRole('link', { name: title })).toHaveCount(0);
 
-  await direction.selectOption('');
+  // Los enlaces antiguos no aplican un filtro de sentido invisible.
+  await page.goto('./#/parlamento?q=121%2F000058&group=congreso-xv-popular&direction=against');
+  await expect(page.getByRole('link', { name: title })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
   await group.selectOption({ label: 'Republicano (ERC)' });
   await expect(group).toHaveValue('grupo:republicano');
   await expect(page.getByRole('link', { name: title })).toBeVisible();

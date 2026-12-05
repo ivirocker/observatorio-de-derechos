@@ -104,3 +104,34 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await expect(year).toHaveValue('');
   await expect(year).toBeHidden();
 });
+
+test('los accesos rápidos por temas sincronizan selección, recuento y filtros adicionales', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('./#/parlamento?q=121%2F000058&year=2025');
+  const shortcuts = page.getByRole('group', { name: 'Accesos rápidos por tema' });
+  const topic = page.getByLabel('Tema', { exact: true });
+  const labor = shortcuts.locator('[data-topic="laboral"]');
+  const housing = shortcuts.locator('[data-topic="vivienda"]');
+  await expect(shortcuts.getByRole('button')).toHaveCount(9);
+  await expect(labor).toHaveAccessibleName('Empleo y derechos laborales (1)');
+  await expect(housing).toHaveAccessibleName('Vivienda (0)');
+  await labor.click();
+  await expect(labor).toHaveAttribute('aria-pressed', 'true');
+  await expect(topic).toHaveValue('laboral');
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByLabel('Año de votación')).toHaveValue('2025');
+  await topic.selectOption('vivienda');
+  await expect(housing).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
+  await housing.click();
+  await expect(topic).toHaveValue('');
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await labor.click();
+  await page.getByRole('link', { name: 'Reducción de la jornada laboral a 37,5 horas' }).click();
+  await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
+  await expect(labor).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Quitar tema' }).click();
+  await expect(topic).toHaveValue('');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect(page.locator('select[name="direction"]')).toHaveCount(0);
+});

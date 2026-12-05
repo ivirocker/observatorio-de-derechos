@@ -125,3 +125,8 @@ Se incorpora cronología de actos relacionados, grado de respaldo documental del
 ### Cierre de validación de fase 1.2 (2026-12-05)
 
 La primera ejecución de fase 1.2 superó las pruebas unitarias, compilación y 44 de 46 pruebas E2E; dos recorridos quedaron desactualizados por la apertura automática de filtros con año y por la aparición de un segundo texto de resultado en la cronología. Se ajustan los recorridos al comportamiento nuevo, incluyendo el titular simplificado. Se añaden recuentos dinámicos por tema según los demás filtros, sin contar dos veces una ficha dentro de un tema, y pruebas de facetas con cero/una coincidencia. Pendiente verificar nueva CI y publicación antes de fase 2.
+
+
+## Fase 2: accesos rápidos por temas (2026-12-05)
+
+La fase 1.2 quedó publicada y verificada en [ejecución 47513199267](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47513199267). A petición del usuario se retira el filtro de sentido del voto y se ignoran parámetros antiguos; los votos y las fuentes de las fichas permanecen intactos. Se añaden nueve accesos visuales compactos con iconos SVG locales, recuentos compartidos con el desplegable y selección accesible mediante aria-pressed. El selector completo sigue disponible. Los accesos conservan año, búsqueda, grupo, legislatura y resultado; pulsar el activo o Quitar tema limpia solo el tema. Pruebas E2E de sincronización, navegación, cero coincidencias y compatibilidad con enlaces antiguos. Pendiente CI, publicación y aprobación del usuario antes de fase 3.

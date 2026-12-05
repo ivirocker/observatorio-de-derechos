@@ -1,3 +1,4 @@
+import { TopicQuickAccess } from '../components/TopicQuickAccess';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { useMemo, useRef, useState } from 'react';
 import { voteTopics, voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
@@ -10,7 +11,6 @@ import { formatDate, formatNumber, shortDate } from '../design-system/format';
 import { detailPath, initiativePath, paths, replaceParams, votePath, withParams } from '../navigation/routes';
 
 const pageSize = 20;
-const directions = { for: 'A favor', against: 'En contra', abstentions: 'Abstenciones' } as const;
 
 export function ParliamentPage({ votes, params, related, checkedOn }: {
   votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string;
@@ -29,18 +29,16 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   const outcome = params.get('outcome') ?? '';
   const explained = params.get('explained') === 'yes';
   const query = (params.get('q') ?? '').slice(0, 180);
-  const direction = params.get('direction');
-  const sense = direction === 'for' || direction === 'against' || direction === 'abstentions' ? direction : undefined;
   const groupAliases = useMemo(() => new Map(votes.flatMap((vote) =>
     vote.groups.map(({ id, label }) => [id, congressGroupFilterKey(label)] as const))), [votes]);
   const groupKey = groupAliases.get(group) ?? group;
   const { groups, documents } = useMemo(() => {
     const groups = new Map<string, string>();
     const documents = available.map((vote) => {
-      const groupEntries = vote.groups.map(({ label, tallies }) => {
+      const groupEntries = vote.groups.map(({ label }) => {
         const key = congressGroupFilterKey(label);
         if (!groups.has(key)) groups.set(key, congressGroupDisplayLabel(label));
-        return { key, tallies };
+        return key;
       });
       return { vote, groupEntries, searchable: normalized([citizenVoteTitle(vote), vote.title, vote.subject, vote.dossier,
         ...vote.changes.flatMap(({ title, legalReference }) => [title, legalReference])].join(' ')) };
@@ -48,7 +46,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     return { groups, documents };
   }, [available]);
   const set = (key: string, value: string) => replaceParams({
-    q: query, year, topic, legislature, group, outcome, explained: explained ? 'yes' : '', direction: sense ?? '',
+    q: query, year, topic, legislature, group, outcome, explained: explained ? 'yes' : '',
     [key]: value, page: key === 'page' ? value : '',
   });
   const terms = normalized(query).split(' ').filter(Boolean);
@@ -57,9 +55,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     if (!terms.every((term) => searchable.includes(term))) return false;
     if (explained && 'register' in vote.record) return false;
     if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== vote.outcome)) return false;
-    return groupKey
-      ? groupEntries.some(({ key, tallies }) => key === groupKey && (!sense || (tallies[sense] ?? 0) > 0))
-      : !sense || (vote.tallies[sense] ?? 0) > 0;
+    return !groupKey || groupEntries.includes(groupKey);
   }).map(({ vote }) => vote);
   const counts = new Map<string, number>();
   for (const vote of matching) for (const id of new Set(vote.topics)) counts.set(id, (counts.get(id) ?? 0) + 1);
@@ -69,8 +65,8 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, pageCount) : 1;
   const resetPath = related ? (related.kind === 'initiative' ? initiativePath(related.id) : detailPath(related.id)) : paths.parliament;
   const back = withParams(resetPath, { q: query, year, topic, legislature, group, outcome, explained: explained ? 'yes' : '',
-    direction: sense ?? '', page: page > 1 ? String(page) : '' });
-  const filtered = Boolean(query || year || topic || legislature || group || outcome || sense || explained);
+    page: page > 1 ? String(page) : '' });
+  const filtered = Boolean(query || year || topic || legislature || group || outcome || explained);
   const goToPage = (next: number) => {
     set('page', String(next));
     resultCount.current?.focus();
@@ -87,6 +83,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
       {related && <a href={paths.parliament}>Ver todas las votaciones</a>}
     </header>
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
+      <TopicQuickAccess selected={topic} counts={counts} onSelect={id => set('topic', id)} />
       <div className="vote-search-fields">
       <label className="field"><span>Tema</span><select name="topic" aria-label="Tema" value={topic} onChange={(event) => set('topic', event.target.value)}>
         <option value="">Todos los temas ({formatNumber(matching.length)})</option>
@@ -94,7 +91,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
       </select></label>
       <p className="vote-topic-help">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       </div>
-      <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || sense || outcome)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
+      <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
         <summary>Más filtros</summary>
         <div className="filter-grid">
       <label className="field"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
@@ -106,10 +103,6 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
         <option value="">Todos</option>
         {groupKey && !groups.has(groupKey) && <option value={groupKey}>Grupo sin coincidencias</option>}
         {[...groups].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select></label>
-      <label className="field"><span>Sentido del voto</span><select name="direction" value={sense ?? ''} onChange={(event) => set('direction', event.target.value)}>
-        <option value="">Todos</option>
-        {Object.entries(directions).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
       <label className="field"><span>Resultado</span><select name="outcome" value={outcome} onChange={(event) => set('outcome', event.target.value)}>
         <option value="">Todos</option>
