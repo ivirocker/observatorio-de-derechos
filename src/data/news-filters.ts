@@ -5,20 +5,8 @@ import { newsCitizenSummary } from './news-citizen-summary';
 import type { NewsItem } from './news';
 import type { CongressVote } from './congress-votes';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
-import { paths, withParams } from '../navigation/routes';
+export { newsPeriod, newsEventDate, newsEventPath } from './news-links';
 
-export function newsPeriod(params:URLSearchParams):7|30|90 {
-  return params.get('days')==='90'?90:params.get('days')==='30'?30:7;
-}
-export function newsEventDate(params:URLSearchParams,today:string) {
-  const on=params.get('on')??'';
-  if(!params.get('event')||!/^\d{4}-\d{2}-\d{2}$/.test(on)||on<'2020-01-01'||on>today)return undefined;
-  const time=Date.parse(on+'T00:00:00Z');
-  return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===on?on:undefined;
-}
-export function newsEventPath(item:NewsItem) {
-  return withParams(paths.news,{on:item.date,event:item.id,view:item.kind==='historical'||item.kind==='correction'?'archive':'',type:item.kind});
-}
 export type NewsSearchRow={item:NewsItem;topics:readonly VoteTopic[];text:string};
 export function newsSearchIndex(items:readonly NewsItem[],votes:ReadonlyMap<string,CongressVote>,initiatives:readonly ParliamentaryInitiative[]):NewsSearchRow[] {
   const summaries=new Map<string,ReturnType<typeof citizenVoteSummary>>();

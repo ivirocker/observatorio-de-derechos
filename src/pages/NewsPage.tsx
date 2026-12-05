@@ -69,14 +69,14 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   const restored=useRef(false);
   useEffect(()=>{
     if(pending||restored.current)return;
-    restored.current=true;
     try{
       const raw=sessionStorage.getItem('observatorio-news-scroll');
-      if(!raw)return;
+      if(!raw){restored.current=true;return;}
       const saved=JSON.parse(raw) as {path?:string;y?:number;id?:string;offset?:number};
-      if(saved.path!==back)return;
-      sessionStorage.removeItem('observatorio-news-scroll');
+      if(saved.path!==back){restored.current=true;return;}
       const frame=requestAnimationFrame(()=>{
+        restored.current=true;
+        try{sessionStorage.removeItem('observatorio-news-scroll');}catch{/* restricted storage */}
         const card=[...document.querySelectorAll<HTMLElement>('[data-news-id]')].find(el=>el.dataset.newsId===saved.id);
         const y=card&&Number.isFinite(saved.offset)?window.scrollY+card.getBoundingClientRect().top-saved.offset!:saved.y;
         if(typeof y==='number'&&Number.isFinite(y))window.scrollTo({top:Math.max(0,y),behavior:'instant'});

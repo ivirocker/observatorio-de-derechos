@@ -54,7 +54,7 @@ test('enlaces antiguos abren el archivo y la metodología queda plegada', async 
 test('las novedades no incluyen mociones ni trámites retirados del catálogo',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades?days=90&type=vote');
-  const feed=page.locator('.news-feed');
+  const feed=page.locator('.news-chronology');
   await expect(feed).toBeVisible();
   await expect(feed).toContainText('Violencia vicaria');
   await expect(feed).not.toContainText('Pacto Europeo sobre Migración y Asilo');
@@ -171,7 +171,7 @@ for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'ligh
   });
 }
 
-test('búsqueda, filtros temáticos, favoritos de tema y URL compartida',async({page,context})=>{
+test('búsqueda, filtros temáticos, favoritos de tema y URL compartida',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades?days=90&type=vote');
   const search=page.getByRole('searchbox',{name:'Buscar novedades'});
@@ -197,14 +197,33 @@ test('búsqueda, filtros temáticos, favoritos de tema y URL compartida',async({
   await expect(first).toBeVisible();
   const id=await first.getAttribute('data-news-id');
   const date=await first.locator('.card-meta time').getAttribute('datetime');
-  await context.grantPermissions(['clipboard-read','clipboard-write']);
-  await page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:undefined}));
+  await page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value:string)=>{document.documentElement.dataset.newsCopied=value;}}});});
   await first.getByRole('button',{name:/Compartir novedad/}).click();
-  const link=await page.evaluate(()=>navigator.clipboard.readText());
+  await expect(first.getByRole('status')).toHaveText('Enlace copiado.');
+  const link=await page.evaluate(()=>document.documentElement.dataset.newsCopied!);
   expect(new URLSearchParams(new URL(link).hash.split('?')[1]).get('event')).toBe(id);
   expect(new URLSearchParams(new URL(link).hash.split('?')[1]).get('on')).toBe(date);
   await page.goto(link);
   await expect(page.locator('.news-shared-banner')).toBeVisible();
   await expect(page.locator('.news-feed > li')).toHaveCount(1);
   await expect(page.locator('.news-feed > li')).toHaveAttribute('data-news-id',id!);
+});
+
+test('mantiene consulta y posición de la ficha al regresar',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+  await page.goto('./#/novedades?days=90&type=vote&page=2');
+  await expect(page.getByText('Completando el resumen con el historial editorial…',{exact:true})).toBeHidden({timeout:30000});
+  const entry=page.locator('.news-feed > li').last();
+  await expect(entry).toBeVisible();
+  const id=await entry.getAttribute('data-news-id');
+  await entry.locator('h2 a').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  const top=await entry.evaluate(el=>el.getBoundingClientRect().top);
+  await entry.locator('h2 a').click();
+  await expect(page.locator('.vote-detail h1')).toBeVisible();
+  await page.getByRole('link',{name:'Novedades: noticias y novedades'}).click();
+  await expect(page).toHaveURL(/page=2/);
+  const returned=page.locator('.news-feed > li').filter({has:page.locator('h2 a')}).last();
+  await expect(returned).toHaveAttribute('data-news-id',id!);
+  await expect.poll(()=>returned.evaluate(el=>Math.abs(el.getBoundingClientRect().top-top))).toBeLessThan(30);
 });

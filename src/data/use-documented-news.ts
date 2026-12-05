@@ -4,7 +4,7 @@ import { readEditorialHistory, type HistoryEntry } from './editorial-history';
 import { buildNews, newsStart } from './news';
 
 type Input = Omit<Parameters<typeof buildNews>[0], 'editions'> & { end?: string };
-// Archived version paths are immutable. Reuse validated fetch responses in this session.
+// Archived version paths are immutable. Reuse responses in this session; clear on validation failure.
 const archiveResponses = new Map<string,unknown>();
 export function useDocumentedNews(input: Input) {
   const { votes, register, catalog, inventory, today, days, end = today } = input;
@@ -23,7 +23,7 @@ export function useDocumentedNews(input: Input) {
       if(archiveResponses.size>=100)archiveResponses.delete(archiveResponses.keys().next().value!);
       archiveResponses.set(path,value);
       return value;
-    },start).then(editions=>{if(!abort.signal.aborted)setHistory({catalog,start,editions,state:'ready'});},()=>{if(!abort.signal.aborted)setHistory({catalog,start,editions:active,state:'partial'});});
+    },start).then(editions=>{if(!abort.signal.aborted)setHistory({catalog,start,editions,state:'ready'});},()=>{if(!abort.signal.aborted){archiveResponses.clear();setHistory({catalog,start,editions:active,state:'partial'});}});
     return ()=>abort.abort();
   },[catalog,start]);
   const current = history.catalog === catalog && history.start === start;

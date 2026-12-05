@@ -4,7 +4,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { PrimaryNavigation } from './components/PrimaryNavigation';
 import { madridDay } from './data/recent-votes';
 import { useDocumentedNews } from './data/use-documented-news';
-import { newsPeriod, newsEventDate } from './data/news-filters';
+import { newsPeriod, newsEventDate } from './data/news-links';
 import { loadCatalog, type CatalogResult } from './data/catalog';
 import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
 import { useCongressRegister } from './data/congress-register';
