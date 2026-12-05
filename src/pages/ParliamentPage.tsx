@@ -74,7 +74,8 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   return <section className="shell page content-section vote-index">
     <header className="vote-index-header">
       <h1>Votaciones del Congreso</h1>
-      <p className="lead">Qué se votó y cómo votó cada grupo.</p>
+      <p className="lead vote-tagline">Lo que votan. Lo que te afecta.</p>
+      <p className="vote-index-description">Qué se votó y cómo votó cada grupo.</p>
       <p className="vote-coverage">Cobertura parcial desde 2020
         {checkedOn && <> · Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></>}
       </p>

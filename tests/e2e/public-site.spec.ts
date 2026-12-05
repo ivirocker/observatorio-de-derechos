@@ -8,6 +8,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
   const response = await page.goto('./');
   expect(response?.ok()).toBe(true);
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
+  await expect(page.getByText('Lo que votan. Lo que te afecta.', { exact: true })).toBeVisible();
   const search = page.getByRole('searchbox', { name: 'Asunto o expediente' });
   await search.fill('sin coincidencia');
   await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();

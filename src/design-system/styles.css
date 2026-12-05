@@ -271,6 +271,8 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-index-header { padding: clamp(1rem, 3vw, 2.25rem); }
 .vote-index-header h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); }
 .vote-index-header .lead { color: inherit; margin: .65rem 0 0; }
+.vote-index-header .vote-tagline { font-weight: 650; text-wrap: balance; }
+.vote-index-description { font-size: .95rem; line-height: 1.5; margin: .35rem 0 0; }
 .vote-coverage { font-size: .86rem; margin-block: .8rem 0; }
 .vote-source-note { color: var(--muted); }
 .vote-search { background: var(--paper); border: 1px solid var(--line); padding: clamp(.85rem, 2.5vw, 1.65rem); margin-block: 1rem; border-radius: .45rem; }

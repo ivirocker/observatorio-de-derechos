@@ -19,7 +19,7 @@ Los PNG usan un fondo claro sólido. Se incluyen tamaños de 16, 32, 48, 180, 19
 
 ## Navegación
 
-La portada muestra las fichas de votación del Congreso. Los filtros usan parámetros del fragmento de URL para que la búsqueda se pueda recargar y compartir bajo el prefijo de Pages. Cada votación conserva su enlace directo. Las rutas históricas de normas e iniciativas llevan a sus votaciones vinculadas. El contexto, las fuentes y las correcciones editoriales se abren dentro de la ficha.
+La portada muestra las fichas de votación del Congreso bajo el lema aprobado «Lo que votan. Lo que te afecta.». El lema acompaña al titular, sin sustituir la explicación funcional ni el aviso de cobertura parcial. Los filtros usan parámetros del fragmento de URL para que la búsqueda se pueda recargar y compartir bajo el prefijo de Pages. Cada votación conserva su enlace directo. Las rutas históricas de normas e iniciativas llevan a sus votaciones vinculadas. El contexto, las fuentes y las correcciones editoriales se abren dentro de la ficha.
 
 ## Comprobaciones
 
