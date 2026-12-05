@@ -19,7 +19,7 @@ export function FilterSelect({ name, label, empty, value, options, onChange, dis
   return (
     <label className="field">
       <span>{label}</span>
-      <select name={name} value={value} autoComplete="off" disabled={disabled}
+      <select name={name} aria-label={label} value={value} autoComplete="off" disabled={disabled}
         onChange={(event) => onChange(event.target.value)}>
         {empty !== undefined && <option value="">{empty}</option>}
         {value && !options.includes(value) && <option value={value}>{value} (sin coincidencias)</option>}

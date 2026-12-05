@@ -75,7 +75,9 @@ for (const profile of profiles) {
     expect(legalBox.width).toBeCloseTo(gridBox.width,0);
     expect(legalBox.x + legalBox.width).toBeLessThanOrEqual(profile.width);
     expect(legalBox.y).toBeGreaterThan(resultBox.y);
-    const yearBox = (await filters.getByLabel('Año de votación', {exact:true}).boundingBox())!;
+    const year = filters.getByRole('combobox', {name:'Año de votación',exact:true});
+    await expect(year).toBeVisible();
+    const yearBox = (await year.boundingBox({timeout:5000}))!;
     if(profile.width >= 576) {
       expect(yearBox.width).toBeCloseTo(resultBox.width,0);
       expect(yearBox.y).toBeCloseTo(resultBox.y,0);
