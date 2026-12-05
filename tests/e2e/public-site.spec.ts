@@ -113,6 +113,7 @@ test('los accesos rápidos por temas sincronizan selección, recuento y filtros 
   const labor = shortcuts.locator('[data-topic="laboral"]');
   const housing = shortcuts.locator('[data-topic="vivienda"]');
   await expect(shortcuts.getByRole('button')).toHaveCount(9);
+  await expect(page.getByText('Recientes: votaciones celebradas en los últimos 7 días', { exact: false })).toBeVisible();
   await expect(labor).toHaveAccessibleName('Empleo y derechos laborales (1)');
   await expect(housing).toHaveAccessibleName('Vivienda (0)');
   await labor.click();

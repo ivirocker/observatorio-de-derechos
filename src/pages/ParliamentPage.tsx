@@ -1,3 +1,4 @@
+import { madridDay, recentVoteCounts } from '../data/recent-votes';
 import { TopicQuickAccess } from '../components/TopicQuickAccess';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { useMemo, useRef, useState } from 'react';
@@ -59,6 +60,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   }).map(({ vote }) => vote);
   const counts = new Map<string, number>();
   for (const vote of matching) for (const id of new Set(vote.topics)) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const recent = recentVoteCounts(matching, madridDay());
   const visible = topic ? matching.filter(vote => vote.topics.includes(topic)) : matching;
   const requestedPage = Number(params.get('page') ?? '1');
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
@@ -83,11 +85,11 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
       {related && <a href={paths.parliament}>Ver todas las votaciones</a>}
     </header>
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
-      <TopicQuickAccess selected={topic} counts={counts} onSelect={id => set('topic', id)} />
+      <TopicQuickAccess selected={topic} counts={counts} recent={recent} onSelect={id => set('topic', id)} />
       <div className="vote-search-fields">
       <label className="field"><span>Tema</span><select name="topic" aria-label="Tema" value={topic} onChange={(event) => set('topic', event.target.value)}>
         <option value="">Todos los temas ({formatNumber(matching.length)})</option>
-        {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label} ({formatNumber(counts.get(id) ?? 0)})</option>)}
+        {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label} ({formatNumber(counts.get(id) ?? 0)}){(recent.get(id) ?? 0) > 0 ? ' · ' + formatNumber(recent.get(id)!) + ' recientes' : ''}</option>)}
       </select></label>
       <p className="vote-topic-help">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       </div>

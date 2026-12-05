@@ -776,3 +776,6 @@ summary:hover { text-decoration: underline; }
 @media (min-width: 700px) { .topic-shortcuts-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; } .topic-shortcut-label { font-size: .9rem; } }
 @media (min-width: 1100px) { .topic-shortcuts-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
 @media (max-width: 350px) { .topic-shortcut { padding: .45rem; gap: .25rem; } .topic-shortcut-label { font-size: .75rem; } }
+
+.topic-recent { grid-column: 1 / -1; color: var(--vote-indigo); background: var(--vote-panel); border-radius: .2rem; padding: .12rem .25rem; font-size: .73rem; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; justify-self: start; }
+.topic-recent-guide { margin: .55rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }

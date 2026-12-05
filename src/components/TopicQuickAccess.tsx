@@ -14,8 +14,8 @@ const shortcuts = [
   { id: 'internacional', label: 'Internacional', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z' },
 ] as const satisfies readonly { id: VoteTopic; label: string; icon: string }[];
 
-export function TopicQuickAccess({ selected, counts, onSelect }: {
-  selected: VoteTopic | ''; counts: ReadonlyMap<string, number>; onSelect: (id: VoteTopic | '') => void;
+export function TopicQuickAccess({ selected, counts, recent, onSelect }: {
+  selected: VoteTopic | ''; counts: ReadonlyMap<string, number>; recent: ReadonlyMap<VoteTopic, number>; onSelect: (id: VoteTopic | '') => void;
 }) {
   return <section className="topic-shortcuts" aria-labelledby="topic-shortcuts-heading">
     <div className="topic-shortcuts-heading">
@@ -25,14 +25,17 @@ export function TopicQuickAccess({ selected, counts, onSelect }: {
     <div className="topic-shortcuts-grid" role="group" aria-label="Accesos rápidos por tema">
       {shortcuts.map(({ id, label, icon }) => {
         const count = counts.get(id) ?? 0;
+        const newCount = recent.get(id) ?? 0;
         return <button key={id} type="button" className="topic-shortcut" aria-pressed={selected === id}
-          aria-label={voteTopics[id] + ' (' + formatNumber(count) + ')'} data-topic={id}
+          aria-label={voteTopics[id] + ' (' + formatNumber(count) + ')' + (newCount ? ', ' + formatNumber(newCount) + ' recientes' : '')} data-topic={id}
           onClick={() => onSelect(selected === id ? '' : id)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={icon} /></svg>
           <span className="topic-shortcut-label">{label}</span>
           <span className="topic-shortcut-count" aria-hidden="true">{formatNumber(count)}</span>
+          {newCount > 0 && <span className="topic-recent" aria-hidden="true">{formatNumber(newCount)} recientes</span>}
         </button>;
       })}
     </div>
+    <p className="topic-recent-guide">Recientes: votaciones celebradas en los últimos 7 días (incluido hoy). No incluye actos antiguos incorporados ahora al catálogo.</p>
   </section>;
 }

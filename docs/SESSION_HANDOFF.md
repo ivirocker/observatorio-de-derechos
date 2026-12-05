@@ -130,3 +130,8 @@ La primera ejecución de fase 1.2 superó las pruebas unitarias, compilación y 
 ## Fase 2: accesos rápidos por temas (2026-12-05)
 
 La fase 1.2 quedó publicada y verificada en [ejecución 47513199267](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47513199267). A petición del usuario se retira el filtro de sentido del voto y se ignoran parámetros antiguos; los votos y las fuentes de las fichas permanecen intactos. Se añaden nueve accesos visuales compactos con iconos SVG locales, recuentos compartidos con el desplegable y selección accesible mediante aria-pressed. El selector completo sigue disponible. Los accesos conservan año, búsqueda, grupo, legislatura y resultado; pulsar el activo o Quitar tema limpia solo el tema. Pruebas E2E de sincronización, navegación, cero coincidencias y compatibilidad con enlaces antiguos. Pendiente CI, publicación y aprobación del usuario antes de fase 3.
+
+
+### Fase 2.1: indicador de votaciones recientes (2026-12-05)
+
+Fase 2 publicada y verificada en [ejecución 47514015934](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47514015934). Se añade indicador de actos celebrados durante los últimos siete días naturales, incluidos hoy y seis días previos en Madrid, tanto en los accesos rápidos como en el selector completo. No se confunde la incorporación de una ficha histórica con una votación reciente. Los recuentos respetan filtros, se calculan sobre fichas reconciliadas y no requieren una IA ni nuevas fuentes. Se añade prueba de límites temporales y deduplicación de temas. El usuario autoriza avanzar a fase 3 después de esta mejora.
