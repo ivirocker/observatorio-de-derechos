@@ -4,6 +4,7 @@ test('el contexto de la votación conserva la comparación, la corrección hist�
   await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
   const context = page.locator('.vote-context');
   await context.locator(':scope > summary').click();
+  await expect(context.getByRole('region', { name: '¿A quién afecta esta medida?' })).toContainText(/personas con discapacidad/i);
   const proposal = context.getByRole('region', { name: 'Propuesta', exact: true });
   await expect(proposal.getByText('Contenido de la propuesta pendiente de documentación.', { exact: false })).toBeVisible();
   const corrections = context.getByRole('region', { name: 'Historial de correcciones' });
@@ -35,4 +36,14 @@ test('distingue el voto del Congreso de los hitos de iniciativa, aprobación y e
   const approval = page.locator('.right-timeline li').filter({ has: page.locator('time[datetime="2022-09-21"]') });
   await expect(approval).toHaveCount(1);
   await expect(approval).toContainText('Aprobación de la disposición');
+});
+
+test('la ficha móvil muestra el colectivo de la enmienda y su fuente, sin heredarlo del tema', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260212-s159-v1');
+  const scope = page.locator('.citizen-summary-facts > div').filter({ has: page.getByText('¿A quién afectaba?', { exact: true }) });
+  await expect(scope).toContainText('Policía Canaria');
+  await expect(scope.getByRole('link', { name: 'Fuente sobre los colectivos' })).toHaveAttribute('href', /BOCG-15-B-97-4/);
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260930-s202-v3');
+  await expect(scope).toContainText('Falta confirmar los colectivos de este apartado concreto');
 });

@@ -4,6 +4,7 @@ import { congressVotes } from '../../src/data/congress-votes';
 import { citizenVoteTitle } from '../../src/data/citizen-vote-title';
 import { citizenVoteSummary, relatedCitizenVotes, citizenExplanationLevel } from '../../src/data/citizen-vote-summary';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
+import { readCatalog } from '../../shared/data/read-catalog.ts';
 import { parseCongressYear } from '../../shared/data/congress-register.ts';
 
 const inventory = JSON.parse(readFileSync('public/data/parliamentary/2026-12-04.3.json', 'utf8')) as ParliamentaryInventory;
@@ -13,7 +14,7 @@ describe('resumen ciudadano', () => {
     const summary = citizenVoteSummary(vote, inventory.initiatives);
     expect(summary.outcome).toContain('aprobó la devolución');
     expect(summary.consequence).toContain('impidió');
-    expect(summary.affected).toBe('Trabajadores por cuenta ajena');
+    expect(summary.affected).toContain('por cuenta ajena');
     expect(summary.comparison).toMatchObject({ before: '40 h', proposed: '37,5 h' });
   });
   it('no atribuye efectos de una iniciativa verificada a un acto no verificado', () => {
@@ -24,13 +25,14 @@ describe('resumen ciudadano', () => {
   });
   it('cubre el registro oficial y evita inferir efectos a partir de mayorías', () => {
     const rows = Array.from({ length: 7 }, (_, index) => String(2020 + index)).flatMap(year =>
-      parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+      parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year)).filter(row => row.retrievedOn <= '2026-12-05');
+    expect(rows.length).toBeGreaterThanOrEqual(125);
     const votes = congressVotes([], undefined, rows);
     for (const vote of votes) {
       const summary = citizenVoteSummary(vote, []);
       expect(summary.act.length).toBeGreaterThan(0);
-      if(!vote.explanation?.fact) expect(summary.affected).toContain('pendientes');
-      else expect(summary.affected).toBe(vote.explanation.fact.affected);
+      expect(summary.affected).not.toMatch(/^Colectivos concretos pendientes/);
+      expect(summary.affectedSource).toMatch(/^https:\/\/(?:www\.)?(?:congreso|boe)\.es\//);
       expect(summary.comparison).toBeUndefined();
       if (vote.outcome === 'unknown') expect(summary.outcome).toContain('requiere confirmación');
     }
@@ -47,7 +49,7 @@ describe('refinamiento del resumen ciudadano', () => {
   it('escoge el expediente del trámite de autónomos aunque también esté vinculado al decreto', () => {
     const vote = find('congreso-xiv-196-3');
     const summary = citizenVoteSummary(vote, inventory.initiatives);
-    expect(summary.affected).toBe('Trabajadores autónomos');
+    expect(summary.affected).toContain('autónomas');
     expect(summary.outcome).toContain('tramitar el decreto-ley como proyecto de ley');
     expect(summary.consequence).toContain('El proyecto caducó');
     expect(summary.consequence).toContain('no derogó');
@@ -100,4 +102,29 @@ it('diferencia la certeza del resultado y el contenido parcial de una enmienda',
   expect(b.explanation?.detailReason).toContain('umbral exacto');
   expect(citizenVoteSummary(b,[]).verification.level).toBe('partial');
   expect(citizenVoteSummary(b,[]).verification.detail).toContain('falta completar');
+});
+
+it('distingue el colectivo de una enmienda del de todo el proyecto', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2026.json', 'utf8')), '2026');
+  const votes = congressVotes([], inventory, rows);
+  const scope = (id: string) => citizenVoteSummary(votes.find(vote => vote.identity === id)!, inventory.initiatives);
+  expect(scope('congreso-15-20260212-s159-v1').affected).toContain('Policía Canaria');
+  expect(scope('congreso-15-20260212-s159-v2').affected).toContain('Barcelona');
+  expect(scope('congreso-15-20260930-s202-v3').context).toContain('Falta confirmar');
+  expect(scope('congreso-15-20260930-s202-v17').affected).toContain('Sin colectivo ciudadano directamente afectado');
+  expect(scope('congreso-15-20260923-s200-v10').affected).toContain('Autónomos');
+  expect(scope('congreso-15-20260923-s200-v11').context).toContain('trámite');
+});
+
+it('conserva los colectivos del corte normativo y del catálogo reconciliado', async () => {
+  const catalog = await readCatalog(async path => JSON.parse(readFileSync('public/data/' + path, 'utf8')));
+  for (const change of catalog.release.changes) expect(change.collectives.length, change.id).toBeGreaterThan(0);
+  const rows = Array.from({ length: 7 }, (_, index) => String(2020 + index)).flatMap(year =>
+    parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year))
+    .filter(row => row.retrievedOn <= '2026-12-05');
+  const votes = congressVotes(catalog.release.changes, inventory, rows, catalog.release.evidence);
+  expect(votes.length).toBeGreaterThanOrEqual(125);
+  for (const vote of votes) {
+    expect(citizenVoteSummary(vote, inventory.initiatives).affected, vote.id).not.toMatch(/^Colectivos concretos pendientes/);
+  }
 });
