@@ -131,7 +131,7 @@ export function App() {
       <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
     </section>;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
-    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} />;
+    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} />;
     if (vote) {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');

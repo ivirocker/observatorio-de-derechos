@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Situación jurídica
+
+- Separación entre resultado parlamentario y estado jurídico documentado, con fecha de revisión, alcance y fuentes. La falta de evidencia no implica entrada en vigor ni derogación.
+
 ## 2026-12-05 · Cómo vota cada partido
 
 - Filtro de discrepancias documentadas y enlace directo reproducible con copia al portapapeles.

@@ -1,3 +1,6 @@
+import { legalStatusLabels, voteLegalStatus } from '../data/vote-legal-status';
+import type { Catalog } from '../../shared/model/catalog.ts';
+import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { madridDay, recentVoteCounts } from '../data/recent-votes';
 import { TopicQuickAccess } from '../components/TopicQuickAccess';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
@@ -13,12 +16,13 @@ import { detailPath, initiativePath, paths, replaceParams, votePath, withParams 
 
 const pageSize = 20;
 
-export function ParliamentPage({ votes, params, related, checkedOn }: {
-  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string;
+export function ParliamentPage({ votes, params, related, checkedOn, inventory, catalog }: {
+  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string; inventory?: ParliamentaryInventory; catalog?: Catalog;
 }) {
   const relatedKind = related?.kind;
   const relatedId = related?.id;
   const resultCount = useRef<HTMLParagraphElement>(null);
+  const legalByVote = useMemo(() => new Map(votes.map(vote => [vote.id, voteLegalStatus(vote, inventory, catalog)])), [votes, inventory, catalog]);
   const [filtersExpanded, setFiltersExpanded] = useState<boolean | undefined>(undefined);
   const available = useMemo(() => relatedId ? votes.filter((vote) => relatedKind === 'initiative'
     ? vote.initiativeIds.includes(relatedId) : vote.changes.some((change) => change.id === relatedId)) : votes, [votes, relatedKind, relatedId]);
@@ -129,6 +133,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
             <VoteOutcome vote={vote} />
             {vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
           </div>
+          <p className="vote-legal-preview">Situación jurídica: <strong>{(legalByVote.get(vote.id)?.length ?? 0) > 1 ? 'Varias normas vinculadas' : legalStatusLabels[legalByVote.get(vote.id)?.[0]?.status ?? 'unknown']}</strong>{legalByVote.get(vote.id)?.[0]?.reviewedOn && (legalByVote.get(vote.id)?.length ?? 0) === 1 && <> · revisión <time dateTime={legalByVote.get(vote.id)![0]!.reviewedOn}>{shortDate(legalByVote.get(vote.id)![0]!.reviewedOn!)}</time></>}</p>
           <h2><a href={withParams(votePath(vote.id), { volver: back === paths.parliament ? '' : back })}>{citizenVoteTitle(vote)}</a></h2>
           {'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
           {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)

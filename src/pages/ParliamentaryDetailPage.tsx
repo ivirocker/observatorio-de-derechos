@@ -1,3 +1,5 @@
+import { LegalStatusOverview } from '../components/LegalStatusOverview';
+import { voteLegalStatus } from '../data/vote-legal-status';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { CitizenVoteOverview, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
 import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
@@ -171,6 +173,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back }: {
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
     </section>
     <CongressGroups groups={vote.groups} />
+    <LegalStatusOverview items={voteLegalStatus(vote, inventory, catalog)} />
     {(sessionUrl || officialUrl || documents.length > 0 || explanation?.officialText || explanation?.publicationExcerpt || explanation?.initiativeObject) && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
       <h2 id="vote-documents-heading">Documentación oficial</h2>
     {sessionUrl && sessionUrl !== officialUrl && <p className="vote-source"><a href={sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>

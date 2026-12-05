@@ -848,3 +848,20 @@ summary:hover { text-decoration: underline; }
 .comparison-copy-feedback { color: var(--vote-indigo); font-size: .85rem; font-weight: 650; }
 .comparison-options label span { text-decoration: none; }
 @media (max-width: 480px) { .comparison-share button { width: 100%; } }
+
+/* Phase 5: parliamentary outcome and legal status are separate facts. */
+.vote-legal-preview { margin: .25rem 0 0; color: var(--muted); font-size: .79rem; line-height: 1.4; overflow-wrap: anywhere; }
+.vote-legal-preview strong { color: var(--ink); font-weight: 650; }
+.vote-legal-overview { margin-block: clamp(1.3rem,4vw,2.65rem); min-inline-size: 0; }
+.vote-legal-overview h2 { font-size: clamp(1.3rem,3vw,1.8rem); margin-block: 0 .45rem; }
+.vote-legal-item { border: 1px solid var(--line); background: var(--paper); border-radius: .4rem; padding: clamp(.8rem,2.5vw,1.3rem); margin-block: .65rem; overflow-wrap: anywhere; }
+.vote-legal-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .7rem; }
+.vote-legal-label { display: inline-block; font-weight: 700; font-size: .92rem; color: var(--vote-indigo); background: var(--vote-panel); padding: .25rem .5rem; border-radius: .25rem; }
+.vote-legal-label[data-legal="unknown"] { color: var(--muted); background: var(--canvas); border: 1px solid var(--line); }
+.vote-legal-scope { font-size: .8rem; color: var(--muted); }
+.vote-legal-title { font-weight: 650; margin-block: .45rem; }
+.vote-legal-item p { line-height: 1.5; }
+.vote-legal-dates { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .5rem; margin-block: .65rem; }
+.vote-legal-dates div { background: var(--canvas); padding: .55rem .65rem; border-radius: .2rem; }
+.vote-legal-dates dt { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.vote-legal-dates dd { margin: .15rem 0 0; font-size: .9rem; font-weight: 650; }

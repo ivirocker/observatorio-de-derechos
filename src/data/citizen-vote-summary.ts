@@ -34,7 +34,7 @@ function comparison(row: ParliamentaryInitiative): Comparison | undefined {
   return { before: quantity(item.before), proposed: quantity(item.proposed), basis: item.before.basis };
 }
 
-function documentedInitiative(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]) {
+export function documentedInitiative(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]) {
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
   if (!record || record.verification.status !== 'verified') return undefined;
   const verified = initiatives.filter(row => row.verification.status === 'verified' && row.chamber === 'congress' &&

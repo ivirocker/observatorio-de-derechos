@@ -22,6 +22,9 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await page.goto('./' + link);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Qué se votó', exact: true })).toBeVisible();
+    const legal = page.getByRole('region', { name: 'Situación jurídica de la medida' });
+    await expect(legal).toBeVisible();
+    await expect(legal.locator('.vote-legal-label').first()).toBeVisible();
     const citizen = page.locator('.citizen-summary');
     await expect(citizen).toBeVisible();
     await expect(citizen.locator('.citizen-verification')).toBeVisible();

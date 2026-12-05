@@ -199,3 +199,8 @@ Fase 3 publicada y verificada en [ejecución 47514688327](https://github.com/ivi
 ### Fase 4.1: discrepancias y enlace compartible (2026-12-05)
 
 Fase 4 inicial publicada con éxito en [ejecución 47515785983](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47515785983). A petición del usuario se añade filtro de discrepancias (conjuntos de sentidos de voto distintos entre al menos dos grupos, con recuento completo de todos) al resumen y matriz; ausencia y cero no se consideran discrepancia por sí solos. Se añade URL directa y copia al portapapeles con alternativa manual, conservando todos los parámetros y navegación de regreso. La URL utiliza el catálogo disponible, no un corte congelado. Pruebas unitarias de discrepancias y E2E de copia, reapertura y retorno. Pendiente comprobar nueva CI y publicación. No iniciar fase 5 sin autorización.
+
+
+## Fase 5: situación jurídica de la medida (2026-12-05)
+
+Fase 4.1 publicada y verificada en [ejecución 47516507283](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47516507283); filtro de discrepancias opcional y desactivado por defecto. El usuario autoriza fase 5. Se añade situación jurídica independiente del resultado parlamentario, resumen en listado y bloque de detalle con alcance, revisión, fechas y fuentes legibles. Se reutilizan expedientes verificados inequívocamente vinculados y normas verificadas con hitos oficiales; no se presume vigencia actual ni se confunde caducidad del proyecto con derogación del decreto. Los casos sin evidencia quedan pendientes. Pruebas unitarias y recorrido de todas las fichas a 320 px. Pendiente CI, publicación y aprobación antes de fase 6.

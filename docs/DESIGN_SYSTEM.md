@@ -58,3 +58,7 @@ Barra SVG proporcional compacta, con orden estable a favor / en contra / abstenc
 La entrada de portada usa una acción índigo discreta; vista separada con selección por tema, periodo y grupos. Resumen común con barras horizontales y cinco categorías explícitas, sin ranking. Tabla de recuentos exactos en orden de fecha, con región de desplazamiento horizontal confinada al componente en móvil, encabezados semánticos y enlaces a fichas. Sin nuevas dependencias y con variables de ambos temas.
 
 El bloque de comparación incorpora una casilla de discrepancias con criterio explícito, campo de enlace de solo lectura y botón de copia; en móvil el botón ocupa el ancho disponible. El estado de selección no utiliza tachados.
+
+## Situación jurídica
+
+Bloque independiente con etiqueta neutral, alcance de expediente/norma y fecha de revisión, fechas acreditadas y fuentes desplegables. Estado pendiente en tono discreto; los estados no comparten colores de sentido de voto. Resumen compacto en listado; varios instrumentos vinculados se desglosan en ficha. Evitar confundir aprobación con vigencia y no ocultar incertidumbres.
