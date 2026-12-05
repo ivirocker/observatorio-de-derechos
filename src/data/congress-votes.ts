@@ -57,7 +57,9 @@ function mergeVotes(prior: CongressVote, next: CongressVote): CongressVote {
   const groups = fuller.map((group) => {
     const matching = other.find((candidate) => (candidate.id === group.id || groupNameKey(candidate.label) === groupNameKey(group.label)) &&
       directions.every((key) => candidate.tallies[key] === group.tallies[key]));
-    return matching ? { ...group, sources: unique([...(group.sources ?? []), ...(matching.sources ?? [])]) } : group;
+    const editorial = fuller === preferred.groups ? group : matching;
+    return matching ? { ...group, id: editorial?.id ?? group.id, label: editorial?.label ?? group.label,
+      sources: unique([...(group.sources ?? []), ...(matching.sources ?? [])]) } : group;
   });
   return { ...preferred, id: prior.id, identity: prior.identity ?? next.identity,
     aliases: unique([...prior.aliases, ...next.aliases]), sourceUrls: unique([...prior.sourceUrls, ...next.sourceUrls]),
@@ -70,10 +72,22 @@ function mergeVotes(prior: CongressVote, next: CongressVote): CongressVote {
 export function congressVotes(changes: readonly Change[], data?: ParliamentaryInventory, register: readonly CongressRegisterVote[] = [],
   evidence: readonly Evidence[] = []): CongressVote[] {
   const rows = new Map<string, CongressVote>();
+  const aliasKeys = new Map<string, string>();
   const add = (row: CongressVote) => {
-    const key = row.identity ?? row.id;
-    const prior = rows.get(key);
-    rows.set(key, prior ? mergeVotes(prior, row) : row);
+    const canonical = row.identity ?? row.id;
+    const previousKey = aliasKeys.get(row.id);
+    const previousRow = previousKey ? rows.get(previousKey) : undefined;
+    // Un ID editorial idéntico mantiene su continuidad cuando se acredita el número oficial.
+    const compatible = previousRow && (!previousRow.identity || !row.identity || previousRow.identity === row.identity);
+    const key = row.identity ?? (compatible ? previousKey : undefined) ?? canonical;
+    let prior = rows.get(key);
+    if (compatible && previousKey && previousKey !== key) {
+      rows.delete(previousKey);
+      prior = prior ? mergeVotes(previousRow, prior) : previousRow;
+    }
+    const merged = prior ? mergeVotes(prior, row) : row;
+    rows.set(key, merged);
+    for (const alias of merged.aliases) aliasKeys.set(alias, key);
   };
   const initiatives = new Map(data?.initiatives.map((row) => [row.id, row]));
   const legacyUrls = new Map(evidence.map(({ id, url }) => [id, url]));

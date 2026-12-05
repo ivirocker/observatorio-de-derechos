@@ -30,6 +30,12 @@ export function congressIdentity({ id, date, legislature, session, number, urls 
   if (keys.length === 1) return keys[0];
   // Correspondencia ya documentada en el proyecto: acta de la sesión 85, votación 12.
   if (id === 'congreso-xiv-eutanasia-conjunto' && date === '2021-03-18') return 'congreso-14-20210318-s85-v12';
+  // Compatibilidad con los identificadores publicados antes de incluir itemKey en la proyección.
+  const legacy = /^congreso-(xiv|xv)-(?:s|[a-z-]+-sesion-)(\d+)-(?:v)?(\d+)$/.exec(id);
+  if (legacy && (!leg || legislatureNumber(legacy[1] ?? '') === leg)) {
+    return 'congreso-' + legislatureNumber(legacy[1] ?? '') + '-' + date.replaceAll('-', '') +
+      '-s' + Number(legacy[2]) + '-v' + Number(legacy[3]);
+  }
   return undefined;
 }
 
@@ -60,8 +66,14 @@ export function validateCongressIdentities(dataset: Dataset, inventory: Parliame
       date: vote.date, tallies: vote.tallies, source: 'registro' })),
   ];
   const byKey = new Map<string, AuditRow[]>();
+  const byId = new Map<string, AuditRow>();
   const byDate = new Map<string, AuditRow[]>();
   for (const row of rows) {
+    const previous = byId.get(row.id);
+    if (previous && ((row.key && previous.key && row.key !== previous.key) || !sameKnownTallies(row.tallies, previous.tallies))) {
+      throw new Error('Identificador reutilizado con datos incompatibles: ' + row.id);
+    }
+    if (!previous || row.key) byId.set(row.id, row);
     if (row.key) {
       const known = byKey.get(row.key) ?? [];
       for (const prior of known) {
@@ -76,7 +88,7 @@ export function validateCongressIdentities(dataset: Dataset, inventory: Parliame
     byDate.set(row.date, daily);
   }
   for (const row of rows.filter(({ key }) => !key)) {
-    const possible = (byDate.get(row.date) ?? []).find((other) => other !== row && other.source !== row.source &&
+    const possible = (byDate.get(row.date) ?? []).find((other) => other !== row && other.id !== row.id && other.source !== row.source &&
       directions.every((key) => row.tallies[key] !== null && row.tallies[key] === other.tallies[key]));
     if (possible) throw new Error('Identidad parlamentaria pendiente de cotejo: ' + row.id + ' / ' + possible.id);
   }

@@ -33,6 +33,19 @@ describe('identidad única de las votaciones del Congreso', () => {
     expect(() => consolidateCongressRegister([record, { ...record, tallies: { ...record.tallies, for: 172 } }])).toThrow('incompatibles');
   });
 
+  it('conserva los nombres editoriales de grupos y sus fuentes al ampliar el desglose', () => {
+    const editorialGroup = { name: 'Grupo Parlamentario Vasco (EAJ-PNV)', parties: ['EAJ-PNV'],
+      for: 1, against: 0, abstentions: 0, references: ['acta'], affiliationReferences: [] };
+    const withGroup = { ...change, votes: [{ ...legacy, groups: [editorialGroup] }] };
+    const official = { ...record, groups: [
+      { label: 'GV (EAJ-PNV)', tallies: { for: 1, against: 0, abstentions: 0 } },
+      { label: 'GS', tallies: { for: 170, against: 177, abstentions: 1 } },
+    ] };
+    const row = congressVotes([withGroup], undefined, [official],
+      [{ id: 'acta', url: url.replace('.json', '.pdf'), title: 'Acta', institution: 'Congreso', locator: '1' }])[0];
+    expect(row?.groups.find(({ label }) => label === editorialGroup.name)?.sources).toContain(url);
+  });
+
   it('fusiona la ficha editorial y el registro, conserva enlaces y resultados y no fusiona votos distintos', () => {
     const rows = congressVotes([change], undefined, [record, second, record]);
     expect(rows).toHaveLength(2);

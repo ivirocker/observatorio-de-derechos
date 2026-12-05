@@ -30,12 +30,16 @@ export function consolidateCongressRegister(votes: readonly CongressRegisterVote
     if (!prior) { rows.set(key, vote); continue; }
     if (!isDeepStrictEqual(prior.tallies, vote.tallies) || prior.byAssent !== vote.byAssent ||
         (prior.dossier && vote.dossier && prior.dossier !== vote.dossier) ||
-        (prior.groups.length && vote.groups.length && !isDeepStrictEqual(prior.groups, vote.groups))) {
+        (prior.groups.length && vote.groups.length && !isDeepStrictEqual(
+          [...prior.groups].sort((a, b) => a.label.localeCompare(b.label)),
+          [...vote.groups].sort((a, b) => a.label.localeCompare(b.label))))) {
       throw new Error('Versiones incompatibles de la votación ' + key + '. Requiere cotejo.');
     }
-    const latest = vote.retrievedOn > prior.retrievedOn || (vote.retrievedOn === prior.retrievedOn && vote.url > prior.url) ? vote : prior;
+    // Mantiene la huella del documento que realmente acredita el desglose.
+    const richer = Boolean(prior.groups.length) !== Boolean(vote.groups.length) ? (prior.groups.length ? prior : vote) : undefined;
+    const latest = richer ?? (vote.retrievedOn > prior.retrievedOn || (vote.retrievedOn === prior.retrievedOn && vote.url > prior.url) ? vote : prior);
     const older = latest === prior ? vote : prior;
-    rows.set(key, { ...latest, dossier: latest.dossier ?? older.dossier, groups: latest.groups.length ? latest.groups : older.groups });
+    rows.set(key, { ...latest, dossier: latest.dossier ?? older.dossier });
   }
   return [...rows.values()];
 }
