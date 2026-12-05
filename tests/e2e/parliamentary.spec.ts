@@ -14,7 +14,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByText('Devolución aprobada', { exact: true })).toBeVisible();
   await expect(page.getByText('Qué significaba votar a favor')).toBeHidden();
   await expect(page.getByText('178', { exact: true })).toBeVisible();
-  const chart = page.locator('.vote-result .vote-distribution-bar');
+  const chart = page.locator('.vote-result .congress-tally-panel .vote-distribution-bar');
   await expect(chart).toBeVisible();
   await expect(chart.locator('rect')).toHaveCount(2);
   await expect(page.locator('.vote-result .vote-percentage')).toHaveText(['51,1 %', '48,9 %', '0 %']);

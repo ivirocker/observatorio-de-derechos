@@ -164,7 +164,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
     </header>
     <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} />
-    {explanation?.detailPending && <p className="vote-review"><strong>Falta completar el contenido de la propuesta.</strong>{' '}{explanation.detailReason}</p>}
+    {explanation?.detailPending && citizenSummary.verification.level !== 'documented' && <p className="vote-review"><strong>Falta completar el contenido de la propuesta.</strong>{' '}{explanation.detailReason}</p>}
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {decision.formalLabel && <p>El recuento corresponde a la enmienda de devolución, no a la aprobación del proyecto.</p>}
@@ -187,6 +187,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
         <section className="vote-explainer" aria-labelledby="vote-scope-heading">
           <h2 id="vote-scope-heading">Alcance de la votación</h2>
           <VoteExplanationDetails summary={citizenSummary} />
+          {explanation?.detailPending && citizenSummary.verification.level === 'documented' && <p className="vote-source-note">Alcance del registro original: {explanation.detailReason}</p>}
           {explanation && !citizenSummary.scope && <p className="vote-source-note">{explanation.scope}</p>}
           {decision.formalLabel && <p><a href={returnRuleSource}>Reglamento del Congreso · artículo 112</a></p>}
           {(citizenTitle !== vote.title || vote.subject !== citizenTitle) && <details className="right-disclosure vote-technical">
