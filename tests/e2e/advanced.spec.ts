@@ -18,15 +18,22 @@ test('combina el año y el grupo y muestra la fuente del recuento', async ({ pag
   await expect(group.getByRole('link', { name: /Fuente del recuento/ }).first()).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
 });
 
-test('las secciones retiradas quedan fuera de la navegación y sus rutas antiguas', async ({ page }) => {
+test('las secciones retiradas quedan fuera de la navegación y solo se recuperan las vistas informativas aprobadas', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso', exact: true })).toBeVisible();
-  await expect(page.locator('header a, footer a')).toHaveCount(3);
-  for (const route of ['asistente', 'radar', 'panorama', 'cronologia', 'metodologia', 'fuentes']) {
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' });
+  await expect(nav.getByRole('link')).toHaveCount(4);
+  for (const route of ['asistente', 'radar', 'panorama', 'cronologia']) {
+    await expect(page.locator('header a[href="#/' + route + '"], footer a[href="#/' + route + '"], .primary-nav a[href="#/' + route + '"]')).toHaveCount(0);
     await page.goto('./#/' + route);
     await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
   }
-  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
+  for (const [route, heading] of [['acerca', 'Acerca del Observatorio'], ['metodologia', 'Metodología y criterios'], ['fuentes', 'Fuentes y fiabilidad']] as const) {
+    await page.goto('./#/' + route);
+    await expect(page.getByRole('heading', { name: heading, exact: true, level: 1 })).toBeVisible();
+    await expect(nav.getByRole('link')).toHaveCount(4);
+  }
+  await nav.getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
 });
 
