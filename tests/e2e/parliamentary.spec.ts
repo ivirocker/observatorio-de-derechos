@@ -184,3 +184,14 @@ test('la cronología identifica el acto actual, el resumen verificado y conserva
   await page.getByText('Denominación y objeto oficiales', { exact: true }).click();
   await expect(page.getByText(/Tramitación como proyecto de ley por el procedimiento de urgencia del Real Decreto-ley 13\/2022/).first()).toBeVisible();
 });
+
+test('muestra la cobertura diferenciando adquisición y revisión jurídica',async({page})=>{
+  await page.goto('./#/parlamento');
+  const summary=page.getByText('Cobertura y calidad de los datos',{exact:true});
+  await summary.click();
+  const coverage=page.locator('.documentary-coverage');
+  await expect(coverage).toContainText('Con resultado formal documentado');
+  await expect(coverage).toContainText('Revisión del catálogo jurídico');
+  await expect(coverage).toContainText('Sesiones recuperadas / localizadas');
+  await expect(coverage).toContainText('Trabajos pendientes');
+});

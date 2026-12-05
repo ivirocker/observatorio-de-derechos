@@ -183,7 +183,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <summary>Estado de la documentación</summary>
       <dl className="vote-documentary-facts">
         <div><dt>Resultado formal</dt><dd>{vote.outcome==='unknown'?'Pendiente de confirmación':'Resultado documentado'}</dd></div>
-        <div><dt>Recuento</dt><dd>{Object.values(vote.tallies).every(value=>value!==null)?'Tres sentidos disponibles':registration?.byAssent==='yes'?'Por asentimiento':'Datos numéricos incompletos'}</dd></div>
+        <div><dt>Recuento</dt><dd>{registration?.byAssent==='yes'?'Por asentimiento':(['for','against','abstentions'] as const).every(key=>vote.tallies[key]!==null)?'Tres sentidos disponibles':'Datos numéricos incompletos'}</dd></div>
         <div><dt>Desglose de grupos</dt><dd>{vote.groups.length?formatNumber(vote.groups.length)+' grupos registrados':'Pendiente de recuperar'}</dd></div>
         <div><dt>Expediente</dt><dd>{vote.dossier??'Pendiente de identificar'}</dd></div>
         <div><dt>Explicación</dt><dd>{citizenSummary.verification.label}</dd></div>

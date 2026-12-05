@@ -42,10 +42,6 @@ export function explainCongressRecord(row: CongressRegisterVote): VoteExplanatio
     'Aceptar la tramitación en lectura única.', 'Rechazar esa forma de tramitación.');
   else if (/convalidaci[oó]n o derogaci[oó]n/.test(all)) stage = meanings('Convalidación de un decreto-ley.',
     'Mantener el decreto-ley.', 'Votar contra su convalidación.');
-  else if (/votaci[oó]n de conjunto/.test(sub.toLowerCase())) stage = meanings('Votación del texto en conjunto.',
-    'Apoyar el texto sometido a votación.', 'Rechazar ese texto.');
-  else if (/enmienda/.test(sub.toLowerCase()) && !/dictamen/.test(sub.toLowerCase())) stage = meanings('Votación de cambios concretos, no de toda la ley.',
-    'Aceptar las enmiendas sometidas a votación.', 'Rechazar esas enmiendas.');
   else if (/proposici(?:[oó]n|ones) no de ley|moci(?:[oó]n|ones)(?:\s|$)/.test(all)) stage = meanings('Iniciativa de impulso político; no modifica por sí sola una ley.',
     'Apoyar la petición concreta sometida a votación.', 'Rechazar esa petición concreta.');
   else if (/avocaci[oó]n/.test(all)) stage = meanings('Competencia para deliberar y votar el proyecto.',

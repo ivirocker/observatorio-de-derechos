@@ -59,3 +59,19 @@ it('la incorporación histórica mantiene su categoría y fecha al ampliar el in
   expect(month).toHaveLength(2);
   expect(month.find(item=>item.kind==='vote')?.date).toBe('2026-11-15');
 });
+
+it('no pierde actos, desgloses ni fuentes previas y acepta una cifra antes desconocida',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'observatorio-preservation-'));
+  const detailUrl=row.url.replace('.json','.pdf');
+  const first={...row,detailUrl,groups:[{label:'Grupo de prueba',tallies:row.tallies}]};
+  const partial={...row,url:row.url.replace('Votacion001','Votacion002'),tallies:{...row.tallies,abstentions:null}};
+  try {
+    await publishCongressRegister([first,partial],'2026-12-04',dir);
+    await publishCongressRegister([{...row,retrievedOn:'2026-12-05'},{...partial,retrievedOn:'2026-12-05',tallies:row.tallies}],'2026-12-05',dir);
+    await publishCongressRegister([{...row,tallies:{...row.tallies,for:100},retrievedOn:'2026-12-06'}],'2026-12-06',dir);
+    const saved=JSON.parse(await readFile(join(dir,'2025.json'),'utf8')) as CongressRegisterVote[];
+    expect(saved).toHaveLength(2);
+    expect(saved.find(v=>v.url===first.url)).toMatchObject({detailUrl,groups:first.groups,tallies:first.tallies});
+    expect(saved.find(v=>v.url===partial.url)?.tallies).toEqual(row.tallies);
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});

@@ -1,6 +1,7 @@
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { congressSourceKey } from '../../shared/data/congress-register.ts';
+import { congressFactsReviewedOn } from '../../shared/data/reviewed-congress-facts.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import type { CongressVote } from './congress-votes';
 import type { HistoryEntry } from './editorial-history';
@@ -64,6 +65,16 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
       for (const correction of row.corrections) {
         const proof = sourcesFor(correction.evidenceIds,inventory.evidence);
         if (proof.length) add({id:'correction:'+row.id+':'+correction.on+':'+correction.reason,kind:'correction',date:correction.on,title:row.title,description:correction.reason,voteId:vote.id,sources:proof});
+      }
+    }
+    const reviewed=vote.explanation?.fact;
+    if (reviewed?.law && reviewed.outcome===vote.outcome) {
+      const law=reviewed.law;
+      const publication=withoutSenate([law.source]);
+      const instrument=instrumentId(publication);
+      if (instrument && law.publishedOn<=congressFactsReviewedOn) {
+        add({id:'legal:'+instrument+':Publicación en el BOE:'+law.publishedOn,kind:'legal',date:law.publishedOn,title:law.title,description:'Publicación oficial del instrumento; no acredita por sí sola la vigencia actual de cada artículo.',voteId:vote.id,sources:publication});
+        if(law.repealedOn && law.repealedOn<=congressFactsReviewedOn) add({id:'legal:'+instrument+':Derogación:'+law.repealedOn,kind:'legal',date:law.repealedOn,title:law.title,description:reviewed.consequence,voteId:vote.id,sources:withoutSenate([law.source,reviewed.resultSource])});
       }
     }
     if (catalog) for (const change of vote.changes) {

@@ -69,8 +69,21 @@ export async function publishCongressRegister(votes: readonly CongressRegisterVo
   for(const [id,prior] of previous??[]) {
     if(!incoming.has(id)) { incoming.set(id,prior); continue; }
     const next=incoming.get(id)!;
-    if(!isDeepStrictEqual(prior.tallies,next.tallies)||prior.byAssent!==next.byAssent) {
-      console.warn('Discrepancia de recuento en '+id+'; se conserva el registro publicado hasta cotejo.');
+    const directions=['for','against','abstentions'] as const;
+    const compatible=prior.byAssent===next.byAssent && directions.every(key=>prior.tallies[key]===null || next.tallies[key]===null || prior.tallies[key]===next.tallies[key]);
+    try {
+      if(!compatible) throw Error('recuento incompatible');
+      if(!isDeepStrictEqual(prior.tallies,next.tallies)) {
+        // Accept an independently acquired, strictly more complete row; never combine partial totals from different documents.
+        if(!directions.every(key=>prior.tallies[key]===null || next.tallies[key]===prior.tallies[key]) || prior.groups.length) throw Error('recuento incompleto');
+        if(prior.dossier && next.dossier && prior.dossier!==next.dossier) throw Error('expediente incompatible');
+        const enriched=consolidateCongressRegister([{...prior,tallies:next.tallies,groups:[]},next])[0]!;
+        incoming.set(id,{...enriched,url:next.url,sha256:next.sha256,retrievedOn:next.retrievedOn});
+      } else {
+        incoming.set(id,consolidateCongressRegister([prior,next])[0]!);
+      }
+    } catch {
+      console.warn('Discrepancia de datos en '+id+'; se conserva el registro publicado hasta cotejo.');
       incoming.set(id,prior);
     }
   }
