@@ -160,3 +160,8 @@ Fase 4.1 publicada y verificada en [ejecución 47516507283](https://github.com/i
 ### Fase 5.1: filtro de situación jurídica (2026-12-05)
 
 Se añade filtro opcional por situación jurídica en Más filtros, independiente del resultado parlamentario; conserva criterios al volver y actualiza las facetas de temas. La fase 5 original no se publicó: CI superó unitarias/integración y compilación, pero el artefacto excedió 115 kB gzip de JavaScript inicial. Se extrae el selector de iniciativa documentada y se carga la vista del listado de forma diferida, sin relajar el presupuesto. Se añade prueba E2E de coincidencia, ausencia y retorno. Pendiente verificar la nueva CI y publicación antes de fase 6.
+
+
+### Verificación de fase 5.1
+
+La ejecución 47518552669 supera 161 pruebas unitarias e integración, lint, tipos, validación de datos y presupuesto de carga (106153 bytes gzip frente a 115000). 49 de 50 pruebas E2E pasan; audita 112 fichas a 320 px. La única prueba fallida espera el nombre accesible exacto del enlace de regreso, cuyo pseudoelemento añade un carácter. Se fija aria-label explícito, se comprueba que la URL preserve el filtro y se amplía la auditoría de las 112 fichas para contrastar la igualdad del estado jurídico del listado y detalle. Se conserva el límite de tamaño original. Nueva ejecución pendiente.

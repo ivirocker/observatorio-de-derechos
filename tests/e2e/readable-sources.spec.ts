@@ -5,11 +5,14 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('./#/parlamento');
   await expect(page.locator('.vote-card').first()).toBeVisible();
-  const links = new Map<string, string>();
+  const links = new Map<string, { title: string; legal: string }>();
   for (;;) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     expect(await page.locator('.vote-card h2').evaluateAll(nodes => nodes.every(node => parseFloat(getComputedStyle(node).fontSize) <= 23))).toBe(true);
-    for (const [link, title] of await page.locator('.vote-card h2 a').evaluateAll(nodes => nodes.map(node => [node.getAttribute('href')!, node.textContent!.trim()] as const))) links.set(link, title);
+    for (const { link, title, legal } of await page.locator('.vote-card').evaluateAll(nodes => nodes.map(node => {
+      const anchor = node.querySelector('h2 a')!;
+      return { link: anchor.getAttribute('href')!, title: anchor.textContent!.trim(), legal: node.querySelector('.vote-legal-preview strong')!.textContent!.trim() };
+    }))) links.set(link, { title, legal });
     const next = page.getByRole('button', { name: 'Siguiente', exact: true });
     if (!(await next.count()) || await next.isDisabled()) break;
     const first = await page.locator('.vote-card h2 a').first().getAttribute('href');
@@ -18,13 +21,15 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   }
   expect(links.size).toBeGreaterThan(70);
   console.log('Fichas auditadas: ' + links.size);
-  for (const [link, title] of links) {
+  for (const [link, { title, legal: expectedLegal }] of links) {
     await page.goto('./' + link);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Qué se votó', exact: true })).toBeVisible();
     const legal = page.getByRole('region', { name: 'Situación jurídica de la medida' });
     await expect(legal).toBeVisible();
     await expect(legal.locator('.vote-legal-label').first()).toBeVisible();
+    const actualLegal = [...new Set(await legal.locator('.vote-legal-label').allTextContents())].join(' · ');
+    expect(actualLegal, link + ' situación jurídica en listado y ficha').toBe(expectedLegal);
     const citizen = page.locator('.citizen-summary');
     await expect(citizen).toBeVisible();
     await expect(citizen.locator('.citizen-verification')).toBeVisible();
