@@ -981,7 +981,7 @@ summary:hover { text-decoration: underline; }
 @media print{.vote-brief,.vote-law-timeline{break-inside:avoid}}
 
 /* Primary civic navigation: persistent across routes, without covering the document. */
-:root { --primary-nav-space: calc(6.5rem + env(safe-area-inset-bottom, 0px)); scroll-padding-top: var(--site-header-height, 4.75rem); scroll-padding-bottom: var(--primary-nav-space); }
+:root { --primary-nav-space: calc(var(--primary-nav-height, calc(5.75rem + env(safe-area-inset-bottom, 0px))) + .75rem); scroll-padding-top: var(--site-header-height, 4.75rem); scroll-padding-bottom: var(--primary-nav-space); }
 #root { padding-bottom: var(--primary-nav-space); }
 .primary-nav {
   position: fixed; inset-inline: 0; bottom: 0; z-index: 20;
@@ -1155,3 +1155,23 @@ summary:hover { text-decoration: underline; }
   .header-dialog-heading h2 { font-size: 1.06rem; }
 }
 @media print { .header-reading-progress, .header-dialog { display: none; } }
+
+/* Responsive: safe areas and short landscape viewports, without hiding content or controls. */
+@media screen {
+  .shell { max-inline-size: calc(100% - 2 * max(1rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); }
+  .header-dialog {
+    max-inline-size: calc(100% - 2 * max(.75rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+    max-block-size: calc(100vh - 2rem);
+    max-block-size: calc(100dvh - max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px)));
+  }
+  .header-search-form input, .header-share-url { font-size: 1rem; }
+}
+@media screen and (pointer: coarse) {
+  .comparison-share input { font-size: 1rem; }
+}
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .header-layout { min-height: 3.25rem; }
+  .primary-nav { padding-block-start: .25rem; padding-block-end: calc(.25rem + env(safe-area-inset-bottom, 0px)); }
+  .primary-nav-link { flex-direction: row; min-height: 2.75rem; gap: .35rem; padding: .3rem .25rem; }
+  .primary-nav-link:has(.primary-nav-news) { padding-inline-end: 1.5rem; }
+}
