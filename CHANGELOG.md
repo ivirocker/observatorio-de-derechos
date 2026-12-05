@@ -2,7 +2,7 @@
 
 ## 2026-12-05 · Fichas visuales
 
-- Lectura individual de las 42 fichas seleccionadas, cuatro nuevos resultados contrastados, índice interno, iconos temáticos, resumen, cronología y grupos adaptados a móvil.
+- Lectura individual de las 42 fichas seleccionadas, seis nuevos resultados contrastados, magnitudes con alcance explícito, índice interno, iconos temáticos, resumen, cronología y grupos adaptados a móvil.
 
 ## 2026-12-05 · Alcance material del Observatorio
 

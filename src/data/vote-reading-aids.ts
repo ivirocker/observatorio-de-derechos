@@ -2,7 +2,7 @@ import type { CongressVote } from './congress-votes';
 import { readableSourceUrls } from './readable-sources';
 import type { LegalStatusItem } from './vote-legal-status';
 
-export type ReadingAid={headline:string;point:string;limit:string};
+export type ReadingAid={headline:string;point:string;limit:string;metric?:{value:string;label:string};milestones?:readonly {date:string;label:string;title:string;source:string}[]};
 // Aids are an editorial reading of the exact act and its already documented linked measure.
 // They do not certify legal currency or change the official result.
 export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
@@ -29,12 +29,20 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-14-20200204-s5-v3": {
     "headline": "0,9 % en 2020",
     "point": "La subida se refería a las pensiones y prestaciones incluidas, con efectos económicos desde enero.",
-    "limit": "No equivale a una subida del 0,9 % en años sucesivos."
+    "limit": "No equivale a una subida del 0,9 % en años sucesivos.",
+    "metric": {
+      "value": "0,9 %",
+      "label": "Revalorización de 2020"
+    }
   },
   "congreso-14-20200204-s5-v4": {
     "headline": "2 % general en 2020",
     "point": "La medida se refería a las retribuciones públicas y contemplaba incrementos adicionales condicionados.",
-    "limit": "No era una subida del salario mínimo ni una subida general del sector privado."
+    "limit": "No era una subida del salario mínimo ni una subida general del sector privado.",
+    "metric": {
+      "value": "2 %",
+      "label": "Incremento retributivo general de 2020"
+    }
   },
   "congreso-14-20200204-s5-v6": {
     "headline": "Fiscalidad y cotizaciones",
@@ -54,7 +62,21 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-14-20210318-s85-v12": {
     "headline": "Prestación de ayuda para morir",
     "point": "La ley estableció una prestación sometida a condiciones y garantías. Entrada en vigor general el 25 de junio de 2021.",
-    "limit": "No era un derecho sin requisitos ni un acto que se realizara sin evaluación."
+    "limit": "No era un derecho sin requisitos ni un acto que se realizara sin evaluación.",
+    "milestones": [
+      {
+        "date": "2021-03-26",
+        "label": "Entrada en vigor del artículo 17",
+        "title": "Ley Orgánica 3/2021 · excepción a la fecha general",
+        "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+      },
+      {
+        "date": "2021-06-25",
+        "label": "Entrada en vigor general",
+        "title": "Ley Orgánica 3/2021",
+        "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+      }
+    ]
   },
   "congreso-14-20210128-s70-v1": {
     "headline": "Adaptación al Brexit",
@@ -74,7 +96,11 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-14-20220203-s149-v1": {
     "headline": "150 metros · propuesta rechazada",
     "point": "Se propuso sancionar administrativamente determinadas concentraciones dentro de esa distancia a los centros.",
-    "limit": "El rechazo de esa enmienda no es el rechazo de la reforma penal completa."
+    "limit": "El rechazo de esa enmienda no es el rechazo de la reforma penal completa.",
+    "metric": {
+      "value": "150 m",
+      "label": "Distancia propuesta · enmienda rechazada"
+    }
   },
   "congreso-14-20220203-s149-v2": {
     "headline": "Supresión del nuevo delito · propuesta",
@@ -104,7 +130,11 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-14-20230518-s262-v1": {
     "headline": "6 años · conservación documental",
     "point": "La enmienda 85 precisaba el periodo de conservación de documentos financieros.",
-    "limit": "La enmienda rechazada no estableció por sí sola esa obligación."
+    "limit": "La enmienda rechazada no estableció por sí sola esa obligación.",
+    "metric": {
+      "value": "6 años",
+      "label": "Conservación propuesta · enmienda rechazada"
+    }
   },
   "congreso-14-20230518-s262-v2": {
     "headline": "Reclamaciones vinculantes",
@@ -119,7 +149,11 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-14-20230518-s262-v7": {
     "headline": "15 días hábiles · propuesta",
     "point": "La enmienda 151 contemplaba opciones del personal de reclamaciones para permanecer en su organismo anterior.",
-    "limit": "El rechazo no acredita que se extinguieran derechos laborales ya existentes."
+    "limit": "El rechazo no acredita que se extinguieran derechos laborales ya existentes.",
+    "metric": {
+      "value": "15 días hábiles",
+      "label": "Plazo propuesto · enmienda rechazada"
+    }
   },
   "congreso-14-20230124-s230-v1": {
     "headline": "Protección económica y social",
@@ -144,12 +178,20 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-15-20250910-s130-v10": {
     "headline": "40 → 37,5 horas · propuesta",
     "point": "La devolución aprobada impidió que el proyecto continuara en esos términos.",
-    "limit": "No se aprobó la reducción mediante esta votación; tampoco se votó por separado cada artículo."
+    "limit": "No se aprobó la reducción mediante esta votación; tampoco se votó por separado cada artículo.",
+    "metric": {
+      "value": "40 → 37,5 h",
+      "label": "Jornada semanal propuesta · proyecto devuelto"
+    }
   },
   "congreso-15-20250212-s91-v12": {
     "headline": "2,8 % · pensiones de 2025",
     "point": "El segundo decreto recuperó medidas de revalorización con efectos económicos desde el 1 de enero.",
-    "limit": "El porcentaje corresponde a la revalorización general de 2025, no a todas las pensiones ni a años posteriores."
+    "limit": "El porcentaje corresponde a la revalorización general de 2025, no a todas las pensiones ni a años posteriores.",
+    "metric": {
+      "value": "2,8 %",
+      "label": "Revalorización general de 2025"
+    }
   },
   "congreso-15-20250122-s89-v1": {
     "headline": "Primer decreto de pensiones de 2025",
@@ -162,24 +204,50 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
     "limit": "No acredita la entrada en vigor ni la aprobación de cada medida de protección."
   },
   "congreso-15-20260929-s201-v1": {
-    "headline": "Acceso a la carrera judicial",
-    "point": "Se votaba si tramitar una reforma del curso de selección regulado en el artículo 307 de la Ley Orgánica del Poder Judicial.",
-    "limit": "El recuento no prueba la aprobación formal ni el texto finalmente aplicable."
+    "headline": "Curso de acceso de nueve meses · propuesta",
+    "point": "Se aprobó iniciar la tramitación del modelo intensivo que combinaría formación y prácticas tuteladas y suprimiría la fase de sustitución y refuerzo.",
+    "limit": "La toma en consideración no modifica por sí sola el artículo 307 ni acredita que la duración propuesta sea ya aplicable.",
+    "metric": {
+      "value": "9 meses",
+      "label": "Duración propuesta · inicio de tramitación"
+    }
   },
   "congreso-15-20260929-s201-v2": {
-    "headline": "Límite de alcohol al conducir",
-    "point": "La iniciativa proponía reducir la tasa máxima permitida al conducir.",
-    "limit": "No se debe aplicar un nuevo límite por el mero inicio de tramitación; falta comprobar resultado y norma definitiva."
+    "headline": "Reducción del límite de alcohol · propuesta",
+    "point": "Se aprobó iniciar la tramitación de un límite común de 0,1 mg/l de aire espirado o 0,2 g/l en sangre para todos los conductores.",
+    "limit": "No se debe aplicar el nuevo límite por el mero inicio de tramitación. La aprobación definitiva y la fecha de aplicación requieren documentación propia.",
+    "metric": {
+      "value": "0,1 mg/l",
+      "label": "Aire espirado · propuesta, no límite vigente acreditado"
+    }
   },
   "congreso-15-20260923-s200-v10": {
     "headline": "Recuperación de La Palma",
     "point": "Medidas específicas para préstamos agrícolas y acceso a la prestación extraordinaria por cese de actividad.",
-    "limit": "La solicitud de la suspensión del artículo 4 tenía plazo hasta el 15 de octubre de 2026 y requisitos propios."
+    "limit": "La solicitud de la suspensión del artículo 4 tenía plazo hasta el 15 de octubre de 2026 y requisitos propios.",
+    "metric": {
+      "value": "6 meses",
+      "label": "Suspensión de pagos prevista · condiciones del art. 4"
+    }
   },
   "congreso-15-20260210-s157-v1": {
     "headline": "Representación electoral propia",
     "point": "La reforma posterior reconoció circunscripciones separadas para Ibiza y Formentera.",
-    "limit": "La efectividad electoral se aplazó hasta las primeras elecciones senatoriales posteriores a la entrada en vigor."
+    "limit": "La efectividad electoral se aplazó hasta las primeras elecciones senatoriales posteriores a la entrada en vigor.",
+    "milestones": [
+      {
+        "date": "2026-05-20",
+        "label": "Publicación y entrada en vigor de la reforma posterior",
+        "title": "Reforma del artículo 69.3 · efecto electoral diferido",
+        "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-10881"
+      },
+      {
+        "date": "2026-07-02",
+        "label": "Adaptación de la ley electoral",
+        "title": "Ley Orgánica 2/2026",
+        "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14329"
+      }
+    ]
   },
   "congreso-15-20260127-s156-v1": {
     "headline": "Decreto de vulnerabilidad derogado",

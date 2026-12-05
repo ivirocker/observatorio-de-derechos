@@ -23,6 +23,7 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   }
   expect(links.size).toBe(declared);
   console.log('Fichas auditadas: ' + links.size);
+  let individual=0;
   for (const [link, { title, legal: expectedLegal }] of links) {
     await page.goto('./' + link);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
@@ -39,7 +40,8 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await expect(page.getByRole('heading',{name:'Lo esencial',exact:true})).toBeVisible();
     await expect(page.locator('.vote-topic-mark svg')).toBeVisible();
     await expect(page.locator('.vote-essential-grid > div')).toHaveCount(4);
-    await expect(page.locator('.vote-reading-lead'),link+' lectura individual').toBeVisible();
+    await expect(page.locator('.vote-reading-lead'),link+' lectura rápida').toBeVisible();
+    if(await page.locator('.vote-reading-lead[data-reviewed="true"]').count())individual++;
     await expect(page.locator('.vote-reading-limit')).toContainText('Qué no significa esta votación');
     await expect(page.getByRole('navigation',{name:'Contenido de la ficha'})).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Cronología de votaciones documentadas' })).toBeVisible();
@@ -71,6 +73,7 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     expect(hrefs.some(href => href.startsWith('https://'))).toBe(true);
     await expect(page.getByRole('button', { name: /exportar.*json/i })).toHaveCount(0);
   }
+  console.log('Fichas con lectura individual: '+individual+' / '+links.size);
 });
 
 test('la navegación interna de la ficha conserva la ruta y el foco',async({page})=>{

@@ -1731,6 +1731,45 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-10881",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14329"
     ]
+  },
+  "congreso-15-20260929-s201-v1": {
+    "subject": "de modificación del artículo 307 de la Ley Orgánica 6/1985",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      295,
+      36,
+      15
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta de reforma del curso de selección.",
+    "proposal": "Reorganizar la formación de aspirantes a la carrera judicial: un curso intensivo de nueve meses, compatibilizando formación y prácticas tuteladas y eliminando la fase de sustitución y refuerzo, con evaluación continua.",
+    "affected": "Aspirantes a ingresar en la carrera judicial mediante el curso selectivo de la Escuela Judicial.",
+    "consequence": "Se inició la tramitación de la propuesta. El acto no modifica por sí solo el artículo 307 de la Ley Orgánica del Poder Judicial ni acredita que el curso de nueve meses sea ya aplicable.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52453&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52453&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
+  },
+  "congreso-15-20260929-s201-v2": {
+    "subject": "relativa a la reducción de la tasa máxima de alcohol en la conducción",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      173,
+      168,
+      5
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó iniciar la tramitación de la reforma de la Ley de Tráfico.",
+    "proposal": "Establecer para todos los conductores una tasa máxima de alcohol de 0,1 mg/l de aire espirado (0,2 g/l en sangre), mediante la modificación de la Ley de Tráfico.",
+    "affected": "Conductores de vehículos sujetos a los límites legales de alcoholemia.",
+    "consequence": "Se inició la tramitación de la proposición de ley. La toma en consideración no hizo exigible el nuevo límite; faltan los hitos de aprobación y aplicación de la reforma.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52454&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52454&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-358-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "122/000300"
   }
 };
 const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();

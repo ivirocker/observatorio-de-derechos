@@ -1,0 +1,39 @@
+import { readFileSync } from 'node:fs';
+import { expect,it } from 'vitest';
+import { readCatalog } from '../../shared/data/read-catalog.ts';
+import { parseCongressYear } from '../../shared/data/congress-register.ts';
+import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
+import { publicCongressVotes } from '../../src/data/congress-votes';
+import { reviewedReadingAids,voteReadingAid } from '../../src/data/vote-reading-aids';
+import { voteLegalStatus } from '../../src/data/vote-legal-status';
+import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
+import { readableSourceUrl } from '../../src/data/readable-sources';
+
+it('las 42 lecturas del corte tienen un contenido concreto, límites y fuentes legibles; informa del estado documental actual',async()=>{
+ const catalog=await readCatalog(async path=>JSON.parse(readFileSync('public/data/'+path,'utf8')));
+ const rows=Array.from({length:7},(_,i)=>String(2020+i)).flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
+ const inventory=JSON.parse(readFileSync('public/data/parliamentary/2026-12-04.3.json','utf8')) as ParliamentaryInventory;
+ const {votes}=publicCongressVotes(catalog.release.changes,inventory,rows,catalog.release.evidence);
+ expect(Object.keys(reviewedReadingAids)).toHaveLength(42);
+ for(const [id,aid] of Object.entries(reviewedReadingAids)){
+   expect(aid.point.length,id).toBeGreaterThan(35);
+   expect(aid.limit.length,id).toBeGreaterThan(35);
+   if(aid.metric)expect(aid.metric.label.length,id).toBeGreaterThan(10);
+   for(const event of aid.milestones??[])expect(readableSourceUrl(event.source)).toBe(event.source);
+ }
+ let individuallyReviewed=0,formal=0,legalKnown=0,partial=0;
+ for(const vote of votes){
+   const legal=voteLegalStatus(vote,inventory,catalog);
+   const aid=voteReadingAid(vote,legal);
+   if(aid){individuallyReviewed++;expect(aid.sources.length,vote.id).toBeGreaterThan(0);}
+   if(vote.outcome!=='unknown')formal++;
+   if(legal.every(item=>item.status!=='unknown'))legalKnown++;
+   if(citizenVoteSummary(vote,inventory.initiatives).verification.level!=='documented')partial++;
+ }
+ console.log('Estado fichas: '+JSON.stringify({total:votes.length,individuallyReviewed,formal,legalKnown,partial}));
+ // This baseline can grow through automated ingestion, without requiring an editorial review for every new row.
+ for(const id of ['congreso-15-20260929-s201-v1','congreso-15-20260929-s201-v2','congreso-15-20260923-s200-v10','congreso-15-20260210-s157-v1']){
+   const vote=votes.find(v=>v.identity===id||v.id===id);
+   if(vote){expect(vote.outcome,id).toBe('approved');expect(voteReadingAid(vote,voteLegalStatus(vote,inventory,catalog))).toBeDefined();}
+ }
+});

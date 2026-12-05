@@ -44,18 +44,21 @@ export function VoteReadingPanel({vote,summary,legal}:{vote:CongressVote;summary
  const aid=voteReadingAid(vote,legal);
  return <section className="vote-reading-panel" aria-labelledby="vote-essential-heading">
   <h2 id="vote-essential-heading">Lo esencial</h2>
-  {aid&&<div className="vote-reading-lead"><DetailIcon name="info"/><div><h3>{aid.headline}</h3><p>{aid.point}</p></div></div>}
+  <div className="vote-reading-lead" data-reviewed={aid?true:undefined}><DetailIcon name="info"/><div><h3>{aid?.headline??"Resumen del acto"}</h3>{aid?.metric&&<p className="vote-reading-metric"><strong>{aid.metric.value}</strong><span>{aid.metric.label}</span></p>}<p>{aid?.point??summary.act}</p></div></div>
   <dl className="vote-essential-grid">
    <div><dt><DetailIcon name="ballot"/>Decisión parlamentaria</dt><dd>{summary.outcome}</dd></div>
    <div><dt><DetailIcon name="people"/>Colectivos afectados</dt><dd>{summary.affected}</dd></div>
    <div><dt><DetailIcon name="scale"/>Estado jurídico</dt><dd>{[...new Set(legal.map(item=>legalStatusLabels[item.status]))].join(' · ')}</dd></div>
    <div><dt><DetailIcon name="doc"/>Documentación</dt><dd>{summary.verification.label}</dd></div>
   </dl>
-  {aid&&<div className="vote-reading-limit"><DetailIcon name="shield"/><div><strong>Qué no significa esta votación</strong><p>{aid.limit}</p><details className="right-disclosure"><summary>Fuentes de esta explicación</summary><ul>{aid.sources.map((url,i)=><li key={url}><a href={url}>{sourceLabel(url)} · {i+1}</a></li>)}</ul></details></div></div>}
+  <div className="vote-reading-limit"><DetailIcon name="shield"/><div><strong>Qué no significa esta votación</strong><p>{aid?.limit??"El resultado de un acto parlamentario no acredita por sí solo la aplicación o vigencia de la medida. Consulta el alcance, el resultado y las fuentes de esta ficha."}</p>{aid?<details className="right-disclosure"><summary>Fuentes de esta explicación</summary><ul>{aid.sources.map((url,i)=><li key={url}><a href={url}>{sourceLabel(url)} · {i+1}</a></li>)}</ul></details>:<p className="vote-source-note">Lectura individual pendiente de revisión.</p>}</div></div>
  </section>;
 }
-export function LegalMilestoneTimeline({date,items}:{date:string;items:readonly LegalStatusItem[]}) {
- const events=items.flatMap(item=>item.dates.map(event=>({...event,title:item.title,sources:item.sources})));
+export function LegalMilestoneTimeline({vote,items}:{vote:CongressVote;items:readonly LegalStatusItem[]}) {
+ const date=vote.date;
+ const base=items.flatMap(item=>item.dates.map(event=>({...event,title:item.title,sources:item.sources})));
+ const extra=voteReadingAid(vote,items)?.milestones??[];
+ const events=[...base,...extra.filter(event=>!base.some(item=>item.date===event.date&&item.label===event.label&&item.title===event.title)).map(({source,...event})=>({...event,sources:[source]}))];
  if(!events.length)return null;
  const timeline=[{date,label:'Votación del Congreso',title:'Acto de esta ficha',sources:[]},...events].sort((a,b)=>a.date.localeCompare(b.date)||a.label.localeCompare(b.label,'es'));
  return <section className="vote-law-timeline" aria-labelledby="vote-milestones-heading"><h3 id="vote-milestones-heading">Hitos jurídicos acreditados</h3><p className="vote-source-note">Se distinguen la votación y los hitos de los instrumentos vinculados. La cronología no acredita su vigencia actual.</p><ol>{timeline.map((item,index)=><li key={item.date+item.label+index}><time dateTime={item.date}>{formatDate(item.date)}</time><div><strong>{item.label}</strong><p>{item.title}</p>{item.sources.length>0&&<details className="right-disclosure"><summary>Documentos vinculados</summary><ul>{item.sources.map((url,i)=><li key={url}><a href={url}>{sourceLabel(url)} · {i+1}</a></li>)}</ul></details>}</div></li>)}</ol></section>;

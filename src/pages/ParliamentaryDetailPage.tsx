@@ -185,7 +185,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
     </section>
     <CongressGroups groups={vote.groups} />
     <LegalStatusOverview items={legalItems} />
-    <LegalMilestoneTimeline date={vote.date} items={legalItems} />
+    <LegalMilestoneTimeline vote={vote} items={legalItems} />
 <RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome }} back={back} />
     <details className="right-disclosure vote-documentary-check" aria-label="Estado de la documentación">
       <summary id="vote-documentary-check">Estado de la documentación</summary>

@@ -997,3 +997,7 @@ summary:hover { text-decoration: underline; }
  .vote-law-timeline ol>li{grid-template-columns:minmax(0,1fr);gap:.2rem}
 }
 @media print{.vote-section-index{display:none}.vote-reading-panel,.vote-law-timeline{break-inside:avoid}}
+
+.vote-reading-lead .vote-reading-metric{display:flex;flex-direction:column;gap:.12rem;margin:.5rem 0 .65rem;color:var(--vote-indigo)}
+.vote-reading-metric strong{font-family:var(--font-heading,inherit);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.vote-reading-metric span{font-size:.77rem;line-height:1.4;color:var(--muted)}
