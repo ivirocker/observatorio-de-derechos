@@ -156,7 +156,7 @@ export function App() {
       <p role="alert">{unavailable}</p>
       <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
     </section>;
-    if (route.page === 'news') return <NewsPage votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} />;
+    if (route.page === 'news') return <NewsPage votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} personal={personal} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
     if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} personal={personal} scopeCounts={selection?.counts} />;
     if (vote) {
