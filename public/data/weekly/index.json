@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "batches": [
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-04"
   ],
   "status": "status.json"
 }

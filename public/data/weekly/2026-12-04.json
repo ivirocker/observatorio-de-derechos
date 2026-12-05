@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "from": "2026-12-03",
+  "to": "2026-12-04",
+  "days": [
+    {
+      "day": "2026-12-03",
+      "outcome": "edition",
+      "source": {
+        "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261203",
+        "sha256": "ac78003f7ad540cedf1f4cb1d2e514e58b8d097ad6c6563e2ee5f2a2be9a9a0b",
+        "consultedAt": "2026-12-05T09:17:49.074Z",
+        "mediaType": "application/json"
+      },
+      "documents": 120,
+      "candidates": [
+        "BOE-A-2026-25359",
+        "BOE-A-2026-25366",
+        "BOE-A-2026-25408",
+        "BOE-A-2026-25443",
+        "BOE-A-2026-25445",
+        "BOE-A-2026-25462",
+        "BOE-A-2026-25463"
+      ]
+    },
+    {
+      "day": "2026-12-04",
+      "outcome": "edition",
+      "source": {
+        "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261204",
+        "sha256": "c6a704297046980cba143136a2197bfb2311473f2b7ba89c45b0026f04c624df",
+        "consultedAt": "2026-12-05T09:17:49.459Z",
+        "mediaType": "application/json"
+      },
+      "documents": 94,
+      "candidates": [
+        "BOE-A-2026-25482",
+        "BOE-A-2026-25486",
+        "BOE-A-2026-25487",
+        "BOE-A-2026-25506",
+        "BOE-A-2026-25507",
+        "BOE-A-2026-25508",
+        "BOE-A-2026-25510",
+        "BOE-A-2026-25511",
+        "BOE-A-2026-25512",
+        "BOE-A-2026-25534",
+        "BOE-A-2026-25535",
+        "BOE-A-2026-25536",
+        "BOE-A-2026-25537",
+        "BOE-A-2026-25538",
+        "BOE-A-2026-25539",
+        "BOE-A-2026-25557"
+      ]
+    }
+  ],
+  "sampled": [
+    {
+      "id": "BOE-A-2026-25445",
+      "day": "2026-12-03",
+      "source": {
+        "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-25445",
+        "sha256": "e7e2370b124a5f5ede9044c4b22fa7ec93e6a98ae47018eb2bab4f2e7509a43b",
+        "consultedAt": "2026-12-05T09:17:50.368Z",
+        "mediaType": "application/xml"
+      }
+    },
+    {
+      "id": "BOE-A-2026-25486",
+      "day": "2026-12-04",
+      "source": {
+        "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-25486",
+        "sha256": "df07d926ebac694da1475f5d9bc73eb17abb81672069b7c6472a97d3c0f0d6ad",
+        "consultedAt": "2026-12-05T09:17:51.363Z",
+        "mediaType": "application/xml"
+      }
+    },
+    {
+      "id": "BOE-A-2026-25487",
+      "day": "2026-12-04",
+      "source": {
+        "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-25487",
+        "sha256": "c5b52924d8303037200f1c19fce1ffbadd831f78266928745897b42eebaf5151",
+        "consultedAt": "2026-12-05T09:17:52.364Z",
+        "mediaType": "application/xml"
+      }
+    }
+  ],
+  "comparisons": [],
+  "congress": {
+    "status": "pending",
+    "links": 0,
+    "votes": []
+  },
+  "senate": {
+    "status": "pending",
+    "entries": 0,
+    "sources": []
+  },
+  "capturedAt": "2026-12-05T09:17:52.365Z",
+  "pendingBoe": []
+}
