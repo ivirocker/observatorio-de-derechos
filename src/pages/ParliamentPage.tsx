@@ -27,7 +27,7 @@ const pageSize = 20;
 // A single semantic link remains the keyboard and assistive-technology target.
 // The surrounding surface is a pointer shortcut, not a second focusable control.
 function VoteCardSurface({ children }: { children: ReactNode }) {
-  const gesture = useRef<{ id: number; x: number; y: number; moved: boolean; active: boolean } | null>(null);
+  const gesture = useRef<{ id: number; x: number; y: number; moved: boolean; active: boolean; selectionAtStart: string } | null>(null);
   function track(event: PointerEvent<HTMLElement>) {
     const start = gesture.current;
     if (start?.active && start.id === event.pointerId &&
@@ -40,7 +40,7 @@ function VoteCardSurface({ children }: { children: ReactNode }) {
         return;
       }
       gesture.current = event.button === 0
-        ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, active: true }
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, active: true, selectionAtStart: window.getSelection()?.toString() ?? '' }
         : null;
     }}
     onPointerMove={track}
@@ -62,8 +62,10 @@ function VoteCardSurface({ children }: { children: ReactNode }) {
       if (!(event.target instanceof Element) ||
           event.target.closest('a,button,input,select,textarea,summary,label,[role="button"],[contenteditable]')) return;
       const selection = window.getSelection();
-      if (selection?.toString() && (event.currentTarget.contains(selection.anchorNode) ||
-          event.currentTarget.contains(selection.focusNode))) return;
+      // A previous drag may leave a selection until the next click finishes.
+      // Only a new selection made by this gesture prevents opening.
+      if (selection?.toString() && selection.toString() !== gesture.current?.selectionAtStart &&
+          (event.currentTarget.contains(selection.anchorNode) || event.currentTarget.contains(selection.focusNode))) return;
       event.currentTarget.querySelector<HTMLAnchorElement>('h2 a')?.click();
     }}>{children}</article>;
 }
