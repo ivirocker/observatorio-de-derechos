@@ -14,9 +14,13 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   await expect(votes).toHaveAttribute('aria-current', 'page');
   await expect(compare).toHaveAttribute('href', '#/comparador?year=2024');
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  for (const link of [votes, compare, news, personal]) {
+  await expect(nav.locator('.primary-nav-label')).toHaveText(['Votaciones', 'Novedades', 'Comparar', 'Mi espacio']);
+  let previousX = -1;
+  for (const link of [votes, news, compare, personal]) {
     const rect = await link.boundingBox();
     expect(rect).not.toBeNull();
+    expect(rect!.x).toBeGreaterThan(previousX);
+    previousX = rect!.x;
     expect(rect!.width).toBeGreaterThanOrEqual(44);
     expect(rect!.height).toBeGreaterThanOrEqual(44);
     expect(rect!.y + rect!.height).toBeLessThanOrEqual(780);

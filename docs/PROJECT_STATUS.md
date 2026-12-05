@@ -370,3 +370,5 @@ Rama de revisión `review/novedades-fase-2`. Reutiliza el contenido documentado 
 La primera CI de fase 3 (47569030451) superó 194 pruebas unitarias/de integración, lint, tipos, datos y compilación, pero el artefacto excedió el presupuesto de 115 kB gzip de JavaScript inicial. La revisión difiere la importación del constructor de novedades y del historial, manteniendo el límite sin modificarlo. Verificar de nuevo el artefacto y la suite de navegador antes de fusionar.
 
 La CI 47569545733 confirmó 194 pruebas unitarias/de integración y el presupuesto inicial (102247 bytes gzip), con 88/93 pruebas de navegador. Se corrigen etiquetas accesibles explícitas, el argumento numérico de la comprobación de desplazamiento y la reutilización persistente del historial inmutable con validación en cada lectura; caché limitada y descartada ante fallo. Pendiente nueva CI.
+
+La revisión 5730835 superó CI 47570056837 y memoria 47570056823. Se reconcilia con main 1c5376f, que reordena la navegación y ajusta Más filtros en Votaciones, conservando ambas modificaciones y sus pruebas. Validar la integración antes de publicar.

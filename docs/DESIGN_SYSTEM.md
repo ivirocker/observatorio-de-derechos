@@ -2,6 +2,8 @@
 
 La portada presenta un registro de la cobertura junto al titular y enlaza cada año con las fichas que lo componen. Los datos se sitúan en columnas, tablas y listas según la comparación necesaria. La interfaz usa papel mineral, tinta pizarra, verde profundo y barras de tono líquen. Las categorías de impacto y los resultados parlamentarios se identifican con texto y recuentos.
 
+Los controles de «Más filtros» conservan sus ayudas adyacentes y vinculadas a cada control. La casilla de explicación queda en una fila con espacio para pulsar la etiqueta completa.
+
 ## Logotipo oficial
 
 El símbolo aprobado el 4 de diciembre de 2026 reúne el ojo, la balanza, el libro abierto y tres líneas de atención. El [original](../design/brand/original.jpg) se conserva byte a byte. Los [recursos de marca](../public/brand/) se generan con `node automation/brand/generate.ts` y el Chromium de Playwright. La geometría vectorial se traza una sola vez. Las dos variantes transparentes usan azul luminoso `#008abf` y alternan azul marino `#042849` y blanco azulado `#f1f8ff`.
@@ -21,7 +23,7 @@ Los PNG usan un fondo claro sólido. Se incluyen tamaños de 16, 32, 48, 180, 19
 
 La portada muestra las fichas de votación del Congreso bajo el lema aprobado «Lo que votan. Lo que te afecta.». El lema es protagonista visual, sin sustituir el h1 funcional «Votaciones del Congreso», la explicación ni el aviso de cobertura parcial. Los filtros usan parámetros del fragmento de URL para que la búsqueda se pueda recargar y compartir bajo el prefijo de Pages. Cada votación conserva su enlace directo. Las rutas históricas de normas e iniciativas llevan a sus votaciones vinculadas. El contexto, las fuentes y las correcciones editoriales se abren dentro de la ficha.
 
-La navegación principal es una barra fija inferior de cuatro enlaces con icono y texto (Votaciones, Comparar, Novedades y Mi espacio) en todas las rutas. Reutiliza el índigo del sistema en el estado actual y el papel de cada tema, mantiene los blancos táctiles y reserva espacio inferior para no ocultar el contenido ni interferir con impresión. En móvil dispone los iconos sobre las etiquetas y en escritorio en horizontal. Mi espacio enlaza a Mi Observatorio. Las fichas conservan los retornos documentados y la sección de procedencia; la última URL del listado se conserva durante la sesión de navegación, sin almacenarla en servidor. En el listado, Novedades conserva el recuento semanal documentado y marca si es parcial. El comparador recibe tema y año del listado. Sin nuevas dependencias.
+La navegación principal es una barra fija inferior de cuatro enlaces con icono y texto (Votaciones, Novedades, Comparar y Mi espacio) en todas las rutas. Reutiliza el índigo del sistema en el estado actual y el papel de cada tema, mantiene los blancos táctiles y reserva espacio inferior para no ocultar el contenido ni interferir con impresión. En móvil dispone los iconos sobre las etiquetas y en escritorio en horizontal. Mi espacio enlaza a Mi Observatorio. Las fichas conservan los retornos documentados y la sección de procedencia; la última URL del listado se conserva durante la sesión de navegación, sin almacenarla en servidor. En el listado, Novedades conserva el recuento semanal documentado y marca si es parcial. El comparador recibe tema y año del listado. Sin nuevas dependencias.
 
 ## Comprobaciones
 

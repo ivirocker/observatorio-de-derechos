@@ -176,3 +176,29 @@ test('la pérdida exclusiva del registro automático informa del corte parcial',
   await page.goto('./#/parlamento/votaciones/no-disponible');
   await expect(page.getByRole('heading',{name:'Votación no disponible'})).toBeVisible();
 });
+
+test('Más filtros mantiene cada ayuda junto a su control y la casilla es pulsable con su texto', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('./#/parlamento');
+  const more = page.locator('.vote-more-filters');
+  const checkbox = more.getByRole('checkbox', { name: 'Solo fichas con explicación' });
+  await expect(checkbox).toBeHidden();
+  await more.locator('summary').click();
+  await expect(more.getByRole('combobox', { name: 'Resultado', exact: true })).toHaveAccessibleDescription(/devolución aprobada/);
+  await expect(more.getByRole('combobox', { name: 'Situación jurídica', exact: true })).toHaveAccessibleDescription(/última revisión/);
+  await expect(checkbox).toHaveAccessibleDescription(/resúmenes pendientes/);
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const text = await more.getByText('Solo fichas con explicación', { exact: true }).boundingBox();
+    const box = await checkbox.boundingBox();
+    expect(box!.x + box!.width).toBeLessThan(text!.x);
+    expect(Math.abs(box!.y - text!.y)).toBeLessThan(5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await more.getByText('Solo fichas con explicación', { exact: true }).click();
+  await expect(checkbox).toBeChecked();
+  await expect(page).toHaveURL(/[?&]explained=yes/);
+  await page.reload();
+  await expect(checkbox).toBeVisible();
+  await expect(checkbox).toBeChecked();
+});

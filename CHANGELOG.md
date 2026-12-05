@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Navegación y filtros de votaciones
+
+- Novedades pasa delante de Comparar en el pie. «Más filtros» agrupa cada control con su ayuda y alinea la casilla de fichas con explicación.
+
 ## 2026-12-05 · Novedades, fase 3 (revisión)
 
 - Búsqueda sin tildes y por todos los términos; filtros combinables de tema, tipo, periodo y temas seguidos. Recuentos de la sección sobre resultados filtrados y contador general semanal independiente, compartido desde App. Selectores nativos etiquetados, cronología por fecha real y carga progresiva; los enlaces antiguos de página se interpretan como número de bloques visibles.
