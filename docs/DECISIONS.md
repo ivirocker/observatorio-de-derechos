@@ -291,3 +291,7 @@ La ficha pública se agrupa por legislatura, fecha, sesión y número acreditado
 ## Evidencia accesible y límites de explicación (2026-12-05)
 
 Se muestra el texto original del registro y los localizadores del acto cuando el documento íntegro no es accesible. Los enlaces descubiertos en el expediente oficial se guardan por legislatura, sin generar PDF por sustitución de extensión. Los resúmenes parciales no se convierten en hechos jurídicos verificados por el mero hecho de localizar un boletín.
+
+## Presentación de evidencia al ciudadano (2026-12-05)
+
+Separar URL técnica almacenada de URL documental visible. La interfaz emplea una lista explícita de destinos oficiales identificables; las equivalencias preservan fecha/legislatura o norma/artículo. La ausencia de enlace legible no autoriza eliminar la evidencia original ni inventar documentos.

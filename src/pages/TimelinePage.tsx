@@ -1,3 +1,4 @@
+import { EvidenceLink } from '../components/EvidenceLink';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { EmptyState, FilterSelect, PageIntro } from '../components/Interface';
 import { options, timelineFor } from '../data/views';
@@ -59,7 +60,7 @@ export function TimelinePage({ catalog, params }: { catalog: Catalog; params: UR
                     <summary>Fuentes del hito</summary>
                     <ul>{references.map((id) => {
                       const source = sources.get(id);
-                      return source && <li key={id}><a href={source.url}>{source.title}</a></li>;
+                      return source && <li key={id}><EvidenceLink source={source} /></li>;
                     })}</ul>
                   </details> : <p className="muted">Fuente del hito pendiente de enlazar.</p>}
                 </div>

@@ -1,3 +1,4 @@
+import { PublicSourceLink } from './EvidenceLink';
 import { useEffect, useState } from 'react';
 import { boeDocumentUrl, parseWeeklyBatch, parseWeeklyIndex, parseWeeklyStatus, weeklyIndexPath, weeklyPath,
   weeklyRecheckPath, weeklyStatusPath } from '../../shared/model/weekly.ts';
@@ -101,7 +102,7 @@ function OperationDetails({ news, end }: { news: Extract<News, { status: 'ready'
   return <section aria-label="Seguimiento de la actualización">
     {attempt && <p>Último reintento del intervalo <time dateTime={attempt.attemptedAt}>{instantDate.format(new Date(attempt.attemptedAt))}</time>.
       {' '}{attempt.result === 'checked' ? 'Muestra recuperada.' : 'Quedan consultas pendientes.'}</p>}
-    {recheck && <p>{recheck.comparisons.length} comparaciones en el último reintento. <a href={import.meta.env.BASE_URL + 'data/' + weeklyRecheckPath(end)}>Ver evidencia del reintento</a>.</p>}
+    {recheck && <p>{recheck.comparisons.length} comparaciones en el último reintento.</p>}
     {operations.ai.length > 0 && <p>Seguimiento acumulado de IA · {drafts} {draftLabel} de revisión editorial y {pendingAi} {taskLabel} de análisis o comprobación de material.</p>}
   </section>;
 }
@@ -128,7 +129,7 @@ function BatchNews({ batch, expanded }: { batch: WeeklyBatch; expanded?: boolean
         <ul className="evidence-list">{days.map((day) => <li key={day.day}>
           <strong><time dateTime={day.day}>{formatDate(day.day)}</time></strong>
           <p>{day.outcome === 'edition' ? 'Edición consultada' : 'Día sin edición acreditado'} · {day.candidates.length} candidatos.</p>
-          <a href={day.source.url}>Ver fuente de la fecha</a>
+          <PublicSourceLink url={day.source.url}>Consultar la edición del BOE de ese día</PublicSourceLink>
           {day.candidates.length > 0 && <ul className="linked-records">{day.candidates.map((id) =>
             <li key={id}><a href={boeDocumentUrl(id)}>{id}</a></li>)}</ul>}
         </li>)}</ul>
@@ -137,7 +138,6 @@ function BatchNews({ batch, expanded }: { batch: WeeklyBatch; expanded?: boolean
         <li>Congreso, {congress.status === 'pending' ? 'consulta pendiente o parcial' : 'muestra consultada'} ({congress.votes.length} votaciones con recuento en el periodo).</li>
         <li>Senado, {senate.status === 'pending' ? 'consulta pendiente o parcial' : 'muestra consultada'} ({senate.sources.length} expedientes consultados).</li>
       </ul>
-      <a href={import.meta.env.BASE_URL + 'data/' + weeklyPath(to)}>Ver registro y fuentes de la actualización</a>
     </>
   );
 }

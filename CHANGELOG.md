@@ -90,3 +90,5 @@
 ## 2026-12-05 — Cobertura documental
 
 - Mejora las notas parciales, localizadores, documentación y recuperación automática de publicaciones oficiales; distingue el registro de la interpretación pendiente.
+
+- Retira JSON, APIs y enlaces técnicos de la interfaz; prioriza fuentes legibles y añade regresiones de navegación.

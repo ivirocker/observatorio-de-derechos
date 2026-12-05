@@ -1,3 +1,4 @@
+import { readableSourceUrl } from '../data/readable-sources';
 import { useMemo } from 'react';
 import type { Change, Evidence } from '../../shared/model/catalog.ts';
 import { rightsTaxonomy, generalCollectives, isRightsCategory } from '../../shared/model/rights-taxonomy.ts';
@@ -110,16 +111,16 @@ export function CatalogPage({ changes, evidence, params, version }: {
     ['documented', 'Fuentes oficiales', [['yes', 'Disponibles'], ['no', 'Pendientes']]],
   ] as const;
 
-  const download = (format: 'csv' | 'json') => {
-    const index = new Map([...evidence, ...(data?.evidence ?? [])].map((source) => [source.id, source.url]));
+  const download = () => {
+    const index = new Map([...evidence, ...(data?.evidence ?? [])].map((source) => [source.id, readableSourceUrl(source.url)]));
     const exports = rows.map(({ kind, day, row }) => kind === 'change' ? {
       tipo: 'norma', id: row.id, titulo: row.title, fecha: day, referencia: row.legalReference,
-      verificacion: 'verified', fuentes: row.references.map((id) => index.get(id)), enlace: location.origin + location.pathname + detailPath(row.id),
+      verificacion: 'verified', fuentes: row.references.flatMap(id => index.get(id) ?? []), enlace: location.origin + location.pathname + detailPath(row.id),
     } : {
       tipo: 'iniciativa', id: row.id, titulo: row.title, fecha: day, referencia: row.dossier, resultado: row.outcome,
-      verificacion: row.verification.status, fuentes: row.evidenceIds.map((id) => index.get(id)), enlace: location.origin + location.pathname + initiativePath(row.id),
+      verificacion: row.verification.status, fuentes: row.evidenceIds.flatMap(id => index.get(id) ?? []), enlace: location.origin + location.pathname + initiativePath(row.id),
     });
-    downloadResults(format, { version, versionParlamentaria: data?.dataVersion ?? null, filtros: Object.fromEntries(params) }, exports);
+    downloadResults('csv', { version, versionParlamentaria: data?.dataVersion ?? null, filtros: Object.fromEntries(params) }, exports);
   };
   return <section className="shell content-section page">
     <PageIntro title="Explorador de derechos" description="Consulta cambios jurídicos y propuestas parlamentarias documentadas." />
@@ -174,8 +175,7 @@ export function CatalogPage({ changes, evidence, params, version }: {
     </div>
     {rows.length ? <>
       <div className="actions">
-        <button type="button" className="button" onClick={() => download('csv')}>Exportar CSV</button>
-        <button type="button" className="button" onClick={() => download('json')}>Exportar JSON</button>
+        <button type="button" className="button" onClick={download}>Exportar CSV</button>
       </div>
       <section aria-label="Resultados del catálogo" className="result-list">
         <h2 className="visually-hidden">Fichas encontradas</h2>

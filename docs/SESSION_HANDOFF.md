@@ -78,3 +78,7 @@ Se revisaron los 71 actos del registro de partida, con 25 explicaciones parciale
 ## Cotejo de notas parciales
 
 Se añadieron localizadores y evidencia a las 21 notas parciales, incluida la documentación de enmiendas financieras (BOCG A 134-5/7), reforma penal (B 167-4), eutanasia y mociones. Los contenidos exactos que no se han podido cotejar siguen indicados como parciales. Se incorpora recuperación de publicaciones del expediente, texto original visible y comprobación con un lote real en la integración. Pendiente verificar ejecución y despliegue.
+
+## Fuentes legibles (2026-12-05)
+
+Se incorpora un filtro central de fuentes para todas las fichas y componentes de evidencia; se eliminan enlaces a JSON internos y exportaciones JSON de la interfaz, se conservan enlaces documentales exactos y los localizadores. Las rutas retiradas continúan retiradas. Se conserva el corte previo `dc680c4` con 79 actos, verificado por HTTPS. El siguiente paso es confirmar CI y despliegue de esta corrección.

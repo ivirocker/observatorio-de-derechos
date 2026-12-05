@@ -1,3 +1,4 @@
+import { PublicSourceLink } from '../components/EvidenceLink';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { EditorialHistory } from '../components/EditorialHistory';
 import { PageIntro } from '../components/Interface';
@@ -9,16 +10,15 @@ import { formatDate, formatNumber } from '../design-system/format';
 import { paths } from '../navigation/routes';
 
 const institutions = [
-  { label: 'Boletín Oficial del Estado', url: 'https://www.boe.es/datosabiertos/api/api.php', use: 'Publicación original, sumarios y redacciones consolidadas.' },
-  { label: 'Congreso de los Diputados', url: 'https://www.congreso.es/es/datos-abiertos', use: 'Expedientes, votaciones, boletines y diarios de sesiones.' },
-  { label: 'Senado de España', url: 'https://www.senado.es/web/relacionesciudadanos/datosabiertos/catalogodatos/votaciones/index.html', use: 'Índices por iniciativa, actas y diarios de sesiones.' },
+  { label: 'Boletín Oficial del Estado', url: 'https://www.boe.es/buscar/legislacion.php', use: 'Publicación original, sumarios y redacciones consolidadas.' },
+  { label: 'Congreso de los Diputados', url: 'https://www.congreso.es/es/opendata/votaciones', use: 'Expedientes, votaciones, boletines y diarios de sesiones.' },
+  { label: 'Senado de España', url: 'https://www.senado.es/web/actividadparlamentaria/iniciativas/ayuda/buscadoriniciativas/index.html?lang=es_ES', use: 'Índices por iniciativa, actas y diarios de sesiones.' },
   { label: 'Diarios oficiales autonómicos', url: 'https://www.boe.es/legislacion/otros_diarios_oficiales.php', use: 'Publicación original de las normas de ámbito autonómico.' },
 ];
 const states = { reviewed: 'Revisión completada', partial: 'Parcial', unreviewed: 'Pendiente', failed: 'Consulta fallida' };
 
 export function SourcesPage({ catalog }: { catalog: Catalog }) {
   const { manifest, coverage = [] } = catalog;
-  const data = import.meta.env.BASE_URL + 'data/';
   const { changes } = catalog.release;
   const documentedVotes = uniqueVotes(changes);
   const pendingImpact = changes.filter((change) => impactLabel(change) === 'Pendiente de evaluación').length;
@@ -42,8 +42,6 @@ export function SourcesPage({ catalog }: { catalog: Catalog }) {
             <div><dt>Revisado el</dt><dd><time dateTime={manifest.reviewedOn}>{formatDate(manifest.reviewedOn)}</time></dd></div>
             <div><dt>Fichas verificadas</dt><dd>{formatNumber(catalog.release.changes.length)}</dd></div>
           </dl>
-          <a href={data + 'manifest.json'}>Ver el manifiesto JSON</a>
-          {manifest.schemaVersion === 2 && <a href={data + 'releases/' + manifest.dataVersion + '/history.json'}>Ver el historial JSON de este corte</a>}
         </aside>
       </div>
       <section className="document-section" aria-labelledby="reliability-heading">
@@ -70,7 +68,7 @@ export function SourcesPage({ catalog }: { catalog: Catalog }) {
                   <p>{entry.verification && <>Evidencia {entry.verification.toLocaleLowerCase('es')}. </>}
                     {formatNumber(entry.includedCount)} {entry.includedCount === 1 ? 'ficha incluida' : 'fichas incluidas'}
                     {entry.expectedCount == null ? '.' : ' de ' + formatNumber(entry.expectedCount) + '.'}</p>
-                  {entry.source && <a href={entry.source.url}>Ver fuente oficial <span className="visually-hidden">{entry.source.title}</span></a>}
+                  {entry.source && <PublicSourceLink url={entry.source.url}>Ver fuente oficial <span className="visually-hidden">{entry.source.title}</span></PublicSourceLink>}
                 </td>
               </tr>
             ))}</tbody>
@@ -83,7 +81,7 @@ export function SourcesPage({ catalog }: { catalog: Catalog }) {
         <h2 id="transparency-history">Actualizaciones y correcciones</h2>
         <EditorialHistory catalog={catalog} />
         {manifest.schemaVersion === 2 && manifest.previousDataVersion &&
-          <a href={data + 'releases/' + manifest.previousDataVersion + '/manifest.json'}>Consultar el manifiesto del corte anterior</a>}
+          <p>Corte anterior: {manifest.previousDataVersion}</p>}
       </section>
     </section>
   );

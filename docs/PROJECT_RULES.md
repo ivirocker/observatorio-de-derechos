@@ -38,3 +38,7 @@
 ## Fichas nuevas de votación
 
 Toda ficha debe explicar qué acto concreto se vota, distinguir su fase de una ley vigente, conservar el resultado y sus fuentes oficiales, y ofrecer acceso a la sesión del Congreso (y al acta o expediente específico cuando se hayan localizado). Los apartados o enmiendas cuyo texto no esté acreditado quedan expresamente pendientes de revisión documental. Mantener el identificador de acto y no deduplicar por título.
+
+## Enlaces públicos de fuentes
+
+Las fichas y cualquier interfaz ciudadana solo ofrecen documentos oficiales legibles vinculados al acto, expediente, norma o artículo pertinente. Toda fuente dinámica pasa por `readableSourceUrl`/`readableSourceUrls` o `PublicSourceLink`/`EvidenceLink`. No enlazar JSON, XML, APIs, manifiestos, archivos de cortes, índices técnicos ni portadas genéricas como prueba de una ficha. Una equivalencia humana solo se genera si conserva la identidad documental (sesión/fecha/legislatura o norma/artículo); no se inventan PDF. Si no existe destino legible se omite el enlace y se conserva la evidencia interna y el localizador. Los historiales se leen dentro de la aplicación. Mantener los datos de máquina para ingestión, validación y PWA.

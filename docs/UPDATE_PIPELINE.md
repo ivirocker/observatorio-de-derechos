@@ -97,3 +97,7 @@ La proyección usa una explicación por identidad oficial, con el objeto concret
 Las fichas publican el localizador, el texto del registro conservado y una explicación de los límites de la evidencia. La adquisición agenda la consulta de los expedientes enlazados en las sesiones y conserva enlaces a publicaciones oficiales de la misma legislatura. Un enlace documental no equivale a una interpretación verificada. Si el servidor falla se conserva el estado de adquisición, la ficha y su texto anterior, sin inventar el contenido faltante. Los recursos se consultan dentro del presupuesto diario. El marcador `[backfill]` en un commit de integración autorizado permite ejecutar un lote real durante la publicación, sin añadir un horario.
 
 La integración con `[backfill]` ejecuta también una auditoría HTTP de enlaces del registro, notas y evidencia de votación del catálogo. Separa accesibilidad, bloqueos, recursos ausentes, errores temporales, formatos inesperados y no consultados por presupuesto; no equivale a certificar el texto del documento. Los fallos externos no se convierten en hechos ni eliminan evidencia conservada.
+
+## Fuentes legibles en la interfaz
+
+Cada actualización conserva la evidencia técnica original en el registro, pero el filtro central `src/data/readable-sources.ts` impide publicarla como enlace ciudadano. Las pruebas unitarias y de navegación comprueban las fichas del corte, incluidas las secciones plegadas. No se sustituye un JSON por un PDF supuesto.

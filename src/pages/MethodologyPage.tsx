@@ -1,3 +1,4 @@
+import { PublicSourceLink } from '../components/EvidenceLink';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { formatDate } from '../design-system/format';
 import { paths } from '../navigation/routes';
@@ -38,7 +39,7 @@ export function MethodologyPage({ catalog }: { catalog: Catalog }) {
                   {entry.periodStart === entry.periodEnd ? '' : ' a ' + formatDate(entry.periodEnd)}
                   {' · '}{statusLabels[entry.status]}. {entry.note}
                   {' '}{entry.includedCount} {entry.includedCount === 1 ? 'ficha incluida' : 'fichas incluidas'}.
-                  {entry.source && <> <a href={entry.source.url}>Fuente oficial</a></>}
+                  {entry.source && <> <PublicSourceLink url={entry.source.url}>Fuente oficial</PublicSourceLink></>}
                 </li>
               ))}
             </ul>
