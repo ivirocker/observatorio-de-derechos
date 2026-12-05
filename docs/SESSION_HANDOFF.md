@@ -261,3 +261,8 @@ Portada validada: 185/185 unitarias y 67/67 navegador en 47542127290 (intento 2)
 Portada editorial publicada en [47543408372](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47543408372). Nueva fase: cabecera de utilidades y autoría autorizada. Verificar `tests/e2e/header-tools.spec.ts`, los recorridos existentes de marca, PWA, fuentes y navegación, el presupuesto de tamaño y el SHA de publicación. La instalación depende del navegador y la comprobación en Android físico sigue abierta.
 
 CI 47545148524: 70/71 E2E; las nuevas utilidades pasan, pero la prueba histórica de rutas retiradas contradice la recuperación aprobada de metodología y fuentes. Se conserva la prohibición de las otras cuatro rutas y se exige acceso a las tres vistas informativas y cuatro destinos inferiores. Revisar siguiente CI y SHA público.
+
+
+## Auditoría responsive integral (2026-12-05)
+
+Revisión estática sobre `6d37ea8e`, cuyo despliegue [47551154453](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47551154453) superó la validación y HTTPS. Se prepara ajuste de zonas seguras, reserva inferior según altura real y barras compactas en paisaje, sin modificar datos ni rutas. La nueva matriz Playwright recorre portada, ficha y desplegables, comparación con grupos seleccionados, novedades, preferencias, avisos y páginas informativas, con ambos temas y seis tamaños. Pendiente ejecución de CI de esta rama, revisión visual y verificación física de Safari/iOS, Android/PWA y otros motores; no se da por aprobada la matriz antes de obtener los resultados.

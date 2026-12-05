@@ -155,3 +155,6 @@
 - Portada editorial: lema protagonista, degradado claro/oscuro, ilustración vectorial del Congreso, recuento dinámico del catálogo y año de alcance; se mantiene el h1 funcional y la cobertura parcial.
 
 - Cabecera de utilidades: búsqueda global, menú de información y estado documental, tres apariencias, compartir, instalación PWA e indicador de lectura; autoría y origen accesibles desde el menú y el pie.
+
+
+- 2026-12-05: propuesta de ajustes responsive y matriz de regresión de todas las vistas; pendiente de CI y revisión física.
