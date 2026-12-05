@@ -96,7 +96,7 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await expect(topic.locator('option[value="igualdad-y-no-discriminacion"]')).toHaveText('Igualdad y discapacidad (1)');
   await topic.selectOption('igualdad-y-no-discriminacion');
   await page.getByRole('link', { name: record }).click();
-  await expect(page.getByText('Tema principal: Igualdad y discapacidad', { exact: false })).toBeVisible();
+  await expect(page.locator('.vote-topic-mark').getByText('Igualdad y discapacidad', { exact: true })).toBeVisible();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(topic).toHaveValue('igualdad-y-no-discriminacion');
   await expect(year).toHaveValue('2024');

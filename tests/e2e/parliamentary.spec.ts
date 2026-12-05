@@ -242,6 +242,7 @@ test('clasifica devolución aprobada como proyecto rechazado y separa la devoluc
   await expect(violencia.locator('.vote-outcome')).toHaveText('Devolución rechazada (tramitación)');
   await expect(jornada).toHaveCount(0);
   await violencia.getByRole('heading', {level:2}).getByRole('link').click();
-  await expect(page.locator('.vote-result .vote-return-explanation')).toContainText('No equivale a su aprobación definitiva');
-  await expect(page.locator('.vote-return-explanation a')).toHaveAttribute('href','https://www.congreso.es/es/cem/tit5');
+  await expect(page.locator('.vote-brief')).toContainText('Esta votación no lo convirtió en ley');
+  await page.getByText('Ver detalles', { exact: true }).click();
+  await expect(page.getByRole('link', { name: /Reglamento del Congreso/ })).toHaveAttribute('href', 'https://www.congreso.es/es/cem/tit5');
 });
