@@ -869,10 +869,6 @@ summary:hover { text-decoration: underline; }
 .news-types button { display: grid; gap: .15rem; min-width: 0; min-height: 3.1rem; text-align: start; padding: .5rem .65rem; font-size: .86rem; overflow-wrap: anywhere; }
 .news-types button[aria-pressed="true"] { border-color: var(--vote-indigo); background: var(--vote-panel); color: var(--vote-indigo); }
 .news-types strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.news-feed { list-style: none; padding: 0; margin: .8rem 0; }
-.news-feed > li { padding: .85rem 0 .85rem .8rem; border-inline-start: 2px solid var(--line); border-block-end: 1px solid var(--line); overflow-wrap: anywhere; }
-.news-feed h2 { font-size: clamp(1.05rem,2.4vw,1.35rem); line-height: 1.35; margin: .25rem 0; }
-.news-feed p { margin: .35rem 0; font-size: .9rem; }
 .news-meta { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; color: var(--muted); font-size: .8rem; }
 .news-kind { color: var(--vote-indigo); font-weight: 650; }
 .news-data-notes { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
@@ -1214,3 +1210,14 @@ summary:hover { text-decoration: underline; }
 .vote-detail .vote-document-link:hover, .vote-detail .citizen-related a:hover { background: var(--vote-panel); }
 .vote-detail .vote-document-link:focus-visible, .vote-detail .citizen-related a:focus-visible { outline-offset: 2px; }
 .vote-detail .vote-document-link > span { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* Novedades comparte cuadrícula, superficie, jerarquía y recuentos con Votaciones. */
+.news-card-description { margin: 0 0 .75rem; font-size: .9rem; line-height: 1.5; }
+.news-card-sources { margin-block-start: .65rem; cursor: auto; }
+.news-card-sources > summary { min-block-size: 2.75rem; padding-block: .6rem; cursor: pointer; }
+.news-card-sources .news-source-list { list-style: none; padding: 0; margin: .25rem 0 0; }
+.news-card-sources .vote-document-link { display:flex; align-items:center; gap:.55rem; min-block-size:2.75rem; padding:.5rem .3rem; color:var(--vote-indigo); font-weight:600; text-decoration:none; }
+.news-card-sources .vote-document-link > svg { flex:none; inline-size:1.15rem; block-size:1.15rem; }
+.news-card-static { cursor: auto; }
+.news-weekly-latest a { text-decoration: none; color: var(--vote-indigo); font-weight: 650; }
+.news-weekly-latest a:hover { text-decoration: underline; }

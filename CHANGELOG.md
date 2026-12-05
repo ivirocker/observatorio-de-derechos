@@ -165,3 +165,5 @@
 
 
 - 2026-12-05: propuesta de ajustes responsive y matriz de regresión de todas las vistas; pendiente de CI y revisión física.
+
+- 2026-12-05: tarjetas compartidas en Votaciones y Novedades; misma cuadrícula, accesibilidad y gestos, distinguiendo fecha del hecho y de la votación. Pendiente CI y publicación.

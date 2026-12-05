@@ -338,3 +338,9 @@ La nueva ubicación de cobertura se publicó en `312345e`: [47560724235](https:/
 ## Estilo editorial de enlaces de fichas (2026-12-05)
 
 A petición del usuario, se retira el subrayado permanente de títulos de tarjetas, accesos documentales principales y enlaces de votaciones relacionadas. Los títulos conservan su enlace nativo y una pequeña flecha; las fuentes principales reutilizan DetailSourceLink con pictograma y flecha; los enlaces en texto corrido conservan el subrayado. Se mantiene el foco visible, los destinos, el área táctil y el comportamiento sin activación por arrastre. Se añade prueba de estilos, foco, navegación y ancho en 320, 390 y 1440 px, ambos temas. Pendiente CI, publicación y comprobación física.
+
+Estilo editorial de fichas publicado en `f6d9721`: [47561676998](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47561676998), CI previa 185/185 unitarias/integración y 83/83 E2E; despliegue y HTTPS correctos.
+
+## Tarjetas compartidas de Novedades y Votaciones (2026-12-05)
+
+Se extrae `VoteCard` y su superficie de interacción a un componente común. Novedades usa la misma cuadrícula, título, tema, resultado, situación jurídica, recuento y favoritos; conserva tipo, fecha del hecho, descripción y fuentes específicas. Cuando el hecho no es una votación celebrada, se identifica expresamente la votación vinculada y su fecha y se atribuye el recuento a ella. Los desplegables y favoritos actúan independientemente del acceso a la ficha; los hechos sin enlace quedan estáticos. El resumen semanal conserva su formato compacto. Se añaden pruebas de equivalencia visual, interacción y reflujo en 320, 390 y 1440 px. Pendiente CI, publicación y revisión física.
