@@ -97,3 +97,5 @@ Se mantienen altura, símbolo oficial y cuatro destinos inferiores. La cabecera 
 ## Márgenes y tarjetas pulsables (2026-12-05)
 
 Los bloques de lectura de la ficha conservan márgenes interiores de al menos 12 px CSS en pantallas estrechas (escala normal), incluida la síntesis `.vote-brief`; los recuentos compactos tienen su propio espaciado y permiten reflujo. No se oculta texto ni se fuerza desplazamiento horizontal de la página. En el listado, toda la superficie de la tarjeta es un acceso directo por puntero al enlace nativo del título, sin añadir un segundo destino de teclado. El favorito mantiene su propia acción. Un desplazamiento superior a 8 px CSS, cancelación del puntero, arrastre o selección de texto no activa la tarjeta; no se bloquea el desplazamiento nativo ni el zoom. Verificar con la matriz de fichas y gestos de Playwright.
+
+En portada, el desplegable «Cobertura y calidad de los datos» se sitúa fuera y debajo del cuadro completo «Explora por temas», incluidos el selector, los filtros adicionales y la casilla de explicación, antes del listado. Cerrado inicialmente, sin cambios de contenido ni carga diferida.
