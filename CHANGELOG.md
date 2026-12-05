@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Navegación y filtros de votaciones
+
+- Novedades pasa delante de Comparar en el pie. «Más filtros» agrupa cada control con su ayuda y alinea la casilla de fichas con explicación.
+
 ## 2026-12-05 · Filtros de Novedades (revisión visual)
 
 - Se corrige el ancho ajustado al contenido heredado por los botones: los periodos ocupan su celda completa, las secciones separan título y recuento en pantallas estrechas y los tipos de novedad se organizan en filas de ancho completo en móvil. Selección de alto contraste, textos y márgenes interiores, sin truncar etiquetas.
