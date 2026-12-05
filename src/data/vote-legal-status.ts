@@ -1,7 +1,7 @@
 import type { Catalog, Change } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import type { CongressVote } from './congress-votes';
-import { documentedInitiative } from './citizen-vote-summary';
+import { documentedInitiative } from './documented-initiative';
 import { readableSourceUrls } from './readable-sources';
 
 export const legalStatusLabels = {

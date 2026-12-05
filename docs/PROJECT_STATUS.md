@@ -204,3 +204,8 @@ Fase 4 inicial publicada con éxito en [ejecución 47515785983](https://github.c
 ## Fase 5: situación jurídica de la medida (2026-12-05)
 
 Fase 4.1 publicada y verificada en [ejecución 47516507283](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47516507283); filtro de discrepancias opcional y desactivado por defecto. El usuario autoriza fase 5. Se añade situación jurídica independiente del resultado parlamentario, resumen en listado y bloque de detalle con alcance, revisión, fechas y fuentes legibles. Se reutilizan expedientes verificados inequívocamente vinculados y normas verificadas con hitos oficiales; no se presume vigencia actual ni se confunde caducidad del proyecto con derogación del decreto. Los casos sin evidencia quedan pendientes. Pruebas unitarias y recorrido de todas las fichas a 320 px. Pendiente CI, publicación y aprobación antes de fase 6.
+
+
+### Fase 5.1: filtro de situación jurídica (2026-12-05)
+
+Se añade filtro opcional por situación jurídica en Más filtros, independiente del resultado parlamentario; conserva criterios al volver y actualiza las facetas de temas. La fase 5 original no se publicó: CI superó unitarias/integración y compilación, pero el artefacto excedió 115 kB gzip de JavaScript inicial. Se extrae el selector de iniciativa documentada y se carga la vista del listado de forma diferida, sin relajar el presupuesto. Se añade prueba E2E de coincidencia, ausencia y retorno. Pendiente verificar la nueva CI y publicación antes de fase 6.

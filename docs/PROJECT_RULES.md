@@ -76,3 +76,5 @@ El filtro de discrepancias compara conjuntos de sentidos positivos, no número d
 ## Situación jurídica (fase 5)
 
 Separar resultado del acto y estado jurídico del expediente o norma vinculada, tanto en el listado como en cada ficha. Mostrar fecha de revisión y alcance, fechas jurídicas acreditadas y enlaces legibles a fuentes. Utilizar solo expedientes verificados vinculados recíprocamente o normas del catálogo verificadas con hitos documentales BOE; no deducir vigencia de un voto, ni confundir una moción aprobada, una devolución, la caducidad de un proyecto y la derogación de una norma. No elevar vigencia desconocida a vigente por conocer la entrada en vigor histórica. Mantener el estado a fecha de revisión, no presentarlo como cotejo de hoy. Si varias normas están vinculadas, mostrar estados separados. Si falta evidencia, «Pendiente de verificar». No alterar datos de origen.
+
+El filtro «Situación jurídica» es opcional, dentro de Más filtros, combina criterios y facetas, conserva el parámetro legal al navegar y coincide con al menos un estado jurídico documentado de la ficha sin duplicarla. Mantener el presupuesto de arranque de 115 kB gzip.

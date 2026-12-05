@@ -9,9 +9,9 @@ import { formatDate } from './design-system/format';
 import { BrandMark, BrandedLoading } from './design-system/BrandMark';
 import { pageParams, parseRoute, paths } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
-import { ParliamentPage } from './pages/ParliamentPage';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
+const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then(module => ({ default: module.ParliamentPage })));
 const GroupComparisonPage = lazy(() => import('./pages/GroupComparisonPage'));
 const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.VoteDetailPage })));
 const brand = 'Observatorio de Derechos';

@@ -136,3 +136,24 @@ test('los accesos rápidos por temas sincronizan selección, recuento y filtros 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await expect(page.locator('select[name="direction"]')).toHaveCount(0);
 });
+
+
+test('la situación jurídica se filtra de forma independiente y conserva los criterios', async ({ page }) => {
+  await page.goto('./#/parlamento?year=2025&topic=pensiones&legal=repealed');
+  const legal = page.getByLabel('Situación jurídica', { exact: true });
+  await expect(legal).toHaveValue('repealed');
+  await expect(legal).toBeVisible();
+  const cards = page.locator('.vote-card');
+  await expect(cards.first()).toBeVisible();
+  for (const card of await cards.all()) await expect(card.locator('.vote-legal-preview')).toContainText('Derogada');
+  await cards.first().getByRole('heading', { level: 2 }).getByRole('link').click();
+  await expect(page.getByRole('region', { name: 'Situación jurídica de la medida' })).toContainText('Derogada');
+  await page.getByRole('link', { name: 'Volver a las votaciones', exact: true }).click();
+  await expect(legal).toHaveValue('repealed');
+  await expect(page.getByLabel('Tema', { exact: true })).toHaveValue('pensiones');
+  await legal.selectOption('non-binding');
+  await expect(cards).toHaveCount(0);
+  await page.getByRole('link', { name: 'Borrar filtros', exact: true }).click();
+  await expect(legal).toHaveValue('');
+  await expect(cards.first()).toBeVisible();
+});

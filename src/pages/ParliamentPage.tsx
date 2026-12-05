@@ -1,4 +1,4 @@
-import { legalStatusLabels, voteLegalStatus } from '../data/vote-legal-status';
+import { legalStatusLabels, voteLegalStatus, type VoteLegalStatus } from '../data/vote-legal-status';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { madridDay, recentVoteCounts } from '../data/recent-votes';
@@ -32,6 +32,8 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const legislature = params.get('legislature')?.toUpperCase() ?? '';
   const group = params.get('group') ?? '';
   const outcome = params.get('outcome') ?? '';
+  const requestedLegal = params.get('legal') ?? '';
+  const legal = Object.hasOwn(legalStatusLabels, requestedLegal) ? requestedLegal as VoteLegalStatus : '';
   const explained = params.get('explained') === 'yes';
   const query = (params.get('q') ?? '').slice(0, 180);
   const groupAliases = useMemo(() => new Map(votes.flatMap((vote) =>
@@ -51,7 +53,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     return { groups, documents };
   }, [available]);
   const set = (key: string, value: string) => replaceParams({
-    q: query, year, topic, legislature, group, outcome, explained: explained ? 'yes' : '',
+    q: query, year, topic, legislature, group, outcome, legal, explained: explained ? 'yes' : '',
     [key]: value, page: key === 'page' ? value : '',
   });
   const terms = normalized(query).split(' ').filter(Boolean);
@@ -60,6 +62,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     if (!terms.every((term) => searchable.includes(term))) return false;
     if (explained && 'register' in vote.record) return false;
     if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== vote.outcome)) return false;
+    if (legal && !legalByVote.get(vote.id)?.some(item => item.status === legal)) return false;
     return !groupKey || groupEntries.includes(groupKey);
   }).map(({ vote }) => vote);
   const counts = new Map<string, number>();
@@ -70,9 +73,9 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, pageCount) : 1;
   const resetPath = related ? (related.kind === 'initiative' ? initiativePath(related.id) : detailPath(related.id)) : paths.parliament;
-  const back = withParams(resetPath, { q: query, year, topic, legislature, group, outcome, explained: explained ? 'yes' : '',
+  const back = withParams(resetPath, { q: query, year, topic, legislature, group, outcome, legal, explained: explained ? 'yes' : '',
     page: page > 1 ? String(page) : '' });
-  const filtered = Boolean(query || year || topic || legislature || group || outcome || explained);
+  const filtered = Boolean(query || year || topic || legislature || group || outcome || legal || explained);
   const goToPage = (next: number) => {
     set('page', String(next));
     resultCount.current?.focus();
@@ -98,7 +101,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </select></label>
       <p className="vote-topic-help">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       </div>
-      <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
+      <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome || legal)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
         <summary>Más filtros</summary>
         <div className="filter-grid">
       <label className="field"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
@@ -115,7 +118,12 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         <option value="">Todos</option>
         {Object.entries(voteOutcomes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
+      <label className="field"><span>Situación jurídica</span><select name="legal" aria-label="Situación jurídica" value={legal} onChange={(event) => set('legal', event.target.value)}>
+        <option value="">Todas</option>
+        {Object.entries(legalStatusLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select></label>
         </div>
+        <p className="vote-topic-help">Situación jurídica según la última revisión documental. Si hay varias normas vinculadas, basta con que una coincida.</p>
       </details>
       <label className="vote-explained"><input type="checkbox" checked={explained}
         onChange={(event) => set('explained', event.target.checked ? 'yes' : '')} /> Solo fichas con explicación</label>
@@ -133,7 +141,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
             <VoteOutcome vote={vote} />
             {vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
           </div>
-          <p className="vote-legal-preview">Situación jurídica: <strong>{(legalByVote.get(vote.id)?.length ?? 0) > 1 ? 'Varias normas vinculadas' : legalStatusLabels[legalByVote.get(vote.id)?.[0]?.status ?? 'unknown']}</strong>{legalByVote.get(vote.id)?.[0]?.reviewedOn && (legalByVote.get(vote.id)?.length ?? 0) === 1 && <> · revisión <time dateTime={legalByVote.get(vote.id)![0]!.reviewedOn}>{shortDate(legalByVote.get(vote.id)![0]!.reviewedOn!)}</time></>}</p>
+          <p className="vote-legal-preview">Situación jurídica: <strong>{[...new Set((legalByVote.get(vote.id) ?? []).map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown}</strong>{legalByVote.get(vote.id)?.[0]?.reviewedOn && (legalByVote.get(vote.id)?.length ?? 0) === 1 && <> · revisión <time dateTime={legalByVote.get(vote.id)![0]!.reviewedOn}>{shortDate(legalByVote.get(vote.id)![0]!.reviewedOn!)}</time></>}</p>
           <h2><a href={withParams(votePath(vote.id), { volver: back === paths.parliament ? '' : back })}>{citizenVoteTitle(vote)}</a></h2>
           {'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
           {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
