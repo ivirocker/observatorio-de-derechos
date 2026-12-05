@@ -45,7 +45,7 @@ export function App() {
   const legacy = catalog.status === 'ready' ? catalog.catalog : undefined;
   const votes = useMemo(() => congressVotes(legacy?.release.changes ?? [], parliament.data, register.data?.votes,
     legacy?.release.evidence), [legacy, parliament.data, register.data]);
-  const vote = route.page === 'vote' ? votes.find(({ id }) => id === route.id) : undefined;
+  const vote = route.page === 'vote' ? votes.find(({ id, aliases }) => id === route.id || aliases.includes(route.id)) : undefined;
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
   const showList = atIndex || Boolean(related);

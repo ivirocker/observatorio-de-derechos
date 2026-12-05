@@ -159,6 +159,11 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
     </section>
     <CongressGroups groups={vote.groups} />
     {vote.officialUrl && <p className="vote-source"><a href={vote.officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a></p>}
+    {vote.sourceUrls.some((url) => url !== vote.officialUrl) && <details className="right-disclosure vote-technical">
+      <summary>Otras fuentes de esta misma votación</summary>
+      <ul>{vote.sourceUrls.filter((url) => url !== vote.officialUrl).map((url, index) =>
+        <li key={url}><a href={url}>Fuente documental {index + 1}</a></li>)}</ul>
+    </details>}
     {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section vote-legislation">
       <h2>Contexto legislativo</h2>
       {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}

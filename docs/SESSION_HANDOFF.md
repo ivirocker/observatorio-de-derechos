@@ -66,3 +66,7 @@ El [original aprobado](../design/brand/original.jpg) identifica la marca vigente
 ## Fichas detalladas de derechos (2026-12-04)
 
 Las fichas se integraron en `main` mediante la [PR 5](https://github.com/ivirocker/observatorio-de-derechos/pull/5). La rama `feat/tarjetas-catalogo` guarda el rediseño anterior. El [estado](PROJECT_STATUS.md#fichas-detalladas-de-derechos) enlaza las pruebas y la publicación de Pages. Para repetir la comprobación pública, configura `PLAYWRIGHT_PUBLIC_URL` según el [manual de operación](OPERATIONS.md) y ejecuta los recorridos de las fichas y de publicación. La cobertura documental se sigue en [KI-011](KNOWN_ISSUES.md#ampliación-f11) y la revisión manual con lectores de pantalla y otros motores en [KI-009](KNOWN_ISSUES.md).
+
+## Identidad de votaciones (2026-12-05)
+
+La auditoría inicial de main `d9656a2` encontró 71 actos distintos en el registro, ocho del inventario presentes también en el registro y tres coincidencias del catálogo jurídico por identidad oficial. El registro no tenía duplicados internos; la corrección centraliza la identidad y la fusión entre fuentes, conserva enlaces previos y bloquea recuentos incompatibles o posibles duplicados sin número acreditado. Reanudar desde la rama `fix/congress-vote-identity`; verificar las pruebas y el despliegue antes de dar por cerrada la tarea. Véase [actualización](UPDATE_PIPELINE.md#identidad-de-votación-y-prevención-de-duplicados).
