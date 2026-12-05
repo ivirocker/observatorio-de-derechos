@@ -38,4 +38,4 @@ En **Actions**, coteja el intervalo, las fuentes pendientes, las pruebas y el es
 
 ## Ampliación F11
 
-Ensaya los lotes con `npm.cmd run history:parliament -- 12` y `npm.cmd run history:boe-review -- 8`. En GitHub, selecciona **backfill** en el workflow de publicación. Contrasta las cifras con el commit persistido, la revisión de Pages y la validación del nuevo manifiesto parlamentario. El lote histórico opera sin invocar Workers AI.
+Ensaya los lotes con `npm.cmd run history:parliament -- 12` y `npm.cmd run history:boe-review -- 8`. En GitHub, selecciona **backfill** en el workflow de publicación. Contrasta las cifras con el commit persistido, la revisión de Pages y la validación del nuevo manifiesto parlamentario. El lote histórico consulta el estado de Workers AI e intenta preparar comparaciones oficiales del BOE; solo ejecuta inferencia cuando se cumplen las puertas gratuitas y editoriales.

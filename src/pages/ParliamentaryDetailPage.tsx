@@ -149,6 +149,8 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
       <p>{explanation?.summary ?? editorial ?? (vote.subject || vote.title)}</p>
       {editorial && explanation && editorial !== explanation.summary && <p>{editorial}</p>}
       {explanation && <p className="vote-source-note">{explanation.scope}</p>}
+      {explanation?.initiativeObject && <details className="right-disclosure"><summary>Objeto publicado del expediente</summary>
+        <p>{explanation.initiativeObject}</p><p className="vote-source-note">Contexto de la iniciativa; no acredita por sí solo el texto de cada enmienda o apartado votado.</p></details>}
       {explanation?.detailPending && <div className="vote-source-note"><strong>Qué está confirmado y qué falta</strong><p>{explanation.detailReason}</p>
         <p>Los votos publicados corresponden a este acto, no necesariamente a la totalidad de la iniciativa. No es posible atribuirle otros efectos jurídicos sin el texto exacto.</p></div>}
       {explanation?.locator && <p className="vote-source-note">Localizador oficial: {explanation.locator}</p>}

@@ -295,3 +295,7 @@ Se muestra el texto original del registro y los localizadores del acto cuando el
 ## Presentación de evidencia al ciudadano (2026-12-05)
 
 Separar URL técnica almacenada de URL documental visible. La interfaz emplea una lista explícita de destinos oficiales identificables; las equivalencias preservan fecha/legislatura o norma/artículo. La ausencia de enlace legible no autoriza eliminar la evidencia original ni inventar documentos.
+
+## Alcance automático y presupuesto (2026-12-05)
+
+La adquisición automática solo consulta el Congreso y el BOE; se conservan los registros históricos del Senado sin invertir nuevas solicitudes. Se aumenta a 40/20 y se habilita preparación editorial diaria, sin eludir revisión ni límites de Workers Free. Un fallo del proceso editorial no debe bloquear la adquisición diaria.
