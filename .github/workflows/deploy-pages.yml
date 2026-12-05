@@ -110,6 +110,11 @@ jobs:
           npm run history:parliament -- 20
           npm run history:boe-review -- 12
           node -e 'const p = require("./public/data/congress/index.json"); console.log("Registro oficial: " + p.years.reduce((total, year) => total + year.count, 0) + " votaciones · Consulta del " + p.checkedOn);' >> "$GITHUB_STEP_SUMMARY"
+      - name: Comprobar respuesta real de las fuentes de votación
+        if: inputs.operation == 'backfill' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[backfill]'))
+        run: |
+          node --use-system-ca automation/history/audit-congress-links.ts | tee "$RUNNER_TEMP/congress-links.txt"
+          grep -F 'AUDITORÍA DE ENLACES:' "$RUNNER_TEMP/congress-links.txt" >> "$GITHUB_STEP_SUMMARY"
       - name: Comprobar la clave de archivo editorial
         id: ai-archive-key
         continue-on-error: true

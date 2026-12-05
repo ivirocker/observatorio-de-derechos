@@ -16,7 +16,7 @@ const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
 const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail'] as const;
 type Kind = typeof kinds[number];
 const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
-  'congress-vote', 'congress-session', 'congress-vote', 'senate-dossier', 'congress-vote', 'congress-initiative-detail'];
+  'congress-vote', 'congress-session', 'congress-vote', 'senate-dossier', 'congress-vote', 'congress-initiative-detail', 'congress-initiatives'];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
 type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
@@ -155,7 +155,9 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         const { bytes, source } = await client.get(next.url, htmlOptions);
         const html = sourceText(bytes);
         if (!next.dossier || !html.includes(next.dossier)) throw new SourceError('format', 'El expediente no consta en el documento recuperado.');
-        next.records = [{ publications: extractCongressPublications(html, Number(next.legislature)) }];
+        const publications = extractCongressPublications(html, Number(next.legislature));
+        if (!publications.length) throw new SourceError('format', 'El expediente todavía no ofrece publicaciones PDF reconocidas.');
+        next.records = [{ publications }];
         next.hash = source.sha256;
       } else if (next.kind === 'congress-vote') {
         next.vote = await collectCongressRecord(congress, next.url, today, next.dossier);

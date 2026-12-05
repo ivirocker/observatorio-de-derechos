@@ -29,7 +29,7 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "locator": "BOCG 46-8, enmiendas del Senado; Diario de Sesiones 89, votación en bloque.",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF"
     ],
     "detailReason": "Se acredita la aprobación del bloque; no se ha cotejado individualmente toda la redacción de las enmiendas."
   },
@@ -44,7 +44,7 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "detailPending": true,
     "locator": "Diario de Sesiones 89, páginas 4 y 31; BOCG 246, mociones.",
     "sources": [
-      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-246.PDF"
     ],
     "detailReason": "Consta el resultado y la identificación de la transaccional; falta cotejar su redacción completa."
@@ -78,14 +78,16 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     ]
   },
   "congreso-14-20210318-s85-v9": {
-    "summary": "Se votó una moción que solicitaba actuaciones del Gobierno respecto del trato a las víctimas del terrorismo de ETA. Se trataba de una petición política, no de un cambio automático de las indemnizaciones ni de otros derechos legales.",
+    "summary": "Se votó una moción que solicitaba actuaciones del Gobierno respecto del trato a las víctimas del terrorismo de ETA. Se trataba de una petición política, no de un cambio automático de las indemnizaciones ni de otros derechos legales. El pleno rechazó la moción.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-246.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-246.PDF",
+      "https://www.congreso.es/es/web/guest/busqueda-de-iniciativas?_iniciativas_id=173%2F000059&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "locator": "Diario de Sesiones 89 y BOCG 246, apartado de mociones.",
-    "detailReason": "La petición concreta debe cotejarse en el texto íntegro de la moción y sus enmiendas."
+    "detailReason": "La petición concreta debe cotejarse en el texto íntegro de la moción y sus enmiendas.",
+    "dossier": "173/000059"
   },
   "congreso-14-20210318-s85-v10": {
     "summary": "Se sometió a votación el texto preparado por la comisión para adaptar la legislación judicial y penal a la reforma del Registro Civil."
@@ -205,7 +207,7 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v3": {
-    "summary": "Se sometieron a votación las enmiendas 117 y 142 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 117 y 142: artículos 2 y 44.",
+    "summary": "Se sometieron a votación las enmiendas 117 y 142 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 117 y 142: artículos 2 y 44. En la enmienda 142 se proponía recabar previamente la opinión del supervisor financiero competente al establecer un criterio común para resolver reclamaciones. El texto exacto de la 117 no se ha cotejado.",
     "detailPending": true,
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
@@ -214,7 +216,7 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     ],
     "dossier": "121/000134",
     "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 3.",
-    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
+    "detailReason": "Está documentada la enmienda 142; la 117 solo está localizada en el artículo 2."
   },
   "congreso-14-20230518-s262-v4": {
     "summary": "Se sometieron a votación las enmiendas 119 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 119: artículo 2.",
@@ -253,16 +255,14 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
   },
   "congreso-14-20230518-s262-v7": {
-    "summary": "Se sometieron a votación las enmiendas 151 de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: 151: nueva disposición transitoria.",
-    "detailPending": true,
+    "summary": "La enmienda 151 de Ciudadanos proponía incorporar automáticamente a la nueva autoridad de defensa del cliente financiero al personal de los servicios de reclamaciones de los supervisores. Podría solicitar permanecer en su organismo anterior en un plazo de quince días hábiles, sujeto a aceptación. También preveía compatibilizar funciones para tramitar reclamaciones ya iniciadas. Se votó esa disposición transitoria, no el conjunto del proyecto.",
     "sources": [
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=107",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF"
     ],
     "dossier": "121/000134",
-    "locator": "BOCG A 134-5 (texto e índice de enmiendas), A 134-7 (enmiendas mantenidas) y Diario de Sesiones 271, votación 7.",
-    "detailReason": "El artículo o apartado está identificado; no se atribuye a la enmienda una redacción concreta sin cotejar su texto completo."
+    "locator": "BOCG A 134-5, páginas 106-107, enmienda 151; Diario de Sesiones 271, votación 7."
   },
   "congreso-14-20230518-s262-v8": {
     "summary": "Se sometieron a votación las enmiendas restantes de Ciudadanos al proyecto para crear un organismo independiente que resolviera reclamaciones de clientes frente a entidades financieras por vía extrajudicial. No se votaba el proyecto completo. Localización de la propuesta: restantes: artículos 13, 42, 43, 53 y apartados IV y V de la exposición de motivos, según el listado de enmiendas mantenidas, excluidas las votadas por separado.",
@@ -353,34 +353,37 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
   },
   "congreso-15-20260930-s202-v7": {
-    "summary": "Se votaron juntos los puntos 1, 2 y 4 del primer bloque de una moción sobre la gestión de Defensa en Ceuta. No se votaba el resto de la moción.",
+    "summary": "Se votaron juntos los puntos 1, 2 y 4 del primer bloque de una moción sobre la gestión de Defensa en Ceuta. No se votaba el resto de la moción. Este bloque fue rechazado. El expediente oficial consta como aprobado con modificaciones.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=173/000196&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "dossier": "173/000196",
     "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 7, expediente 173/000196.",
-    "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
+    "detailReason": "El expediente y el resultado de este bloque están confirmados; el texto concreto de las medidas no se ha recuperado."
   },
   "congreso-15-20260930-s202-v8": {
-    "summary": "Se votó por separado el punto 3 del primer bloque de la moción sobre la gestión de Defensa en Ceuta.",
+    "summary": "Se votó por separado el punto 3 del primer bloque de la moción sobre la gestión de Defensa en Ceuta. Este punto fue aprobado. El expediente oficial consta como aprobado con modificaciones.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=173/000196&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "dossier": "173/000196",
     "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 8, expediente 173/000196.",
-    "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
+    "detailReason": "El expediente y el resultado de este bloque están confirmados; el texto concreto de las medidas no se ha recuperado."
   },
   "congreso-15-20260930-s202-v9": {
-    "summary": "Se votó el segundo bloque de la moción sobre la gestión de Defensa en Ceuta, por separado del primer bloque.",
+    "summary": "Se votó el segundo bloque de la moción sobre la gestión de Defensa en Ceuta, por separado del primer bloque. Este bloque fue aprobado. El expediente oficial consta como aprobado con modificaciones.",
     "detailPending": true,
     "sources": [
-      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=173/000196&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "dossier": "173/000196",
     "locator": "XV legislatura, sesión 202 del 30/09/2026, votación 9, expediente 173/000196.",
-    "detailReason": "La página oficial identifica este apartado y su resultado, pero no se ha podido recuperar el texto íntegro de la moción o de sus enmiendas. No se puede determinar la medida concreta sin ese texto."
+    "detailReason": "El expediente y el resultado de este bloque están confirmados; el texto concreto de las medidas no se ha recuperado."
   },
   "congreso-15-20260930-s202-v10": {
     "summary": "Se votó si devolver al Gobierno el proyecto de medidas contra la violencia vicaria. Rechazar la devolución permitía que continuara su tramitación, sin aprobar todavía la ley.",
