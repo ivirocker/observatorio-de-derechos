@@ -126,7 +126,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         {groupKey && !groups.has(groupKey) && <option value={groupKey}>Grupo sin coincidencias</option>}
         {[...groups].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
-      <label className="field"><span>Resultado</span><select name="outcome" value={outcome} onChange={(event) => set('outcome', event.target.value)}>
+      <label className="field"><span>Resultado</span><select name="outcome" aria-label="Resultado" value={outcome} onChange={(event) => set('outcome', event.target.value)}>
         <option value="">Todos</option>
         {Object.entries(voteDecisionLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>

@@ -25,6 +25,8 @@ export function readableSourceUrl(address: string | null | undefined): string | 
       /\/(?:api|datosabiertos|datos-abiertos|catalogodatos)(?:\/|$)/i.test(path) ||
       [...url.searchParams.values()].some(value => /\.(json|xml|csv|zip)(?:$|[?#])/i.test(value))) return;
   if (host === 'congreso.es') {
+    // Reglamento: título V, texto oficial legible que contiene el artículo 112.
+    if (path === '/es/cem/tit5' && !url.search) return url.href;
     if (/\.pdf$/i.test(path) && /^\/(?:public_oficiales|docu|webpublica\/opendata\/votaciones|constitucion\/ficheros)\//i.test(path)) return url.href;
     if (/\/opendata\/votaciones\/?$/.test(path) && /^\d{2}\/\d{2}\/\d{4}$/.test(url.searchParams.get('targetDate') ?? '') &&
         /^[IVX]+$/.test(url.searchParams.get('targetLegislatura') ?? '')) return url.href;
@@ -57,6 +59,7 @@ export function readableSourceUrls(values: readonly (string | null | undefined)[
 
 export function sourceLabel(address: string): string {
   const url = new URL(address);
+  if (url.hostname.replace(/^www\./, '') === 'congreso.es' && url.pathname === '/es/cem/tit5') return 'Reglamento del Congreso · procedimiento legislativo';
   if (url.pathname.includes('/opendata/votaciones') && url.searchParams.has('targetDate')) return 'Votaciones de la sesión del Congreso';
   if (/\/opendata\/votaciones\/.*\.pdf$/i.test(url.pathname)) return 'Resultado oficial de la votación (PDF)';
   if (/DSCD-|\/docu\/tramit\//i.test(address)) return 'Diario o acta de la sesión';

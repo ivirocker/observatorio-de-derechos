@@ -243,3 +243,5 @@ Verificada la publicación de la barra inferior en [47536454021](https://github.
 Cabecera y barra publicadas en [47537123520](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47537123520). Corrección siguiente: `voteDecision` separa la devolución del resultado formal; revisar las pruebas del catálogo completo y del filtro, y confirmar el despliegue.
 
 Auditoría de 42 fichas superada en 47539099702; corregida la advertencia de incertidumbre de la iniciativa en el resumen. No se suprimen pruebas. Revisar CI y Pages.
+
+Corregidos los dos fallos E2E de 47539181083: etiqueta accesible Resultado y excepción estricta para el texto oficial del Reglamento. Verificar nueva CI y publicación.

@@ -18,6 +18,11 @@ describe('fuentes legibles para ciudadanía', () => {
     expect(readableSourceUrl('https://www.boe.es/datosabiertos/api/boe/sumario/20261204')).toBe(human);
     expect(readableSourceUrl(human)).toBe(human);
   });
+  it('permite el texto oficial del procedimiento legislativo sin abrir otras páginas genéricas', () => {
+    const rule = 'https://www.congreso.es/es/cem/tit5';
+    expect(readableSourceUrl(rule)).toBe(rule);
+    expect(readableSourceUrl('https://www.congreso.es/es/cem')).toBeUndefined();
+  });
   it('oculta archivos técnicos, portadas y buscadores genéricos', () => {
     for (const address of ['/data/manifest.json', 'https://www.boe.es/datosabiertos/api/api.php',
       'https://www.congreso.es/', 'https://www.congreso.es/es/opendata/votaciones',
