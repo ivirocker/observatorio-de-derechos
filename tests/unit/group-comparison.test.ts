@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CongressVote } from '../../src/data/congress-votes';
-import { compareCongressGroups, comparisonGroups, groupPosition } from '../../src/data/group-comparison';
+import { compareCongressGroups, comparisonGroups, groupPosition, groupsDisagree } from '../../src/data/group-comparison';
 
 const group = (label: string, a: number | null, b: number | null, c: number | null) => ({ id: label, label, tallies: { for: a, against: b, abstentions: c } });
 const vote = (id: string, groups: CongressVote['groups']) => ({ id, groups } as CongressVote);
@@ -25,5 +25,32 @@ describe('comparación de grupos sobre actos idénticos', () => {
     const duplicate = vote('6',[group('Popular',1,0,0),group('Popular',0,1,0)]);
     expect(groupPosition(duplicate,'grupo:popular').kind).toBe('missing');
     expect(groupPosition(votes[0]!,'grupo:mixto').kind).toBe('missing');
+  });
+});
+
+describe('discrepancias documentadas', () => {
+  const row = (a: [number|null,number|null,number|null], b: [number|null,number|null,number|null]) => vote('test',[group('Popular',...a),group('Socialista',...b)]);
+  const disagree = (v: CongressVote) => groupsDisagree([groupPosition(v,'grupo:popular'),groupPosition(v,'grupo:socialista')]);
+  it('distingue sentidos diferentes, incluso si ambos grupos están divididos', () => {
+    expect(disagree(row([10,0,0],[0,8,0]))).toBe(true);
+    expect(disagree(row([10,0,0],[0,0,8]))).toBe(true);
+    expect(disagree(row([3,1,0],[3,0,1]))).toBe(true);
+    expect(disagree(row([3,1,0],[8,1,0]))).toBe(false);
+    expect(disagree(row([10,0,0],[8,0,0]))).toBe(false);
+  });
+  it('no confunde ausencia, cero o distinta cantidad con discrepancia', () => {
+    expect(disagree(row([10,0,0],[0,null,0]))).toBe(false);
+    expect(disagree(row([10,0,0],[0,0,0]))).toBe(false);
+    expect(disagree(vote('absent',[group('Popular',10,0,0)]))).toBe(false);
+  });
+  it('filtra matriz y resumen sobre la misma selección', () => {
+    const votes = [row([10,0,0],[0,8,0]),row([3,0,0],[1,0,0]),row([1,null,0],[0,5,0])];
+    const result = compareCongressGroups(votes,comparisonGroups(votes),true);
+    expect(result.totalCount).toBe(3);
+    expect(result.disagreementCount).toBe(1);
+    expect(result.rows).toHaveLength(1);
+    expect(result.commonCount).toBe(1);
+    expect(result.summaries[0]!.counts.for).toBe(1);
+    expect(result.summaries[1]!.counts.against).toBe(1);
   });
 });

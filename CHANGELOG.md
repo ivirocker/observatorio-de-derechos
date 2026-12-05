@@ -2,6 +2,7 @@
 
 ## 2026-12-05 · Cómo vota cada partido
 
+- Filtro de discrepancias documentadas y enlace directo reproducible con copia al portapapeles.
 - Comparación de grupos parlamentarios por tema y periodo, cifras exactas por acto y resumen limitado a muestra común completa. Se conservan fuentes en las fichas y no se atribuyen votos ausentes ni puntuaciones políticas.
 
 ## 2026-12-04 · Fichas y registro diario

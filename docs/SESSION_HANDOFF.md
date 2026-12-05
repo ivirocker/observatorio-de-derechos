@@ -145,3 +145,8 @@ Autorizada por el usuario tras la fase 2. Se reemplazan los tres medidores indep
 ## Fase 4: Cómo vota cada partido (2026-12-05)
 
 Fase 3 publicada y verificada en [ejecución 47514688327](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47514688327). El usuario autoriza la fase 4 y el título «Cómo vota cada partido». Se habilita una sección independiente en #/comparador con entrada desde la portada, tema, año y elección de 2–4 grupos. Reutiliza fichas reconciliadas y etiquetas oficiales. La tabla compara actos idénticos, muestra las tres cifras exactas, identifica división y datos ausentes y enlaza cada ficha conservando filtros. Los gráficos estadísticos usan únicamente la muestra común con datos completos y cuentan actos por sentido único, división o cero; no se puntúan grupos ni se presupone su existencia. Se añaden pruebas unitarias y de navegación, retorno y diseño móvil. Pendiente CI, publicación y revisión antes de fase 5.
+
+
+### Fase 4.1: discrepancias y enlace compartible (2026-12-05)
+
+Fase 4 inicial publicada con éxito en [ejecución 47515785983](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47515785983). A petición del usuario se añade filtro de discrepancias (conjuntos de sentidos de voto distintos entre al menos dos grupos, con recuento completo de todos) al resumen y matriz; ausencia y cero no se consideran discrepancia por sí solos. Se añade URL directa y copia al portapapeles con alternativa manual, conservando todos los parámetros y navegación de regreso. La URL utiliza el catálogo disponible, no un corte congelado. Pruebas unitarias de discrepancias y E2E de copia, reapertura y retorno. Pendiente comprobar nueva CI y publicación. No iniciar fase 5 sin autorización.

@@ -836,3 +836,15 @@ summary:hover { text-decoration: underline; }
   .comparison-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .comparison-options label { font-size: .8rem; }
 }
+
+/* Phase 4.1: explicit discrepancy criterion and reproducible comparison URLs. */
+.comparison-extra { border-block-start: 1px solid var(--line); margin-block-start: .9rem; padding-block-start: .8rem; }
+.comparison-disagreements { display: flex; gap: .55rem; align-items: center; min-height: 2.75rem; font-size: .92rem; font-weight: 650; cursor: pointer; }
+.comparison-disagreements input { flex-shrink: 0; inline-size: 1.1rem; block-size: 1.1rem; accent-color: var(--vote-indigo); }
+.comparison-share { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem; margin-block-start: .75rem; }
+.comparison-share .field { flex: 1 1 16rem; }
+.comparison-share input { text-overflow: ellipsis; font-size: .85rem; }
+.comparison-share button { min-block-size: 2.75rem; }
+.comparison-copy-feedback { color: var(--vote-indigo); font-size: .85rem; font-weight: 650; }
+.comparison-options label span { text-decoration: none; }
+@media (max-width: 480px) { .comparison-share button { width: 100%; } }

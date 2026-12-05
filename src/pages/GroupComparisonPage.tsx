@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
 import { comparisonGroups, compareCongressGroups, comparisonKinds, comparisonLabels, type GroupPosition } from '../data/group-comparison';
 import { voteDirections } from '../data/vote-distribution';
@@ -28,16 +28,32 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
   const requestedTopic = params.get('topic') ?? '';
   const topic = isVoteTopic(requestedTopic) ? requestedTopic : '';
   const year = params.get('year') ?? '';
+  const onlyDisagreements = params.get('discrepancias') === '1';
+  const [copyFeedback, setCopyFeedback] = useState<{ url: string; copied: boolean }>();
+  const shareInput = useRef<HTMLInputElement>(null);
   const requested = new Set((params.get('groups') ?? '').split(','));
   const selected = options.filter(group => requested.has(group.key)).slice(0,maxGroups);
   const selectedKeys = selected.map(group => group.key);
   const matching = votes.filter(vote => (!topic || vote.topics.includes(topic)) && (!year || vote.date.startsWith(year + '-')));
-  const result = compareCongressGroups(matching, selected);
+  const result = compareCongressGroups(matching, selected, onlyDisagreements);
   const pageCount = Math.max(1, Math.ceil(result.rows.length / pageSize));
   const asked = Number(params.get('page') ?? '1');
   const currentPage = Number.isSafeInteger(asked) && asked > 0 ? Math.min(asked,pageCount) : 1;
-  const set = (key: string, value: string) => replaceParams({ topic, year, groups: selectedKeys.join(','), [key]: value, page: key === 'page' ? value : '' });
-  const back = withParams(paths.compare, { topic, year, groups: selectedKeys.join(','), page: currentPage > 1 ? String(currentPage) : '' });
+  const criteria = { topic, year, groups: selectedKeys.join(','), discrepancias: onlyDisagreements ? '1' : '' };
+  const set = (key: string, value: string) => replaceParams({ ...criteria, [key]: value, page: key === 'page' ? value : '' });
+  const back = withParams(paths.compare, { ...criteria, page: currentPage > 1 ? String(currentPage) : '' });
+  const shareUrl = new URL(back, window.location.href).href;
+  async function copyComparison() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Portapapeles no disponible');
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyFeedback({ url: shareUrl, copied: true });
+    } catch {
+      setCopyFeedback({ url: shareUrl, copied: false });
+      shareInput.current?.focus();
+      shareInput.current?.select();
+    }
+  }
   const toggle = (key: string) => set('groups', (selectedKeys.includes(key) ? selectedKeys.filter(item => item !== key) : [...selectedKeys,key].slice(0,maxGroups)).join(','));
   return <section className="shell page content-section group-comparison">
     <a className="breadcrumb" href={withParams(paths.parliament, { topic, year })}>Volver a las votaciones</a>
@@ -62,13 +78,25 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
         <p className="vote-source-note">{selected.length} de 4 seleccionados. Se conservan las denominaciones de los grupos del catálogo; no se atribuyen votos individuales a partidos de una coalición.</p>
         {selected.length > 0 && <button type="button" className="button" onClick={() => set('groups','')}>Limpiar selección</button>}
       </fieldset>
+      <div className="comparison-extra">
+        <label className="comparison-disagreements"><input type="checkbox" checked={onlyDisagreements} onChange={event => set('discrepancias', event.target.checked ? '1' : '')} /> Solo votaciones en las que los grupos discrepan</label>
+        <p className="vote-source-note">Se consideran discrepancias cuando al menos dos grupos registran conjuntos distintos de sentidos de voto. Deben constar las tres cifras de todos los grupos elegidos. Un grupo sin votos en estos sentidos no constituye por sí solo una discrepancia.</p>
+        {selected.length >= 2 && <>
+          <div className="comparison-share">
+            <label className="field"><span>Enlace directo de la comparación</span><input ref={shareInput} type="url" readOnly value={shareUrl} onFocus={event => event.currentTarget.select()} /></label>
+            <button type="button" className="button" onClick={() => void copyComparison()}>Copiar enlace</button>
+          </div>
+          <p className="vote-source-note">El enlace conserva tema, periodo, grupos y filtro de discrepancias. Los datos se consultan en el catálogo disponible al abrirlo.</p>
+          {copyFeedback?.url === shareUrl && <p className="comparison-copy-feedback" aria-live="polite">{copyFeedback.copied ? 'Enlace copiado. Ya puedes compartirlo.' : 'No se pudo copiar automáticamente. Selecciona y copia el enlace.'}</p>}
+        </>}
+      </div>
     </div>
     {selected.length < 2 ? <EmptyState>Selecciona al menos dos grupos para comparar sus votos.</EmptyState> :
-      result.rows.length === 0 ? <EmptyState>No hay votaciones documentadas para el tema y periodo seleccionados.</EmptyState> : <>
+      result.rows.length === 0 ? <EmptyState>{onlyDisagreements && result.totalCount > 0 ? 'No hay discrepancias documentadas con recuento completo para esta selección. Desactiva el filtro para ver todos los actos.' : 'No hay votaciones documentadas para el tema y periodo seleccionados.'}</EmptyState> : <>
       <section className="comparison-overview" aria-labelledby="comparison-summary-heading">
         <h2 id="comparison-summary-heading">Resumen sobre las mismas votaciones</h2>
-        <p role="status">{formatNumber(result.rows.length)} actos del catálogo · {formatNumber(result.commonCount)} con recuento completo de todos los grupos elegidos.</p>
-        <p className="vote-source-note">Cada acto cuenta una vez por grupo. Solo se resumen las votaciones con las tres cifras disponibles en todos los grupos seleccionados. «Voto dividido» significa que hubo votos en más de un sentido. No se mide apoyo a derechos ni se extrapola a votaciones no documentadas.</p>
+        <p role="status">{formatNumber(result.rows.length)} {onlyDisagreements ? 'actos con discrepancias documentadas' : 'actos del catálogo'} · {formatNumber(result.commonCount)} con recuento completo de todos los grupos elegidos.</p>
+        <p className="vote-source-note">{formatNumber(result.disagreementCount)} actos con discrepancias documentadas de {formatNumber(result.totalCount)} actos del tema y periodo. {onlyDisagreements && 'El resumen se limita a estas discrepancias. ' }Cada acto cuenta una vez por grupo. Solo se resumen las votaciones con las tres cifras disponibles en todos los grupos seleccionados. «Voto dividido» significa que hubo votos en más de un sentido. No se mide apoyo a derechos ni se extrapola a votaciones no documentadas.</p>
         {result.commonCount > 0 ? <div className="comparison-summaries">
           {result.summaries.map(summary => <article className="comparison-summary" key={summary.key}>
             <h3>{summary.label}</h3>

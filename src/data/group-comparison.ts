@@ -33,8 +33,18 @@ export function groupPosition(vote: CongressVote, key: string): GroupPosition {
   return { kind: positive.length === 0 ? 'zero' : positive.length > 1 ? 'split' : positive[0]![0], tallies };
 }
 
-export function compareCongressGroups(votes: readonly CongressVote[], groups: readonly ComparisonGroup[]) {
-  const rows = votes.map(vote => ({ vote, positions: groups.map(group => groupPosition(vote, group.key)) }));
+// Compare documented sets of voting directions, not group size or number of deputies.
+export function groupsDisagree(positions: readonly GroupPosition[]): boolean {
+  if (positions.length < 2 || positions.some(position => position.kind === 'missing' || !position.tallies)) return false;
+  const signatures = positions.filter(position => position.kind !== 'zero').map(position =>
+    voteDirections.filter(([direction]) => (position.tallies![direction] ?? 0) > 0).map(([direction]) => direction).join(','));
+  return new Set(signatures).size > 1;
+}
+
+export function compareCongressGroups(votes: readonly CongressVote[], groups: readonly ComparisonGroup[], onlyDisagreements = false) {
+  const allRows = votes.map(vote => ({ vote, positions: groups.map(group => groupPosition(vote, group.key)) }));
+  const disagreements = allRows.filter(row => groupsDisagree(row.positions));
+  const rows = onlyDisagreements ? disagreements : allRows;
   const common = groups.length >= 2 ? rows.filter(row => row.positions.every(position => position.kind !== 'missing')) : [];
   const summaries = groups.map((group, index) => {
     const counts: Record<ComparisonKind, number> = { for: 0, against: 0, abstentions: 0, split: 0, zero: 0 };
@@ -44,5 +54,5 @@ export function compareCongressGroups(votes: readonly CongressVote[], groups: re
     }
     return { ...group, counts, complete: rows.filter(row => row.positions[index]!.kind !== 'missing').length };
   });
-  return { rows, commonCount: common.length, summaries };
+  return { rows, totalCount: allRows.length, disagreementCount: disagreements.length, commonCount: common.length, summaries };
 }

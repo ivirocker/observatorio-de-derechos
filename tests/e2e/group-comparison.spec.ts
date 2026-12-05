@@ -28,3 +28,34 @@ test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comp
   await page.getByRole('button', { name: 'Limpiar selección' }).click();
   await expect(table).toHaveCount(0);
 });
+
+test('filtra discrepancias y comparte un enlace reproducible con todos los criterios', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator,'clipboard',{ configurable:true, value:{ writeText: async (value: string) => { document.documentElement.dataset.copiedComparison = value; } } });
+  });
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('./#/comparador?topic=laboral&year=2025&groups=grupo%3Apopular%2Cgrupo%3Asocialista');
+  const filter = page.getByRole('checkbox', { name: 'Solo votaciones en las que los grupos discrepan' });
+  await filter.check();
+  const table = page.getByRole('table', { name: 'Votaciones por grupos seleccionados' });
+  await expect(table.getByRole('row').filter({ hasText: 'Reducción de la jornada laboral a 37,5 horas' })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('actos con discrepancias documentadas');
+  const link = await page.getByLabel('Enlace directo de la comparación').inputValue();
+  const criteria = new URLSearchParams(new URL(link).hash.split('?')[1]);
+  expect(criteria.get('topic')).toBe('laboral');
+  expect(criteria.get('year')).toBe('2025');
+  expect(criteria.get('groups')).toBe('grupo:popular,grupo:socialista');
+  expect(criteria.get('discrepancias')).toBe('1');
+  await page.getByRole('button', { name: 'Copiar enlace', exact: true }).click();
+  await expect(page.getByText('Enlace copiado. Ya puedes compartirlo.')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-copied-comparison',link);
+  await page.goto(link);
+  await expect(filter).toBeChecked();
+  await expect(page.getByRole('checkbox',{name:'Popular (PP)',exact:true})).toBeChecked();
+  await table.getByRole('link',{name:'Reducción de la jornada laboral a 37,5 horas'}).click();
+  await page.getByRole('link',{name:'Volver a la comparación'}).click();
+  await expect(filter).toBeChecked();
+  await filter.uncheck();
+  await expect(page.getByRole('status')).toContainText('actos del catálogo');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
