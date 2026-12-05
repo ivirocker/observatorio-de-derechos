@@ -2,10 +2,13 @@ import { expect, test } from './fixtures';
 import { readableSourceUrl } from '../../src/data/readable-sources';
 test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles', async ({ page }) => {
   test.setTimeout(180_000);
+  await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('./#/parlamento');
   await expect(page.locator('.vote-card').first()).toBeVisible();
   const links = new Map<string, string>();
   for (;;) {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    expect(await page.locator('.vote-card h2').evaluateAll(nodes => nodes.every(node => parseFloat(getComputedStyle(node).fontSize) <= 23))).toBe(true);
     for (const [link, title] of await page.locator('.vote-card h2 a').evaluateAll(nodes => nodes.map(node => [node.getAttribute('href')!, node.textContent!.trim()] as const))) links.set(link, title);
     const next = page.getByRole('button', { name: 'Siguiente', exact: true });
     if (!(await next.count()) || await next.isDisabled()) break;
@@ -19,6 +22,21 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await page.goto('./' + link);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Qué se votó', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Resultado de la votación', exact: true })).toBeVisible();
+    const layout = await page.locator('.vote-detail').evaluate(node => {
+      const title = node.querySelector('h1')!;
+      const style = getComputedStyle(title);
+      return { width: document.documentElement.scrollWidth, size: parseFloat(style.fontSize),
+        line: parseFloat(style.lineHeight), titleClipped: title.scrollHeight > title.clientHeight + 1,
+        order: [...node.children].findIndex(child => child.classList.contains('vote-result')) <
+          [...node.children].findIndex(child => child.classList.contains('vote-documentation')) };
+    });
+    expect(layout.width, link).toBe(320);
+    expect(layout.size, link).toBeLessThanOrEqual(26);
+    expect(layout.size, link).toBeGreaterThanOrEqual(22);
+    expect(layout.line / layout.size, link).toBeGreaterThanOrEqual(1.2);
+    expect(layout.titleClipped, link).toBe(false);
+    expect(layout.order, link).toBe(true);
     const hrefs = await page.locator('main a[href]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')!));
     for (const href of hrefs) {
       if (href.startsWith('#/')) continue;

@@ -148,40 +148,42 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
       <h2 id="vote-explanation-heading">Qué se votó</h2>
       <p>{explanation?.summary ?? editorial ?? (vote.subject || vote.title)}</p>
       {editorial && explanation && editorial !== explanation.summary && <p>{editorial}</p>}
-      {explanation && <p className="vote-source-note">{explanation.scope}</p>}
-      {explanation?.initiativeObject && <details className="right-disclosure"><summary>Objeto publicado del expediente</summary>
-        <p>{explanation.initiativeObject}</p><p className="vote-source-note">Contexto de la iniciativa; no acredita por sí solo el texto de cada enmienda o apartado votado.</p></details>}
-      {explanation?.publicationExcerpt && <section className="vote-source-note" aria-label="Extracto de la enmienda"><strong>Extracto oficial de la enmienda {explanation.publicationExcerpt.amendment}</strong>
-        <p>{explanation.publicationExcerpt.text}{explanation.publicationExcerpt.truncated ? '…' : ''}</p>
-        <p>Fragmento documental localizado automáticamente. La interpretación jurídica completa sigue pendiente de cotejo.</p>
-        <a href={readableSourceUrl(explanation.publicationExcerpt.url)}>Consultar el fragmento en el BOCG (PDF)</a></section>}
-      {explanation?.detailPending && <div className="vote-source-note"><strong>Qué está confirmado y qué falta</strong><p>{explanation.detailReason}</p>
-        <p>Los votos publicados corresponden a este acto, no necesariamente a la totalidad de la iniciativa. No es posible atribuirle otros efectos jurídicos sin el texto exacto.</p></div>}
-      {explanation?.locator && <p className="vote-source-note">Localizador oficial: {explanation.locator}</p>}
-      {explanation?.officialText && <details className="right-disclosure vote-technical"><summary>Texto original del registro oficial</summary>
-        {explanation.officialText.split('\n').map((line, index) => <p key={index}>{line}</p>)}</details>}
+      {explanation && <p className="vote-source-note vote-scope">{explanation.scope}</p>}
       {!explanation && vote.subject && vote.subject !== vote.title && <p className="vote-source-note">Objeto oficial: {vote.subject}</p>}
       {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
         {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
           <dt>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning}</dd>
         </div>)}
       </dl>}
+      {explanation?.detailPending && <div className="vote-review"><strong>Qué está confirmado y qué falta</strong><p>{explanation.detailReason}</p>
+        <p>Los votos publicados corresponden a este acto, no necesariamente a la totalidad de la iniciativa. No es posible atribuirle otros efectos jurídicos sin el texto exacto.</p></div>}
     </section>
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
-        ? <p>Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} />}
+        ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
     </section>
     <CongressGroups groups={vote.groups} />
+    {(sessionUrl || officialUrl || documents.length > 0 || explanation?.officialText || explanation?.publicationExcerpt || explanation?.initiativeObject) && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
+      <h2 id="vote-documents-heading">Documentación oficial</h2>
     {sessionUrl && sessionUrl !== officialUrl && <p className="vote-source"><a href={sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
       {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
     {officialUrl && <p className="vote-source"><a href={officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a>
       {officialUrl === sessionUrl && vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
-    {documents.length > 0 && <section className="document-section" aria-label="Documentación oficial de esta votación">
-      <h2>Documentación oficial</h2>
+    {documents.length > 0 && <>
       <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos se conservan aquí.</p>
       <ul>{documents.map((url, index) => <li key={url}><a href={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</a></li>)}</ul>
+    </>}
+      {explanation?.initiativeObject && <details className="right-disclosure"><summary>Objeto publicado del expediente</summary>
+        <p>{explanation.initiativeObject}</p><p className="vote-source-note">Contexto de la iniciativa; no acredita por sí solo el texto de cada enmienda o apartado votado.</p></details>}
+      {explanation?.publicationExcerpt && <details className="right-disclosure vote-technical"><summary>Extracto oficial de la enmienda {explanation.publicationExcerpt.amendment}</summary>
+        <p>{explanation.publicationExcerpt.text}{explanation.publicationExcerpt.truncated ? '…' : ''}</p>
+        <p>Fragmento documental localizado automáticamente. La interpretación jurídica completa sigue pendiente de cotejo.</p>
+        {readableSourceUrl(explanation.publicationExcerpt.url) && <a href={readableSourceUrl(explanation.publicationExcerpt.url)}>Consultar el fragmento en el BOCG (PDF)</a>}</details>}
+      {explanation?.locator && <p className="vote-source-note">Localizador oficial: {explanation.locator}</p>}
+      {explanation?.officialText && <details className="right-disclosure vote-technical"><summary>Texto original del registro oficial</summary>
+        {explanation.officialText.split('\n').map((line, index) => <p key={index}>{line}</p>)}</details>}
     </section>}
     {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section vote-legislation">
       <h2>Contexto legislativo</h2>

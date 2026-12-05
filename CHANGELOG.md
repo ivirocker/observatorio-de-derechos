@@ -94,3 +94,5 @@
 - Retira JSON, APIs y enlaces técnicos de la interfaz; prioriza fuentes legibles y añade regresiones de navegación.
 
 - Refuerza el lote diario del Congreso y BOE, retira consultas automáticas al Senado, diagnostica Workers AI y recupera contexto oficial del expediente.
+
+- Ajusta la escala de titulares y secciones de votaciones a móvil, distingue apartados, mejora recuentos y agrupa documentación oficial sin perder información.

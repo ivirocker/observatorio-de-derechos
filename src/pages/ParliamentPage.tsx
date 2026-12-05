@@ -118,6 +118,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
             {vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
           </div>
           <h2><a href={withParams(votePath(vote.id), { volver: back === paths.parliament ? '' : back })}>{vote.title}</a></h2>
+          {'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
           {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
             ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies} />}
         </article>

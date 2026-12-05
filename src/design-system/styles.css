@@ -624,3 +624,86 @@ summary:hover { text-decoration: underline; }
   .brand { min-width: 2.75rem; justify-content: center; }
   .brand-name { display: none; }
 }
+
+
+/* Lectura ciudadana: escala propia para títulos legales largos; no recortar el nombre oficial. */
+.vote-index-header h1 { font-size: clamp(1.75rem, 3.2vw, 2.9rem); line-height: 1.15; letter-spacing: -.025em; max-inline-size: 40ch; }
+.vote-hero { padding: clamp(1rem, 2.5vw, 2rem); border-inline-start-width: .25rem; }
+.vote-hero h1 {
+  font-size: clamp(1.375rem, 2.7vw, 2.25rem); line-height: 1.23;
+  letter-spacing: -.018em; max-inline-size: 58ch; text-wrap: pretty; hyphens: auto;
+  margin-block: .65rem .8rem;
+}
+.vote-hero-meta { font-size: .875rem; line-height: 1.45; }
+.vote-hero-meta > span { min-inline-size: 0; overflow-wrap: anywhere; }
+.vote-card { min-inline-size: 0; gap: .1rem; }
+.vote-card h2 {
+  font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.3;
+  letter-spacing: -.012em; text-wrap: pretty; hyphens: auto; margin-block: .65rem .55rem;
+}
+.vote-card h2 a { display: block; min-block-size: 2.75rem; }
+.vote-card-subject { margin: 0 0 .75rem; font-size: .875rem; line-height: 1.45; }
+.vote-card .card-meta, .vote-card .card-facts { line-height: 1.4; }
+.vote-detail :is(h2, .right-section > h2) {
+  font-family: var(--sans); font-size: clamp(1.125rem, 1.8vw, 1.45rem);
+  line-height: 1.3; letter-spacing: -.012em; font-weight: 680; text-wrap: pretty;
+  margin-block-end: .65rem;
+}
+.vote-detail h3 { font-family: var(--sans); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.35; letter-spacing: 0; font-weight: 650; }
+.vote-detail :is(.vote-explainer, .vote-result, .congress-groups, .vote-documentation, .vote-legislation) {
+  margin-block-start: clamp(1.2rem, 3vw, 2rem);
+}
+.vote-detail :is(.vote-explainer, .vote-result, .vote-documentation) {
+  min-inline-size: 0; padding: clamp(.85rem, 2vw, 1.4rem); background: var(--paper);
+  border: 1px solid var(--line); border-radius: .45rem;
+}
+.vote-detail .vote-explainer > p { font-size: 1rem; line-height: 1.65; max-inline-size: 68ch; }
+.vote-detail .vote-explainer > p.vote-scope { font-size: .9rem; line-height: 1.5; margin-block-end: .85rem; }
+.vote-scope { padding-inline-start: .7rem; border-inline-start: 2px solid var(--control-line); }
+.vote-detail .vote-meaning { margin-block: .9rem 0; max-inline-size: 68ch; }
+.vote-meaning dt { font-size: .9rem; line-height: 1.4; }
+.vote-meaning dd { font-size: .95rem; line-height: 1.55; }
+.vote-detail .vote-review { margin-block: .9rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--canvas); font-size: .9rem; line-height: 1.55; }
+.vote-review > strong { display: block; color: var(--ink); margin-block-end: .35rem; }
+.vote-review p:last-child { margin-block-end: 0; }
+.vote-documentation .vote-source { margin-block: 0 .6rem; font-size: .95rem; }
+.vote-documentation ul { list-style: none; padding: 0; margin: .45rem 0; }
+.vote-documentation li + li { border-block-start: 1px solid var(--line); }
+.vote-documentation a, .congress-groups > p > a, .congress-groups .source-links a {
+  display: inline-flex; align-items: center; min-block-size: 2.75rem; overflow-wrap: anywhere;
+}
+.vote-documentation .vote-source-note, .vote-detail .vote-technical { font-size: .9rem; line-height: 1.55; }
+.vote-detail .right-disclosure > summary {
+  font-size: .95rem; font-weight: 650; color: var(--accent); padding-block: .6rem;
+  overflow-wrap: anywhere; line-height: 1.45;
+}
+.vote-detail .vote-context-body { padding-block-start: .65rem; }
+.vote-detail .vote-context-body .right-section { margin-block-start: 1.35rem; }
+.vote-detail .vote-result .congress-tally { margin-block-start: .5rem; }
+.vote-detail .congress-tally dd { font-size: clamp(1.4rem, 4vw, 2.3rem); }
+.congress-tally dd[data-missing] { font-size: .85rem; }
+.vote-detail .congress-tally dd[data-missing], .vote-card .congress-tally dd[data-missing] { font-size: .85rem; line-height: 1.4; }
+.vote-detail .congress-groups table { margin-block: .6rem; }
+.congress-groups tbody tr:nth-child(even) { background: var(--canvas); }
+.congress-groups tbody th { font-weight: 550; line-height: 1.4; }
+.congress-groups .group-vote-missing { overflow-wrap: anywhere; }
+.vote-group-guide { color: var(--muted); font-size: .875rem; margin-block: 0 .45rem; line-height: 1.5; }
+.vote-detail .vote-assent { margin-block-end: 0; }
+@media (max-width: 48rem) {
+  .vote-detail .vote-hero h1 { font-size: clamp(1.375rem, 5.2vw, 1.625rem); }
+  .vote-detail .vote-hero { padding: .85rem .95rem; }
+  .vote-detail.content-section { padding-block-start: .65rem; }
+  .vote-detail .breadcrumb { margin-block-end: .35rem; font-size: .9rem; }
+  .vote-card { padding: .9rem; }
+  .vote-detail .vote-explainer, .vote-detail .vote-result, .vote-detail .vote-documentation { padding: .85rem; }
+  .vote-detail .vote-meaning { grid-template-columns: minmax(0, 1fr); }
+  .vote-card .congress-tally dt, .vote-detail .congress-tally dt { font-size: .75rem; overflow-wrap: anywhere; }
+  .congress-groups :is(th, td) { padding: .4rem .24rem; }
+  .congress-groups th:first-child { width: 43%; }
+  .congress-groups tbody th { font-size: .875rem; }
+  .group-vote-count { min-inline-size: 1.65em; padding-inline: .12rem; }
+}
+@media print {
+  .vote-detail .vote-hero { background: white; color: black; }
+  .vote-detail :is(.vote-result, .vote-meaning > div, .vote-review) { break-inside: avoid; }
+}
