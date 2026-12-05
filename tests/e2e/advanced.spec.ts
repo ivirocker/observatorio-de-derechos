@@ -3,7 +3,9 @@ import { expect, test } from './fixtures';
 test('combina el año, el grupo y el sentido de voto y muestra la fuente del recuento', async ({ page }) => {
   await page.goto('./#/parlamento?year=2020');
   await page.getByText('Más filtros', { exact: true }).click();
-  await page.getByLabel('Grupo parlamentario').selectOption({ label: 'Grupo Parlamentario Vasco (EAJ-PNV)' });
+  const groups = page.getByLabel('Grupo parlamentario', { exact: true });
+  await expect(groups.getByRole('option', { name: /Vasco \(EAJ-PNV\)/i })).toHaveCount(1);
+  await groups.selectOption('grupo:vasco eaj pnv');
   await page.getByLabel('Sentido del voto').selectOption('for');
   await expect(page.getByRole('status')).toHaveText(/[1-9][0-9.]* votaci/);
   await page.reload();
