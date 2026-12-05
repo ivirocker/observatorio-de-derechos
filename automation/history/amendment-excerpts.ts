@@ -29,7 +29,7 @@ export function extractAmendmentExcerpt(document: string, row: CongressRegisterV
   if (!target || !publication || !/^[a-f0-9]{64}$/.test(sha256) || !/^\d{3}\/\d{6}$/.test(dossier)) return;
   const dossiers = [...new Set(document.match(/\b\d{3}\/\d{6}\b/g) ?? [])];
   if (dossiers.length !== 1 || dossiers[0] !== dossier) return;
-  const headings = [...document.matchAll(/^[ \t]*ENMIENDA[ \t]+(?:N[ÚU]M(?:ERO)?\.?[ \t]+|N[.º°][ \t]*)?(\d{1,4})[ \t]*$/gim)];
+  const headings = [...document.matchAll(/^[ \t\f]*ENMIENDA[ \t]+(?:N[ÚU]M(?:ERO)?\.?[ \t]+|N[.º°][ \t]*)?(\d{1,4})[ \t]*$/gim)];
   const matching = headings.filter(item => Number(item[1]) === target.number);
   if (matching.length !== 1) return;
   const heading = matching[0]!;
