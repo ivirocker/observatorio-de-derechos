@@ -262,3 +262,39 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     await expect(filters.getByRole('combobox', { name: 'Tema', exact: true })).toBeVisible();
   }
 });
+
+
+test('títulos y accesos documentales tienen estilo editorial sin perder navegación ni foco', async ({ page }) => {
+  for (const [width, colorScheme] of [[320, 'light'], [390, 'dark'], [1440, 'light']] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('./');
+    const cardLink = page.locator('.vote-card h2 a').first();
+    await expect(cardLink).toBeVisible();
+    await expect(cardLink).toHaveCSS('text-decoration-line', 'none');
+    expect(await cardLink.evaluate(node => getComputedStyle(node, '::after').content)).not.toBe('none');
+    const href = await cardLink.getAttribute('href');
+    await cardLink.focus();
+    await expect(cardLink).toHaveCSS('outline-width', '3px');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.vote-detail h1')).toBeVisible();
+    expect(new URL(page.url()).hash).toBe(href);
+    await page.goto('./' + detail);
+    const sources = page.locator('.vote-brief-sources .vote-document-link');
+    await expect(sources.first()).toBeVisible();
+    for (const link of await sources.all()) {
+      await expect(link).toHaveCSS('text-decoration-line', 'none');
+      await expect(link.locator('svg[aria-hidden="true"]')).toHaveCount(2);
+      await expect(link).toHaveAttribute('href', /^https:\/\//);
+      await expect(link.locator('span')).toHaveCSS('text-decoration-line', 'none');
+      await link.focus();
+      await expect(link).toHaveCSS('outline-width', '3px');
+    }
+    await page.locator('.vote-more > summary').click();
+    for (const link of await page.locator('.vote-documentation .vote-document-link').all()) {
+      await expect(link).toHaveCSS('text-decoration-line', 'none');
+      await expect(link.locator('span')).toHaveCSS('text-decoration-line', 'none');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
