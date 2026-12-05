@@ -1,3 +1,4 @@
+import { voteTopics } from '../../shared/model/vote-topics.ts';
 import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../data/readable-sources';
 import { useId } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
@@ -140,6 +141,7 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
     <header className="vote-hero">
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
       <h1>{vote.title}</h1>
+      <p className="vote-source-note">Tema principal: {voteTopics[vote.topics[0]]}{vote.topics.length > 1 && <> · Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</>}</p>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} />
         {vote.dossier && <span>Expediente {vote.dossier}</span>}
       </div>

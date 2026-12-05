@@ -1,4 +1,5 @@
 import { useMemo, useRef } from 'react';
+import { voteTopics, voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
 import { EmptyState, FilterSelect } from '../components/Interface';
 import { CongressTally, VoteOutcome } from '../components/CongressResult';
 import { congressGroupDisplayLabel, congressGroupFilterKey } from '../data/congress-groups';
@@ -19,6 +20,8 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   const available = useMemo(() => relatedId ? votes.filter((vote) => relatedKind === 'initiative'
     ? vote.initiativeIds.includes(relatedId) : vote.changes.some((change) => change.id === relatedId)) : votes, [votes, relatedKind, relatedId]);
   const year = params.get('year') ?? '';
+  const requestedTopic = params.get('topic') ?? '';
+  const topic = isVoteTopic(requestedTopic) ? requestedTopic : '';
   const legislature = params.get('legislature')?.toUpperCase() ?? '';
   const group = params.get('group') ?? '';
   const outcome = params.get('outcome') ?? '';
@@ -43,12 +46,13 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     return { groups, documents };
   }, [available]);
   const set = (key: string, value: string) => replaceParams({
-    q: query, year, legislature, group, outcome, explained: explained ? 'yes' : '', direction: sense ?? '',
+    q: query, year, topic, legislature, group, outcome, explained: explained ? 'yes' : '', direction: sense ?? '',
     [key]: value, page: key === 'page' ? value : '',
   });
   const terms = normalized(query).split(' ').filter(Boolean);
   const visible = documents.filter(({ vote, groupEntries, searchable }) => {
     if (!terms.every((term) => searchable.includes(term))) return false;
+    if (topic && !vote.topics.includes(topic)) return false;
     if (explained && 'register' in vote.record) return false;
     if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== vote.outcome)) return false;
     return groupKey
@@ -59,9 +63,9 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, pageCount) : 1;
   const resetPath = related ? (related.kind === 'initiative' ? initiativePath(related.id) : detailPath(related.id)) : paths.parliament;
-  const back = withParams(resetPath, { q: query, year, legislature, group, outcome, explained: explained ? 'yes' : '',
+  const back = withParams(resetPath, { q: query, year, topic, legislature, group, outcome, explained: explained ? 'yes' : '',
     direction: sense ?? '', page: page > 1 ? String(page) : '' });
-  const filtered = Boolean(query || year || legislature || group || outcome || sense || explained);
+  const filtered = Boolean(query || year || topic || legislature || group || outcome || sense || explained);
   const goToPage = (next: number) => {
     set('page', String(next));
     resultCount.current?.focus();
@@ -81,6 +85,10 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
       <label className="field"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
       <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
         options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
+      <label className="field"><span>Tema</span><select name="topic" value={topic} onChange={(event) => set('topic', event.target.value)}>
+        <option value="">Todos los temas</option>
+        {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select></label>
       </div>
       <details className="vote-more-filters" open={Boolean(legislature || group || sense || outcome) || undefined}>
         <summary>Más filtros</summary>
@@ -113,6 +121,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
       {visible.slice((page - 1) * pageSize, page * pageSize).map((vote) => <li key={vote.id}>
         <article className="vote-card">
           <div className="card-meta"><span>{vote.stage}</span><time dateTime={vote.date}>{shortDate(vote.date)}</time></div>
+          <p className="vote-card-subject">Tema: {voteTopics[vote.topics[0]]}{vote.topics.length > 1 && <> · {vote.topics.slice(1).map(id => voteTopics[id]).join(' · ')}</>}</p>
           <div className="card-facts">
             <VoteOutcome vote={vote} />
             {vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}

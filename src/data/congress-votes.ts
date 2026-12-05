@@ -1,3 +1,5 @@
+import { classifyVoteTopics } from '../../shared/model/classify-vote-topics.ts';
+import type { VoteTopic } from '../../shared/model/vote-topics.ts';
 import type { Change, Vote } from '../../shared/model/catalog.ts';
 import type { IndependentVote, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { congressSourceKey, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
@@ -10,7 +12,7 @@ import { normalized, uniqueVotes, voteKey, voteStages } from './views';
 type Direction = 'for' | 'against' | 'abstentions';
 type Group = { id: string; label: string; tallies: Record<Direction, number | null>; sources?: string[] };
 
-export type CongressVote = {
+type UnclassifiedCongressVote = {
   id: string;
   aliases: string[];
   identity?: string;
@@ -32,6 +34,8 @@ export type CongressVote = {
   record: { legacy: Vote } | { inventory: IndependentVote } | { register: CongressRegisterVote };
 };
 
+export type CongressVote = UnclassifiedCongressVote & { topics: readonly [VoteTopic, ...VoteTopic[]] };
+
 const congress = 'Congreso de los Diputados';
 const officialGroupCodes: Record<string, string> = {
   GP: 'popular', GS: 'socialista', GVOX: 'vox', GSUMAR: 'sumar', GJXCAT: 'junts', GR: 'republicano',
@@ -45,7 +49,7 @@ const groupNameKey = (label: string) => normalized(label).replace(/^grupo parlam
 
 const unique = <T,>(values: readonly T[]) => [...new Set(values)];
 
-function mergeVotes(prior: CongressVote, next: CongressVote): CongressVote {
+function mergeVotes(prior: UnclassifiedCongressVote, next: UnclassifiedCongressVote): UnclassifiedCongressVote {
   // Se conservan las fichas editoriales y el acto oficial completa sus datos, no su interpretación.
   const preferred = 'inventory' in next.record && !('inventory' in prior.record) ? next : prior;
   const secondary = preferred === prior ? next : prior;
@@ -75,9 +79,9 @@ function mergeVotes(prior: CongressVote, next: CongressVote): CongressVote {
 
 export function congressVotes(changes: readonly Change[], data?: ParliamentaryInventory, register: readonly CongressRegisterVote[] = [],
   evidence: readonly Evidence[] = []): CongressVote[] {
-  const rows = new Map<string, CongressVote>();
+  const rows = new Map<string, UnclassifiedCongressVote>();
   const aliasKeys = new Map<string, string>();
-  const add = (row: CongressVote) => {
+  const add = (row: UnclassifiedCongressVote) => {
     const canonical = row.identity ?? row.id;
     const previousKey = aliasKeys.get(row.id);
     const previousRow = previousKey ? rows.get(previousKey) : undefined;
@@ -148,5 +152,15 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
       groups, tallies: record.tallies, outcome: record.byAssent === 'yes' ? 'approved' : 'unknown',
       changes: [], initiativeIds: [], officialUrl: record.detailUrl ?? sessionUrl ?? record.url, dossier: explanation.dossier, record: { register: record } });
   }
-  return [...rows.values()].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'es'));
+  return [...rows.values()].map((vote): CongressVote => {
+    const documentedCategories = [
+      ...vote.changes.map(change => change.categoryId ?? ''),
+      ...vote.initiativeIds.flatMap(id => initiatives.get(id)?.categories.map(category => category.categoryId) ?? []),
+    ];
+    const topics = classifyVoteTopics({
+      identities: [vote.id, ...vote.aliases], title: vote.title, subject: vote.subject,
+      documentedCategories,
+    });
+    return { ...vote, topics: [topics[0] ?? 'pendiente', ...topics.slice(1)] };
+  }).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'es'));
 }
