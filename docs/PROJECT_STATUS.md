@@ -295,3 +295,5 @@ La ejecución 47539181083 superó las pruebas unitarias, compilación y presupue
 ## Portada editorial (2026-12-05)
 
 La corrección de devoluciones quedó publicada y verificada en [47539801410](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47539801410), 185 pruebas unitarias/integración, 65 de navegador, 42 fichas auditadas y 98.023 bytes gzip iniciales. Nuevo encargo aprobado: portada editorial centrada en «Lo que votan. Lo que te afecta.», degradado en ambos temas, silueta SVG local, h1 funcional y métricas reales. Se conserva la cobertura parcial, el acceso a temas y la navegación fija. Añadida prueba Playwright de contraste, dimensiones, recuento y filtros; pendiente ejecución CI, despliegue y comprobación manual en dispositivo real. Sin nuevas dependencias ni cambios de datos.
+
+Revisión de la prueba de portada: se corrige el doble escape de la expresión regular del contador para comprobar cifras reales y se conserva la comparación con el panel de cobertura. Las pruebas unitarias de 47541367382 habían superado su paso; pendiente nueva ejecución completa y publicación.

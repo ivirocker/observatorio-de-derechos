@@ -247,3 +247,5 @@ Auditoría de 42 fichas superada en 47539099702; corregida la advertencia de inc
 Corregidos los dos fallos E2E de 47539181083: etiqueta accesible Resultado y excepción estricta para el texto oficial del Reglamento. Verificar nueva CI y publicación.
 
 Devoluciones publicadas en [47539801410](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47539801410). Portada editorial implementada conforme al diseño aprobado; comprobar la matriz de capturas, contraste y métricas en `tests/e2e/design.spec.ts`, el presupuesto de tamaño y el SHA de publicación. La revisión de dispositivo Android físico sigue abierta.
+
+Corregido el doble escape de la expresión regular de la prueba del contador de portada; mantener la comparación con cobertura, el contraste y la matriz responsive. Comprobar la ejecución nueva y el SHA servido.

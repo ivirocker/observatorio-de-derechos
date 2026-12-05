@@ -189,7 +189,7 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
   await expect(hero.locator('.vote-home-metrics dd').nth(1)).toHaveText('2020');
   const count = hero.locator('.vote-home-metrics dd').first();
   const actualCount = page.locator('.documentary-coverage dt').filter({hasText:'Votaciones visibles'}).locator('..').locator('dd');
-  await expect(actualCount).toHaveText(/^[\\d.,]+$/);
+  await expect(actualCount).toHaveText(/^[0-9.,]+$/);
   await expect(count).toHaveText((await actualCount.textContent())!);
   const pairs = ['ink','accent','muted'].flatMap(foreground => ['bg','end'].map(background => [foreground,background] as const));
   for (const width of [320,390,800,1440]) {
