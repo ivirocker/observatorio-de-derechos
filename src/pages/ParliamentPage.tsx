@@ -144,15 +144,12 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome || legal || explained)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
         <summary>Más filtros</summary>
         {legislature && <div className="vote-legacy-filter"><p>Esta búsqueda antigua limita las votaciones a la legislatura {legislature}.</p><button className="button" type="button" onClick={() => set('legislature', '')}>Quitar filtro antiguo</button></div>}
+        {groupKey && <div className="vote-legacy-filter"><p>Esta búsqueda antigua limita las votaciones al grupo {groups.get(groupKey) ?? groupKey}, con recuento registrado. Puedes consultar los grupos en <a href={paths.compare}>Comparar</a>.</p><button className="button" type="button" onClick={() => set('group', '')}>Quitar criterio de grupo</button></div>}
+        {explained && <div className="vote-legacy-filter"><p>Esta búsqueda antigua excluye las votaciones cuya explicación está pendiente de completar.</p><button className="button" type="button" onClick={() => set('explained', '')}>Mostrar todas las fichas</button></div>}
         <div className="filter-grid vote-refine-grid">
           <label className="field vote-filter-query"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
           <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
             options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
-          <label className="field"><span>Grupo parlamentario</span><select name="group" value={groupKey} onChange={(event) => set('group', event.target.value)}>
-            <option value="">Todos</option>
-            {groupKey && !groups.has(groupKey) && <option value={groupKey}>Grupo sin coincidencias</option>}
-            {[...groups].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-          </select></label>
           <div className="vote-filter-with-help">
             <label className="field"><span>Resultado</span><select name="outcome" value={outcome} aria-label="Resultado" aria-describedby="vote-outcome-help" onChange={(event) => set('outcome', event.target.value)}>
               <option value="">Todos</option>
@@ -160,18 +157,13 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
             </select></label>
             <p id="vote-outcome-help" className="vote-topic-help">Una devolución aprobada rechaza el proyecto. Una devolución rechazada permite que siga su tramitación.</p>
           </div>
-          <div className="vote-filter-with-help">
+          <div className="vote-filter-with-help vote-filter-legal">
             <label className="field"><span>Situación jurídica</span><select name="legal" value={legal} aria-label="Situación jurídica" aria-describedby="vote-legal-help" onChange={(event) => set('legal', event.target.value)}>
               <option value="">Todas</option>
               {Object.entries(legalStatusLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select></label>
             <p id="vote-legal-help" className="vote-topic-help">Según la última revisión. Si hay varias normas vinculadas, basta con que una coincida.</p>
           </div>
-        </div>
-        <div className="vote-filter-option">
-          <label className="vote-explained"><input type="checkbox" checked={explained} aria-describedby="vote-explained-help"
-            onChange={(event) => set('explained', event.target.checked ? 'yes' : '')} /><span>Solo fichas con explicación</span></label>
-          <p id="vote-explained-help" className="vote-topic-help">Incluye explicaciones documentadas o parcialmente documentadas. Excluye los resúmenes pendientes de completar.</p>
         </div>
       </details>
     </div>

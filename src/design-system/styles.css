@@ -283,10 +283,6 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-filter-query { grid-column: 1 / -1; }
 .vote-filter-with-help { min-inline-size: 0; }
 .vote-filter-with-help .vote-topic-help { margin: .35rem 0 0; }
-.vote-filter-option { margin-block-start: .85rem; padding-block-start: .35rem; border-block-start: 1px solid var(--line); }
-.vote-explained { display: grid; grid-template-columns: 1.15rem minmax(0, 1fr); gap: .55rem; align-items: start; min-block-size: 2.75rem; padding-block: .65rem; font-size: .9rem; line-height: 1.4; font-weight: 650; cursor: pointer; }
-.vote-explained input { accent-color: var(--accent); inline-size: 1.15rem; block-size: 1.15rem; margin: .05rem 0 0; }
-.vote-filter-option .vote-topic-help { margin: 0 0 .45rem 1.7rem; }
 .vote-list-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .vote-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); margin-block-start: .35rem; }
 .vote-card { display: flex; flex-direction: column; border-radius: .5rem; padding: 1.15rem; overflow-wrap: anywhere; }
@@ -1355,3 +1351,6 @@ summary:hover { text-decoration: underline; }
 .vote-legacy-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; margin-block: .35rem .85rem; padding: .6rem .75rem; background: var(--canvas); border: 1px solid var(--line); border-radius: .3rem; }
 .vote-legacy-filter p { flex: 1 1 14rem; margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
 .vote-legacy-filter .button { min-inline-size: 0; max-inline-size: 100%; }
+
+/* La situación jurídica tiene una fila completa para estados de longitud variable. */
+.vote-more-filters .vote-filter-legal { grid-column: 1 / -1; }

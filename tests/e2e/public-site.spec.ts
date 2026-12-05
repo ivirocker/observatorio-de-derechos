@@ -177,28 +177,31 @@ test('la pérdida exclusiva del registro automático informa del corte parcial',
   await expect(page.getByRole('heading',{name:'Votación no disponible'})).toBeVisible();
 });
 
-test('Más filtros mantiene cada ayuda junto a su control y la casilla es pulsable con su texto', async ({ page }) => {
+test('Más filtros ofrece cuatro criterios claros y permite retirar un filtro antiguo de explicación', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('./#/parlamento');
   const more = page.locator('.vote-more-filters');
-  const checkbox = more.getByRole('checkbox', { name: 'Solo fichas con explicación' });
-  await expect(checkbox).toBeHidden();
   await more.locator('summary').click();
+  await expect(more.getByRole('combobox')).toHaveCount(3);
+  await expect(more.getByRole('checkbox')).toHaveCount(0);
+  await expect(more.getByRole('searchbox')).toBeVisible();
   await expect(more.getByRole('combobox', { name: 'Resultado', exact: true })).toHaveAccessibleDescription(/devolución aprobada/);
-  await expect(more.getByRole('combobox', { name: 'Situación jurídica', exact: true })).toHaveAccessibleDescription(/última revisión/);
-  await expect(checkbox).toHaveAccessibleDescription(/resúmenes pendientes/);
+  const legal = more.getByRole('combobox', { name: 'Situación jurídica', exact: true });
+  await expect(legal).toHaveAccessibleDescription(/última revisión/);
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    const text = await more.getByText('Solo fichas con explicación', { exact: true }).boundingBox();
-    const box = await checkbox.boundingBox();
-    expect(box!.x + box!.width).toBeLessThan(text!.x);
-    expect(Math.abs(box!.y - text!.y)).toBeLessThan(5);
+    const grid = (await more.locator('.vote-refine-grid').boundingBox())!;
+    const control = (await legal.boundingBox())!;
+    expect(control.width).toBeCloseTo(grid.width, 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
-  await more.getByText('Solo fichas con explicación', { exact: true }).click();
-  await expect(checkbox).toBeChecked();
-  await expect(page).toHaveURL(/[?&]explained=yes/);
+  await page.goto('./#/parlamento?year=2025&explained=yes');
+  await expect(more.locator('.vote-legacy-filter')).toContainText('cuya explicación está pendiente de completar');
+  await expect(more.getByRole('checkbox')).toHaveCount(0);
   await page.reload();
-  await expect(checkbox).toBeVisible();
-  await expect(checkbox).toBeChecked();
+  await expect(more.getByRole('button', { name: 'Mostrar todas las fichas' })).toBeVisible();
+  await more.getByRole('button', { name: 'Mostrar todas las fichas' }).click();
+  await expect(page).toHaveURL(/#\/parlamento\?year=2025$/);
+  await expect(more.locator('.vote-legacy-filter')).toHaveCount(0);
+  await expect(more.getByRole('combobox', { name: 'Año de votación' })).toHaveValue('2025');
 });
