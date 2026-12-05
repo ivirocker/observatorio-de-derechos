@@ -171,15 +171,12 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
+      <CongressGroups groups={vote.groups} />
       <div className="vote-brief-sources">
         {resultSource && <DetailSourceLink url={resultSource}>Consultar fuente del resultado formal</DetailSourceLink>}
         {officialUrl && officialUrl !== resultSource && <DetailSourceLink url={officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</DetailSourceLink>}
         {boe && <DetailSourceLink url={boe}>Consultar el BOE</DetailSourceLink>}
       </div>
-      <details className="right-disclosure vote-group-disclosure">
-        <summary>Ver votos por grupo</summary>
-        <CongressGroups groups={vote.groups} />
-      </details>
     </section>
     <details className="right-disclosure vote-more">
       <summary>Ver detalles</summary>

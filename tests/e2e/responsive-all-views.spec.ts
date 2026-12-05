@@ -78,7 +78,7 @@ for (const profile of profiles) {
 
     await page.goto('./' + detail);
     await check('ficha');
-    await page.locator('.vote-group-disclosure > summary').click();
+    await expect(page.locator('.vote-result > .congress-groups')).toBeVisible();
     await page.locator('.vote-more > summary').click();
     await check('ficha-desplegada');
 

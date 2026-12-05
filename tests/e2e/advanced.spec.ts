@@ -13,7 +13,6 @@ test('combina el año y el grupo y muestra la fuente del recuento', async ({ pag
   await expect(groups).toHaveValue('grupo:vasco eaj pnv');
   await expect(page.getByLabel('Año de votación')).toHaveValue('2020');
   await page.getByRole('link', { name: /esterilización (?:sin consentimiento|no consentida)/i }).click();
-  await page.getByText('Ver votos por grupo', { exact: true }).click();
   const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });
   await expect(group.getByText('Vasco (EAJ-PNV)', { exact: true })).toBeVisible();
   await expect(group.getByRole('link', { name: /Fuente del recuento/ }).first()).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);

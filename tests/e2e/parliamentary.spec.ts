@@ -19,7 +19,6 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(chart.locator('rect')).toHaveCount(2);
   await expect(page.locator('.vote-result .vote-percentage')).toHaveText(['51,1 %', '48,9 %', '0 %']);
   await expect(page.locator('.vote-result')).toContainText('348 votos contabilizados');
-  await page.getByText('Ver votos por grupo', { exact: true }).click();
   await expect(page.locator('.congress-groups .group-distribution-bar').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Republicano (ERC)', exact: true })).toBeVisible();
@@ -125,7 +124,6 @@ test('consulta una votación incorporada desde el registro oficial y la conserva
   await page.goto(route);
   const title = page.getByRole('heading', { level: 1, name: /Violencia vicaria/ });
   await expect(title).toBeVisible();
-  await page.getByText('Ver votos por grupo', { exact: true }).click();
   const groups = page.getByRole('table', { name: 'Recuento por grupo parlamentario' });
   await expect(groups.getByRole('row', { name: /^Popular/ })).toContainText('137');
   await expect(groups.getByRole('row', { name: /^VOX/ })).toContainText('32');
@@ -136,7 +134,6 @@ test('consulta una votación incorporada desde el registro oficial y la conserva
   await context.setOffline(true);
   await page.reload();
   await expect(title).toBeVisible();
-  await page.getByText('Ver votos por grupo', { exact: true }).click();
   await expect(groups).toBeVisible();
 });
 
@@ -147,7 +144,6 @@ for (const width of [320, 360, 390, 800, 1440]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    await page.getByText('Ver votos por grupo', { exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
     await expect(page.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
     await page.getByText('Ver detalles', { exact: true }).click();
