@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { EmptyState, FilterSelect } from '../components/Interface';
 import { CongressTally, VoteOutcome } from '../components/CongressResult';
+import { congressGroupDisplayLabel, congressGroupFilterKey } from '../data/congress-groups';
 import type { CongressVote } from '../data/congress-votes';
 import { normalized, options, voteOutcomes } from '../data/views';
 import { formatDate, formatNumber, shortDate } from '../design-system/format';
@@ -8,7 +9,6 @@ import { detailPath, initiativePath, paths, replaceParams, votePath, withParams 
 
 const pageSize = 20;
 const directions = { for: 'A favor', against: 'En contra', abstentions: 'Abstenciones' } as const;
-const groupFilterKey = (label: string) => 'grupo:' + normalized(label).replace(/^grupo parlamentario /, '');
 
 export function ParliamentPage({ votes, params, related, checkedOn }: {
   votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string;
@@ -27,14 +27,14 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   const direction = params.get('direction');
   const sense = direction === 'for' || direction === 'against' || direction === 'abstentions' ? direction : undefined;
   const groupAliases = useMemo(() => new Map(votes.flatMap((vote) =>
-    vote.groups.map(({ id, label }) => [id, groupFilterKey(label)] as const))), [votes]);
+    vote.groups.map(({ id, label }) => [id, congressGroupFilterKey(label)] as const))), [votes]);
   const groupKey = groupAliases.get(group) ?? group;
   const { groups, documents } = useMemo(() => {
     const groups = new Map<string, string>();
     const documents = available.map((vote) => {
       const groupEntries = vote.groups.map(({ label, tallies }) => {
-        const key = groupFilterKey(label);
-        if (!groups.has(key)) groups.set(key, label);
+        const key = congressGroupFilterKey(label);
+        if (!groups.has(key)) groups.set(key, congressGroupDisplayLabel(label));
         return { key, tallies };
       });
       return { vote, groupEntries, searchable: normalized([vote.title, vote.subject, vote.dossier,

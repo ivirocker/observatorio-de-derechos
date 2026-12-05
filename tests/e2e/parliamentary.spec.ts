@@ -15,6 +15,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByText('Qué significaba votar a favor')).toBeVisible();
   await expect(page.getByText('178', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'Republicano (ERC)', exact: true })).toBeVisible();
   await expect(page.getByRole('row', { name: /^Mixto/ })).toContainText('8');
   await expect(page.getByRole('link', { name: 'Consultar el acta oficial' })).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
   await page.locator('.vote-context > summary').click();
@@ -26,7 +27,9 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular&direction=for$/);
   const groupFilter = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
   await expect(groupFilter).toHaveValue('grupo:popular');
-  await expect(groupFilter.locator('option[value="grupo:popular"]')).toHaveText('Popular');
+  await expect(groupFilter.locator('option[value="grupo:republicano"]')).toHaveText('Republicano (ERC)');
+  await expect(groupFilter.getByRole('option', { name: 'Republicano (ERC)', exact: true })).toHaveCount(1);
+  await expect(groupFilter.locator('option[value="grupo:popular"]')).toHaveText('Popular (PP)');
 });
 
 test('unifica un grupo entre legislaturas y mantiene el filtro por sentido', async ({ page }) => {
@@ -34,10 +37,10 @@ test('unifica un grupo entre legislaturas y mantiene el filtro por sentido', asy
   await page.getByText('Más filtros', { exact: true }).click();
   const group = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
   const year = page.getByRole('combobox', { name: 'Año de votación', exact: true });
-  const popular = group.getByRole('option', { name: 'Popular', exact: true });
+  const popular = group.getByRole('option', { name: 'Popular (PP)', exact: true });
   await expect(popular).toHaveCount(1);
   await expect(group.getByRole('option', { name: /Popular.*Legislatura/ })).toHaveCount(0);
-  await group.selectOption({ label: 'Popular' });
+  await group.selectOption({ label: 'Popular (PP)' });
   await year.selectOption('2020');
   await expect(page.locator('.vote-card time[datetime^="2020-"]').first()).toBeVisible();
   await year.selectOption('2025');
@@ -49,6 +52,11 @@ test('unifica un grupo entre legislaturas y mantiene el filtro por sentido', asy
   await expect(page.getByRole('link', { name: title })).toBeVisible();
   await direction.selectOption('against');
   await expect(page.getByRole('link', { name: title })).toHaveCount(0);
+
+  await direction.selectOption('');
+  await group.selectOption({ label: 'Republicano (ERC)' });
+  await expect(group).toHaveValue('grupo:republicano');
+  await expect(page.getByRole('link', { name: title })).toBeVisible();
 });
 
 test('encuentra una moción por expediente y distingue su aprobación de la entrada en vigor', async ({ page }) => {

@@ -159,8 +159,16 @@ test('mantiene legibles los títulos largos y el resultado en móvil y escritori
       await page.screenshot({ path: info.outputPath('ficha-larga-' + width + '-' + colorScheme + '.png'), fullPage: true, animations: 'disabled' });
     }
   }
-  await page.setViewportSize({ width: 320, height: 780 });
-  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  // Comprueba texto al 200 % con espacio equivalente a 320 px a escala normal.
+  // CSSOM permite cambiar la propiedad sin introducir estilos inline bloqueados por CSP.
+  await page.setViewportSize({ width: 640, height: 900 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await expect(title).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const enlarged = await title.evaluate(node => ({ size: parseFloat(getComputedStyle(node).fontSize),
+    rootSize: parseFloat(getComputedStyle(document.documentElement).fontSize),
+    width: document.documentElement.scrollWidth, clipped: node.scrollHeight > node.clientHeight + 1 }));
+  expect(enlarged.rootSize).toBe(32);
+  expect(enlarged.size).toBeGreaterThanOrEqual(44);
+  expect(enlarged.width).toBe(640);
+  expect(enlarged.clipped).toBe(false);
 });

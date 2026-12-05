@@ -13,7 +13,7 @@ test('combina el año, el grupo y el sentido de voto y muestra la fuente del rec
   await expect(page.getByLabel('Sentido del voto')).toHaveValue('for');
   await page.getByRole('link', { name: /esterilización no consentida/i }).click();
   const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });
-  await expect(group.getByText('Grupo Parlamentario Vasco (EAJ-PNV)', { exact: true })).toBeVisible();
+  await expect(group.getByText('Vasco (EAJ-PNV)', { exact: true })).toBeVisible();
   await expect(group.getByRole('link', { name: /Fuente del recuento/ }).first()).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
 });
 
