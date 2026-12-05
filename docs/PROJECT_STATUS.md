@@ -331,4 +331,4 @@ La corrección de tarjetas se publicó en `c1c8eff`: [47558797905](https://githu
 
 ## Posición de la cobertura documental (2026-12-05)
 
-Por petición del usuario, el desplegable «Cobertura y calidad de los datos» pasa de antes del explorador temático a inmediatamente después de «Explora por temas», antes del selector y los filtros adicionales. Conserva su contenido, carga diferida y estado inicial cerrado. Se añade prueba de orden, apertura, cierre y ancho en 320, 390 y 1440 px. Pendiente CI y publicación.
+Por petición del usuario, el desplegable «Cobertura y calidad de los datos» pasa de antes del explorador temático a después del cuadro completo de exploración, incluidos selector, filtros adicionales y casilla de explicación, fuera de dicho cuadro y antes del listado. Conserva su contenido, carga diferida y estado inicial cerrado. Se añade prueba de orden, apertura, cierre y ancho en 320, 390 y 1440 px. Pendiente CI y publicación.
