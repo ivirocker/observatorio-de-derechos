@@ -3,12 +3,13 @@ import { expect, test } from './fixtures';
 test('combina el año, el grupo y el sentido de voto y muestra la fuente del recuento', async ({ page }) => {
   await page.goto('./#/parlamento?year=2020');
   await page.getByText('Más filtros', { exact: true }).click();
-  const groups = page.getByLabel('Grupo parlamentario', { exact: true });
-  await expect(groups.getByRole('option', { name: /Vasco \(EAJ-PNV\)/i })).toHaveCount(1);
+  const groups = page.locator('select[name="group"]');
+  await expect(groups.locator('option[value="grupo:vasco eaj pnv"]')).toHaveCount(1);
   await groups.selectOption('grupo:vasco eaj pnv');
   await page.getByLabel('Sentido del voto').selectOption('for');
   await expect(page.getByRole('status')).toHaveText(/[1-9][0-9.]* votaci/);
   await page.reload();
+  await expect(groups).toHaveValue('grupo:vasco eaj pnv');
   await expect(page.getByLabel('Sentido del voto')).toHaveValue('for');
   await page.getByRole('link', { name: /esterilización no consentida/i }).click();
   const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });
