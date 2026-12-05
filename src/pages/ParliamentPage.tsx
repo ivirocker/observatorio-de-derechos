@@ -155,14 +155,14 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
             {[...groups].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select></label>
           <div className="vote-filter-with-help">
-            <label className="field"><span>Resultado</span><select name="outcome" value={outcome} aria-describedby="vote-outcome-help" onChange={(event) => set('outcome', event.target.value)}>
+            <label className="field"><span>Resultado</span><select name="outcome" value={outcome} aria-label="Resultado" aria-describedby="vote-outcome-help" onChange={(event) => set('outcome', event.target.value)}>
               <option value="">Todos</option>
               {Object.entries(voteDecisionLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select></label>
             <p id="vote-outcome-help" className="vote-topic-help">Una devolución aprobada rechaza el proyecto. Una devolución rechazada permite que siga su tramitación.</p>
           </div>
           <div className="vote-filter-with-help">
-            <label className="field"><span>Situación jurídica</span><select name="legal" value={legal} aria-describedby="vote-legal-help" onChange={(event) => set('legal', event.target.value)}>
+            <label className="field"><span>Situación jurídica</span><select name="legal" value={legal} aria-label="Situación jurídica" aria-describedby="vote-legal-help" onChange={(event) => set('legal', event.target.value)}>
               <option value="">Todas</option>
               {Object.entries(legalStatusLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select></label>
