@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-05 · Filtros de Novedades (revisión visual)
+
+- Se corrige el ancho ajustado al contenido heredado por los botones: los periodos ocupan su celda completa, las secciones separan título y recuento en pantallas estrechas y los tipos de novedad se organizan en filas de ancho completo en móvil. Selección de alto contraste, textos y márgenes interiores, sin truncar etiquetas.
+- Se añaden pruebas de geometría de texto y controles a siete anchos, en temas claro y oscuro y ambas vistas. Validación y publicación pendientes; se integra en la rama de revisión de fase 2.
+
 ## 2026-12-05 · Novedades, fase 2 (propuesta)
 
 - Síntesis ciudadana reutilizada de la ficha detallada: propuesta, colectivos, consecuencia de la votación y cautelas de alcance. Los hitos legales se etiquetan por su hecho específico y muestran contexto de la medida solo con respaldo documental, sin atribuirles la consecuencia de otra votación. Archivo y correcciones se mantienen como hechos editoriales.

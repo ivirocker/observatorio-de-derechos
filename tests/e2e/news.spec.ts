@@ -119,3 +119,52 @@ test('las novedades conservan la tarjeta, las acciones y las fechas sin confundi
     }
   }
 });
+
+// Check content geometry, not only overall page width: a button can clip a label
+// while the document itself still has no horizontal scrollbar.
+for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'light'],[768,'dark'],[1024,'light'],[1440,'dark']] as const) {
+  test('filtros de novedades legibles a '+width+' px en '+scheme, async ({page},info) => {
+    await page.setViewportSize({width,height:844});
+    await page.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'});
+    await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+    await page.goto('./#/novedades?days=90');
+    const groups = page.locator('.news-periods,.news-views,.news-types');
+    await expect(groups).toHaveCount(3);
+    await page.evaluate(()=>document.fonts.ready);
+    await expect(page.getByText('Completando el resumen con el historial editorial…',{exact:true})).toBeHidden({timeout:30000});
+    for (const section of ['Actualidad','Archivo y mejoras']) {
+      const tabs=page.getByRole('group',{name:'Sección de novedades'});
+      await tabs.getByRole('button',{name:new RegExp(section)}).click();
+      await expect(tabs.getByRole('button',{name:new RegExp(section)})).toHaveAttribute('aria-pressed','true');
+      const failures=await groups.evaluateAll(elements=>{
+        const issues:string[]=[];
+        for(const group of elements){
+          const bounds=group.getBoundingClientRect();
+          const buttons=Array.from(group.querySelectorAll('button'));
+          const selected=buttons.filter(button=>button.getAttribute('aria-pressed')==='true');
+          if(selected.length!==1) issues.push('selección no exclusiva');
+          const inactive=buttons.find(button=>button.getAttribute('aria-pressed')==='false');
+          if(selected[0]&&inactive&&getComputedStyle(selected[0]).backgroundColor===getComputedStyle(inactive).backgroundColor) issues.push('selección sin contraste de fondo');
+          for(const button of buttons){
+            const rect=button.getBoundingClientRect();
+            const style=getComputedStyle(button);
+            if(rect.width<43.5||rect.height<43.5)issues.push('objetivo táctil pequeño: '+button.innerText);
+            if(rect.left<bounds.left-1||rect.right>bounds.right+1)issues.push('botón fuera del grupo: '+button.innerText);
+            const walker=document.createTreeWalker(button,NodeFilter.SHOW_TEXT);
+            for(let node=walker.nextNode();node;node=walker.nextNode()){
+              if(!node.textContent?.trim())continue;
+              const range=document.createRange();range.selectNodeContents(node);
+              for(const textRect of Array.from(range.getClientRects())){
+                if(textRect.left<rect.left+parseFloat(style.paddingLeft)-1||textRect.right>rect.right-parseFloat(style.paddingRight)+1||textRect.top<rect.top-1||textRect.bottom>rect.bottom+1)issues.push('texto fuera del espacio interior: '+button.innerText);
+              }
+            }
+          }
+        }
+        return issues;
+      });
+      expect(failures).toEqual([]);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+      await page.screenshot({path:info.outputPath('filtros-'+width+'-'+scheme+'-'+section+'.png')});
+    }
+  });
+}

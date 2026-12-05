@@ -59,6 +59,7 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
       <p className="vote-coverage">Registro parcial desde 2020.{checkedOn && <> Última consulta del Congreso: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</>}</p>
     </header>
     <div className="news-controls">
+      <p className="news-filter-label" aria-hidden="true">Periodo</p>
       <div className="news-periods" role="group" aria-label="Periodo de novedades">
         {periods.map(d => <button key={d} type="button" className="button" aria-pressed={days === d} onClick={() => set(d, view, kind)}>{d} días</button>)}
       </div>
@@ -70,6 +71,7 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
           </button>)}
         </div>
         <p className="news-view-explanation">{view === 'actual' ? 'Votaciones recientes y fechas clave de las normas.' : 'Fichas antiguas incorporadas y correcciones del Observatorio. No son nuevos cambios legales.'}</p>
+        <p className="news-filter-label" aria-hidden="true">Tipo de novedad</p>
         <div className="news-types" role="group" aria-label="Tipo de novedad">
           <button type="button" className="button" aria-pressed={!kind} onClick={() => set(days, view, '')}><span>Todas</span><strong>{displayCount(all.length)}</strong></button>
           {kinds.map(id => <button type="button" className="button" key={id} aria-pressed={kind === id} onClick={() => set(days, view, kind === id ? '' : id)}><span>{newsTypes[id]}</span><strong>{displayCount(summary.counts[id])}</strong></button>)}

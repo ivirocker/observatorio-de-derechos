@@ -115,3 +115,9 @@ En la rama de revisión, el encabezado breve precede a los botones de periodo. E
 ## Novedades: síntesis ciudadana
 
 La fase 2 propone explicar la propuesta, colectivos y consecuencia de cada votación con la síntesis ya utilizada en su detalle. Los hitos legales muestran su tipo específico y, cuando hay evidencia, contexto de la medida fechado; no se presenta la consecuencia de la votación como efecto del hito. Los avisos de alcance se mantienen visibles y las fuentes de contexto se diferencian de las del hecho. No se truncan las cautelas. Pendiente de validación y publicación.
+
+
+## 2026-12-05 · Filtros de Novedades (revisión visual)
+
+- Se corrige el ancho ajustado al contenido heredado por los botones: los periodos ocupan su celda completa, las secciones separan título y recuento en pantallas estrechas y los tipos de novedad se organizan en filas de ancho completo en móvil. Selección de alto contraste, textos y márgenes interiores, sin truncar etiquetas.
+- Se añaden pruebas de geometría de texto y controles a siete anchos, en temas claro y oscuro y ambas vistas. Validación y publicación pendientes; se integra en la rama de revisión de fase 2.
