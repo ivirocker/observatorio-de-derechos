@@ -895,3 +895,23 @@ summary:hover { text-decoration: underline; }
 .news-weekly-latest li { padding: .5rem 0; border-top: 1px solid var(--line); }
 .news-weekly-latest span { font-size: .76rem; }
 .news-weekly-latest p { font-size: .85rem; margin: .2rem 0; }
+
+/* Fase 7: biblioteca privada y acciones de participación. */
+.card-meta-actions { display: inline-flex; gap: .45rem; align-items: center; flex-wrap: wrap; }
+.favorite-button { gap: .4rem; }
+.favorite-button[aria-pressed="true"] { color: var(--vote-indigo); background: var(--vote-panel); }
+.favorite-compact { padding: .3rem; min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
+.personal-action-row,.personal-save-search { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
+.personal-save-search { margin-block:.6rem; }
+.vote-personal-actions { margin-block:.7rem 1rem; }
+.vote-personal-actions .button { font-size:.84rem; padding:.45rem .65rem; }
+.personal-section { margin-block:1.4rem; }
+.personal-section h2 { font-size:clamp(1.25rem,3vw,1.7rem); }
+.personal-list { list-style:none; padding:0; margin:.6rem 0; }
+.personal-list li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.55rem; padding:.8rem; border:1px solid var(--line); background:var(--paper); margin-block:.45rem; border-radius:.3rem; overflow-wrap:anywhere; }
+.personal-list li > :first-child { flex:1 1 11rem; min-width:0; }
+.personal-list li p { margin:.3rem 0; }
+.personal-list li button { flex-shrink:0; }
+.personal-clear { border:1px solid var(--line); padding:.75rem; margin-block:.6rem; }
+.feedback-page textarea,.vote-personal-actions input { max-width:100%; min-width:0; }
+@media(max-width:480px) { .vote-personal-actions .button { flex:1 1 8rem; justify-content:center; text-align:center; } }

@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Mi Observatorio
+
+- Favoritos, búsquedas guardadas, copia y WhatsApp, y borradores de avisos con fuentes oficiales. Preferencias locales sin cuenta.
+
 ## 2026-12-05 · Noticias y novedades
 
 - Contador de novedades de siete días y resumen semanal documental automático.

@@ -22,7 +22,7 @@ test('las secciones retiradas quedan fuera de la navegación y sus rutas antigua
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso', exact: true })).toBeVisible();
   await expect(page.locator('header a, footer a')).toHaveCount(3);
-  for (const route of ['asistente', 'radar', 'panorama', 'cronologia', 'seguimiento', 'metodologia', 'fuentes', 'avisos']) {
+  for (const route of ['asistente', 'radar', 'panorama', 'cronologia', 'metodologia', 'fuentes']) {
     await page.goto('./#/' + route);
     await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
   }

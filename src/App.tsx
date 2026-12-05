@@ -1,3 +1,4 @@
+import { usePersonalLibrary } from './data/personal-library';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { loadCatalog, type CatalogResult } from './data/catalog';
@@ -12,6 +13,8 @@ import { useRouteHash } from './navigation/use-route';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
 const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then(module => ({ default: module.ParliamentPage })));
+const PersonalPage = lazy(() => import('./pages/PersonalPage'));
+const VoteFeedbackPage = lazy(() => import('./pages/VoteFeedbackPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
 const GroupComparisonPage = lazy(() => import('./pages/GroupComparisonPage'));
 const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.VoteDetailPage })));
@@ -33,6 +36,7 @@ class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean 
 }
 
 export function App() {
+  const personal = usePersonalLibrary();
   const hash = useRouteHash();
   const pathname = hash.split('?')[0] ?? '';
   const route = parseRoute(pathname);
@@ -56,7 +60,7 @@ export function App() {
   const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed');
   const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
   const parliamentCopy = parliament.state === 'ready' && parliament.copy;
-  const title = showList ? 'Votaciones del Congreso' : route.page === 'compare' ? 'Cómo vota cada partido' : route.page === 'news' ? 'Noticias y novedades' : vote?.title ?? 'Ficha no encontrada';
+  const title = showList ? 'Votaciones del Congreso' : route.page === 'compare' ? 'Cómo vota cada partido' : route.page === 'news' ? 'Noticias y novedades' : route.page === 'following' ? 'Mi Observatorio' : route.page === 'feedback' ? 'Comunicar un error o aportar una fuente' : vote?.title ?? 'Ficha no encontrada';
   const unavailable = catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
     online ? 'Las fuentes de datos no están disponibles o no superan la validación.' :
     'No hay una copia válida guardada. Conéctate para descargar el catálogo.';
@@ -121,11 +125,13 @@ export function App() {
   }, [title]);
 
   function renderPage() {
-    if (!showList && route.page !== 'vote' && route.page !== 'compare' && route.page !== 'news') return <section className="shell content-section page">
+    if (!showList && route.page !== 'vote' && route.page !== 'compare' && route.page !== 'news' && route.page !== 'following' && route.page !== 'feedback') return <section className="shell content-section page">
       <h1>Página no encontrada</h1>
       <a href={paths.parliament}>Volver a las votaciones</a>
     </section>;
     if (loading) return <BrandedLoading>Cargando las votaciones…</BrandedLoading>;
+    if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} />;
+    if (route.page === 'feedback') { const requested = params.get('vote'); const reported = votes.find(vote=>vote.id===requested||vote.aliases.includes(requested??'')); return <VoteFeedbackPage vote={reported} version={legacy?.manifest.dataVersion??parliament.data?.dataVersion??'No disponible'} />; }
     if (!available) return <section className="shell content-section page">
       <h1>No se pudieron cargar las votaciones</h1>
       <p role="alert">{unavailable}</p>
@@ -133,12 +139,12 @@ export function App() {
     </section>;
     if (route.page === 'news') return <NewsPage votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
-    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} register={register.data?.votes} />;
+    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} register={register.data?.votes} personal={personal} />;
     if (vote) {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');
-      const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative', 'compare', 'news'].includes(target.page);
-      return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} />;
+      const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative', 'compare', 'news', 'following'].includes(target.page);
+      return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} personal={personal} />;
     }
     return <section className="shell content-section page">
       <h1>{partial ? 'Votación no disponible' : 'Votación no encontrada'}</h1>

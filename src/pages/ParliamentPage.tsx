@@ -1,3 +1,5 @@
+import { FavoriteButton } from '../components/PersonalActions';
+import { savedSearchPath,type PersonalLibrary } from '../data/personal-library';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { useDocumentedNews } from '../data/use-documented-news';
 import { legalStatusLabels, voteLegalStatus, type VoteLegalStatus } from '../data/vote-legal-status';
@@ -18,8 +20,8 @@ import { detailPath, initiativePath, paths, replaceParams, votePath, withParams 
 
 const pageSize = 20;
 
-export function ParliamentPage({ votes, params, related, checkedOn, inventory, catalog, register }: {
-  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string; inventory?: ParliamentaryInventory; catalog?: Catalog; register?: readonly CongressRegisterVote[];
+export function ParliamentPage({ votes, params, related, checkedOn, inventory, catalog, register, personal }: {
+  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string; inventory?: ParliamentaryInventory; catalog?: Catalog; register?: readonly CongressRegisterVote[]; personal: PersonalLibrary;
 }) {
   const relatedKind = related?.kind;
   const relatedId = related?.id;
@@ -79,6 +81,9 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const back = withParams(resetPath, { q: query, year, topic, legislature, group, outcome, legal, explained: explained ? 'yes' : '',
     page: page > 1 ? String(page) : '' });
   const filtered = Boolean(query || year || topic || legislature || group || outcome || legal || explained);
+  const searchPath = savedSearchPath({q:query,year,topic,legislature,group:groupKey,outcome,legal,explained:explained?'yes':''});
+  const saved = personal.library.searches.some(item=>item.path===searchPath);
+  const searchTitle = [query,topic?voteTopics[topic]:'',year,legislature,groupKey?groups.get(groupKey)??groupKey:'',outcome?voteOutcomes[outcome as keyof typeof voteOutcomes]??outcome:'',legal?legalStatusLabels[legal]:'',explained?'Con explicación':''].filter(Boolean).join(' · ');
   const goToPage = (next: number) => {
     set('page', String(next));
     resultCount.current?.focus();
@@ -94,7 +99,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </p>
       {related && <a href={paths.parliament}>Ver todas las votaciones</a>}
     </header>
-    <div className="comparison-entry"><a className="button comparison-entry-link" href={withParams(paths.compare, { topic, year })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9V3"/></svg>Cómo vota cada partido</a><a className="button comparison-entry-link" href={paths.news}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Noticias y novedades<span className="news-entry-count" aria-label={news.state === 'loading' ? 'Consultando novedades de los últimos 7 días' : formatNumber(news.week.length)+' novedades documentadas en los últimos 7 días'+(news.partial?', recuento parcial':'')}>{news.state==='loading'?'…':formatNumber(news.week.length)}{news.partial&&news.state!=='loading'?'*':''}</span></a></div>
+    <div className="comparison-entry"><a className="button comparison-entry-link" href={withParams(paths.compare, { topic, year })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9V3"/></svg>Cómo vota cada partido</a><a className="button comparison-entry-link" href={paths.news}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Noticias y novedades<span className="news-entry-count" aria-label={news.state === 'loading' ? 'Consultando novedades de los últimos 7 días' : formatNumber(news.week.length)+' novedades documentadas en los últimos 7 días'+(news.partial?', recuento parcial':'')}>{news.state==='loading'?'…':formatNumber(news.week.length)}{news.partial&&news.state!=='loading'?'*':''}</span></a><a className="button comparison-entry-link" href={paths.following}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Mi Observatorio</a></div>
     {news.partial && news.state!=='loading' && <p className="vote-topic-help">* Recuento semanal parcial: alguna fuente o el historial no está disponible.</p>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <TopicQuickAccess selected={topic} counts={counts} recent={recent} onSelect={id => set('topic', id)} />
@@ -132,6 +137,8 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       <label className="vote-explained"><input type="checkbox" checked={explained}
         onChange={(event) => set('explained', event.target.checked ? 'yes' : '')} /> Solo fichas con explicación</label>
     </div>
+    {filtered && !related && <div className="personal-save-search"><button type="button" className="button" disabled={saved||personal.library.searches.length>=40} onClick={()=>personal.saveSearch(searchPath,searchTitle)}>{saved?'Búsqueda guardada':'Guardar búsqueda'}</button>{saved&&<a className="text-link" href={paths.following}>Ver búsquedas guardadas</a>}{!saved&&personal.library.searches.length>=40&&<p className="vote-source-note">Límite de 40 búsquedas. Elimina una desde Mi Observatorio.</p>}</div>}
+    {!personal.persistent&&<p className="vote-source-note">Almacenamiento restringido: las selecciones solo duran esta sesión.</p>}
     <div className="vote-list-heading">
       <p ref={resultCount} className="result-count" role="status" tabIndex={-1}>{formatNumber(visible.length)} {visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'}</p>
       {filtered && <a className="text-link" href={resetPath} onClick={() => setFiltersExpanded(undefined)}>Borrar filtros</a>}
@@ -139,7 +146,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     {visible.length ? <ul className="vote-list">
       {visible.slice((page - 1) * pageSize, page * pageSize).map((vote) => <li key={vote.id}>
         <article className="vote-card">
-          <div className="card-meta"><span>{vote.stage}</span><time dateTime={vote.date}>{shortDate(vote.date)}</time></div>
+          <div className="card-meta"><span>{vote.stage}</span><div className="card-meta-actions"><time dateTime={vote.date}>{shortDate(vote.date)}</time><FavoriteButton vote={vote} personal={personal} compact/></div></div>
           <p className="vote-card-subject">Tema: {voteTopics[vote.topics[0]]}{vote.topics.length > 1 && <> · {vote.topics.slice(1).map(id => voteTopics[id]).join(' · ')}</>}</p>
           <div className="card-facts">
             <VoteOutcome vote={vote} />

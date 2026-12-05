@@ -224,3 +224,8 @@ Fase 5.1 publicada y verificada en [ejecución 47519124845](https://github.com/i
 ### Fase 6.1: contador y resumen semanal (2026-12-05)
 
 Fase 6 publicada y verificada en [ejecución 47520233972](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47520233972). A petición del usuario, se comparte la carga del historial y cálculo de novedades entre portada y tablón. Contador de siete días en el acceso y resumen semanal independiente de los filtros, con desglose y último hecho por tipo, fechas, enlaces y aviso de datos parciales. Sin IA adicional ni tareas de pago. Pruebas de igualdad de recuentos, ventana semanal y deduplicación. Pendiente CI y publicación; no iniciar fase 7.
+
+
+## Fase 7: Mi Observatorio (2026-12-05)
+
+Fase 6.1 publicada y verificada en [ejecución 47520750492](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47520750492). El usuario autoriza fase 7. Biblioteca local versionada de favoritos y búsquedas, marcador en listado y ficha, recuperación de filtros, copia de enlace y WhatsApp por acción explícita, avisos con borrador revisable y fuente oficial. No se envían preferencias ni avisos automáticamente. Buzón editorial no configurado según última ejecución; preparar/copiar el aviso no equivale a recibirlo. Pruebas de límites, alias, rutas, persistencia, navegación y móvil. Pendiente CI y despliegue. Cobertura histórica completa y aceptación física móvil siguen pendientes.

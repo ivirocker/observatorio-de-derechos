@@ -68,3 +68,7 @@ Bloque independiente con etiqueta neutral, alcance de expediente/norma y fecha d
 Tablón cronológico sobrio, con accesos por tipo y recuentos, periodo de 7/30/90 días, fuentes desplegables y estados vacíos honestos. Reutiliza tipografía y paleta existentes, carga diferida y enlaces de retorno.
 
 El acceso a novedades incluye contador compacto de siete días; el resumen semanal desglosa las cuatro categorías con fechas y enlaces, independiente de filtros. Reutiliza el cálculo documental, sin imágenes decorativas ni ranking de relevancia.
+
+## Mi Observatorio
+
+Marcador compacto con estado accesible en tarjetas, acciones de ficha agrupadas con foco visible y biblioteca de favoritos y búsquedas. Los enlaces de compartir y aportar evidencia son acciones, no fuentes documentales. Mantener botones táctiles y diseño adaptable.
