@@ -2,6 +2,7 @@ import { voteTopicEntries,voteTopics } from '../../shared/model/vote-topics.ts';
 import { backupMaxBytes,exportLibrary,importLibrary,type Library } from '../data/personal-library';
 import { madridDay,recentVoteCounts } from '../data/recent-votes';
 import { useState } from 'react';
+import type { ScopeDecision } from '../../shared/data/congress-scope.ts';
 import type { CongressVote } from '../data/congress-votes';
 import { voteKeys,type PersonalLibrary } from '../data/personal-library';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
@@ -9,7 +10,7 @@ import { formatDate } from '../design-system/format';
 import { paths,votePath,withParams } from '../navigation/routes';
 import { EmptyState } from '../components/Interface';
 
-export default function PersonalPage({votes,personal}:{votes:readonly CongressVote[];personal:PersonalLibrary}) {
+export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly CongressVote[];personal:PersonalLibrary;outOfScope?:ReadonlyMap<string,ScopeDecision>}) {
   const [confirmClear,setConfirmClear]=useState(false);
   const {favorites,searches,topics}=personal.library;
   const [backup,setBackup]=useState<Library>();
@@ -59,7 +60,7 @@ export default function PersonalPage({votes,personal}:{votes:readonly CongressVo
     </section>
     <section className="personal-section" aria-labelledby="favorite-heading"><h2 id="favorite-heading">Votaciones favoritas ({entries.length})</h2>
       {entries.length?<ul className="personal-list">{entries.map(({item,vote})=><li key={item.id}><div>
-        {vote?<><a href={withParams(votePath(vote.id),{volver:paths.following})}>{citizenVoteTitle(vote)}</a><p className="vote-source-note">{formatDate(vote.date)}</p></>:<><strong>{item.title}</strong><p className="vote-source-note">Ficha no disponible en el catálogo actual. El favorito se conserva.</p></>}
+        {vote?<><a href={withParams(votePath(vote.id),{volver:paths.following})}>{citizenVoteTitle(vote)}</a><p className="vote-source-note">{formatDate(vote.date)}</p></>:<><strong>{item.title}</strong><p className="vote-source-note">{outOfScope?.get(item.id)?.state==='excluded'?'Votación fuera del alcance actual.':outOfScope?.has(item.id)?'Votación pendiente de revisión de alcance.':'Ficha no disponible en el catálogo actual.'} El favorito se conserva.</p></>}
         </div><button type="button" className="button" aria-label={'Quitar favorito: '+(vote?citizenVoteTitle(vote):item.title)} onClick={()=>vote?personal.toggleFavorite(vote,citizenVoteTitle(vote)):personal.removeFavorite(item.id)}>Quitar</button></li>)}</ul>:<EmptyState>Aún no has guardado ninguna votación. Utiliza el marcador en una tarjeta o ficha.</EmptyState>}
     </section>
     <section className="personal-section" aria-labelledby="search-heading"><h2 id="search-heading">Búsquedas guardadas ({searches.length})</h2>

@@ -9,6 +9,7 @@ import { congressVoteLinks } from '../weekly/parliament.ts';
 import { date } from '../../shared/validation/fields.ts';
 import { SCOPE_START } from '../../shared/model/dataset.ts';
 import { congressSourceKey, type CongressRegisterVote, type CongressPublicationExcerpt } from '../../shared/data/congress-register.ts';
+import { registerScope } from '../../shared/data/congress-scope.ts';
 import { collectCongressRecord, publishCongressRegister } from './congress-register.ts';
 
 const congressPage = 'https://www.congreso.es/es/opendata/votaciones';
@@ -85,7 +86,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
 
   // Reutiliza solo expedientes realmente enlazados en la sesión.
   function amendmentSources(job: Checkpoint) {
-    if (!job.vote || !singleAmendment(job.vote.subsection)) return;
+    if (!job.vote || registerScope(job.vote).state==='excluded' || !singleAmendment(job.vote.subsection)) return;
     const identity = congressSourceKey(job.vote.url);
     if (!identity) return;
     const note = reviewedCongressNotes[identity.id];
@@ -101,7 +102,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     return { identity, dossier, urls };
   }
   const queueDetails = () => {
-    for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote' && job.vote && job.initiativeUrl && job.dossier) {
+    for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote' && job.vote && registerScope(job.vote).state!=='excluded' && job.initiativeUrl && job.dossier) {
       enqueue(state, { kind: 'congress-initiative-detail', url: job.initiativeUrl, legislature: job.legislature, dossier: job.dossier });
     }
     for (const job of Object.values(state.jobs)) if (job.kind === 'congress-vote') {
@@ -116,9 +117,9 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   const refreshDaily = (job: Job) => job.kind === 'congress-catalog' && (!job.legislature || job.legislature === activeLegislature);
   // Revisitamos sesiones antiguas si falta el enlace humano al acta, sin superar el presupuesto del lote.
   const missingDetailDays = new Set(Object.values(state.jobs)
-    .filter((job) => job.kind === 'congress-vote' && job.vote && !job.detailUrl && !job.vote.detailUrl)
+    .filter((job) => job.kind === 'congress-vote' && job.vote && registerScope(job.vote).state!=='excluded' && !job.detailUrl && !job.vote.detailUrl)
     .map((job) => job.day));
-  const missingDocumentDays = new Set(Object.values(state.jobs).filter(job=>job.kind==='congress-vote'&&job.vote&&(!job.dossier||!job.initiativeUrl)).map(job=>job.day));
+  const missingDocumentDays = new Set(Object.values(state.jobs).filter(job=>job.kind==='congress-vote'&&job.vote&&registerScope(job.vote).state!=='excluded'&&(!job.dossier||!job.initiativeUrl)).map(job=>job.day));
   const historicalYears = [...new Set(Object.values(state.jobs).flatMap(({ day }) => day ? [day.slice(0, 4)] : []))].sort();
   const dayIndex = Math.floor(Date.parse(today) / 86_400_000);
   const attempted = new Set<string>();

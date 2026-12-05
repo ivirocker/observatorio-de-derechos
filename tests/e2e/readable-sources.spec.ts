@@ -5,6 +5,8 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('./#/parlamento');
   await expect(page.locator('.vote-card').first()).toBeVisible();
+  const declared=Number((await page.getByRole('status').textContent())?.match(/\d[\d.]*/)?.[0].replaceAll('.',''));
+  expect(declared).toBeGreaterThan(0);
   const links = new Map<string, { title: string; legal: string }>();
   for (;;) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -19,7 +21,7 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await next.click();
     await expect(page.locator('.vote-card h2 a').first()).not.toHaveAttribute('href', first!);
   }
-  expect(links.size).toBeGreaterThan(70);
+  expect(links.size).toBe(declared);
   console.log('Fichas auditadas: ' + links.size);
   for (const [link, { title, legal: expectedLegal }] of links) {
     await page.goto('./' + link);

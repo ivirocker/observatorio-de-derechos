@@ -20,7 +20,7 @@ const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then
 const brand = 'Observatorio de Derechos';
 const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 type CatalogState = { status: 'loading' } | CatalogResult;
-type VoteBuilder = typeof import('./data/congress-votes').congressVotes;
+type VoteBuilder = typeof import('./data/congress-votes').publicCongressVotes;
 
 class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -55,12 +55,13 @@ export function App() {
     let active = true;
     // Fetch the editorial and reconciliation module in parallel with the three official data cuts.
     void import('./data/congress-votes').then(module => {
-      if (active) setBuildVotes(() => module.congressVotes);
+      if (active) setBuildVotes(() => module.publicCongressVotes);
     }).catch(() => { if (active) setBuilderFailed(true); });
     return () => { active = false; };
   }, []);
-  const votes = useMemo(() => buildVotes?.(legacy?.release.changes ?? [], parliament.data, register.data?.votes,
-    legacy?.release.evidence) ?? [], [buildVotes, legacy, parliament.data, register.data]);
+  const selection = useMemo(() => buildVotes?.(legacy?.release.changes ?? [], parliament.data, register.data?.votes,
+    legacy?.release.evidence), [buildVotes, legacy, parliament.data, register.data]);
+  const votes = selection?.votes ?? [];
   const vote = route.page === 'vote' ? votes.find(({ id, aliases }) => id === route.id || aliases.includes(route.id)) : undefined;
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
@@ -143,7 +144,7 @@ export function App() {
     </section>;
     if (builderFailed) return <section className="shell content-section page"><h1>No se pudieron cargar las votaciones</h1><p role="alert">No se pudo cargar el módulo de documentación. No se mostrarán resultados incompletos por este fallo.</p><button className="button" type="button" onClick={() => window.location.reload()}>Reintentar</button></section>;
     if (loading) return <BrandedLoading>Cargando las votaciones…</BrandedLoading>;
-    if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} />;
+    if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} outOfScope={selection?.excluded} />;
     if (route.page === 'feedback') { const requested = params.get('vote'); const reported = votes.find(vote=>vote.id===requested||vote.aliases.includes(requested??'')); return <VoteFeedbackPage vote={reported} version={legacy?.manifest.dataVersion??parliament.data?.dataVersion??'No disponible'} />; }
     if (!available) return <section className="shell content-section page">
       <h1>No se pudieron cargar las votaciones</h1>
@@ -152,13 +153,15 @@ export function App() {
     </section>;
     if (route.page === 'news') return <NewsPage votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
-    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} register={register.data?.votes} personal={personal} />;
+    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} register={register.data?.votes} personal={personal} scopeCounts={selection?.counts} />;
     if (vote) {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');
       const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative', 'compare', 'news', 'following'].includes(target.page);
       return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} personal={personal} />;
     }
+    const omitted=route.page==='vote'?selection?.excluded.get(route.id):undefined;
+    if(omitted)return <section className="shell content-section page"><h1>{omitted.state==='pending'?'Votación pendiente de revisión de alcance':'Votación fuera del alcance del Observatorio'}</h1><p>{omitted.reason}</p><p>El registro original se conserva para comprobación documental. El catálogo público se centra en decisiones legislativas que afectan directamente a derechos, obligaciones, prestaciones o garantías de la ciudadanía.</p><a href={paths.parliament}>Volver a las votaciones</a></section>;
     return <section className="shell content-section page">
       <h1>{partial ? 'Votación no disponible' : 'Votación no encontrada'}</h1>
       {partial && <p role="alert">{unavailable}</p>}

@@ -1,0 +1,303 @@
+import { congressSourceKey,type CongressRegisterVote } from './congress-register.ts';
+
+export type ScopeDecision = {state:'included'|'excluded'|'pending';reason:string};
+export type ScopeCounts = {included:number;excluded:number;pending:number};
+export const scopeReviewedOn='2026-12-05';
+// Explicit editorial decisions refer to an official act, not to the party, vote result or general topic.
+// See the official records and documentary notes associated with each identity.
+export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
+  "congreso-14-20201015-s50-v16": {
+    "state": "included",
+    "reason": "Supresión de excepción penal para esterilización sin consentimiento."
+  },
+  "congreso-14-20200220-s10-v1": {
+    "state": "included",
+    "reason": "Regulación de seguros, pensiones y obligaciones tributarias."
+  },
+  "congreso-14-20200218-s8-v2": {
+    "state": "included",
+    "reason": "Cambio de los plazos de instrucción penal, garantía procesal."
+  },
+  "congreso-14-20200211-s6-v10": {
+    "state": "included",
+    "reason": "Inicio de la regulación legal de la ayuda para morir."
+  },
+  "congreso-14-20200204-s5-v3": {
+    "state": "included",
+    "reason": "Revalorización de pensiones y prestaciones públicas."
+  },
+  "congreso-14-20200204-s5-v4": {
+    "state": "included",
+    "reason": "Retribuciones del personal público."
+  },
+  "congreso-14-20200204-s5-v6": {
+    "state": "included",
+    "reason": "Obligaciones tributarias y cotización."
+  },
+  "congreso-14-20210318-s85-v1": {
+    "state": "included",
+    "reason": "Cambios en las garantías de la prestación de ayuda para morir, incluido acceso a instrucciones previas."
+  },
+  "congreso-14-20210318-s85-v11": {
+    "state": "included",
+    "reason": "Reforma del Registro Civil y disposiciones penales."
+  },
+  "congreso-14-20210318-s85-v12": {
+    "state": "included",
+    "reason": "Aprobación de la regulación de la eutanasia."
+  },
+  "congreso-14-20210128-s70-v1": {
+    "state": "included",
+    "reason": "Medidas de adaptación al Brexit relativas a asistencia sanitaria y Seguridad Social."
+  },
+  "congreso-14-20220825-s196-v2": {
+    "state": "included",
+    "reason": "Cotización y protección por cese de actividad de autónomos."
+  },
+  "congreso-14-20220609-s186-v68": {
+    "state": "included",
+    "reason": "Condiciones de ejercicio del voto exterior."
+  },
+  "congreso-14-20220203-s149-v1": {
+    "state": "included",
+    "reason": "Enmienda sobre intimidad y acceso de mujeres a clínicas de interrupción del embarazo."
+  },
+  "congreso-14-20220203-s149-v2": {
+    "state": "included",
+    "reason": "Bloque con propuesta de supresión del nuevo delito de acoso en clínicas."
+  },
+  "congreso-14-20220201-s147-v3": {
+    "state": "included",
+    "reason": "Obligaciones sanitarias y medidas sobre personal sanitario."
+  },
+  "congreso-14-20220125-s146-v1": {
+    "state": "included",
+    "reason": "Modificaciones y plazos tributarios."
+  },
+  "congreso-14-20220125-s146-v3": {
+    "state": "included",
+    "reason": "Medidas de recuperación para personas y actividades afectadas por la erupción."
+  },
+  "congreso-14-20220125-s146-v5": {
+    "state": "included",
+    "reason": "Regulación y medidas de fomento de movilidad eléctrica y autoconsumo."
+  },
+  "congreso-14-20230518-s262-v1": {
+    "state": "included",
+    "reason": "Deber de conservación de documentos contractuales y precontractuales durante seis años."
+  },
+  "congreso-14-20230518-s262-v2": {
+    "state": "included",
+    "reason": "Umbral económico y carácter vinculante de resoluciones de reclamaciones financieras; cifra exacta pendiente."
+  },
+  "congreso-14-20230518-s262-v4": {
+    "state": "included",
+    "reason": "Definición de cláusula abusiva en reclamaciones de clientes."
+  },
+  "congreso-14-20230518-s262-v7": {
+    "state": "included",
+    "reason": "Condiciones de incorporación y permanencia del personal de los servicios de reclamaciones."
+  },
+  "congreso-14-20230124-s230-v1": {
+    "state": "included",
+    "reason": "Medidas económicas, protección social e ingreso mínimo vital."
+  },
+  "congreso-14-20230124-s230-v3": {
+    "state": "included",
+    "reason": "Incentivos a contratación y protección social de artistas."
+  },
+  "congreso-15-20240620-s49-v19": {
+    "state": "included",
+    "reason": "Protección asistencial por desempleo y conciliación."
+  },
+  "congreso-15-20240110-s15-v3": {
+    "state": "included",
+    "reason": "Medidas de conciliación y protección por desempleo."
+  },
+  "congreso-15-20250910-s130-v10": {
+    "state": "included",
+    "reason": "Devolución del proyecto de reducción de jornada: bloquea una reforma material."
+  },
+  "congreso-15-20250212-s91-v12": {
+    "state": "included",
+    "reason": "Medidas económicas, pensiones y protección social."
+  },
+  "congreso-15-20250122-s89-v1": {
+    "state": "included",
+    "reason": "Decisión sobre medidas económicas, pensiones y vulnerabilidad."
+  },
+  "congreso-15-20260930-s202-v10": {
+    "state": "included",
+    "reason": "Devolución del proyecto de medidas frente a la violencia vicaria."
+  },
+  "congreso-15-20260929-s201-v1": {
+    "state": "included",
+    "reason": "Condiciones de acceso a la carrera judicial para aspirantes."
+  },
+  "congreso-15-20260929-s201-v2": {
+    "state": "included",
+    "reason": "Reducción propuesta del límite de alcoholemia para conductores."
+  },
+  "congreso-15-20260923-s200-v10": {
+    "state": "included",
+    "reason": "Medidas fiscales y financieras de recuperación de La Palma."
+  },
+  "congreso-15-20260210-s157-v1": {
+    "state": "included",
+    "reason": "Reforma constitucional de la representación electoral de Formentera."
+  },
+  "congreso-15-20260127-s156-v1": {
+    "state": "included",
+    "reason": "Medidas de protección de colectivos vulnerables, tributación y Seguridad Social."
+  },
+  "congreso-15-20260127-s156-v2": {
+    "state": "included",
+    "reason": "Bonificaciones de abonos y títulos de transporte público."
+  },
+  "congreso-14-20200218-s8-v1": {
+    "state": "excluded",
+    "reason": "Reglamento interno y juramento de diputados."
+  },
+  "congreso-14-20200204-s5-v1": {
+    "state": "excluded",
+    "reason": "Organización de las comisiones del Congreso."
+  },
+  "congreso-14-20200204-s5-v2": {
+    "state": "excluded",
+    "reason": "Forma de tramitación de la reforma interna."
+  },
+  "congreso-14-20200204-s5-v8": {
+    "state": "excluded",
+    "reason": "Enmienda a la organización interna del Congreso."
+  },
+  "congreso-14-20200204-s5-v9": {
+    "state": "excluded",
+    "reason": "Reforma interna de comisiones del Congreso."
+  },
+  "congreso-14-20210318-s85-v10": {
+    "state": "excluded",
+    "reason": "Dictamen previo al voto de conjunto de la misma sesión, sin medida autónoma identificada."
+  },
+  "congreso-14-20220201-s147-v2": {
+    "state": "excluded",
+    "reason": "Obtención de estadísticas sobre contratación pública, no cambio acreditado de condiciones de acceso."
+  },
+  "congreso-14-20230518-s262-v6": {
+    "state": "excluded",
+    "reason": "Organización consultiva de la autoridad financiera, sin cambio directo acreditado para sus usuarios."
+  },
+  "congreso-15-20260930-s202-v11": {
+    "state": "excluded",
+    "reason": "Cooperación interadministrativa, sin derecho directo a ayuda identificado."
+  },
+  "congreso-15-20260930-s202-v13": {
+    "state": "excluded",
+    "reason": "Visados exclusivamente para titulares de pasaportes diplomáticos."
+  },
+  "congreso-15-20260930-s202-v14": {
+    "state": "excluded",
+    "reason": "Acuerdo entre operadores de transporte aéreo; efecto ciudadano indirecto según el alcance conocido."
+  },
+  "congreso-15-20260930-s202-v16": {
+    "state": "excluded",
+    "reason": "Visados exclusivamente para categorías oficiales de pasaportes."
+  },
+  "congreso-15-20260212-s159-v1": {
+    "state": "excluded",
+    "reason": "Asignación de funciones de policía judicial, no cambio acreditado de derechos ciudadanos."
+  },
+  "congreso-15-20260210-s157-v2": {
+    "state": "excluded",
+    "reason": "Cumplimiento de obligaciones presupuestarias de la administración, sin medida directa identificada."
+  },
+  "congreso-14-20200211-s6-v9": {
+    "state": "pending",
+    "reason": "El alcance concreto del Estatuto requiere cotejo para identificar una reforma material."
+  },
+  "congreso-14-20210128-s70-v3": {
+    "state": "pending",
+    "reason": "Marco de ejecución del Plan de Recuperación; falta identificar condiciones materiales para destinatarios."
+  },
+  "congreso-14-20220201-s147-v1": {
+    "state": "pending",
+    "reason": "Declaración de sector estratégico; falta acreditar una condición o garantía concreta para trabajadores o beneficiarios."
+  },
+  "congreso-14-20230518-s262-v3": {
+    "state": "pending",
+    "reason": "Bloque de enmiendas con texto incompleto; efecto material de la parte pendiente no acreditado."
+  },
+  "congreso-14-20230518-s262-v5": {
+    "state": "pending",
+    "reason": "Contenido exacto de las enmiendas no cotejado."
+  },
+  "congreso-14-20230518-s262-v8": {
+    "state": "pending",
+    "reason": "Bloque de enmiendas sin texto completo."
+  },
+  "congreso-14-20230518-s262-v9": {
+    "state": "pending",
+    "reason": "Falta acreditar el contenido de las tres enmiendas."
+  },
+  "congreso-14-20230207-s231-v1": {
+    "state": "pending",
+    "reason": "Régimen fiscal especializado de entidades ZEC; falta delimitar alcance ciudadano directo."
+  },
+  "congreso-15-20260930-s202-v12": {
+    "state": "pending",
+    "reason": "Convenio internacional de reclamaciones: falta verificar derechos individuales y alcance para la ciudadanía."
+  },
+  "congreso-15-20260930-s202-v15": {
+    "state": "pending",
+    "reason": "Protocolo de derechos de jóvenes: falta cotejar los cambios concretos y su alcance jurídico."
+  },
+  "congreso-15-20260212-s159-v2": {
+    "state": "pending",
+    "reason": "Justicia de proximidad: falta acreditar las condiciones de acceso y el efecto de la enmienda."
+  }
+};
+const norm=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
+const included=(reason:string):ScopeDecision=>({state:'included',reason});
+const excluded=(reason:string):ScopeDecision=>({state:'excluded',reason});
+const pending=(reason:string):ScopeDecision=>({state:'pending',reason});
+
+/** Hard exclusions use the actual act/heading, not a mention inside the name of a law. */
+export function nonMaterialAct(heading:string,subject:string,part=''):ScopeDecision|undefined {
+  const h=norm(heading),s=norm(subject),p=norm(part);
+  if(/^proposiciones? no de ley\b|^mociones?\b/.test(h)||/^proposicion no de ley\b|^mocion consecuencia\b/.test(s))
+    return excluded('Iniciativa de impulso político no vinculante; no modifica ni tramita directamente una ley.');
+  if(/^tramitacion como proyecto de ley\b/.test(s)) return excluded('Trámite posterior de un decreto; no vota una modificación concreta del texto ni decide su convalidación.');
+  if(/^propuestas? de creacion de comisiones\b|^dacion de cuentas\b|^dictamenes de comisiones de investigacion\b|^solicitud de prorroga\b|^avocacion\b|^dictamenes de la comision del estatuto\b/.test(h))
+    return excluded('Organización, control o gestión de procedimientos parlamentarios sin decisión normativa material.');
+  if(/^acuerdo de tramitacion directa y en lectura unica\b/.test(s)||/^acuerdo de tramitacion directa y en lectura unica\b/.test(h))
+    return excluded('Decisión sobre la forma de tramitar, no sobre el contenido de la medida.');
+  if(/^voto(?:s)? particular(?:es)?\b/.test(p)&&h.includes('investigacion'))
+    return excluded('Voto particular de investigación parlamentaria, no de legislación.');
+  return undefined;
+}
+
+/** Conservative automatic admission: a decisive legislative act AND a specific, material proposal
+ * identified by the official title. No party/outcome, topic keyword alone or generic title suffices.
+ * Unclear new acts stay in the documentary queue until editorial/structured evidence confirms scope.
+ */
+function clearMaterialTitle(subject:string) {
+  return /(?:revalorizacion|actualizacion|incremento|reduccion|mantenimiento) (?:y mantenimiento )?(?:de |del |de las |de los )?(?:pensiones|salario minimo|prestaciones publicas)|reduccion de la duracion maxima de la jornada|reduccion de la jornada laboral|derecho a la desconexion|permisos? (?:por |de )?(?:nacimiento|cuidado|conciliacion)|(?:proteccion|subsidio|prestacion).{0,85}desempleo|(?:cotizacion|cese de actividad).{0,100}(?:autonomos|cuenta propia)|regulacion de la eutanasia|esterilizacion (?:forzada|no consentida)|supresion del voto rogado|reduccion de la tasa maxima de alcohol|bonificacion de abonos y titulos|medidas en materia de violencia vicaria|ingreso minimo vital/.test(norm(subject));
+}
+export function registerScope(row:CongressRegisterVote):ScopeDecision {
+  const identity=congressSourceKey(row.url);
+  const subject=row.subject??row.title;
+  const heading=row.heading??'';
+  const part=row.subsection.join(' ');
+  const hard=nonMaterialAct(heading,subject,part);
+  if(hard)return hard;
+  const manual=identity&&reviewedScope[identity.id];
+  if(manual)return manual;
+  const h=norm(heading),s=norm(subject),p=norm(part);
+  if(s.includes('reglamento del congreso de los diputados'))return pending('Reforma reglamentaria: comprobar si altera un derecho ciudadano en lugar de la organización interna.');
+  const ratification=h.startsWith('convalidacion o derogacion')&&s.startsWith('real decreto-ley ');
+  const consideration=h.startsWith('toma en consideracion')&&/^proposicion/.test(s);
+  const returned=/^votacion (?:conjunta )?de las? enmiendas? a la totalidad de devolucion\b/.test(s);
+  const final=/votacion de conjunto\b/.test(p)&&/^proposicion de ley|^proyecto de ley/.test(s);
+  if((ratification||consideration||returned||final)&&clearMaterialTitle(subject))
+    return included('El acto legislativo y una medida material concreta están identificados en el título oficial; su resultado y vigencia conservan su propio estado de verificación.');
+  return pending('Falta acreditar una modificación concreta de derechos, obligaciones, prestaciones o garantías en el acto exacto.');
+}

@@ -65,16 +65,14 @@ test('unifica un grupo entre legislaturas y permite consultar todos sus sentidos
   await expect(page.getByRole('link', { name: title })).toBeVisible();
 });
 
-test('encuentra una moción por expediente y distingue su aprobación de la entrada en vigor', async ({ page }) => {
+test('excluye mociones no vinculantes incluso si están verificadas y permite volver al catálogo',async({page})=>{
   await page.goto('./#/parlamento?q=173%2F000073&year=2025');
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
-  const motion = 'Financiación de la atención sanitaria a migrantes que llegan a Canarias';
-  await page.getByRole('link', { name: motion }).click();
-  await expect(page.getByRole('heading', { name: motion, exact: true })).toBeVisible();
-  await expect(page.getByText('315', { exact: true })).toBeVisible();
-  await page.locator('.vote-context > summary').click();
-  await expect(page.getByText('Iniciativa no vinculante', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('Sin efecto jurídico directo', { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('0 votaciones documentadas');
+  await page.goto('./#/parlamento/votaciones/congreso-xv-91-3');
+  await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
+  await expect(page.locator('.vote-detail')).toHaveCount(0);
+  await page.getByRole('link',{name:'Volver a las votaciones'}).click();
+  await expect(page.locator('.vote-card').first()).toBeVisible();
 });
 
 test('excluye las votaciones del Senado y los desgloses por partido y representante de un corte válido', async ({ page }) => {
@@ -121,12 +119,12 @@ test('abre la votación sin red tras descargar el corte parlamentario', async ({
 });
 
 test('consulta una votación incorporada desde el registro oficial y la conserva sin red', async ({ page, context }) => {
-  const route = './#/parlamento/votaciones/congreso-15-20260930-s202-v1';
+  const route = './#/parlamento/votaciones/congreso-15-20260930-s202-v10';
   await page.goto(route);
-  const title = page.getByRole('heading', { level: 1, name: /Pacto Europeo sobre Migración y Asilo/ });
+  const title = page.getByRole('heading', { level: 1, name: /Violencia vicaria/ });
   await expect(title).toBeVisible();
   const groups = page.getByRole('table', { name: 'Recuento por grupo parlamentario' });
-  await expect(groups.getByRole('row', { name: /^Popular/ })).toContainText('136');
+  await expect(groups.getByRole('row', { name: /^Popular/ })).toContainText('137');
   await expect(groups.getByRole('row', { name: /^VOX/ })).toContainText('32');
   await expect(page.locator('.vote-result').getByText('Resultado formal pendiente de confirmar', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Consultar el registro oficial' })).toHaveAttribute('href', /opendata\/votaciones\?targetDate=30%2F09%2F2026&targetLegislatura=XV$/);
@@ -165,24 +163,21 @@ test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten
   await page.getByRole('link', { name: /segundo decreto convalidado/ }).click();
   await expect(summary).toContainText('convalidó el real decreto-ley');
   await expect(page.getByRole('link', { name: /primer decreto derogado/ })).toBeVisible();
-  await page.goto('./#/parlamento/votaciones/congreso-xiv-196-3');
-  await expect(summary).toContainText('Personas trabajadoras autónomas');
-  await expect(summary).toContainText('El proyecto caducó');
-  await expect(summary).toContainText('no derogó');
-  await expect(summary).toContainText('trámite del proyecto');
-  await page.locator('.citizen-related a').filter({ hasText: 'Convalidación' }).click();
+  await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await expect(summary).toContainText('convalidó el real decreto-ley');
   await expect(summary).toContainText('1 de enero de 2023');
+  await expect(page.locator('.citizen-timeline')).not.toContainText('Tramitación como proyecto de ley');
+
 });
 
-test('la cronología identifica el acto actual, el resumen verificado y conserva la denominación oficial', async ({ page }) => {
-  await page.goto('./#/parlamento/votaciones/congreso-xiv-196-3');
-  await expect(page.getByRole('heading', { level: 1, name: /Autónomos: tramitación/ })).toBeVisible();
+test('el trámite auxiliar de autónomos no reaparece mediante su ruta editorial ni por alias',async({page})=>{
+  for(const id of ['congreso-xiv-196-3','congreso-14-20220825-s196-v3']){
+    await page.goto('./#/parlamento/votaciones/'+id);
+    await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
+  }
+  await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await expect(page.locator('.citizen-verification')).toContainText('Resumen con respaldo documental');
-  await expect(page.locator('.citizen-timeline li')).toHaveCount(2);
-  await expect(page.locator('.citizen-timeline [aria-current="step"]')).toContainText('tramitación');
-  await page.getByText('Denominación y objeto oficiales', { exact: true }).click();
-  await expect(page.getByText(/Tramitación como proyecto de ley por el procedimiento de urgencia del Real Decreto-ley 13\/2022/).first()).toBeVisible();
+  await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
 });
 
 test('muestra la cobertura diferenciando adquisición y revisión jurídica',async({page})=>{
@@ -203,6 +198,22 @@ test('la ampliación documental separa el resultado formal del texto de enmienda
   await expect(page.locator('.vote-review')).toContainText('umbral exacto');
   await expect(page.getByRole('link',{name:'Consultar fuente del resultado formal'})).toHaveAttribute('href',/DSCD-14-PL-271\.PDF#page=16$/);
   await page.goto('./#/parlamento/votaciones/congreso-14-20210318-s85-v2');
-  await expect(page.locator('.vote-review')).toContainText('149 abstenciones');
-  await expect(page.locator('.vote-review')).toContainText('150 abstenciones');
+  await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
+});
+
+test('la selección material es común a listados, enlaces antiguos, favoritos y comparador',async({page})=>{
+  const id='congreso-14-20200211-s6-v1';
+  await page.addInitScript(id=>localStorage.setItem('observatorio-library-v1',JSON.stringify({favorites:[{id,title:'Comisión de seguimiento del Pacto de Toledo'}],searches:[],topics:[]})),id);
+  await page.goto('./#/parlamento?q=Pacto+de+Toledo&year=2020');
+  await expect(page.getByRole('status')).toHaveText('0 votaciones documentadas');
+  await page.goto('./#/parlamento/votaciones/'+id);
+  await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
+  await page.goto('./#/seguimiento');
+  await expect(page.getByText('Votación fuera del alcance actual.',{exact:false})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Comisión de seguimiento del Pacto de Toledo'})).toHaveCount(0);
+  await page.goto('./#/comparador?year=2020&groups=grupo%3Apopular%2Cgrupo%3Asocialista');
+  await expect(page.getByRole('table',{name:'Votaciones por grupos seleccionados'})).toBeVisible();
+  await expect(page.getByRole('table',{name:'Votaciones por grupos seleccionados'})).not.toContainText('Pacto de Toledo');
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260930-s202-v15');
+  await expect(page.getByRole('heading',{name:'Votación pendiente de revisión de alcance'})).toBeVisible();
 });

@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import type { ScopeCounts } from '../../shared/data/congress-scope.ts';
 import { parseParliamentaryCoverage,parseBoeReviewCoverage,parliamentaryCoveragePath,boeReviewCoveragePath,type ParliamentaryCoverage,type BoeReviewCoverage } from '../../shared/data/parliamentary.ts';
 import type { CongressVote } from '../data/congress-votes';
 import { formatDate,formatNumber } from '../design-system/format';
 type Snapshot={parliament?:ParliamentaryCoverage;boe?:BoeReviewCoverage};
-export default function DocumentaryCoverage({votes,checkedOn,legalReviewedOn,inventoryReviewedOn}:{votes:readonly CongressVote[];checkedOn?:string;legalReviewedOn?:string;inventoryReviewedOn?:string}) {
+export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalReviewedOn,inventoryReviewedOn}:{votes:readonly CongressVote[];scopeCounts?:ScopeCounts;checkedOn?:string;legalReviewedOn?:string;inventoryReviewedOn?:string}) {
   const [snapshot,setSnapshot]=useState<Snapshot>();
   const [loading,setLoading]=useState(false);
   async function load(){
@@ -24,9 +25,10 @@ export default function DocumentaryCoverage({votes,checkedOn,legalReviewedOn,inv
   const totals=counts.reduce((sum,row)=>({located:sum.located+row.located,processed:sum.processed+row.processed}),{located:0,processed:0});
   return <details className="right-disclosure documentary-coverage" onToggle={event=>{if(event.currentTarget.open&&!snapshot&&!loading)void load();}}>
     <summary>Cobertura y calidad de los datos</summary>
-    <p>La cobertura es parcial desde 2020. Localizar un documento, recuperar un recuento y verificar jurídicamente una medida son etapas diferentes.</p>
+    <p>La cobertura es parcial desde 2020. Se incluyen decisiones legislativas que pueden cambiar derechos, obligaciones, prestaciones o garantías, aunque sean rechazadas. Las mociones y proposiciones no de ley, los trámites auxiliares y la organización interna no tienen ficha pública. Los casos sin alcance material acreditado quedan pendientes de revisión. Localizar un documento no equivale a verificar una medida.</p>
     <dl className="vote-documentary-facts">
       <div><dt>Votaciones visibles</dt><dd>{formatNumber(votes.length)}</dd></div>
+      {scopeCounts&&<><div><dt>Actos fuera del alcance</dt><dd>{formatNumber(scopeCounts.excluded)}</dd></div><div><dt>Actos pendientes de revisar su alcance</dt><dd>{formatNumber(scopeCounts.pending)}</dd></div><div><dt>Total de actos recuperados y reconciliados</dt><dd>{formatNumber(scopeCounts.included+scopeCounts.excluded+scopeCounts.pending)}</dd></div></>}
       <div><dt>Con resultado formal documentado</dt><dd>{formatNumber(votes.filter(vote=>vote.outcome!=='unknown').length)}</dd></div>
       <div><dt>Con desglose de grupos</dt><dd>{formatNumber(votes.filter(vote=>vote.groups.length>0).length)}</dd></div>
       <div><dt>Última votación disponible</dt><dd>{lastVote?formatDate(lastVote):'Sin dato'}</dd></div>

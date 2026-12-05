@@ -1,3 +1,4 @@
+import { selectPublicVotes } from './public-vote-selection';
 import { classifyVoteTopics } from '../../shared/model/classify-vote-topics.ts';
 import type { VoteTopic } from '../../shared/model/vote-topics.ts';
 import type { Change, Vote } from '../../shared/model/catalog.ts';
@@ -163,4 +164,9 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
     });
     return { ...vote, topics: [topics[0] ?? 'pendiente', ...topics.slice(1)] };
   }).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'es'));
+}
+
+/** One public catalogue used by every route, count and comparison. The raw registry is preserved. */
+export function publicCongressVotes(...args:Parameters<typeof congressVotes>) {
+  return selectPublicVotes(congressVotes(...args),args[2],args[1]);
 }

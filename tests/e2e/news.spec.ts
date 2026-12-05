@@ -39,3 +39,13 @@ test('el resumen semanal conserva los filtros vigentes al regresar de una ficha'
   await expect(page.getByLabel('Periodo de novedades')).toHaveValue('90');
   await expect(page.getByRole('button',{name:/Incorporaciones históricas/})).toHaveAttribute('aria-pressed','true');
 });
+
+test('las novedades no incluyen mociones ni trámites retirados del catálogo',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+  await page.goto('./#/novedades?days=90&type=vote');
+  const feed=page.locator('.news-feed');
+  await expect(feed).toBeVisible();
+  await expect(feed).toContainText('Violencia vicaria');
+  await expect(feed).not.toContainText('Pacto Europeo sobre Migración y Asilo');
+  await expect(feed).not.toContainText('Comisión del Estatuto');
+});
