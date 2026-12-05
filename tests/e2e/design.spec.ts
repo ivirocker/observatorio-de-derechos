@@ -236,24 +236,23 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
 });
 
 
-test('cobertura documental queda debajo de los accesos por temas y antes de los filtros', async ({ page }) => {
+test('cobertura documental queda fuera y debajo del cuadro completo de temas y filtros', async ({ page }) => {
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('./');
-    const topics = page.locator('.topic-shortcuts');
+    const explorer = page.locator('.vote-search');
     const coverage = page.locator('.documentary-coverage');
     const filters = page.locator('.vote-search-fields');
-    await expect(topics).toBeVisible();
+    await expect(explorer).toBeVisible();
     await expect(coverage).toBeVisible();
     await expect(coverage).toHaveJSProperty('open', false);
     await expect(coverage).toHaveCount(1);
     const order = await coverage.evaluate(element => {
-      const topics = document.querySelector('.topic-shortcuts')!;
-      const filters = document.querySelector('.vote-search-fields')!;
-      return topics.nextElementSibling === element && element.nextElementSibling === filters;
+      const explorer = document.querySelector('.vote-search')!;
+      return explorer.nextElementSibling === element && !explorer.contains(element);
     });
     expect(order).toBe(true);
-    expect((await coverage.boundingBox())!.y).toBeGreaterThanOrEqual((await topics.boundingBox())!.y + (await topics.boundingBox())!.height - 1);
+    expect((await coverage.boundingBox())!.y).toBeGreaterThanOrEqual((await explorer.boundingBox())!.y + (await explorer.boundingBox())!.height - 1);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
     await expect(coverage.getByText('Votaciones visibles', { exact: true })).toBeVisible();
