@@ -69,3 +69,15 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
   }
   return [...items.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'es')||a.id.localeCompare(b.id));
 }
+
+/** Each category contributes its latest documented event, without editorial rankings. */
+export function weeklyNewsSummary(items: readonly NewsItem[]) {
+  const ordered = [...new Map(items.map(item=>[item.id,item])).values()].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'es')||a.id.localeCompare(b.id));
+  const counts: Record<NewsKind,number> = {vote:0,historical:0,legal:0,correction:0};
+  const latest = new Map<NewsKind,NewsItem>();
+  for (const item of ordered) {
+    counts[item.kind]++;
+    if (!latest.has(item.kind)) latest.set(item.kind,item);
+  }
+  return {total:ordered.length,counts,latest:[...latest.values()]};
+}

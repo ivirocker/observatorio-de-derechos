@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { congressVotes } from '../../src/data/congress-votes';
-import { buildNews, newsStart } from '../../src/data/news';
+import { buildNews, newsStart, weeklyNewsSummary, type NewsItem } from '../../src/data/news';
 import { publishCongressRegister } from '../../automation/history/congress-register.ts';
 
 const row: CongressRegisterVote = { url:'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion089/20250122/Votacion001/VOT_20250122154424.json',sha256:'a'.repeat(64),date:'2025-01-22',title:'Votación histórica',subject:null,heading:null,subsection:[],dossier:null,byAssent:'no',retrievedOn:'2026-12-04',tallies:{for:171,against:177,abstentions:1},groups:[] };
@@ -37,4 +37,13 @@ describe('novedades documentales',()=>{
       expect(saved.find(v=>v.url===other.url)?.firstRecordedOn).toBe('2026-12-05');
     } finally { await rm(dir,{recursive:true,force:true}); }
   });
+});
+
+it('el resumen cuenta hechos distintos y selecciona el último por tipo sin valoración política',()=>{
+  const example = (id:string,kind:NewsItem['kind'],date:string):NewsItem=>({id,kind,date,title:id,description:id,sources:[]});
+  const newest=example('v2','vote','2026-12-05');
+  const historic=example('h1','historical','2026-12-04');
+  const items=[example('v1','vote','2026-12-01'),newest,historic,newest];
+  expect(weeklyNewsSummary(items)).toEqual({total:3,counts:{vote:2,historical:1,legal:0,correction:0},latest:[newest,historic]});
+  expect(weeklyNewsSummary([])).toEqual({total:0,counts:{vote:0,historical:0,legal:0,correction:0},latest:[]});
 });

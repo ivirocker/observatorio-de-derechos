@@ -2,6 +2,7 @@
 
 ## 2026-12-05 · Noticias y novedades
 
+- Contador de novedades de siete días y resumen semanal documental automático.
 - Tablón documental con fechas diferenciadas, primera incorporación acreditada al registro, hitos jurídicos y correcciones vinculadas a votaciones del Congreso.
 
 ## 2026-12-05 · Situación jurídica

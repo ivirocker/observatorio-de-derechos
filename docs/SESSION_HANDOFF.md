@@ -170,3 +170,8 @@ La ejecución 47518552669 supera 161 pruebas unitarias e integración, lint, tip
 ## Fase 6: Noticias y novedades (2026-12-05)
 
 Fase 5.1 publicada y verificada en [ejecución 47519124845](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47519124845). El usuario autoriza fase 6. Se añade tablón documental independiente, ventanas 7/30/90 días, tipos separados, recuentos, fuentes y retorno a fichas. Se añade fecha opcional firstRecordedOn al registro automático, conservada por identidad mediante comparación con el corte previo validado, sin asignar fechas retrospectivas a fichas existentes. Se separan hitos jurídicos y correcciones de la fecha de revisión. No se amplía la cobertura ni se crean noticias artificiales. Se añaden pruebas; pendiente CI y publicación. No iniciar fase 7 sin autorización.
+
+
+### Fase 6.1: contador y resumen semanal (2026-12-05)
+
+Fase 6 publicada y verificada en [ejecución 47520233972](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47520233972). A petición del usuario, se comparte la carga del historial y cálculo de novedades entre portada y tablón. Contador de siete días en el acceso y resumen semanal independiente de los filtros, con desglose y último hecho por tipo, fechas, enlaces y aviso de datos parciales. Sin IA adicional ni tareas de pago. Pruebas de igualdad de recuentos, ventana semanal y deduplicación. Pendiente CI y publicación; no iniciar fase 7.
