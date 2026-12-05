@@ -56,7 +56,7 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
     if (recent(vote.date)) add({id:'vote:'+vote.id,kind:'vote',date:vote.date,title,description:vote.stage + '. Votación celebrada en el Congreso.',voteId:vote.id,sources});
     const reg = [vote.identity ?? '',vote.id,...vote.aliases].map(id=>registry.get(id)).find(row=>row?.firstRecordedOn);
     if (reg?.firstRecordedOn && vote.date <= newsStart(reg.firstRecordedOn,historicalDelayDays+1) && recent(reg.firstRecordedOn)) add({id:'historical:'+vote.id,kind:'historical',date:reg.firstRecordedOn,title,
-      description:'Se ha añadido al archivo del Observatorio una votación anterior. No es una nueva votación ni un cambio legal reciente.',voteId:vote.id,sources});
+      description:'Se ha añadido al archivo una votación celebrada el '+vote.date.split('-').reverse().join('/')+'. No es una nueva votación ni un cambio legal reciente.',voteId:vote.id,sources});
     const row = documentedInitiative(vote, inventory?.initiatives ?? []);
     if (row && inventory) {
       const resultSources = legalSources(row.resulting?.evidenceIds ?? [], inventory.evidence);
