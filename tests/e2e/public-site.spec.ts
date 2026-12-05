@@ -83,11 +83,15 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await expect(search).toBeVisible();
   await year.selectOption('2024');
   await search.fill('BOE-A-2024-3099');
+  await expect(topic.locator('option[value=""]')).toHaveText('Todos los temas (1)');
+  await expect(topic.locator('option[value="igualdad-y-no-discriminacion"]')).toHaveText('Igualdad y discapacidad (1)');
+  await expect(topic.locator('option[value="vivienda"]')).toHaveText('Vivienda (0)');
   await topic.selectOption('igualdad-y-no-discriminacion');
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
   await expect(page.getByRole('link', { name: record })).toBeVisible();
   await topic.selectOption('vivienda');
   await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
+  await expect(topic.locator('option[value="igualdad-y-no-discriminacion"]')).toHaveText('Igualdad y discapacidad (1)');
   await topic.selectOption('igualdad-y-no-discriminacion');
   await page.getByRole('link', { name: record }).click();
   await expect(page.getByText('Tema principal: Igualdad y discapacidad', { exact: false })).toBeVisible();

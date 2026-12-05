@@ -120,3 +120,8 @@ Se corrigen las seis observaciones de la revisión: selección del expediente de
 ### Fase 1.2: lectura ciudadana y filtros (2026-12-05)
 
 Se incorpora cronología de actos relacionados, grado de respaldo documental del resumen y titulares ciudadanos revisados por identidad para 98 actos, conservando el título oficial y la búsqueda por ambos. Los títulos sin revisión mantienen la denominación original. Tema sigue visible; asunto/expediente y año pasan a «Más filtros» sin duplicación ni pérdida de parámetros. Nuevas comprobaciones de navegación, verificación y diseño. Pendiente comprobar CI/publicación y revisión del usuario antes de fase 2.
+
+
+### Cierre de validación de fase 1.2 (2026-12-05)
+
+La primera ejecución de fase 1.2 superó las pruebas unitarias, compilación y 44 de 46 pruebas E2E; dos recorridos quedaron desactualizados por la apertura automática de filtros con año y por la aparición de un segundo texto de resultado en la cronología. Se ajustan los recorridos al comportamiento nuevo, incluyendo el titular simplificado. Se añaden recuentos dinámicos por tema según los demás filtros, sin contar dos veces una ficha dentro de un tema, y pruebas de facetas con cero/una coincidencia. Pendiente verificar nueva CI y publicación antes de fase 2.

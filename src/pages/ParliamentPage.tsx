@@ -52,15 +52,18 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     [key]: value, page: key === 'page' ? value : '',
   });
   const terms = normalized(query).split(' ').filter(Boolean);
-  const visible = documents.filter(({ vote, groupEntries, searchable }) => {
+  // Facets reflect every active filter except the topic itself.
+  const matching = documents.filter(({ vote, groupEntries, searchable }) => {
     if (!terms.every((term) => searchable.includes(term))) return false;
-    if (topic && !vote.topics.includes(topic)) return false;
     if (explained && 'register' in vote.record) return false;
     if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== vote.outcome)) return false;
     return groupKey
       ? groupEntries.some(({ key, tallies }) => key === groupKey && (!sense || (tallies[sense] ?? 0) > 0))
       : !sense || (vote.tallies[sense] ?? 0) > 0;
   }).map(({ vote }) => vote);
+  const counts = new Map<string, number>();
+  for (const vote of matching) for (const id of new Set(vote.topics)) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const visible = topic ? matching.filter(vote => vote.topics.includes(topic)) : matching;
   const requestedPage = Number(params.get('page') ?? '1');
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, pageCount) : 1;
@@ -86,9 +89,10 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <div className="vote-search-fields">
       <label className="field"><span>Tema</span><select name="topic" aria-label="Tema" value={topic} onChange={(event) => set('topic', event.target.value)}>
-        <option value="">Todos los temas</option>
-        {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        <option value="">Todos los temas ({formatNumber(matching.length)})</option>
+        {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label} ({formatNumber(counts.get(id) ?? 0)})</option>)}
       </select></label>
+      <p className="vote-topic-help">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       </div>
       <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || sense || outcome)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
         <summary>Más filtros</summary>
