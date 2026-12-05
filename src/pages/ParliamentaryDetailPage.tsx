@@ -1,3 +1,4 @@
+import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../data/readable-sources';
 import { useId } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { congressSourceKey } from '../../shared/data/congress-register.ts';
@@ -130,6 +131,10 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
   const editorial = initiatives[0]?.summary?.text ?? vote.changes[0]?.summary;
   const explanation = vote.explanation;
   const meanings = [record?.forMeaning?.text ?? explanation?.forMeaning, record?.againstMeaning?.text ?? explanation?.againstMeaning];
+  const sessionUrl = readableSourceUrl(vote.sessionUrl);
+  const officialUrl = readableSourceUrl(vote.officialUrl) ?? sessionUrl;
+  const groupSources = readableSourceUrls(vote.groups.flatMap(group => group.sources ?? []));
+  const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl && !groupSources.includes(url));
   return <article className="shell page content-section parliamentary-detail vote-detail">
     <a className="breadcrumb" href={back}>Volver a las votaciones</a>
     <header className="vote-hero">
@@ -163,14 +168,14 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
     </section>
     <CongressGroups groups={vote.groups} />
-    {vote.sessionUrl && <p className="vote-source"><a href={vote.sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
+    {sessionUrl && sessionUrl !== officialUrl && <p className="vote-source"><a href={sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
       {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
-    {vote.officialUrl && <p className="vote-source"><a href={vote.officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a></p>}
-    {vote.sourceUrls.some((url) => url !== vote.officialUrl && url !== vote.sessionUrl) && <section className="document-section" aria-label="Documentación oficial de esta votación">
+    {officialUrl && <p className="vote-source"><a href={officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a>
+      {officialUrl === sessionUrl && vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
+    {documents.length > 0 && <section className="document-section" aria-label="Documentación oficial de esta votación">
       <h2>Documentación oficial</h2>
-      <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos del registro se conservan aquí.</p>
-      <ul>{vote.sourceUrls.filter((url) => url !== vote.officialUrl && url !== vote.sessionUrl).map((url, index) =>
-        <li key={url}><a href={url}>{/\.json(?:$|[?#])/i.test(url) ? 'Datos originales de la votación (JSON)' : /DSCD-/i.test(url) ? 'Diario de Sesiones' : /BOCG-/i.test(url) ? 'Boletín de las Cortes Generales' : /boe\.es/i.test(url) ? 'Consultar norma en el BOE' : 'Documento oficial'} · {index + 1}</a></li>)}</ul>
+      <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos se conservan aquí.</p>
+      <ul>{documents.map((url, index) => <li key={url}><a href={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</a></li>)}</ul>
     </section>}
     {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section vote-legislation">
       <h2>Contexto legislativo</h2>

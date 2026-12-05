@@ -1,7 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import type { Catalog, Change } from '../../shared/model/catalog.ts';
 import { dimensionLabels } from '../../shared/model/comparison.ts';
-import { historyPath } from '../../shared/model/dataset.ts';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { describeComparisonValue, EvidenceLinks, ImpactAssessment, interpretationLabels } from '../components/ImpactAssessment';
 import { RightDates, RightSources } from '../components/RightDetailParts';
@@ -46,7 +45,7 @@ function Corrections({ changeId, catalog, sources }: { changeId: string; catalog
       {corrections.length > 0 ? <ul className="evidence-list">{corrections.map(({ id, recordedOn, reason, version, verification }) => <li key={version + id}>
         <strong><time dateTime={recordedOn}>{formatDate(recordedOn)}</time></strong>
         <p>{reason}</p>
-        <a href={import.meta.env.BASE_URL + 'data/' + historyPath(version)}>Corrección en el corte {version}</a>
+        <span>Corrección en el corte {version}</span>
         <EvidenceLinks sources={sources} ids={verification.evidenceIds} />
       </li>)}</ul> : archive && <p>No constan correcciones en el historial consultado.</p>}
     </details>

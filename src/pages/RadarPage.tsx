@@ -1,3 +1,4 @@
+import { PublicSourceLink } from '../components/EvidenceLink';
 import { useEffect, useState } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { parseRadar, radarPath, type Radar } from '../../shared/model/radar.ts';
@@ -60,12 +61,12 @@ export function RadarPage({ catalog, params }: { catalog: Catalog; params: URLSe
               <span className="status-chip">{row.dissolution ? 'Propuesta caducada' : 'Propuesta'}</span>
               <h3>{row.title}</h3>
               <p>{row.phase} <time dateTime={row.phaseOn}>{formatDate(row.phaseOn)}</time>.</p>
-              <a href={row.url}>Expediente {row.dossier} del Congreso</a>
-              {row.phaseUrl && <a href={row.phaseUrl}>Consultar el trámite documentado</a>}
+              <PublicSourceLink url={row.url}>Expediente {row.dossier} del Congreso</PublicSourceLink>
+              {row.phaseUrl && <PublicSourceLink url={row.phaseUrl}>Consultar el trámite documentado</PublicSourceLink>}
               {row.dissolution && <>
                 <p>Caducidad por disolución del Congreso el <time dateTime={row.dissolution.date}>{formatDate(row.dissolution.date)}</time>, conforme a su Reglamento.</p>
-                <a href={row.dissolution.decreeUrl}>Decreto de disolución</a>
-                <a href={row.dissolution.ruleUrl}>Reglamento del Congreso, artículo 207</a>
+                <PublicSourceLink url={row.dissolution.decreeUrl}>Decreto de disolución</PublicSourceLink>
+                <PublicSourceLink url={row.dissolution.ruleUrl}>Reglamento del Congreso, artículo 207</PublicSourceLink>
               </>}
             </li>
           ))}</ul> : <EmptyState>No hay propuestas verificadas en la muestra.</EmptyState>}

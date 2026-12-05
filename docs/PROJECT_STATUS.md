@@ -127,3 +127,9 @@ La consolidación aplica una identidad oficial común a las tres fuentes, preser
 ## Cobertura documental de las fichas (2026-12-05)
 
 La PR 8 fue publicada con 126 pruebas unitarias/de integración y 40 recorridos de navegador. La siguiente mejora amplía las 21 notas parciales con referencias oficiales y localizadores, explica el límite de lo acreditado y recupera publicaciones de expedientes en el lote diario. No se declara completo el texto de una enmienda que no se haya cotejado.
+
+La PR 9 publicó 79 actos del registro, 150 de 151 enlaces respondieron (un fallo temporal) y superó 129 pruebas unitarias/de integración y 40 de navegador ([ejecución](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47499706753)).
+
+## Fuentes ciudadanas legibles
+
+Se centraliza la selección de enlaces públicos y se retiran los accesos a archivos técnicos de votaciones, grupos, contexto, historial y componentes de transparencia. Se mantiene la evidencia interna y la navegación. Pendiente comprobar la publicación del cambio.

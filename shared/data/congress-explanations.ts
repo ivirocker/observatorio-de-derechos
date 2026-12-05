@@ -56,6 +56,6 @@ export function explainCongressRecord(row: CongressRegisterVote): VoteExplanatio
     locator: note?.locator ?? (source ? 'Legislatura ' + source.legislature + ' · sesión ' + source.session + ' · votación ' + source.number : undefined),
     detailReason: note?.detailReason ?? 'El registro oficial identifica el asunto y el apartado; falta cotejar el texto íntegro para explicar las medidas concretas.',
     officialText: [row.heading, row.subject ?? row.title, ...row.subsection].filter(Boolean).join('\n'),
-    sources: [...new Set([...(note?.sources ?? []), ...(row.initiativeUrl ? [row.initiativeUrl] : []), ...(row.publicationUrls ?? [])])],
+    sources: [...new Set([...(note?.sources ?? []), ...(row.initiativeUrl ? [row.initiativeUrl] : [])])],
   };
 }

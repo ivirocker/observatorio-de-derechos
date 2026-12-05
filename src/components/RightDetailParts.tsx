@@ -1,6 +1,6 @@
+import { readableSourceUrl } from '../data/readable-sources';
 import { useId, useState, type ReactNode } from 'react';
 import type { Evidence } from '../../shared/model/catalog.ts';
-import { downloadResults } from '../data/export-results';
 import { useTopicPreferences } from '../data/preferences';
 import { formatDate } from '../design-system/format';
 import { paths, withParams } from '../navigation/routes';
@@ -48,18 +48,19 @@ export function RightDates({ entries, sources }: {
 
 export function RightSources({ sources }: { sources: readonly Evidence[] }) {
   const heading = useId();
+  const visible = sources.filter(source => readableSourceUrl(source.url));
   return <section className="right-section" aria-labelledby={heading}>
     <h2 id={heading}>Fuentes oficiales</h2>
-    {sources.length ? <details className="right-disclosure">
-      <summary>Consultar fuentes y localizadores ({sources.length})</summary>
-      <ul className="evidence-list">{sources.map((source) => <li key={source.id}>
+    {visible.length ? <details className="right-disclosure">
+      <summary>Consultar fuentes y localizadores ({visible.length})</summary>
+      <ul className="evidence-list">{visible.map((source) => <li key={source.id}>
         <EvidenceLink source={source} /><span>{source.locator}</span>
       </li>)}</ul>
     </details> : <p>Pendientes de documentación.</p>}
   </section>;
 }
 
-export function RightActions({ id, categories, version, record, sources, selection }: {
+export function RightActions({ id, categories, selection }: {
   id: string; categories: readonly string[]; version: string; record: Record<string, unknown>;
   sources: readonly Evidence[]; selection: { id: string } | { initiative: string };
 }) {
@@ -80,9 +81,6 @@ export function RightActions({ id, categories, version, record, sources, selecti
       <a className="button" href={withParams(paths.compare, selection)}>Abrir comparador</a>
       {categories.map((category) => <button key={category} type="button" className="button" aria-pressed={topics.includes(category)}
         onClick={() => toggle(category)}>Seguir {category.toLocaleLowerCase('es')}</button>)}
-      <button type="button" className="button" onClick={() => downloadResults('json', { version }, [{
-        ficha: record, fuentes: sources, enlace: location.href,
-      }])}>Exportar ficha en JSON</button>
       <button type="button" className="button" onClick={() => window.print()}>Imprimir o guardar PDF</button>
     </div>
     <div className="actions">

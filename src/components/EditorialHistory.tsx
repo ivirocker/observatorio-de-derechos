@@ -1,6 +1,6 @@
+import { EvidenceLink } from './EvidenceLink';
 import { useEffect, useState } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
-import { historyPath } from '../../shared/model/dataset.ts';
 import { readEditorialHistory, type HistoryEntry } from '../data/editorial-history';
 import { readPublicSupplement } from '../data/public-supplement';
 import { formatDate } from '../design-system/format';
@@ -52,7 +52,6 @@ export function EditorialHistory({ catalog, from, to, includeArchive = true }: {
             <span><time dateTime={recordedOn}>{formatDate(recordedOn)}</time></span>
             <p>{summary}</p>
             {resources(changeIds)}
-            <a href={import.meta.env.BASE_URL + 'data/' + historyPath(dataVersion)}>Registro del corte {dataVersion}</a>
           </li>
         ))}
       </ul> : complete && <p>No constan cambios de fichas en el intervalo consultado.</p>}
@@ -64,9 +63,9 @@ export function EditorialHistory({ catalog, from, to, includeArchive = true }: {
             <p>{reason}</p>
             <p>Registro anterior <code>{previousChangeId}</code>.</p>
             {resources(successorIds)}
-            <a href={import.meta.env.BASE_URL + 'data/' + historyPath(version)}>Corrección en el corte {version}</a>
+            <span>Corrección en el corte {version}</span>
             {release.evidence.filter((entry) => verification.evidenceIds.includes(entry.id)).map((entry) => (
-              <a key={entry.id} href={entry.url}>{entry.title}</a>
+              <EvidenceLink key={entry.id} source={entry} />
             ))}
           </li>
         ))}

@@ -1,3 +1,4 @@
+import { readableSourceUrls } from '../data/readable-sources';
 import type { CongressVote } from '../data/congress-votes';
 import { voteOutcomes } from '../data/views';
 import { formatNumber } from '../design-system/format';
@@ -28,7 +29,7 @@ export function CongressTally({ tallies }: Pick<CongressVote, 'tallies'>) {
 
 export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
   const sorted = [...groups].sort((a, b) => a.label.localeCompare(b.label, 'es'));
-  const sources = [...new Set(sorted.flatMap((group) => group.sources ?? []))];
+  const sources = readableSourceUrls(sorted.flatMap((group) => group.sources ?? []));
   return <section className="congress-groups" aria-labelledby="vote-groups-heading">
     <h2 id="vote-groups-heading">Votos por grupo parlamentario</h2>
     {sorted.length ? <table aria-label="Recuento por grupo parlamentario">
@@ -47,6 +48,6 @@ export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
     </table> : <p>Aún no hay un recuento por grupo documentado para esta votación.</p>}
     {sources.length === 1 && <p><a href={sources[0]}>Fuente del recuento por grupo</a></p>}
     {sources.length > 1 && <ul className="source-links">{sources.map((url) =>
-      <li key={url}><a href={url}>Fuente del recuento de {sorted.filter((group) => group.sources?.includes(url)).map(({ label }) => label).join(', ')}</a></li>)}</ul>}
+      <li key={url}><a href={url}>Fuente del recuento de {sorted.filter((group) => readableSourceUrls(group.sources ?? []).includes(url)).map(({ label }) => label).join(', ')}</a></li>)}</ul>}
   </section>;
 }
