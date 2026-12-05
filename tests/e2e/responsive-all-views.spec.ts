@@ -17,6 +17,10 @@ for (const profile of profiles) {
     async function check(name: string) {
       await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-theme', profile.color);
+      if (name === 'novedades') {
+        // El historial editorial añade contenido de forma asíncrona; medir el estado final.
+        await expect(page.getByText('Completando el resumen con el historial editorial…', { exact: true })).toBeHidden({ timeout: 30_000 });
+      }
       await page.evaluate(() => document.fonts.ready);
       await expect.poll(() => page.evaluate(() => {
         const nav = document.querySelector<HTMLElement>('.primary-nav')!;
@@ -43,8 +47,11 @@ for (const profile of profiles) {
       expect(geometry.navBottom, name).toBeCloseTo(geometry.viewport, 0);
       expect(geometry.navTop - geometry.headerBottom, name + ': espacio útil').toBeGreaterThan(100);
       expect(Math.min(...geometry.targets), name + ': blancos táctiles').toBeGreaterThanOrEqual(43.5);
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      await expect.poll(() => page.evaluate(() => document.querySelector('.site-footer')!.getBoundingClientRect().bottom - document.querySelector('.primary-nav')!.getBoundingClientRect().top), { message: name + ': pie visible' }).toBeLessThanOrEqual(1);
+      // Repite el desplazamiento si una carga tardía cambia la altura, sin relajar la aserción.
+      await expect.poll(() => page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        return document.querySelector('.site-footer')!.getBoundingClientRect().bottom - document.querySelector('.primary-nav')!.getBoundingClientRect().top;
+      }), { message: name + ': pie visible' }).toBeLessThanOrEqual(1);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: info.outputPath(name + '.png') });
     }
