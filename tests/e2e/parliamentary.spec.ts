@@ -25,9 +25,30 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
   await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular&direction=for$/);
   const groupFilter = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
-  await expect(groupFilter).toHaveValue('congreso-xv-popular');
-  await expect(groupFilter.locator('option[value="congreso-xiv-popular"]')).toHaveText('Popular · Legislatura XIV');
-  await expect(groupFilter.locator('option[value="congreso-xv-popular"]')).toHaveText('Popular · Legislatura XV');
+  await expect(groupFilter).toHaveValue('grupo:popular');
+  await expect(groupFilter.locator('option[value="grupo:popular"]')).toHaveText('Popular');
+});
+
+test('unifica un grupo entre legislaturas y mantiene el filtro por sentido', async ({ page }) => {
+  await page.goto('./#/parlamento');
+  await page.getByText('Más filtros', { exact: true }).click();
+  const group = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
+  const year = page.getByRole('combobox', { name: 'Año de votación', exact: true });
+  const popular = group.getByRole('option', { name: 'Popular', exact: true });
+  await expect(popular).toHaveCount(1);
+  await expect(group.getByRole('option', { name: /Popular.*Legislatura/ })).toHaveCount(0);
+  await group.selectOption({ label: 'Popular' });
+  await year.selectOption('2020');
+  await expect(page.locator('.vote-card time[datetime^="2020-"]').first()).toBeVisible();
+  await year.selectOption('2025');
+  await expect(page.locator('.vote-card time[datetime^="2025-"]').first()).toBeVisible();
+
+  await page.getByRole('searchbox', { name: 'Asunto o expediente' }).fill('121/000058');
+  const direction = page.getByRole('combobox', { name: 'Sentido del voto', exact: true });
+  await direction.selectOption('for');
+  await expect(page.getByRole('link', { name: title })).toBeVisible();
+  await direction.selectOption('against');
+  await expect(page.getByRole('link', { name: title })).toHaveCount(0);
 });
 
 test('encuentra una moción por expediente y distingue su aprobación de la entrada en vigor', async ({ page }) => {

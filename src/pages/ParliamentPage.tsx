@@ -8,6 +8,7 @@ import { detailPath, initiativePath, paths, replaceParams, votePath, withParams 
 
 const pageSize = 20;
 const directions = { for: 'A favor', against: 'En contra', abstentions: 'Abstenciones' } as const;
+const groupFilterKey = (label: string) => 'grupo:' + normalized(label).replace(/^grupo parlamentario /, '');
 
 export function ParliamentPage({ votes, params, related, checkedOn }: {
   votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string;
@@ -25,28 +26,33 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   const query = (params.get('q') ?? '').slice(0, 180);
   const direction = params.get('direction');
   const sense = direction === 'for' || direction === 'against' || direction === 'abstentions' ? direction : undefined;
+  const groupAliases = useMemo(() => new Map(votes.flatMap((vote) =>
+    vote.groups.map(({ id, label }) => [id, groupFilterKey(label)] as const))), [votes]);
+  const groupKey = groupAliases.get(group) ?? group;
   const { groups, documents } = useMemo(() => {
-    const groups = new Map(available.flatMap((vote) => vote.groups.map(({ id, label }) =>
-      [id, { label, legislature: vote.legislature }] as const)));
-    const counts = new Map<string, number>();
-    for (const { label } of groups.values()) counts.set(label, 1 + (counts.get(label) ?? 0));
-    const groupLabels = new Map([...groups].map(([id, { label, legislature }]) =>
-      [id, (counts.get(label) ?? 0) > 1 && legislature ? `${label} · Legislatura ${legislature}` : label]));
-    const documents = available.map((vote) => ({ vote, searchable: normalized([vote.title, vote.subject, vote.dossier,
-      ...vote.changes.flatMap(({ title, legalReference }) => [title, legalReference])].join(' ')) }));
-    return { groups: groupLabels, documents };
+    const groups = new Map<string, string>();
+    const documents = available.map((vote) => {
+      const groupEntries = vote.groups.map(({ label, tallies }) => {
+        const key = groupFilterKey(label);
+        if (!groups.has(key)) groups.set(key, label);
+        return { key, tallies };
+      });
+      return { vote, groupEntries, searchable: normalized([vote.title, vote.subject, vote.dossier,
+        ...vote.changes.flatMap(({ title, legalReference }) => [title, legalReference])].join(' ')) };
+    });
+    return { groups, documents };
   }, [available]);
   const set = (key: string, value: string) => replaceParams({
     q: query, year, legislature, group, outcome, explained: explained ? 'yes' : '', direction: sense ?? '',
     [key]: value, page: key === 'page' ? value : '',
   });
   const terms = normalized(query).split(' ').filter(Boolean);
-  const visible = documents.filter(({ vote, searchable }) => {
+  const visible = documents.filter(({ vote, groupEntries, searchable }) => {
     if (!terms.every((term) => searchable.includes(term))) return false;
     if (explained && 'register' in vote.record) return false;
     if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== vote.outcome)) return false;
-    return group
-      ? vote.groups.some(({ id, tallies }) => id === group && (!sense || (tallies[sense] ?? 0) > 0))
+    return groupKey
+      ? groupEntries.some(({ key, tallies }) => key === groupKey && (!sense || (tallies[sense] ?? 0) > 0))
       : !sense || (vote.tallies[sense] ?? 0) > 0;
   }).map(({ vote }) => vote);
   const requestedPage = Number(params.get('page') ?? '1');
@@ -81,9 +87,9 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
         <div className="filter-grid">
       <FilterSelect name="legislature" label="Legislatura" empty="Todas" value={legislature}
         options={options(available.map((vote) => vote.legislature).filter(Boolean))} onChange={(value) => set('legislature', value)} />
-      <label className="field"><span>Grupo parlamentario</span><select name="group" value={group} onChange={(event) => set('group', event.target.value)}>
+      <label className="field"><span>Grupo parlamentario</span><select name="group" value={groupKey} onChange={(event) => set('group', event.target.value)}>
         <option value="">Todos</option>
-        {group && !groups.has(group) && <option value={group}>{group} (sin coincidencias)</option>}
+        {groupKey && !groups.has(groupKey) && <option value={groupKey}>Grupo sin coincidencias</option>}
         {[...groups].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
       <label className="field"><span>Sentido del voto</span><select name="direction" value={sense ?? ''} onChange={(event) => set('direction', event.target.value)}>
