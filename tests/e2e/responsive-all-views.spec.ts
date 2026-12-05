@@ -62,6 +62,18 @@ for (const profile of profiles) {
     expect(detail).toBeTruthy();
     await check('portada');
     await page.getByText('Más filtros', { exact: true }).click();
+    const filters = page.locator('.vote-more-filters');
+    await expect(filters.locator('select[name="legislature"]')).toHaveCount(0);
+    await expect(filters.locator('.vote-refine-grid select')).toHaveCount(4);
+    const result = filters.getByLabel('Resultado', {exact:true});
+    const legal = filters.getByLabel('Situación jurídica', {exact:true});
+    await expect(legal).toBeVisible();
+    const resultBox = (await result.boundingBox())!;
+    const legalBox = (await legal.boundingBox())!;
+    expect(legalBox.width).toBeCloseTo(resultBox.width,0);
+    expect(legalBox.x + legalBox.width).toBeLessThanOrEqual(profile.width);
+    if(profile.width >= 576) expect(legalBox.y).toBeCloseTo(resultBox.y,0);
+    else expect(legalBox.y).toBeGreaterThan(resultBox.y);
     await check('filtros');
     await page.getByRole('button', { name: 'Más opciones' }).click();
     const menu = page.locator('#header-menu-dialog');

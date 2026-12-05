@@ -143,12 +143,11 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </div>
       <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || outcome || legal || explained)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
         <summary>Más filtros</summary>
-        <div className="filter-grid">
+        {legislature && <div className="vote-legacy-filter"><p>Esta búsqueda antigua limita las votaciones a la legislatura {legislature}.</p><button className="button" type="button" onClick={() => set('legislature', '')}>Quitar filtro antiguo</button></div>}
+        <div className="filter-grid vote-refine-grid">
           <label className="field vote-filter-query"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
           <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
             options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
-          <FilterSelect name="legislature" label="Legislatura" empty="Todas" value={legislature}
-            options={options(available.map((vote) => vote.legislature).filter(Boolean))} onChange={(value) => set('legislature', value)} />
           <label className="field"><span>Grupo parlamentario</span><select name="group" value={groupKey} onChange={(event) => set('group', event.target.value)}>
             <option value="">Todos</option>
             {groupKey && !groups.has(groupKey) && <option value={groupKey}>Grupo sin coincidencias</option>}

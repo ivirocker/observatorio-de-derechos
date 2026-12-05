@@ -109,3 +109,29 @@ test('la cabecera conserva los tres controles táctiles y el progreso solo en fi
   await expect(page.getByRole('heading',{name:'Votaciones del Congreso',exact:true})).toBeVisible();
   await expect(bar).toHaveCount(0);
 });
+
+
+test('el icono de apariencia identifica el modo activo y no el modo de destino', async ({page}) => {
+  await page.emulateMedia({colorScheme:'light'});
+  await page.goto('./');
+  const button = page.getByRole('button',{name:'Modo oscuro',exact:true});
+  const icon = button.locator('svg');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await expect(icon).toHaveAttribute('data-theme-icon','sun');
+  await expect(icon.locator('circle')).toHaveCount(1);
+  await expect(button).toHaveAttribute('aria-pressed','false');
+  await expect(button).toHaveAttribute('title','Modo claro activo · Cambiar a modo oscuro');
+  await page.emulateMedia({colorScheme:'dark'});
+  await expect(icon).toHaveAttribute('data-theme-icon','moon');
+  await expect(icon.locator('circle')).toHaveCount(0);
+  await expect(button).toHaveAttribute('aria-pressed','true');
+  await expect(button).toHaveAttribute('title','Modo oscuro activo · Cambiar a modo claro');
+  await button.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await expect(icon).toHaveAttribute('data-theme-icon','sun');
+  await page.reload();
+  await expect(icon).toHaveAttribute('data-theme-icon','sun');
+  await button.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await expect(icon).toHaveAttribute('data-theme-icon','moon');
+});
