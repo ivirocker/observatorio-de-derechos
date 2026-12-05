@@ -179,7 +179,6 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     </header>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <TopicQuickAccess selected={topic} counts={counts} recent={recent} onSelect={id => set('topic', id)} />
-      {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
       <div className="vote-search-fields">
       <label className="field"><span>Tema</span><select name="topic" aria-label="Tema" value={topic} onChange={(event) => set('topic', event.target.value)}>
         <option value="">Todos los temas ({formatNumber(matching.length)})</option>
@@ -217,6 +216,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         onChange={(event) => set('explained', event.target.checked ? 'yes' : '')} /> Solo fichas con explicación</label>
       <p className="vote-topic-help">Incluye explicaciones documentadas o parcialmente documentadas. Excluye los resúmenes pendientes de completar.</p>
     </div>
+    {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
     {filtered && !related && <div className="personal-save-search"><button type="button" className="button" disabled={saved||personal.library.searches.length>=40} onClick={()=>personal.saveSearch(searchPath,searchTitle)}>{saved?'Búsqueda guardada':'Guardar búsqueda'}</button>{saved&&<a className="text-link" href={paths.following}>Ver búsquedas guardadas</a>}{!saved&&personal.library.searches.length>=40&&<p className="vote-source-note">Límite de 40 búsquedas. Elimina una desde Mi Observatorio.</p>}</div>}
     {!personal.persistent&&<p className="vote-source-note">Almacenamiento restringido: las selecciones solo duran esta sesión.</p>}
     <div className="vote-list-heading">
