@@ -96,7 +96,7 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await expect(topic.locator('option[value="igualdad-y-no-discriminacion"]')).toHaveText('Igualdad y discapacidad (1)');
   await topic.selectOption('igualdad-y-no-discriminacion');
   await page.getByRole('link', { name: record }).click();
-  await expect(page.getByText('Tema principal: Igualdad y discapacidad', { exact: false })).toBeVisible();
+  await expect(page.locator('.vote-topic-mark').getByText('Igualdad y discapacidad', { exact: true })).toBeVisible();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(topic).toHaveValue('igualdad-y-no-discriminacion');
   await expect(year).toHaveValue('2024');
@@ -149,7 +149,7 @@ test('la situación jurídica se filtra de forma independiente y conserva los cr
   await expect(cards.first()).toBeVisible();
   for (const card of await cards.all()) await expect(card.locator('.vote-legal-preview')).toContainText('Derogada');
   await cards.first().getByRole('heading', { level: 2 }).getByRole('link').click();
-  await expect(page.getByRole('region', { name: 'Situación jurídica de la medida' })).toContainText('Derogada');
+  await expect(page.locator('.vote-brief-status')).toContainText('Derogada');
   const back = page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true });
   await expect(back).toHaveAttribute('href', /legal=repealed/);
   await back.click();

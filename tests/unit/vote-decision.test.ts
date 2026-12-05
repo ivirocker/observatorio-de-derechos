@@ -28,7 +28,7 @@ it('audita todas las fichas del catálogo público y conserva los resultados for
         expect(summary.consequence).toContain('proyecto quedó rechazado');
       } else if(formal==='rejected') {
         expect(decision.outcome,vote.id).toBe('continues');
-        expect(summary.consequence).toContain('No equivale a su aprobación definitiva');
+        expect(summary.consequence).toContain('Esta votación no lo convirtió en ley');
       } else expect(decision.outcome).toBe(formal);
       expect(voteDecision({...vote,outcome:'unknown'}).outcome).toBe('unknown');
     } else {

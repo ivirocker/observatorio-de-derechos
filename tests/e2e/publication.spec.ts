@@ -53,6 +53,7 @@ test('recarga un enlace directo en escritorio y móvil con datos, fuentes y tipo
       await page.evaluate(async () => { await document.fonts.ready; });
       await page.reload();
       await expect(title).toBeVisible();
+      await page.getByText('Ver detalles', { exact: true }).click();
       await page.locator('.vote-context > summary').click();
       await expect(page.getByRole('heading', { name: 'Fuentes oficiales' })).toBeVisible();
       const localFonts = await page.evaluate(async () => {

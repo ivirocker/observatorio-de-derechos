@@ -98,9 +98,14 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : row && isMotion ? 'Se votó una petición parlamentaria no vinculante.'
     : explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
   const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
-    ? 'El contenido documentado se describe en «Qué se votó».'
+    ? explanation.summary
     : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
-  const returnConsequence = voteDecision(vote).consequence;
+  const returnDecision = voteDecision(vote);
+  const returnConsequence = returnDecision.outcome === 'rejected' && isReturn
+    ? 'El proyecto quedó rechazado. Esta votación no modificó la legislación vigente.'
+    : returnDecision.outcome === 'continues'
+      ? 'El proyecto pudo seguir su tramitación. Esta votación no lo convirtió en ley.'
+      : undefined;
   const consequence = (returnConsequence ? returnConsequence + (!row && !fact ? ' No se puede determinar el cambio efectivo de derechos ni la situación jurídica de otras medidas sin evidencia adicional.' : '') : undefined) ?? row?.resulting?.text ?? fact?.consequence ??
     (isMotion ? 'Esta petición parlamentaria no modifica por sí sola una ley. Su ejecución requiere comprobación independiente.'
       : isBillProcedure ? 'Este trámite no sustituye la convalidación ni modifica por sí solo el régimen del decreto. Falta documentar los hitos posteriores.'

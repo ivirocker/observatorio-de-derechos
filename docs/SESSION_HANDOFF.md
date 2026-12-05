@@ -1,6 +1,8 @@
 # Relevo de sesión
 
-**Actualizado el 2026-12-04.**
+**Actualizado el 2026-12-05.**
+
+La simplificación de fichas de votación conserva el mismo modelo y las fuentes. Al revisar cambios futuros, comprobar la vista inicial y los dos desplegables con el recorrido de catálogo de `tests/e2e/readable-sources.spec.ts`, además del despliegue.
 
 La portada y las fichas rediseñadas están publicadas. El [ensayo del lote diario](PROJECT_STATUS.md#fichas-y-registro-diario) verificó el guardado en Git, Pages y el aumento del registro. El siguiente hito de operación es confirmar el primer evento de las 05:41 y registrar su resultado en [KI-005](KNOWN_ISSUES.md). Los puntos de control de F4 y F11 permiten continuar el histórico y preparar explicaciones para nuevas fichas.
 

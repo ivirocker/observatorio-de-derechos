@@ -12,18 +12,20 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page).toHaveURL(/parlamento\/votaciones\/congreso-xv-130-10\?volver=/);
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   await expect(page.getByText('Devolución aprobada', { exact: true })).toBeVisible();
-  await expect(page.getByText('Qué significaba votar a favor')).toBeVisible();
+  await expect(page.getByText('Qué significaba votar a favor')).toBeHidden();
   await expect(page.getByText('178', { exact: true })).toBeVisible();
-  const chart = page.locator('.vote-result .vote-distribution-bar');
+  const chart = page.locator('.vote-result .congress-tally-panel .vote-distribution-bar');
   await expect(chart).toBeVisible();
   await expect(chart.locator('rect')).toHaveCount(2);
   await expect(page.locator('.vote-result .vote-percentage')).toHaveText(['51,1 %', '48,9 %', '0 %']);
   await expect(page.locator('.vote-result')).toContainText('348 votos contabilizados');
+  await page.getByText('Ver votos por grupo', { exact: true }).click();
   await expect(page.locator('.congress-groups .group-distribution-bar').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Republicano (ERC)', exact: true })).toBeVisible();
   await expect(page.getByRole('row', { name: /^Mixto/ })).toContainText('8');
   await expect(page.getByRole('link', { name: 'Consultar el acta oficial' })).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
+  await page.getByText('Ver detalles', { exact: true }).click();
   await page.locator('.vote-context > summary').click();
   await expect(page.locator('.vote-hero .vote-outcome')).toHaveText('Proyecto rechazado');
   await expect(page.getByRole('region', { name: 'Impacto por colectivo' }).getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
@@ -123,6 +125,7 @@ test('consulta una votación incorporada desde el registro oficial y la conserva
   await page.goto(route);
   const title = page.getByRole('heading', { level: 1, name: /Violencia vicaria/ });
   await expect(title).toBeVisible();
+  await page.getByText('Ver votos por grupo', { exact: true }).click();
   const groups = page.getByRole('table', { name: 'Recuento por grupo parlamentario' });
   await expect(groups.getByRole('row', { name: /^Popular/ })).toContainText('137');
   await expect(groups.getByRole('row', { name: /^VOX/ })).toContainText('32');
@@ -133,6 +136,7 @@ test('consulta una votación incorporada desde el registro oficial y la conserva
   await context.setOffline(true);
   await page.reload();
   await expect(title).toBeVisible();
+  await page.getByText('Ver votos por grupo', { exact: true }).click();
   await expect(groups).toBeVisible();
 });
 
@@ -143,8 +147,10 @@ for (const width of [320, 360, 390, 800, 1440]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await page.getByText('Ver votos por grupo', { exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
     await expect(page.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
+    await page.getByText('Ver detalles', { exact: true }).click();
     await page.locator('.vote-context > summary').click();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     if (process.env.OBSERVATORIO_CAPTURE === '1') {
@@ -161,8 +167,10 @@ test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten
   await expect(summary).toContainText('rechazó la convalidación');
   await expect(summary).toContainText('decreto-ley completo');
   await expect(summary.locator('.citizen-quantity').filter({ hasText: '2,8 %' }).first()).toBeVisible();
+  await page.getByText('Ver detalles', { exact: true }).click();
   await page.getByRole('link', { name: /segundo decreto convalidado/ }).click();
   await expect(summary).toContainText('convalidó el real decreto-ley');
+  await page.getByText('Ver detalles', { exact: true }).click();
   await expect(page.getByRole('link', { name: /primer decreto derogado/ })).toBeVisible();
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await expect(summary).toContainText('convalidó el real decreto-ley');
@@ -177,7 +185,10 @@ test('el trámite auxiliar de autónomos no reaparece mediante su ruta editorial
     await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
   }
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
-  await expect(page.locator('.citizen-verification')).toContainText('Resumen con respaldo documental');
+  await page.getByText('Ver detalles', { exact: true }).click();
+  await page.getByText('Estado de la documentación', { exact: true }).click();
+  await expect(page.locator('.citizen-verification')).toBeVisible();
+  await expect(page.locator('.vote-documentary-facts')).toContainText('Resumen con respaldo documental');
   await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
 });
 
@@ -195,7 +206,7 @@ test('muestra la cobertura diferenciando adquisición y revisión jurídica',asy
 test('la ampliación documental separa el resultado formal del texto de enmienda pendiente',async({page})=>{
   await page.goto('./#/parlamento/votaciones/congreso-14-20230518-s262-v2');
   await expect(page.locator('.vote-hero')).toContainText('Rechazada');
-  await expect(page.locator('.citizen-summary')).toContainText('falta completar el contenido');
+  await expect(page.locator('.vote-review')).toContainText(/falta completar el contenido/i);
   await expect(page.locator('.vote-review')).toContainText('umbral exacto');
   await expect(page.getByRole('link',{name:'Consultar fuente del resultado formal'})).toHaveAttribute('href',/DSCD-14-PL-271\.PDF#page=16$/);
   await page.goto('./#/parlamento/votaciones/congreso-14-20210318-s85-v2');
@@ -231,6 +242,7 @@ test('clasifica devolución aprobada como proyecto rechazado y separa la devoluc
   await expect(violencia.locator('.vote-outcome')).toHaveText('Devolución rechazada (tramitación)');
   await expect(jornada).toHaveCount(0);
   await violencia.getByRole('heading', {level:2}).getByRole('link').click();
-  await expect(page.locator('.vote-result .vote-return-explanation')).toContainText('No equivale a su aprobación definitiva');
-  await expect(page.locator('.vote-return-explanation a')).toHaveAttribute('href','https://www.congreso.es/es/cem/tit5');
+  await expect(page.locator('.vote-brief')).toContainText('Esta votación no lo convirtió en ley');
+  await page.getByText('Ver detalles', { exact: true }).click();
+  await expect(page.getByRole('link', { name: /Reglamento del Congreso/ })).toHaveAttribute('href', 'https://www.congreso.es/es/cem/tit5');
 });

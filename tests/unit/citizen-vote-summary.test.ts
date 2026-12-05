@@ -13,7 +13,7 @@ describe('resumen ciudadano', () => {
     const vote = congressVotes([], inventory).find(row => row.initiativeIds.includes('congreso-xv-121-000058'))!;
     const summary = citizenVoteSummary(vote, inventory.initiatives);
     expect(summary.outcome).toContain('aprobó la devolución');
-    expect(summary.consequence).toContain('impidió');
+    expect(summary.consequence).toContain('El proyecto quedó rechazado');
     expect(summary.affected).toContain('por cuenta ajena');
     expect(summary.comparison).toMatchObject({ before: '40 h', proposed: '37,5 h' });
   });

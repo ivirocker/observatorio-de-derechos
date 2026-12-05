@@ -27,29 +27,24 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   for (const [link, { title, legal: expectedLegal }] of links) {
     await page.goto('./' + link);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Qué se votó', exact: true })).toBeVisible();
+    const citizen = page.locator('.citizen-summary');
+    await expect(citizen.getByRole('heading', { name: 'Qué pasó y qué cambia', exact: true })).toBeVisible();
+    await expect(citizen.getByText('¿A quién afecta?', { exact: true })).toBeVisible();
+    await expect(citizen.locator('dd')).not.toBeEmpty();
+    await expect(citizen.locator('.vote-brief-status')).toHaveText('Situación jurídica: ' + expectedLegal);
+    await expect(page.getByRole('navigation', { name: 'Contenido de la ficha' })).toHaveCount(0);
+    const more = page.locator('.vote-more');
+    await expect(more).not.toHaveAttribute('open', '');
+    await expect(page.locator('.vote-group-disclosure')).not.toHaveAttribute('open', '');
+    await more.locator(':scope > summary').click();
     const legal = page.getByRole('region', { name: 'Situación jurídica de la medida' });
     await expect(legal).toBeVisible();
-    await expect(legal.locator('.vote-legal-label').first()).toBeVisible();
     const actualLegal = [...new Set(await legal.locator('.vote-legal-label').allTextContents())].join(' · ');
     expect(actualLegal, link + ' situación jurídica en listado y ficha').toBe(expectedLegal);
-    await expect(page.getByText('Estado de la documentación',{exact:true})).toBeVisible();
-    const citizen = page.locator('.citizen-summary');
-    await expect(citizen).toBeVisible();
-    await expect(citizen.locator('.citizen-verification')).toBeVisible();
-    await expect(page.getByRole('heading',{name:'Lo esencial',exact:true})).toBeVisible();
+    await expect(page.getByText('Estado de la documentación', { exact: true })).toBeVisible();
     await expect(page.locator('.vote-topic-mark svg')).toBeVisible();
-    await expect(page.locator('.vote-essential-grid > div')).toHaveCount(4);
-    await expect(page.locator('.vote-reading-lead'),link+' lectura rápida').toBeVisible();
-    if(await page.locator('.vote-reading-lead[data-reviewed="true"]').count())individual++;
-    await expect(page.locator('.vote-reading-limit')).toContainText('Qué no significa esta votación');
-    await expect(page.getByRole('navigation',{name:'Contenido de la ficha'})).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Cronología de votaciones documentadas' })).toBeVisible();
+    if (await page.locator('.vote-audit-reading').count()) individual++;
     await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
-    for (const question of ['¿Qué se proponía?', '¿A quién afectaba?', '¿Qué ocurrió?', '¿Qué supuso en la práctica?']) {
-      await expect(citizen.getByText(question, { exact: true })).toBeVisible();
-    }
-    expect(await citizen.locator('dd').evaluateAll(nodes => nodes.every(node => Boolean(node.textContent?.trim())))).toBe(true);
     await expect(page.getByRole('heading', { name: 'Resultado de la votación', exact: true })).toBeVisible();
     const layout = await page.locator('.vote-detail').evaluate(node => {
       const title = node.querySelector('h1')!;
@@ -57,7 +52,7 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
       return { width: document.documentElement.scrollWidth, size: parseFloat(style.fontSize),
         line: parseFloat(style.lineHeight), titleClipped: title.scrollHeight > title.clientHeight + 1,
         order: [...node.children].findIndex(child => child.classList.contains('vote-result')) <
-          [...node.children].findIndex(child => child.classList.contains('vote-documentation')) };
+          [...node.children].findIndex(child => child.classList.contains('vote-more')) };
     });
     expect(layout.width, link).toBe(320);
     expect(layout.size, link).toBeLessThanOrEqual(26);
@@ -76,13 +71,26 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   console.log('Fichas con lectura individual: '+individual+' / '+links.size);
 });
 
-test('la navegación interna de la ficha conserva la ruta y el foco',async({page})=>{
+test('los detalles y el desglose se abren con teclado sin cambiar de ruta', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./#/parlamento/votaciones/congreso-xv-130-10');
-  const nav=page.getByRole('navigation',{name:'Contenido de la ficha'});
-  const before=page.url();
-  await nav.getByRole('button',{name:'Resultado',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Resultado de la votación',exact:true})).toBeFocused();
+  const before = page.url();
+  const tally = page.locator('.vote-result');
+  await expect(tally).toContainText('El recuento corresponde a la enmienda de devolución');
+  await expect(tally.getByRole('link', { name: 'Consultar el acta oficial' })).toBeVisible();
+  for (const [label, heading] of [
+    ['Ver votos por grupo', 'Votos por grupo parlamentario'],
+    ['Ver detalles', 'Cronología y contexto'],
+  ]) {
+    const control = page.getByText(label!, { exact: true });
+    const detailsHeading = page.getByRole('heading', { name: heading!, exact: true });
+    await expect(detailsHeading).toBeHidden();
+    await control.focus();
+    await page.keyboard.press('Enter');
+    await expect(control).toBeFocused();
+    await expect(detailsHeading).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(detailsHeading).toBeHidden();
+  }
   expect(page.url()).toBe(before);
-  await nav.getByRole('button',{name:'Por grupos',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Votos por grupo parlamentario'})).toBeFocused();
 });

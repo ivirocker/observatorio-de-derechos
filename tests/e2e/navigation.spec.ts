@@ -49,7 +49,7 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   await expect(nav.getByRole('link')).toHaveCount(4);
 });
 
-test('la cabecera fija no tapa el índice de una ficha ni duplica los enlaces de regreso', async ({ page }) => {
+test('la cabecera fija no tapa el recuento ni duplica los enlaces de regreso', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -57,9 +57,8 @@ test('la cabecera fija no tapa el índice de una ficha ni duplica los enlaces de
   const nav = page.getByRole('navigation', { name: 'Navegación principal' });
   await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(nav.getByRole('link', { name: 'Votaciones', exact: true })).toHaveAttribute('aria-current', 'location');
-  await page.getByRole('navigation', { name: 'Contenido de la ficha' }).getByRole('button', { name: 'Resultado', exact: true }).click();
   const heading = page.getByRole('heading', { name: 'Resultado de la votación', exact: true });
-  await expect(heading).toBeFocused();
+  await heading.scrollIntoViewIfNeeded();
   const top = await header.boundingBox();
   const target = await heading.boundingBox();
   const bottom = await nav.boundingBox();

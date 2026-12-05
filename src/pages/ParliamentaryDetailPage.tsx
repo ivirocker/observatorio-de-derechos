@@ -1,13 +1,14 @@
 import { voteDecision, returnRuleSource } from '../data/vote-decision';
-import { VoteTopicMark,VoteSectionIndex,VoteReadingPanel,LegalMilestoneTimeline,DetailSourceLink,DetailIcon } from '../components/VoteDetailVisual';
+import { VoteTopicMark, LegalMilestoneTimeline, DetailSourceLink, DetailIcon } from '../components/VoteDetailVisual';
 import { congressFactsReviewedOn } from '../../shared/data/reviewed-congress-facts.ts';
 import { VoteActions } from '../components/PersonalActions';
 import type { PersonalLibrary } from '../data/personal-library';
 import { LegalStatusOverview } from '../components/LegalStatusOverview';
-import { voteLegalStatus } from '../data/vote-legal-status';
+import { legalStatusLabels, voteLegalStatus } from '../data/vote-legal-status';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
-import { CitizenVoteOverview, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
+import { CitizenVoteOverview, VoteExplanationDetails, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
 import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
+import { voteReadingAid } from '../data/vote-reading-aids';
 import { voteTopics } from '../../shared/model/vote-topics.ts';
 import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../data/readable-sources';
 import { useId } from 'react';
@@ -150,92 +151,117 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl && !groupSources.includes(url));
   const legalItems=voteLegalStatus(vote,inventory,catalog);
   const hasDocuments=Boolean(sessionUrl||officialUrl||documents.length||explanation?.officialText||explanation?.publicationExcerpt||explanation?.initiativeObject);
-  const hasContext=Boolean(initiatives.length||vote.changes.length);
-  return <article className="shell page content-section parliamentary-detail vote-detail">
+  const legalStatus = [...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ');
+  const aid = voteReadingAid(vote, legalItems);
+  const resultSource = explanation?.fact?.outcome === vote.outcome ? readableSourceUrl(explanation?.fact?.resultSource) : undefined;
+  const boe = readableSourceUrls([...legalItems.flatMap(item => item.sources), ...documents])
+    .find(url => ['www.boe.es', 'boe.es'].includes(new URL(url).hostname));
+  return <article key={vote.id} className="shell page content-section parliamentary-detail vote-detail">
     <header className="vote-hero">
       <VoteTopicMark topic={vote.topics[0]} />
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
       <h1>{citizenTitle}</h1>
-      <p className="vote-source-note">Tema principal: {voteTopics[vote.topics[0]]}{vote.topics.length > 1 && <> · Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</>}</p>
-      <div className="vote-hero-meta"><VoteOutcome vote={vote} />
-        {vote.dossier && <span>Expediente {vote.dossier}</span>}
-      </div>
+      <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
     </header>
-    <VoteActions vote={vote} personal={personal} />
-    <VoteSectionIndex hasDocuments={hasDocuments} hasContext={hasContext} />
-    <VoteReadingPanel vote={vote} summary={citizenSummary} legal={legalItems} />
-    <section className="vote-explainer" aria-labelledby="vote-explanation-heading">
-      <h2 id="vote-explanation-heading">Qué se votó</h2>
-      <CitizenVoteOverview summary={citizenSummary} />
-      {explanation && !citizenSummary.scope && <p className="vote-source-note vote-scope">{explanation.scope}</p>}
-      {(citizenTitle !== vote.title || vote.subject !== citizenTitle) && <details className="right-disclosure vote-technical"><summary>Denominación y objeto oficiales</summary><p>{vote.title}</p>{vote.subject && vote.subject !== vote.title && <p>{vote.subject}</p>}</details>}
-      {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
-        {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
-          <dt><DetailIcon name={index===0?'check':'info'}/>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning}</dd>
-        </div>)}
-      </dl>}
-      {explanation?.detailPending && <div className="vote-review"><strong>Qué está confirmado y qué falta</strong><p>{explanation.detailReason}</p>
-        <p>Los votos publicados corresponden a este acto, no necesariamente a la totalidad de la iniciativa. No es posible atribuirle otros efectos jurídicos sin el texto exacto.</p></div>}
-    </section>
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} />
+    {explanation?.detailPending && citizenSummary.verification.level !== 'documented' && <p className="vote-review"><strong>Falta completar el contenido de la propuesta.</strong>{' '}{explanation.detailReason}</p>}
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
-      {decision.formalLabel && <div className="vote-return-explanation"><strong>{decision.label}</strong><p>Resultado formal: {decision.formalLabel}.</p><p>{decision.consequence}</p><a href={returnRuleSource}>Reglamento del Congreso · artículo 112</a></div>}
+      {decision.formalLabel && <p>El recuento corresponde a la enmienda de devolución, no a la aprobación del proyecto.</p>}
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
-      {explanation?.fact && explanation.fact.outcome===vote.outcome && <p className="vote-source-note"><a href={explanation.fact.resultSource}>Consultar fuente del resultado formal</a> · Revisión documental <time dateTime={congressFactsReviewedOn}>{formatDate(congressFactsReviewedOn)}</time>.</p>}
+      <div className="vote-brief-sources">
+        {resultSource && <a href={resultSource}>Consultar fuente del resultado formal</a>}
+        {officialUrl && officialUrl !== resultSource && <a href={officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a>}
+        {boe && <a href={boe}>Consultar el BOE</a>}
+      </div>
+      <details className="right-disclosure vote-group-disclosure">
+        <summary>Ver votos por grupo</summary>
+        <CongressGroups groups={vote.groups} />
+      </details>
     </section>
-    <CongressGroups groups={vote.groups} />
-    <LegalStatusOverview items={legalItems} />
-    <LegalMilestoneTimeline vote={vote} items={legalItems} />
-<RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome, decisionLabel: decision.formalLabel ? decision.label : undefined }} back={back} />
-    <details className="right-disclosure vote-documentary-check" aria-label="Estado de la documentación">
-      <summary id="vote-documentary-check">Estado de la documentación</summary>
-      <dl className="vote-documentary-facts">
-        <div><dt>Resultado formal</dt><dd>{vote.outcome==='unknown'?'Pendiente de confirmación':'Resultado documentado'}</dd></div>
-        <div><dt>Recuento</dt><dd>{registration?.byAssent==='yes'?'Por asentimiento':(['for','against','abstentions'] as const).every(key=>vote.tallies[key]!==null)?'Tres sentidos disponibles':'Datos numéricos incompletos'}</dd></div>
-        <div><dt>Desglose de grupos</dt><dd>{vote.groups.length?formatNumber(vote.groups.length)+' grupos registrados':'Pendiente de recuperar'}</dd></div>
-        <div><dt>Expediente</dt><dd>{vote.dossier??'Pendiente de identificar'}</dd></div>
-        <div><dt>Explicación</dt><dd>{citizenSummary.verification.label}</dd></div>
-        <div><dt>Situación jurídica</dt><dd>{legalItems.some(item=>item.status==='unknown')?'Al menos un alcance pendiente de verificar':'Estado documentado según la revisión indicada'}</dd></div>
-      </dl>
-      <p className="vote-source-note">La fecha de adquisición y el resultado del acto no acreditan por sí solos la redacción vigente. Los datos pendientes no se sustituyen por estimaciones.</p>
+    <details className="right-disclosure vote-more">
+      <summary>Ver detalles</summary>
+      <div className="vote-more-body">
+        <section className="vote-explainer" aria-labelledby="vote-scope-heading">
+          <h2 id="vote-scope-heading">Alcance de la votación</h2>
+          <VoteExplanationDetails summary={citizenSummary} />
+          {explanation?.detailPending && citizenSummary.verification.level === 'documented' && <p className="vote-source-note">Alcance del registro original: {explanation.detailReason}</p>}
+          {explanation && !citizenSummary.scope && <p className="vote-source-note">{explanation.scope}</p>}
+          {decision.formalLabel && <p><a href={returnRuleSource}>Reglamento del Congreso · artículo 112</a></p>}
+          {(citizenTitle !== vote.title || vote.subject !== citizenTitle) && <details className="right-disclosure vote-technical">
+            <summary>Denominación y objeto oficiales</summary><p>{vote.title}</p>
+            {vote.subject && vote.subject !== vote.title && <p>{vote.subject}</p>}
+          </details>}
+          {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
+            {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
+              <dt><DetailIcon name={index === 0 ? 'check' : 'info'}/>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt>
+              <dd>{meaning}</dd>
+            </div>)}
+          </dl>}
+          {aid && <div className="vote-audit-reading">
+            <h3>{aid.headline}</h3>
+            {aid.metric && <p><strong>{aid.metric.value}</strong> · {aid.metric.label}</p>}
+            <p>{aid.point}</p><p>{aid.limit}</p>
+            {aid.sources.length > 0 && <ul>{aid.sources.map((url, i) => <li key={url}><a href={url}>{sourceLabel(url)} · {i + 1}</a></li>)}</ul>}
+          </div>}
+        </section>
+        <LegalStatusOverview items={legalItems} />
+        <section className="document-section vote-legislation" aria-labelledby="vote-context-heading">
+          <h2 id="vote-context-heading">Cronología y contexto</h2>
+          <LegalMilestoneTimeline vote={vote} items={legalItems} />
+          <RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome, decisionLabel: decision.formalLabel ? decision.label : undefined }} back={back} />
+          {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}
+          {catalog && vote.changes.map((change) => <LinkedLaw key={change.id} change={change} catalog={catalog} />)}
+        </section>
+        <details className="right-disclosure vote-documentary-check" aria-label="Estado de la documentación">
+          <summary id="vote-documentary-check">Estado de la documentación</summary>
+          <dl className="vote-documentary-facts">
+            <div><dt>Resultado formal</dt><dd>{vote.outcome==='unknown'?'Pendiente de confirmación':'Resultado documentado'}</dd></div>
+            <div><dt>Recuento</dt><dd>{registration?.byAssent==='yes'?'Por asentimiento':(['for','against','abstentions'] as const).every(key=>vote.tallies[key]!==null)?'Tres sentidos disponibles':'Datos numéricos incompletos'}</dd></div>
+            <div><dt>Desglose de grupos</dt><dd>{vote.groups.length?formatNumber(vote.groups.length)+' grupos registrados':'Pendiente de recuperar'}</dd></div>
+            <div><dt>Expediente</dt><dd>{vote.dossier??'Pendiente de identificar'}</dd></div>
+            <div><dt>Explicación</dt><dd>{citizenSummary.verification.label}</dd></div>
+            <div><dt>Situación jurídica</dt><dd>{legalItems.some(item=>item.status==='unknown')?'Al menos un alcance pendiente de verificar':'Estado documentado según la revisión indicada'}</dd></div>
+          </dl>
+          <p className="citizen-verification">{citizenSummary.verification.detail}</p>
+          {resultSource && <p>Revisión documental: <time dateTime={congressFactsReviewedOn}>{formatDate(congressFactsReviewedOn)}</time>.</p>}
+          <p className="vote-source-note">La fecha de adquisición y el resultado del acto no acreditan por sí solos la redacción vigente. Los datos pendientes no se sustituyen por estimaciones.</p>
+        </details>
+        {hasDocuments && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
+          <h2 id="vote-documents-heading">Documentación oficial</h2>
+        {sessionUrl && sessionUrl !== officialUrl && sessionUrl !== resultSource && <p className="vote-source"><a href={sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
+          {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
+
+        {documents.length > 0 && <>
+          <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos se conservan aquí.</p>
+          <ul>{documents.map((url, index) => <li key={url}><DetailSourceLink url={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</DetailSourceLink></li>)}</ul>
+        </>}
+          {explanation?.initiativeObject && <details className="right-disclosure"><summary>Objeto publicado del expediente</summary>
+            <p>{explanation.initiativeObject}</p><p className="vote-source-note">Contexto de la iniciativa; no acredita por sí solo el texto de cada enmienda o apartado votado.</p></details>}
+          {explanation?.publicationExcerpt && <details className="right-disclosure vote-technical"><summary>Extracto oficial de la enmienda {explanation.publicationExcerpt.amendment}</summary>
+            <p>{explanation.publicationExcerpt.text}{explanation.publicationExcerpt.truncated ? '…' : ''}</p>
+            <p>Fragmento documental localizado automáticamente. La interpretación jurídica completa sigue pendiente de cotejo.</p>
+            {readableSourceUrl(explanation.publicationExcerpt.url) && <a href={readableSourceUrl(explanation.publicationExcerpt.url)}>Consultar el fragmento en el BOCG (PDF)</a>}</details>}
+          {vote.topics.length > 1 && <p className="vote-source-note">Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</p>}
+          {explanation?.locator && <p className="vote-source-note">Localizador oficial: {explanation.locator}</p>}
+          {explanation?.officialText && <details className="right-disclosure vote-technical"><summary>Texto original del registro oficial</summary>
+            {explanation.officialText.split('\n').map((line, index) => <p key={index}>{line}</p>)}</details>}
+        </section>}
+        {record && <details className="right-disclosure vote-technical">
+          <summary>Datos de la sesión y verificación</summary>
+          <p>{vote.legislature} legislatura · {record.session}{record.number && ` · Votación ${record.number}`}</p>
+          <Verification review={record.verification} />
+        </details>}
+        {registration && <details className="right-disclosure vote-technical">
+          <summary>Datos de la sesión y fuente</summary>
+          <p>{vote.legislature} legislatura · Sesión {congressSourceKey(registration.url)?.session} · Votación {congressSourceKey(registration.url)?.number}</p>
+          {registration.heading && registration.heading !== vote.title && <p>{registration.heading}</p>}
+          <p>Fuente consultada el <time dateTime={registration.retrievedOn}>{formatDate(registration.retrievedOn)}</time>.</p>
+        </details>}
+      </div>
     </details>
-    {(sessionUrl || officialUrl || documents.length > 0 || explanation?.officialText || explanation?.publicationExcerpt || explanation?.initiativeObject) && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
-      <h2 id="vote-documents-heading">Documentación oficial</h2>
-    {sessionUrl && sessionUrl !== officialUrl && <p className="vote-source"><a href={sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
-      {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
-    {officialUrl && <p className="vote-source"><a href={officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a>
-      {officialUrl === sessionUrl && vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
-    {documents.length > 0 && <>
-      <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos se conservan aquí.</p>
-      <ul>{documents.map((url, index) => <li key={url}><DetailSourceLink url={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</DetailSourceLink></li>)}</ul>
-    </>}
-      {explanation?.initiativeObject && <details className="right-disclosure"><summary>Objeto publicado del expediente</summary>
-        <p>{explanation.initiativeObject}</p><p className="vote-source-note">Contexto de la iniciativa; no acredita por sí solo el texto de cada enmienda o apartado votado.</p></details>}
-      {explanation?.publicationExcerpt && <details className="right-disclosure vote-technical"><summary>Extracto oficial de la enmienda {explanation.publicationExcerpt.amendment}</summary>
-        <p>{explanation.publicationExcerpt.text}{explanation.publicationExcerpt.truncated ? '…' : ''}</p>
-        <p>Fragmento documental localizado automáticamente. La interpretación jurídica completa sigue pendiente de cotejo.</p>
-        {readableSourceUrl(explanation.publicationExcerpt.url) && <a href={readableSourceUrl(explanation.publicationExcerpt.url)}>Consultar el fragmento en el BOCG (PDF)</a>}</details>}
-      {explanation?.locator && <p className="vote-source-note">Localizador oficial: {explanation.locator}</p>}
-      {explanation?.officialText && <details className="right-disclosure vote-technical"><summary>Texto original del registro oficial</summary>
-        {explanation.officialText.split('\n').map((line, index) => <p key={index}>{line}</p>)}</details>}
-    </section>}
-    {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section vote-legislation">
-      <h2 id="vote-context-heading">Contexto legislativo</h2>
-      {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}
-      {catalog && vote.changes.map((change) => <LinkedLaw key={change.id} change={change} catalog={catalog} />)}
-    </section>}
-    {record && <details className="right-disclosure vote-technical">
-      <summary>Datos de la sesión y verificación</summary>
-      <p>{vote.legislature} legislatura · {record.session}{record.number && ` · Votación ${record.number}`}</p>
-      <Verification review={record.verification} />
-    </details>}
-    {registration && <details className="right-disclosure vote-technical">
-      <summary>Datos de la sesión y fuente</summary>
-      <p>{vote.legislature} legislatura · Sesión {congressSourceKey(registration.url)?.session} · Votación {congressSourceKey(registration.url)?.number}</p>
-      {registration.heading && registration.heading !== vote.title && <p>{registration.heading}</p>}
-      <p>Fuente consultada el <time dateTime={registration.retrievedOn}>{formatDate(registration.retrievedOn)}</time>.</p>
-    </details>}
+    <VoteActions vote={vote} personal={personal} />
   </article>;
 }
