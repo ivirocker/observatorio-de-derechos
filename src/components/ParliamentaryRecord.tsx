@@ -1,3 +1,4 @@
+import { PublicSourceLink } from './EvidenceLink';
 import type { IndependentVote, ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
 import { categoryLabel, collectiveLabel, effectLabel, groupLabel, initiativeDate, initiativeStatus,
@@ -124,7 +125,7 @@ export function IndependentVoteRecord({ vote, sources }: {
       <summary>Votos por grupo parlamentario</summary>
       <BreakdownTable rows={vote.groups} label="Recuento por grupo parlamentario" sources={sources} />
     </details>
-    {official && <p><a href={official.url}>Consultar el acta oficial</a></p>}
+    {official && <p><PublicSourceLink url={official.url}>Consultar el acta oficial</PublicSourceLink></p>}
   </section>;
 }
 

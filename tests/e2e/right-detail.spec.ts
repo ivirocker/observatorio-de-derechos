@@ -9,7 +9,7 @@ test('el contexto de la votaci처n conserva la comparaci처n, la correcci처n hist�
   const corrections = context.getByRole('region', { name: 'Historial de correcciones' });
   await corrections.getByText('Consultar correcciones de esta ficha').focus();
   await page.keyboard.press('Enter');
-  await expect(corrections.getByRole('link', { name: 'Correcci처n en el corte 2026-12-03.2' })).toBeVisible();
+  await expect(corrections.getByText('Correcci처n en el corte 2026-12-03.2', { exact: true })).toBeVisible();
   await expect(corrections.getByText(/Se acredita la iniciativa conjunta/)).toBeVisible();
   await context.getByText('Consultar fuentes y localizadores', { exact: false }).click();
   await expect(context.getByRole('region', { name: 'Fuentes oficiales' }).locator('a[href*="BOE-A-2024-3099"]')).toBeVisible();

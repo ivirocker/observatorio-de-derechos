@@ -1,0 +1,67 @@
+import { congressSourceKey } from '../../shared/data/congress-register.ts';
+import { congressSessionUrl } from '../../shared/data/congress-explanations.ts';
+
+/** La evidencia de máquina queda en los datos internos. Solo se exponen documentos
+ * oficiales con un localizador concreto o una vista humana equivalente conocida. */
+export function readableSourceUrl(address: string | null | undefined): string | undefined {
+  if (!address) return;
+  let url: URL;
+  try { url = new URL(address); } catch { return; }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port) return;
+  const host = url.hostname.replace(/^www\./, '');
+  const path = url.pathname;
+  if (host === 'congreso.es') {
+    const identity = congressSourceKey(address);
+    if (identity && /\.(json|xml)$/i.test(path)) return congressSessionUrl(identity.date, identity.legislature);
+  }
+  if (host === 'boe.es') {
+    const article = /^\/datosabiertos\/api\/legislacion-consolidada\/id\/(BOE-A-\d{4}-\d+)\/texto\/bloque\/(a\d+[a-z]*)$/i.exec(path);
+    if (article) return 'https://www.boe.es/buscar/act.php?id=' + article[1] + '&tn=1#' + article[2];
+    const day = /^\/datosabiertos\/api\/boe\/sumario\/(\d{4})(\d{2})(\d{2})$/.exec(path);
+    if (day) return 'https://www.boe.es/diario_boe/index.php?fecha=' + day.slice(1).join('-');
+  }
+  if (/\.(json|jsonl|xml|csv|xlsx?|zip|gz|rss|atom)(?:\/|$)/i.test(path) ||
+      /\/(?:api|datosabiertos|datos-abiertos|catalogodatos)(?:\/|$)/i.test(path) ||
+      [...url.searchParams.values()].some(value => /\.(json|xml|csv|zip)(?:$|[?#])/i.test(value))) return;
+  if (host === 'congreso.es') {
+    if (/\.pdf$/i.test(path) && /^\/(?:public_oficiales|docu|webpublica\/opendata\/votaciones|constitucion\/ficheros)\//i.test(path)) return url.href;
+    if (/\/opendata\/votaciones\/?$/.test(path) && /^\d{2}\/\d{2}\/\d{4}$/.test(url.searchParams.get('targetDate') ?? '') &&
+        /^[IVX]+$/.test(url.searchParams.get('targetLegislatura') ?? '')) return url.href;
+    if (/^\d{3}\/\d{6}$/.test(url.searchParams.get('_iniciativas_id') ?? '') &&
+        /^[IVX]+$/.test(url.searchParams.get('_iniciativas_legislatura') ?? '')) return url.href;
+    if (/(?:BOCG|DSCD)-\d+-/i.test(url.searchParams.get('_publicaciones_id_texto') ?? '')) return url.href;
+    if (/\/notas-de-prensa\/?$/.test(path) && /^\d+$/.test(url.searchParams.get('_notasprensa_notaId') ?? '')) return url.href;
+    return;
+  }
+  if (host === 'boe.es') {
+    if (/^\/(?:buscar\/(?:act|doc)|diario_boe\/txt)\.php$/.test(path) && /^BOE-[A-Z]-\d{4}-\d+$/.test(url.searchParams.get('id') ?? '')) return url.href;
+    if (/^\/diario_boe\/index\.php$/.test(path) && /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('fecha') ?? '')) return url.href;
+    if (/^\/eli\//.test(path) || /^\/boe\/dias\/\d{4}\/\d{2}\/\d{2}\/pdfs\/[^/]+\.pdf$/i.test(path)) return url.href;
+    return;
+  }
+  if (host === 'senado.es' && (/\.pdf$/i.test(path) || (path === '/web/download' && /^[A-Z0-9_]+$/i.test(url.searchParams.get('file') ?? '')))) return url.href;
+  if (host === 'eur-lex.europa.eu' && /\/legal-content\/[A-Z]+\/(?:TXT|PDF)\//i.test(path) && url.searchParams.has('uri')) return url.href;
+  if (host === 'publications.europa.eu' && /^\/resource\/cellar\/[^/]+\/DOC_\d+$/.test(path)) return url.href;
+  if (host === 'constitucion.congreso.es' && path === '/plenos-congreso-senado') return url.href;
+  if (host === 'euskadi.eus' && /\.pdf$/i.test(path)) return url.href;
+  if (host === 'irekia.euskadi.eus' && /^\/es\/news\/\d+-/.test(path)) return url.href;
+}
+
+export function readableSourceUrls(values: readonly (string | null | undefined)[]) {
+  return [...new Set(values.flatMap(value => {
+    const url = readableSourceUrl(value);
+    return url ? [url] : [];
+  }))];
+}
+
+export function sourceLabel(address: string): string {
+  const url = new URL(address);
+  if (url.pathname.includes('/opendata/votaciones') && url.searchParams.has('targetDate')) return 'Votaciones de la sesión del Congreso';
+  if (/\/opendata\/votaciones\/.*\.pdf$/i.test(url.pathname)) return 'Resultado oficial de la votación (PDF)';
+  if (/DSCD-|\/docu\/tramit\//i.test(address)) return 'Diario o acta de la sesión';
+  if (/BOCG-/i.test(address)) return 'Boletín de las Cortes Generales';
+  if (url.searchParams.has('_iniciativas_id')) return 'Expediente parlamentario';
+  if (url.searchParams.has('_notasprensa_notaId')) return 'Información oficial del Congreso';
+  if (url.hostname.endsWith('boe.es')) return 'Texto oficial del BOE';
+  return 'Documento oficial';
+}
