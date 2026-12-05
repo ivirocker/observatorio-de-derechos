@@ -35,7 +35,12 @@ test('móvil permite usar teclado, abrir una votación y mantener el tema', asyn
 
 function contrast(first: string, second: string) {
   function luminance(hex: string) {
-    const channels = hex.trim().slice(1).match(/.{2}/g)?.map((pair) => Number.parseInt(pair, 16) / 255) ?? [];
+    // Vite can minify #ffffff to #fff; normalize both CSS hex formats.
+    const raw = hex.trim();
+    if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(raw)) throw new Error('Color hexadecimal no reconocido: ' + raw);
+    const digits = raw.slice(1);
+    const expanded = digits.length === 3 ? [...digits].map(digit => digit + digit).join('') : digits;
+    const channels = expanded.match(/.{2}/g)!.map(pair => Number.parseInt(pair, 16) / 255);
     const [red = 0, green = 0, blue = 0] = channels.map((value) =>
       value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4,
     );
@@ -44,6 +49,13 @@ function contrast(first: string, second: string) {
   const ratios = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return ((ratios[0] ?? 0) + .05) / ((ratios[1] ?? 0) + .05);
 }
+
+test('normaliza el hexadecimal abreviado de CSS al medir contraste', () => {
+  expect(contrast('#fff', '#000')).toBe(21);
+  expect(contrast('#fff', '#202e4c')).toBeCloseTo(contrast('#ffffff', '#202e4c'), 10);
+  expect(contrast('#fff', '#202e4c')).toBeGreaterThan(4.5);
+  expect(() => contrast('no disponible', '#000')).toThrow('Color hexadecimal no reconocido');
+});
 
 test('contrasta los pares de texto, botones y foco de ambos temas', async ({ page }) => {
   await page.goto('./');

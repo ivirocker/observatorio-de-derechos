@@ -251,3 +251,5 @@ Devoluciones publicadas en [47539801410](https://github.com/ivirocker/observator
 Corregido el doble escape de la expresión regular de la prueba del contador de portada; mantener la comparación con cobertura, el contraste y la matriz responsive. Comprobar la ejecución nueva y el SHA servido.
 
 La portada superó 65/66 E2E; se corrige la altura excesiva en móvil estrecho detectada en 47541577943. No se modifica la prueba ni se ocultan datos. Confirmar nueva CI y HTTPS antes de declarar publicado.
+
+En 47541851000 la altura de portada en claro a 320 px pasó; contraste oscuro falló por el analizador de hex abreviado de la prueba (la cifra coincide con tratar #fff como rojo). Se normaliza y se añade regresión; conservar todos los umbrales, esperar validación completa de Actions y confirmar HTTPS antes de declarar publicado.
