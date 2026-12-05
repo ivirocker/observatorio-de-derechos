@@ -303,3 +303,7 @@ La adquisición automática solo consulta el Congreso y el BOE; se conservan los
 ## Consolidación funcional (auditoría fase 1)
 
 Se elige umbral fijo de siete días entre celebración e incorporación, inclusivo, para evitar que cambiar el periodo cambie el tipo de un hecho. La deduplicación jurídica requiere identificador BOE inequívoco del instrumento publicado y coincidencia de hito y fecha; se mantienen registros separados si no consta identidad. Los tres cortes no son una transacción atómica y no se presume sincronía de sus fechas. El filtro documental utiliza el nivel del resumen ciudadano.
+
+## Carga de contenido editorial en paralelo (2026-12-05)
+
+Se carga el módulo de reconciliación de votaciones mediante importación dinámica, en paralelo a los tres cortes oficiales. Así el encabezado y la estructura inicial no esperan a analizar todos los textos editoriales. La vista de votaciones espera al módulo completo, no muestra como desconocidos resultados revisados por una carga incompleta. Si falla ofrece reintento explícito. No se aumenta el presupuesto de 115 kB gzip inicial ni se elimina contenido. La PWA sigue precacheando todos los módulos compilados.

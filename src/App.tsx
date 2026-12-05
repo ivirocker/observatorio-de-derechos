@@ -3,7 +3,6 @@ import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type R
 import { SiteHeader } from './components/SiteHeader';
 import { loadCatalog, type CatalogResult } from './data/catalog';
 import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
-import { congressVotes } from './data/congress-votes';
 import { useCongressRegister } from './data/congress-register';
 import { useParliamentaryCut } from './data/parliamentary';
 import { formatDate } from './design-system/format';
@@ -21,6 +20,7 @@ const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then
 const brand = 'Observatorio de Derechos';
 const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 type CatalogState = { status: 'loading' } | CatalogResult;
+type VoteBuilder = typeof import('./data/congress-votes').congressVotes;
 
 class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -49,13 +49,23 @@ export function App() {
   const parliament = useParliamentaryCut();
   const register = useCongressRegister();
   const legacy = catalog.status === 'ready' ? catalog.catalog : undefined;
-  const votes = useMemo(() => congressVotes(legacy?.release.changes ?? [], parliament.data, register.data?.votes,
-    legacy?.release.evidence), [legacy, parliament.data, register.data]);
+  const [buildVotes, setBuildVotes] = useState<VoteBuilder>();
+  const [builderFailed, setBuilderFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    // Fetch the editorial and reconciliation module in parallel with the three official data cuts.
+    void import('./data/congress-votes').then(module => {
+      if (active) setBuildVotes(() => module.congressVotes);
+    }).catch(() => { if (active) setBuilderFailed(true); });
+    return () => { active = false; };
+  }, []);
+  const votes = useMemo(() => buildVotes?.(legacy?.release.changes ?? [], parliament.data, register.data?.votes,
+    legacy?.release.evidence) ?? [], [buildVotes, legacy, parliament.data, register.data]);
   const vote = route.page === 'vote' ? votes.find(({ id, aliases }) => id === route.id || aliases.includes(route.id)) : undefined;
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
   const showList = atIndex || Boolean(related);
-  const loading = catalog.status === 'loading' || parliament.state === 'loading' || (register.loading && !vote);
+  const loading = !buildVotes || catalog.status === 'loading' || parliament.state === 'loading' || (register.loading && !vote);
   const available = Boolean(legacy || parliament.data || register.data?.votes.length);
   const registerUnavailable = !register.loading && !register.data;
   const registerCopy = register.source === 'copy' && register.data;
@@ -131,6 +141,7 @@ export function App() {
       <h1>Página no encontrada</h1>
       <a href={paths.parliament}>Volver a las votaciones</a>
     </section>;
+    if (builderFailed) return <section className="shell content-section page"><h1>No se pudieron cargar las votaciones</h1><p role="alert">No se pudo cargar el módulo de documentación. No se mostrarán resultados incompletos por este fallo.</p><button className="button" type="button" onClick={() => window.location.reload()}>Reintentar</button></section>;
     if (loading) return <BrandedLoading>Cargando las votaciones…</BrandedLoading>;
     if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} />;
     if (route.page === 'feedback') { const requested = params.get('vote'); const reported = votes.find(vote=>vote.id===requested||vote.aliases.includes(requested??'')); return <VoteFeedbackPage vote={reported} version={legacy?.manifest.dataVersion??parliament.data?.dataVersion??'No disponible'} />; }

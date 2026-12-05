@@ -195,3 +195,14 @@ test('muestra la cobertura diferenciando adquisición y revisión jurídica',asy
   await expect(coverage).toContainText('Sesiones recuperadas / localizadas');
   await expect(coverage).toContainText('Trabajos pendientes');
 });
+
+test('la ampliación documental separa el resultado formal del texto de enmienda pendiente',async({page})=>{
+  await page.goto('./#/parlamento/votaciones/congreso-14-20230518-s262-v2');
+  await expect(page.locator('.vote-hero')).toContainText('Rechazada');
+  await expect(page.locator('.citizen-summary')).toContainText('falta completar el contenido');
+  await expect(page.locator('.vote-review')).toContainText('umbral exacto');
+  await expect(page.getByRole('link',{name:'Consultar fuente del resultado formal'})).toHaveAttribute('href',/DSCD-14-PL-271\.PDF#page=16$/);
+  await page.goto('./#/parlamento/votaciones/congreso-14-20210318-s85-v2');
+  await expect(page.locator('.vote-review')).toContainText('149 abstenciones');
+  await expect(page.locator('.vote-review')).toContainText('150 abstenciones');
+});

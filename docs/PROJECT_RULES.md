@@ -100,3 +100,5 @@ Distinguir fuente de registro en línea, copia validada y registro no disponible
 ## Auditoría fase 2: evidencia y cobertura
 
 Priorizar la documentación de fichas existentes y la recuperación reciente sin abandonar el histórico. No inferir el resultado formal de mayorías. Cada hecho editorial nuevo se vincula a identidad, título/encabezado y, para resultados del Diario de Sesiones, recuento y apartado cuando consten. Las resoluciones BOE acreditan la convalidación/derogación del instrumento, no la votación de tramitación ni la vigencia actual de cada artículo. No perder filas previamente publicadas por una adquisición incompleta; ante divergencia de recuento conservar el corte previo y señalar necesidad de cotejo. Mostrar los tres cortes independientes y los indicadores de cobertura, no un porcentaje global de derechos verificados.
+
+Resultado formal y contenido documental son dimensiones independientes. Una enmienda con resultado acreditado pero texto parcial conserva la advertencia y no se eleva a revisión integral. Una discrepancia de recuento se explica con ambos valores, fuentes y localizador; no se ajusta el desglose de grupos sin evidencia.

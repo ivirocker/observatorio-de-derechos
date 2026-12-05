@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Cotejo documental ampliado
+
+- 35 actos adicionales contrastados, nueve votaciones de enmiendas financieras, alertas de contenido parcial y divergencia de abstenciones, corrección de publicación del RDL 30/2021. Separación de carga editorial para preservar el presupuesto inicial.
+
 ## 2026-12-05 · Auditoría fase 2
 
 - Resultados formales y contexto de 24 actos cotejados con BOE y Diario de Sesiones, estado documental de fichas, indicadores de cobertura y refuerzo de adquisición prioritaria.
