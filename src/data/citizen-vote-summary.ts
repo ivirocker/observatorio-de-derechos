@@ -1,3 +1,4 @@
+import { citizenVoteTitle } from './citizen-vote-title';
 import type { CongressVote } from './congress-votes';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
 import type { ComparisonValue } from '../../shared/model/comparison.ts';
@@ -13,6 +14,7 @@ export type CitizenVoteSummary = {
   consequence: string;
   context?: string;
   scope?: string;
+  verification: { level: 'documented' | 'partial' | 'pending'; label: string; detail: string };
   comparison?: Comparison;
 };
 
@@ -90,6 +92,11 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
       : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.');
   return {
     act, proposal, affected, outcome, consequence,
+    verification: row && row.proposed && row.resulting && vote.outcome !== 'unknown'
+      ? { level: 'documented', label: 'Resumen con respaldo documental', detail: 'Propuesta y consecuencia acreditadas en el expediente revisado. No garantiza una revisión de todas las medidas ni de su vigencia actual.' }
+      : explanation && !explanation.detailPending
+        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: 'El asunto cuenta con una explicación editorial; pueden faltar colectivos, resultado formal o efectos jurídicos.' }
+        : { level: 'pending', label: 'Resumen pendiente de completar', detail: 'La información disponible identifica el acto, pero faltan comprobaciones de su contenido o efectos.' },
     scope: row && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
       : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'
       : undefined,
@@ -103,7 +110,7 @@ const documentedPairs = [
   ['congreso-xv-89-1', 'congreso-xv-91-12'],
   ['congreso-xv-15-3', 'congreso-xv-49-19'],
 ] as const;
-export type RelatedVote = { id: string; title: string; date: string; reason: string };
+export type RelatedVote = { id: string; title: string; date: string; reason: string; stage: string; outcome: CongressVote['outcome'] };
 export function relatedCitizenVotes(vote: CongressVote, votes: readonly CongressVote[]): RelatedVote[] {
   const ids = new Set([vote.id, ...vote.aliases]);
   const paired = new Set<string>();
@@ -118,8 +125,8 @@ export function relatedCitizenVotes(vote: CongressVote, votes: readonly Congress
     if (!curated && !shared && !dossier) return [];
     const record = 'inventory' in other.record ? other.record.inventory : undefined;
     const title = record?.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)
-      ? 'Tramitación como proyecto de ley · ' + other.title
-      : record?.stage === 'ratification' ? 'Convalidación · ' + other.title : other.title;
-    return [{ id: other.id, title, date: other.date, reason: curated ? 'Reforma posterior o antecedente documentado' : 'Mismo expediente o iniciativa vinculada' }];
+      ? citizenVoteTitle(other)
+      : record?.stage === 'ratification' ? 'Convalidación · ' + citizenVoteTitle(other) : citizenVoteTitle(other);
+    return [{ id: other.id, title, date: other.date, stage: other.stage, outcome: other.outcome, reason: curated ? 'Reforma posterior o antecedente documentado' : 'Mismo expediente o iniciativa vinculada' }];
   }).sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'es'));
 }

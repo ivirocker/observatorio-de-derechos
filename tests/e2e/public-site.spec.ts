@@ -9,6 +9,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
   expect(response?.ok()).toBe(true);
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
   await expect(page.getByText('Lo que votan. Lo que te afecta.', { exact: true })).toBeVisible();
+  await page.getByText('Más filtros', { exact: true }).click();
   const search = page.getByRole('searchbox', { name: 'Asunto o expediente' });
   await search.fill('sin coincidencia');
   await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
@@ -75,6 +76,11 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   const year = page.getByLabel('Año de votación');
   const search = page.getByRole('searchbox', { name: 'Asunto o expediente' });
   await expect(topic).toBeVisible();
+  await expect(year).toBeHidden();
+  await expect(search).toBeHidden();
+  await page.getByText('Más filtros', { exact: true }).click();
+  await expect(year).toBeVisible();
+  await expect(search).toBeVisible();
   await year.selectOption('2024');
   await search.fill('BOE-A-2024-3099');
   await topic.selectOption('igualdad-y-no-discriminacion');
@@ -92,4 +98,5 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await page.getByRole('link', { name: 'Borrar filtros' }).click();
   await expect(topic).toHaveValue('');
   await expect(year).toHaveValue('');
+  await expect(year).toBeHidden();
 });

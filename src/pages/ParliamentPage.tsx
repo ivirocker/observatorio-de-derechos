@@ -1,4 +1,5 @@
-import { useMemo, useRef } from 'react';
+import { citizenVoteTitle } from '../data/citizen-vote-title';
+import { useMemo, useRef, useState } from 'react';
 import { voteTopics, voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
 import { EmptyState, FilterSelect } from '../components/Interface';
 import { CongressTally, VoteOutcome } from '../components/CongressResult';
@@ -17,6 +18,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
   const relatedKind = related?.kind;
   const relatedId = related?.id;
   const resultCount = useRef<HTMLParagraphElement>(null);
+  const [filtersExpanded, setFiltersExpanded] = useState<boolean | undefined>(undefined);
   const available = useMemo(() => relatedId ? votes.filter((vote) => relatedKind === 'initiative'
     ? vote.initiativeIds.includes(relatedId) : vote.changes.some((change) => change.id === relatedId)) : votes, [votes, relatedKind, relatedId]);
   const year = params.get('year') ?? '';
@@ -40,7 +42,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
         if (!groups.has(key)) groups.set(key, congressGroupDisplayLabel(label));
         return { key, tallies };
       });
-      return { vote, groupEntries, searchable: normalized([vote.title, vote.subject, vote.dossier,
+      return { vote, groupEntries, searchable: normalized([citizenVoteTitle(vote), vote.title, vote.subject, vote.dossier,
         ...vote.changes.flatMap(({ title, legalReference }) => [title, legalReference])].join(' ')) };
     });
     return { groups, documents };
@@ -83,17 +85,17 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     </header>
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <div className="vote-search-fields">
-      <label className="field"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
-      <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
-        options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
       <label className="field"><span>Tema</span><select name="topic" aria-label="Tema" value={topic} onChange={(event) => set('topic', event.target.value)}>
         <option value="">Todos los temas</option>
         {voteTopicEntries.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
       </div>
-      <details className="vote-more-filters" open={Boolean(legislature || group || sense || outcome) || undefined}>
+      <details className="vote-more-filters" open={filtersExpanded ?? Boolean(query || year || legislature || group || sense || outcome)} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
         <summary>Más filtros</summary>
         <div className="filter-grid">
+      <label className="field"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
+      <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
+        options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
       <FilterSelect name="legislature" label="Legislatura" empty="Todas" value={legislature}
         options={options(available.map((vote) => vote.legislature).filter(Boolean))} onChange={(value) => set('legislature', value)} />
       <label className="field"><span>Grupo parlamentario</span><select name="group" value={groupKey} onChange={(event) => set('group', event.target.value)}>
@@ -116,7 +118,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
     </div>
     <div className="vote-list-heading">
       <p ref={resultCount} className="result-count" role="status" tabIndex={-1}>{formatNumber(visible.length)} {visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'}</p>
-      {filtered && <a className="text-link" href={resetPath}>Borrar filtros</a>}
+      {filtered && <a className="text-link" href={resetPath} onClick={() => setFiltersExpanded(undefined)}>Borrar filtros</a>}
     </div>
     {visible.length ? <ul className="vote-list">
       {visible.slice((page - 1) * pageSize, page * pageSize).map((vote) => <li key={vote.id}>
@@ -127,7 +129,7 @@ export function ParliamentPage({ votes, params, related, checkedOn }: {
             <VoteOutcome vote={vote} />
             {vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
           </div>
-          <h2><a href={withParams(votePath(vote.id), { volver: back === paths.parliament ? '' : back })}>{vote.title}</a></h2>
+          <h2><a href={withParams(votePath(vote.id), { volver: back === paths.parliament ? '' : back })}>{citizenVoteTitle(vote)}</a></h2>
           {'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
           {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
             ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies} />}

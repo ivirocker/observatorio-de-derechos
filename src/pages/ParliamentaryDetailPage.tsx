@@ -1,3 +1,4 @@
+import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { CitizenVoteOverview, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
 import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
 import { voteTopics } from '../../shared/model/vote-topics.ts';
@@ -132,6 +133,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back }: {
   const registration = 'register' in vote.record ? vote.record.register : undefined;
   const initiatives = inventory?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)) ?? [];
   const citizenSummary = citizenVoteSummary(vote, initiatives);
+  const citizenTitle = citizenVoteTitle(vote);
   const explanation = vote.explanation;
   const meanings = [record?.forMeaning?.text ?? explanation?.forMeaning, record?.againstMeaning?.text ?? explanation?.againstMeaning];
   const sessionUrl = readableSourceUrl(vote.sessionUrl);
@@ -142,7 +144,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back }: {
     <a className="breadcrumb" href={back}>Volver a las votaciones</a>
     <header className="vote-hero">
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
-      <h1>{vote.title}</h1>
+      <h1>{citizenTitle}</h1>
       <p className="vote-source-note">Tema principal: {voteTopics[vote.topics[0]]}{vote.topics.length > 1 && <> · Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</>}</p>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} />
         {vote.dossier && <span>Expediente {vote.dossier}</span>}
@@ -151,9 +153,9 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back }: {
     <section className="vote-explainer" aria-labelledby="vote-explanation-heading">
       <h2 id="vote-explanation-heading">Qué se votó</h2>
       <CitizenVoteOverview summary={citizenSummary} />
-      <RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} back={back} />
+      <RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome }} back={back} />
       {explanation && !citizenSummary.scope && <p className="vote-source-note vote-scope">{explanation.scope}</p>}
-      {!explanation && vote.subject && vote.subject !== vote.title && vote.subject !== citizenSummary.act && <details className="right-disclosure vote-technical"><summary>Objeto oficial de la votación</summary><p>{vote.subject}</p></details>}
+      {(citizenTitle !== vote.title || vote.subject !== citizenTitle) && <details className="right-disclosure vote-technical"><summary>Denominación y objeto oficiales</summary><p>{vote.title}</p>{vote.subject && vote.subject !== vote.title && <p>{vote.subject}</p>}</details>}
       {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
         {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
           <dt>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning}</dd>

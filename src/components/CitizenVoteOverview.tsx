@@ -12,6 +12,7 @@ function HighlightedText({ value }: { value: string }) {
 export function CitizenVoteOverview({ summary }: { summary: CitizenVoteSummary }) {
   return <div className="citizen-summary" aria-label="Resumen ciudadano">
     <p className="citizen-summary-kicker">En pocas palabras</p>
+    <div className="citizen-verification" data-level={summary.verification.level}><strong>{summary.verification.label}</strong><p>{summary.verification.detail}</p></div>
     <p className="citizen-summary-act"><HighlightedText value={summary.act} /></p>
     {summary.scope && <p className="citizen-scope">{summary.scope}</p>}
     <dl className="citizen-summary-facts">
@@ -34,13 +35,18 @@ export function CitizenVoteOverview({ summary }: { summary: CitizenVoteSummary }
   </div>;
 }
 
-export function RelatedCitizenVotes({ rows, back }: { rows: readonly RelatedVote[]; back: string }) {
-  if (!rows.length) return null;
-  return <section className="citizen-related" aria-labelledby="citizen-related-heading">
-    <h3 id="citizen-related-heading">Votaciones relacionadas</h3>
-    <ul>{rows.map(row => <li key={row.id}>
-      <a href={withParams(votePath(row.id), { volver: back })}>{row.title}</a>
-      <p><time dateTime={row.date}>{formatDate(row.date)}</time> · {row.reason}</p>
-    </li>)}</ul>
+type TimelineCurrent = Pick<RelatedVote, 'id' | 'title' | 'date' | 'stage' | 'outcome'>;
+const outcomeLabels = { approved: 'Acto aprobado', rejected: 'Acto rechazado', unknown: 'Resultado formal pendiente', other: 'Otro resultado' } as const;
+export function RelatedCitizenVotes({ rows, current, back }: { rows: readonly RelatedVote[]; current: TimelineCurrent; back: string }) {
+  const timeline = [...rows, { ...current, reason: 'Votación que estás consultando' }].sort((a,b) => a.date.localeCompare(b.date) || (a.id === current.id ? 0 : a.id.localeCompare(b.id)));
+  return <section className="citizen-related citizen-timeline" aria-labelledby="citizen-related-heading">
+    <h3 id="citizen-related-heading">Cronología de votaciones documentadas</h3>
+    <p className="vote-source-note">Solo actos vinculados acreditados en el catálogo; no es una cronología legislativa exhaustiva.</p>
+    <ol>{timeline.map(row => <li key={row.id} data-current={row.id === current.id || undefined}>
+      <time dateTime={row.date}>{formatDate(row.date)}</time>
+      {row.id === current.id ? <p className="citizen-timeline-current" aria-current="step">{row.title}</p> : <a href={withParams(votePath(row.id), { volver: back })}>{row.title}</a>}
+      <p>{row.stage} · {outcomeLabels[row.outcome]} · {row.reason}</p>
+    </li>)}</ol>
+    {rows.length === 0 && <p className="vote-source-note">No constan otras votaciones relacionadas en este corte.</p>}
   </section>;
 }

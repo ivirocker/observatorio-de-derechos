@@ -276,7 +276,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-coverage { font-size: .86rem; margin-block: .8rem 0; }
 .vote-source-note { color: var(--muted); }
 .vote-search { background: var(--paper); border: 1px solid var(--line); padding: clamp(.85rem, 2.5vw, 1.65rem); margin-block: 1rem; border-radius: .45rem; }
-.vote-search-fields { display: grid; grid-template-columns: minmax(0, 3fr) minmax(9rem, 1fr) minmax(0, 2fr); gap: .75rem; }
+.vote-search-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .vote-search summary { min-height: 2.75rem; padding-block: .62rem; font-weight: 650; color: var(--accent); cursor: pointer; }
 .vote-more-filters { margin-top: .35rem; }
 .vote-more-filters .filter-grid { margin-top: .35rem; }
@@ -744,3 +744,16 @@ summary:hover { text-decoration: underline; }
 .citizen-related li + li { border-block-start: 1px solid var(--line); }
 .citizen-related a { display: inline-flex; min-block-size: 2.75rem; align-items: center; font-weight: 650; }
 .citizen-related p { margin: 0 0 .25rem; font-size: .85rem; color: var(--muted); }
+
+.vote-more-filters .filter-grid > .field:has(input[type="search"]) { grid-column: 1 / -1; }
+.citizen-verification { background: var(--vote-panel); color: var(--vote-indigo); padding: .65rem .8rem; border-radius: .35rem; margin-block: .5rem .85rem; font-size: .85rem; line-height: 1.5; }
+.citizen-verification[data-level="pending"], .citizen-verification[data-level="partial"] { color: var(--ink); background: var(--canvas); border: 1px solid var(--line); }
+.citizen-verification p { margin: .25rem 0 0; }
+.citizen-timeline ol { list-style: none; padding: 0 0 0 .4rem; margin: .7rem 0; }
+.citizen-timeline li { position: relative; border-inline-start: 2px solid var(--line); padding: .25rem 0 .9rem 1rem; }
+.citizen-timeline li + li { border-block-start: 0; }
+.citizen-timeline li::before { content: ''; position: absolute; inset-inline-start: -.38rem; inset-block-start: .65rem; width: .65rem; height: .65rem; background: var(--paper); border: 2px solid var(--control-line); border-radius: 50%; }
+.citizen-timeline li[data-current]::before { background: var(--vote-indigo); border-color: var(--vote-indigo); }
+.citizen-timeline li time { display: block; font-size: .83rem; font-weight: 650; color: var(--muted); }
+.citizen-timeline .citizen-timeline-current { font-size: 1rem; color: var(--ink); font-weight: 700; margin-block: .35rem; }
+.citizen-timeline li:last-child { padding-block-end: .3rem; }

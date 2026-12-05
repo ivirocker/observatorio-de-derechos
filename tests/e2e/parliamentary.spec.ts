@@ -168,3 +168,13 @@ test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten
   await expect(summary).toContainText('convalidó el real decreto-ley');
   await expect(summary).toContainText('1 de enero de 2023');
 });
+
+test('la cronología identifica el acto actual, el resumen verificado y conserva la denominación oficial', async ({ page }) => {
+  await page.goto('./#/parlamento/votaciones/congreso-xiv-196-3');
+  await expect(page.getByRole('heading', { level: 1, name: /Autónomos: tramitación/ })).toBeVisible();
+  await expect(page.locator('.citizen-verification')).toContainText('Resumen con respaldo documental');
+  await expect(page.locator('.citizen-timeline li')).toHaveCount(2);
+  await expect(page.locator('.citizen-timeline [aria-current="step"]')).toContainText('tramitación');
+  await page.getByText('Denominación y objeto oficiales', { exact: true }).click();
+  await expect(page.getByText(/Tramitación como proyecto de ley por el procedimiento de urgencia del Real Decreto-ley 13\/2022/).first()).toBeVisible();
+});

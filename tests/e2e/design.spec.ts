@@ -13,6 +13,7 @@ test('móvil permite usar teclado, abrir una votación y mantener el tema', asyn
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   const toggle = page.getByRole('button', { name: 'Modo oscuro' });
+  await page.getByText('Más filtros', { exact: true }).click();
   const search = page.getByRole('searchbox');
   for (const control of [toggle, search]) {
     const box = await control.boundingBox();

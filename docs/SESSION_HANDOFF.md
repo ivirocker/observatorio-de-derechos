@@ -115,3 +115,8 @@ Fase 1: se añade un resumen común a toda ficha del Congreso, incluidas las fut
 ### Refinamiento de fase 1 (2026-12-05)
 
 Se corrigen las seis observaciones de la revisión: selección del expediente del trámite de autónomos, resultados concretos según el acto, enlaces recíprocos de pensiones/autónomos y otros actos documentados, cantidades destacadas, alcance de decretos completos y separación de contenido repetido (objeto oficial plegado). Las fuentes y cifras de origen no se modifican. Se añaden pruebas unitarias y de navegador sobre pensiones y autónomos. Pendiente verificar el despliegue y obtener revisión del usuario antes de fase 2.
+
+
+### Fase 1.2: lectura ciudadana y filtros (2026-12-05)
+
+Se incorpora cronología de actos relacionados, grado de respaldo documental del resumen y titulares ciudadanos revisados por identidad para 98 actos, conservando el título oficial y la búsqueda por ambos. Los títulos sin revisión mantienen la denominación original. Tema sigue visible; asunto/expediente y año pasan a «Más filtros» sin duplicación ni pérdida de parámetros. Nuevas comprobaciones de navegación, verificación y diseño. Pendiente comprobar CI/publicación y revisión del usuario antes de fase 2.

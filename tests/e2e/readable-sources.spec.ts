@@ -24,6 +24,9 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await expect(page.getByRole('heading', { name: 'Qué se votó', exact: true })).toBeVisible();
     const citizen = page.locator('.citizen-summary');
     await expect(citizen).toBeVisible();
+    await expect(citizen.locator('.citizen-verification')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Cronología de votaciones documentadas' })).toBeVisible();
+    await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
     for (const question of ['¿Qué se proponía?', '¿A quién afectaba?', '¿Qué ocurrió?', '¿Qué supuso en la práctica?']) {
       await expect(citizen.getByText(question, { exact: true })).toBeVisible();
     }
