@@ -1042,3 +1042,50 @@ summary:hover { text-decoration: underline; }
 .vote-formal-outcome { color: var(--muted); font-size: .77rem; line-height: 1.35; }
 .vote-return-explanation { border-inline-start: 3px solid var(--vote-indigo); padding: .65rem .85rem; background: var(--paper); margin-block: .6rem 1rem; overflow-wrap: anywhere; }
 .vote-return-explanation p { margin: .3rem 0; }
+
+/* Portada editorial: el lema ciudadano es protagonista sin sustituir el h1 funcional. */
+:root {
+  --home-hero-bg: #e9f0ff; --home-hero-end: #dce8f8;
+  --home-hero-ink: #172d50; --home-hero-accent: #254a85; --home-hero-muted: #405778;
+  --home-hero-line: #9aafce; --home-hero-art: #5478ab;
+}
+:root[data-theme='dark'] {
+  --home-hero-bg: #202e4c; --home-hero-end: #283c61;
+  --home-hero-ink: #ffffff; --home-hero-accent: #bdcfff; --home-hero-muted: #d2ddf4;
+  --home-hero-line: #6179a7; --home-hero-art: #a4b9ed;
+}
+.vote-home-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4rem);
+  gap: .55rem 1rem; align-items: center;
+  border: 1px solid var(--home-hero-line); border-radius: .85rem;
+  padding: clamp(.9rem, 3vw, 2.3rem);
+  background: var(--home-hero-bg) linear-gradient(125deg, var(--home-hero-bg), var(--home-hero-end));
+  color: var(--home-hero-ink);
+}
+.vote-home-kicker { grid-column: 1; grid-row: 1; margin: 0; color: var(--home-hero-accent); font: 650 .71rem/1.35 var(--sans); letter-spacing: .085em; text-transform: uppercase; }
+.vote-home-art { grid-column: 2; grid-row: 1; width: 100%; height: auto; color: var(--home-hero-art); justify-self: end; }
+.vote-home-art-orbits { opacity: .48; }
+.vote-home-art-baseline { opacity: .55; }
+.vote-home-copy { grid-column: 1 / -1; min-inline-size: 0; }
+.vote-home-hero .vote-tagline { margin: 0; font: 720 clamp(1.7rem, 5vw, 3.75rem)/1.08 var(--sans); letter-spacing: -.042em; color: var(--home-hero-ink); text-wrap: balance; overflow-wrap: anywhere; }
+.vote-home-hero .vote-tagline span { display: block; }
+.vote-home-hero .vote-tagline span + span { color: var(--home-hero-accent); }
+.vote-home-rule { inline-size: 2.75rem; block-size: .2rem; border-radius: 2rem; background: var(--home-hero-accent); margin-block: .75rem; }
+.vote-home-hero h1 { font: 680 clamp(1rem, 1.65vw, 1.4rem)/1.25 var(--sans); letter-spacing: -.015em; max-inline-size: 100%; color: var(--home-hero-ink); }
+.vote-home-hero .vote-index-description { color: var(--home-hero-muted); font-size: clamp(.88rem, 1.3vw, 1.06rem); line-height: 1.45; max-inline-size: 55ch; margin-block: .35rem 0; text-wrap: pretty; }
+.vote-home-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; border-top: 1px solid var(--home-hero-line); padding-top: .75rem; margin-top: .45rem; }
+.vote-home-metrics > div { display: flex; flex-direction: column-reverse; gap: .18rem; min-inline-size: 0; }
+.vote-home-metrics > div + div { border-inline-start: 1px solid var(--home-hero-line); padding-inline-start: .75rem; }
+.vote-home-metrics dt { color: var(--home-hero-muted); font-size: .78rem; line-height: 1.35; overflow-wrap: anywhere; }
+.vote-home-metrics dd { color: var(--home-hero-ink); font: 700 clamp(1.55rem, 3.3vw, 2.35rem)/1.05 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.vote-home-coverage { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .18rem 1rem; margin: .25rem 0 0; color: var(--home-hero-muted); font-size: .75rem; line-height: 1.45; }
+@media (min-width: 48rem) {
+  .vote-home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 30%); column-gap: 2rem; row-gap: .85rem; }
+  .vote-home-copy { grid-column: 1; grid-row: 2; }
+  .vote-home-art { grid-column: 2; grid-row: 1 / 3; width: min(100%, 19rem); align-self: center; }
+  .vote-home-metrics { grid-template-columns: repeat(2, minmax(0, 13rem)); }
+  .vote-home-metrics > div + div { padding-inline-start: 1.25rem; }
+}
+@media print {
+  .vote-home-hero { background: white; color: black; --home-hero-ink: #172d50; --home-hero-accent: #254a85; --home-hero-muted: #405778; }
+}

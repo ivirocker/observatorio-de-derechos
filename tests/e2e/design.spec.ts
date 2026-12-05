@@ -177,3 +177,48 @@ test('mantiene legibles los títulos largos y el resultado en móvil y escritori
   expect(enlarged.width, overflowing.join(', ')).toBe(640);
   expect(enlarged.clipped).toBe(false);
 });
+
+test('la portada editorial conserva el título semántico, los recuentos reales y el contraste en ambos temas', async ({page}, info) => {
+  await page.goto('./');
+  const hero = page.locator('.vote-home-hero');
+  const heading = hero.getByRole('heading', {name:'Votaciones del Congreso', exact:true, level:1});
+  await expect(heading).toBeVisible();
+  await expect(hero.getByText('Lo que votan. Lo que te afecta.', {exact:true})).toBeVisible();
+  await expect(hero.locator('svg')).toHaveAttribute('aria-hidden','true');
+  await expect(hero.locator('.vote-home-coverage')).toContainText('Cobertura parcial desde 2020');
+  await expect(hero.locator('.vote-home-metrics dd').nth(1)).toHaveText('2020');
+  const count = hero.locator('.vote-home-metrics dd').first();
+  const actualCount = page.locator('.documentary-coverage dt').filter({hasText:'Votaciones visibles'}).locator('..').locator('dd');
+  await expect(actualCount).toHaveText(/^[\\d.,]+$/);
+  await expect(count).toHaveText((await actualCount.textContent())!);
+  const pairs = ['ink','accent','muted'].flatMap(foreground => ['bg','end'].map(background => [foreground,background] as const));
+  for (const width of [320,390,800,1440]) {
+    await page.setViewportSize({width,height:844});
+    for (const colorScheme of ['light','dark'] as const) {
+      await page.emulateMedia({colorScheme,reducedMotion:'reduce'});
+      await expect(page.locator('html')).toHaveAttribute('data-theme',colorScheme);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const variables = await page.evaluate(() => {
+        const styles = getComputedStyle(document.documentElement);
+        return Object.fromEntries(['ink','accent','muted','bg','end'].map(key => [key,styles.getPropertyValue('--home-hero-'+key)]));
+      });
+      for(const [foreground,background] of pairs) expect(contrast(variables[foreground]!,variables[background]!), colorScheme+' '+foreground+' / '+background).toBeGreaterThanOrEqual(4.5);
+      const measured = await hero.evaluate(element => ({
+        width:document.documentElement.scrollWidth,
+        clipped:element.scrollWidth>element.clientWidth+1,
+        height:element.getBoundingClientRect().height,
+        tagline:parseFloat(getComputedStyle(element.querySelector('.vote-tagline')!).fontSize),
+        heading:parseFloat(getComputedStyle(element.querySelector('h1')!).fontSize),
+      }));
+      expect(measured.width).toBe(width);
+      expect(measured.clipped).toBe(false);
+      expect(measured.tagline).toBeGreaterThan(measured.heading);
+      if(width<=390) expect(measured.height).toBeLessThan(400);
+      await hero.screenshot({path:info.outputPath('portada-editorial-'+width+'-'+colorScheme+'.png'),animations:'disabled'});
+    }
+  }
+  const baseline = await count.textContent();
+  await page.goto('./#/parlamento?year=2024');
+  await expect(count).toHaveText(baseline!);
+  await expect(page.getByRole('combobox',{name:'Año de votación'})).toHaveValue('2024');
+});
