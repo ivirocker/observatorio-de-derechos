@@ -1,0 +1,225 @@
+import type { CongressVote } from './congress-votes';
+import { readableSourceUrls } from './readable-sources';
+import type { LegalStatusItem } from './vote-legal-status';
+
+export type ReadingAid={headline:string;point:string;limit:string};
+// Aids are an editorial reading of the exact act and its already documented linked measure.
+// They do not certify legal currency or change the official result.
+export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
+  "congreso-14-20201015-s50-v16": {
+    "headline": "Consentimiento y autonomía",
+    "point": "Se elimina la excepción penal que permitía autorizar determinadas esterilizaciones sin consentimiento.",
+    "limit": "No elimina la necesidad de apoyos accesibles para decidir sobre la propia salud."
+  },
+  "congreso-14-20200220-s10-v1": {
+    "headline": "Seguros, pensiones y fiscalidad",
+    "point": "El decreto reúne reglas distintas de protección y regulación en varios sectores.",
+    "limit": "No es una única subida de pensiones ni un beneficio automático para todos los asegurados."
+  },
+  "congreso-14-20200218-s8-v2": {
+    "headline": "Plazos de investigación penal",
+    "point": "La decisión permitía tramitar una reforma que afecta al tiempo disponible para investigar delitos.",
+    "limit": "La toma en consideración no cambió inmediatamente el plazo; la reforma posterior del artículo 324 se documenta por separado."
+  },
+  "congreso-14-20200211-s6-v10": {
+    "headline": "Inicio de la regulación",
+    "point": "Se abrió la vía parlamentaria para regular la ayuda para morir.",
+    "limit": "No fue todavía el reconocimiento legal de la prestación; hubo una votación de conjunto posterior."
+  },
+  "congreso-14-20200204-s5-v3": {
+    "headline": "0,9 % en 2020",
+    "point": "La subida se refería a las pensiones y prestaciones incluidas, con efectos económicos desde enero.",
+    "limit": "No equivale a una subida del 0,9 % en años sucesivos."
+  },
+  "congreso-14-20200204-s5-v4": {
+    "headline": "2 % general en 2020",
+    "point": "La medida se refería a las retribuciones públicas y contemplaba incrementos adicionales condicionados.",
+    "limit": "No era una subida del salario mínimo ni una subida general del sector privado."
+  },
+  "congreso-14-20200204-s5-v6": {
+    "headline": "Fiscalidad y cotizaciones",
+    "point": "El paquete prorrogaba reglas tributarias y de cotización para colectivos comprendidos en cada medida.",
+    "limit": "No todas las prórrogas tenían la misma fecha ni se aplicaban a todos los contribuyentes."
+  },
+  "congreso-14-20210318-s85-v1": {
+    "headline": "Garantías de la prestación",
+    "point": "El bloque abordaba cambios en el texto, incluida la consulta de instrucciones previas.",
+    "limit": "No fue la votación final y sigue pendiente el cotejo de todas las enmiendas."
+  },
+  "congreso-14-20210318-s85-v11": {
+    "headline": "Registro Civil y garantías penales",
+    "point": "La reforma orgánica adaptaba la organización judicial al modelo de Registro Civil y modificaba disposiciones penales.",
+    "limit": "No confundir la ley orgánica complementaria con la ley ordinaria del Registro Civil."
+  },
+  "congreso-14-20210318-s85-v12": {
+    "headline": "Prestación de ayuda para morir",
+    "point": "La ley estableció una prestación sometida a condiciones y garantías. Entrada en vigor general el 25 de junio de 2021.",
+    "limit": "No era un derecho sin requisitos ni un acto que se realizara sin evaluación."
+  },
+  "congreso-14-20210128-s70-v1": {
+    "headline": "Adaptación al Brexit",
+    "point": "Contemplaba medidas de asistencia sanitaria y Seguridad Social ligadas al cambio de relación con Reino Unido.",
+    "limit": "La aplicabilidad dependía de cada disposición y de sus plazos."
+  },
+  "congreso-14-20220825-s196-v2": {
+    "headline": "Cotización por rendimientos",
+    "point": "El sistema usa rendimientos netos, bases y regularización; también se reformó la protección por cese.",
+    "limit": "No implica que todos los autónomos paguen menos ni fija la cuota de cada año."
+  },
+  "congreso-14-20220609-s186-v68": {
+    "headline": "Voto sin solicitud previa",
+    "point": "El texto aprobado eliminaba la obligación de solicitar previamente el voto exterior.",
+    "limit": "La inscripción censal y los plazos electorales siguen siendo requisitos distintos."
+  },
+  "congreso-14-20220203-s149-v1": {
+    "headline": "150 metros · propuesta rechazada",
+    "point": "Se propuso sancionar administrativamente determinadas concentraciones dentro de esa distancia a los centros.",
+    "limit": "El rechazo de esa enmienda no es el rechazo de la reforma penal completa."
+  },
+  "congreso-14-20220203-s149-v2": {
+    "headline": "Supresión del nuevo delito · propuesta",
+    "point": "Entre las propuestas publicadas estaba eliminar el artículo que creaba el tipo penal.",
+    "limit": "El rechazo del bloque no equivale a una aprobación definitiva; la relación exacta de enmiendas vivas requiere comprobación."
+  },
+  "congreso-14-20220201-s147-v3": {
+    "headline": "Medidas sanitarias de 2021–2022",
+    "point": "El decreto incluyó medidas sobre el uso de mascarillas durante la crisis sanitaria.",
+    "limit": "La convalidación histórica no prueba que exista esa obligación actualmente."
+  },
+  "congreso-14-20220125-s146-v1": {
+    "headline": "Regímenes fiscales de Canarias",
+    "point": "Se modificaron reglas fiscales y plazos de renuncia o revocación en determinados regímenes.",
+    "limit": "No era una rebaja de impuestos para todos los residentes de Canarias."
+  },
+  "congreso-14-20220125-s146-v3": {
+    "headline": "Recuperación tras la erupción",
+    "point": "Medidas complementarias para reparar daños y apoyar actividades y personas afectadas.",
+    "limit": "La condición de residente, por sí sola, no garantiza el acceso a todas las ayudas."
+  },
+  "congreso-14-20220125-s146-v5": {
+    "headline": "Movilidad eléctrica y autoconsumo",
+    "point": "Se establecieron medidas regulatorias y de fomento en energía y transporte.",
+    "limit": "No constituye una concesión automática de subvenciones a todo usuario."
+  },
+  "congreso-14-20230518-s262-v1": {
+    "headline": "6 años · conservación documental",
+    "point": "La enmienda 85 precisaba el periodo de conservación de documentos financieros.",
+    "limit": "La enmienda rechazada no estableció por sí sola esa obligación."
+  },
+  "congreso-14-20230518-s262-v2": {
+    "headline": "Reclamaciones vinculantes",
+    "point": "La enmienda 86 afectaba al umbral económico de las resoluciones de la Autoridad.",
+    "limit": "No se afirma una cantidad exacta: el cotejo de las cifras sigue pendiente."
+  },
+  "congreso-14-20230518-s262-v4": {
+    "headline": "Cláusulas abusivas",
+    "point": "La enmienda 119 trataba de delimitar el uso de precedentes judiciales al calificar cláusulas.",
+    "limit": "Su rechazo no elimina las protecciones existentes de los clientes financieros."
+  },
+  "congreso-14-20230518-s262-v7": {
+    "headline": "15 días hábiles · propuesta",
+    "point": "La enmienda 151 contemplaba opciones del personal de reclamaciones para permanecer en su organismo anterior.",
+    "limit": "El rechazo no acredita que se extinguieran derechos laborales ya existentes."
+  },
+  "congreso-14-20230124-s230-v1": {
+    "headline": "Protección económica y social",
+    "point": "El paquete incluyó medidas frente a la vulnerabilidad y disposiciones sobre el ingreso mínimo vital de 2023.",
+    "limit": "Las medidas temporales deben distinguirse del régimen ordinario y de sus prórrogas."
+  },
+  "congreso-14-20230124-s230-v3": {
+    "headline": "Empleo estable y artistas",
+    "point": "El decreto reordenó incentivos a la contratación y protección social de artistas.",
+    "limit": "No todos los contratos generan una bonificación ni todas las medidas entraron en vigor el mismo día."
+  },
+  "congreso-15-20240620-s49-v19": {
+    "headline": "Reforma del subsidio",
+    "point": "El decreto convalidado reformó la protección asistencial por desempleo; la eliminación del mes de espera se aplica desde noviembre de 2024.",
+    "limit": "No implica que todo desempleado cumpla los requisitos de acceso."
+  },
+  "congreso-15-20240110-s15-v3": {
+    "headline": "Primer decreto de desempleo",
+    "point": "La convalidación fue rechazada y hubo una reforma posterior distinta.",
+    "limit": "No confundir el decreto derogado con la reforma posterior que sí se aprobó."
+  },
+  "congreso-15-20250910-s130-v10": {
+    "headline": "40 → 37,5 horas · propuesta",
+    "point": "La devolución aprobada impidió que el proyecto continuara en esos términos.",
+    "limit": "No se aprobó la reducción mediante esta votación; tampoco se votó por separado cada artículo."
+  },
+  "congreso-15-20250212-s91-v12": {
+    "headline": "2,8 % · pensiones de 2025",
+    "point": "El segundo decreto recuperó medidas de revalorización con efectos económicos desde el 1 de enero.",
+    "limit": "El porcentaje corresponde a la revalorización general de 2025, no a todas las pensiones ni a años posteriores."
+  },
+  "congreso-15-20250122-s89-v1": {
+    "headline": "Primer decreto de pensiones de 2025",
+    "point": "El primer decreto no fue convalidado; un instrumento posterior recuperó medidas.",
+    "limit": "No interpretar el rechazo de este paquete como una supresión definitiva de todas las medidas."
+  },
+  "congreso-15-20260930-s202-v10": {
+    "headline": "Continuidad de la reforma",
+    "point": "Rechazar la devolución permitió continuar la tramitación del proyecto sobre violencia vicaria.",
+    "limit": "No acredita la entrada en vigor ni la aprobación de cada medida de protección."
+  },
+  "congreso-15-20260929-s201-v1": {
+    "headline": "Acceso a la carrera judicial",
+    "point": "Se votaba si tramitar una reforma del curso de selección regulado en el artículo 307 de la Ley Orgánica del Poder Judicial.",
+    "limit": "El recuento no prueba la aprobación formal ni el texto finalmente aplicable."
+  },
+  "congreso-15-20260929-s201-v2": {
+    "headline": "Límite de alcohol al conducir",
+    "point": "La iniciativa proponía reducir la tasa máxima permitida al conducir.",
+    "limit": "No se debe aplicar un nuevo límite por el mero inicio de tramitación; falta comprobar resultado y norma definitiva."
+  },
+  "congreso-15-20260923-s200-v10": {
+    "headline": "Recuperación de La Palma",
+    "point": "Medidas específicas para préstamos agrícolas y acceso a la prestación extraordinaria por cese de actividad.",
+    "limit": "La solicitud de la suspensión del artículo 4 tenía plazo hasta el 15 de octubre de 2026 y requisitos propios."
+  },
+  "congreso-15-20260210-s157-v1": {
+    "headline": "Representación electoral propia",
+    "point": "La reforma posterior reconoció circunscripciones separadas para Ibiza y Formentera.",
+    "limit": "La efectividad electoral se aplazó hasta las primeras elecciones senatoriales posteriores a la entrada en vigor."
+  },
+  "congreso-15-20260127-s156-v1": {
+    "headline": "Decreto de vulnerabilidad derogado",
+    "point": "La falta de convalidación dejó sin efecto el instrumento desde el 28 de enero de 2026.",
+    "limit": "No demuestra que todas las protecciones fueran suprimidas definitivamente por no revisar normas posteriores."
+  },
+  "congreso-15-20260127-s156-v2": {
+    "headline": "Bonificación del transporte",
+    "point": "El decreto convalidado regula ayudas a abonos y títulos multiviaje.",
+    "limit": "La cuantía y elegibilidad varían según servicio, territorio y condiciones."
+  },
+  "congreso-xiv-imv-convalidacion-2020": {
+    "headline": "Ingreso mínimo vital",
+    "point": "El cambio vinculado creó una prestación para hogares en situación de vulnerabilidad económica.",
+    "limit": "No es una renta incondicional: su reconocimiento depende de requisitos y composición del hogar."
+  },
+  "congreso-xiv-rdl-32-2021-convalidacion": {
+    "headline": "Contratación temporal",
+    "point": "La reforma laboral vinculada limitó las causas del contrato de duración determinada.",
+    "limit": "No convierte automáticamente todo contrato existente en indefinido; importa el régimen transitorio."
+  },
+  "voto-congreso-2024-01-18-articulo-49": {
+    "headline": "Derechos de las personas con discapacidad",
+    "point": "La reforma constitucional reconoce derechos, autonomía e inclusión de las personas con discapacidad.",
+    "limit": "No fija por sí sola la cuantía de prestaciones o ayudas individuales."
+  },
+  "congreso-xv-eficiencia-justicia-exp-121-000016": {
+    "headline": "Residencia por inversión",
+    "point": "La ley vinculada suprimió la posibilidad de nuevas solicitudes del régimen de visado por inversión.",
+    "limit": "No confundir el cierre de nuevas solicitudes con la revocación automática de autorizaciones anteriores."
+  },
+  "congreso-xv-s148-v006-dependencia": {
+    "headline": "Dependencia extrema",
+    "point": "El cambio documentado reconoce el grado III+ y acceso a apoyos domiciliarios en el ámbito regulado.",
+    "limit": "No todas las personas en situación de dependencia cumplen los requisitos del grado III+."
+  }
+};
+export function voteReadingAid(vote:CongressVote,legal:readonly LegalStatusItem[]) {
+  const aid=[vote.identity??'',vote.id,...vote.aliases].map(id=>reviewedReadingAids[id]).find(Boolean);
+  if(!aid)return undefined;
+  const sources=readableSourceUrls([vote.explanation?.fact?.resultSource,...(vote.explanation?.fact?.sources??[]),...legal.flatMap(item=>item.sources),...vote.sourceUrls,vote.sessionUrl]).filter(url=>!new URL(url).hostname.endsWith('senado.es'));
+  return sources.length?{...aid,sources}:undefined;
+}

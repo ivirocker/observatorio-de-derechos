@@ -74,3 +74,7 @@ El acceso a novedades incluye contador compacto de siete días; el resumen seman
 Marcador compacto con estado accesible en tarjetas, acciones de ficha agrupadas con foco visible y biblioteca de favoritos y búsquedas. Los enlaces de compartir y aportar evidencia son acciones, no fuentes documentales. Mantener botones táctiles y diseño adaptable.
 
 Seguimiento temático con controles táctiles y recuentos; copia local con selector de archivo, resumen y confirmación de sustitución. Aviso explícito de privacidad para canal público.
+
+## Ficha visual de lectura rápida
+
+Iconografía SVG propia y ligera por tema; recorrido interno por botones accesibles (router por hash), resumen de cuatro dimensiones y lectura individual por acto; límite interpretativo con fuentes. Hitos en orden de fecha, sin completar fechas inexistentes. En móvil, tabla de grupos visualmente reorganizada en tarjetas conservando encabezados, cifras y semántica. No usar rojo/verde para juzgar posiciones políticas ni fotografía decorativa.

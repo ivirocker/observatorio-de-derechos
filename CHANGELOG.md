@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Fichas visuales
+
+- Lectura individual de las 42 fichas seleccionadas, cuatro nuevos resultados contrastados, índice interno, iconos temáticos, resumen, cronología y grupos adaptados a móvil.
+
 ## 2026-12-05 · Alcance material del Observatorio
 
 - Catálogo público limitado a decisiones legislativas relevantes para derechos, obligaciones, prestaciones y garantías. Registro bruto conservado, selección común a todas las vistas y cribado de nuevas incorporaciones.

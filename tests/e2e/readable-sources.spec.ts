@@ -36,6 +36,12 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     const citizen = page.locator('.citizen-summary');
     await expect(citizen).toBeVisible();
     await expect(citizen.locator('.citizen-verification')).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Lo esencial',exact:true})).toBeVisible();
+    await expect(page.locator('.vote-topic-mark svg')).toBeVisible();
+    await expect(page.locator('.vote-essential-grid > div')).toHaveCount(4);
+    await expect(page.locator('.vote-reading-lead'),link+' lectura individual').toBeVisible();
+    await expect(page.locator('.vote-reading-limit')).toContainText('Qué no significa esta votación');
+    await expect(page.getByRole('navigation',{name:'Contenido de la ficha'})).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Cronología de votaciones documentadas' })).toBeVisible();
     await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
     for (const question of ['¿Qué se proponía?', '¿A quién afectaba?', '¿Qué ocurrió?', '¿Qué supuso en la práctica?']) {
@@ -65,4 +71,15 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     expect(hrefs.some(href => href.startsWith('https://'))).toBe(true);
     await expect(page.getByRole('button', { name: /exportar.*json/i })).toHaveCount(0);
   }
+});
+
+test('la navegación interna de la ficha conserva la ruta y el foco',async({page})=>{
+  await page.goto('./#/parlamento/votaciones/congreso-xv-130-10');
+  const nav=page.getByRole('navigation',{name:'Contenido de la ficha'});
+  const before=page.url();
+  await nav.getByRole('button',{name:'Resultado',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Resultado de la votación',exact:true})).toBeFocused();
+  expect(page.url()).toBe(before);
+  await nav.getByRole('button',{name:'Por grupos',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Votos por grupo parlamentario'})).toBeFocused();
 });

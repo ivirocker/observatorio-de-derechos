@@ -1,3 +1,4 @@
+import { DetailIcon } from './VoteDetailVisual';
 import type { CitizenVoteSummary, RelatedVote } from '../data/citizen-vote-summary';
 import { formatDate } from '../design-system/format';
 import { votePath, withParams } from '../navigation/routes';
@@ -16,7 +17,7 @@ export function CitizenVoteOverview({ summary }: { summary: CitizenVoteSummary }
     <p className="citizen-summary-act"><HighlightedText value={summary.act} /></p>
     {summary.scope && <p className="citizen-scope">{summary.scope}</p>}
     <dl className="citizen-summary-facts">
-      <div><dt>¿Qué se proponía?</dt><dd><HighlightedText value={summary.proposal} /></dd></div>
+      <div><dt><DetailIcon name="doc"/>¿Qué se proponía?</dt><dd><HighlightedText value={summary.proposal} /></dd></div>
       {summary.comparison && <div className="citizen-comparison">
         <dt>Antes y propuesta</dt>
         <dd>
@@ -27,9 +28,9 @@ export function CitizenVoteOverview({ summary }: { summary: CitizenVoteSummary }
           <p>{summary.comparison.basis}. La propuesta no equivale al resultado.</p>
         </dd>
       </div>}
-      <div><dt>¿A quién afectaba?</dt><dd>{summary.affected}{summary.context && <p className="vote-source-note">{summary.context}</p>}{summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource}>Fuente sobre los colectivos</a></p>}</dd></div>
-      <div><dt>¿Qué ocurrió?</dt><dd>{summary.outcome}</dd></div>
-      <div><dt>¿Qué supuso en la práctica?</dt><dd><HighlightedText value={summary.consequence} /></dd></div>
+      <div><dt><DetailIcon name="people"/>¿A quién afectaba?</dt><dd>{summary.affected}{summary.context && <p className="vote-source-note">{summary.context}</p>}{summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource}>Fuente sobre los colectivos</a></p>}</dd></div>
+      <div><dt><DetailIcon name="ballot"/>¿Qué ocurrió?</dt><dd>{summary.outcome}</dd></div>
+      <div><dt><DetailIcon name="scale"/>¿Qué supuso en la práctica?</dt><dd><HighlightedText value={summary.consequence} /></dd></div>
     </dl>
     <p className="vote-source-note citizen-summary-source">Consulta la documentación oficial y el contexto legislativo disponibles más abajo.</p>
   </div>;

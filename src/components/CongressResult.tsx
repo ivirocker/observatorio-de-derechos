@@ -57,7 +57,7 @@ export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
         </> : label}</th>)}</tr></thead>
       <tbody>{sorted.map(({ id, label, tallies }) => <tr key={id}>
         <th scope="row">{label}<VoteDistributionBar tallies={tallies} compact /></th>
-        {directions.map(([key]) => <td key={key} data-direction={key}>
+        {directions.map(([key]) => <td key={key} data-direction={key}><span className="group-mobile-direction" aria-hidden="true">{directions.find(direction=>direction[0]===key)?.[1]}</span>
           {tallies[key] === null ? <span className="group-vote-missing">Sin dato</span> :
             <span className={tallies[key] > 0 ? 'group-vote-count' : undefined}>{formatNumber(tallies[key])}</span>}
         </td>)}

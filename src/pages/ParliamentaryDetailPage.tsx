@@ -1,3 +1,4 @@
+import { VoteTopicMark,VoteSectionIndex,VoteReadingPanel,LegalMilestoneTimeline,DetailSourceLink,DetailIcon } from '../components/VoteDetailVisual';
 import { congressFactsReviewedOn } from '../../shared/data/reviewed-congress-facts.ts';
 import { VoteActions } from '../components/PersonalActions';
 import type { PersonalLibrary } from '../data/personal-library';
@@ -145,9 +146,13 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const officialUrl = readableSourceUrl(vote.officialUrl) ?? sessionUrl;
   const groupSources = readableSourceUrls(vote.groups.flatMap(group => group.sources ?? []));
   const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl && !groupSources.includes(url));
+  const legalItems=voteLegalStatus(vote,inventory,catalog);
+  const hasDocuments=Boolean(sessionUrl||officialUrl||documents.length||explanation?.officialText||explanation?.publicationExcerpt||explanation?.initiativeObject);
+  const hasContext=Boolean(initiatives.length||vote.changes.length);
   return <article className="shell page content-section parliamentary-detail vote-detail">
     <a className="breadcrumb" href={back} aria-label={back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : back.split('?')[0] === '#/novedades' ? 'Volver a las novedades' : back.split('?')[0] === '#/seguimiento' ? 'Volver a Mi Observatorio' : 'Volver a las votaciones'}>{back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : back.split('?')[0] === '#/novedades' ? 'Volver a las novedades' : back.split('?')[0] === '#/seguimiento' ? 'Volver a Mi Observatorio' : 'Volver a las votaciones'}</a>
     <header className="vote-hero">
+      <VoteTopicMark topic={vote.topics[0]} />
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
       <h1>{citizenTitle}</h1>
       <p className="vote-source-note">Tema principal: {voteTopics[vote.topics[0]]}{vote.topics.length > 1 && <> · Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</>}</p>
@@ -156,15 +161,16 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       </div>
     </header>
     <VoteActions vote={vote} personal={personal} />
+    <VoteSectionIndex hasDocuments={hasDocuments} hasContext={hasContext} />
+    <VoteReadingPanel vote={vote} summary={citizenSummary} legal={legalItems} />
     <section className="vote-explainer" aria-labelledby="vote-explanation-heading">
       <h2 id="vote-explanation-heading">Qué se votó</h2>
       <CitizenVoteOverview summary={citizenSummary} />
-      <RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome }} back={back} />
       {explanation && !citizenSummary.scope && <p className="vote-source-note vote-scope">{explanation.scope}</p>}
       {(citizenTitle !== vote.title || vote.subject !== citizenTitle) && <details className="right-disclosure vote-technical"><summary>Denominación y objeto oficiales</summary><p>{vote.title}</p>{vote.subject && vote.subject !== vote.title && <p>{vote.subject}</p>}</details>}
       {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
         {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
-          <dt>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning}</dd>
+          <dt><DetailIcon name={index===0?'check':'info'}/>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning}</dd>
         </div>)}
       </dl>}
       {explanation?.detailPending && <div className="vote-review"><strong>Qué está confirmado y qué falta</strong><p>{explanation.detailReason}</p>
@@ -178,16 +184,18 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       {explanation?.fact && explanation.fact.outcome===vote.outcome && <p className="vote-source-note"><a href={explanation.fact.resultSource}>Consultar fuente del resultado formal</a> · Revisión documental <time dateTime={congressFactsReviewedOn}>{formatDate(congressFactsReviewedOn)}</time>.</p>}
     </section>
     <CongressGroups groups={vote.groups} />
-    <LegalStatusOverview items={voteLegalStatus(vote, inventory, catalog)} />
+    <LegalStatusOverview items={legalItems} />
+    <LegalMilestoneTimeline date={vote.date} items={legalItems} />
+<RelatedCitizenVotes rows={relatedCitizenVotes(vote, votes)} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome }} back={back} />
     <details className="right-disclosure vote-documentary-check" aria-label="Estado de la documentación">
-      <summary>Estado de la documentación</summary>
+      <summary id="vote-documentary-check">Estado de la documentación</summary>
       <dl className="vote-documentary-facts">
         <div><dt>Resultado formal</dt><dd>{vote.outcome==='unknown'?'Pendiente de confirmación':'Resultado documentado'}</dd></div>
         <div><dt>Recuento</dt><dd>{registration?.byAssent==='yes'?'Por asentimiento':(['for','against','abstentions'] as const).every(key=>vote.tallies[key]!==null)?'Tres sentidos disponibles':'Datos numéricos incompletos'}</dd></div>
         <div><dt>Desglose de grupos</dt><dd>{vote.groups.length?formatNumber(vote.groups.length)+' grupos registrados':'Pendiente de recuperar'}</dd></div>
         <div><dt>Expediente</dt><dd>{vote.dossier??'Pendiente de identificar'}</dd></div>
         <div><dt>Explicación</dt><dd>{citizenSummary.verification.label}</dd></div>
-        <div><dt>Situación jurídica</dt><dd>{voteLegalStatus(vote,inventory,catalog).some(item=>item.status==='unknown')?'Al menos un alcance pendiente de verificar':'Estado documentado según la revisión indicada'}</dd></div>
+        <div><dt>Situación jurídica</dt><dd>{legalItems.some(item=>item.status==='unknown')?'Al menos un alcance pendiente de verificar':'Estado documentado según la revisión indicada'}</dd></div>
       </dl>
       <p className="vote-source-note">La fecha de adquisición y el resultado del acto no acreditan por sí solos la redacción vigente. Los datos pendientes no se sustituyen por estimaciones.</p>
     </details>
@@ -199,7 +207,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       {officialUrl === sessionUrl && vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
     {documents.length > 0 && <>
       <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos se conservan aquí.</p>
-      <ul>{documents.map((url, index) => <li key={url}><a href={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</a></li>)}</ul>
+      <ul>{documents.map((url, index) => <li key={url}><DetailSourceLink url={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</DetailSourceLink></li>)}</ul>
     </>}
       {explanation?.initiativeObject && <details className="right-disclosure"><summary>Objeto publicado del expediente</summary>
         <p>{explanation.initiativeObject}</p><p className="vote-source-note">Contexto de la iniciativa; no acredita por sí solo el texto de cada enmienda o apartado votado.</p></details>}
@@ -212,7 +220,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
         {explanation.officialText.split('\n').map((line, index) => <p key={index}>{line}</p>)}</details>}
     </section>}
     {(initiatives.length > 0 || vote.changes.length > 0) && <section className="document-section vote-legislation">
-      <h2>Contexto legislativo</h2>
+      <h2 id="vote-context-heading">Contexto legislativo</h2>
       {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}
       {catalog && vote.changes.map((change) => <LinkedLaw key={change.id} change={change} catalog={catalog} />)}
     </section>}

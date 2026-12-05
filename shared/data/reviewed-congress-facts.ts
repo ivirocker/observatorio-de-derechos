@@ -1641,6 +1641,96 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "contentPending": true,
     "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-14-20220203-s149-v1": {
+    "subject": "Proposición de Ley Orgánica por la que se modifica la Ley Orgánica 10/1995",
+    "heading": "Dictámenes de Comisiones sobre iniciativas legislativas",
+    "part": "Votación de la enmienda 7 del Grupo Parlamentario Vasco",
+    "tallies": [
+      39,
+      308,
+      2
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó la enmienda 7.",
+    "proposal": "Introducir una infracción administrativa muy grave por participar en concentraciones a menos de 150 metros de centros habilitados para la interrupción voluntaria del embarazo, cuando los hechos no constituyeran delito.",
+    "affected": "Mujeres que acuden a centros acreditados para interrumpir un embarazo y personas que participan en concentraciones en su entorno.",
+    "consequence": "La enmienda fue rechazada. La zona de 150 metros propuesta no se incorporó mediante este acto; la iniciativa penal siguió su tramitación separada.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=15",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16"
+    ],
+    "dossier": "122/000143"
+  },
+  "congreso-14-20220203-s149-v2": {
+    "subject": "Proposición de Ley Orgánica por la que se modifica la Ley Orgánica 10/1995",
+    "heading": "Dictámenes de Comisiones sobre iniciativas legislativas",
+    "part": "Votación en bloque de las enmiendas presentadas por el Grupo Parlamentario Popular",
+    "tallies": [
+      144,
+      205,
+      0
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó el bloque de enmiendas del Grupo Popular.",
+    "proposal": "Entre las enmiendas publicadas del Grupo Popular, la número 9 proponía suprimir el artículo único que introducía el nuevo delito de acoso. Las números 8, 10 y 11 planteaban suprimir la exposición de motivos y las disposiciones finales.",
+    "affected": "Mujeres que acuden a centros de interrupción voluntaria del embarazo, profesionales sanitarios y personas sujetas a la regulación penal propuesta.",
+    "consequence": "El bloque fue rechazado; no se suprimió el artículo mediante esta votación. No equivale al voto final de la ley.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17"
+    ],
+    "dossier": "122/000143",
+    "contentPending": true,
+    "detailReason": "El Diario acredita el rechazo del bloque y el boletín acredita las enmiendas presentadas. Falta confirmar individualmente todas las enmiendas que seguían vivas en el momento de la votación."
+  },
+  "congreso-15-20260923-s200-v10": {
+    "subject": "Real Decreto-ley 23/2026",
+    "heading": "Convalidación o derogación",
+    "tallies": [
+      300,
+      38,
+      10
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 23/2026.",
+    "proposal": "Facilitar la recuperación económica de La Palma mediante medidas fiscales y financieras. El artículo 4 prevé una nueva suspensión de pagos de determinados préstamos agrícolas; el artículo 5 modifica requisitos de la prestación extraordinaria por cese de actividad de autónomos afectados.",
+    "affected": "Agricultores y autónomos afectados por la erupción y contribuyentes comprendidos en las medidas; también comunidades autónomas en las disposiciones de inversión.",
+    "consequence": "El decreto se mantuvo tras la convalidación del 23 de septiembre. La suspensión de pagos prevista en el artículo 4 comprende, con sus requisitos, octubre de 2026 a marzo de 2027; el plazo de solicitud era hasta el 15 de octubre de 2026. No es una moratoria universal.",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 23/2026",
+      "publishedOn": "2026-09-09",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828"
+    }
+  },
+  "congreso-15-20260210-s157-v1": {
+    "subject": "Proposición del Parlamento de las Illes Balears, de Ley para la reforma del artículo 69.3",
+    "heading": "Toma en consideración de Proposición de reforma constitucional",
+    "tallies": [
+      176,
+      33,
+      138
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso tomó en consideración la reforma constitucional.",
+    "proposal": "Permitir que Ibiza y Formentera sean circunscripciones separadas y que cada isla elija un senador propio.",
+    "affected": "Electores de Ibiza y Formentera.",
+    "consequence": "El acto inició la tramitación. La reforma constitucional posterior se publicó y entró en vigor el 20 de mayo de 2026; la nueva circunscripción produce efectos desde las primeras elecciones senatoriales posteriores a su entrada en vigor.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-10881",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14329"
+    ]
   }
 };
 const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
