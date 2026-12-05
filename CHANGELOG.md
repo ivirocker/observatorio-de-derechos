@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Alcance material del Observatorio
+
+- Catálogo público limitado a decisiones legislativas relevantes para derechos, obligaciones, prestaciones y garantías. Registro bruto conservado, selección común a todas las vistas y cribado de nuevas incorporaciones.
+
 ## 2026-12-05 · Cotejo documental ampliado
 
 - 35 actos adicionales contrastados, nueve votaciones de enmiendas financieras, alertas de contenido parcial y divergencia de abstenciones, corrección de publicación del RDL 30/2021. Separación de carga editorial para preservar el presupuesto inicial.

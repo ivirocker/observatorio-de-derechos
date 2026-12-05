@@ -40,10 +40,12 @@ test('distingue el voto del Congreso de los hitos de iniciativa, aprobación y e
 
 test('la ficha móvil muestra el colectivo de la enmienda y su fuente, sin heredarlo del tema', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('./#/parlamento/votaciones/congreso-15-20260212-s159-v1');
+  await page.goto('./#/parlamento/votaciones/congreso-14-20220203-s149-v1');
   const scope = page.locator('.citizen-summary-facts > div').filter({ has: page.getByText('¿A quién afectaba?', { exact: true }) });
-  await expect(scope).toContainText('Policía Canaria');
-  await expect(scope.getByRole('link', { name: 'Fuente sobre los colectivos' })).toHaveAttribute('href', /BOCG-15-B-97-4/);
-  await page.goto('./#/parlamento/votaciones/congreso-15-20260930-s202-v3');
-  await expect(scope).toContainText('Falta confirmar los colectivos de este apartado concreto');
+  await expect(scope).toContainText('Mujeres que acuden a centros acreditados para interrumpir un embarazo');
+  await expect(scope.getByRole('link', { name: 'Fuente sobre los colectivos' })).toHaveAttribute('href', /BOCG-14-B-167-4/);
+  await page.goto('./#/parlamento/votaciones/congreso-14-20230518-s262-v2');
+  await expect(scope).toContainText('Falta confirmar los colectivos de las enmiendas exactas');
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260212-s159-v1');
+  await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
 });

@@ -61,7 +61,9 @@ test('los enlaces históricos abren las votaciones vinculadas y excluyen las vot
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
   await expect(page.getByRole('link', { name: record })).toHaveAttribute('href', new RegExp(votePath.slice(2) + '\\?volver='));
   await page.goto('./#/iniciativas/congreso-xiv-130-000085');
-  await expect(page.getByRole('status')).toHaveText('2 votaciones documentadas');
+  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.locator('.vote-card')).toHaveCount(1);
+  await expect(page.locator('.vote-card h2')).not.toContainText('tramitación');
   await page.goto('./#/cambios/revalorizacion-pensiones-ipc-2021');
   await expect(page.getByText('Este expediente no tiene votaciones del Congreso documentadas en el corte.')).toBeVisible();
   await page.goto('./#/parlamento/votaciones/voto-senado-2024-01-25-articulo-49');

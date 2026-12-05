@@ -307,3 +307,7 @@ Se elige umbral fijo de siete días entre celebración e incorporación, inclusi
 ## Carga de contenido editorial en paralelo (2026-12-05)
 
 Se carga el módulo de reconciliación de votaciones mediante importación dinámica, en paralelo a los tres cortes oficiales. Así el encabezado y la estructura inicial no esperan a analizar todos los textos editoriales. La vista de votaciones espera al módulo completo, no muestra como desconocidos resultados revisados por una carga incompleta. Si falla ofrece reintento explícito. No se aumenta el presupuesto de 115 kB gzip inicial ni se elimina contenido. La PWA sigue precacheando todos los módulos compilados.
+
+## Alcance material del Observatorio (2026-12-05)
+
+Se separa adquisición de publicación, con decisión por acto y motivo conservado. Se elige un criterio conservador: no basta mencionar un derecho o colectivo, ni tener resultado favorable, ni pertenecer a un expediente relevante; se precisa una decisión material. Las mociones y PNL se excluyen incluso si fueron aprobadas. Los procedimientos auxiliares de decretos quedan fuera de las fichas, sin borrar sus antecedentes. Los nuevos actos ambiguos esperan evidencia; el número público puede crecer más lentamente. Favoritos de actos retirados se preservan localmente y sus rutas explican el alcance. Ver APP-017 y shared/data/congress-scope.ts.

@@ -51,3 +51,7 @@ Los requisitos siguientes proceden del [encargo 004](../prompts/004-definicion-o
 ## Ampliación F11
 
 El [encargo F11](../prompts/029-ampliacion-integral-observatorio-2020.md) exige la búsqueda de propuestas y normas desde 2020, cotejo por colectivo y fases legislativas, evidencia de cada recuento y cobertura pública por fuente. Las puertas editoriales y las pruebas de publicación siguen siendo criterios de aceptación.
+
+## APP-017 · Relevancia material (5 de diciembre de 2026)
+
+Complementa y acota APP-016 por instrucción expresa del usuario. Solo se muestran actos del Congreso con alcance normativo material acreditado o claramente identificado en una decisión legislativa concreta. Se incluyen decisiones favorables y desfavorables, incluida toma en consideración, devolución y enmiendas sustantivas. No se muestran mociones/PNL no vinculantes, trámites auxiliares ni actos organizativos. Los casos dudosos quedan pendientes de selección. La adquisición y evidencia original se conservan; una sola selección alimenta todas las vistas. Pruebas: partición exhaustiva, alias, exclusión en navegación, novedades, comparador y favoritos, entrada automática de una medida concreta, rechazo de casos ambiguos y no vinculantes.

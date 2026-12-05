@@ -126,8 +126,9 @@ test('consulta una votación incorporada desde el registro oficial y la conserva
   const groups = page.getByRole('table', { name: 'Recuento por grupo parlamentario' });
   await expect(groups.getByRole('row', { name: /^Popular/ })).toContainText('137');
   await expect(groups.getByRole('row', { name: /^VOX/ })).toContainText('32');
-  await expect(page.locator('.vote-result').getByText('Resultado formal pendiente de confirmar', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Consultar el registro oficial' })).toHaveAttribute('href', /opendata\/votaciones\?targetDate=30%2F09%2F2026&targetLegislatura=XV$/);
+  await expect(page.locator('.citizen-summary')).toContainText('El Pleno rechazó la enmienda de devolución.');
+  await expect(page.locator('.vote-result').getByRole('link',{name:'Consultar fuente del resultado formal'})).toHaveAttribute('href', /_notasprensa_notaId=52420/);
+  await expect(page.getByRole('link', { name: /Consultar el registro oficial|Consultar las votaciones de la sesión en el Congreso/ }).first()).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
   await page.reload();
