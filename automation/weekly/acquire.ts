@@ -125,7 +125,7 @@ async function collectWindow(from: string, to: string) {
       cacheDirectory: process.env.GITHUB_ACTIONS === 'true' ? sourceCache : undefined }), from, to),
     collectCongress(createSourceClient({ maxRequests: 14, attempts: 2 }), from, to),
   ]);
-  return { ...boe, congress, senate: { status: 'pending' as const, entries: 0, sources: [] } };
+  return { ...boe, congress, senate: { status: 'pending', entries: 0, sources: [] } as WeeklyBatch['senate'] };
 }
 
 const pending = (batch: WeeklyBatch) => batch.congress.status === 'pending' || Boolean(batch.pendingBoe?.length);
