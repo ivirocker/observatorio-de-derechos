@@ -1453,6 +1453,194 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "contentPending": true,
     "detailReason": "El Diario acredita el objeto y el resultado del acto; falta cotejar íntegramente el texto definitivo y las enmiendas incorporadas."
+  },
+  "congreso-14-20200218-s8-v1": {
+    "subject": "forma en que se ha de prestar el juramento o promesa de acatamiento a la Constitución",
+    "heading": "Toma en consideración de Proposición de reforma del Reglamento",
+    "tallies": [
+      148,
+      194,
+      0
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó tomar en consideración la propuesta.",
+    "proposal": "Reformar el Reglamento respecto a la forma de prestar juramento o promesa de acatamiento a la Constitución.",
+    "affected": "Diputados y funcionamiento de la Cámara.",
+    "consequence": "No se inició la tramitación de esta propuesta; no cambió por este acto la regulación del juramento o promesa.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=5",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=5"
+    ],
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-14-20200218-s8-v3": {
+    "subject": "fomentar la natalidad y proteger la familia",
+    "heading": "Proposiciones no de Ley",
+    "tallies": [
+      138,
+      191,
+      11
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó la proposición no de ley.",
+    "proposal": "Impulsar medidas contra el descenso demográfico y de apoyo a la natalidad y las familias, con una enmienda transaccional.",
+    "affected": "Familias y personas potencialmente destinatarias de las medidas.",
+    "consequence": "No se aprobó esta iniciativa de impulso político; no equivale a derogar ayudas existentes ni a rechazar una ley.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=5",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=5"
+    ],
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-14-20220825-s196-v3": {
+    "subject": "Tramitación como Proyecto de Ley por el procedimiento de urgencia del Real Decreto-ley 13/2022",
+    "heading": "Convalidación o derogación",
+    "tallies": [
+      348,
+      1,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Pleno aprobó tramitar el decreto como proyecto de ley por urgencia.",
+    "proposal": "Abrir la tramitación legislativa del decreto sobre cotización por rendimientos y protección por cese de actividad.",
+    "affected": "Personas trabajadoras autónomas.",
+    "consequence": "El acuerdo permite tramitar y enmendar el proyecto; no constituye por sí mismo una nueva modificación de las cotizaciones.",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-204.PDF#page=4",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-204.PDF#page=4",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000085&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "130/000085",
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-15-20260210-s157-v2": {
+    "subject": "garantizar el cumplimiento de la Ley 47/2003",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      172,
+      162,
+      13
+    ],
+    "outcome": "approved",
+    "resultText": "El Pleno acordó tomar en consideración la proposición de ley.",
+    "proposal": "Iniciar la tramitación de la propuesta sobre el cumplimiento de la Ley General Presupuestaria.",
+    "affected": "Administraciones y ciudadanía destinataria de los presupuestos públicos.",
+    "consequence": "La toma en consideración abre la tramitación; no acredita la aprobación definitiva de una reforma.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=50892&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=50892&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=122%2F000241&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "122/000241",
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-15-20260930-s202-v10": {
+    "subject": "enmienda a la totalidad de devolución al Proyecto de Ley Orgánica de medidas en materia de violencia vicaria",
+    "heading": "Debates de totalidad",
+    "tallies": [
+      34,
+      312,
+      0
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó la enmienda de devolución.",
+    "proposal": "Decidir si devolver al Gobierno el proyecto de medidas en materia de violencia vicaria.",
+    "affected": "Mujeres y menores afectados por la violencia vicaria.",
+    "consequence": "El rechazo de la devolución permite que el proyecto continúe su tramitación. No supone por sí solo la entrada en vigor de las medidas.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "121/000106",
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-15-20260923-s200-v1": {
+    "subject": "Variante sur Ferroviaria",
+    "heading": "Proposiciones no de Ley",
+    "tallies": [
+      270,
+      70,
+      8
+    ],
+    "outcome": "approved",
+    "resultText": "El Pleno aprobó la proposición no de ley.",
+    "proposal": "Impulsar actuaciones ferroviarias relacionadas con el corredor atlántico, la Y vasca y medidas de mitigación.",
+    "affected": "Usuarios del ferrocarril, residentes y sectores vinculados al transporte de mercancías.",
+    "consequence": "El acuerdo de impulso político no equivale a la ejecución ni a la financiación automática de las actuaciones.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-15-20260923-s200-v2": {
+    "subject": "aprobación de la Ley de Familias",
+    "heading": "Proposiciones no de Ley",
+    "tallies": [
+      19,
+      177,
+      147
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó la proposición no de ley.",
+    "proposal": "Instar a la aprobación de la Ley de Familias.",
+    "affected": "Familias y personas destinatarias de las políticas de apoyo familiar.",
+    "consequence": "Se rechazó la iniciativa de impulso, no una votación final del articulado de una ley; no se modificaron directamente las prestaciones.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=162%2F000260&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "162/000260",
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-15-20260923-s200-v3": {
+    "subject": "reforma del Estatuto Marco del personal estatutario",
+    "heading": "Mociones consecuencia de interpelaciones urgentes",
+    "tallies": [
+      15,
+      39,
+      294
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó la moción.",
+    "proposal": "Impulsar actuaciones relativas a la reforma del Estatuto Marco del personal estatutario sanitario.",
+    "affected": "Personal estatutario de los servicios de salud.",
+    "consequence": "El rechazo de la moción no modifica por sí solo las condiciones laborales ni impide futuras reformas.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+  },
+  "congreso-15-20260923-s200-v4": {
+    "subject": "revertir los pésimos resultados",
+    "heading": "Mociones consecuencia de interpelaciones urgentes",
+    "tallies": [
+      33,
+      178,
+      137
+    ],
+    "outcome": "rejected",
+    "resultText": "El Pleno rechazó la moción.",
+    "proposal": "Someter a decisión las propuestas del grupo proponente sobre los resultados educativos.",
+    "affected": "Alumnado, familias y comunidad educativa.",
+    "consequence": "No prosperó la moción; no equivale a una modificación de la legislación educativa.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52414&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "contentPending": true,
+    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
   }
 };
 const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
