@@ -73,6 +73,7 @@ export default function PersonalPage({votes,personal}:{votes:readonly CongressVo
       {backupError&&<p role="alert">{backupError}</p>}{backupMessage&&<p aria-live="polite">{backupMessage}</p>}
     </section>
     <section className="personal-section"><h2>Privacidad y participación</h2><p>No se envían tus temas, favoritos ni búsquedas al Observatorio. Compartir o enviar un aviso requiere tu intervención.</p>
+      <aside className="editorial-pending" aria-label="Estado del buzón editorial"><strong>Buzón editorial · Mejora en proceso</strong><p>El envío privado por correo aún no está disponible. Puedes preparar avisos y utilizar el canal público de GitHub.</p></aside>
       <div className="personal-action-row"><a className="button" href={paths.feedback}>Comunicar error o aportar fuente</a><button type="button" className="button" disabled={!favorites.length&&!searches.length&&!topics.length} onClick={()=>setConfirmClear(true)}>Borrar mis datos guardados</button></div>
       {confirmClear&&<div className="personal-clear"><p>Se eliminarán todos tus temas, favoritos y búsquedas de este navegador.</p><div className="personal-action-row"><button type="button" className="button" onClick={()=>{personal.clear();setConfirmClear(false);}}>Confirmar borrado</button><button type="button" className="button" onClick={()=>setConfirmClear(false)}>Cancelar</button></div></div>}
     </section>

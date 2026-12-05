@@ -2,6 +2,7 @@
 
 ## 2026-12-05 · Mi Observatorio
 
+- Buzón editorial privado desactivado expresamente y anunciado como mejora en proceso; se conserva el canal público voluntario.
 - Seguimiento temático, copia local de preferencias y borradores de incidencias públicas con consentimiento.
 - Favoritos, búsquedas guardadas, copia y WhatsApp, y borradores de avisos con fuentes oficiales. Preferencias locales sin cuenta.
 

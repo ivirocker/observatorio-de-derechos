@@ -22,3 +22,5 @@ Para nuevos problemas, registra impacto y evidencia cuando ayuden a reproducirlo
 El registro oficial validado incorpora una muestra con datos por grupo de cada año desde 2020. Los expedientes con evidencia insuficiente muestran el dato pendiente. Quedan la cobertura histórica completa, el cotejo del resultado formal cuando solo consta el recuento y las explicaciones de nuevas medidas. [Lote diario](UPDATE_PIPELINE.md#lote-diario-e-histórico)
 
 **KI-012 · Abierto.** Las notas de votación sin texto exacto siguen parciales. El objeto de expediente recuperado automáticamente no equivale a la redacción concreta de una enmienda; se requiere cotejo adicional de publicación y acto. El diagnóstico de Cloudflare no sustituye el cotejo editorial de borradores.
+
+**KI-004 · Aplazado por decisión del usuario (2026-12-05).** El buzón editorial privado no está disponible; se indica como mejora en proceso. El canal público de GitHub es opcional, requiere cuenta y consentimiento; no equivale a recepción privada. No activar correo hasta autorización posterior y prueba de recepción.

@@ -234,3 +234,8 @@ Fase 6.1 publicada y verificada en [ejecución 47520750492](https://github.com/i
 ### Fase 7.1: temas, copia de preferencias y participación (2026-12-05)
 
 Fase 7 publicada y verificada en [ejecución 47521982135](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47521982135). Se añade seguimiento temático con recuentos, acceso desde filtro y Mi Observatorio, exportación e importación local versionada con vista previa y confirmación. Repositorio público con Issues habilitados: se ofrece abrir borrador de incidencia con aviso y consentimiento, sin publicar automáticamente. No se ha configurado buzón editorial privado: falta dirección autorizada y prueba de recepción; la consulta de variables privadas no está disponible por este conector. Pruebas de migración, copia, datos inválidos, persistencia, móvil y consentimiento. Pendiente nueva CI y publicación.
+
+
+### Fase 7.2: cierre y buzón en proceso (2026-12-05)
+
+Fase 7.1 publicada y verificada en [ejecución 47522819631](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47522819631): pruebas unitarias/integración, compilación/navegador y comprobación HTTPS superadas. Por decisión del usuario, el buzón privado queda explícitamente no disponible y se informa como mejora en proceso en Mi Observatorio y avisos. Se elimina el envío por correo de la vista vigente, independientemente de variables de compilación. Se mantienen los borradores locales y la opción pública de GitHub con consentimiento. Pruebas nuevas comprueban aviso visible y ausencia de mailto antes y después de preparar borrador. Pendiente verificar esta última CI y publicación. KI-004 aplazado por decisión del usuario; cobertura histórica y aceptación física móvil siguen siendo limitaciones conocidas.

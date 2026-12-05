@@ -11,6 +11,7 @@ test('favoritos y búsquedas se conservan y recuperan sin cuenta',async({page})=
   await expect(page.getByRole('button',{name:'Búsqueda guardada',exact:true})).toBeDisabled();
   await page.getByRole('link',{name:'Mi Observatorio',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Votaciones favoritas (1)'})).toBeVisible();
+  await expect(page.getByRole('complementary',{name:'Estado del buzón editorial'})).toContainText('Mejora en proceso');
   await expect(page.getByRole('heading',{name:'Búsquedas guardadas (1)'})).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading',{name:'Votaciones favoritas (1)'})).toBeVisible();
@@ -38,6 +39,10 @@ test('compartir y aportar evidencia prepara acciones explícitas',async({page})=
   await page.getByRole('button',{name:'Compartir por WhatsApp'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-shared',/^https:\/\/wa\.me\/\?text=/);
   await page.getByRole('link',{name:'Comunicar error o aportar fuente'}).click();
+  const mailbox=page.getByRole('complementary',{name:'Estado del buzón editorial'});
+  await expect(mailbox).toContainText('Mejora en proceso');
+  await expect(mailbox).toContainText('todavía no está disponible');
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await page.getByLabel('Tipo de aviso').selectOption({label:'Aportar fuente oficial'});
   await page.getByLabel('Descripción',{exact:true}).fill('Revisar el contenido con esta fuente oficial.');
   await page.getByRole('button',{name:'Preparar aviso'}).click();
@@ -46,6 +51,7 @@ test('compartir y aportar evidencia prepara acciones explícitas',async({page})=
   await page.getByRole('button',{name:'Preparar aviso'}).click();
   await expect(page.getByLabel('Texto para revisar')).toHaveValue(/congreso-xv-130-10/);
   await expect(page.getByRole('status')).toContainText('todavía no ha recibido');
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await page.getByRole('button',{name:'Copiar borrador'}).click();
   await expect(page.getByText('Borrador copiado.',{exact:true})).toBeVisible();
   const publicDraft=page.getByRole('button',{name:'Abrir borrador en GitHub'});
