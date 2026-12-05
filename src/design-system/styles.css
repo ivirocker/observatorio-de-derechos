@@ -142,7 +142,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .lead { color: var(--muted); max-width: 64ch; font-size: clamp(1.05rem, 1.55vw, 1.25rem); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; padding: 0; border: 0; }
 
-.site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.site-header { position: sticky; inset-block-start: 0; z-index: 21; flex-shrink: 0; border-bottom: 1px solid var(--line); background: var(--paper); padding-block-start: env(safe-area-inset-top, 0px); }
 .header-layout { display: flex; position: relative; align-items: center; gap: clamp(.85rem, 2vw, 2rem); min-height: 4.65rem; }
 .brand { display: flex; flex: none; gap: .75rem; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.04; }
 .brand:hover, .footer-brand:hover { color: var(--accent); text-decoration: underline; }
@@ -999,7 +999,7 @@ summary:hover { text-decoration: underline; }
 .vote-reading-metric span{font-size:.77rem;line-height:1.4;color:var(--muted)}
 
 /* Primary civic navigation: persistent across routes, without covering the document. */
-:root { --primary-nav-space: calc(6.5rem + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom: var(--primary-nav-space); }
+:root { --primary-nav-space: calc(6.5rem + env(safe-area-inset-bottom, 0px)); scroll-padding-top: var(--site-header-height, 4.75rem); scroll-padding-bottom: var(--primary-nav-space); }
 #root { padding-bottom: var(--primary-nav-space); }
 .primary-nav {
   position: fixed; inset-inline: 0; bottom: 0; z-index: 20;
@@ -1032,6 +1032,7 @@ summary:hover { text-decoration: underline; }
   .primary-nav-link:has(.primary-nav-news) { padding-inline-end: 1.65rem; }
 }
 @media print {
+  .site-header { position: static; }
   .primary-nav { display: none; }
   #root { padding-bottom: 0; }
 }

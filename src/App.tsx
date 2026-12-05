@@ -142,7 +142,6 @@ export function App() {
   function renderPage() {
     if (!showList && route.page !== 'vote' && route.page !== 'compare' && route.page !== 'news' && route.page !== 'following' && route.page !== 'feedback') return <section className="shell content-section page">
       <h1>Página no encontrada</h1>
-      <a href={paths.parliament}>Volver a las votaciones</a>
     </section>;
     if (builderFailed) return <section className="shell content-section page"><h1>No se pudieron cargar las votaciones</h1><p role="alert">No se pudo cargar el módulo de documentación. No se mostrarán resultados incompletos por este fallo.</p><button className="button" type="button" onClick={() => window.location.reload()}>Reintentar</button></section>;
     if (loading) return <BrandedLoading>Cargando las votaciones…</BrandedLoading>;
@@ -163,11 +162,10 @@ export function App() {
       return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} personal={personal} />;
     }
     const omitted=route.page==='vote'?selection?.excluded.get(route.id):undefined;
-    if(omitted)return <section className="shell content-section page"><h1>{omitted.state==='pending'?'Votación pendiente de revisión de alcance':'Votación fuera del alcance del Observatorio'}</h1><p>{omitted.reason}</p><p>El registro original se conserva para comprobación documental. El catálogo público se centra en decisiones legislativas que afectan directamente a derechos, obligaciones, prestaciones o garantías de la ciudadanía.</p><a href={paths.parliament}>Volver a las votaciones</a></section>;
+    if(omitted)return <section className="shell content-section page"><h1>{omitted.state==='pending'?'Votación pendiente de revisión de alcance':'Votación fuera del alcance del Observatorio'}</h1><p>{omitted.reason}</p><p>El registro original se conserva para comprobación documental. El catálogo público se centra en decisiones legislativas que afectan directamente a derechos, obligaciones, prestaciones o garantías de la ciudadanía.</p></section>;
     return <section className="shell content-section page">
       <h1>{partial ? 'Votación no disponible' : 'Votación no encontrada'}</h1>
       {partial && <p role="alert">{unavailable}</p>}
-      <a href={paths.parliament}>Volver a las votaciones</a>
     </section>;
   }
 

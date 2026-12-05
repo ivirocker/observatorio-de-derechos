@@ -29,7 +29,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByRole('region', { name: 'Impacto por colectivo' }).getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
   await page.getByText('Ver diferencias cuantificadas', { exact: true }).click();
   await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
-  await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular$/);
   const groupFilter = page.getByRole('combobox', { name: 'Grupo parlamentario', exact: true });
   await expect(groupFilter).toHaveValue('grupo:popular');
@@ -71,7 +71,7 @@ test('excluye mociones no vinculantes incluso si están verificadas y permite vo
   await page.goto('./#/parlamento/votaciones/congreso-xv-91-3');
   await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
   await expect(page.locator('.vote-detail')).toHaveCount(0);
-  await page.getByRole('link',{name:'Volver a las votaciones'}).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(page.locator('.vote-card').first()).toBeVisible();
 });
 

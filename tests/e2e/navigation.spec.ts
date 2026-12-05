@@ -23,17 +23,23 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
     expect(rect!.y).toBeGreaterThan(0);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const header = await page.getByRole('banner').boundingBox();
+  expect(header!.y).toBeCloseTo(0, 0);
+  expect(header!.height).toBeGreaterThanOrEqual(44);
   const footer = await page.locator('.site-footer').boundingBox();
   const bar = await nav.boundingBox();
   expect(footer!.y + footer!.height).toBeLessThanOrEqual(bar!.y + 1);
   await compare.click();
   await expect(page.getByRole('heading', { name: 'Cómo vota cada partido', exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(compare).toHaveAttribute('aria-current', 'page');
   await news.click();
   await expect(page.getByRole('heading', { name: 'Noticias y novedades', exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(news).toHaveAttribute('aria-current', 'page');
   await personal.click();
   await expect(page.getByRole('heading', { name: 'Mi Observatorio', exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(personal).toHaveAttribute('aria-current', 'page');
   await votes.click();
   await expect(page).toHaveURL(/#\/parlamento\?year=2024$/);
@@ -41,4 +47,25 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(nav).toBeVisible();
   await expect(nav.getByRole('link')).toHaveCount(4);
+});
+
+test('la cabecera fija no tapa el índice de una ficha ni duplica los enlaces de regreso', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const header = page.getByRole('banner');
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' });
+  await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: 'Votaciones', exact: true })).toHaveAttribute('aria-current', 'location');
+  await page.getByRole('navigation', { name: 'Contenido de la ficha' }).getByRole('button', { name: 'Resultado', exact: true }).click();
+  const heading = page.getByRole('heading', { name: 'Resultado de la votación', exact: true });
+  await expect(heading).toBeFocused();
+  const top = await header.boundingBox();
+  const target = await heading.boundingBox();
+  const bottom = await nav.boundingBox();
+  expect(top!.y).toBeCloseTo(0, 0);
+  expect(target!.y).toBeGreaterThanOrEqual(top!.y + top!.height - 1);
+  expect(target!.y + target!.height).toBeLessThanOrEqual(bottom!.y);
+  await nav.getByRole('link', { name: 'Votaciones', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Votaciones del Congreso', exact: true })).toBeVisible();
 });

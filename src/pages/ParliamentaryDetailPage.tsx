@@ -150,7 +150,6 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const hasDocuments=Boolean(sessionUrl||officialUrl||documents.length||explanation?.officialText||explanation?.publicationExcerpt||explanation?.initiativeObject);
   const hasContext=Boolean(initiatives.length||vote.changes.length);
   return <article className="shell page content-section parliamentary-detail vote-detail">
-    <a className="breadcrumb" href={back} aria-label={back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : back.split('?')[0] === '#/novedades' ? 'Volver a las novedades' : back.split('?')[0] === '#/seguimiento' ? 'Volver a Mi Observatorio' : 'Volver a las votaciones'}>{back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : back.split('?')[0] === '#/novedades' ? 'Volver a las novedades' : back.split('?')[0] === '#/seguimiento' ? 'Volver a Mi Observatorio' : 'Volver a las votaciones'}</a>
     <header className="vote-hero">
       <VoteTopicMark topic={vote.topics[0]} />
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>

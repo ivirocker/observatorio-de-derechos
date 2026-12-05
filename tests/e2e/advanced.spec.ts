@@ -26,7 +26,7 @@ test('las secciones retiradas quedan fuera de la navegación y sus rutas antigua
     await page.goto('./#/' + route);
     await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
   }
-  await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso' })).toBeVisible();
 });
 

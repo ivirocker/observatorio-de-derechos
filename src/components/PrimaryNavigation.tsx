@@ -55,7 +55,7 @@ export function PrimaryNavigation({ route, hash, params, newsInput }: {
   const topic = isVoteTopic(requestedTopic) ? requestedTopic : '';
   const year = readSearchValue(sourceParams, 'year');
   const listHref = listPage ? hash || paths.home : validBack && backSection === 'votes' ? validBack :
-    lastList || withParams(paths.parliament, { topic, year });
+    route.page === 'vote' && !validBack ? paths.parliament : lastList || withParams(paths.parliament, { topic, year });
   const targets: Record<Section, string> = {
     votes: listHref,
     compare: route.page === 'compare' ? hash : validBack && backSection === 'compare' ? validBack : withParams(paths.compare, { topic, year }),

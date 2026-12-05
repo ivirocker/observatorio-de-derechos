@@ -21,7 +21,7 @@ test('novedades distingue categorías, conserva filtros y enlaza las fichas',asy
   await expect(entries.first().locator('.news-kind')).toHaveText('Votaciones celebradas');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
   await entries.first().getByRole('heading').getByRole('link').click();
-  await page.getByRole('link',{name:'Volver a las novedades',exact:true}).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Novedades: noticias y novedades' }).click();
   await expect(page.getByLabel('Periodo de novedades')).toHaveValue('90');
   await expect(page.getByRole('button',{name:/Votaciones celebradas/})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:/Incorporaciones históricas/}).click();
@@ -35,7 +35,7 @@ test('el resumen semanal conserva los filtros vigentes al regresar de una ficha'
   const link=summary.locator('.news-weekly-latest a').first();
   await expect(link).toBeVisible();
   await link.click();
-  await page.getByRole('link',{name:'Volver a las novedades',exact:true}).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Novedades: noticias y novedades' }).click();
   await expect(page.getByLabel('Periodo de novedades')).toHaveValue('90');
   await expect(page.getByRole('button',{name:/Incorporaciones históricas/})).toHaveAttribute('aria-pressed','true');
 });

@@ -30,7 +30,6 @@ export default function NewsPage({ votes, register, checkedOn, catalog, inventor
   const set = (key:string,value:string)=>replaceParams({days:days===7?'':String(days),type:kind,[key]:value,page:key==='page'?value:''});
   const back = withParams(paths.news,{days:days===7?'':String(days),type:kind,page:currentPage>1?String(currentPage):''});
   return <section className="shell page content-section news-page">
-    <a className="breadcrumb" href={paths.parliament} aria-label="Volver a las votaciones">Volver a las votaciones</a>
     <header className="vote-index-header"><h1>Noticias y novedades</h1><p className="lead">Qué ha ocurrido y qué se ha incorporado al Observatorio.</p>
       <p className="vote-coverage">Congreso y normas vinculadas. Cobertura parcial desde 2020.{checkedOn && <> Última consulta automática: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</>}</p></header>
     <section className="news-weekly-summary" aria-labelledby="weekly-summary-heading">

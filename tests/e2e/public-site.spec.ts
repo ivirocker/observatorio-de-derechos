@@ -97,7 +97,7 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await topic.selectOption('igualdad-y-no-discriminacion');
   await page.getByRole('link', { name: record }).click();
   await expect(page.getByText('Tema principal: Igualdad y discapacidad', { exact: false })).toBeVisible();
-  await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(topic).toHaveValue('igualdad-y-no-discriminacion');
   await expect(year).toHaveValue('2024');
   await expect(search).toHaveValue('BOE-A-2024-3099');
@@ -131,7 +131,7 @@ test('los accesos rápidos por temas sincronizan selección, recuento y filtros 
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
   await labor.click();
   await page.getByRole('link', { name: 'Reducción de la jornada laboral a 37,5 horas' }).click();
-  await page.getByRole('link', { name: 'Volver a las votaciones' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(labor).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Quitar tema' }).click();
   await expect(topic).toHaveValue('');
@@ -150,7 +150,7 @@ test('la situación jurídica se filtra de forma independiente y conserva los cr
   for (const card of await cards.all()) await expect(card.locator('.vote-legal-preview')).toContainText('Derogada');
   await cards.first().getByRole('heading', { level: 2 }).getByRole('link').click();
   await expect(page.getByRole('region', { name: 'Situación jurídica de la medida' })).toContainText('Derogada');
-  const back = page.getByRole('link', { name: 'Volver a las votaciones', exact: true });
+  const back = page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true });
   await expect(back).toHaveAttribute('href', /legal=repealed/);
   await back.click();
   await expect(legal).toHaveValue('repealed');

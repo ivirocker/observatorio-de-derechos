@@ -237,3 +237,5 @@ Revisión complementaria: la primera CI 47534499081 superó 62 pruebas de navega
 Revisar el resultado de Actions para el commit de navegación principal, incluido `tests/e2e/navigation.spec.ts`, y verificar el SHA de Pages. La barra reutiliza las cuatro rutas existentes; no se modificaron fichas ni fuentes. Pendiente comprobar dispositivo Android real y publicación.
 
 La primera ejecución falló en el presupuesto de JavaScript, antes de Playwright. El contador se carga ahora de forma diferida; conservar el límite de 115 kB y verificar el nuevo despliegue.
+
+Verificada la publicación de la barra inferior en [47536454021](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47536454021). Siguiente ajuste: cabecera fija y navegación inferior como único retorno general; mantener el contexto de los enlaces de ficha, los filtros y los destinos del índice interno. Revisar la nueva CI y SHA público.

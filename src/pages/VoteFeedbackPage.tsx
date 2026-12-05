@@ -3,7 +3,7 @@ import type { CongressVote } from '../data/congress-votes';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { correctionDraft } from '../data/corrections';
 import { readableSourceUrl } from '../data/readable-sources';
-import { paths,votePath } from '../navigation/routes';
+import { votePath } from '../navigation/routes';
 
 export default function VoteFeedbackPage({vote,version}:{vote?:CongressVote;version:string}) {
   const [result,setResult]=useState<{draft:ReturnType<typeof correctionDraft>}|{error:string}|null>(null);
@@ -27,7 +27,6 @@ export default function VoteFeedbackPage({vote,version}:{vote?:CongressVote;vers
     try{await navigator.clipboard.writeText(draft.body);setCopy('Borrador copiado.');}catch{setCopy('Selecciona el texto del borrador y cópialo manualmente.');}
   }
   return <section className="shell content-section page feedback-page">
-    <a className="breadcrumb" href={vote?votePath(vote.id):paths.following} aria-label={vote?'Volver a la ficha':'Volver a Mi Observatorio'}>{vote?'Volver a la ficha':'Volver a Mi Observatorio'}</a>
     <h1>Comunicar un error o aportar una fuente</h1>
     <p className="lead">Ayuda a mejorar la precisión del Observatorio con documentación oficial.</p>
     {vote&&<p>Ficha: <a href={votePath(vote.id)}>{citizenVoteTitle(vote)}</a></p>}

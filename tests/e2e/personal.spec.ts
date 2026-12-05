@@ -17,7 +17,7 @@ test('favoritos y búsquedas se conservan y recuperan sin cuenta',async({page})=
   await expect(page.getByRole('heading',{name:'Votaciones favoritas (1)'})).toBeVisible();
   await page.getByRole('link',{name:'Reducción de la jornada laboral a 37,5 horas'}).click();
   await expect(page.getByRole('button',{name:/Quitar de favoritos:/})).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('link',{name:'Volver a Mi Observatorio',exact:true}).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Mi espacio: Mi Observatorio' }).click();
   await page.getByRole('region',{name:'Búsquedas guardadas (1)'}).getByRole('link').click();
   await expect(page.getByLabel('Año de votación')).toHaveValue('2025');
   await expect(page.getByLabel('Asunto o expediente')).toHaveValue('121/000058');

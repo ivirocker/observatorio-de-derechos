@@ -49,7 +49,6 @@ export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly
     seen.add(key);return [{item,vote}];
   });
   return <section className="shell content-section page personal-page">
-    <a className="breadcrumb" href={paths.parliament} aria-label="Volver a las votaciones">Volver a las votaciones</a>
     <h1>Mi Observatorio</h1><p className="lead">Tus temas, favoritos y búsquedas guardadas.</p>
     <p className="vote-source-note">Sin cuenta ni sincronización entre dispositivos. Los datos se guardan en este navegador; pueden desaparecer si borras sus datos.</p>
     {!personal.persistent&&<p className="vote-source-note">Almacenamiento restringido: las selecciones solo duran esta sesión.</p>}

@@ -22,7 +22,7 @@ test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comp
   await expect(page.getByRole('checkbox', { name: 'Popular (PP)', exact: true })).toBeChecked();
   await row.getByRole('link').click();
   await expect(page.getByRole('heading', { name: 'Reducción de la jornada laboral a 37,5 horas', exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Volver a la comparación' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Comparar: cómo vota cada partido' }).click();
   await expect(page.getByRole('checkbox', { name: 'Socialista (PSOE)', exact: true })).toBeChecked();
   await expect(page.getByLabel('Periodo')).toHaveValue('2025');
   await page.getByRole('button', { name: 'Limpiar selección' }).click();
@@ -53,7 +53,7 @@ test('filtra discrepancias y comparte un enlace reproducible con todos los crite
   await expect(filter).toBeChecked();
   await expect(page.getByRole('checkbox',{name:'Popular (PP)',exact:true})).toBeChecked();
   await table.getByRole('link',{name:'Reducción de la jornada laboral a 37,5 horas'}).click();
-  await page.getByRole('link',{name:'Volver a la comparación'}).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Comparar: cómo vota cada partido' }).click();
   await expect(filter).toBeChecked();
   await filter.uncheck();
   await expect(page.getByRole('status')).toContainText('actos del catálogo');

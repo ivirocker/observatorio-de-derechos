@@ -56,7 +56,6 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
   }
   const toggle = (key: string) => set('groups', (selectedKeys.includes(key) ? selectedKeys.filter(item => item !== key) : [...selectedKeys,key].slice(0,maxGroups)).join(','));
   return <section className="shell page content-section group-comparison">
-    <a className="breadcrumb" href={withParams(paths.parliament, { topic, year })}>Volver a las votaciones</a>
     <header className="vote-index-header">
       <h1>Cómo vota cada partido</h1>
       <p className="lead">Compara las votaciones de los grupos parlamentarios por tema y periodo.</p>
