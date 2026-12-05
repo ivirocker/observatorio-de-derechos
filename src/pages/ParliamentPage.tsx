@@ -177,9 +177,9 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         {checkedOn && <span>Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></span>}
       </p>
     </header>}
-    {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <TopicQuickAccess selected={topic} counts={counts} recent={recent} onSelect={id => set('topic', id)} />
+      {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
       <div className="vote-search-fields">
       <label className="field"><span>Tema</span><select name="topic" aria-label="Tema" value={topic} onChange={(event) => set('topic', event.target.value)}>
         <option value="">Todos los temas ({formatNumber(matching.length)})</option>
