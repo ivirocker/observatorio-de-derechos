@@ -127,8 +127,9 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
   const record = 'inventory' in vote.record ? vote.record.inventory : undefined;
   const registration = 'register' in vote.record ? vote.record.register : undefined;
   const initiatives = inventory?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)) ?? [];
-  const explanation = initiatives[0]?.summary?.text ?? vote.changes[0]?.summary;
-  const meanings = [record?.forMeaning, record?.againstMeaning];
+  const editorial = initiatives[0]?.summary?.text ?? vote.changes[0]?.summary;
+  const explanation = vote.explanation;
+  const meanings = [record?.forMeaning?.text ?? explanation?.forMeaning, record?.againstMeaning?.text ?? explanation?.againstMeaning];
   return <article className="shell page content-section parliamentary-detail vote-detail">
     <a className="breadcrumb" href={back}>Volver a las votaciones</a>
     <header className="vote-hero">
@@ -140,14 +141,14 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
     </header>
     <section className="vote-explainer" aria-labelledby="vote-explanation-heading">
       <h2 id="vote-explanation-heading">Qué se votó</h2>
-      {registration ? <>
-        {vote.subject && <p>{vote.subject}</p>}
-        <p className="vote-source-note">Descripción del Congreso. La explicación de la medida está pendiente.</p>
-      </> : <p>{explanation ?? (vote.subject || vote.title)}</p>}
-      {!registration && !record && vote.subject && vote.subject !== vote.title && <p className="vote-source-note">{vote.subject}</p>}
+      <p>{explanation?.summary ?? editorial ?? (vote.subject || vote.title)}</p>
+      {editorial && explanation && editorial !== explanation.summary && <p>{editorial}</p>}
+      {explanation && <p className="vote-source-note">{explanation.scope}</p>}
+      {explanation?.detailPending && <p className="vote-source-note">El objeto y la fase constan en la fuente oficial. El detalle del texto o de las medidas concretas está pendiente de cotejo; no se ha inferido.</p>}
+      {!explanation && vote.subject && vote.subject !== vote.title && <p className="vote-source-note">Objeto oficial: {vote.subject}</p>}
       {(meanings[0] || meanings[1]) && <dl className="vote-meaning">
         {meanings.map((meaning, index) => meaning && <div key={index} data-direction={index === 0 ? 'for' : 'against'}>
-          <dt>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning.text}</dd>
+          <dt>{index === 0 ? 'Qué significaba votar a favor' : 'Qué significaba votar en contra'}</dt><dd>{meaning}</dd>
         </div>)}
       </dl>}
     </section>
@@ -158,6 +159,8 @@ export function VoteDetailPage({ vote, catalog, inventory, back }: {
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
     </section>
     <CongressGroups groups={vote.groups} />
+    {vote.sessionUrl && <p className="vote-source"><a href={vote.sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
+      {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
     {vote.officialUrl && <p className="vote-source"><a href={vote.officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</a></p>}
     {vote.sourceUrls.some((url) => url !== vote.officialUrl) && <details className="right-disclosure vote-technical">
       <summary>Otras fuentes de esta misma votación</summary>

@@ -39,7 +39,9 @@ export function consolidateCongressRegister(votes: readonly CongressRegisterVote
     const richer = Boolean(prior.groups.length) !== Boolean(vote.groups.length) ? (prior.groups.length ? prior : vote) : undefined;
     const latest = richer ?? (vote.retrievedOn > prior.retrievedOn || (vote.retrievedOn === prior.retrievedOn && vote.url > prior.url) ? vote : prior);
     const older = latest === prior ? vote : prior;
-    rows.set(key, { ...latest, dossier: latest.dossier ?? older.dossier });
+    rows.set(key, { ...latest, dossier: latest.dossier ?? older.dossier,
+      ...(latest.detailUrl || older.detailUrl ? { detailUrl: latest.detailUrl ?? older.detailUrl } : {}),
+      ...(latest.initiativeUrl || older.initiativeUrl ? { initiativeUrl: latest.initiativeUrl ?? older.initiativeUrl } : {}) });
   }
   return [...rows.values()];
 }

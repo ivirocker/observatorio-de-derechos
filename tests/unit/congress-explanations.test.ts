@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest';
+import { congressSessionUrl, explainCongressRecord } from '../../shared/data/congress-explanations.ts';
+import { parseCongressYear, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
+const url = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion202/20260930/Votacion010/VOT_20260930153547.json';
+const row: CongressRegisterVote = { url, sha256: 'a'.repeat(64), date: '2026-09-30', title: 'Votación de la enmienda a la totalidad de devolución a un proyecto',
+  heading: 'Debates de totalidad de iniciativas legislativas.', subject: null, subsection: [], dossier: null,
+  byAssent: 'no', retrievedOn: '2026-10-01', tallies: { for: 1, against: 2, abstentions: 0 }, groups: [] };
+describe('explicación de los actos y fuentes oficiales', () => {
+  it('ofrece una página humana por fecha y legislatura', () => {
+    expect(congressSessionUrl(row.date, 15)).toBe('https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV');
+  });
+  it('no confunde una devolución con aprobar la ley', () => {
+    const explanation = explainCongressRecord(row);
+    expect(explanation.forMeaning).toContain('Devolver el proyecto');
+    expect(explanation.againstMeaning).toContain('Rechazar la devolución');
+  });
+  it('conserva apartado específico de un voto nuevo y marca revisión pendiente', () => {
+    const result = explainCongressRecord({ ...row, url: url.replace('Votacion010', 'Votacion099'), title: 'Moción sobre transporte',
+      heading: 'Mociones consecuencia de interpelaciones urgentes', subsection: ['Punto 3.'] });
+    expect(result.summary).toContain('Punto 3.');
+    expect(result.detailPending).toBe(true);
+    expect(result.scope).toContain('no modifica por sí sola una ley');
+  });
+  it('rechaza PDF de otro acto', () => {
+    expect(() => parseCongressYear([{ ...row, detailUrl: url.replace('Votacion010', 'Votacion011').replace('.json', '.pdf') }], '2026')).toThrow('no corresponde');
+  });
+});

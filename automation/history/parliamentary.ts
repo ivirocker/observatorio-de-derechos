@@ -6,7 +6,7 @@ import { createSourceClient, publicSourceUrl, sourceText, SourceError, type Sour
 import { congressVoteLinks } from '../weekly/parliament.ts';
 import { date } from '../../shared/validation/fields.ts';
 import { SCOPE_START } from '../../shared/model/dataset.ts';
-import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
+import { congressSourceKey, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { collectCongressRecord, publishCongressRegister } from './congress-register.ts';
 
 const congressPage = 'https://www.congreso.es/es/opendata/votaciones';
@@ -17,7 +17,7 @@ const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-
 type Kind = typeof kinds[number];
 const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
   'congress-vote', 'congress-session', 'congress-vote', 'senate-dossier', 'congress-vote', 'congress-initiatives'];
-type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string };
+type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
 type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
 
@@ -65,7 +65,11 @@ function enqueue(state: State, job: Job) {
   const old = state.jobs[id];
   if (!old) state.jobs[id] = { ...job, attempts: 0 };
   else if (old.url !== job.url) state.jobs[id] = { ...old, ...job, attemptedOn: undefined };
-  else if (job.dossier) old.dossier = job.dossier;
+  else {
+    if (job.dossier) old.dossier = job.dossier;
+    if (job.detailUrl) old.detailUrl = job.detailUrl;
+    if (job.initiativeUrl) old.initiativeUrl = job.initiativeUrl;
+  }
 }
 
 export async function acquireParliament(client: SourceClient, state: State, today: string, limit: number) {
@@ -165,16 +169,31 @@ export async function acquireParliament(client: SourceClient, state: State, toda
           for (const day of dates) enqueue(state, { kind: 'congress-session', url: congressCatalogue(next.legislature, day), legislature: next.legislature, day });
         }
         const dossiers = new Map<string, string>();
+        const details = new Map<string, string>();
+        for (const match of html.matchAll(/\bhref\s*=\s*["']((?:https:\/\/www\.congreso\.es)?\/webpublica\/opendata\/votaciones\/Leg\d+\/Sesion\d+\/\d{8}\/Votacion\d+\/VOT_\d+\.pdf(?:#page=\d+)?)["']/gi)) {
+          const detail = new URL(match[1]!, congressPage).href;
+          const key = congressSourceKey(detail)?.id;
+          if (key) details.set(key, detail);
+        }
+        const initiatives = new Map<string, string>();
         if (next.kind === 'congress-session') {
           for (const card of html.split(/<div\s+id="accordionEst\d+"/i).slice(1)) {
             const dossier = /_iniciativas_id=(\d{3}(?:\/|%2f)\d{6})["&]/i.exec(card)?.[1]?.replace(/%2f/i, '/');
             const cardLinks = congressVoteLinks(card);
-            if (dossier && cardLinks.length === 1) dossiers.set(cardLinks[0]!, dossier);
+            const href = [...card.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1] ?? '').find((value) => /_iniciativas_id=/i.test(value));
+            if (dossier) for (const link of cardLinks) {
+              dossiers.set(link, dossier);
+              if (href) {
+                const target = new URL(href.replaceAll('&amp;', '&'), congressPage);
+                if (target.protocol === 'https:' && ['www.congreso.es', 'congreso.es'].includes(target.host) && target.searchParams.get('_iniciativas_id') === dossier) initiatives.set(link, target.href);
+              }
+            }
           }
         }
         for (const url of links) {
           const [, legislature, year, month, day] = /\/Leg(\d+)\/Sesion\d+\/(\d{4})(\d{2})(\d{2})\//i.exec(url) ?? [];
-          enqueue(state, { kind: 'congress-vote', url, legislature: legislature ?? '', day: [year, month, day].join('-'), dossier: dossiers.get(url) });
+          enqueue(state, { kind: 'congress-vote', url, legislature: legislature ?? '', day: [year, month, day].join('-'), dossier: dossiers.get(url),
+            detailUrl: details.get(congressSourceKey(url)?.id ?? ''), initiativeUrl: initiatives.get(url) });
         }
         next.hash = source.sha256;
       }
@@ -247,8 +266,8 @@ async function main() {
   const report = parliamentaryCoverage(state, today);
   await writeJson('data/history/parliamentary', 'acquisition.json', state);
   await writeJson('public/data', 'parliamentary-coverage.json', report);
-  await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier }) =>
-    vote ? [{ ...vote, dossier: dossier ?? vote.dossier }] : []), today);
+  await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier, detailUrl, initiativeUrl }) =>
+    vote ? [{ ...vote, dossier: dossier ?? vote.dossier, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: initiativeUrl ?? vote.initiativeUrl }] : []), today);
   console.log(JSON.stringify(report));
 }
 

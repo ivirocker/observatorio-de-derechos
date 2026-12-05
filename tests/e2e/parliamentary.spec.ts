@@ -91,7 +91,7 @@ test('consulta una votación incorporada desde el registro oficial y la conserva
   await expect(groups.getByRole('row', { name: /^Popular/ })).toContainText('136');
   await expect(groups.getByRole('row', { name: /^VOX/ })).toContainText('32');
   await expect(page.getByText('Resultado formal pendiente', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Consultar el registro oficial' })).toHaveAttribute('href', /VOT_20260930153547\.json$/);
+  await expect(page.getByRole('link', { name: 'Consultar el registro oficial' })).toHaveAttribute('href', /opendata\/votaciones\?targetDate=30%2F09%2F2026&targetLegislatura=XV$/);
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
   await page.reload();

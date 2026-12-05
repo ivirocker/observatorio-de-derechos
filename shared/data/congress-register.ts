@@ -1,6 +1,6 @@
 import { SCOPE_START } from '../model/dataset.ts';
 import { count, date, text } from '../validation/fields.ts';
-import { arrayOf, distinct, invalid, nullable, objectOf, oneOf, type Infer } from '../validation/schema.ts';
+import { arrayOf, distinct, invalid, nullable, objectOf, oneOf, optional, type Infer } from '../validation/schema.ts';
 
 export const congressRegisterPath = 'congress/index.json';
 export const congressYearPath = (year: string) => 'congress/' + year + '.json';
@@ -19,11 +19,12 @@ const rowSchema = objectOf({
   url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
   dossier: nullable(text), byAssent: oneOf('yes', 'no'), retrievedOn: date, tallies: directionCounts,
   groups: arrayOf(objectOf({ label: text, tallies: directionCounts })),
+  detailUrl: optional(text), initiativeUrl: optional(text),
 });
 const indexSchema = objectOf({
   schemaVersion: oneOf(1), checkedOn: date, years: arrayOf(objectOf({ year: yearValue, sha256: hash, count })),
 });
-export type CongressRegisterVote = Infer<typeof rowSchema>;
+export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'detailUrl' | 'initiativeUrl'> & { detailUrl?: string; initiativeUrl?: string };
 export type CongressRegisterIndex = Infer<typeof indexSchema>;
 
 export function congressSourceKey(address: string) {
@@ -55,6 +56,14 @@ export function parseCongressYear(value: unknown, year: string) {
     if (!source || !row.url.endsWith('.json') || /[?#]/.test(row.url) || row.date !== source.date || !row.date.startsWith(year + '-') ||
         row.date < SCOPE_START || row.retrievedOn < row.date || (row.dossier && !/^\d{3}\/\d{6}$/.test(row.dossier))) {
       invalid('votación del Congreso', 'la identidad de la fuente no coincide.');
+    }
+    if (row.detailUrl && (!/\.pdf(?:#page=\d+)?$/i.test(row.detailUrl) || congressSourceKey(row.detailUrl)?.id !== source?.id)) {
+      invalid('votación del Congreso', 'el detalle PDF no corresponde al acto.');
+    }
+    if (row.initiativeUrl) {
+      const address = new URL(row.initiativeUrl);
+      if (address.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(address.host) || address.username || address.password ||
+          address.searchParams.get('_iniciativas_id') !== row.dossier) invalid('votación del Congreso', 'expediente oficial incoherente.');
     }
     distinct(row.groups, ({ label }) => label, 'grupos parlamentarios');
     for (const key of ['for', 'against', 'abstentions'] as const) {
