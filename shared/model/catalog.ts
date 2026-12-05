@@ -31,6 +31,8 @@ export interface Vote {
   chamber: string;
   legislature?: string;
   sessionKey?: string;
+  itemKey?: string;
+  evidenceIds?: string[];
   parties?: string[];
   groups?: {
     name: string; parties: string[]; for: number | null; against: number | null; abstentions: number | null;

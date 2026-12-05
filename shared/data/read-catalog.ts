@@ -98,6 +98,7 @@ export function projectDataset(dataset: Dataset): Catalog {
         });
         return {
           id: vote.id, legislature: vote.legislature.toUpperCase(), sessionKey: vote.sessionKey,
+          itemKey: vote.itemKey, evidenceIds: vote.verification.evidenceIds,
           parties: [...new Set(breakdown.flatMap((row) => row.parties))], groups: breakdown,
           chamber: institutions[vote.chamber], stage: vote.stage, subject: vote.subject, outcome: vote.outcome,
           date: vote.heldOn,

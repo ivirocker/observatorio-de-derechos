@@ -5,7 +5,8 @@ import { releasePath } from '../../shared/model/catalog.ts';
 import { archiveManifestPath, compareVersions, dataVersion, historyPath, shardPath, tablesPath } from '../../shared/model/dataset.ts';
 import type { Dataset } from '../../shared/model/dataset.ts';
 import { parseParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
-import { congressRegisterPath, congressYearPath, readCongressRegister } from '../../shared/data/congress-register.ts';
+import { validateCongressIdentities } from '../../shared/data/congress-identity.ts';
+import { congressRegisterPath, congressYearPath, readCongressRegister, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { parseManifest, parseRelease } from '../../shared/validation/catalog.ts';
 import { indexById, parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
 import { object } from '../../shared/validation/fields.ts';
@@ -113,8 +114,10 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
     .map((path) => /^releases\/([^/]+)\/manifest\.json$/.exec(path)?.[1])
     .filter((version): version is string => Boolean(version));
   const expected = new Set(['manifest.json']);
+  let register: readonly CongressRegisterVote[] = [];
   if (files.includes(congressRegisterPath)) {
-    const { index } = await readCongressRegister((path) => readFile(new URL(path, dataRoot), 'utf8'));
+    const { index, votes } = await readCongressRegister((path) => readFile(new URL(path, dataRoot), 'utf8'));
+    register = votes;
     expected.add(congressRegisterPath);
     for (const { year } of index.years) expected.add(congressYearPath(year));
   }
@@ -239,5 +242,6 @@ export async function validatePublicData(dataRoot: URL = projectData): Promise<D
       }
     }
   }
+  validateCongressIdentities(previous, inventory, register);
   return previous;
 }

@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
 import { parseCongressRegisterIndex, parseCongressYear,
-  congressYearMaxBytes, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
+  congressYearMaxBytes, congressSourceKey, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { writeJson } from './checkpoints.ts';
 import type { createCongressConnector } from '../sources/congress.ts';
 import { SourceError } from '../sources/http.ts';
 import { SCOPE_START } from '../../shared/model/dataset.ts';
+import { isDeepStrictEqual } from 'node:util';
 
 export async function collectCongressRecord(congress: ReturnType<typeof createCongressConnector>, url: string, today: string,
   dossier?: string): Promise<CongressRegisterVote> {
@@ -19,9 +20,30 @@ export async function collectCongressRecord(congress: ReturnType<typeof createCo
   };
 }
 
+/** Reintentos y variantes de URL de una misma votación no generan otra fila. */
+export function consolidateCongressRegister(votes: readonly CongressRegisterVote[]) {
+  const rows = new Map<string, CongressRegisterVote>();
+  for (const vote of votes) {
+    const key = congressSourceKey(vote.url)?.id;
+    if (!key) throw new Error('Identidad oficial ausente: ' + vote.url);
+    const prior = rows.get(key);
+    if (!prior) { rows.set(key, vote); continue; }
+    if (!isDeepStrictEqual(prior.tallies, vote.tallies) || prior.byAssent !== vote.byAssent ||
+        (prior.dossier && vote.dossier && prior.dossier !== vote.dossier) ||
+        (prior.groups.length && vote.groups.length && !isDeepStrictEqual(prior.groups, vote.groups))) {
+      throw new Error('Versiones incompatibles de la votación ' + key + '. Requiere cotejo.');
+    }
+    const latest = vote.retrievedOn > prior.retrievedOn || (vote.retrievedOn === prior.retrievedOn && vote.url > prior.url) ? vote : prior;
+    const older = latest === prior ? vote : prior;
+    rows.set(key, { ...latest, dossier: latest.dossier ?? older.dossier, groups: latest.groups.length ? latest.groups : older.groups });
+  }
+  return [...rows.values()];
+}
+
 export async function publishCongressRegister(votes: readonly CongressRegisterVote[], today: string, directory = 'public/data/congress') {
   const grouped = new Map<string, CongressRegisterVote[]>();
-  for (const vote of votes) {
+  const consolidated = consolidateCongressRegister(votes);
+  for (const vote of consolidated) {
     const year = vote.date.slice(0, 4);
     const rows = grouped.get(year) ?? [];
     rows.push(vote);
@@ -40,5 +62,5 @@ export async function publishCongressRegister(votes: readonly CongressRegisterVo
     years: years.map(({ year, votes, sha256 }) => ({ year, sha256, count: votes.length })) });
   await Promise.all(years.map(({ year, votes }) => writeJson(directory, year + '.json', votes)));
   await writeJson(directory, 'index.json', index);
-  console.log('Votaciones oficiales incorporadas al registro: ' + votes.length);
+  console.log('Votaciones oficiales incorporadas al registro: ' + consolidated.length);
 }
