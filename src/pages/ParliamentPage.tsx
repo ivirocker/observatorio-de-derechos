@@ -1,4 +1,4 @@
-import { lazy,Suspense } from 'react';
+import { lazy,Suspense, type ReactNode, type PointerEvent } from 'react';
 import type { ScopeCounts } from '../../shared/data/congress-scope.ts';
 const DocumentaryCoverage=lazy(()=>import('../components/DocumentaryCoverage'));
 import { readSearchValue } from '../data/search-criteria';
@@ -23,6 +23,50 @@ import { formatDate, formatNumber, shortDate } from '../design-system/format';
 import { detailPath, initiativePath, paths, replaceParams, votePath, withParams } from '../navigation/routes';
 
 const pageSize = 20;
+
+// A single semantic link remains the keyboard and assistive-technology target.
+// The surrounding surface is a pointer shortcut, not a second focusable control.
+function VoteCardSurface({ children }: { children: ReactNode }) {
+  const gesture = useRef<{ id: number; x: number; y: number; moved: boolean; active: boolean } | null>(null);
+  function track(event: PointerEvent<HTMLElement>) {
+    const start = gesture.current;
+    if (start?.active && start.id === event.pointerId &&
+        Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) start.moved = true;
+  }
+  return <article className="vote-card"
+    onPointerDown={event => {
+      if (!event.isPrimary) {
+        if (gesture.current) gesture.current.moved = true;
+        return;
+      }
+      gesture.current = event.button === 0
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, active: true }
+        : null;
+    }}
+    onPointerMove={track}
+    onPointerUp={event => {
+      track(event);
+      if (gesture.current?.id === event.pointerId) gesture.current.active = false;
+    }}
+    onPointerCancel={() => { if (gesture.current) { gesture.current.moved = true; gesture.current.active = false; } }}
+    onDragStart={() => { if (gesture.current) gesture.current.moved = true; }}
+    onClickCapture={event => {
+      if (event.detail > 0 && gesture.current?.moved) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }}
+    onClick={event => {
+      if (event.defaultPrevented || event.detail === 0 || event.button !== 0 ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!(event.target instanceof Element) ||
+          event.target.closest('a,button,input,select,textarea,summary,label,[role="button"],[contenteditable]')) return;
+      const selection = window.getSelection();
+      if (selection?.toString() && (event.currentTarget.contains(selection.anchorNode) ||
+          event.currentTarget.contains(selection.focusNode))) return;
+      event.currentTarget.querySelector<HTMLAnchorElement>('h2 a')?.click();
+    }}>{children}</article>;
+}
 
 export function ParliamentPage({ votes, params, related, checkedOn, inventory, catalog, personal, scopeCounts }: {
   votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string; inventory?: ParliamentaryInventory; catalog?: Catalog; personal: PersonalLibrary; scopeCounts?: ScopeCounts;
@@ -179,7 +223,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     </div>
     {visible.length ? <ul className="vote-list">
       {visible.slice((page - 1) * pageSize, page * pageSize).map((vote) => <li key={vote.id}>
-        <article className="vote-card">
+        <VoteCardSurface>
           <div className="card-meta"><span>{vote.stage}</span><div className="card-meta-actions"><time dateTime={vote.date}>{shortDate(vote.date)}</time><FavoriteButton vote={vote} personal={personal} compact/></div></div>
           <p className="vote-card-subject">Tema: {voteTopics[vote.topics[0]]}{vote.topics.length > 1 && <> · {vote.topics.slice(1).map(id => voteTopics[id]).join(' · ')}</>}</p>
           <div className="card-facts">
@@ -191,7 +235,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
           {'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
           {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
             ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies} />}
-        </article>
+        </VoteCardSurface>
       </li>)}
     </ul> : <EmptyState>{related && !available.length
       ? 'Este expediente no tiene votaciones del Congreso documentadas en el corte.'
