@@ -107,3 +107,7 @@ Los títulos de las tarjetas se presentan sin subrayado permanente, con flecha d
 ## Tarjetas de novedades (2026-12-05)
 
 El listado de Novedades reutiliza `VoteCard` y `.vote-list`, con los mismos tokens, jerarquía, recuentos, márgenes y comportamiento de Votaciones. La etiqueta superior identifica el tipo de hecho y la fecha se refiere al hecho; si no es una votación celebrada se explicita la fecha del acto vinculado y a qué corresponde su recuento. La descripción y fuentes de cada novedad se conservan; el desplegable no activa la tarjeta. El resumen semanal permanece compacto para no duplicar el listado. Sin nuevos colores políticos ni dependencias.
+
+## Novedades: propuesta de rediseño fase 1
+
+En la rama de revisión, el encabezado breve precede a los botones de periodo. El resumen del intervalo distingue Actualidad (votaciones y hitos de normas) de Archivo y mejoras (altas históricas y correcciones), y sus indicadores actúan como filtros. La ficha comparte superficie, tipografía y gestos con Votaciones, pero prioriza el título y el hecho fechado. Los recuentos parlamentarios solo se muestran en las tarjetas de votaciones recientes; el resto remite a la ficha relacionada. Las fuentes y la metodología se mantienen accesibles en desplegables. Los recuentos son de hechos, no de leyes ni derechos ganados. La aprobación y pruebas de navegador están pendientes.

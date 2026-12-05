@@ -34,7 +34,7 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(compare).toHaveAttribute('aria-current', 'page');
   await news.click();
-  await expect(page.getByRole('heading', { name: 'Noticias y novedades', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Novedades', exact: true })).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(news).toHaveAttribute('aria-current', 'page');
   await personal.click();

@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-05 · Novedades, rediseño fase 1 (propuesta sin publicar)
+
+- Separación de actualidad y archivo editorial, con periodos de 7/30/90 días, recuentos filtrables y sin repetir titulares en el resumen.
+- Fichas con el título antes del contexto; se conserva el recuento en votaciones recientes y se evita atribuirlo a hitos del BOE o correcciones. Metodología plegable, estado vacío y aviso de datos parciales.
+- Conserva catálogo, fuentes, navegación, gestos y enlaces antiguos. Pruebas Playwright actualizadas para siete anchos y ambos temas; ejecución en GitHub Actions y aprobación de publicación pendientes.
+
 ## 2026-12-05 — Márgenes y gestos de fichas
 
 - Restaurado el relleno de la síntesis ciudadana y reforzado el reflujo de textos y recuentos en móvil.
