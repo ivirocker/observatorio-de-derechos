@@ -360,3 +360,9 @@ La rama `review/novedades-fase-1` contiene la propuesta; no se ha integrado en m
 - Fuentes del hecho y del contexto diferenciadas, textos sin truncado y pruebas de regresión de rechazo, hitos y cobertura pendiente. Sin nuevas afirmaciones jurídicas ni modificación del catálogo. Pruebas y publicación pendientes de comprobación y autorización.
 
 Rama de revisión `review/novedades-fase-2`. Reutiliza el contenido documentado existente; no constituye un nuevo cotejo jurídico ficha por ficha. El despliegue de la fase 1 se verificó en https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47565522360. La fase 2 se valida mediante CI de PR; no se declara superada antes del resultado.
+
+## 2026-12-05 · Novedades, fase 3 (revisión)
+
+- Búsqueda sin tildes y por todos los términos; filtros combinables de tema, tipo, periodo y temas seguidos. Recuentos de la sección sobre resultados filtrados y contador general semanal independiente, compartido desde App. Selectores nativos etiquetados, cronología por fecha real y carga progresiva; los enlaces antiguos de página se interpretan como número de bloques visibles.
+- Retorno con filtros y posición local de sesión; compartir el hecho por su identificador y fecha, con API nativa o copia de enlace. Los enlaces no contienen preferencias. Mi espacio enlaza a las novedades de temas seguidos. Sin nuevos datos, dependencias ni servicios externos.
+- Se añaden pruebas unitarias y de navegador. Pendientes CI y autorización de publicación. Fase 2 publicada y verificada por HTTPS en la ejecución 47567721256.

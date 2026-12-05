@@ -54,6 +54,8 @@ export function PrimaryNavigation({ route, hash, params, newsInput }: {
   }, []);
   const listPage = isList(route.page);
   const [lastList, setLastList] = useState('');
+  const [lastNews, setLastNews] = useState('');
+  useEffect(()=>{if(route.page==='news')setLastNews(hash||paths.news);},[route.page,hash]);
   useEffect(() => {
     if (listPage) setLastList(hash || paths.home);
   }, [listPage, hash]);
@@ -73,7 +75,7 @@ export function PrimaryNavigation({ route, hash, params, newsInput }: {
   const targets: Record<Section, string> = {
     votes: listHref,
     compare: route.page === 'compare' ? hash : validBack && backSection === 'compare' ? validBack : withParams(paths.compare, { topic, year }),
-    news: route.page === 'news' ? hash : validBack && backSection === 'news' ? validBack : paths.news,
+    news: route.page === 'news' ? hash : validBack && backSection === 'news' ? validBack : lastNews || paths.news,
     following: route.page === 'following' ? hash : validBack && backSection === 'following' ? validBack : paths.following,
   };
 

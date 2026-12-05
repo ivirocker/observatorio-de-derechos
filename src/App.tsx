@@ -3,6 +3,8 @@ import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type R
 import { SiteHeader } from './components/SiteHeader';
 import { PrimaryNavigation } from './components/PrimaryNavigation';
 import { madridDay } from './data/recent-votes';
+import { useDocumentedNews } from './data/use-documented-news';
+import { newsPeriod, newsEventDate } from './data/news-filters';
 import { loadCatalog, type CatalogResult } from './data/catalog';
 import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
 import { useCongressRegister } from './data/congress-register';
@@ -65,6 +67,9 @@ export function App() {
   const selection = useMemo(() => buildVotes?.(legacy?.release.changes ?? [], parliament.data, register.data?.votes,
     legacy?.release.evidence), [buildVotes, legacy, parliament.data, register.data]);
   const votes = selection?.votes ?? [];
+  const today = madridDay();
+  const newsParams = route.page === 'news' ? params : route.page === 'vote' && params.get('volver')?.startsWith(paths.news) ? pageParams(params.get('volver')!) : new URLSearchParams();
+  const news = useDocumentedNews({votes,register:register.data?.votes,catalog:legacy,inventory:parliament.data,today,days:newsPeriod(newsParams),end:newsEventDate(newsParams,today)});
   const vote = route.page === 'vote' ? votes.find(({ id, aliases }) => id === route.id || aliases.includes(route.id)) : undefined;
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
@@ -156,7 +161,7 @@ export function App() {
       <p role="alert">{unavailable}</p>
       <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
     </section>;
-    if (route.page === 'news') return <NewsPage votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} personal={personal} />;
+    if (route.page === 'news') return <NewsPage news={news} votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} personal={personal} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
     if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} personal={personal} scopeCounts={selection?.counts} />;
     if (vote) {
@@ -176,7 +181,7 @@ export function App() {
   return (
     <>
       <SiteHeader atIndex={atIndex} readingKey={route.page === 'vote' && vote ? pathname : undefined} updateInfo={updateInfo} pwa={pwa} />
-      <PrimaryNavigation route={route} hash={hash} params={params} newsInput={showList && available && !loading && !builderFailed ? { votes, register: register.data?.votes, catalog: legacy, inventory: parliament.data, today: madridDay(), days: 7 } : undefined} />
+      <PrimaryNavigation route={route} hash={hash} params={params} newsInput={available && !loading && !builderFailed ? news : undefined} />
       <main id="contenido" tabIndex={-1}>
         {(catalogNotice || (partial && !loading) || parliamentCopy || registerCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
           <div className="shell pwa-bar-inner">
