@@ -47,6 +47,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
   const registered = 'register' in vote.record ? vote.record.register : undefined;
   const row = documentedInitiative(vote, initiatives);
   const explanation = vote.explanation;
+  const fact = explanation?.fact?.outcome === vote.outcome ? explanation?.fact : undefined;
   const scope = explanation?.scope ?? '';
   const isReturn = record?.stage === 'return-amendment' || scope.startsWith('Devolución del proyecto');
   const isRatification = record?.stage === 'ratification' || scope.startsWith('Convalidación de un decreto-ley');
@@ -69,28 +70,28 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : 'El Congreso ' + verb + ' el texto o la decisión sometida a esta votación.';
   const affected = row?.collectiveIds.length ? row.collectiveIds.map(collectiveLabel).join(', ')
     : vote.changes.length ? [...new Set(vote.changes.flatMap(change => change.collectives))].join(', ') || 'Pendiente de identificar.'
-    : 'Colectivos concretos pendientes de identificar documentalmente.';
+    : fact?.affected ?? 'Colectivos concretos pendientes de identificar documentalmente.';
   // Use one clear statement about the act, leaving the measure and subsequent effect to separate rows.
   const act = row && isReturn ? 'Se votó si devolver el proyecto al Gobierno, no la aprobación definitiva de la ley.'
     : row && isRatification ? 'Se votó si mantener el decreto-ley o rechazar su convalidación.'
     : row && isBillProcedure ? 'Se votó abrir una tramitación legislativa urgente, distinta de la convalidación del decreto.'
     : row && isMotion ? 'Se votó una petición parlamentaria no vinculante.'
     : explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
-  const proposal = row?.proposed?.text ?? (explanation && !explanation.detailPending
+  const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
     ? 'El contenido documentado se describe en «Qué se votó».'
     : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
-  const consequence = row?.resulting?.text ??
+  const consequence = row?.resulting?.text ?? fact?.consequence ??
     (isMotion ? 'Esta petición parlamentaria no modifica por sí sola una ley. Su ejecución requiere comprobación independiente.'
       : isBillProcedure ? 'Este trámite no sustituye la convalidación ni modifica por sí solo el régimen del decreto. Falta documentar los hitos posteriores.'
       : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.');
   return {
-    act, proposal, affected, outcome, consequence,
+    act, proposal, affected, outcome: row ? outcome : fact?.resultText ?? outcome, consequence,
     verification: citizenExplanationLevel(vote,initiatives) === 'documented'
       ? { level: 'documented', label: 'Resumen con respaldo documental', detail: 'Propuesta y consecuencia acreditadas en el expediente revisado. No garantiza una revisión de todas las medidas ni de su vigencia actual.' }
       : citizenExplanationLevel(vote,initiatives) === 'partial'
-        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: 'El asunto cuenta con una explicación editorial; pueden faltar colectivos, resultado formal o efectos jurídicos.' }
+        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: fact ? 'El resultado formal y el alcance histórico descrito están acreditados; la revisión de todos los artículos y de su vigencia actual puede estar pendiente.' : 'El asunto cuenta con una explicación editorial; pueden faltar colectivos, resultado formal o efectos jurídicos.' }
         : { level: 'pending', label: 'Resumen pendiente de completar', detail: 'La información disponible identifica el acto, pero faltan comprobaciones de su contenido o efectos.' },
-    scope: row && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
+    scope: (row || fact) && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
       : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'
       : undefined,
     context: row ? undefined : vote.changes.length ? 'Los colectivos indicados corresponden a las normas vinculadas; no acreditan el alcance completo de esta votación.' : undefined,

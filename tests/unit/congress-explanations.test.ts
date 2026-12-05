@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { reviewedCongressFact,reviewedCongressFacts } from '../../shared/data/reviewed-congress-facts.ts';
+import { congressVotes } from '../../src/data/congress-votes';
 import { describe, expect, it } from 'vitest';
 import { congressSessionUrl, explainCongressRecord } from '../../shared/data/congress-explanations.ts';
 import { extractCongressPublications, extractInitiativeObject, canonicalCongressInitiative } from '../../automation/history/parliamentary.ts';
@@ -48,4 +51,21 @@ describe('explicación de los actos y fuentes oficiales', () => {
   it('rechaza PDF de otro acto', () => {
     expect(() => parseCongressYear([{ ...row, detailUrl: url.replace('Votacion010', 'Votacion011').replace('.json', '.pdf') }], '2026')).toThrow('no corresponde');
   });
+});
+
+it('vincula resultados cotejados con el acto exacto y no con el mero recuento',()=>{
+  const rows=Array.from({length:7},(_,i)=>String(2020+i)).flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
+  const matched=rows.filter(row=>reviewedCongressFact(row));
+  expect(matched).toHaveLength(Object.keys(reviewedCongressFacts).length);
+  for(const row of matched){
+    const fact=reviewedCongressFact(row)!;
+    const vote=congressVotes([],undefined,[row])[0]!;
+    expect(vote.outcome).toBe(fact.outcome);
+    expect(vote.sourceUrls).toContain(fact.resultSource);
+    expect(reviewedCongressFact({...row,subject:'Otro acto'})).toBeUndefined();
+  }
+  const procedural=rows.find(row=>reviewedCongressFact(row)?.law);
+  expect(reviewedCongressFact({...procedural!,subject:'Tramitación como Proyecto de Ley '+procedural!.subject})).toBeUndefined();
+  const commission=matched.find(row=>reviewedCongressFact(row)?.tallies);
+  expect(reviewedCongressFact({...commission!,tallies:{...commission!.tallies,for:0}})).toBeUndefined();
 });

@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Auditoría fase 2
+
+- Resultados formales y contexto de 24 actos cotejados con BOE y Diario de Sesiones, estado documental de fichas, indicadores de cobertura y refuerzo de adquisición prioritaria.
+
 ## 2026-12-05 · Consolidación funcional de auditoría
 
 - Avisos de registro parcial o en copia, novedades de categoría estable, deduplicación documental de hitos, filtro de explicaciones, retorno y validación de filtros guardados.

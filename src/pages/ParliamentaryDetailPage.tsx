@@ -1,3 +1,4 @@
+import { congressFactsReviewedOn } from '../../shared/data/reviewed-congress-facts.ts';
 import { VoteActions } from '../components/PersonalActions';
 import type { PersonalLibrary } from '../data/personal-library';
 import { LegalStatusOverview } from '../components/LegalStatusOverview';
@@ -19,7 +20,7 @@ import { RightDates, RightSources } from '../components/RightDetailParts';
 import { impactTone } from '../components/ImpactAssessment';
 import { categoryLabel, collectiveLabel, effectLabel, initiativeStatus, legalLabel, proposalLabel, typeLabel,
   verificationLabel } from '../data/parliamentary';
-import { formatDate } from '../design-system/format';
+import { formatDate, formatNumber } from '../design-system/format';
 import { LinkedLaw } from './DetailPage';
 
 const milestones = {
@@ -174,9 +175,22 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
+      {explanation?.fact && explanation.fact.outcome===vote.outcome && <p className="vote-source-note"><a href={explanation.fact.resultSource}>Consultar fuente del resultado formal</a> · Revisión documental <time dateTime={congressFactsReviewedOn}>{formatDate(congressFactsReviewedOn)}</time>.</p>}
     </section>
     <CongressGroups groups={vote.groups} />
     <LegalStatusOverview items={voteLegalStatus(vote, inventory, catalog)} />
+    <details className="right-disclosure vote-documentary-check" aria-label="Estado de la documentación">
+      <summary>Estado de la documentación</summary>
+      <dl className="vote-documentary-facts">
+        <div><dt>Resultado formal</dt><dd>{vote.outcome==='unknown'?'Pendiente de confirmación':'Resultado documentado'}</dd></div>
+        <div><dt>Recuento</dt><dd>{Object.values(vote.tallies).every(value=>value!==null)?'Tres sentidos disponibles':registration?.byAssent==='yes'?'Por asentimiento':'Datos numéricos incompletos'}</dd></div>
+        <div><dt>Desglose de grupos</dt><dd>{vote.groups.length?formatNumber(vote.groups.length)+' grupos registrados':'Pendiente de recuperar'}</dd></div>
+        <div><dt>Expediente</dt><dd>{vote.dossier??'Pendiente de identificar'}</dd></div>
+        <div><dt>Explicación</dt><dd>{citizenSummary.verification.label}</dd></div>
+        <div><dt>Situación jurídica</dt><dd>{voteLegalStatus(vote,inventory,catalog).some(item=>item.status==='unknown')?'Al menos un alcance pendiente de verificar':'Estado documentado según la revisión indicada'}</dd></div>
+      </dl>
+      <p className="vote-source-note">La fecha de adquisición y el resultado del acto no acreditan por sí solos la redacción vigente. Los datos pendientes no se sustituyen por estimaciones.</p>
+    </details>
     {(sessionUrl || officialUrl || documents.length > 0 || explanation?.officialText || explanation?.publicationExcerpt || explanation?.initiativeObject) && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
       <h2 id="vote-documents-heading">Documentación oficial</h2>
     {sessionUrl && sessionUrl !== officialUrl && <p className="vote-source"><a href={sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>

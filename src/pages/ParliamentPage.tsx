@@ -1,3 +1,5 @@
+import { lazy,Suspense } from 'react';
+const DocumentaryCoverage=lazy(()=>import('../components/DocumentaryCoverage'));
 import { readSearchValue } from '../data/search-criteria';
 import { citizenExplanationLevel } from '../data/citizen-vote-summary';
 import { FavoriteButton } from '../components/PersonalActions';
@@ -101,6 +103,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </p>
       {related && <a href={paths.parliament}>Ver todas las votaciones</a>}
     </header>
+    {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
     <div className="comparison-entry"><a className="button comparison-entry-link" href={withParams(paths.compare, { topic, year })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9V3"/></svg>Cómo vota cada partido</a><a className="button comparison-entry-link" href={paths.news}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Noticias y novedades<span className="news-entry-count" aria-label={news.state === 'loading' ? 'Consultando novedades de los últimos 7 días' : formatNumber(news.week.length)+' novedades documentadas en los últimos 7 días'+(news.partial?', recuento parcial':'')}>{news.state==='loading'?'…':formatNumber(news.week.length)}{news.partial&&news.state!=='loading'?'*':''}</span></a><a className="button comparison-entry-link" href={paths.following}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Mi Observatorio</a></div>
     {news.partial && news.state!=='loading' && <p className="vote-topic-help">* Recuento semanal parcial: alguna fuente o el historial no está disponible.</p>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">

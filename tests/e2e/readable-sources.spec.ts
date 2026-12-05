@@ -30,6 +30,7 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await expect(legal.locator('.vote-legal-label').first()).toBeVisible();
     const actualLegal = [...new Set(await legal.locator('.vote-legal-label').allTextContents())].join(' · ');
     expect(actualLegal, link + ' situación jurídica en listado y ficha').toBe(expectedLegal);
+    await expect(page.getByText('Estado de la documentación',{exact:true})).toBeVisible();
     const citizen = page.locator('.citizen-summary');
     await expect(citizen).toBeVisible();
     await expect(citizen.locator('.citizen-verification')).toBeVisible();

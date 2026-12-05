@@ -65,7 +65,16 @@ export async function publishCongressRegister(votes: readonly CongressRegisterVo
     const prior = await readCongressRegister(path => readFile(join(directory, path.replace(/^congress\//, '')), 'utf8'));
     previous = new Map(prior.votes.map(row => [congressSourceKey(row.url)!.id, row]));
   }
-  for (const row of consolidated) {
+  const incoming = new Map(consolidated.map(row=>[congressSourceKey(row.url)!.id,row]));
+  for(const [id,prior] of previous??[]) {
+    if(!incoming.has(id)) { incoming.set(id,prior); continue; }
+    const next=incoming.get(id)!;
+    if(!isDeepStrictEqual(prior.tallies,next.tallies)||prior.byAssent!==next.byAssent) {
+      console.warn('Discrepancia de recuento en '+id+'; se conserva el registro publicado hasta cotejo.');
+      incoming.set(id,prior);
+    }
+  }
+  for (const row of incoming.values()) {
     const id = congressSourceKey(row.url)!.id;
     const firstRecordedOn = previous ? previous.has(id) ? previous.get(id)?.firstRecordedOn : today : undefined;
     const vote = { ...row, firstRecordedOn };
@@ -87,5 +96,5 @@ export async function publishCongressRegister(votes: readonly CongressRegisterVo
     years: years.map(({ year, votes, sha256 }) => ({ year, sha256, count: votes.length })) });
   await Promise.all(years.map(({ year, votes }) => writeJson(directory, year + '.json', votes)));
   await writeJson(directory, 'index.json', index);
-  console.log('Votaciones oficiales incorporadas al registro: ' + consolidated.length);
+  console.log('Votaciones oficiales incorporadas al registro: ' + incoming.size);
 }

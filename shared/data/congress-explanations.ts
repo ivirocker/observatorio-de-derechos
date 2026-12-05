@@ -1,3 +1,4 @@
+import { reviewedCongressFact,type ReviewedCongressFact } from './reviewed-congress-facts.ts';
 import { congressSourceKey, type CongressRegisterVote, type CongressPublicationExcerpt } from './congress-register.ts';
 import { reviewedCongressNotes } from './congress-explanation-notes.ts';
 
@@ -12,12 +13,13 @@ export function congressSessionUrl(day: string, legislature: string | number) {
 }
 
 export type VoteExplanation = { summary: string; forMeaning?: string; againstMeaning?: string;
-  scope: string; sources: string[]; detailPending: boolean; dossier?: string; locator?: string; detailReason?: string; officialText?: string; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt };
+  scope: string; sources: string[]; detailPending: boolean; fact?: ReviewedCongressFact; dossier?: string; locator?: string; detailReason?: string; officialText?: string; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt };
 
 /** No infiere el contenido de una enmienda ni su resultado formal a partir del título de la iniciativa. */
 export function explainCongressRecord(row: CongressRegisterVote): VoteExplanation {
   const source = congressSourceKey(row.url);
   const note = source && reviewedCongressNotes[source.id];
+  const fact = reviewedCongressFact(row);
   const heading = row.heading ?? '';
   const subject = row.subject ?? row.title;
   const sub = row.subsection.join(' · ');
@@ -30,6 +32,12 @@ export function explainCongressRecord(row: CongressRegisterVote): VoteExplanatio
     'Devolver el proyecto y detener su tramitación en esos términos.', 'Rechazar la devolución y permitir que siga tramitándose.');
   else if (/toma en consideraci[oó]n/.test(all)) stage = meanings('Inicio de tramitación, no aprobación definitiva.',
     'Aceptar que la propuesta se tramite.', 'Rechazar el inicio de su tramitación.');
+  else if (/enmienda/.test(sub.toLowerCase()) && !/dictamen/.test(sub.toLowerCase())) stage = meanings('Votación de cambios concretos, no de toda la ley.',
+    'Aceptar las enmiendas sometidas a votación.', 'Rechazar esas enmiendas.');
+  else if (/votaci[oó]n de conjunto/.test(sub.toLowerCase())) stage = meanings('Votación del texto en conjunto.',
+    'Apoyar el texto sometido a votación.', 'Rechazar ese texto.');
+  else if (/creaci[oó]n de (?:una )?comisi[oó]n/.test(all)) stage = meanings('Creación de un órgano parlamentario, no una ley de prestaciones.',
+    'Aprobar la creación del órgano propuesto.', 'Rechazar su creación.');
   else if (/lectura [uú]nica/.test(all)) stage = meanings('Procedimiento parlamentario.',
     'Aceptar la tramitación en lectura única.', 'Rechazar esa forma de tramitación.');
   else if (/convalidaci[oó]n o derogaci[oó]n/.test(all)) stage = meanings('Convalidación de un decreto-ley.',
@@ -48,16 +56,17 @@ export function explainCongressRecord(row: CongressRegisterVote): VoteExplanatio
     'Apoyar el dictamen concreto.', 'Rechazar el dictamen concreto.');
   else stage = { scope: 'Acto parlamentario; el alcance jurídico concreto requiere cotejo.' };
   return {
-    summary: note?.summary ?? ('El Congreso sometió a votación ' + subject.replace(/\s+/g, ' ').trim().replace(/\.$/, '') +
+    summary: fact ? fact.proposal : note?.summary ?? ('El Congreso sometió a votación ' + subject.replace(/\s+/g, ' ').trim().replace(/\.$/, '') +
       (sub ? '. El apartado votado fue: ' + sub.replace(/\s+/g, ' ') : '') + '.'),
     ...stage,
-    detailPending: !note || Boolean(note.detailPending),
+    detailPending: fact ? false : !note || Boolean(note.detailPending) || !note.sources?.length,
+    fact,
     dossier: row.dossier ?? note?.dossier,
     locator: note?.locator ?? (source ? 'Legislatura ' + source.legislature + ' · sesión ' + source.session + ' · votación ' + source.number : undefined),
     detailReason: note?.detailReason ?? 'El registro oficial identifica el asunto y el apartado; falta cotejar el texto íntegro para explicar las medidas concretas.',
     initiativeObject: row.initiativeObject,
     publicationExcerpt: row.publicationExcerpt,
     officialText: [row.heading, row.subject ?? row.title, ...row.subsection].filter(Boolean).join('\n'),
-    sources: [...new Set([...(note?.sources ?? []), ...(row.initiativeUrl ? [row.initiativeUrl] : []), ...(row.publicationExcerpt ? [row.publicationExcerpt.url] : [])])],
+    sources: [...new Set([...(note?.sources ?? []), ...(fact?.sources ?? []), ...(row.publicationUrls ?? []), ...(row.initiativeUrl ? [row.initiativeUrl] : []), ...(row.publicationExcerpt ? [row.publicationExcerpt.url] : [])])],
   };
 }

@@ -932,3 +932,10 @@ summary:hover { text-decoration: underline; }
 .editorial-pending { border:1px solid var(--control-line); border-inline-start:3px solid var(--vote-indigo); background:var(--paper); border-radius:.3rem; padding:.75rem; margin-block:.85rem; overflow-wrap:anywhere; }
 .editorial-pending strong { font-size:.92rem; color:var(--ink); }
 .editorial-pending p { margin:.3rem 0 0; font-size:.86rem; line-height:1.5; color:var(--muted); }
+
+/* Documentary audit: compact, explicitly scoped evidence indicators. */
+.documentary-coverage,.vote-documentary-check{margin-block:.65rem;overflow-wrap:anywhere;}
+.vote-documentary-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;margin-block:.6rem;}
+.vote-documentary-facts>div{border:1px solid var(--line);border-radius:.3rem;padding:.55rem;min-width:0;background:var(--paper);}
+.vote-documentary-facts dt{color:var(--muted);font-size:.77rem;line-height:1.35;}
+.vote-documentary-facts dd{margin:.25rem 0 0;font-weight:650;font-size:.88rem;overflow-wrap:anywhere;}

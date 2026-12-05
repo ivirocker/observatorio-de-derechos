@@ -18,7 +18,7 @@ const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
 const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail', 'congress-publication'] as const;
 type Kind = typeof kinds[number];
 const slots: Kind[] = ['congress-catalog', 'congress-catalog', 'congress-session', 'congress-vote',
-  'congress-vote', 'congress-session', 'congress-vote', 'congress-vote', 'congress-session', 'congress-initiative-detail', 'congress-initiatives', 'congress-vote', 'congress-initiative-detail', 'congress-publication'];
+  'congress-session', 'congress-vote', 'congress-session', 'congress-initiative-detail', 'congress-vote', 'congress-initiative-detail', 'congress-publication', 'congress-session', 'congress-vote', 'congress-initiatives'];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
 type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
@@ -118,6 +118,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   const missingDetailDays = new Set(Object.values(state.jobs)
     .filter((job) => job.kind === 'congress-vote' && job.vote && !job.detailUrl && !job.vote.detailUrl)
     .map((job) => job.day));
+  const missingDocumentDays = new Set(Object.values(state.jobs).filter(job=>job.kind==='congress-vote'&&job.vote&&(!job.dossier||!job.initiativeUrl)).map(job=>job.day));
   const historicalYears = [...new Set(Object.values(state.jobs).flatMap(({ day }) => day ? [day.slice(0, 4)] : []))].sort();
   const dayIndex = Math.floor(Date.parse(today) / 86_400_000);
   const attempted = new Set<string>();
@@ -129,27 +130,30 @@ export async function acquireParliament(client: SourceClient, state: State, toda
       if (job.attemptedOn === today) return false;
       if (!job.hash || job.error || !job.attemptedOn) return true;
       if (job.kind === 'congress-vote' && !job.vote) return true;
-      if (job.kind === 'congress-session' && missingDetailDays.has(job.day) &&
+      if (job.kind === 'congress-session' && (missingDetailDays.has(job.day)||missingDocumentDays.has(job.day)) &&
           Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000) return true;
       if ((job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && Date.parse(today) - Date.parse(job.attemptedOn) >= 14 * 86_400_000) return true;
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
     }).sort((a, b) => {
       const preferred = slots[index % slots.length];
-      const recent = index % slots.length === 2 || index % slots.length === 3;
+      const slot = index % slots.length;
+      const recent = slot >= 2 && slot <= 5;
+      const documentation = slot === 6;
       const historicalYear = historicalYears[(dayIndex + index) % historicalYears.length];
       const priority = (job: Checkpoint) => {
         if (job.kind === preferred) {
           if (index === 0 && !job.legislature) return 0;
           if (index === 1 && job.legislature === activeLegislature) return 0;
-          if (index % slots.length === 9 && job.error) return 0;
+          if (documentation && job.kind==='congress-session' && job.hash && (missingDetailDays.has(job.day)||missingDocumentDays.has(job.day))) return 0;
+          if (slot === 9 && job.error) return 0;
           if (!recent && historicalYear && job.day?.startsWith(historicalYear)) return 0;
           return 1;
         }
         return job.kind.endsWith('catalog') ? 2 : 3;
       };
-      return priority(a) - priority(b) || a.attempts - b.attempts ||
-        (recent ? (b.day ?? '').localeCompare(a.day ?? '') : (a.day ?? '').localeCompare(b.day ?? ''));
+      return priority(a) - priority(b) || (recent ? (b.day ?? '').localeCompare(a.day ?? '') : 0) || a.attempts - b.attempts ||
+        (a.day ?? '').localeCompare(b.day ?? '');
     })[0];
     if (!next) break;
     attempted.add(identity(next));
@@ -220,7 +224,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         if (next.legislature && next.kind === 'congress-catalog') {
           const dates = congressDates(html);
           if (!dates.length) throw new SourceError('format', 'El catálogo no ofrece fechas comprobables de sesiones.');
-          for (const day of dates) enqueue(state, { kind: 'congress-session', url: congressCatalogue(next.legislature, day), legislature: next.legislature, day });
+          for (const day of dates.filter(day=>day<=today)) enqueue(state, { kind: 'congress-session', url: congressCatalogue(next.legislature, day), legislature: next.legislature, day });
         }
         const dossiers = new Map<string, string>();
         const details = new Map<string, string>();

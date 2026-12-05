@@ -73,7 +73,7 @@ function mergeVotes(prior: UnclassifiedCongressVote, next: UnclassifiedCongressV
     tallies, groups, changes: [...new Map([...prior.changes, ...next.changes].map((change) => [change.id, change])).values()],
     initiativeIds: unique([...prior.initiativeIds, ...next.initiativeIds]),
     dossier: preferred.dossier ?? secondary.dossier, officialUrl: preferred.officialUrl ?? secondary.officialUrl,
-    sessionUrl: preferred.sessionUrl ?? secondary.sessionUrl, explanation: preferred.explanation ?? secondary.explanation,
+    sessionUrl: preferred.sessionUrl ?? secondary.sessionUrl, explanation: preferred.explanation ?? (compatible ? secondary.explanation : undefined),
     outcome: preferred.outcome === 'unknown' && compatible ? secondary.outcome : preferred.outcome };
 }
 
@@ -149,7 +149,7 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
       sessionUrl, explanation, title: record.title, subject: [record.subject, ...record.subsection]
       .filter((entry) => entry && entry !== record.title).join(' · '), date: record.date, stage: 'Votación del Pleno',
       legislature: ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'][legislature - 14] ?? String(legislature),
-      groups, tallies: record.tallies, outcome: record.byAssent === 'yes' ? 'approved' : 'unknown',
+      groups, tallies: record.tallies, outcome: explanation.fact?.outcome ?? (record.byAssent === 'yes' ? 'approved' : 'unknown'),
       changes: [], initiativeIds: [], officialUrl: record.detailUrl ?? sessionUrl ?? record.url, dossier: explanation.dossier, record: { register: record } });
   }
   return [...rows.values()].map((vote): CongressVote => {

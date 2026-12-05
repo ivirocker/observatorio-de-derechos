@@ -29,7 +29,8 @@ describe('resumen ciudadano', () => {
     for (const vote of votes) {
       const summary = citizenVoteSummary(vote, []);
       expect(summary.act.length).toBeGreaterThan(0);
-      expect(summary.affected).toContain('pendientes');
+      if(!vote.explanation?.fact) expect(summary.affected).toContain('pendientes');
+      else expect(summary.affected).toBe(vote.explanation.fact.affected);
       expect(summary.comparison).toBeUndefined();
       if (vote.outcome === 'unknown') expect(summary.outcome).toContain('requiere confirmación');
     }
