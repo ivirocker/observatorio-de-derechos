@@ -16,7 +16,7 @@ const yearValue = (value: unknown, path: string) => {
   return /^20\d\d$/.test(parsed) && parsed >= SCOPE_START.slice(0, 4) ? parsed : invalid(path, 'año fuera del ámbito.');
 };
 const directionCounts = objectOf({ for: nullable(count), against: nullable(count), abstentions: nullable(count) });
-const publicationExcerpt = objectOf({ url: text, sha256: hash, dossier: text, amendment: count, text, truncated: oneOf(true, false) });
+const publicationExcerpt = objectOf({ url: text, sha256: hash, dossier: text, amendment: count, text, truncated: (value: unknown, path: string) => typeof value === 'boolean' ? value : invalid(path, 'se esperaba booleano.') });
 export type CongressPublicationExcerpt = Infer<typeof publicationExcerpt>;
 const rowSchema = objectOf({
   url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
@@ -73,44 +73,10 @@ export function parseCongressYear(value: unknown, year: string) {
       const excerpt = row.publicationExcerpt;
       const link = new URL(excerpt.url);
       const target = singleAmendment(row.subsection);
+      const match = /^\/public_oficiales\/L(\d+)\/CONG\/BOCG\/[AB]\/BOCG-(\d+)-[AB]-\d+-\d+\.pdf$/i.exec(link.pathname);
       if (!target || excerpt.amendment !== target.number || excerpt.dossier !== row.dossier ||
           link.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(link.host) || link.username || link.password || link.search ||
-          !new RegExp('^/public_oficiales/L' + source?.legislature + '/CONG/BOCG/[AB]/BOCG-' + source?.legislature + '-[AB]-\\d+-\\d+\\.pdf
-      const link = new URL(address);
-      if (link.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(link.host) || link.username || link.password ||
-          !link.pathname.startsWith('/public_oficiales/L' + source?.legislature + '/CONG/') || !/\.pdf$/i.test(link.pathname)) invalid('votación del Congreso', 'publicación parlamentaria incoherente.');
-    }
-    distinct(row.groups, ({ label }) => label, 'grupos parlamentarios');
-    for (const key of ['for', 'against', 'abstentions'] as const) {
-      const total = row.tallies[key];
-      if ((total !== null && total > 350) || (row.groups.length && (total === null ||
-          row.groups.some(({ tallies }) => tallies[key] === null) ||
-          row.groups.reduce((sum, { tallies }) => sum + (tallies[key] ?? 0), 0) !== total))) {
-        invalid('votación del Congreso', 'el recuento por grupo no concuerda con el global.');
-      }
-    }
-  }
-  return rows;
-}
-
-export async function readCongressRegister(read: (path: string) => Promise<string>) {
-  const index = parseCongressRegisterIndex(JSON.parse(await read(congressRegisterPath)));
-  const years = await Promise.all(index.years.map(async ({ year, sha256, count }) => {
-    const content = await read(congressYearPath(year));
-    const encoder = new TextEncoder();
-    if (encoder.encode(content).length > congressYearMaxBytes) invalid(year, 'archivo anual demasiado grande.');
-    const payload: unknown = JSON.parse(content);
-    const bytes = encoder.encode(JSON.stringify(payload));
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-    const digestHex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
-    if (digestHex !== sha256) invalid(year, 'la huella no coincide.');
-    const rows = parseCongressYear(payload, year);
-    if (rows.length !== count || rows.some(({ retrievedOn }) => retrievedOn > index.checkedOn)) invalid(year, 'cobertura incoherente.');
-    return rows;
-  }));
-  return { index, votes: years.flat() };
-}
-, 'i').test(link.pathname) ||
+          !match || Number(match[1]) !== source?.legislature || Number(match[2]) !== source?.legislature ||
           !/^#page=[1-9]\d*$/.test(link.hash) || excerpt.text.length < 45 || excerpt.text.length > 1200) {
         invalid('votación del Congreso', 'extracto sin identidad documental válida.');
       }
