@@ -1,6 +1,8 @@
 import { usePersonalLibrary } from './data/personal-library';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SiteHeader } from './components/SiteHeader';
+import { PrimaryNavigation } from './components/PrimaryNavigation';
+import { madridDay } from './data/recent-votes';
 import { loadCatalog, type CatalogResult } from './data/catalog';
 import { catalogLifetimeMs, isCatalogCopyCurrent, readCatalogCopy } from './data/catalog-copy';
 import { useCongressRegister } from './data/congress-register';
@@ -153,7 +155,7 @@ export function App() {
     </section>;
     if (route.page === 'news') return <NewsPage votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
-    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} register={register.data?.votes} personal={personal} scopeCounts={selection?.counts} />;
+    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} personal={personal} scopeCounts={selection?.counts} />;
     if (vote) {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');
@@ -172,6 +174,7 @@ export function App() {
   return (
     <>
       <SiteHeader atIndex={atIndex} />
+      <PrimaryNavigation route={route} hash={hash} params={params} newsInput={showList && available && !loading && !builderFailed ? { votes, register: register.data?.votes, catalog: legacy, inventory: parliament.data, today: madridDay(), days: 7 } : undefined} />
       <main id="contenido" tabIndex={-1}>
         {(catalogNotice || (partial && !loading) || parliamentCopy || registerCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
           <div className="shell pwa-bar-inner">

@@ -136,3 +136,8 @@
 - Refuerza el lote diario del Congreso y BOE, retira consultas automáticas al Senado, diagnostica Workers AI y recupera contexto oficial del expediente.
 
 - Ajusta la escala de titulares y secciones de votaciones a móvil, distingue apartados, mejora recuentos y agrupa documentación oficial sin perder información.
+
+### 2026-12-05 · Navegación principal
+
+- Barra inferior persistente con cuatro destinos, estado activo, iconos y adaptación móvil/escritorio; conserva el contador semanal de portada y el listado filtrado durante la navegación.
+- Prueba de recorrido añadida y selectores existentes adaptados. Validación y despliegue pendientes de Actions.

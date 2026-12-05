@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comparación', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('./#/parlamento?topic=laboral&year=2025');
-  await page.getByRole('link', { name: 'Cómo vota cada partido' }).click();
+  await page.getByRole('link', { name: 'Comparar: cómo vota cada partido' }).click();
   await expect(page.getByRole('heading', { name: 'Cómo vota cada partido', exact: true })).toBeVisible();
   await expect(page.getByLabel('Tema', { exact: true })).toHaveValue('laboral');
   await expect(page.getByLabel('Periodo')).toHaveValue('2025');

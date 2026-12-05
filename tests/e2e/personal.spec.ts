@@ -9,7 +9,7 @@ test('favoritos y búsquedas se conservan y recuperan sin cuenta',async({page})=
   await expect(card.getByRole('button',{name:/Quitar de favoritos:/})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Guardar búsqueda',exact:true}).click();
   await expect(page.getByRole('button',{name:'Búsqueda guardada',exact:true})).toBeDisabled();
-  await page.getByRole('link',{name:'Mi Observatorio',exact:true}).click();
+  await page.getByRole('link',{name:'Mi espacio: Mi Observatorio',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Votaciones favoritas (1)'})).toBeVisible();
   await expect(page.getByRole('complementary',{name:'Estado del buzón editorial'})).toContainText('Mejora en proceso');
   await expect(page.getByRole('heading',{name:'Búsquedas guardadas (1)'})).toBeVisible();
@@ -22,7 +22,7 @@ test('favoritos y búsquedas se conservan y recuperan sin cuenta',async({page})=
   await expect(page.getByLabel('Año de votación')).toHaveValue('2025');
   await expect(page.getByLabel('Asunto o expediente')).toHaveValue('121/000058');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
-  await page.getByRole('link',{name:'Mi Observatorio',exact:true}).click();
+  await page.getByRole('link',{name:'Mi espacio: Mi Observatorio',exact:true}).click();
   await page.getByRole('button',{name:'Borrar mis datos guardados'}).click();
   await page.getByRole('button',{name:'Confirmar borrado'}).click();
   await expect(page.getByRole('heading',{name:'Votaciones favoritas (0)'})).toBeVisible();
@@ -65,7 +65,7 @@ test('seguir temas y trasladar preferencias mediante una copia local',async({pag
   await page.setViewportSize({width:320,height:780});
   await page.goto('./#/parlamento?topic=laboral');
   await page.getByRole('button',{name:'Seguir este tema',exact:true}).click();
-  await page.getByRole('link',{name:'Mi Observatorio',exact:true}).click();
+  await page.getByRole('link',{name:'Mi espacio: Mi Observatorio',exact:true}).click();
   const topics=page.getByRole('region',{name:'Temas que sigo (1)'});
   await expect(topics.getByRole('link',{name:'Empleo y derechos laborales'})).toBeVisible();
   await page.reload();

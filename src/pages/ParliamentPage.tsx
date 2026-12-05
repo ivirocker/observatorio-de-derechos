@@ -5,8 +5,6 @@ import { readSearchValue } from '../data/search-criteria';
 import { citizenExplanationLevel } from '../data/citizen-vote-summary';
 import { FavoriteButton } from '../components/PersonalActions';
 import { savedSearchPath,type PersonalLibrary } from '../data/personal-library';
-import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
-import { useDocumentedNews } from '../data/use-documented-news';
 import { legalStatusLabels, voteLegalStatus, type VoteLegalStatus } from '../data/vote-legal-status';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
@@ -25,13 +23,12 @@ import { detailPath, initiativePath, paths, replaceParams, votePath, withParams 
 
 const pageSize = 20;
 
-export function ParliamentPage({ votes, params, related, checkedOn, inventory, catalog, register, personal, scopeCounts }: {
-  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string; inventory?: ParliamentaryInventory; catalog?: Catalog; register?: readonly CongressRegisterVote[]; personal: PersonalLibrary; scopeCounts?: ScopeCounts;
+export function ParliamentPage({ votes, params, related, checkedOn, inventory, catalog, personal, scopeCounts }: {
+  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string; inventory?: ParliamentaryInventory; catalog?: Catalog; personal: PersonalLibrary; scopeCounts?: ScopeCounts;
 }) {
   const relatedKind = related?.kind;
   const relatedId = related?.id;
   const resultCount = useRef<HTMLParagraphElement>(null);
-  const news = useDocumentedNews({votes,register,catalog,inventory,today:madridDay(),days:7});
   const legalByVote = useMemo(() => new Map(votes.map(vote => [vote.id, voteLegalStatus(vote, inventory, catalog)])), [votes, inventory, catalog]);
   const [filtersExpanded, setFiltersExpanded] = useState<boolean | undefined>(undefined);
   const available = useMemo(() => relatedId ? votes.filter((vote) => relatedKind === 'initiative'
@@ -105,8 +102,6 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       {related && <a href={paths.parliament}>Ver todas las votaciones</a>}
     </header>
     {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
-    <div className="comparison-entry"><a className="button comparison-entry-link" href={withParams(paths.compare, { topic, year })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9V3"/></svg>Cómo vota cada partido</a><a className="button comparison-entry-link" href={paths.news}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Noticias y novedades<span className="news-entry-count" aria-label={news.state === 'loading' ? 'Consultando novedades de los últimos 7 días' : formatNumber(news.week.length)+' novedades documentadas en los últimos 7 días'+(news.partial?', recuento parcial':'')}>{news.state==='loading'?'…':formatNumber(news.week.length)}{news.partial&&news.state!=='loading'?'*':''}</span></a><a className="button comparison-entry-link" href={paths.following}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Mi Observatorio</a></div>
-    {news.partial && news.state!=='loading' && <p className="vote-topic-help">* Recuento semanal parcial: alguna fuente o el historial no está disponible.</p>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <TopicQuickAccess selected={topic} counts={counts} recent={recent} onSelect={id => set('topic', id)} />
       <div className="vote-search-fields">

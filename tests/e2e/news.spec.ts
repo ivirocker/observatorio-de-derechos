@@ -3,7 +3,7 @@ test('novedades distingue categorías, conserva filtros y enlaza las fichas',asy
   await page.setViewportSize({width:320,height:780});
   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
   await page.goto('./');
-  const link=page.getByRole('link',{name:/Noticias y novedades/});
+  const link=page.getByRole('link',{name:'Novedades: noticias y novedades'});
   await expect(link.locator('.news-entry-count')).toHaveText(/^\d[\d.]*\*?$/);
   const count=(await link.locator('.news-entry-count').textContent())!.replace('*','');
   await link.click();

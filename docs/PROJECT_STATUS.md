@@ -275,3 +275,7 @@ Segunda ejecución [47532330302](https://github.com/ivirocker/observatorio-de-de
 
 
 Revisión complementaria: la primera CI 47534499081 superó 62 pruebas de navegador y auditó las 42 fichas con lectura individual. Se amplían otros dos actos de 29/09/2026 (notas oficiales 52453 y 52454), con cifras de propuestas de curso judicial y alcoholemia, no de legislación vigente. Se resaltan diez magnitudes con su contexto; se añaden hitos jurídicos posteriores de Formentera y entradas en vigor de eutanasia. Se contempla una lectura rápida genérica explícitamente pendiente de revisión para nuevas incorporaciones, para que las futuras actualizaciones no queden bloqueadas por exigir una nota editorial previa. Prueba de diagnóstico por ficha y de resultados, sin exigir que el catálogo futuro tenga exactamente 42 actos. Pendiente nueva CI y publicación.
+
+## Navegación principal (2026-12-05)
+
+Implementación de barra fija inferior de cuatro destinos existentes, con estado activo, claro/oscuro, reflujo, retorno al listado filtrado y contador semanal en portada. Se eliminan los tres accesos redundantes de la lista. Prueba Playwright específica añadida en `tests/e2e/navigation.spec.ts` y selectores de pruebas existentes adaptados. Validación de tipos, pruebas y despliegue pendientes del workflow de GitHub; no se ha ejecutado un navegador local en esta sesión.
