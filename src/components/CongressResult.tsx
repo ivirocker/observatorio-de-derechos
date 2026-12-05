@@ -1,5 +1,6 @@
 import { readableSourceUrls } from '../data/readable-sources';
 import type { CongressVote } from '../data/congress-votes';
+import { congressGroupDisplayLabel } from '../data/congress-groups';
 import { voteOutcomes } from '../data/views';
 import { formatNumber } from '../design-system/format';
 
@@ -28,7 +29,8 @@ export function CongressTally({ tallies }: Pick<CongressVote, 'tallies'>) {
 }
 
 export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
-  const sorted = [...groups].sort((a, b) => a.label.localeCompare(b.label, 'es'));
+  const sorted = groups.map((group) => ({ ...group, label: congressGroupDisplayLabel(group.label) }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'es'));
   const sources = readableSourceUrls(sorted.flatMap((group) => group.sources ?? []));
   return <section className="congress-groups" aria-labelledby="vote-groups-heading">
     <h2 id="vote-groups-heading">Votos por grupo parlamentario</h2>
