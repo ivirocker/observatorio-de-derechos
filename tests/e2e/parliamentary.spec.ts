@@ -191,10 +191,19 @@ test('muestra la cobertura diferenciando adquisición y revisión jurídica',asy
   const summary=page.getByText('Cobertura y calidad de los datos',{exact:true});
   await summary.click();
   const coverage=page.locator('.documentary-coverage');
-  await expect(coverage).toContainText('Con resultado formal documentado');
-  await expect(coverage).toContainText('Revisión del catálogo jurídico');
-  await expect(coverage).toContainText('Sesiones recuperadas / localizadas');
-  await expect(coverage).toContainText('Trabajos pendientes');
+  await expect(coverage).toContainText('Con resultado confirmado');
+  await expect(coverage).toContainText('Revisión de la información jurídica del catálogo');
+  await expect(coverage).toContainText('Sesiones con información recuperada');
+  await expect(coverage).toContainText('Consultas pendientes o con errores por resolver');
+  await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toBeVisible();
+  await expect(coverage).toContainText('Fecha más reciente del BOE consultada correctamente:');
+  await expect(coverage).toContainText('no que se hayan revisado todas las normas anteriores');
+  await expect(coverage).toContainText('no equivalen a votaciones que falten en la web');
+  await expect(coverage.getByText('Cribado del BOE',{exact:true})).toHaveCount(0);
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  }
 });
 
 test('la ampliación documental separa el resultado formal del texto de enmienda pendiente',async({page})=>{
@@ -239,4 +248,20 @@ test('clasifica devolución aprobada como proyecto rechazado y separa la devoluc
   await expect(page.locator('.vote-brief')).toContainText('Esta votación no lo convirtió en ley');
   await page.getByText('Ver detalles', { exact: true }).click();
   await expect(page.getByRole('link', { name: /Reglamento del Congreso/ })).toHaveAttribute('href', 'https://www.congreso.es/es/cem/tit5');
+});
+
+
+test('la cobertura explica la falta de informes y permite repetir la consulta',async({page})=>{
+  let failed=true;
+  await page.route('**/data/boe-review-coverage.json',route=>failed?route.fulfill({status:503}):route.continue());
+  await page.goto('./#/parlamento');
+  const coverage=page.locator('.documentary-coverage');
+  await coverage.locator('summary').click();
+  await expect(coverage.getByRole('button',{name:'Volver a consultar'})).toBeVisible();
+  await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toHaveCount(0);
+  await expect(coverage.getByRole('heading',{name:'Búsqueda de información en el Congreso',exact:true})).toBeVisible();
+  failed=false;
+  await coverage.getByRole('button',{name:'Volver a consultar'}).click();
+  await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toBeVisible();
+  await expect(coverage.getByRole('button',{name:'Volver a consultar'})).toHaveCount(0);
 });

@@ -25,28 +25,37 @@ export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalRe
   const totals=counts.reduce((sum,row)=>({located:sum.located+row.located,processed:sum.processed+row.processed}),{located:0,processed:0});
   return <details className="right-disclosure documentary-coverage" onToggle={event=>{if(event.currentTarget.open&&!snapshot&&!loading)void load();}}>
     <summary>Cobertura y calidad de los datos</summary>
-    <p>La cobertura es parcial desde 2020. Se incluyen decisiones legislativas que pueden cambiar derechos, obligaciones, prestaciones o garantías, aunque sean rechazadas. Las mociones y proposiciones no de ley, los trámites auxiliares y la organización interna no tienen ficha pública. Los casos sin alcance material acreditado quedan pendientes de revisión. Localizar un documento no equivale a verificar una medida.</p>
+    <p>El Observatorio reúne votaciones del Congreso desde 2020 que pueden afectar a tus derechos, obligaciones o prestaciones, tanto si la propuesta se aprueba como si se rechaza. Todavía no recoge todas las votaciones de ese periodo.</p>
+    <h3>Qué puedes consultar</h3>
     <dl className="vote-documentary-facts">
-      <div><dt>Votaciones visibles</dt><dd>{formatNumber(votes.length)}</dd></div>
-      {scopeCounts&&<><div><dt>Actos fuera del alcance</dt><dd>{formatNumber(scopeCounts.excluded)}</dd></div><div><dt>Actos pendientes de revisar su alcance</dt><dd>{formatNumber(scopeCounts.pending)}</dd></div><div><dt>Total de actos recuperados y reconciliados</dt><dd>{formatNumber(scopeCounts.included+scopeCounts.excluded+scopeCounts.pending)}</dd></div></>}
-      <div><dt>Con resultado formal documentado</dt><dd>{formatNumber(votes.filter(vote=>vote.outcome!=='unknown').length)}</dd></div>
-      <div><dt>Con desglose de grupos</dt><dd>{formatNumber(votes.filter(vote=>vote.groups.length>0).length)}</dd></div>
-      <div><dt>Última votación disponible</dt><dd>{lastVote?formatDate(lastVote):'Sin dato'}</dd></div>
-      <div><dt>Fecha de corte del registro</dt><dd>{checkedOn?formatDate(checkedOn):'No disponible'}</dd></div>
-      <div><dt>Revisión del inventario parlamentario</dt><dd>{inventoryReviewedOn?formatDate(inventoryReviewedOn):'No disponible'}</dd></div>
-      <div><dt>Revisión del catálogo jurídico</dt><dd>{legalReviewedOn?formatDate(legalReviewedOn):'No disponible'}</dd></div>
+      <div><dt>Votaciones disponibles en la web</dt><dd>{formatNumber(votes.length)}</dd></div>
+      <div><dt>Con resultado confirmado</dt><dd>{formatNumber(votes.filter(vote=>vote.outcome!=='unknown').length)}</dd></div>
+      <div><dt>Con información del voto por grupos</dt><dd>{formatNumber(votes.filter(vote=>vote.groups.length>0).length)}</dd></div>
+      <div><dt>Fecha de la votación más reciente incluida</dt><dd>{lastVote?formatDate(lastVote):'Sin dato'}</dd></div>
     </dl>
-    <p className="vote-source-note">Los tres cortes son independientes y sus fechas no garantizan la revisión de toda la actividad hasta ese día.</p>
-    {loading&&<p>Consultando el informe de adquisición…</p>}
-    {p&&<><h3>Adquisición del Congreso</h3><dl className="vote-documentary-facts">
-      <div><dt>Sesiones recuperadas / localizadas</dt><dd>{formatNumber(p.sessionsProcessed)} / {formatNumber(p.sessionsLocated)}</dd></div>
-      <div><dt>Votaciones recuperadas / localizadas</dt><dd>{formatNumber(totals.processed)} / {formatNumber(totals.located)}</dd></div>
-      <div><dt>Expedientes recuperados / localizados</dt><dd>{formatNumber(p.dossiersProcessed)} / {formatNumber(p.dossiersLocated)}</dd></div>
-      <div><dt>Trabajos pendientes</dt><dd>{formatNumber(p.pending)}</dd></div>
-      <div><dt>Último intento</dt><dd>{formatDate(p.lastAttempt)}</dd></div>
-      <div><dt>Última consulta con éxito</dt><dd>{p.lastSuccess?formatDate(p.lastSuccess):'Sin dato'}</dd></div>
-    </dl></>}
-    {snapshot?.boe&&<><h3>Cribado del BOE</h3><p>Último día resuelto: {snapshot.boe.latestResolved?formatDate(snapshot.boe.latestResolved):'Sin dato'}. Los candidatos identificados no equivalen a normas verificadas ni a derechos modificados.</p></>}
-    {snapshot&&(!snapshot.parliament||!snapshot.boe)&&<p>Algún informe de adquisición no está disponible. Los indicadores correspondientes no se pueden confirmar. <button className="button" type="button" onClick={()=>void load()}>Reintentar informe</button></p>}
+    <p className="vote-source-note">El resultado de una votación no demuestra por sí solo que una medida haya entrado en vigor. Algunos recuentos por grupos aún pueden estar incompletos.</p>
+    {scopeCounts&&<><h3>Qué queda fuera y por qué</h3><dl className="vote-documentary-facts">
+      <div><dt>Total de votaciones registradas para evaluar su inclusión</dt><dd>{formatNumber(scopeCounts.included+scopeCounts.excluded+scopeCounts.pending)}</dd></div>
+      <div><dt>Descartadas por no cumplir los criterios de inclusión</dt><dd>{formatNumber(scopeCounts.excluded)}</dd></div>
+      <div><dt>Pendientes de decidir si afectan a la ciudadanía</dt><dd>{formatNumber(scopeCounts.pending)}</dd></div>
+    </dl><p className="vote-source-note">No se publican trámites internos, mociones ni propuestas sin efecto normativo vinculante. Si todavía no hay información suficiente sobre el alcance de una votación, queda pendiente de revisión.</p></>}
+    <h3>Cuándo se revisó la información</h3>
+    <dl className="vote-documentary-facts">
+      <div><dt>Última consulta automática del Congreso registrada</dt><dd>{checkedOn?formatDate(checkedOn):'No disponible'}</dd></div>
+      <div><dt>Revisión de expedientes parlamentarios</dt><dd>{inventoryReviewedOn?formatDate(inventoryReviewedOn):'No disponible'}</dd></div>
+      <div><dt>Revisión de la información jurídica del catálogo</dt><dd>{legalReviewedOn?formatDate(legalReviewedOn):'No disponible'}</dd></div>
+    </dl>
+    <p className="vote-source-note">Cada fecha corresponde a una tarea distinta. Ninguna garantiza que se haya comprobado toda la actividad del Congreso o todas las normas hasta ese día.</p>
+    {loading&&<p role="status">Consultando los datos de las fuentes oficiales…</p>}
+    {p&&<><h3>Búsqueda de información en el Congreso</h3><p className="vote-source-note">Estas cifras muestran cuánto material ha localizado la aplicación y del que ya ha obtenido datos. No todas esas votaciones cumplen los criterios para aparecer en la web.</p><dl className="vote-documentary-facts">
+      <div><dt>Sesiones con información recuperada</dt><dd>{formatNumber(p.sessionsProcessed)} de {formatNumber(p.sessionsLocated)} localizadas</dd></div>
+      <div><dt>Votaciones con información recuperada</dt><dd>{formatNumber(totals.processed)} de {formatNumber(totals.located)} localizadas</dd></div>
+      <div><dt>Expedientes con información recuperada</dt><dd>{formatNumber(p.dossiersProcessed)} de {formatNumber(p.dossiersLocated)} localizados</dd></div>
+      <div><dt>Consultas pendientes o con errores por resolver</dt><dd>{formatNumber(p.pending)}</dd></div>
+      <div><dt>Última búsqueda realizada</dt><dd>{formatDate(p.lastAttempt)}</dd></div>
+      <div><dt>Última consulta con datos obtenidos</dt><dd>{p.lastSuccess?formatDate(p.lastSuccess):'Sin dato'}</dd></div>
+    </dl><p className="vote-source-note">Las consultas pendientes pueden corresponder a sesiones, votaciones, expedientes u otros documentos; no equivalen a votaciones que falten en la web.</p></>}
+    {snapshot?.boe&&<><h3>Revisión del BOE</h3><p>Fecha más reciente del BOE consultada correctamente: {snapshot.boe.latestResolved?formatDate(snapshot.boe.latestResolved):'Sin dato'}.</p><p className="vote-source-note">La aplicación busca publicaciones que puedan afectar a tus derechos y comprueba también los días en los que no hubo edición. Esta fecha indica la última jornada con consulta resuelta, no que se hayan revisado todas las normas anteriores. Antes de confirmar un cambio de derechos, hay que comprobar el contenido y el alcance de la norma.</p></>}
+    {snapshot&&(!snapshot.parliament||!snapshot.boe)&&<p>No se han podido consultar todos los datos sobre las fuentes. Los datos que faltan no se pueden confirmar. <button className="button" type="button" onClick={()=>void load()}>Volver a consultar</button></p>}
   </details>;
 }

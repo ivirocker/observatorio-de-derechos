@@ -200,7 +200,7 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
   await expect(hero.locator('.vote-home-coverage')).toContainText('Cobertura parcial desde 2020');
   await expect(hero.locator('.vote-home-metrics dd').nth(1)).toHaveText('2020');
   const count = hero.locator('.vote-home-metrics dd').first();
-  const actualCount = page.locator('.documentary-coverage dt').filter({hasText:'Votaciones visibles'}).locator('..').locator('dd');
+  const actualCount = page.locator('.documentary-coverage dt').filter({hasText:'Votaciones disponibles en la web'}).locator('..').locator('dd');
   await expect(actualCount).toHaveText(/^[0-9.,]+$/);
   await expect(count).toHaveText((await actualCount.textContent())!);
   const pairs = ['ink','accent','muted'].flatMap(foreground => ['bg','end'].map(background => [foreground,background] as const));
@@ -255,7 +255,7 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     expect((await coverage.boundingBox())!.y).toBeGreaterThanOrEqual((await explorer.boundingBox())!.y + (await explorer.boundingBox())!.height - 1);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
-    await expect(coverage.getByText('Votaciones visibles', { exact: true })).toBeVisible();
+    await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
