@@ -865,3 +865,18 @@ summary:hover { text-decoration: underline; }
 .vote-legal-dates div { background: var(--canvas); padding: .55rem .65rem; border-radius: .2rem; }
 .vote-legal-dates dt { color: var(--muted); font-size: .8rem; font-weight: 600; }
 .vote-legal-dates dd { margin: .15rem 0 0; font-size: .9rem; font-weight: 650; }
+
+/* Phase 6: documentary news desk, not a general media feed. */
+.comparison-entry { display: flex; flex-wrap: wrap; gap: .55rem; }
+.news-controls { margin-block: 1rem; }
+.news-types { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap: .45rem; margin-block: .8rem; }
+.news-types button { display: grid; gap: .15rem; min-width: 0; min-height: 3.1rem; text-align: start; padding: .5rem .65rem; font-size: .86rem; overflow-wrap: anywhere; }
+.news-types button[aria-pressed="true"] { border-color: var(--vote-indigo); background: var(--vote-panel); color: var(--vote-indigo); }
+.news-types strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.news-feed { list-style: none; padding: 0; margin: .8rem 0; }
+.news-feed > li { padding: .85rem 0 .85rem .8rem; border-inline-start: 2px solid var(--line); border-block-end: 1px solid var(--line); overflow-wrap: anywhere; }
+.news-feed h2 { font-size: clamp(1.05rem,2.4vw,1.35rem); line-height: 1.35; margin: .25rem 0; }
+.news-feed p { margin: .35rem 0; font-size: .9rem; }
+.news-meta { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; color: var(--muted); font-size: .8rem; }
+.news-kind { color: var(--vote-indigo); font-weight: 650; }
+.news-data-notes { margin-top: 1rem; font-size: .85rem; color: var(--muted); }

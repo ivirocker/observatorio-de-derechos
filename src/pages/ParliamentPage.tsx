@@ -91,7 +91,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </p>
       {related && <a href={paths.parliament}>Ver todas las votaciones</a>}
     </header>
-    <div className="comparison-entry"><a className="button comparison-entry-link" href={withParams(paths.compare, { topic, year })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9V3"/></svg>Cómo vota cada partido</a></div>
+    <div className="comparison-entry"><a className="button comparison-entry-link" href={withParams(paths.compare, { topic, year })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9V3"/></svg>Cómo vota cada partido</a><a className="button comparison-entry-link" href={paths.news}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Noticias y novedades</a></div>
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <TopicQuickAccess selected={topic} counts={counts} recent={recent} onSelect={id => set('topic', id)} />
       <div className="vote-search-fields">

@@ -1,0 +1,21 @@
+import { expect,test } from './fixtures';
+test('novedades distingue categorías, conserva filtros y enlaza las fichas',async({page})=>{
+  await page.setViewportSize({width:320,height:780});
+  await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
+  await page.goto('./');
+  await page.getByRole('link',{name:'Noticias y novedades',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Noticias y novedades',exact:true})).toBeVisible();
+  await expect(page.getByLabel('Periodo de novedades')).toHaveValue('7');
+  await page.getByLabel('Periodo de novedades').selectOption('90');
+  await page.getByRole('button',{name:/Votaciones celebradas/}).click();
+  const entries=page.locator('.news-feed > li');
+  await expect(entries.first()).toBeVisible();
+  await expect(entries.first().locator('.news-kind')).toHaveText('Votaciones celebradas');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+  await entries.first().getByRole('heading').getByRole('link').click();
+  await page.getByRole('link',{name:'Volver a las novedades',exact:true}).click();
+  await expect(page.getByLabel('Periodo de novedades')).toHaveValue('90');
+  await expect(page.getByRole('button',{name:/Votaciones celebradas/})).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('button',{name:/Incorporaciones históricas/}).click();
+  await expect(page.getByRole('button',{name:/Incorporaciones históricas/})).toHaveAttribute('aria-pressed','true');
+});

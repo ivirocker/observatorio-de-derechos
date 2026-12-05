@@ -165,3 +165,8 @@ Se añade filtro opcional por situación jurídica en Más filtros, independient
 ### Verificación de fase 5.1
 
 La ejecución 47518552669 supera 161 pruebas unitarias e integración, lint, tipos, validación de datos y presupuesto de carga (106153 bytes gzip frente a 115000). 49 de 50 pruebas E2E pasan; audita 112 fichas a 320 px. La única prueba fallida espera el nombre accesible exacto del enlace de regreso, cuyo pseudoelemento añade un carácter. Se fija aria-label explícito, se comprueba que la URL preserve el filtro y se amplía la auditoría de las 112 fichas para contrastar la igualdad del estado jurídico del listado y detalle. Se conserva el límite de tamaño original. Nueva ejecución pendiente.
+
+
+## Fase 6: Noticias y novedades (2026-12-05)
+
+Fase 5.1 publicada y verificada en [ejecución 47519124845](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47519124845). El usuario autoriza fase 6. Se añade tablón documental independiente, ventanas 7/30/90 días, tipos separados, recuentos, fuentes y retorno a fichas. Se añade fecha opcional firstRecordedOn al registro automático, conservada por identidad mediante comparación con el corte previo validado, sin asignar fechas retrospectivas a fichas existentes. Se separan hitos jurídicos y correcciones de la fecha de revisión. No se amplía la cobertura ni se crean noticias artificiales. Se añaden pruebas; pendiente CI y publicación. No iniciar fase 7 sin autorización.

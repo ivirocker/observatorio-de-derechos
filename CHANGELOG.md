@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-05 · Noticias y novedades
+
+- Tablón documental con fechas diferenciadas, primera incorporación acreditada al registro, hitos jurídicos y correcciones vinculadas a votaciones del Congreso.
+
 ## 2026-12-05 · Situación jurídica
 
 - Separación entre resultado parlamentario y estado jurídico documentado, con fecha de revisión, alcance y fuentes. La falta de evidencia no implica entrada en vigor ni derogación.

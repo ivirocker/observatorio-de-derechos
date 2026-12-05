@@ -62,3 +62,7 @@ El bloque de comparación incorpora una casilla de discrepancias con criterio ex
 ## Situación jurídica
 
 Bloque independiente con etiqueta neutral, alcance de expediente/norma y fecha de revisión, fechas acreditadas y fuentes desplegables. Estado pendiente en tono discreto; los estados no comparten colores de sentido de voto. Resumen compacto en listado; varios instrumentos vinculados se desglosan en ficha. Evitar confundir aprobación con vigencia y no ocultar incertidumbres.
+
+## Noticias y novedades
+
+Tablón cronológico sobrio, con accesos por tipo y recuentos, periodo de 7/30/90 días, fuentes desplegables y estados vacíos honestos. Reutiliza tipografía y paleta existentes, carga diferida y enlaces de retorno.

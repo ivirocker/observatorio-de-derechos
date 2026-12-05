@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { parseCongressRegisterIndex, parseCongressYear,
-  congressYearMaxBytes, congressSourceKey, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
+  congressYearMaxBytes, congressSourceKey, readCongressRegister, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { writeJson } from './checkpoints.ts';
 import type { createCongressConnector } from '../sources/congress.ts';
 import { SourceError } from '../sources/http.ts';
@@ -52,7 +54,21 @@ export function consolidateCongressRegister(votes: readonly CongressRegisterVote
 export async function publishCongressRegister(votes: readonly CongressRegisterVote[], today: string, directory = 'public/data/congress') {
   const grouped = new Map<string, CongressRegisterVote[]>();
   const consolidated = consolidateCongressRegister(votes);
-  for (const vote of consolidated) {
+  // Only comparison with a prior validated register establishes first incorporation.
+  // Existing rows without a documented date remain unknown after re-acquisition.
+  let previous: Map<string, CongressRegisterVote> | undefined;
+  const indexExists = await readFile(join(directory, 'index.json'), 'utf8').then(() => true, error => {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
+    throw error;
+  });
+  if (indexExists) {
+    const prior = await readCongressRegister(path => readFile(join(directory, path.replace(/^congress\//, '')), 'utf8'));
+    previous = new Map(prior.votes.map(row => [congressSourceKey(row.url)!.id, row]));
+  }
+  for (const row of consolidated) {
+    const id = congressSourceKey(row.url)!.id;
+    const firstRecordedOn = previous ? previous.has(id) ? previous.get(id)?.firstRecordedOn : today : undefined;
+    const vote = { ...row, firstRecordedOn };
     const year = vote.date.slice(0, 4);
     const rows = grouped.get(year) ?? [];
     rows.push(vote);
@@ -62,7 +78,7 @@ export async function publishCongressRegister(votes: readonly CongressRegisterVo
     const votes = parseCongressYear(rows.sort((a, b) => b.date.localeCompare(a.date) ||
       a.url.localeCompare(b.url)), year);
     const encoded = JSON.stringify(votes);
-    if (Buffer.byteLength(encoded) + 2 > congressYearMaxBytes || votes.some(({ retrievedOn }) => retrievedOn > today)) {
+    if (Buffer.byteLength(encoded) + 2 > congressYearMaxBytes || votes.some(({ retrievedOn, firstRecordedOn }) => retrievedOn > today || Boolean(firstRecordedOn && firstRecordedOn > today))) {
       throw new Error('El registro anual supera su límite de tamaño o fecha.');
     }
     return { year, votes, sha256: createHash('sha256').update(encoded).digest('hex') };

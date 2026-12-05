@@ -7,13 +7,14 @@ import type { Catalog } from '../../shared/model/catalog.ts';
 type VersionHistory = NonNullable<Catalog['history']>;
 export type HistoryEntry = VersionHistory & { version: string };
 
-export async function readEditorialHistory(catalog: Catalog, read: ReadJson) {
+export async function readEditorialHistory(catalog: Catalog, read: ReadJson, since?: string) {
   const { manifest, history } = catalog;
   if (manifest.schemaVersion !== 2 || !history) return [];
   const editions: HistoryEntry[] = [{ version: manifest.dataVersion, ...history }];
   let version = manifest.previousDataVersion;
   let newer = manifest.dataVersion;
   while (version) {
+    if (since && version.slice(0, 10) < since) break;
     if (compareVersions(version, newer) >= 0) throw new Error('Secuencia de cortes inválida.');
     const raw = await read(archiveManifestPath(version));
     if (object(raw, 'manifiesto archivado').schemaVersion === 1) {

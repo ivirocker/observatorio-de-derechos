@@ -22,12 +22,12 @@ const rowSchema = objectOf({
   url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
   dossier: nullable(text), byAssent: oneOf('yes', 'no'), retrievedOn: date, tallies: directionCounts,
   groups: arrayOf(objectOf({ label: text, tallies: directionCounts })),
-  detailUrl: optional(text), initiativeUrl: optional(text), publicationUrls: optional(arrayOf(text)), initiativeObject: optional(text), publicationExcerpt: optional(publicationExcerpt),
+  firstRecordedOn: optional(date), detailUrl: optional(text), initiativeUrl: optional(text), publicationUrls: optional(arrayOf(text)), initiativeObject: optional(text), publicationExcerpt: optional(publicationExcerpt),
 });
 const indexSchema = objectOf({
   schemaVersion: oneOf(1), checkedOn: date, years: arrayOf(objectOf({ year: yearValue, sha256: hash, count })),
 });
-export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'detailUrl' | 'initiativeUrl' | 'publicationUrls' | 'initiativeObject' | 'publicationExcerpt'> & { detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[]; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt };
+export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'firstRecordedOn' | 'detailUrl' | 'initiativeUrl' | 'publicationUrls' | 'initiativeObject' | 'publicationExcerpt'> & { firstRecordedOn?: string; detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[]; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt };
 export type CongressRegisterIndex = Infer<typeof indexSchema>;
 
 export function congressSourceKey(address: string) {
@@ -57,7 +57,7 @@ export function parseCongressYear(value: unknown, year: string) {
   for (const row of rows) {
     const source = congressSourceKey(row.url);
     if (!source || !row.url.endsWith('.json') || /[?#]/.test(row.url) || row.date !== source.date || !row.date.startsWith(year + '-') ||
-        row.date < SCOPE_START || row.retrievedOn < row.date || (row.dossier && !/^\d{3}\/\d{6}$/.test(row.dossier))) {
+        row.date < SCOPE_START || row.retrievedOn < row.date || (row.firstRecordedOn && row.firstRecordedOn < row.date) || (row.dossier && !/^\d{3}\/\d{6}$/.test(row.dossier))) {
       invalid('votación del Congreso', 'la identidad de la fuente no coincide.');
     }
     if (row.detailUrl && (!/\.pdf(?:#page=\d+)?$/i.test(row.detailUrl) || congressSourceKey(row.detailUrl)?.id !== source?.id)) {
@@ -111,7 +111,7 @@ export async function readCongressRegister(read: (path: string) => Promise<strin
     const digestHex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
     if (digestHex !== sha256) invalid(year, 'la huella no coincide.');
     const rows = parseCongressYear(payload, year);
-    if (rows.length !== count || rows.some(({ retrievedOn }) => retrievedOn > index.checkedOn)) invalid(year, 'cobertura incoherente.');
+    if (rows.length !== count || rows.some(({ retrievedOn, firstRecordedOn }) => retrievedOn > index.checkedOn || Boolean(firstRecordedOn && firstRecordedOn > index.checkedOn))) invalid(year, 'cobertura incoherente.');
     return rows;
   }));
   return { index, votes: years.flat() };

@@ -143,7 +143,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back }: {
   const groupSources = readableSourceUrls(vote.groups.flatMap(group => group.sources ?? []));
   const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl && !groupSources.includes(url));
   return <article className="shell page content-section parliamentary-detail vote-detail">
-    <a className="breadcrumb" href={back} aria-label={back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : 'Volver a las votaciones'}>{back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : 'Volver a las votaciones'}</a>
+    <a className="breadcrumb" href={back} aria-label={back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : back.split('?')[0] === '#/novedades' ? 'Volver a las novedades' : 'Volver a las votaciones'}>{back.split('?')[0] === '#/comparador' ? 'Volver a la comparación' : back.split('?')[0] === '#/novedades' ? 'Volver a las novedades' : 'Volver a las votaciones'}</a>
     <header className="vote-hero">
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
       <h1>{citizenTitle}</h1>
