@@ -1,3 +1,4 @@
+import { siteName } from '../../config/site-identity';
 export function editorialAddress(raw: unknown) {
   if (typeof raw !== 'string') return null;
   const address = raw.trim();
@@ -15,7 +16,7 @@ export function correctionDraft(input: { version: string; reference?: string; ti
       throw new Error('Indica un enlace HTTPS válido sin credenciales y de hasta 400 caracteres.');
     }
   }
-  const subject = 'Observatorio de Derechos: posible error';
+  const subject = siteName + ': posible error';
   return { subject, body: [
     'Corte del catálogo: ' + input.version,
     ...(input.reference ? ['Referencia: ' + input.reference, 'Ficha: ' + input.title] : []),

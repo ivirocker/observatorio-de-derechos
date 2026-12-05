@@ -4,6 +4,7 @@ import { catalogTransport } from '../../shared/data/catalog-manifest.ts';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { appContentPolicy } from '../../config/pages-publication.ts';
 import { pagesSite, projectBase, siteBase } from '../../config/site-base.ts';
+import { siteName } from '../../config/site-identity.ts';
 import { brandArtwork } from '../../config/brand-mark.ts';
 import { brandFiles, brandRasters, brandVectors, installIcons } from '../../config/brand-assets.ts';
 import { validatePublicData } from './public-data.ts';
@@ -101,6 +102,12 @@ async function checkPages() {
   }
   await checkBrand(html, errorPage, base);
   const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest', root), 'utf8'));
+  if (manifest.name !== siteName || !html.includes(`<title>${siteName}</title>`) ||
+      !html.includes(`property="og:title" content="${siteName}"`) ||
+      !html.includes(`name="apple-mobile-web-app-title" content="${siteName}"`) ||
+      !errorPage.includes(`<title>Página no encontrada | ${siteName}</title>`)) {
+    throw new Error('El nombre público debe coincidir en la web, la instalación y la página 404.');
+  }
   if (manifest.id !== projectBase || manifest.scope !== './' || manifest.start_url !== './' || manifest.display !== 'standalone' ||
       !Array.isArray(manifest.icons) || manifest.icons.length !== installIcons.length) {
     throw new Error('El manifiesto instalable debe conservar el alcance relativo a Pages.');

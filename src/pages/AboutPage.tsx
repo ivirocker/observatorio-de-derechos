@@ -1,3 +1,4 @@
+import { siteName } from '../../config/site-identity';
 import type { ScopeCounts } from '../../shared/data/congress-scope.ts';
 import type { CongressVote } from '../data/congress-votes';
 import { UpdateDetails, type UpdateInfo } from '../components/UpdateDetails';
@@ -8,22 +9,22 @@ type Section = 'about' | 'methodology' | 'sources';
 export default function AboutPage({ section, updateInfo, votes, scopeCounts }: { section: Section; updateInfo: UpdateInfo; votes: readonly CongressVote[]; scopeCounts?: ScopeCounts }) {
   const title = section === 'about' ? 'Acerca del Observatorio' : section === 'methodology' ? 'Metodología y criterios' : 'Fuentes y fiabilidad';
   return <section className="shell page content-section project-info">
-    <header className="project-info-header"><p>Observatorio de Derechos</p><h1>{title}</h1></header>
+    <header className="project-info-header"><p>{siteName}</p><h1>{title}</h1></header>
     <nav className="project-info-tabs" aria-label="Información del proyecto">
       <a href={paths.about} aria-current={section === 'about' ? 'page' : undefined}>Origen del proyecto</a>
       <a href={paths.methodology} aria-current={section === 'methodology' ? 'page' : undefined}>Metodología</a>
       <a href={paths.sources} aria-current={section === 'sources' ? 'page' : undefined}>Fuentes</a>
     </nav>
     {section === 'about' && <article className="project-origin prose">
-      <h2>El origen de Observatorio de Derechos</h2>
-      <p className="project-origin-lead">Observatorio de Derechos nace de una inquietud personal ante el exceso de ruido, confrontación y desinformación que rodea a la política.</p>
+      <h2>El origen del {siteName}</h2>
+      <p className="project-origin-lead">El {siteName} nace de una inquietud personal ante el exceso de ruido, confrontación y desinformación que rodea a la política.</p>
       <p>Entre declaraciones, promesas electorales, titulares y debates, resulta cada vez más difícil conocer qué aportan realmente los partidos políticos a la sociedad, qué derechos contribuyen a ampliar y qué propuestas respaldan o rechazan.</p>
       <p>De esa inquietud surgió la idea de crear una herramienta que permitiera consultar los hechos directamente, recurriendo a fuentes oficiales y alejándose, en la medida de lo posible, de las interpretaciones partidistas.</p>
       <p>El objetivo es acercar las decisiones del Congreso de los Diputados a la ciudadanía, explicar sus consecuencias y facilitar el acceso a información que, aunque pública, no siempre resulta fácil de encontrar ni de comprender.</p>
       <p>Este proyecto no pretende orientar el voto de nadie, sino proporcionar herramientas para que cada persona pueda formarse su propia opinión con mayor conocimiento y autonomía.</p>
       <p>Porque considero que una sociedad mejor informada tiene una mayor capacidad para defender sus derechos y tomar sus propias decisiones.</p>
       <p className="project-motto">Menos ruido. Más información. Más criterio propio.</p>
-      <div className="project-author"><strong>Iván López Matesanz</strong><span>Creador e impulsor de Observatorio de Derechos.</span><small>Iniciativa ciudadana independiente y gratuita. Desde 2026.</small></div>
+      <div className="project-author"><strong>Iván López Matesanz</strong><span>Creador e impulsor del {siteName}.</span><small>Iniciativa ciudadana independiente y gratuita. Desde 2026.</small></div>
     </article>}
     {section === 'methodology' && <article className="project-info-card prose">
       <h2>Qué se incluye</h2>

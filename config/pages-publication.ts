@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
+import { siteName } from './site-identity.ts';
 import { pagesSite, projectBase } from './site-base.ts';
 
 const commonPolicy = "default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'";
@@ -22,10 +23,11 @@ export function pagesPublication(mode: string, base: string): Plugin {
             { tag: 'meta', attrs: { property: 'og:image', content: canonical + 'brand/social.png' }, injectTo: 'head' },
             { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' }, injectTo: 'head' },
             { tag: 'meta', attrs: { property: 'og:image:height', content: '630' }, injectTo: 'head' },
-            { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Logotipo del Observatorio de Derechos' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Logotipo del ' + siteName }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:title', content: siteName }, injectTo: 'head' },
             { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
             { tag: 'meta', attrs: { name: 'twitter:image', content: canonical + 'brand/social.png' }, injectTo: 'head' },
-            { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Logotipo del Observatorio de Derechos' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Logotipo del ' + siteName }, injectTo: 'head' },
           ] as const : []),
         ];
       },

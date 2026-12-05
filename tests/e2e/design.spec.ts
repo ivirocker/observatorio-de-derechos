@@ -107,8 +107,8 @@ for (const width of [320, 390, 768, 800, 1024, 1280, 1920]) {
   test(`mantiene el logotipo accesible y alineado a ${width} px en ambos temas`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 844 });
     const header = page.getByRole('banner');
-    const brand = header.getByRole('link', { name: 'Observatorio de Derechos', exact: true });
-    const footerBrand = page.getByRole('contentinfo').getByRole('link', { name: 'Observatorio de Derechos', exact: true });
+    const brand = header.getByRole('link', { name: 'Observatorio del Congreso', exact: true });
+    const footerBrand = page.getByRole('contentinfo').getByRole('link', { name: 'Observatorio del Congreso', exact: true });
     const controls = header.locator('.header-controls');
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('./');
@@ -118,7 +118,7 @@ for (const width of [320, 390, 768, 800, 1024, 1280, 1920]) {
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
       await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
-      await expect(brand).toHaveAccessibleName('Observatorio de Derechos');
+      await expect(brand).toHaveAccessibleName('Observatorio del Congreso');
       for (const link of [brand, footerBrand]) {
         const image = link.locator('img:visible');
         await expect(image).toHaveCount(1);
