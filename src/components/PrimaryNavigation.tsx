@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { isVoteTopic } from '../../shared/model/vote-topics.ts';
 import type { NewsInput } from './NavigationNewsCount';
 import { readSearchValue } from '../data/search-criteria';
@@ -38,6 +38,20 @@ function NavigationIcon({ section }: { section: Section }) {
 export function PrimaryNavigation({ route, hash, params, newsInput }: {
   route: Route; hash: string; params: URLSearchParams; newsInput?: NewsInput;
 }) {
+  const navigation = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = navigation.current;
+    if (!element) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty('--primary-nav-height', element.getBoundingClientRect().height + 'px');
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--primary-nav-height');
+    };
+  }, []);
   const listPage = isList(route.page);
   const [lastList, setLastList] = useState('');
   useEffect(() => {
@@ -63,7 +77,7 @@ export function PrimaryNavigation({ route, hash, params, newsInput }: {
     following: route.page === 'following' ? hash : validBack && backSection === 'following' ? validBack : paths.following,
   };
 
-  return <nav className="primary-nav" aria-label="Navegación principal">
+  return <nav ref={navigation} className="primary-nav" aria-label="Navegación principal">
     <div className="primary-nav-grid">
       {sections.map(({ id, label, name }) => <a key={id} href={targets[id]} className="primary-nav-link"
         aria-label={name}
