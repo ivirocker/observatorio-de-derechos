@@ -275,3 +275,7 @@ La revisión `c1c8eff` de tarjetas quedó publicada y verificada por HTTPS en [4
 Cobertura publicada en `312345e`, HTTPS confirmado en [47560724235](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47560724235). Nueva fase: `fix/clean-vote-links`, retirar subrayados de títulos y accesos documentales principales con señales visuales alternativas y conservar enlaces de texto corrido. Revisar CI, incluida la prueba de estilos y accesibilidad; pendiente publicación autorizada y comprobación física.
 
 Estilo de enlaces publicado en `f6d9721`, HTTPS confirmado en [47561676998](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47561676998). Nueva fase: `fix/shared-news-vote-cards`, componente común de tarjetas, conserva distinción de fecha del hecho y votación, fuentes específicas, filtros, favoritos y gestos. Revisar CI de `tests/e2e/news.spec.ts` y regresión de fichas; no integrar si falla. Pendiente autorización de publicación y prueba física.
+
+## Novedades: revisión de fase 1
+
+La propuesta se prepara en `review/novedades-fase-1`. No fusionar ni desplegar sin confirmación explícita. Revisar las comprobaciones de la PR (incluidas las capturas y pruebas de Novedades), resolver cualquier fallo y solicitar aceptación. Las fases posteriores de contenidos, búsqueda y optimización del contador no forman parte de esta rama.

@@ -9,7 +9,7 @@ import { citizenVoteTitle } from './citizen-vote-title';
 import { documentedInitiative } from './documented-initiative';
 import { readableSourceUrls } from './readable-sources';
 
-export const newsTypes = { vote: 'Votaciones celebradas', historical: 'Incorporaciones históricas', legal: 'Cambios jurídicos', correction: 'Correcciones' } as const;
+export const newsTypes = { vote: 'Votaciones recientes', historical: 'Fichas del archivo', legal: 'Hitos de normas', correction: 'Correcciones' } as const;
 export type NewsKind = keyof typeof newsTypes;
 export const historicalDelayDays = 7;
 export type NewsItem = { id: string; kind: NewsKind; date: string; title: string; description: string; voteId?: string; sources: string[] };

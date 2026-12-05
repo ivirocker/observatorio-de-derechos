@@ -344,3 +344,12 @@ Estilo editorial de fichas publicado en `f6d9721`: [47561676998](https://github.
 ## Tarjetas compartidas de Novedades y Votaciones (2026-12-05)
 
 Se extrae `VoteCard` y su superficie de interacción a un componente común. Novedades usa la misma cuadrícula, título, tema, resultado, situación jurídica, recuento y favoritos; conserva tipo, fecha del hecho, descripción y fuentes específicas. Cuando el hecho no es una votación celebrada, se identifica expresamente la votación vinculada y su fecha y se atribuye el recuento a ella. Los desplegables y favoritos actúan independientemente del acceso a la ficha; los hechos sin enlace quedan estáticos. El resumen semanal conserva su formato compacto. Se añaden pruebas de equivalencia visual, interacción y reflujo en 320, 390 y 1440 px. Pendiente CI, publicación y revisión física.
+
+
+## 2026-12-05 · Novedades, rediseño fase 1 (propuesta sin publicar)
+
+- Separación de actualidad y archivo editorial, con periodos de 7/30/90 días, recuentos filtrables y sin repetir titulares en el resumen.
+- Fichas con el título antes del contexto; se conserva el recuento en votaciones recientes y se evita atribuirlo a hitos del BOE o correcciones. Metodología plegable, estado vacío y aviso de datos parciales.
+- Conserva catálogo, fuentes, navegación, gestos y enlaces antiguos. Pruebas Playwright actualizadas para siete anchos y ambos temas; ejecución en GitHub Actions y aprobación de publicación pendientes.
+
+La rama `review/novedades-fase-1` contiene la propuesta; no se ha integrado en main ni desplegado. El entorno del asistente no permite clonar el repositorio ni ejecutar npm con sus dependencias. El workflow de verificación de PR es la comprobación pendiente; no se declara superada.
