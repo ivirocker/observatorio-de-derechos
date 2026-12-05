@@ -141,3 +141,5 @@
 
 - Barra inferior persistente con cuatro destinos, estado activo, iconos y adaptación móvil/escritorio; conserva el contador semanal de portada y el listado filtrado durante la navegación.
 - Prueba de recorrido añadida y selectores existentes adaptados. Validación y despliegue pendientes de Actions.
+
+- Carga diferida del contador de novedades para respetar el presupuesto inicial y ajuste de su posición. La primera ejecución bloqueó correctamente el exceso de tamaño; no se omiten validaciones.

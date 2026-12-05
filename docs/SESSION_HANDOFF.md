@@ -235,3 +235,5 @@ Revisión complementaria: la primera CI 47534499081 superó 62 pruebas de navega
 ## Navegación inferior · 2026-12-05
 
 Revisar el resultado de Actions para el commit de navegación principal, incluido `tests/e2e/navigation.spec.ts`, y verificar el SHA de Pages. La barra reutiliza las cuatro rutas existentes; no se modificaron fichas ni fuentes. Pendiente comprobar dispositivo Android real y publicación.
+
+La primera ejecución falló en el presupuesto de JavaScript, antes de Playwright. El contador se carga ahora de forma diferida; conservar el límite de 115 kB y verificar el nuevo despliegue.

@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { isVoteTopic } from '../../shared/model/vote-topics.ts';
-import { useDocumentedNews } from '../data/use-documented-news';
+import type { NewsInput } from './NavigationNewsCount';
 import { readSearchValue } from '../data/search-criteria';
-import { formatNumber } from '../design-system/format';
 import { pageParams, parseRoute, paths, withParams, type Route } from '../navigation/routes';
 
 type Section = 'votes' | 'compare' | 'news' | 'following';
-type NewsInput = Parameters<typeof useDocumentedNews>[0];
+const NavigationNewsCount = lazy(() => import('./NavigationNewsCount'));
 
 const sections = [
   { id: 'votes', label: 'Votaciones', name: 'Votaciones' },
@@ -35,17 +34,6 @@ function NavigationIcon({ section }: { section: Section }) {
   </svg>;
 }
 
-function NavigationNewsCount({ input }: { input: NewsInput }) {
-  const news = useDocumentedNews(input);
-  const pending = news.state === 'loading';
-  const description = pending ? 'Consultando novedades de los últimos 7 días' :
-    formatNumber(news.week.length) + ' novedades documentadas en los últimos 7 días' + (news.partial ? '; recuento parcial: alguna fuente o el historial no está disponible' : '');
-  return <span className="primary-nav-news" title={description}>
-    <span className="news-entry-count" aria-hidden="true">{pending ? '…' : formatNumber(news.week.length) + (news.partial ? '*' : '')}</span>
-    <span id="primary-news-description" className="primary-nav-sr">{description}</span>
-    {!pending && news.partial && <span className="primary-nav-partial" aria-hidden="true">Parcial</span>}
-  </span>;
-}
 
 export function PrimaryNavigation({ route, hash, params, newsInput }: {
   route: Route; hash: string; params: URLSearchParams; newsInput?: NewsInput;
@@ -81,7 +69,7 @@ export function PrimaryNavigation({ route, hash, params, newsInput }: {
         aria-label={name}
         aria-current={active === id ? (listPage || route.page === id ? 'page' : 'location') : undefined}
         aria-describedby={id === 'news' && newsInput ? 'primary-news-description' : undefined}>
-        <span className="primary-nav-icon"><NavigationIcon section={id}/>{id === 'news' && newsInput && <NavigationNewsCount input={newsInput}/>}</span>
+        <span className="primary-nav-icon"><NavigationIcon section={id}/>{id === 'news' && newsInput && <Suspense fallback={<span id="primary-news-description" className="primary-nav-sr">Consultando novedades de los últimos 7 días</span>}><NavigationNewsCount input={newsInput}/></Suspense>}</span>
         <span className="primary-nav-label">{label}</span>
       </a>)}
     </div>
