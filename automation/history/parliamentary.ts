@@ -74,7 +74,7 @@ function enqueue(state: State, job: Job) {
   }
 }
 
-export async function acquireParliament(client: SourceClient, state: State, today: string, limit: number) {
+export async function acquireParliament(client: SourceClient, state: State, today: string, limit: number, documentsOnly = false) {
   const congress = createCongressConnector(client);
   enqueue(state, { kind: 'congress-catalog', url: congressPage, legislature: '' });
   for (const legislature of roman.slice(0, 2)) {
@@ -120,10 +120,13 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     .map((job) => job.day));
   const historicalYears = [...new Set(Object.values(state.jobs).flatMap(({ day }) => day ? [day.slice(0, 4)] : []))].sort();
   const dayIndex = Math.floor(Date.parse(today) / 86_400_000);
+  const attempted = new Set<string>();
   for (let index = 0; index < limit; index += 1) {
     queueDetails();
     const next = Object.values(state.jobs).filter((job) => {
-      if (!job.kind.startsWith('congress') || job.attemptedOn === today) return false;
+      if (!job.kind.startsWith('congress') || attempted.has(identity(job))) return false;
+      if (documentsOnly) return (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && (!job.hash || Boolean(job.error));
+      if (job.attemptedOn === today) return false;
       if (!job.hash || job.error || !job.attemptedOn) return true;
       if (job.kind === 'congress-vote' && !job.vote) return true;
       if (job.kind === 'congress-session' && missingDetailDays.has(job.day) &&
@@ -149,6 +152,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         (recent ? (b.day ?? '').localeCompare(a.day ?? '') : (a.day ?? '').localeCompare(b.day ?? ''));
     })[0];
     if (!next) break;
+    attempted.add(identity(next));
     next.attempts += 1;
     next.attemptedOn = today;
     try {
@@ -167,17 +171,20 @@ export async function acquireParliament(client: SourceClient, state: State, toda
             ({ id, legislature, dossier, type, filedOn, state, outcome }));
         next.hash = source.sha256;
       } else if (next.kind === 'congress-initiative-detail') {
-        const { bytes, source } = await client.get(next.url, htmlOptions);
+        const address = canonicalCongressInitiative(next.url, next.dossier);
+        if (!address) throw new SourceError('format', 'El expediente no tiene una URL inequívoca.');
+        const { bytes, source } = await client.get(address, htmlOptions);
         const html = sourceText(bytes);
         if (!next.dossier || !html.includes(next.dossier)) throw new SourceError('format', 'El expediente no consta en el documento recuperado.');
         const publications = extractCongressPublications(html, Number(next.legislature));
         const excerpt = extractInitiativeObject(html, next.dossier);
         if (!publications.length && !excerpt) throw new SourceError('format', 'El expediente todavía no ofrece texto o publicaciones reconocidas.');
-        next.records = [{ publications, ...(excerpt ? { excerpt } : {}) }];
+        next.records = [{ publications, address, ...(excerpt ? { excerpt } : {}) }];
         next.hash = source.sha256;
       } else if (next.kind === 'congress-publication') {
         if (!next.dossier || !amendmentPublication(next.url, Number(next.legislature))) throw new SourceError('format', 'Publicación no identificada.');
-        const { bytes, source } = await client.get(next.url, { accept: 'application/pdf', maxBytes: 6_000_000 });
+        const { bytes, source } = await client.get(next.url, { accept: 'application/pdf', mediaTypes: ['application/pdf', 'application/octet-stream'], maxBytes: 12_000_000 });
+        if (Buffer.from(bytes.subarray(0, 5)).toString('ascii') !== '%PDF-') throw new SourceError('format', 'El documento no contiene una cabecera PDF.');
         const document = pdfText(bytes);
         const excerpts: Record<string, CongressPublicationExcerpt> = {};
         for (const candidate of Object.values(state.jobs)) {
@@ -251,6 +258,9 @@ export async function acquireParliament(client: SourceClient, state: State, toda
       next.error = error instanceof SourceError
         ? error.category + (error.status ? '-' + error.status : '')
         : 'format';
+      if (next.kind === 'congress-initiative-detail' || next.kind === 'congress-publication') {
+        console.warn(next.kind + ': ' + next.error + ' · ' + (error instanceof SourceError ? error.message : 'No se pudo interpretar el documento PDF.'));
+      }
     }
   }
   return state;
@@ -288,6 +298,18 @@ export function parliamentaryCoverage(state: State, today: string) {
     pending: jobs.filter(({ hash, error }) => !hash || error).length,
     breakdown: [...breakdown.values()].sort((a, b) => a.chamber.localeCompare(b.chamber) || (a.year ?? '').localeCompare(b.year ?? '')),
   };
+}
+
+/** Los enlaces relativos del catálogo pueden carecer del prefijo de idioma y provocar HTTP 302.
+ * Se normaliza únicamente la ruta conocida, sin cambiar legislatura ni identificador. */
+export function canonicalCongressInitiative(address: string, dossier?: string) {
+  try {
+    const url = publicSourceUrl(address);
+    if (!['congreso.es', 'www.congreso.es'].includes(url.host) || !dossier || !/^\d{3}\/\d{6}$/.test(dossier) ||
+        url.searchParams.get('_iniciativas_id') !== dossier || !/^[IVX]+$/.test(url.searchParams.get('_iniciativas_legislatura') ?? '')) return;
+    if (url.pathname === '/busqueda-de-iniciativas') url.pathname = '/es/busqueda-de-iniciativas';
+    return url.href;
+  } catch { return; }
 }
 
 /** Extrae solo enlaces publicados en el expediente de la legislatura correcta. */
@@ -329,7 +351,7 @@ async function main() {
   if (state.schemaVersion !== 1 || !state.jobs || Array.isArray(state.jobs)) throw new Error('Versión de puntos de control incompatible.');
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid', dateStyle: 'short' }).format(new Date());
   const client = createSourceClient({ attempts: 1, timeoutMs: 8_000, maxRequests: Number(argument) });
-  await acquireParliament(client, state, today, Number(argument));
+  await acquireParliament(client, state, today, Number(argument), process.argv.includes('--retry-documentation'));
   const report = parliamentaryCoverage(state, today);
   await writeJson('data/history/parliamentary', 'acquisition.json', state);
   await writeJson('public/data', 'parliamentary-coverage.json', report);
@@ -341,10 +363,10 @@ async function main() {
   await publishCongressRegister(Object.values(state.jobs).flatMap(({ vote, dossier, detailUrl, initiativeUrl }) => {
     if (!vote) return [];
     const detail = initiativeUrl && state.jobs['congress-initiative-detail:' + initiativeUrl];
-    const records = detail ? detail.records as { publications?: string[]; excerpt?: string }[] | undefined : undefined;
+    const records = detail ? detail.records as { publications?: string[]; excerpt?: string; address?: string }[] | undefined : undefined;
     const publications = records?.[0]?.publications;
     const excerpt = excerpts.get(congressSourceKey(vote.url)?.id ?? '') ?? vote.publicationExcerpt;
-    return [{ ...vote, dossier: dossier ?? vote.dossier ?? excerpt?.dossier ?? null, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: initiativeUrl ?? vote.initiativeUrl,
+    return [{ ...vote, dossier: dossier ?? vote.dossier ?? excerpt?.dossier ?? null, detailUrl: detailUrl ?? vote.detailUrl, initiativeUrl: records?.[0]?.address ?? initiativeUrl ?? vote.initiativeUrl,
       publicationUrls: [...new Set([...(vote.publicationUrls ?? []), ...(publications ?? [])])],
       ...(records?.[0]?.excerpt && initiativeUrl ? { initiativeObject: records[0].excerpt } : {}),
       ...(excerpt && (!dossier || dossier === excerpt.dossier) ? { publicationExcerpt: excerpt } : {}) }];
