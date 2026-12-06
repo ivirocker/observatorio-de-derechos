@@ -20,6 +20,7 @@ LOTS = {
     ("--lot-12",): ("audit-lote-12", [(2022,146,1), (2022,146,3), (2022,146,5), (2021,85,1)]),
     ("--lot-13",): ("audit-lote-13", [(2025,130,10), (2025,91,12), (2025,89,1), (2024,49,19), (2024,15,3)]),
     ("--lot-14",): ("audit-lote-14", [(2026,200,10), (2026,199,1), (2026,199,2), (2026,157,1), (2026,156,1), (2026,156,2)]),
+    ("--lot-15",): ("audit-lote-15", [(2026,202,10), (2026,201,1), (2026,201,2), (2023,234,1)]),
 }
 try:
     output, IDS = LOTS[tuple(sys.argv[1:])]
@@ -82,6 +83,7 @@ def compare_individual(text, rows):
         return "no vota" if d in ("no vota","no votan","no-vota","no emitido","ausente") else d
     pdf_rows, json_rows = {}, {}
     duplicates = []
+    annotations = []
     direction = group = None
     for line in text.splitlines():
         line = line.strip()
@@ -98,6 +100,12 @@ def compare_individual(text, rows):
             if direction is None or group is None:
                 raise ValueError("nominal row without direction or group heading")
             name = name_key(match[1])
+            # This exact official annotation is not part of the member's name.
+            # Only separate it in an explicit non-voting row; preserve the text.
+            note = re.fullmatch(r"(.+) \((Suspendido en sus derechos y deberes parlamentarios por acuerdo de la Mesa de \d{1,2} de [a-z]+ de \d{4})\)", name)
+            if note and direction == "no vota":
+                name = note[1]
+                annotations.append({"name": name, "group": group, "direction": direction, "note": note[2]})
             if name in pdf_rows:
                 duplicates.append({"source":"pdf","name":name})
             pdf_rows[name] = (group, direction)
@@ -113,8 +121,26 @@ def compare_individual(text, rows):
                    if pdf_rows[n] != json_rows[n]]
     return {"pdfRows":len(pdf_rows), "jsonRows":len(json_rows),
             "matched":len(json_rows.keys() & pdf_rows.keys())-len(differences),
-            "duplicates":duplicates,"missing":missing,"extra":extra,"differences":differences,
+            "duplicates":duplicates,"missing":missing,"extra":extra,"differences":differences,"pdfAnnotations":annotations,
             "allMatched": bool(json_rows) and not (duplicates or missing or extra or differences)}
+
+
+def regression_annotations():
+    # Synthetic test: accepting the documented suffix cannot excuse a wrong vote,
+    # different group, unknown suffix, or duplicate name.
+    name = "Apellido, Nombre"
+    suffix = " (Suspendido en sus derechos y deberes parlamentarios por acuerdo de la Mesa de 10 de diciembre de 2025)"
+    pdf = "NO VOTAN\nGrupo Parlamentario Mixto\n1 - " + name + suffix
+    rows = [{"diputado": name, "grupo": "GMx", "voto": "No vota"}]
+    result = compare_individual(pdf, rows)
+    assert result["allMatched"] and result["matched"] == 1 and len(result["pdfAnnotations"]) == 1
+    assert not compare_individual(pdf, [{**rows[0], "grupo": "GP"}])["allMatched"]
+    assert not compare_individual(pdf, [{**rows[0], "voto": "Sí"}])["allMatched"]
+    assert not compare_individual(pdf.replace("NO VOTAN", "SÍ"), rows)["allMatched"]
+    assert not compare_individual(pdf.replace(suffix, " (nota desconocida)"), rows)["allMatched"]
+    assert not compare_individual(pdf + "\n2 - " + name, rows)["allMatched"]
+
+regression_annotations()
 
 def audit(record, session, number):
     url = record["url"]
