@@ -17,7 +17,7 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   },
   "congreso-14-20230207-s231-v2": {
     "headline": "Adaptación de parques nacionales",
-    "point": "Se proponía ampliar el plazo hasta diciembre de 2023 y regular acuerdos con los titulares de derechos afectados.",
+    "point": "Se proponía sustituir el plazo de seis años, vencido en diciembre de 2020, por otro anterior a diciembre de 2023. Los acuerdos con titulares de derechos ya estaban previstos.",
     "limit": "La toma en consideración fue rechazada; este voto no amplió el plazo ni autorizó actividades prohibidas."
   },
   "congreso-15-20240110-s15-v1": {
