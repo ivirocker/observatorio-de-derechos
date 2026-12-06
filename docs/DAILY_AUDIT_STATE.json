@@ -133,21 +133,21 @@
         "base": "c135d639055b09a8631fb2a54ac3c4deeca38821",
         "runs": [
           {
-            "id": 47652037765,
-            "name": "Auditoría nominal y visual lote 1",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
             "id": 47652037503,
             "name": "Verificar memoria del proyecto",
             "status": "queued",
             "conclusion": null
           },
           {
+            "id": 47652037765,
+            "name": "Auditoría nominal y visual lote 1",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
             "id": 47652037486,
             "name": "Verificar aplicación",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null
           }
         ],
@@ -172,9 +172,13 @@
         46
       ],
       "tenDisjointEditorIdentities": true,
-      "allOriginalsPreserved": true
+      "allOriginalsPreserved": true,
+      "exactPriorChangesVerified": true,
+      "editorialEntriesChanged": 17,
+      "totalEditorialIdentitiesBefore": 88,
+      "totalEditorialIdentitiesAfter": 88
     },
-    "notes": "Siete fichas nuevas contrastadas con fuentes oficiales. PR47 reúne cambios previos sin solapamiento editorial más siete fichas; no equivale a CI conjunta hasta completarla. No sumar revisiones incompletas ni repetir las ya examinadas hoy. Tres accesos directos fallidos tienen reintento específico no antes de 13/12/2026; no certifican ausencia de novedades. Sin fusión ni publicación."
+    "notes": "Siete fichas nuevas contrastadas con fuentes oficiales. PR47 reúne cambios previos sin solapamiento editorial más siete fichas; no equivale a CI conjunta hasta completarla. No sumar revisiones incompletas ni repetir las ya examinadas hoy. Tres accesos directos fallidos tienen reintento específico no antes de 13/12/2026; no certifican ausencia de novedades. Sin fusión ni publicación. Se compararon 88 identidades editoriales antes/después: ninguna eliminada; las diez modificaciones de PR44–46 son exactamente iguales en PR47. El resto de main desde revisión publicada son exclusivamente reglas y memoria."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -1244,21 +1248,21 @@
           "base": "c135d639055b09a8631fb2a54ac3c4deeca38821",
           "runs": [
             {
-              "id": 47652037765,
-              "name": "Auditoría nominal y visual lote 1",
-              "status": "queued",
-              "conclusion": null
-            },
-            {
               "id": 47652037503,
               "name": "Verificar memoria del proyecto",
               "status": "queued",
               "conclusion": null
             },
             {
+              "id": 47652037765,
+              "name": "Auditoría nominal y visual lote 1",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
               "id": 47652037486,
               "name": "Verificar aplicación",
-              "status": "queued",
+              "status": "in_progress",
               "conclusion": null
             }
           ],
@@ -1283,9 +1287,13 @@
           46
         ],
         "tenDisjointEditorIdentities": true,
-        "allOriginalsPreserved": true
+        "allOriginalsPreserved": true,
+        "exactPriorChangesVerified": true,
+        "editorialEntriesChanged": 17,
+        "totalEditorialIdentitiesBefore": 88,
+        "totalEditorialIdentitiesAfter": 88
       },
-      "notes": "Siete fichas nuevas contrastadas con fuentes oficiales. PR47 reúne cambios previos sin solapamiento editorial más siete fichas; no equivale a CI conjunta hasta completarla. No sumar revisiones incompletas ni repetir las ya examinadas hoy. Tres accesos directos fallidos tienen reintento específico no antes de 13/12/2026; no certifican ausencia de novedades. Sin fusión ni publicación."
+      "notes": "Siete fichas nuevas contrastadas con fuentes oficiales. PR47 reúne cambios previos sin solapamiento editorial más siete fichas; no equivale a CI conjunta hasta completarla. No sumar revisiones incompletas ni repetir las ya examinadas hoy. Tres accesos directos fallidos tienen reintento específico no antes de 13/12/2026; no certifican ausencia de novedades. Sin fusión ni publicación. Se compararon 88 identidades editoriales antes/después: ninguna eliminada; las diez modificaciones de PR44–46 son exactamente iguales en PR47. El resto de main desde revisión publicada son exclusivamente reglas y memoria."
     }
   ],
   "reviewPolicy": {
