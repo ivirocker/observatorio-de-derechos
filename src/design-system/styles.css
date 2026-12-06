@@ -810,6 +810,10 @@ summary:hover { text-decoration: underline; }
 .congress-tally-panel .congress-tally > div { border-block-start: 2px solid var(--sense); }
 .vote-detail .congress-tally-panel dt { color: var(--ink); }
 .vote-detail .congress-tally-panel .vote-distribution-note { margin-block-start: .55rem; }
+@media (max-width: 350px) {
+  .vote-detail .vote-result .congress-tally-panel .congress-tally > div { padding-inline: .25rem; }
+  .vote-detail .vote-result .congress-tally-panel dt { font-size: .72rem; word-break: normal; }
+}
 
 /* Phase 4: a compact civic comparison, independent of the catalogue list. */
 .comparison-groups-picker { min-inline-size: 0; padding: 0; border: 0; margin: 1rem 0 0; }

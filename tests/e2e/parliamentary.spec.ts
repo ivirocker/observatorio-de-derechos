@@ -152,6 +152,12 @@ for (const width of [320, 360, 390, 800, 1440]) {
     await page.getByText('Ver detalles', { exact: true }).click();
     await page.locator('.vote-context > summary').click();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await page.evaluate(async () => document.fonts.ready);
+    expect(await page.locator('.congress-tally-panel dt').evaluateAll(labels => labels.map(label => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      return range.getClientRects().length;
+    }))).toEqual([1, 1, 1]);
     if (process.env.OBSERVATORIO_CAPTURE === '1') {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: info.outputPath('jornada-' + width + '.png'), fullPage: true });
