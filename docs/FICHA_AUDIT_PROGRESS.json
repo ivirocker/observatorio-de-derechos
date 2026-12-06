@@ -1255,8 +1255,12 @@
         "allRepresentationCountsMatch": true,
         "individualComparisonPending": {
           "pr": 43,
-          "head": "bf63df81811364abf32416baede6ccdb0c94ee22",
-          "runId": 47647083735
+          "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+          "runId": 47647472192,
+          "previousFailure": {
+            "runId": 47647083735,
+            "reason": "Doble escape de regex; no detectaba filas PDF, sin discrepancia documental acreditada"
+          }
         },
         "publication": {
           "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
@@ -1266,7 +1270,18 @@
           "unitIntegrationPassed": 208,
           "e2ePassed": 102,
           "publicCatalogCount": 45,
-          "postPublicationNoteCheckPending": true
+          "postPublicationNoteCheckPending": false,
+          "postPublicationBrowser": {
+            "runId": 47647083735,
+            "passed": 15,
+            "notesPassed": 6,
+            "widths": [
+              320,
+              390,
+              1280
+            ],
+            "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
+          }
         }
       }
     }
