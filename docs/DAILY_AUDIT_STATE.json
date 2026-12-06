@@ -8820,7 +8820,7 @@
         47674482295,
         47674482309
       ],
-      "status": "pending-validation-of-repaired-tests",
+      "status": "pending-validation-of-type-fix",
       "fixes": [
         "Ocultar cronología sin actos relacionados y probar exclusión de trámite auxiliar.",
         "Advertencia de alcance única con motivo específico.",
@@ -8854,6 +8854,27 @@
         ],
         "browserNotRun": true,
         "repair": "Alinear escenarios temporales al contrato; corregir from/to de nueva ventana; comprobar contador hasta tres y reentrada exacta a los 90 días."
+      },
+      "followup2": {
+        "head": "400f26a169ffa029a345d5de9371ed19217e1833",
+        "runs": [
+          {
+            "id": 47675066588,
+            "conclusion": "success",
+            "jobConclusion": "success"
+          },
+          {
+            "id": 47675066491,
+            "conclusion": "failure",
+            "unitIntegrationPassed": 227,
+            "unitIntegrationFailed": 0,
+            "lint": true,
+            "typecheck": false,
+            "browserNotRun": true
+          }
+        ],
+        "failure": "TS2322: fixture semanal debe devolver pendingBoe obligatorio en collectWindow",
+        "repair": "Añadir pendingBoe: [] a la respuesta simulada de nueva ventana; sin cambios de lógica de producción."
       }
     }
   }

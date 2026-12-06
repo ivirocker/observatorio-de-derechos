@@ -173,7 +173,7 @@ describe('actualización semanal versionada', () => {
       const calls:string[]=[];
       const result=await acquireWeekly({today:'2026-11-28',dataRoot:root,workingRoot:root,now:()=>new Date('2026-12-04T08:30:00.000Z'),collect:async(from,to)=>{
         calls.push(from+'/'+to);
-        return {...emptyBatch(),from,to,days:[{day:newest,outcome:'edition' as const,source:{...source,url:sumario.replace('20261126','20261127')},documents:0,candidates:[]}],sampled:[],comparisons:[],congress:{status:'checked' as const,links:1,votes:[]}};
+        return {...emptyBatch(),from,to,pendingBoe:[],days:[{day:newest,outcome:'edition' as const,source:{...source,url:sumario.replace('20261126','20261127')},documents:0,candidates:[]}],sampled:[],comparisons:[],congress:{status:'checked' as const,links:1,votes:[]}};
       }});
       expect(calls).toEqual([newest+'/'+newest]);
       expect(result?.acquisition).toMatchObject({from:newest,to:newest});
