@@ -85,6 +85,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "La convalidación mantuvo el régimen de 2020 ya publicado el 15 de enero. El anexo fija cuantías mínimas y límites de ingresos; la compensación dependía de que el IPC medio interanual de referencia superase el 0,9 %. No fija la subida ni las cuantías de ejercicios posteriores.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
     "sources": [
+      "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion003/VOT_20201204110005.pdf",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
       "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
@@ -112,6 +114,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "El artículo 3.Dos fijó un límite general del 2 % en términos homogéneos, con efectos desde el 1 de enero. Preveía hasta un 1 % adicional ligado al PIB y la posibilidad de autorizar un 0,30 % adicional de masa salarial para objetivos específicos. Esas previsiones no acreditan un incremento automático idéntico para cada empleado ni se aplican al sector privado.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
     "sources": [
+      "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion004/VOT_20201204110006.pdf",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-909",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
       "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
@@ -772,6 +776,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "La ley incorporó la prestación a la cartera común del Sistema Nacional de Salud con financiación pública (art. 13). La entrada en vigor general fue el 25 de junio de 2021, salvo el artículo 17, desde el 26 de marzo. Exige los requisitos y garantías legales; no reconoce un acceso incondicional.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=33",
     "sources": [
+      "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133123.pdf",
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=33",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628",
       "https://www.congreso.es/es/web/guest/busqueda-de-iniciativas?_iniciativas_id=122%2F000020&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
@@ -801,6 +806,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "La Ley Orgánica 2/2020 suprimió el segundo párrafo del artículo 156 del Código Penal. Desde el 18 de diciembre de 2020 quedaron sin efecto los procedimientos de autorización pendientes o ya tramitados pero no ejecutados; la decisión sanitaria volvió a corresponder a la persona. Las previsiones de información accesible no equivalen a una nueva prestación económica.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-53.PDF#page=128",
     "sources": [
+      "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105230.pdf",
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-53.PDF#page=128",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345",
       "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=124%2F000001&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
@@ -1472,6 +1478,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "La toma en consideración no modificó los plazos. El mismo expediente 122/000024 terminó en la Ley 2/2020, que no eliminó todo límite: fijó doce meses desde la incoación y prórrogas judiciales motivadas de hasta seis meses cada una. Desde el 29 de julio de 2020 se aplicó también a los procesos pendientes, reiniciando el cómputo en esa fecha.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=75",
     "sources": [
+      "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion008/20200218/Votacion002/VOT_20201204105908.pdf",
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=75",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-8633",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34809&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",

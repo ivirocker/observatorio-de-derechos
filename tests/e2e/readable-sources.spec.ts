@@ -112,6 +112,8 @@ test('los votos sin adscripción acreditada no se atribuyen a un grupo', async (
     await page.goto('./#/parlamento/votaciones/' + id);
     const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });
     await expect(group.getByText('Grupo sin identificar', { exact: true })).toBeVisible();
-    await expect(group).toContainText('No se atribuyen a ningún grupo ni partido sin evidencia adicional.');
+    await expect(group).toContainText('Rosa María Medel Pérez y María del Carmen Pita Cárdenes');
+    await expect(group).toContainText('consta el 5 de febrero');
+    await expect(group.getByRole('link', { name: 'Consultar altas oficiales (BOCG)' })).toBeVisible();
   }
 });

@@ -17,8 +17,9 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345#au"
           ],
           "remaining": [
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
-            "Verificar presentación en navegador de la aplicación pública"
+            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
+            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+            "Verificar actualización de fuentes y nota ciudadana tras publicación"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -38,7 +39,38 @@
             ],
             "source": "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F10%2F2020&targetLegislatura=XIV",
             "globalTotalsMatched": true,
-            "groupSumMatched": true
+            "groupSumMatched": true,
+            "nominalPdf": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105230.pdf",
+            "nominalPdfSha256": "a7fe51c80f0331c562e7dfbfdeea3d0008b3c59eb815ed5a8f8d786ccd98f7b4",
+            "originalJsonSha256": "22caabd07d120e57b703d77b4217fb2af32108d62abf8718165a33fb1b825220",
+            "nominalCount": 350,
+            "absent": 2,
+            "representation": {
+              "GS": 120,
+              "GP": 88,
+              "GCUP-EC-GC": 35,
+              "GPlu": 12,
+              "GMx": 9,
+              "GVOX": 52,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6
+            },
+            "representationSum": 350,
+            "nominalNamesPresentInPdf": 350,
+            "blankGroups": [],
+            "groupResolution": "No hay registros con grupo vacío"
+          },
+          "visualReview": {
+            "state": "passed",
+            "runId": 47641069163,
+            "widths": [
+              320,
+              390,
+              1280
+            ],
+            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
           }
         },
         {
@@ -51,8 +83,9 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633#au"
           ],
           "remaining": [
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
-            "Verificar presentación en navegador de la aplicación pública"
+            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
+            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+            "Verificar actualización de fuentes y nota ciudadana tras publicación"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -72,7 +105,38 @@
             ],
             "source": "https://www.congreso.es/ca/proposiciones-de-ley?_iniciativas_id=122%2F000024&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
             "globalTotalsMatched": true,
-            "groupSumMatched": true
+            "groupSumMatched": true,
+            "nominalPdf": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion008/20200218/Votacion002/VOT_20201204105908.pdf",
+            "nominalPdfSha256": "20ae130268cec6fa6db3abd2a534f30bb3b19bde9f4caba4fb86149e57aa9a3b",
+            "originalJsonSha256": "e8700c53bcfc681e9bb2f22b7f4c909a5009bdb29a5af3630e1859f25b934359",
+            "nominalCount": 350,
+            "absent": 8,
+            "representation": {
+              "GP": 88,
+              "GS": 120,
+              "GCUP-EC-GC": 35,
+              "GVOX": 52,
+              "GMx": 9,
+              "GCs": 10,
+              "GPlu": 12,
+              "GV (EAJ-PNV)": 6,
+              "GR": 13,
+              "GEH Bildu": 5
+            },
+            "representationSum": 350,
+            "nominalNamesPresentInPdf": 350,
+            "blankGroups": [],
+            "groupResolution": "No hay registros con grupo vacío"
+          },
+          "visualReview": {
+            "state": "passed",
+            "runId": 47641069163,
+            "widths": [
+              320,
+              390,
+              1280
+            ],
+            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
           }
         },
         {
@@ -84,9 +148,8 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
           ],
           "remaining": [
-            "Identificar dos votos favorables sin grupo en el registro; conservar sin atribución hasta acreditar la pertenencia",
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
-            "Verificar presentación en navegador de la aplicación pública"
+            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+            "Verificar actualización de fuentes y nota ciudadana tras publicación"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -107,7 +170,47 @@
             "source": "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
             "unidentifiedGroupVotes": 2,
             "globalTotalsMatched": true,
-            "groupSumMatched": true
+            "groupSumMatched": true,
+            "nominalPdf": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion003/VOT_20201204110005.pdf",
+            "nominalPdfSha256": "940ccbe401a05169fbcb8faa84c339f9ceb080be179ecd12f0735a10f5dfcd4f",
+            "originalJsonSha256": "7941012e0b1906485275ec58fe9f653bb12040120659d9c63cb5c8a7b59f501e",
+            "nominalCount": 350,
+            "absent": 12,
+            "representation": {
+              "GS": 120,
+              "GP": 88,
+              "GCUP-EC-GC": 33,
+              "GPlu": 12,
+              "GMx": 9,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6,
+              "GVOX": 52
+            },
+            "representationSum": 348,
+            "nominalNamesPresentInPdf": 350,
+            "blankGroups": [
+              {
+                "name": "Medel Pérez, Rosa María",
+                "vote": "Sí"
+              },
+              {
+                "name": "Pita Cárdenes, María del Carmen",
+                "vote": "Sí"
+              }
+            ],
+            "groupResolution": "Altas en GCUP-EC-GC al día siguiente; BOCG-14-D-30. Mantener sin adscripción el día 4."
+          },
+          "visualReview": {
+            "state": "passed",
+            "runId": 47641069163,
+            "widths": [
+              320,
+              390,
+              1280
+            ],
+            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
           }
         },
         {
@@ -119,9 +222,8 @@
             "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
           ],
           "remaining": [
-            "Identificar dos votos favorables sin grupo en el registro; conservar sin atribución hasta acreditar la pertenencia",
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
-            "Verificar presentación en navegador de la aplicación pública"
+            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+            "Verificar actualización de fuentes y nota ciudadana tras publicación"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -142,7 +244,47 @@
             "source": "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
             "unidentifiedGroupVotes": 2,
             "globalTotalsMatched": true,
-            "groupSumMatched": true
+            "groupSumMatched": true,
+            "nominalPdf": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion004/VOT_20201204110006.pdf",
+            "nominalPdfSha256": "2348b4fe24c444b1f2df9d41a7e1fcb69cf3d00a4d1f26332d42b463c99cecf2",
+            "originalJsonSha256": "161141f514ab77c0e7909001072073e3f9475c1f7fce1fccfa59df377f448a61",
+            "nominalCount": 350,
+            "absent": 7,
+            "representation": {
+              "GS": 120,
+              "GP": 88,
+              "GCUP-EC-GC": 33,
+              "GPlu": 12,
+              "GMx": 9,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6,
+              "GVOX": 52
+            },
+            "representationSum": 348,
+            "nominalNamesPresentInPdf": 350,
+            "blankGroups": [
+              {
+                "name": "Medel Pérez, Rosa María",
+                "vote": "Sí"
+              },
+              {
+                "name": "Pita Cárdenes, María del Carmen",
+                "vote": "Sí"
+              }
+            ],
+            "groupResolution": "Altas en GCUP-EC-GC al día siguiente; BOCG-14-D-30. Mantener sin adscripción el día 4."
+          },
+          "visualReview": {
+            "state": "passed",
+            "runId": 47641069163,
+            "widths": [
+              320,
+              390,
+              1280
+            ],
+            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
           }
         },
         {
@@ -154,8 +296,9 @@
             "https://www.boe.es/eli/es/lo/2021/03/24/3/con"
           ],
           "remaining": [
-            "Comparar nombres individuales con JSON original y cotejar composición con registro de altas/bajas",
-            "Verificar presentación en navegador de la aplicación pública"
+            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
+            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+            "Verificar actualización de fuentes y nota ciudadana tras publicación"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -190,7 +333,38 @@
             "nonVoting": 5,
             "method": "Subtotales por grupo y sentido, más no votantes de la página 11. No es una comparación nombre a nombre con el JSON original.",
             "globalTotalsMatched": true,
-            "groupSumMatched": true
+            "groupSumMatched": true,
+            "nominalPdf": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133123.pdf",
+            "nominalPdfSha256": "0aac615029ca28955738998e255d023a73526f43a5b40f258f4cd12333065e5f",
+            "originalJsonSha256": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
+            "nominalCount": 350,
+            "absent": 5,
+            "representation": {
+              "GVOX": 52,
+              "GP": 88,
+              "GMx": 9,
+              "GS": 120,
+              "GCUP-EC-GC": 35,
+              "GPlu": 12,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6
+            },
+            "representationSum": 350,
+            "nominalNamesPresentInPdf": 350,
+            "blankGroups": [],
+            "groupResolution": "No hay registros con grupo vacío"
+          },
+          "visualReview": {
+            "state": "passed",
+            "runId": 47641069163,
+            "widths": [
+              320,
+              390,
+              1280
+            ],
+            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
           }
         }
       ],
@@ -292,7 +466,7 @@
         }
       },
       "nominalFollowUp": {
-        "state": "awaiting-hosted-evidence",
+        "state": "evidence-recovered-corrections-awaiting-ci",
         "reviewedOn": "2026-12-06",
         "reason": "PDF y Pages no recuperables desde el chat; se ejecuta auditoría en runner de GitHub con permisos de solo lectura",
         "sourceNotes": [
@@ -308,7 +482,720 @@
           320,
           390,
           1280
-        ]
+        ],
+        "runId": 47641069163,
+        "artifactId": 15984326381,
+        "source": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47641069163",
+        "nominalReports": [
+          {
+            "id": "congreso-14-20200204-s5-v3",
+            "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion003/VOT_20201204110007.json",
+            "expectedTallies": {
+              "for": 289,
+              "against": 0,
+              "abstentions": 49
+            },
+            "sessionUrl": "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+            "pdfCandidates": [
+              "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion003/VOT_20201204110005.pdf"
+            ],
+            "jsonSha256": "7941012e0b1906485275ec58fe9f653bb12040120659d9c63cb5c8a7b59f501e",
+            "storedSha256": "7941012e0b1906485275ec58fe9f653bb12040120659d9c63cb5c8a7b59f501e",
+            "nominalCount": 350,
+            "absent": 12,
+            "duplicates": [],
+            "blankGroups": [
+              {
+                "name": "Medel Pérez, Rosa María",
+                "vote": "Sí"
+              },
+              {
+                "name": "Pita Cárdenes, María del Carmen",
+                "vote": "Sí"
+              }
+            ],
+            "groupCounts": {
+              "GS": {
+                "for": 119,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GP": {
+                "for": 85,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GCUP-EC-GC": {
+                "for": 33,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GPlu": {
+                "for": 11,
+                "against": 0,
+                "abstentions": 1
+              },
+              "GMx": {
+                "for": 6,
+                "against": 0,
+                "abstentions": 2
+              },
+              "GCs": {
+                "for": 10,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GEH Bildu": {
+                "for": 4,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GR": {
+                "for": 13,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GV (EAJ-PNV)": {
+                "for": 6,
+                "against": 0,
+                "abstentions": 0
+              },
+              "Grupo sin identificar": {
+                "for": 2,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GVOX": {
+                "for": 0,
+                "against": 0,
+                "abstentions": 46
+              }
+            },
+            "representation": {
+              "GS": 120,
+              "GP": 88,
+              "GCUP-EC-GC": 33,
+              "GPlu": 12,
+              "GMx": 9,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6,
+              "GVOX": 52
+            },
+            "officialTotals": {
+              "asentimiento": "No",
+              "presentes": 338,
+              "afavor": 289,
+              "enContra": 0,
+              "abstenciones": 49,
+              "noVotan": 12
+            },
+            "groupCountsMatch": true,
+            "globalTotalsMatch": true,
+            "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion003/VOT_20201204110005.pdf",
+            "pdfSha256": "940ccbe401a05169fbcb8faa84c339f9ceb080be179ecd12f0735a10f5dfcd4f",
+            "pdfTextLength": 17361,
+            "blankGroupPdfLines": [
+              {
+                "name": "Medel Pérez, Rosa María",
+                "lines": [
+                  "2602 - Medel Pérez, Rosa María"
+                ]
+              },
+              {
+                "name": "Pita Cárdenes, María del Carmen",
+                "lines": [
+                  "2402 - Pita Cárdenes, María del Carmen"
+                ]
+              }
+            ],
+            "namesFoundInPdf": 350,
+            "reportedSeats": 348,
+            "allNominalNamesFoundInPdf": true,
+            "limitations": "PDF: presencia de los 350 nombres comprobada, no cotejo independiente línea por línea de todos los sentidos de voto. JSON: huella original y todos los subtotales coincidentes."
+          },
+          {
+            "id": "congreso-14-20200204-s5-v4",
+            "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion004/VOT_20201204110009.json",
+            "expectedTallies": {
+              "for": 291,
+              "against": 0,
+              "abstentions": 52
+            },
+            "sessionUrl": "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+            "pdfCandidates": [
+              "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion004/VOT_20201204110006.pdf"
+            ],
+            "jsonSha256": "161141f514ab77c0e7909001072073e3f9475c1f7fce1fccfa59df377f448a61",
+            "storedSha256": "161141f514ab77c0e7909001072073e3f9475c1f7fce1fccfa59df377f448a61",
+            "nominalCount": 350,
+            "absent": 7,
+            "duplicates": [],
+            "blankGroups": [
+              {
+                "name": "Medel Pérez, Rosa María",
+                "vote": "Sí"
+              },
+              {
+                "name": "Pita Cárdenes, María del Carmen",
+                "vote": "Sí"
+              }
+            ],
+            "groupCounts": {
+              "GS": {
+                "for": 120,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GP": {
+                "for": 85,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GCUP-EC-GC": {
+                "for": 33,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GPlu": {
+                "for": 11,
+                "against": 0,
+                "abstentions": 1
+              },
+              "GMx": {
+                "for": 7,
+                "against": 0,
+                "abstentions": 2
+              },
+              "GCs": {
+                "for": 10,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GEH Bildu": {
+                "for": 4,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GR": {
+                "for": 13,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GV (EAJ-PNV)": {
+                "for": 6,
+                "against": 0,
+                "abstentions": 0
+              },
+              "Grupo sin identificar": {
+                "for": 2,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GVOX": {
+                "for": 0,
+                "against": 0,
+                "abstentions": 49
+              }
+            },
+            "representation": {
+              "GS": 120,
+              "GP": 88,
+              "GCUP-EC-GC": 33,
+              "GPlu": 12,
+              "GMx": 9,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6,
+              "GVOX": 52
+            },
+            "officialTotals": {
+              "asentimiento": "No",
+              "presentes": 343,
+              "afavor": 291,
+              "enContra": 0,
+              "abstenciones": 52,
+              "noVotan": 7
+            },
+            "groupCountsMatch": true,
+            "globalTotalsMatch": true,
+            "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion004/VOT_20201204110006.pdf",
+            "pdfSha256": "2348b4fe24c444b1f2df9d41a7e1fcb69cf3d00a4d1f26332d42b463c99cecf2",
+            "pdfTextLength": 17227,
+            "blankGroupPdfLines": [
+              {
+                "name": "Medel Pérez, Rosa María",
+                "lines": [
+                  "2602 - Medel Pérez, Rosa María"
+                ]
+              },
+              {
+                "name": "Pita Cárdenes, María del Carmen",
+                "lines": [
+                  "2402 - Pita Cárdenes, María del Carmen"
+                ]
+              }
+            ],
+            "namesFoundInPdf": 350,
+            "reportedSeats": 348,
+            "allNominalNamesFoundInPdf": true,
+            "limitations": "PDF: presencia de los 350 nombres comprobada, no cotejo independiente línea por línea de todos los sentidos de voto. JSON: huella original y todos los subtotales coincidentes."
+          },
+          {
+            "id": "congreso-14-20200218-s8-v2",
+            "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion008/20200218/Votacion002/VOT_20201204105911.json",
+            "expectedTallies": {
+              "for": 251,
+              "against": 1,
+              "abstentions": 90
+            },
+            "sessionUrl": "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F02%2F2020&targetLegislatura=XIV",
+            "pdfCandidates": [
+              "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion008/20200218/Votacion002/VOT_20201204105908.pdf"
+            ],
+            "jsonSha256": "e8700c53bcfc681e9bb2f22b7f4c909a5009bdb29a5af3630e1859f25b934359",
+            "storedSha256": "e8700c53bcfc681e9bb2f22b7f4c909a5009bdb29a5af3630e1859f25b934359",
+            "nominalCount": 350,
+            "absent": 8,
+            "duplicates": [],
+            "blankGroups": [],
+            "groupCounts": {
+              "GP": {
+                "for": 0,
+                "against": 1,
+                "abstentions": 84
+              },
+              "GS": {
+                "for": 120,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GCUP-EC-GC": {
+                "for": 34,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GVOX": {
+                "for": 50,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GMx": {
+                "for": 7,
+                "against": 0,
+                "abstentions": 1
+              },
+              "GCs": {
+                "for": 10,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GPlu": {
+                "for": 11,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GV (EAJ-PNV)": {
+                "for": 6,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GR": {
+                "for": 13,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GEH Bildu": {
+                "for": 0,
+                "against": 0,
+                "abstentions": 5
+              }
+            },
+            "representation": {
+              "GP": 88,
+              "GS": 120,
+              "GCUP-EC-GC": 35,
+              "GVOX": 52,
+              "GMx": 9,
+              "GCs": 10,
+              "GPlu": 12,
+              "GV (EAJ-PNV)": 6,
+              "GR": 13,
+              "GEH Bildu": 5
+            },
+            "officialTotals": {
+              "asentimiento": "No",
+              "presentes": 342,
+              "afavor": 251,
+              "enContra": 1,
+              "abstenciones": 90,
+              "noVotan": 8
+            },
+            "groupCountsMatch": true,
+            "globalTotalsMatch": true,
+            "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion008/20200218/Votacion002/VOT_20201204105908.pdf",
+            "pdfSha256": "20ae130268cec6fa6db3abd2a534f30bb3b19bde9f4caba4fb86149e57aa9a3b",
+            "pdfTextLength": 17634,
+            "blankGroupPdfLines": [],
+            "namesFoundInPdf": 350,
+            "reportedSeats": 350,
+            "allNominalNamesFoundInPdf": true,
+            "limitations": "PDF: presencia de los 350 nombres comprobada, no cotejo independiente línea por línea de todos los sentidos de voto. JSON: huella original y todos los subtotales coincidentes."
+          },
+          {
+            "id": "congreso-14-20201015-s50-v16",
+            "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105252.json",
+            "expectedTallies": {
+              "for": 348,
+              "against": 0,
+              "abstentions": 0
+            },
+            "sessionUrl": "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F10%2F2020&targetLegislatura=XIV",
+            "pdfCandidates": [
+              "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105230.pdf"
+            ],
+            "jsonSha256": "22caabd07d120e57b703d77b4217fb2af32108d62abf8718165a33fb1b825220",
+            "storedSha256": "22caabd07d120e57b703d77b4217fb2af32108d62abf8718165a33fb1b825220",
+            "nominalCount": 350,
+            "absent": 2,
+            "duplicates": [],
+            "blankGroups": [],
+            "groupCounts": {
+              "GS": {
+                "for": 120,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GP": {
+                "for": 88,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GCUP-EC-GC": {
+                "for": 35,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GPlu": {
+                "for": 12,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GMx": {
+                "for": 8,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GVOX": {
+                "for": 52,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GCs": {
+                "for": 10,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GEH Bildu": {
+                "for": 5,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GR": {
+                "for": 13,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GV (EAJ-PNV)": {
+                "for": 5,
+                "against": 0,
+                "abstentions": 0
+              }
+            },
+            "representation": {
+              "GS": 120,
+              "GP": 88,
+              "GCUP-EC-GC": 35,
+              "GPlu": 12,
+              "GMx": 9,
+              "GVOX": 52,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6
+            },
+            "officialTotals": {
+              "asentimiento": "No",
+              "presentes": 348,
+              "afavor": 348,
+              "enContra": 0,
+              "abstenciones": 0,
+              "noVotan": 2
+            },
+            "groupCountsMatch": true,
+            "globalTotalsMatch": true,
+            "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105230.pdf",
+            "pdfSha256": "a7fe51c80f0331c562e7dfbfdeea3d0008b3c59eb815ed5a8f8d786ccd98f7b4",
+            "pdfTextLength": 16700,
+            "blankGroupPdfLines": [],
+            "namesFoundInPdf": 350,
+            "reportedSeats": 350,
+            "allNominalNamesFoundInPdf": true,
+            "limitations": "PDF: presencia de los 350 nombres comprobada, no cotejo independiente línea por línea de todos los sentidos de voto. JSON: huella original y todos los subtotales coincidentes."
+          },
+          {
+            "id": "congreso-14-20210318-s85-v12",
+            "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133141.json",
+            "expectedTallies": {
+              "for": 202,
+              "against": 141,
+              "abstentions": 2
+            },
+            "sessionUrl": "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F03%2F2021&targetLegislatura=XIV",
+            "pdfCandidates": [
+              "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133123.pdf"
+            ],
+            "jsonSha256": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
+            "storedSha256": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
+            "nominalCount": 350,
+            "absent": 5,
+            "duplicates": [],
+            "blankGroups": [],
+            "groupCounts": {
+              "GVOX": {
+                "for": 1,
+                "against": 51,
+                "abstentions": 0
+              },
+              "GP": {
+                "for": 0,
+                "against": 87,
+                "abstentions": 0
+              },
+              "GMx": {
+                "for": 3,
+                "against": 3,
+                "abstentions": 0
+              },
+              "GS": {
+                "for": 120,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GCUP-EC-GC": {
+                "for": 34,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GPlu": {
+                "for": 11,
+                "against": 0,
+                "abstentions": 1
+              },
+              "GCs": {
+                "for": 10,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GEH Bildu": {
+                "for": 5,
+                "against": 0,
+                "abstentions": 0
+              },
+              "GR": {
+                "for": 12,
+                "against": 0,
+                "abstentions": 1
+              },
+              "GV (EAJ-PNV)": {
+                "for": 6,
+                "against": 0,
+                "abstentions": 0
+              }
+            },
+            "representation": {
+              "GVOX": 52,
+              "GP": 88,
+              "GMx": 9,
+              "GS": 120,
+              "GCUP-EC-GC": 35,
+              "GPlu": 12,
+              "GCs": 10,
+              "GEH Bildu": 5,
+              "GR": 13,
+              "GV (EAJ-PNV)": 6
+            },
+            "officialTotals": {
+              "asentimiento": "No",
+              "presentes": 345,
+              "afavor": 202,
+              "enContra": 141,
+              "abstenciones": 2,
+              "noVotan": 5
+            },
+            "groupCountsMatch": true,
+            "globalTotalsMatch": true,
+            "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133123.pdf",
+            "pdfSha256": "0aac615029ca28955738998e255d023a73526f43a5b40f258f4cd12333065e5f",
+            "pdfTextLength": 16992,
+            "blankGroupPdfLines": [],
+            "namesFoundInPdf": 350,
+            "reportedSeats": 350,
+            "allNominalNamesFoundInPdf": true,
+            "limitations": "PDF: presencia de los 350 nombres comprobada, no cotejo independiente línea por línea de todos los sentidos de voto. JSON: huella original y todos los subtotales coincidentes."
+          }
+        ],
+        "visualReports": [
+          {
+            "id": "congreso-14-20200204-s5-v3",
+            "width": 320,
+            "valid": true,
+            "scrollWidth": 320,
+            "legal": "Situación jurídica: Vigencia finalizada",
+            "groupRows": 11,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200204-s5-v3",
+            "width": 390,
+            "valid": true,
+            "scrollWidth": 390,
+            "legal": "Situación jurídica: Vigencia finalizada",
+            "groupRows": 11,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200204-s5-v3",
+            "width": 1280,
+            "valid": true,
+            "scrollWidth": 1280,
+            "legal": "Situación jurídica: Vigencia finalizada",
+            "groupRows": 11,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200204-s5-v4",
+            "width": 320,
+            "valid": true,
+            "scrollWidth": 320,
+            "legal": "Situación jurídica: Vigencia finalizada",
+            "groupRows": 11,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200204-s5-v4",
+            "width": 390,
+            "valid": true,
+            "scrollWidth": 390,
+            "legal": "Situación jurídica: Vigencia finalizada",
+            "groupRows": 11,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200204-s5-v4",
+            "width": 1280,
+            "valid": true,
+            "scrollWidth": 1280,
+            "legal": "Situación jurídica: Vigencia finalizada",
+            "groupRows": 11,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200218-s8-v2",
+            "width": 320,
+            "valid": true,
+            "scrollWidth": 320,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200218-s8-v2",
+            "width": 390,
+            "valid": true,
+            "scrollWidth": 390,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-14-20200218-s8-v2",
+            "width": 1280,
+            "valid": true,
+            "scrollWidth": 1280,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-xiv-s50-v16",
+            "width": 320,
+            "valid": true,
+            "scrollWidth": 320,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-xiv-s50-v16",
+            "width": 390,
+            "valid": true,
+            "scrollWidth": 390,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-xiv-s50-v16",
+            "width": 1280,
+            "valid": true,
+            "scrollWidth": 1280,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-xiv-eutanasia-conjunto",
+            "width": 320,
+            "valid": true,
+            "scrollWidth": 320,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-xiv-eutanasia-conjunto",
+            "width": 390,
+            "valid": true,
+            "scrollWidth": 390,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          },
+          {
+            "id": "congreso-xiv-eutanasia-conjunto",
+            "width": 1280,
+            "valid": true,
+            "scrollWidth": 1280,
+            "legal": "Situación jurídica: En vigor",
+            "groupRows": 10,
+            "httpStatus": 200
+          }
+        ],
+        "blankGroupsResolution": {
+          "status": "resolved",
+          "people": [
+            "Rosa María Medel Pérez",
+            "María del Carmen Pita Cárdenes"
+          ],
+          "tookOfficeOn": "2020-02-04",
+          "groupAdmissionOn": "2020-02-05",
+          "group": "GCUP-EC-GC",
+          "officialSource": "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5",
+          "decision": "Mantener dos votos favorables sin adscripción formal en cada una de las dos votaciones; no reasignar retroactivamente ni cambiar los 33 escaños registrados."
+        }
       }
     }
   ],

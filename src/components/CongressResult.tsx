@@ -41,7 +41,7 @@ export function CongressTally({ tallies, detailed = false }: Pick<CongressVote, 
   </div>;
 }
 
-export function CongressGroups({ groups, seats }: Pick<CongressVote, 'groups' | 'seats'>) {
+export function CongressGroups({ groups, seats, identity }: Pick<CongressVote, 'groups' | 'seats' | 'identity'>) {
   const sorted = groups.map((group) => {
     const documented = seats?.[congressGroupFilterKey(group.label)];
     const cast = directions.reduce((sum, [key]) => sum + (group.tallies[key] ?? 0), 0);
@@ -51,6 +51,7 @@ export function CongressGroups({ groups, seats }: Pick<CongressVote, 'groups' | 
   const documentedOrder = sorted.some(group => group.seats !== undefined);
   const missingSeats = sorted.some(group => group.seats === undefined);
   const unknownGroup = sorted.some(group => group.label === 'Grupo sin identificar');
+  const documentedNewMembers = identity === 'congreso-14-20200204-s5-v3' || identity === 'congreso-14-20200204-s5-v4';
   const sources = readableSourceUrls(sorted.flatMap((group) => group.sources ?? []));
   return <section className="congress-groups" aria-labelledby="vote-groups-heading">
     <h2 id="vote-groups-heading">Votos por grupo parlamentario</h2>
@@ -58,7 +59,7 @@ export function CongressGroups({ groups, seats }: Pick<CongressVote, 'groups' | 
       ? 'Orden de mayor a menor por escaños en la fecha de la votación, incluidos quienes no votaron. Los empates se ordenan alfabéticamente.'
       : 'Composición de esta fecha no documentada: se muestra el orden alfabético, no un ranking por votos.'}
       {documentedOrder && missingSeats && ' Las filas sin representación documentada aparecen al final.'}</p>
-      {unknownGroup && <p className="vote-group-guide">Los votos de «Grupo sin identificar» están incluidos en el resultado total, pero su adscripción no consta en el registro utilizado. No se atribuyen a ningún grupo ni partido sin evidencia adicional.</p>}
+      {unknownGroup && <p className="vote-group-guide">{documentedNewMembers ? <>Los dos votos a favor sin grupo corresponden a Rosa María Medel Pérez y María del Carmen Pita Cárdenes. Tomaron posesión el 4 de febrero de 2020 y su alta en el Grupo Confederal de Unidas Podemos consta el 5 de febrero. Se conservan fuera del recuento por grupos de ese día. <a href="https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5">Consultar altas oficiales (BOCG)</a>.</> : 'Los votos de «Grupo sin identificar» están incluidos en el resultado total, pero su adscripción no consta en el registro utilizado. No se atribuyen a ningún grupo ni partido sin evidencia adicional.'}</p>}
       <p className="vote-group-guide">Cada barra representa la distribución de los tres sentidos dentro de su grupo, no el tamaño del grupo. Las columnas muestran los recuentos exactos. Un cero significa que no hubo votos en ese sentido; «Sin dato» significa que no consta el recuento. Sin recuento completo no se dibuja la barra.</p><table aria-label="Recuento por grupo parlamentario">
       <thead><tr><th scope="col">Grupo</th>{directions.map(([key, label]) =>
         <th key={key} scope="col" data-direction={key} aria-label={label}>{key === 'abstentions' ? <>
