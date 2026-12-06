@@ -20,9 +20,9 @@
     "mode": "audit-only",
     "status": "partial",
     "publicationStatus": "No new publication authorized or started",
-    "reviewedReports": 3,
+    "reviewedReports": 2,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 0,
+    "correctedInPreparedPR": 2,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -35,33 +35,33 @@
     "openPullRequests": [
       {
         "pr": 50,
-        "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "head": "32950299f04529fd0431c866b56fbeae0f422871",
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
-            "name": "Verificar memoria del proyecto",
-            "id": 47664953875,
-            "status": "completed",
-            "conclusion": "success"
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47665608793,
+            "status": "queued",
+            "conclusion": null
           },
           {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47664953828,
-            "status": "completed",
-            "conclusion": "success"
+            "name": "Verificar memoria del proyecto",
+            "id": 47665608751,
+            "status": "queued",
+            "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47664953834,
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47665608898,
+            "status": "in_progress",
+            "conclusion": null
           }
         ],
         "mergeable": true,
-        "status": "awaiting-user-publication"
+        "status": "testing"
       }
     ],
-    "notes": "Cotejo nominal dirigido confirmado por logs: 350 + 349 + 350 = 1049 filas, ninguna discrepancia; totales globales y por grupo y huellas JSON coinciden. No imputar una plaza vacante ni certificar composición formal externa. Se mantiene publicación anterior 45 fichas/40 actos cotejados, cobertura preparada 43/48. Sin nueva adquisición ni edición de código. No recontar 40 cotejos anteriores ni contabilizar revisiones incompletas. Aplazamientos intactos; no publicar. CI final: 219 unitarias/integración, 106 E2E, 48/48 lecturas. GitHub REST confirma mergeable clean; divergencia de main solo memoria. BOCG D-568 p.2 aporta cambio de diputado el 7/02/2023; cotejo de nombres e instante pendiente, captura inaccesible. Sin cambios de aplicación adicionales, sin publicar.",
+    "notes": "Nuevas precisiones jurídicas en dos fichas, regresiones y lectura ciudadana. Comparación de parques con DA7.1 y condiciones de alquiler/ERTE con BOE. Verificación externa de GS 120 y alta/baja mediante BOCG D-568 y ZIP nominal ya adquirido, no repetir cotejos ni sumar registros. Conservados 43/48 y 15031 registros acumulados; 14 aplazamientos; 45 fichas públicas intactas. Capturas BOCG no accesibles; no afirmar composición integral. Nuevo head requiere CI; no publicar.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -85,7 +85,7 @@
       "cumulativeActsIncludingPrepared": 43,
       "cumulativeMatched": 15031
     },
-    "validatedCurrent": {
+    "validatedPrevious": {
       "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
       "unitIntegrationPassed": 219,
       "e2ePassed": 106,
@@ -6019,6 +6019,88 @@
         "partial": 42,
         "nominalMatchedCumulative": 15031
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 2,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "32950299f04529fd0431c866b56fbeae0f422871",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47665608793,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47665608751,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar aplicación",
+              "id": 47665608898,
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "mergeable": true,
+          "status": "testing"
+        }
+      ],
+      "notes": "Nuevas precisiones jurídicas en dos fichas, regresiones y lectura ciudadana. Comparación de parques con DA7.1 y condiciones de alquiler/ERTE con BOE. Verificación externa de GS 120 y alta/baja mediante BOCG D-568 y ZIP nominal ya adquirido, no repetir cotejos ni sumar registros. Conservados 43/48 y 15031 registros acumulados; 14 aplazamientos; 45 fichas públicas intactas. Capturas BOCG no accesibles; no afirmar composición integral. Nuevo head requiere CI; no publicar.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      },
+      "validatedPrevious": {
+        "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "readingAids": 48,
+        "formalResults": 48,
+        "legalKnown": 17,
+        "partial": 42,
+        "nominalMatchedCumulative": 15031
+      }
     }
   ],
   "reviewPolicy": {
@@ -6564,31 +6646,31 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "awaiting-user-publication",
+    "status": "testing",
     "prepared": [
       {
         "pr": 50,
-        "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "head": "32950299f04529fd0431c866b56fbeae0f422871",
         "branch": "audit/lote-18-candidatas",
-        "status": "awaiting-user-publication",
+        "status": "testing",
         "runs": [
           {
-            "name": "Verificar memoria del proyecto",
-            "id": 47664953875,
-            "status": "completed",
-            "conclusion": "success"
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47665608793,
+            "status": "queued",
+            "conclusion": null
           },
           {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47664953828,
-            "status": "completed",
-            "conclusion": "success"
+            "name": "Verificar memoria del proyecto",
+            "id": 47665608751,
+            "status": "queued",
+            "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47664953834,
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47665608898,
+            "status": "in_progress",
+            "conclusion": null
           }
         ]
       }
@@ -6638,7 +6720,7 @@
         "identity": "congreso-14-20210128-s70-v5",
         "priority": "new-acquisition-candidate",
         "dossier": "130/000036",
-        "finding": "Artículos 1–4 RDL35/2020: renta 50% o moratoria en supuestos del art.1; solicitud antes 31/01/2021; suspensión o caída 75% y otros requisitos. Art.2 solo solicitud de aplazamiento ante otros arrendadores; art.8 derogado por RDL5/2021. BOE original y convalidación contrastados.",
+        "finding": "Artículos 1–4 RDL35/2020: renta 50% o moratoria en supuestos del art.1; solicitud antes 31/01/2021; suspensión o caída 75% y otros requisitos. Art.2 solo solicitud de aplazamiento ante otros arrendadores; art.8 derogado por RDL5/2021. BOE original y convalidación contrastados. Art.1.3: siete días hábiles para elección del arrendador; silencio aplica solicitud. Art.1.1b devolución en dos años dentro del contrato, sin intereses; art.6 excepciones insolvencia; art.7 exoneraciones 85%/75% por plantilla a 29/02/2020, diciembre 2020/enero 2021.",
         "sources": [
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-1612",
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-16823",
@@ -6646,10 +6728,11 @@
         ],
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
-          "contraste externo de composición parlamentaria si procede"
+          "contraste externo de composición parlamentaria si procede",
+          "CI de nuevo head"
         ],
         "preparedPR": 50,
-        "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "pendingHead": "32950299f04529fd0431c866b56fbeae0f422871",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -6683,12 +6766,14 @@
         "identity": "congreso-14-20230207-s231-v2",
         "priority": "new-acquisition-candidate",
         "dossier": "122/000110",
-        "finding": "BOCG B-138-1 p.2 texto extraído: propuesta de plazo diciembre 2023 y acuerdos con titulares de derechos; Diario de Sesiones indexado y registro coinciden 148/190/4. Captura visual del PDF no accesible. No reintentar B-138-2 aplazado; la proposición fue rechazada y no cambió la ley.",
+        "finding": "BOCG B-138-1 p.2 texto extraído: propuesta de plazo diciembre 2023 y acuerdos con titulares de derechos; Diario de Sesiones indexado y registro coinciden 148/190/4. Captura visual del PDF no accesible. No reintentar B-138-2 aplazado; la proposición fue rechazada y no cambió la ley. Comparación DA7.1: plazo anterior de seis años desde 05/12/2014; propuesta anterior a diciembre de 2023; acuerdos voluntarios y rescate/expropiación ya existentes. Sin cambio por rechazo.",
         "sources": [
           "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-B-138-2.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_state=normal",
           "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-1.PDF#page=2",
           "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588#daseptima",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-568.PDF#page=3"
         ],
         "blockedSourceRetry": {
           "reason": "Acceso directo a HTML BOCG fallido; resultado localizado en índice oficial",
@@ -6697,11 +6782,12 @@
           "scope": "Solo acceso directo fallido"
         },
         "remaining": [
-          "comparación jurídica integral y vigencia aplicable",
-          "contraste externo de composición parlamentaria si procede"
+          "composición externa de los demás grupos",
+          "fuente B-138-2 aplazada",
+          "CI de nuevo head"
         ],
         "preparedPR": 50,
-        "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "pendingHead": "32950299f04529fd0431c866b56fbeae0f422871",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -6732,10 +6818,11 @@
         },
         "compositionEvidence": {
           "source": "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-568.PDF#page=2",
-          "finding": "BOCG 9/02/2023, p.2: baja de Odón Elorza González el 01/02 y alta de María Luisa García Gurrutxaga el 07/02. Consultado texto extraído; captura visual no accesible. No se ha comprobado aún si ambos nombres están ausentes/presentes en el JSON del acto, ni el instante de alta; no atribuir causalidad a las 349 filas ni imputar voto.",
-          "verifiedScope": "partial-external-composition",
-          "remaining": "Contrastar filas de ambos nombres en artefacto nominal y composición completa; no inferir plaza vacante.",
-          "visualCapture": "unavailable"
+          "finding": "BOCG D-568 pp.2–3: baja Elorza 01/02, alta García Gurrutxaga 07/02, GS 120 miembros ese día. ZIP artefacto 15993553612 abierto localmente; SHA256 JSON coincide con registro. 349 filas, García Gurrutxaga figura GS, No, asiento 1511; Elorza no figura; GS 120. No atribuir causa de fila 350 ausente a esta sustitución.",
+          "verifiedScope": "socialist-group-external-confirmed; other groups pending",
+          "remaining": "Contrastar otros grupos y causa de diferencia 349/350 si evidencia externa disponible; captura visual del boletín no accesible.",
+          "visualCapture": "unavailable",
+          "artifactSha256": "db53fc26d8c1d865c697536066a99c7b27963a5cde6605310f09832d89df722b"
         }
       },
       {
@@ -6752,10 +6839,11 @@
         ],
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
-          "contraste externo de composición parlamentaria si procede"
+          "contraste externo de composición parlamentaria si procede",
+          "CI de nuevo head"
         ],
         "preparedPR": 50,
-        "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "pendingHead": "32950299f04529fd0431c866b56fbeae0f422871",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
