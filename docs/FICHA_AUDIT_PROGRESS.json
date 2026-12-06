@@ -3720,7 +3720,7 @@
     "pr": 48,
     "head": "e183da8641c34923b5a0fb1786342b7287967df3",
     "baseValidatedHead": "45a63303af59a2b75bec918744bd264438fcd86f",
-    "status": "testing; no publicar",
+    "status": "CI conjunta superada; incluido en PR49; sin publicar",
     "entries": [
       {
         "identity": "congreso-14-20230124-s230-v3",
@@ -3795,6 +3795,228 @@
           "Identificar todas las enmiendas vivas del bloque"
         ]
       }
-    ]
+    ],
+    "validation": {
+      "unitIntegrationPassed": 212,
+      "e2ePassed": 102,
+      "runs": [
+        47654816467,
+        47654816513,
+        47654816485
+      ]
+    }
+  },
+  "lote07": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "1654c03a483fe3e81699accb9eff5603fe8c0175",
+    "baseValidatedHead": "e183da8641c34923b5a0fb1786342b7287967df3",
+    "status": "testing; no publicar",
+    "entries": [
+      {
+        "identity": "congreso-14-20220201-s147-v3",
+        "finding": "Mascarillas: obligación original, excepciones, reducción RD115/2022, sustitución RD286/2022 y fin del régimen de crisis en 2023.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21307",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-2062",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6449",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-15552"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v3",
+        "finding": "RDL28/2021 art.5: exoneración condicionada de cotización para autónomos del mar con ayuda por paralización; incompatibilidad específica.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-20877"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v5",
+        "finding": "RDL29/2021 art.3: declaración responsable para recarga eléctrica, excepción BIC y control posterior.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v1",
+        "finding": "RDL31/2021 DA2: plazo hasta 31/01/2022 y validez de opciones anteriores; efectos fiscales específicos.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21654"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v11",
+        "finding": "LO6/2021: oficinas Registro Civil separadas, cambios de personal y blanqueo; distinguir ley ordinaria.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6945"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v6",
+        "finding": "RDL18/2019 prorroga SMI anterior; RD231/2020 posterior fija 950 euros con efectos desde enero.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1652"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210128-s70-v1",
+        "finding": "RDL38/2020 arts.10–11: condiciones de cotización y cobertura sanitaria transitorias, sin inferir vigencia actual.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200220-s10-v1",
+        "finding": "RDL3/2020 arts.175–176: información precontractual y documento sobre seguros distintos del seguro de vida.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1651"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200211-s6-v10",
+        "finding": "Inicio de tramitación de eutanasia, expediente 122/000020; LO3/2021 posterior con entrada general y excepción art.17.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v1",
+        "finding": "Bloque de enmiendas distinto de aprobación final; LO3/2021 posterior y cotejo exacto de enmiendas pendiente.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-15-20251119-s148-v6",
+        "finding": "Expediente 130/000025; grado III+ y prestaciones domiciliarias; distinguir máximo de prestación y financiación mínima estatal.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-21205",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23614"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49",
+          "Acceso directo a fuente parlamentaria no recuperado; reintento de esa fuente desde 2026-12-13"
+        ]
+      },
+      {
+        "identity": "congreso-xv-eficiencia-justicia-exp-121-000016",
+        "finding": "Expediente 121/000016; levantar veto de proyecto completo, supresión arts.63–67 Ley14/2013 desde 03/04/2025 y transitoriedad.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49",
+          "Acceso directo a fuente parlamentaria no recuperado; reintento de esa fuente desde 2026-12-13"
+        ]
+      },
+      {
+        "identity": "voto-congreso-2024-01-18-articulo-49",
+        "finding": "Expediente 100/000001; reforma vigente desde 17/02/2024, igualdad real, accesibilidad y atención a mujeres y menores.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49",
+          "Acceso directo a fuente parlamentaria no recuperado; reintento de esa fuente desde 2026-12-13"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230214-s234-v1",
+        "finding": "Lectura de rechazo a toma en consideración de propuesta de inelegibilidad; expediente 122/000266; no modifica LOREG.",
+        "sources": [],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49",
+          "Acceso directo a fuente parlamentaria no recuperado; reintento de esa fuente desde 2026-12-13"
+        ]
+      },
+      {
+        "identity": "congreso-xiv-rdl-32-2021-convalidacion",
+        "finding": "Expediente 130/000072; art.15 ET y DT3–4, contratos previos y periodo transitorio.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21788"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49",
+          "Acceso directo a fuente parlamentaria no recuperado; reintento de esa fuente desde 2026-12-13"
+        ]
+      },
+      {
+        "identity": "congreso-xiv-imv-convalidacion-2020",
+        "finding": "Expediente 130/000021; RDL20/2020 y Ley19/2021 posterior, DT8 y procedimientos pendientes.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5493",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21007"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR49",
+          "Acceso directo a fuente parlamentaria no recuperado; reintento de esa fuente desde 2026-12-13"
+        ]
+      }
+    ],
+    "notes": "16 fichas examinadas y corregidas editorialmente; no certificación integral. Cinco actos editoriales conservan recuentos existentes sin inventar grupos. La propuesta electoral rechazada conserva su identidad y resultado. Fuentes parlamentarias directas bloqueadas en seis casos; se mantienen fuentes BOE e índices oficiales disponibles."
   }
 }
