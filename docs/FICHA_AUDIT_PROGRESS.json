@@ -3489,7 +3489,7 @@
     ],
     "pr": 45,
     "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
-    "status": "testing; no publicar",
+    "status": "CI superada; pendiente autorización explícita e integración",
     "runs": {
       "memory": 47649024620,
       "application": 47649024634
@@ -3497,6 +3497,90 @@
     "previousFailure": {
       "runId": 47648907440,
       "reason": "El test de lecturas exigía exactamente 42; al añadir dos nuevas obtuvo 44. Se conserva comprobación exacta y se exigen explícitamente las dos nuevas lecturas, manteniendo el recorrido de todo el catálogo."
+    },
+    "validation": {
+      "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+      "unitIntegrationPassed": 209,
+      "e2ePassed": 102,
+      "publicCatalogCount": 45,
+      "runId": 47649024634
     }
+  },
+  "lote04": {
+    "reviewedOn": "2026-12-06",
+    "pr": 46,
+    "head": "a93e926a14a9cf162d04e4699fcc082965599bcc",
+    "status": "testing; no publicar",
+    "entries": [
+      {
+        "identity": "congreso-15-20260923-s200-v10",
+        "finding": "Expediente 130/000054 identificado; extensión de deducción IRPF a 2026 para residentes habituales y efectivos de La Palma. No equivale a certificar vigencia íntegra.",
+        "sources": [
+          "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000054&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON y comprobaciones parlamentarias pendientes",
+          "Comparación integral y estado jurídico de las medidas posteriores",
+          "Validación del cambio PR46"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260210-s157-v1",
+        "finding": "Reforma constitucional vigente desde 20/05/2026, aplicación de nuevas circunscripciones diferida a primera convocatoria posterior; LO 2/2026 modifica arts. 161.2 y 165.2 LOREG desde 03/07/2026.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-10881",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14329"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON y comprobaciones parlamentarias pendientes",
+          "Comparación integral y estado jurídico de las medidas posteriores",
+          "Validación del cambio PR46"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260127-s156-v1",
+        "finding": "RDL 16/2025 derogado; RDL 2/2026 recuperó determinadas medidas de vulnerabilidad y también fue derogado por acuerdo de 26/02/2026. No acredita situación actual de cada medida.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26458",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON y comprobaciones parlamentarias pendientes",
+          "Comparación integral y estado jurídico de las medidas posteriores",
+          "Validación del cambio PR46"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260127-s156-v2",
+        "finding": "Art. 3.2.a RDL 17/2025: abono mensual zonal 20 euros, joven 10 euros para nacidos 2000-2011, infantil gratuito para nacidos 2012-2026; nacionalidad española o residencia legal para estos dos colectivos. Art. 8 regula ayudas a administraciones.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26459",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2025"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON y comprobaciones parlamentarias pendientes",
+          "Comparación integral y estado jurídico de las medidas posteriores",
+          "Validación del cambio PR46"
+        ]
+      },
+      {
+        "identity": "congreso-15-20240110-s15-v3",
+        "finding": "DF 9 RDL 7/2023: vigencia general 21/12/2023; mayor parte del art. segundo prevista para 01/06/2024, posterior a derogación 12/01/2024. Distinguir medidas posteriores RDL 2/2024.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON y comprobaciones parlamentarias pendientes",
+          "Comparación integral y estado jurídico de las medidas posteriores",
+          "Validación del cambio PR46"
+        ]
+      }
+    ]
   }
 }
