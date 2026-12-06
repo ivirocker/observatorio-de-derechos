@@ -1196,6 +1196,78 @@
           "officialSource": "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5",
           "decision": "Mantener dos votos favorables sin adscripción formal en cada una de las dos votaciones; no reasignar retroactivamente ni cambiar los 33 escaños registrados."
         }
+      },
+      "independentPdfFollowUp": {
+        "dateMadrid": "2026-12-06",
+        "artifactId": 15984766243,
+        "sourceRun": 47641835621,
+        "method": "Extracción independiente de filas de los cinco PDF descargados; se verificaron las huellas SHA-256, unicidad de 350 nombres por documento, sentido por encabezado y grupo, recuentos por grupo, ausencias y escaños. Comparación agregada con el informe JSON previo; no equivale al cruce nombre a nombre entre los originales.",
+        "results": [
+          {
+            "identity": "congreso-14-20200204-s5-v3",
+            "rows": 350,
+            "for": 289,
+            "against": 0,
+            "abstentions": 49,
+            "absent": 12,
+            "blankGroupHeading": "Diputados pendientes de asignación a grupo parlamentario",
+            "blankCount": 2
+          },
+          {
+            "identity": "congreso-14-20200204-s5-v4",
+            "rows": 350,
+            "for": 291,
+            "against": 0,
+            "abstentions": 52,
+            "absent": 7,
+            "blankGroupHeading": "Diputados pendientes de asignación a grupo parlamentario",
+            "blankCount": 2
+          },
+          {
+            "identity": "congreso-14-20200218-s8-v2",
+            "rows": 350,
+            "for": 251,
+            "against": 1,
+            "abstentions": 90,
+            "absent": 8,
+            "blankCount": 0
+          },
+          {
+            "identity": "congreso-14-20201015-s50-v16",
+            "rows": 350,
+            "for": 348,
+            "against": 0,
+            "abstentions": 0,
+            "absent": 2,
+            "blankCount": 0
+          },
+          {
+            "identity": "congreso-14-20210318-s85-v12",
+            "rows": 350,
+            "for": 202,
+            "against": 141,
+            "abstentions": 2,
+            "absent": 5,
+            "blankCount": 0
+          }
+        ],
+        "allGroupCountsMatch": true,
+        "allRepresentationCountsMatch": true,
+        "individualComparisonPending": {
+          "pr": 43,
+          "head": "bf63df81811364abf32416baede6ccdb0c94ee22",
+          "runId": 47647083735
+        },
+        "publication": {
+          "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
+          "runId": 47645062764,
+          "completedAt": "2026-12-06T11:43:47Z",
+          "httpsVerified": true,
+          "unitIntegrationPassed": 208,
+          "e2ePassed": 102,
+          "publicCatalogCount": 45,
+          "postPublicationNoteCheckPending": true
+        }
       }
     }
   ],
@@ -3207,5 +3279,41 @@
         ]
       }
     ]
+  },
+  "additionalDocumentaryReview": {
+    "reviewedOn": "2026-12-06",
+    "entries": [
+      {
+        "identity": "congreso-15-20250910-s130-v10",
+        "scope": "Texto votado y resultado formal; no vigencia actual ni cotejo nominal",
+        "finding": "Expediente 121/000058, votación conjunta de tres enmiendas de devolución, 178 sí, 170 no, 0 abstenciones, 2 no votan. El proyecto quedó rechazado; no era votación de aprobación de la reducción.",
+        "sources": [
+          "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000058&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213533.pdf#page=1",
+          "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-135.PDF#page=158"
+        ],
+        "limitation": "Captura PDF web no disponible; texto y expediente consultados. Sin cambio de aplicación en este acto."
+      },
+      {
+        "identity": "congreso-15-20250122-s89-v1",
+        "finding": "Artículo 79 RDL 9/2024: subida general del 2,8% sobre cuantía a 31/12/2024; derogación acordada 22/01 y publicada 23/01; no equivale a desaparición definitiva de las medidas.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560"
+        ],
+        "pr": 44
+      },
+      {
+        "identity": "congreso-15-20250212-s91-v12",
+        "finding": "Artículo 65 RDL 1/2025: 2,8% general; pensiones no contributivas de jubilación e invalidez, 7.905,80 euros anuales. DF 9: entrada en vigor 30/01/2025, efectos económicos arts. 64–66 desde 01/01/2025. Convalidación el 12/02. Alcance anual, no vigencia completa del instrumento.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867"
+        ],
+        "pr": 44
+      }
+    ],
+    "publication": "pending CI and explicit authorization; encargo 034"
   }
 }
