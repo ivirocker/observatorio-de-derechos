@@ -4,6 +4,8 @@ La portada presenta un registro de la cobertura junto al titular y enlaza cada a
 
 Los controles de «Más filtros» conservan sus ayudas adyacentes y vinculadas a cada control. La casilla de explicación queda en una fila con espacio para pulsar la etiqueta completa.
 
+En Votaciones, los filtros activos se muestran sobre el listado y también cuando no hay coincidencias. Cada etiqueta es un botón que quita solo ese filtro, vuelve al primer resultado y conserva el resto de criterios. Los filtros de enlaces antiguos también se pueden retirar, sin reintroducir sus selectores.
+
 ## Tarjetas de Votaciones y Novedades
 
 Abrir con el título y una frase sobre el hecho, luego mostrar el resultado parlamentario cuando corresponda. Fecha, tipo y tema tienen menos peso visual. Las novedades de BOE conservan la fecha de su propio hito y no heredan el resultado de una votación relacionada. Se mantienen los recuentos, la situación jurídica, las fuentes y las acciones. Un toque abre la ficha; un gesto de desplazamiento no la abre.
