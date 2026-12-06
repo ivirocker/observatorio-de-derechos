@@ -367,3 +367,7 @@ PR 51 integrada y publicada con autorización expresa, head c11bcf3e133e89385be4
 ## Rendimiento 1–2 (2026-12-06) — cierre publicado
 
 [Informe de optimización y publicación](PERFORMANCE_PHASES_1_2.md): PR 54 integrada y HTTPS verificado como `97d7d7c83eac49e38d17933dd0c0080a2a178393`, ejecución 47713072474 success. No repetir publicación. Revisar la primera adquisición programada real y métricas de caché de main, conservar los límites, descansos y publicación manual del Auditor. Fases 3–7 requieren encargo independiente; no implementar por defecto.
+
+## Seguimiento de rendimiento productivo (2026-12-07, 00:04 Madrid)
+
+Primer cron posterior a PR 54 aún no observado; consulta anterior a 05:41. [Punto de partida y protocolo de comparación](PERFORMANCE_PHASES_1_2.md#control-previo-al-primer-cron-productivo--2026-12-07-0004-madrid). Repetir consulta después de la ejecución efectiva, no generar un disparo manual ni publicar para comprobarla. Preservar el estado de auditoría jurídica y las autorizaciones anteriores.
