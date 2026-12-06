@@ -290,9 +290,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Regular las bonificaciones de abonos y títulos multiviaje de transporte público en 2026, con condiciones según servicio y ámbito territorial.",
+    "proposal": "Regular las bonificaciones de transporte en 2026. El artículo 3.2.a establece, en los núcleos de Cercanías y Rodalies sujetos a tarifa zonal, un abono mensual nominativo de 20 euros, otro de 10 euros para jóvenes nacidos entre 2000 y 2011 y abono infantil gratuito para nacidos entre 2012 y 2026; en los dos últimos casos se exige nacionalidad española o residencia legal en España.",
     "affected": "Personas usuarias de los títulos y servicios de transporte incluidos en la norma y administraciones beneficiarias de las ayudas.",
-    "consequence": "Se convalidó el decreto el 27 de enero de 2026. Las condiciones y descuentos concretos dependen del servicio, territorio y vigencia aplicable.",
+    "consequence": "Se convalidó el decreto el 27 de enero de 2026. Los abonos citados corresponden a 2026; la cobertura de otros servicios y territorios tiene sus propias condiciones. El artículo 8 regula ayudas a administraciones para descuentos en sus títulos, no una tarifa universal.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2025",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26459",
@@ -311,9 +311,11 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la convalidación y acordó derogar el real decreto-ley.",
     "proposal": "Prorrogar medidas de protección ante determinadas situaciones de vulnerabilidad, incluidas medidas de vivienda, tributación y Seguridad Social.",
     "affected": "Hogares y demás personas comprendidas en las medidas de protección y contribuyentes afectados.",
-    "consequence": "El Congreso acordó derogar el decreto el 27 de enero de 2026; el BOE indica derogación desde el 28 de enero. No permite concluir que todas las protecciones desaparecieran definitivamente: otras normas pueden regularlas.",
+    "consequence": "El Congreso acordó derogar el decreto el 27 de enero de 2026; el BOE indica derogación desde el 28 de enero. El RDL 2/2026 recuperó determinadas medidas de vulnerabilidad, incluidas suspensiones de desahucios, pero también fue derogado por acuerdo del Congreso de 26 de febrero de 2026. Estos dos rechazos no acreditan por sí solos la situación jurídica actual de cada protección.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024",
     "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26458",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024"
     ],
@@ -1359,7 +1361,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
     "proposal": "Reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
     "affected": "Personas desempleadas y trabajadoras con derechos de conciliación, en los supuestos previstos.",
-    "consequence": "El decreto fue derogado tras la votación, con publicación del acuerdo el 12 de enero de 2024. Parte de las medidas se recuperaron en otro instrumento, el RDL 2/2024; no se puede atribuir a este rechazo una pérdida permanente de todas ellas.",
+    "consequence": "El decreto entró en vigor con carácter general el 21 de diciembre de 2023 y fue derogado el 12 de enero de 2024. Según su disposición final novena, la mayor parte del artículo segundo (reforma del subsidio) debía aplicarse desde el 1 de junio de 2024, fecha posterior a la derogación. El RDL 2/2024 recuperó parte de las medidas; no cabe afirmar que todas se perdieran definitivamente.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
@@ -1793,11 +1795,13 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso convalidó el Real Decreto-ley 23/2026.",
-    "proposal": "Facilitar la recuperación económica de La Palma mediante medidas fiscales y financieras. El artículo 4 prevé una nueva suspensión de pagos de determinados préstamos agrícolas; el artículo 5 modifica requisitos de la prestación extraordinaria por cese de actividad de autónomos afectados.",
+    "proposal": "Facilitar la recuperación económica de La Palma: entre otras medidas, extender al ejercicio 2026 la deducción de IRPF para residentes habituales y efectivos en la isla. El artículo 4 prevé una nueva suspensión de pagos de determinados préstamos agrícolas; el artículo 5 modifica requisitos de la prestación extraordinaria por cese de actividad de autónomos afectados.",
     "affected": "Agricultores y autónomos afectados por la erupción y contribuyentes comprendidos en las medidas; también comunidades autónomas en las disposiciones de inversión.",
     "consequence": "El decreto se mantuvo tras la convalidación del 23 de septiembre. La suspensión de pagos prevista en el artículo 4 comprende, con sus requisitos, octubre de 2026 a marzo de 2027; el plazo de solicitud era hasta el 15 de octubre de 2026. No es una moratoria universal.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845",
+    "dossier": "130/000054",
     "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000054&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845"
     ],
@@ -1819,7 +1823,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso tomó en consideración la reforma constitucional.",
     "proposal": "Permitir que Ibiza y Formentera sean circunscripciones separadas y que cada isla elija un senador propio.",
     "affected": "Electores de Ibiza y Formentera.",
-    "consequence": "El acto inició la tramitación. La reforma constitucional posterior se publicó y entró en vigor el 20 de mayo de 2026; la nueva circunscripción produce efectos desde las primeras elecciones senatoriales posteriores a su entrada en vigor.",
+    "consequence": "El acto inició la tramitación. Antes, Ibiza y Formentera compartían circunscripción; la reforma posterior del artículo 69.3 entró en vigor el 20 de mayo de 2026. La LO 2/2026 adaptó los artículos 161.2 y 165.2 de la LOREG desde el 3 de julio de 2026. La separación electoral surtirá efecto en la primera convocatoria de elecciones al Senado posterior a la reforma.",
     "resultSource": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
     "sources": [
       "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
