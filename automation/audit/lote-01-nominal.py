@@ -18,6 +18,8 @@ LOTS = {
     ("--lot-10",): ("audit-lote-10", [(2023,262,1), (2023,262,2), (2023,262,4), (2023,262,7), (2023,230,1), (2023,230,3)]),
     ("--lot-11",): ("audit-lote-11", [(2022,196,2), (2022,186,68), (2022,149,1), (2022,149,2), (2022,147,3)]),
     ("--lot-12",): ("audit-lote-12", [(2022,146,1), (2022,146,3), (2022,146,5), (2021,85,1)]),
+    ("--lot-13",): ("audit-lote-13", [(2025,130,10), (2025,91,12), (2025,89,1), (2024,49,19), (2024,15,3)]),
+    ("--lot-14",): ("audit-lote-14", [(2026,200,10), (2026,199,1), (2026,199,2), (2026,157,1), (2026,156,1), (2026,156,2)]),
 }
 try:
     output, IDS = LOTS[tuple(sys.argv[1:])]
@@ -60,6 +62,8 @@ PDF_GROUPS = {
     "Grupo Parlamentario Confederal de Unidas Podemos-En Comú Podem-Galicia en Común": "GCUP-EC-GC",
     "Grupo Parlamentario Republicano": "GR",
     "Grupo Parlamentario Plural": "GPlu",
+    "Grupo Parlamentario Plurinacional SUMAR": "GSUMAR",
+    "Grupo Parlamentario Junts per Catalunya": "GJxCAT",
     "Grupo Parlamentario Ciudadanos": "GCs",
     "Grupo Parlamentario Vasco (EAJ-PNV)": "GV (EAJ-PNV)",
     "Grupo Parlamentario Euskal Herria Bildu": "GEH Bildu",
@@ -118,7 +122,10 @@ def audit(record, session, number):
     result = {"id":key,"jsonUrl":url,"expectedTallies":record["tallies"]}
     folder = url.rsplit("/", 1)[0] + "/"
     day = "/".join(reversed(record["date"].split("-")))
-    page = "https://www.congreso.es/es/opendata/votaciones?targetDate="+day.replace("/", "%2F")+"&targetLegislatura=XIV"
+    leg = re.search(r"/Leg(14|15)/", urlsplit(url).path)
+    if not leg:
+        raise ValueError("unrecognized legislature")
+    page = "https://www.congreso.es/es/opendata/votaciones?targetDate="+day.replace("/", "%2F")+"&targetLegislatura="+{"14":"XIV","15":"XV"}[leg[1]]
     result["sessionUrl"] = page
     candidates = []
     for value in [record.get("detailUrl"), *record.get("publicationUrls", [])]:
