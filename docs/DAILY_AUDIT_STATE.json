@@ -20,9 +20,9 @@
     "mode": "audit-only",
     "status": "partial",
     "publicationStatus": "No new publication authorized or started",
-    "reviewedReports": 4,
+    "reviewedReports": 2,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 3,
+    "correctedInPreparedPR": 2,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -185,49 +185,51 @@
       },
       {
         "pr": 49,
-        "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+        "head": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
         "base": "3fe5d224ce44e863d822aaeaa4a12ebf9cd3043e",
         "runs": [
           {
-            "id": 47660387045,
-            "name": "Auditoría nominal y visual lote 1",
+            "id": 47660919831,
+            "name": "Verificar memoria del proyecto",
             "status": "queued",
             "conclusion": null
           },
           {
-            "id": 47660386904,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47660386869,
+            "id": 47660919826,
             "name": "Verificar aplicación",
-            "status": "in_progress",
+            "status": "queued",
             "conclusion": null
           }
         ],
-        "mergeable": false,
+        "mergeable": true,
         "status": "testing",
-        "summary": "Corrección de TypeScript, notas de vacante conservadas, dos precisiones BOE y explicación documentada de tres vacantes en 2020; 40 cotejos nominales distintos confirmados."
+        "summary": "Dos condiciones económicas históricas verificadas, enlaces INE específicos y pruebas; preserva 40 cotejos confirmados.",
+        "nominalEvidence": {
+          "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+          "runId": 47660387045,
+          "distinctActs": 40,
+          "matched": 13982,
+          "unchangedInputs": true,
+          "note": "No se ha relanzado el cotejo remoto de las mismas 40 votaciones; los cuatro archivos del diff no modifican datos nominales, lector ni workflow. Si falta un control exigido para publicación, no publicar hasta validarlo."
+        }
       }
     ],
     "validatedPrevious": {
       "pr": 49,
-      "head": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
+      "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
       "runs": [
-        47659365319,
-        47659365324,
-        47659365244
+        47660386904,
+        47660386869,
+        47660387045
       ],
-      "unitIntegrationPassed": 217,
-      "e2ePassed": 104,
+      "unitIntegrationPassed": 218,
+      "e2ePassed": 105,
       "readingAids": "45/45",
       "nominalMatchedCumulative": 13982
     },
     "integration": {
       "pr": 49,
-      "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "head": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "baseValidatedHead": "e183da8641c34923b5a0fb1786342b7287967df3",
       "originalPRs": [
         43,
@@ -240,7 +242,7 @@
       "editorialEntriesChanged": 39
     },
     "remainingUnexaminedToday": [],
-    "notes": "fb0548e2: 217 unitarias correctas, TS2345 impidió E2E; guardia opcional corregida. Nuevas precisiones de RDL1/2020 y RDL2/2020 con fuentes BOE. BOCG D-40 y comparación de listados archivados de 04/02, 11/02 y 18/02 acreditan tres bajas y tres altas GS; explica 347 registros, no atribuye votos a vacantes. Pruebas añadidas. No recontar cotejos, mantener 13982 y 40 actos. Cinco nominales no adquiridos y 13 fichas con fuentes aplazadas. Sin nueva adquisición ni publicación; no incrementar contadores por revisión parcial.",
+    "notes": "ce64db7d: tres flujos superados, 218 unitarias/integración y 105 E2E; 40 actos y 13982 registros confirmados en logs. Contraste INE original con BOE: IPC medio aproximado −0,2% dic2019–nov2020, condición compensatoria no cumplida; PIB avance 2019 2,0%, no activa escalón adicional. Dos fichas precisadas, dos PDF específicos permitidos y regresiones. No se repiten cotejos ni fuentes bloqueadas; cinco fichas sin datos nominales, 13 fuentes aplazadas. Composición externa integral pendiente. Sin nueva adquisición ni publicación; no incrementar contadores por revisión parcial. Nueva revisión pendiente de pruebas.",
     "ciRepair": {
       "failedRun": 47655787899,
       "failedHead": "1654c03a483fe3e81699accb9eff5603fe8c0175",
@@ -331,7 +333,7 @@
         "discrepancies": 0
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5"
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f"
     },
     {
       "identity": "congreso-14-20200218-s8-v2",
@@ -349,7 +351,7 @@
         "discrepancies": 0
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "compositionEvidence": {
         "source": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-40.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
         "artifactId": 15990627530,
@@ -360,11 +362,12 @@
       "identity": "congreso-14-20200204-s5-v3",
       "priority": "resume-lote-1",
       "remaining": [
-        "Completar verificaciones jurídicas/documentales integrales aplicables"
+        "Completar verificaciones jurídicas/documentales integrales aplicables",
+        "Validación de la precisión económica y enlaces INE en revisión actual; otras medidas y reformas posteriores pendientes"
       ],
       "pr": 43,
       "publicationRun": 47645062764,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "postPublicationVerified": true,
       "nominalVerified": {
         "runId": 47647472192,
@@ -372,18 +375,19 @@
         "discrepancies": 0
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
-      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote15"
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
+      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote16"
     },
     {
       "identity": "congreso-14-20200204-s5-v4",
       "priority": "resume-lote-1",
       "remaining": [
-        "Completar verificaciones jurídicas/documentales integrales aplicables"
+        "Completar verificaciones jurídicas/documentales integrales aplicables",
+        "Validación de la precisión económica y enlaces INE en revisión actual; otras medidas y reformas posteriores pendientes"
       ],
       "pr": 43,
       "publicationRun": 47645062764,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "postPublicationVerified": true,
       "nominalVerified": {
         "runId": 47647472192,
@@ -391,8 +395,8 @@
         "discrepancies": 0
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
-      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote15"
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
+      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote16"
     },
     {
       "identity": "congreso-14-20210318-s85-v12",
@@ -410,7 +414,7 @@
         "discrepancies": 0
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5"
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f"
     },
     {
       "identity": "congreso-15-20260930-s202-v10",
@@ -431,7 +435,7 @@
         "attempts": 1
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47659365244,
         "matched": 350,
@@ -459,7 +463,7 @@
         "attempts": 1
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47659365244,
         "matched": 350,
@@ -487,7 +491,7 @@
         "attempts": 1
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47659365244,
         "matched": 350,
@@ -511,7 +515,7 @@
       "pendingHead": "a93e926a14a9cf162d04e4699fcc082965599bcc",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote04",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -535,7 +539,7 @@
       "pendingHead": "983559917317c0ee814eaf80a1fb2d844c640c1c",
       "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json lote03",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -558,7 +562,7 @@
       "pendingHead": "983559917317c0ee814eaf80a1fb2d844c640c1c",
       "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json lote03",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -583,7 +587,7 @@
       "pendingHead": "a93e926a14a9cf162d04e4699fcc082965599bcc",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote04",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -600,15 +604,14 @@
         "evaluar comparación aplicable",
         "verificación documental integral",
         "Validación PR46 y contraste de medidas posteriores",
-        "Contrastar composición histórica externa de la fecha exacta",
-        "Validación de nota visible sobre suspensión en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 46,
       "pendingHead": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote13",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -634,15 +637,14 @@
         "situación jurídica",
         "verificación documental integral",
         "Validación PR46 y contraste de medidas posteriores",
-        "Contrastar composición histórica externa de la fecha exacta",
-        "Validación de nota visible sobre suspensión en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 46,
       "pendingHead": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote13",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -673,9 +675,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "blockedSourceRetry": {
         "reason": "Acceso directo a documento o sesión parlamentaria no recuperado; no inferir desglose",
         "nextEligibleOn": "2026-12-13",
@@ -693,7 +695,7 @@
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote12",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pendingHead": "6b1fca287e15bc24192670151847919986c90585",
       "nominalVerified": {
         "runId": 47658706767,
@@ -718,7 +720,7 @@
       "pr": 44,
       "pendingHead": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -741,7 +743,7 @@
       "pr": 44,
       "pendingHead": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -764,9 +766,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "blockedSourceRetry": {
         "reason": "Acceso directo a documento o sesión parlamentaria no recuperado; no inferir desglose",
         "nextEligibleOn": "2026-12-13",
@@ -787,7 +789,7 @@
       "pendingHead": "6b1fca287e15bc24192670151847919986c90585",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote12",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -810,9 +812,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "blockedSourceRetry": {
         "reason": "Acceso directo a documento o sesión parlamentaria no recuperado; no inferir desglose",
         "nextEligibleOn": "2026-12-13",
@@ -834,7 +836,7 @@
       "pendingHead": "a93e926a14a9cf162d04e4699fcc082965599bcc",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote04",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658706767,
         "matched": 350,
@@ -850,15 +852,14 @@
       "remaining": [
         "Texto exacto de la enmienda y comparación",
         "Estado de normativa posterior",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 47,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47657667435,
         "matched": 349,
@@ -891,15 +892,14 @@
         "Texto exacto de la enmienda y comparación",
         "Estado de normativa posterior",
         "Umbral económico exacto no acreditado",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 47,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47657667435,
         "matched": 349,
@@ -931,15 +931,14 @@
       "remaining": [
         "Texto exacto de la enmienda y comparación",
         "Estado de normativa posterior",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 47,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47657667435,
         "matched": 349,
@@ -971,15 +970,14 @@
       "remaining": [
         "Texto exacto de la enmienda y comparación",
         "Estado de normativa posterior",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 47,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47657667435,
         "matched": 349,
@@ -1013,14 +1011,13 @@
         "situación jurídica",
         "verificación documental integral",
         "Validación de PR49",
-        "Contrastar composición histórica externa de la fecha exacta",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "blockedSourceRetry": {
         "reason": "Acceso directo a documento o sesión parlamentaria no recuperado; no inferir desglose",
         "nextEligibleOn": "2026-12-13",
@@ -1052,16 +1049,14 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Validación de PR48",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47657667435,
         "matched": 349,
@@ -1086,16 +1081,14 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Validación de PR48",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47657667435,
         "matched": 349,
@@ -1120,16 +1113,14 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Validación de PR48",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658180453,
         "matched": 349,
@@ -1154,16 +1145,14 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Validación de PR48",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658180453,
         "matched": 349,
@@ -1196,9 +1185,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "blockedSourceRetry": {
         "reason": "Acceso directo a documento o sesión parlamentaria no recuperado; no inferir desglose",
         "nextEligibleOn": "2026-12-13",
@@ -1211,16 +1200,14 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Validación de PR48",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658180453,
         "matched": 349,
@@ -1245,17 +1232,15 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Validación de PR48",
         "Identificar todas las enmiendas vivas del bloque",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
       "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658180453,
         "matched": 349,
@@ -1283,14 +1268,13 @@
         "situación jurídica",
         "verificación documental integral",
         "Validación de PR49",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658180453,
         "matched": 349,
@@ -1319,14 +1303,13 @@
         "situación jurídica",
         "verificación documental integral",
         "Validación de PR49",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658180453,
         "matched": 349,
@@ -1355,14 +1338,13 @@
         "situación jurídica",
         "verificación documental integral",
         "Validación de PR49",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "nominalVerified": {
         "runId": 47658180453,
@@ -1391,14 +1373,13 @@
         "situación jurídica",
         "verificación documental integral",
         "Validación de PR49",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Validación de nota visible sobre vacante en revisión actual de PR49"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "nominalVerified": {
         "runId": 47658180453,
@@ -1431,9 +1412,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalAuditPending": {
         "pr": 49,
         "head": "6ff12a9ad88eb0664bcd02ba1186182f64ea4632",
@@ -1461,9 +1442,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalVerified": {
         "runId": 47658180453,
         "matched": 350,
@@ -1484,9 +1465,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalAuditPending": {
         "pr": 49,
         "head": "6ff12a9ad88eb0664bcd02ba1186182f64ea4632",
@@ -1515,9 +1496,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "blockedSourceRetry": {
         "reason": "Acceso directo a documento o sesión parlamentaria no recuperado; no inferir desglose",
         "nextEligibleOn": "2026-12-13",
@@ -1537,9 +1518,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalAuditPending": {
         "pr": 49,
         "head": "6ff12a9ad88eb0664bcd02ba1186182f64ea4632",
@@ -1563,13 +1544,13 @@
         "verificación documental integral",
         "Validación de PR49",
         "Contrastar composición histórica independiente de la fecha exacta",
-        "Validar nueva nota de tres vacantes y reconstrucción externa completa de los demás grupos"
+        "Reconstrucción externa completa de los demás grupos"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalAuditPending": {
         "pr": 49,
         "head": "6ff12a9ad88eb0664bcd02ba1186182f64ea4632",
@@ -1590,7 +1571,12 @@
       "compositionEvidence": {
         "source": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-40.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
         "artifactId": 15990627530,
-        "confirmed": "Tres bajas 11/02 y tres altas 18/02; GS 117 en lista del 11 y 120 en las listas del 4 y 18; no imputar votos a plazas vacantes."
+        "confirmed": "Tres bajas 11/02 y tres altas 18/02; GS 117 en lista del 11 y 120 en las listas del 4 y 18; no imputar votos a plazas vacantes.",
+        "visualValidation": {
+          "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+          "runId": 47660386869,
+          "status": "success"
+        }
       }
     },
     {
@@ -1605,9 +1591,9 @@
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "includedInIntegrationPR": 49,
-      "integrationHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "integrationHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "pr": 49,
-      "pendingHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "nominalAuditPending": {
         "pr": 49,
         "head": "6ff12a9ad88eb0664bcd02ba1186182f64ea4632",
@@ -4913,6 +4899,285 @@
         "congreso-xiv-rdl-32-2021-convalidacion",
         "congreso-xiv-imv-convalidacion-2020"
       ]
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 2,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 43,
+          "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+          "base": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+          "runs": [
+            {
+              "id": 47647472186,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47647472192,
+              "name": "Auditoría nominal y visual lote 1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47647472187,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "validated-included-in-pr47",
+          "summary": "Cotejo nominal individual y verificación pública posterior"
+        },
+        {
+          "pr": 44,
+          "head": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
+          "base": "c1a924bea0a00a686db341a0ffd208160000ff58",
+          "runs": [
+            {
+              "id": 47647312038,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47647312057,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "validated-included-in-pr47",
+          "summary": "Lote 2: precisión documental de pensiones de 2025"
+        },
+        {
+          "pr": 45,
+          "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+          "base": "c4462d7efc91953fc2b75183427b72f9688b63a7",
+          "runs": [
+            {
+              "id": 47649024620,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47649024634,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "validated-included-in-pr47",
+          "summary": "Lote 3: expedientes y condiciones de familia, jubilación y desempleo"
+        },
+        {
+          "pr": 46,
+          "head": "a93e926a14a9cf162d04e4699fcc082965599bcc",
+          "base": "d274f2a4d2fe8aecd7c973846a2e50460c671187",
+          "runs": [
+            {
+              "id": 47651210283,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47651210291,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "validated-included-in-pr47",
+          "summary": "Lote 4: contraste BOE de cinco votaciones"
+        },
+        {
+          "pr": 47,
+          "head": "45a63303af59a2b75bec918744bd264438fcd86f",
+          "base": "c135d639055b09a8631fb2a54ac3c4deeca38821",
+          "runs": [
+            {
+              "id": 47652037765,
+              "name": "Auditoría nominal y visual lote 1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47652037503,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47652037486,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "validated-included-in-pr48",
+          "summary": "Lote 5: siete fichas y validación conjunta de PR 43–46"
+        },
+        {
+          "pr": 48,
+          "head": "e183da8641c34923b5a0fb1786342b7287967df3",
+          "base": "21af2743516c158ace697a51555a7ec559effa2c",
+          "runs": [
+            {
+              "id": 47654816513,
+              "name": "Auditoría nominal y visual lote 1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47654816485,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47654816467,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "validated-included-in-pr49",
+          "summary": "Lote 6: seis fichas históricas sobre el lote conjunto validado"
+        },
+        {
+          "pr": 49,
+          "head": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
+          "base": "3fe5d224ce44e863d822aaeaa4a12ebf9cd3043e",
+          "runs": [
+            {
+              "id": 47660919831,
+              "name": "Verificar memoria del proyecto",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47660919826,
+              "name": "Verificar aplicación",
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "mergeable": true,
+          "status": "testing",
+          "summary": "Dos condiciones económicas históricas verificadas, enlaces INE específicos y pruebas; preserva 40 cotejos confirmados.",
+          "nominalEvidence": {
+            "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+            "runId": 47660387045,
+            "distinctActs": 40,
+            "matched": 13982,
+            "unchangedInputs": true,
+            "note": "No se ha relanzado el cotejo remoto de las mismas 40 votaciones; los cuatro archivos del diff no modifican datos nominales, lector ni workflow. Si falta un control exigido para publicación, no publicar hasta validarlo."
+          }
+        }
+      ],
+      "validatedPrevious": {
+        "pr": 49,
+        "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+        "runs": [
+          47660386904,
+          47660386869,
+          47660387045
+        ],
+        "unitIntegrationPassed": 218,
+        "e2ePassed": 105,
+        "readingAids": "45/45",
+        "nominalMatchedCumulative": 13982
+      },
+      "integration": {
+        "pr": 49,
+        "head": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
+        "baseValidatedHead": "e183da8641c34923b5a0fb1786342b7287967df3",
+        "originalPRs": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "editorialEntriesChanged": 39
+      },
+      "remainingUnexaminedToday": [],
+      "notes": "ce64db7d: tres flujos superados, 218 unitarias/integración y 105 E2E; 40 actos y 13982 registros confirmados en logs. Contraste INE original con BOE: IPC medio aproximado −0,2% dic2019–nov2020, condición compensatoria no cumplida; PIB avance 2019 2,0%, no activa escalón adicional. Dos fichas precisadas, dos PDF específicos permitidos y regresiones. No se repiten cotejos ni fuentes bloqueadas; cinco fichas sin datos nominales, 13 fuentes aplazadas. Composición externa integral pendiente. Sin nueva adquisición ni publicación; no incrementar contadores por revisión parcial. Nueva revisión pendiente de pruebas.",
+      "ciRepair": {
+        "failedRun": 47655787899,
+        "failedHead": "1654c03a483fe3e81699accb9eff5603fe8c0175",
+        "reason": "TS2345 en prueba de lecturas",
+        "fix": "b2bab9596493702b834c69430c17d177e96b637d"
+      },
+      "newNominalChecksPending": [],
+      "nominalIndividualVerified": 0,
+      "nominalMatched": 0,
+      "nominalMatchedCumulative": 13982,
+      "independentArtifactCheck": {
+        "artifactId": 15990627530,
+        "matched": 1747,
+        "discrepancies": 0,
+        "previouslyCounted": true,
+        "sha256": "0ef46f3ad24f8ddc854de35f0018a9abd071916ac6c9a6496ad6eaf962c47849"
+      },
+      "lastPriorValidation": {
+        "head": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
+        "runs": [
+          {
+            "id": 47659868766,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47659868627,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 47659868723,
+            "name": "Auditoría nominal y visual lote 1",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "unitIntegrationPassed": 217,
+        "failure": "CongressResult.tsx: identity string | undefined en Set.has",
+        "fix": "78988b5f25583718aa02e921ab4b549051f9c64b"
+      },
+      "remainingWithoutNominal": [
+        "congreso-15-20251119-s148-v6",
+        "congreso-xv-eficiencia-justicia-exp-121-000016",
+        "voto-congreso-2024-01-18-articulo-49",
+        "congreso-xiv-rdl-32-2021-convalidacion",
+        "congreso-xiv-imv-convalidacion-2020"
+      ]
     }
   ],
   "reviewPolicy": {
@@ -5440,7 +5705,7 @@
     },
     "integration": {
       "pr": 49,
-      "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "head": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "originalPRs": [
         43,
         44,
