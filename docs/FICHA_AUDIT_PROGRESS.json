@@ -4346,7 +4346,7 @@
     "pr": 49,
     "head": "6c484bcd35059e2d646621f7eeac6e44938e7820",
     "baseValidatedHead": "8f8a7ed5a34d13dfc45cc2644de249bf0c078213",
-    "status": "testing; no publicar",
+    "status": "CI conjunta superada, conservada en revisión posterior; sin publicar",
     "runs": [
       {
         "id": 47657810595,
@@ -4643,6 +4643,88 @@
         ]
       }
     ],
-    "notes": "Seis cotejos nominales distintos y cuatro precisiones jurídicas en fichas existentes. Nuevo test de regresión; PR49 conserva toda la evidencia y cambios acumulados. No duplicar contador de revisiones; no publicar. El acceso directo al texto de enmiendas falló, no deducir umbral."
+    "notes": "Seis cotejos nominales distintos y cuatro precisiones jurídicas en fichas existentes. Nuevo test de regresión; PR49 conserva toda la evidencia y cambios acumulados. No duplicar contador de revisiones; no publicar. El acceso directo al texto de enmiendas falló, no deducir umbral.",
+    "validation": {
+      "head": "6c484bcd35059e2d646621f7eeac6e44938e7820",
+      "runs": [
+        47657810595,
+        47657810536,
+        47657810638
+      ],
+      "unitIntegrationPassed": 215,
+      "e2ePassed": 103,
+      "readingAids": "45/45"
+    }
+  },
+  "lote11": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "bb7471370094af27c23d960f2a39706222ebe184",
+    "baseValidatedHead": "6c484bcd35059e2d646621f7eeac6e44938e7820",
+    "status": "testing; no publicar",
+    "runs": [
+      {
+        "id": 47658240014,
+        "name": "Verificar aplicación",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47658239933,
+        "name": "Verificar memoria del proyecto",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47658239927,
+        "name": "Auditoría nominal y visual lote 1",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "nominalPending": [
+      "congreso-14-20220825-s196-v2",
+      "congreso-14-20220609-s186-v68",
+      "congreso-14-20220203-s149-v1",
+      "congreso-14-20220203-s149-v2",
+      "congreso-14-20220201-s147-v3",
+      "congreso-14-20220125-s146-v1",
+      "congreso-14-20220125-s146-v3",
+      "congreso-14-20220125-s146-v5",
+      "congreso-14-20210318-s85-v1"
+    ],
+    "nominalRun": {
+      "head": "34fd127bf04a38c73e0a1eb26130c084bdc75baf",
+      "runId": 47658180453,
+      "jobId": 146109411198,
+      "notes": "Logs todavía no disponibles (404 del almacenamiento de logs); no computar cotejos hasta leer resultados y comprobar huellas."
+    },
+    "entries": [
+      {
+        "identity": "congreso-14-20220825-s196-v2",
+        "finding": "RDL13/2022 DF5 entrada en vigor 01/01/2023; DT3 conservación temporal de bonificaciones anteriores; DT5 modificada por RDL14/2022 DF10.10 con efectos 01/01/2023, cuota reducida ordinaria 80 euros 2023–2025 y supuestos art.38 ter.10 80 euros primeros 24 meses completos, 160 desde mes 25 dentro de ese periodo. No acredita cuota de 2026.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12925",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482#dt-5"
+        ],
+        "remaining": [
+          "Cotejo nominal",
+          "Importes vigentes 2026 y otras modificaciones posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220609-s186-v68",
+        "finding": "LO12/2022 publicada 03/10/2022, entrada en vigor 04/10/2022 según DF. No confundir aprobación del conjunto en junio con entrada en vigor ni con instrucciones actuales de convocatorias.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018"
+        ],
+        "remaining": [
+          "Cotejo nominal",
+          "Contraste integral de cambios posteriores"
+        ]
+      }
+    ],
+    "notes": "Dos precisiones históricas contrastadas con BOE, pruebas de regresión añadidas. Nueve cotejos nominales distintos lanzados en dos lotes. Mantener el acumulado 5591 registros y 16 actos hasta recibir evidencia. No contar revisiones parciales ni repetir fuentes bloqueadas."
   }
 }
