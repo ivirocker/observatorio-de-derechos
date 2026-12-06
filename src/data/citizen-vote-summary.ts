@@ -7,9 +7,10 @@ import type { ComparisonValue } from '../../shared/model/comparison.ts';
 import { collectiveLabel } from './parliamentary';
 import { readableSourceUrl } from './readable-sources';
 import { reviewedVoteCollectives } from './reviewed-vote-collectives';
+import { reviewedVoteMeasure } from './reviewed-vote-measures';
 
 type Quantity = Extract<ComparisonValue, { kind: 'quantity' }>;
-type Comparison = { before: string; proposed: string; basis: string };
+type Comparison = { before: string; proposed: string; basis: string; result?: string; sources?: readonly string[] };
 export type CitizenVoteSummary = {
   act: string;
   proposal: string;
@@ -131,7 +132,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     context: explanation?.aiExcerpt && (row?.proposed || fact || !explanation.detailPending)
       ? [context,'Fragmento del documento seleccionado mediante IA y comprobado literalmente: «'+explanation.aiExcerpt.quote+'». No acredita por sí solo el alcance de la propuesta; consulta el documento completo.'].filter(Boolean).join(' ')
       : context, affectedSource,
-    comparison: row && !isBillProcedure ? comparison(row) : undefined,
+    comparison: !isBillProcedure ? reviewedVoteMeasure(vote) ?? (row ? comparison(row) : undefined) : undefined,
   };
 }
 

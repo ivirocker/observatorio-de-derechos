@@ -17,9 +17,8 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345#au"
           ],
           "remaining": [
-            "Contrastar desglose por grupo con acta nominal original y composición histórica",
-            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
-            "Completar comparación estructurada y requisitos si procede"
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
+            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -29,7 +28,8 @@
               "verificación documental integral"
             ],
             "verification": "partial"
-          }
+          },
+          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
         },
         {
           "id": "congreso-14-20200218-s8-v2",
@@ -41,9 +41,8 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633#au"
           ],
           "remaining": [
-            "Contrastar desglose por grupo con acta nominal original y composición histórica",
-            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
-            "Completar comparación estructurada y requisitos si procede"
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
+            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -54,7 +53,8 @@
               "verificación documental integral"
             ],
             "verification": "partial"
-          }
+          },
+          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
         },
         {
           "id": "congreso-14-20200204-s5-v3",
@@ -65,9 +65,8 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
           ],
           "remaining": [
-            "Contrastar desglose por grupo con acta nominal original y composición histórica",
-            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
-            "Completar comparación estructurada y requisitos si procede"
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
+            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -78,7 +77,8 @@
               "verificación documental integral"
             ],
             "verification": "partial"
-          }
+          },
+          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
         },
         {
           "id": "congreso-14-20200204-s5-v4",
@@ -89,9 +89,8 @@
             "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
           ],
           "remaining": [
-            "Contrastar desglose por grupo con acta nominal original y composición histórica",
-            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
-            "Completar comparación estructurada y requisitos si procede"
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
+            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -102,7 +101,8 @@
               "verificación documental integral"
             ],
             "verification": "partial"
-          }
+          },
+          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
         },
         {
           "id": "congreso-14-20210318-s85-v12",
@@ -113,9 +113,8 @@
             "https://www.boe.es/eli/es/lo/2021/03/24/3/con"
           ],
           "remaining": [
-            "Contrastar desglose por grupo con acta nominal original y composición histórica",
-            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
-            "Completar comparación estructurada y requisitos si procede"
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
+            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -125,7 +124,8 @@
               "verificación documental integral"
             ],
             "verification": "partial"
-          }
+          },
+          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
         }
       ],
       "checks": {
@@ -147,6 +147,75 @@
         "publicCatalogCount": 45,
         "independentVisualCheck": "blocked: el navegador de esta conversación no permite acceder al sitio",
         "editorialState": "partial"
+      },
+      "legalReview": {
+        "reviewedOn": "2026-12-06",
+        "state": "implemented-awaiting-ci",
+        "scope": "Medidas destacadas, no todos los artículos de cada decreto; BOE consolidado y publicaciones originales",
+        "entries": [
+          {
+            "id": "congreso-14-20200204-s5-v3",
+            "before": "Cuantías de las pensiones y prestaciones de 2019.",
+            "proposed": "Revalorización general del 0,9 % sobre las cuantías de 2019, con las excepciones legales.",
+            "result": "Convalidación del decreto; efectos económicos desde el 1 de enero de 2020.",
+            "status": "expired",
+            "scope": "Medida anual del RDL 1/2020, no todo el instrumento",
+            "sources": [
+              "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501",
+              "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936"
+            ]
+          },
+          {
+            "id": "congreso-14-20200204-s5-v4",
+            "before": "Retribuciones vigentes a 31 de diciembre de 2019, calculadas en términos homogéneos.",
+            "proposed": "Límite general de incremento global del 2 % en 2020, más incrementos sujetos a condiciones.",
+            "result": "El Congreso convalidó el decreto que fijó el régimen retributivo de 2020.",
+            "status": "expired",
+            "scope": "Medida anual del artículo 3.Dos, no todo el decreto",
+            "sources": [
+              "https://www.boe.es/buscar/act.php?id=BOE-A-2020-909#a3",
+              "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935"
+            ]
+          },
+          {
+            "id": "congreso-14-20200218-s8-v2",
+            "before": "Plazo ordinario de 6 meses y de 18 meses para causas complejas, con excepciones y prórrogas.",
+            "proposed": "Eliminar el límite máximo mediante la proposición inicial.",
+            "result": "El voto solo inició la tramitación. La Ley 2/2020 fijó después 12 meses y posibles prórrogas motivadas de hasta 6 meses cada una.",
+            "status": "in-force",
+            "scope": "Reforma posterior del mismo expediente; no efecto directo de la toma en consideración",
+            "sources": [
+              "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-49-1.PDF#page=1",
+              "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633",
+              "https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#a324"
+            ]
+          },
+          {
+            "id": "congreso-14-20201015-s50-v16",
+            "before": "El artículo 156 del Código Penal contemplaba una excepción para esterilizaciones autorizadas judicialmente en supuestos excepcionales.",
+            "proposed": "Suprimir esa excepción penal y eliminar la vía de autorización judicial específica.",
+            "result": "La Ley Orgánica 2/2020 eliminó la excepción y dejó sin efecto los procedimientos pendientes o no ejecutados.",
+            "status": "in-force",
+            "scope": "Artículo 156 del Código Penal y reforma de 2020",
+            "sources": [
+              "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3439",
+              "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345",
+              "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a156"
+            ]
+          },
+          {
+            "id": "congreso-14-20210318-s85-v12",
+            "before": "No existía la prestación sanitaria regulada por esta ley; el Código Penal no contenía la excepción específica del artículo 143.5.",
+            "proposed": "Establecer una prestación sanitaria legal con requisitos, garantías y control previo.",
+            "result": "La LO 3/2021 incorporó la prestación al Sistema Nacional de Salud y modificó el artículo 143 del Código Penal, con acceso sujeto a las condiciones legales.",
+            "status": "in-force",
+            "scope": "LO 3/2021 y artículo 143.5 del Código Penal",
+            "sources": [
+              "https://www.boe.es/buscar/act.php?id=BOE-A-2021-4628",
+              "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a143"
+            ]
+          }
+        ]
       }
     }
   ],

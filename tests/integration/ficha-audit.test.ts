@@ -48,5 +48,16 @@ it('inventaría el catálogo público reconciliado y controla el lote documental
     expect(vote?.explanation?.fact?.reviewedOn, id).toBe('2026-12-06');
     expect(vote?.explanation?.fact?.sources.some(url => url.includes('boe.es')), id).toBe(true);
     expect(vote?.outcome, id).toBe('approved');
+    if (!vote) throw new Error(id);
+    const summary = citizenVoteSummary(vote, inventory.initiatives);
+    expect(summary.comparison?.result, id).toBeTruthy();
+    expect(summary.comparison?.sources?.every(url => readableSourceUrls([url]).length === 1), id).toBe(true);
+    const legal = voteLegalStatus(vote, inventory, catalog);
+    expect(legal[0]?.status, id).toBe(id.includes('20200204') ? 'expired' : 'in-force');
+    expect(legal[0]?.sources.length, id).toBeGreaterThan(1);
+    for (const key of ['for', 'against', 'abstentions'] as const) {
+      expect(vote.groups.reduce((sum, group) => sum + (group.tallies[key] ?? 0), 0), id).toBe(vote.tallies[key]);
+    }
+    expect(citizenVoteSummary({...vote, outcome:'unknown'}, inventory.initiatives).comparison?.result, id).toBeUndefined();
   }
 });

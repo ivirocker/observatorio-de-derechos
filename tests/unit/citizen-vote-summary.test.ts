@@ -33,7 +33,10 @@ describe('resumen ciudadano', () => {
       expect(summary.act.length).toBeGreaterThan(0);
       expect(summary.affected).not.toMatch(/^Colectivos concretos pendientes/);
       expect(summary.affectedSource).toMatch(/^https:\/\/(?:www\.)?(?:congreso|boe)\.es\//);
-      expect(summary.comparison).toBeUndefined();
+      if (summary.comparison) {
+        expect(summary.comparison.result).toBeTruthy();
+        expect(summary.comparison.sources?.length).toBeGreaterThan(0);
+      }
       if (vote.outcome === 'unknown') expect(summary.outcome).toContain('requiere confirmación');
     }
   });
