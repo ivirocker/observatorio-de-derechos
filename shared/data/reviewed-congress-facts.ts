@@ -51,6 +51,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "dossier": "122/000105",
     "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
@@ -66,11 +68,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta.",
-    "proposal": "Reformar los procedimientos judiciales de familia en los que intervienen menores, con excepciones a la negociación previa en determinados supuestos, regulación de sus efectos y celebración obligatoria de vista.",
+    "proposal": "Reformar los artículos 5.3 y 7 de la LO 1/2025 y la regla tercera del artículo 770 de la Ley de Enjuiciamiento Civil. La propuesta exceptúa la negociación previa en demandas de familia que soliciten medidas sobre derechos de menores; permite considerar el inicio de la negociación como inicio del procedimiento si se admite la demanda, y exige celebrar vista.",
     "affected": "Menores y familias que intervengan en los procedimientos judiciales incluidos en la propuesta.",
     "consequence": "Se abrió la tramitación de la reforma; la votación no modificó por sí sola las reglas procesales vigentes.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "dossier": "122/000247",
     "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "reviewedOn": "2026-12-06"
@@ -1338,7 +1343,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Reformar el subsidio por desempleo: con carácter general, 95 % del IPREM durante los primeros 180 días, 90 % durante los siguientes 180 y 80 % después (art. 278 LGSS); el subsidio para mayores de 52 años mantiene el 80 %. El artículo 1 modifica el art. 37.4 ET para permitir acumular el permiso de lactancia sin depender de un acuerdo previo.",
     "affected": "Personas desempleadas que reúnan las condiciones del subsidio y personas trabajadoras titulares del permiso de lactancia.",
-    "consequence": "La convalidación mantuvo el decreto. Las medidas tienen fechas de aplicación y regímenes transitorios distintos; no todas las personas desempleadas perciben el mismo subsidio.",
+    "consequence": "La convalidación mantuvo el decreto. La reforma del nivel asistencial se aplica con carácter general desde el 1 de noviembre de 2024: elimina el mes de espera y cambia las cuantías. La disposición transitoria tercera conserva la regulación anterior hasta la extinción del derecho en los casos previstos, incluidos hechos causantes anteriores a esa fecha. No todas las personas desempleadas perciben el mismo subsidio.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
