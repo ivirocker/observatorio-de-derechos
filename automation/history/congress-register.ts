@@ -18,7 +18,7 @@ export async function collectCongressRecord(congress: ReturnType<typeof createCo
     subject: data.subject?.trim() || null, subsection: data.subgroup.map((part) => part.trim()).filter(Boolean), dossier: dossier ?? null,
     byAssent: data.byAssent ? 'yes' : 'no', retrievedOn: today, tallies: {
       for: data.totals?.yes ?? null, against: data.totals?.against ?? null, abstentions: data.totals?.abstentions ?? null,
-    }, groups: data.groups,
+    }, groups: data.groups, ...(data.representation ? { representation: data.representation } : {}),
   };
 }
 
@@ -32,16 +32,18 @@ export function consolidateCongressRegister(votes: readonly CongressRegisterVote
     if (!prior) { rows.set(key, vote); continue; }
     if (!isDeepStrictEqual(prior.tallies, vote.tallies) || prior.byAssent !== vote.byAssent ||
         (prior.dossier && vote.dossier && prior.dossier !== vote.dossier) ||
+        (prior.representation && vote.representation && !isDeepStrictEqual(prior.representation, vote.representation)) ||
         (prior.groups.length && vote.groups.length && !isDeepStrictEqual(
           [...prior.groups].sort((a, b) => a.label.localeCompare(b.label)),
           [...vote.groups].sort((a, b) => a.label.localeCompare(b.label))))) {
       throw new Error('Versiones incompatibles de la votación ' + key + '. Requiere cotejo.');
     }
     // Mantiene la huella del documento que realmente acredita el desglose.
-    const richer = Boolean(prior.groups.length) !== Boolean(vote.groups.length) ? (prior.groups.length ? prior : vote) : undefined;
+    const richer = Boolean(prior.groups.length) !== Boolean(vote.groups.length) ? (prior.groups.length ? prior : vote) :
+      Boolean(prior.representation) !== Boolean(vote.representation) ? (prior.representation ? prior : vote) : undefined;
     const latest = richer ?? (vote.retrievedOn > prior.retrievedOn || (vote.retrievedOn === prior.retrievedOn && vote.url > prior.url) ? vote : prior);
     const older = latest === prior ? vote : prior;
-    rows.set(key, { ...latest, dossier: latest.dossier ?? older.dossier,
+    rows.set(key, { ...latest, representation: latest.representation ?? older.representation, dossier: latest.dossier ?? older.dossier,
       ...(latest.detailUrl || older.detailUrl ? { detailUrl: latest.detailUrl ?? older.detailUrl } : {}),
       ...(latest.initiativeUrl || older.initiativeUrl ? { initiativeUrl: latest.initiativeUrl ?? older.initiativeUrl } : {}),
       ...(latest.publicationExcerpt || older.publicationExcerpt ? { publicationExcerpt: latest.publicationExcerpt ?? older.publicationExcerpt } : {}),

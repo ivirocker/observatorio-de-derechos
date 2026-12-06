@@ -1,6 +1,6 @@
 import { readableSourceUrls } from '../data/readable-sources';
 import type { CongressVote } from '../data/congress-votes';
-import { congressGroupDisplayLabel } from '../data/congress-groups';
+import { congressGroupDisplayLabel, congressGroupFilterKey } from '../data/congress-groups';
 import { voteDecision } from '../data/vote-decision';
 import { formatNumber } from '../design-system/format';
 import { voteDirections as directions, voteDistribution, type VoteTallies } from '../data/vote-distribution';
@@ -41,13 +41,23 @@ export function CongressTally({ tallies, detailed = false }: Pick<CongressVote, 
   </div>;
 }
 
-export function CongressGroups({ groups }: Pick<CongressVote, 'groups'>) {
-  const sorted = groups.map((group) => ({ ...group, label: congressGroupDisplayLabel(group.label) }))
-    .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+export function CongressGroups({ groups, seats }: Pick<CongressVote, 'groups' | 'seats'>) {
+  const sorted = groups.map((group) => {
+    const documented = seats?.[congressGroupFilterKey(group.label)];
+    const cast = Object.values(group.tallies).reduce<number>((sum, count) => sum + (count ?? 0), 0);
+    return { ...group, seats: documented !== undefined && documented >= cast ? documented : undefined,
+      label: congressGroupDisplayLabel(group.label) };
+  }).sort((a, b) => (b.seats ?? -1) - (a.seats ?? -1) || a.label.localeCompare(b.label, 'es'));
+  const documentedOrder = sorted.some(group => group.seats !== undefined);
+  const missingSeats = sorted.some(group => group.seats === undefined);
   const sources = readableSourceUrls(sorted.flatMap((group) => group.sources ?? []));
   return <section className="congress-groups" aria-labelledby="vote-groups-heading">
     <h2 id="vote-groups-heading">Votos por grupo parlamentario</h2>
-    {sorted.length ? <><p className="vote-group-guide">Cada barra representa la distribución de los tres sentidos dentro de su grupo, no el tamaño del grupo. Las columnas muestran los recuentos exactos. Un cero significa que no hubo votos en ese sentido; «Sin dato» significa que no consta el recuento. Sin recuento completo no se dibuja la barra.</p><table aria-label="Recuento por grupo parlamentario">
+    {sorted.length ? <><p className="vote-group-guide">{documentedOrder
+      ? 'Orden de mayor a menor por escaños en la fecha de la votación, incluidos quienes no votaron. Los empates se ordenan alfabéticamente.'
+      : 'Composición de esta fecha no documentada: se muestra el orden alfabético, no un ranking por votos.'}
+      {documentedOrder && missingSeats && ' Las filas sin representación documentada aparecen al final.'}</p>
+      <p className="vote-group-guide">Cada barra representa la distribución de los tres sentidos dentro de su grupo, no el tamaño del grupo. Las columnas muestran los recuentos exactos. Un cero significa que no hubo votos en ese sentido; «Sin dato» significa que no consta el recuento. Sin recuento completo no se dibuja la barra.</p><table aria-label="Recuento por grupo parlamentario">
       <thead><tr><th scope="col">Grupo</th>{directions.map(([key, label]) =>
         <th key={key} scope="col" data-direction={key} aria-label={label}>{key === 'abstentions' ? <>
           <span className="group-abstentions-full">{label}</span>

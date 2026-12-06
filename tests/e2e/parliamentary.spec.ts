@@ -265,3 +265,19 @@ test('la cobertura explica la falta de informes y permite repetir la consulta',a
   await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toBeVisible();
   await expect(coverage.getByRole('button',{name:'Volver a consultar'})).toHaveCount(0);
 });
+
+test('ordena por escaños en el momento de la votación, no por votos emitidos', async ({page}) => {
+  const table = page.getByRole('table', { name: 'Recuento por grupo parlamentario' });
+  const headers = table.getByRole('rowheader');
+  await page.goto('./#/parlamento/votaciones/congreso-xv-130-10');
+  await expect(headers).toHaveText(['Popular (PP)', 'Socialista (PSOE)', 'VOX', 'Plurinacional (SUMAR)', 'Mixto (GMx)',
+    'Junts per Catalunya (JxCat)', 'Republicano (ERC)', 'Euskal Herria Bildu (EH Bildu)', 'Vasco (EAJ-PNV)']);
+  await expect(table.getByRole('row', {name: /^Socialista/})).toContainText('119');
+  await expect(page.getByText(/Orden de mayor a menor por escaños/)).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
+  await expect(headers.first()).toHaveText('Socialista (PSOE)');
+  await expect(headers.nth(1)).toHaveText('Popular (PP)');
+  await page.goto('./#/parlamento/votaciones/congreso-14-20200204-s5-v3');
+  await expect(headers.last()).toHaveText('Grupo sin identificar');
+  await expect(page.getByText(/Las filas sin representación documentada aparecen al final/)).toBeVisible();
+});

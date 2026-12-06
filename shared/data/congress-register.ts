@@ -22,12 +22,13 @@ const rowSchema = objectOf({
   url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
   dossier: nullable(text), byAssent: oneOf('yes', 'no'), retrievedOn: date, tallies: directionCounts,
   groups: arrayOf(objectOf({ label: text, tallies: directionCounts })),
+  representation: optional(arrayOf(objectOf({ label: text, seats: count }))),
   firstRecordedOn: optional(date), detailUrl: optional(text), initiativeUrl: optional(text), publicationUrls: optional(arrayOf(text)), initiativeObject: optional(text), publicationExcerpt: optional(publicationExcerpt),
 });
 const indexSchema = objectOf({
   schemaVersion: oneOf(1), checkedOn: date, years: arrayOf(objectOf({ year: yearValue, sha256: hash, count })),
 });
-export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'firstRecordedOn' | 'detailUrl' | 'initiativeUrl' | 'publicationUrls' | 'initiativeObject' | 'publicationExcerpt'> & { firstRecordedOn?: string; detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[]; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt };
+export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'firstRecordedOn' | 'detailUrl' | 'initiativeUrl' | 'publicationUrls' | 'initiativeObject' | 'publicationExcerpt' | 'representation'> & { firstRecordedOn?: string; detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[]; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt; representation?: {label: string; seats: number}[] };
 export type CongressRegisterIndex = Infer<typeof indexSchema>;
 
 export function congressSourceKey(address: string) {
@@ -87,6 +88,16 @@ export function parseCongressYear(value: unknown, year: string) {
           !link.pathname.startsWith('/public_oficiales/L' + source?.legislature + '/CONG/') || !/\.pdf$/i.test(link.pathname)) invalid('votación del Congreso', 'publicación parlamentaria incoherente.');
     }
     distinct(row.groups, ({ label }) => label, 'grupos parlamentarios');
+    if (row.representation) {
+      distinct(row.representation, ({ label }) => label, 'composición parlamentaria');
+      const available = new Map(row.representation.map(({ label, seats }) => [label, seats]));
+      const recorded = row.representation.reduce((sum, group) => sum + group.seats, 0);
+      if (!recorded || recorded > 350 || row.representation.some(group => group.seats < 1) ||
+          row.groups.some(({ label, tallies }) => label !== 'Grupo sin identificar' &&
+            (available.get(label) ?? -1) < (tallies.for ?? 0) + (tallies.against ?? 0) + (tallies.abstentions ?? 0))) {
+        invalid('votación del Congreso', 'la representación no concuerda con el desglose de votos.');
+      }
+    }
     for (const key of ['for', 'against', 'abstentions'] as const) {
       const total = row.tallies[key];
       if ((total !== null && total > 350) || (row.groups.length && (total === null ||

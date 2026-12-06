@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-06 · Orden por representación parlamentaria
+
+- Los grupos se ordenan por el número de escaños documentado para el acto, no por el número de votos. Los empates son alfabéticos y las filas sin identificación documentada quedan al final.
+
 ## 2026-12-06 · Observatorio del Congreso
 
 - El nuevo nombre se aplica a la interfaz, el nombre de instalación, la página 404 y las vistas al compartir. Se mantienen la dirección, los enlaces y los datos guardados.

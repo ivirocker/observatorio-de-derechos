@@ -1,3 +1,5 @@
+import { reviewedCongressSeats } from '../../shared/data/reviewed-congress-seats.ts';
+import { congressGroupFilterKey } from './congress-groups';
 import { selectPublicVotes } from './public-vote-selection';
 import { classifyVoteTopics } from '../../shared/model/classify-vote-topics.ts';
 import type { VoteTopic } from '../../shared/model/vote-topics.ts';
@@ -26,6 +28,7 @@ type UnclassifiedCongressVote = {
   stage: string;
   legislature: string;
   groups: Group[];
+  seats?: Record<string, number>;
   tallies: Record<Direction, number | null>;
   outcome: NonNullable<Vote['outcome']>;
   changes: readonly Change[];
@@ -45,6 +48,13 @@ const officialGroupCodes: Record<string, string> = {
 const formerGroupLabels: Record<string, string> = {
   ciudadanos: 'Ciudadanos', plural: 'Plural', 'unidas-podemos': 'Confederal de Unidas Podemos',
 };
+function registeredGroup(label: string, legislature: number) {
+  const code = label.toUpperCase();
+  const suffix = (legislature === 14 || legislature === 15) && Object.hasOwn(officialGroupCodes, code) ? officialGroupCodes[code] : undefined;
+  const id = suffix ? 'congreso-' + (legislature === 14 ? 'xiv' : 'xv') + '-' + suffix : 'oficial-' + legislature + '-' + label;
+  const name = suffix ? formerGroupLabels[suffix] ?? groupLabel('congreso-xv-' + suffix) : label;
+  return { id, name };
+}
 const directions = ['for', 'against', 'abstentions'] as const;
 const groupNameKey = (label: string) => normalized(label).replace(/^grupo parlamentario /, '');
 
@@ -71,7 +81,7 @@ function mergeVotes(prior: UnclassifiedCongressVote, next: UnclassifiedCongressV
   });
   return { ...preferred, id: prior.id, identity: prior.identity ?? next.identity,
     aliases: unique([...prior.aliases, ...next.aliases]), sourceUrls: unique([...prior.sourceUrls, ...next.sourceUrls]),
-    tallies, groups, changes: [...new Map([...prior.changes, ...next.changes].map((change) => [change.id, change])).values()],
+    tallies, groups, seats: preferred.seats ?? secondary.seats, changes: [...new Map([...prior.changes, ...next.changes].map((change) => [change.id, change])).values()],
     initiativeIds: unique([...prior.initiativeIds, ...next.initiativeIds]),
     dossier: preferred.dossier ?? secondary.dossier, officialUrl: preferred.officialUrl ?? secondary.officialUrl,
     sessionUrl: preferred.sessionUrl ?? secondary.sessionUrl, explanation: preferred.explanation ?? (compatible ? secondary.explanation : undefined),
@@ -138,19 +148,19 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
     if (!source) continue;
     const { id, legislature } = source;
     const groups = record.groups.map(({ label, tallies }) => {
-      const code = label.toUpperCase();
-      const suffix = (legislature === 14 || legislature === 15) && Object.hasOwn(officialGroupCodes, code) ? officialGroupCodes[code] : undefined;
-      const id = suffix ? 'congreso-' + (legislature === 14 ? 'xiv' : 'xv') + '-' + suffix : 'oficial-' + legislature + '-' + label;
-      const name = suffix ? formerGroupLabels[suffix] ?? groupLabel('congreso-xv-' + suffix) : label;
+      const { id, name } = registeredGroup(label, legislature);
       return { id, label: name, tallies, sources: unique([record.detailUrl ?? congressSessionUrl(record.date, legislature) ?? record.url, record.url]) };
     });
+    const representation = record.representation ?? reviewedCongressSeats.get(id);
+    const seats = representation && Object.fromEntries(representation.map(({label, seats}) =>
+      [congressGroupFilterKey(registeredGroup(label, legislature).name), seats]));
     const sessionUrl = congressSessionUrl(record.date, legislature);
     const explanation = explainCongressRecord(record);
     add({ id, identity: id, aliases: [id], sourceUrls: unique([record.url, ...(record.detailUrl ? [record.detailUrl] : []), ...explanation.sources]),
       sessionUrl, explanation, title: record.title, subject: [record.subject, ...record.subsection]
       .filter((entry) => entry && entry !== record.title).join(' · '), date: record.date, stage: 'Votación del Pleno',
       legislature: ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'][legislature - 14] ?? String(legislature),
-      groups, tallies: record.tallies, outcome: explanation.fact?.outcome ?? (record.byAssent === 'yes' ? 'approved' : 'unknown'),
+      groups, seats, tallies: record.tallies, outcome: explanation.fact?.outcome ?? (record.byAssent === 'yes' ? 'approved' : 'unknown'),
       changes: [], initiativeIds: [], officialUrl: record.detailUrl ?? sessionUrl ?? record.url, dossier: explanation.dossier, record: { register: record } });
   }
   return [...rows.values()].map((vote): CongressVote => {
