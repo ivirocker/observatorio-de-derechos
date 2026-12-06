@@ -199,3 +199,25 @@ it('delimita las medidas históricas y no convierte el voto en vigencia actual (
   }
   expect(fact('congreso-14-20220203-s149-v2')?.contentPending).toBe(true);
 });
+
+
+it('separa medidas históricas de sus cambios posteriores (lote 7)', () => {
+  const rows = ['2020','2021','2022'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  const expected: Record<string,string> = {
+    'congreso-14-20220201-s147-v3':'10 de febrero de 2022',
+    'congreso-14-20220125-s146-v3':'paralización de la flota',
+    'congreso-14-20220125-s146-v5':'declaración responsable',
+    'congreso-14-20220125-s146-v1':'31 de enero de 2022',
+    'congreso-14-20210318-s85-v11':'artículo 439 bis',
+    'congreso-14-20200204-s5-v6':'950 euros mensuales',
+    'congreso-14-20210128-s70-v1':'30 de junio de 2021',
+    'congreso-14-20200220-s10-v1':'artículo 175',
+    'congreso-14-20200211-s6-v10':'25 de junio de 2021',
+    'congreso-14-20210318-s85-v1':'otra votación de la sesión',
+  };
+  for(const [id,part] of Object.entries(expected)) expect(fact(id)?.consequence,id).toContain(part);
+  expect(fact('congreso-14-20210318-s85-v1')?.contentPending).toBe(true);
+  expect(fact('congreso-14-20200211-s6-v10')?.dossier).toBe('122/000020');
+});
