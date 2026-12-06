@@ -80,38 +80,54 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Revalorizar pensiones y otras prestaciones públicas un 0,9 % en 2020, con efectos económicos desde el 1 de enero.",
-    "affected": "Pensionistas y perceptores de las prestaciones públicas comprendidas en el decreto.",
-    "consequence": "La convalidación mantuvo las medidas de revalorización del ejercicio 2020. No establece por sí sola el importe de años posteriores.",
+    "proposal": "Mantener la revalorización general del 0,9 % de las pensiones contributivas, no contributivas y de Clases Pasivas incluidas en el decreto, con efectos económicos desde el 1 de enero de 2020. El artículo 1 establece excepciones y el artículo 2 prevé una compensación condicionada a la inflación de referencia.",
+    "affected": "Pensionistas de la Seguridad Social y de Clases Pasivas y perceptores de las prestaciones específicas del artículo 1, con las excepciones previstas.",
+    "consequence": "La convalidación mantuvo el régimen de 2020 ya publicado el 15 de enero. El anexo fija cuantías mínimas y límites de ingresos; la compensación dependía de que el IPC medio interanual de referencia superase el 0,9 %. No fija la subida ni las cuantías de ejercicios posteriores.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
     ],
     "law": {
       "title": "Real Decreto-ley 1/2020",
       "publishedOn": "2020-01-15",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501"
-    }
+    },
+    "tallies": [
+      289,
+      0,
+      49
+    ],
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20200204-s5-v4": {
     "subject": "Real Decreto-ley 2/2020,",
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Incrementar las retribuciones públicas con carácter general un 2 % en 2020 y prever incrementos adicionales condicionados.",
+    "proposal": "Convalidar las retribuciones públicas de 2020: incremento general del 2 % respecto a diciembre de 2019 y posibles incrementos adicionales según el PIB de 2019 y la autorización de masa salarial.",
     "affected": "Personal del sector público incluido en el ámbito de la norma.",
-    "consequence": "Se mantuvo el régimen retributivo de 2020; los incrementos adicionales dependían de los requisitos de la norma.",
+    "consequence": "El artículo 3.Dos fijó un límite general del 2 % en términos homogéneos, con efectos desde el 1 de enero. Preveía hasta un 1 % adicional ligado al PIB y la posibilidad de autorizar un 0,30 % adicional de masa salarial para objetivos específicos. Esas previsiones no acreditan un incremento automático idéntico para cada empleado ni se aplican al sector privado.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-909",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "law": {
       "title": "Real Decreto-ley 2/2020",
       "publishedOn": "2020-01-22",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-909"
-    }
+    },
+    "tallies": [
+      291,
+      0,
+      52
+    ],
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20200204-s5-v6": {
     "subject": "Real Decreto-ley 18/2019,",
@@ -750,14 +766,16 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       2
     ],
     "outcome": "approved",
-    "resultText": "El Congreso aprobó el acto sometido a votación.",
-    "proposal": "Regular la prestación de ayuda para morir, voluntaria y sometida a requisitos, comprobaciones y garantías sanitarias.",
-    "affected": "Personas adultas que reúnan los requisitos legales y profesionales sanitarios.",
-    "consequence": "La Ley Orgánica 3/2021 se publicó el 25 de marzo de 2021; la entrada en vigor general fue el 25 de junio, excepto el artículo 17, al día siguiente de la publicación. No era una autorización incondicional.",
+    "resultText": "El Congreso aprobó definitivamente la ley orgánica en votación de conjunto, con 202 votos favorables, 141 contrarios y 2 abstenciones.",
+    "proposal": "Regular la prestación de ayuda para morir bajo requisitos legales de edad, vinculación con España, situación clínica y voluntad libre e informada, con comprobación médica y control de la Comisión de Garantía y Evaluación.",
+    "affected": "Personas mayores de edad que cumplan los requisitos del artículo 5 y profesionales sanitarios que intervienen conforme a la ley.",
+    "consequence": "La ley incorporó la prestación a la cartera común del Sistema Nacional de Salud con financiación pública (art. 13). La entrada en vigor general fue el 25 de junio de 2021, salvo el artículo 17, desde el 26 de marzo. Exige los requisitos y garantías legales; no reconoce un acceso incondicional.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=33",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=33",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628",
+      "https://www.congreso.es/es/web/guest/busqueda-de-iniciativas?_iniciativas_id=122%2F000020&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/eli/es/lo/2021/03/24/3/con"
     ],
     "part": "Votación de conjunto",
     "dossier": "122/000020",
@@ -765,7 +783,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Ley Orgánica 3/2021",
       "publishedOn": "2021-03-25",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20201015-s50-v16": {
     "subject": "Proposición de Ley Orgánica de modificación del Código Penal para la erradicación",
@@ -776,14 +795,16 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       0
     ],
     "outcome": "approved",
-    "resultText": "El Congreso aprobó el acto sometido a votación.",
+    "resultText": "El Congreso aprobó la proposición de ley orgánica en la votación de conjunto, con 348 votos favorables.",
     "proposal": "Suprimir la excepción del artículo 156 del Código Penal que permitía autorizar judicialmente la esterilización no consentida en determinados supuestos.",
     "affected": "Personas con discapacidad, especialmente quienes necesitan apoyos para adoptar decisiones sanitarias.",
-    "consequence": "La Ley Orgánica 2/2020 eliminó esa excepción y previó reforzar la información accesible y la autonomía del paciente.",
+    "consequence": "La Ley Orgánica 2/2020 suprimió el segundo párrafo del artículo 156 del Código Penal. Desde el 18 de diciembre de 2020 quedaron sin efecto los procedimientos de autorización pendientes o ya tramitados pero no ejecutados; la decisión sanitaria volvió a corresponder a la persona. Las previsiones de información accesible no equivalen a una nueva prestación económica.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-53.PDF#page=128",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-53.PDF#page=128",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=124%2F000001&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345#au"
     ],
     "part": "Votación de conjunto",
     "dossier": "124/000001",
@@ -791,7 +812,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Ley Orgánica 2/2020",
       "publishedOn": "2020-12-17",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220609-s186-v68": {
     "subject": "Proposición de Ley Orgánica de reforma de la Ley Orgánica 5/1985",
@@ -1445,16 +1467,20 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Pleno tomó en consideración la proposición de ley.",
-    "proposal": "Abrir la tramitación de una reforma de los plazos de instrucción penal.",
+    "proposal": "La propuesta inicial de Unidas Podemos pretendía eliminar el plazo general de seis meses y el especial de dieciocho meses para causas complejas del artículo 324 de la Ley de Enjuiciamiento Criminal. El Pleno votó únicamente si comenzaba su tramitación.",
     "affected": "Personas investigadas, víctimas y partes de los procesos penales.",
-    "consequence": "La votación permitió tramitar la iniciativa, no modificó directamente los plazos. Como contexto posterior, la Ley 2/2020 modificó el artículo 324 LECrim: plazo de 12 meses y prórrogas judiciales de hasta seis meses cada una, con entrada en vigor el 29 de julio de 2020.",
+    "consequence": "La toma en consideración no modificó los plazos. El mismo expediente 122/000024 terminó en la Ley 2/2020, que no eliminó todo límite: fijó doce meses desde la incoación y prórrogas judiciales motivadas de hasta seis meses cada una. Desde el 29 de julio de 2020 se aplicó también a los procesos pendientes, reiniciando el cómputo en esa fecha.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=75",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=75",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-8633"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-8633",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34809&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-49-5.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633#au"
     ],
-    "contentPending": true,
-    "detailReason": "Falta cotejar el texto inicial de la proposición con el texto finalmente promulgado."
+    "contentPending": false,
+    "dossier": "122/000024",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20200218-s8-v4": {
     "subject": "modificación del Real Decreto Legislativo 2/2011",
