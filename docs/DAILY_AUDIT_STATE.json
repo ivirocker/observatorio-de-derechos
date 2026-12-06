@@ -18,8 +18,8 @@
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
     "mode": "publish",
-    "status": "deployment-pending",
-    "publicationStatus": "Merged under explicit user authorization; deployment not yet verified",
+    "status": "published-verified",
+    "publicationStatus": "Deployment completed and exact public HTTPS revision verified by GitHub Actions",
     "reviewedReports": 3,
     "fullyReviewed": 0,
     "correctedInPreparedPR": 0,
@@ -58,7 +58,7 @@
           }
         ],
         "mergeable": false,
-        "status": "included-in-merged-pr49; do not merge",
+        "status": "included-in-published-pr49; do not merge",
         "summary": "Cotejo nominal individual y verificación pública posterior"
       },
       {
@@ -80,7 +80,7 @@
           }
         ],
         "mergeable": false,
-        "status": "included-in-merged-pr49; do not merge",
+        "status": "included-in-published-pr49; do not merge",
         "summary": "Lote 2: precisión documental de pensiones de 2025"
       },
       {
@@ -102,7 +102,7 @@
           }
         ],
         "mergeable": false,
-        "status": "included-in-merged-pr49; do not merge",
+        "status": "included-in-published-pr49; do not merge",
         "summary": "Lote 3: expedientes y condiciones de familia, jubilación y desempleo"
       },
       {
@@ -124,7 +124,7 @@
           }
         ],
         "mergeable": false,
-        "status": "included-in-merged-pr49; do not merge",
+        "status": "included-in-published-pr49; do not merge",
         "summary": "Lote 4: contraste BOE de cinco votaciones"
       },
       {
@@ -152,7 +152,7 @@
           }
         ],
         "mergeable": false,
-        "status": "included-in-merged-pr49; do not merge",
+        "status": "included-in-published-pr49; do not merge",
         "summary": "Lote 5: siete fichas y validación conjunta de PR 43–46"
       },
       {
@@ -180,7 +180,7 @@
           }
         ],
         "mergeable": false,
-        "status": "included-in-merged-pr49; do not merge",
+        "status": "included-in-published-pr49; do not merge",
         "summary": "Lote 6: seis fichas históricas sobre el lote conjunto validado"
       },
       {
@@ -208,7 +208,7 @@
           }
         ],
         "mergeable": true,
-        "status": "merged-deployment-pending",
+        "status": "merged-published-verified",
         "summary": "Correcciones económicas del INE conservadas; tres notas sobre adscripción formal frente a voto registrado, orden por representación formal de dos grupos, recuentos originales intactos; 40 cotejos nominales distintos."
       }
     ],
@@ -294,8 +294,8 @@
     "publication": {
       "dateMadrid": "2026-12-06",
       "mode": "publish",
-      "status": "deployment-pending",
-      "publicationStatus": "Merged under explicit user authorization; deployment not yet verified",
+      "status": "published-verified",
+      "publicationStatus": "Deployment completed and exact public HTTPS revision verified by GitHub Actions",
       "pr": 49,
       "validatedHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
       "validatedRuns": [
@@ -308,24 +308,34 @@
       "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
       "publicationRun": 47662238106,
       "previousMain": "4adf6ffa1e26810e3ffe3be8c9f651ef44a3225d",
-      "notes": "Main divergence before integration consisted only of docs/DAILY_AUDIT_STATE.json and docs/FICHA_AUDIT_PROGRESS.json; GitHub confirmed clean merge. PR43–48 already included; do not merge separately. Keep the 45 pending identities, three acquisition candidates, previous source deferrals and no-change counters. Do not mark lastVerifiedPublication until deployment HTTPS is confirmed."
+      "notes": "Keep remaining legal and parliamentary gaps, three acquisition candidates, previous source deferrals and no-change counters. Published revision includes documentation-only commit after merge. No new acquisition or new auditor publication initiated.",
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "verification": {
+        "revision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+        "runId": 47662238106,
+        "httpsVerified": true,
+        "completedAt": "2026-12-06T14:47:36Z",
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogCount": 45,
+        "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+        "verifiedBy": "GitHub Actions deploy job 146123818071, HTTPS exact revision check succeeded; pre-deploy Playwright job 146122162589 passed with Pages prefix",
+        "independentDirectAccess": "Unavailable via web tool; no independent post-deployment browser run claimed"
+      }
     }
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
-    "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
-    "runId": 47645062764,
+    "revision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+    "runId": 47662238106,
     "httpsVerified": true,
-    "completedAt": "2026-12-06T11:43:47Z",
-    "unitIntegrationPassed": 208,
-    "e2ePassed": 102,
+    "completedAt": "2026-12-06T14:47:36Z",
+    "unitIntegrationPassed": 219,
+    "e2ePassed": 106,
     "publicCatalogCount": 45,
-    "postPublicationBrowser": {
-      "runId": 47647472192,
-      "passed": 15,
-      "groupNoteChecks": 6,
-      "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
-    }
+    "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+    "verifiedBy": "GitHub Actions deploy job 146123818071, HTTPS exact revision check succeeded; pre-deploy Playwright job 146122162589 passed with Pages prefix",
+    "independentDirectAccess": "Unavailable via web tool; no independent post-deployment browser run claimed"
   },
   "initialResume": {
     "pr": 42,
@@ -341,7 +351,7 @@
         "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
       ],
       "pr": 43,
-      "publicationRun": 47645062764,
+      "publicationRun": 47662238106,
       "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
       "postPublicationVerified": true,
       "nominalVerified": {
@@ -350,7 +360,9 @@
         "discrepancies": 0
       },
       "includedInIntegrationPR": 49,
-      "integrationHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607"
+      "integrationHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20200218-s8-v2",
@@ -359,7 +371,7 @@
         "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
       ],
       "pr": 43,
-      "publicationRun": 47645062764,
+      "publicationRun": 47662238106,
       "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
       "postPublicationVerified": true,
       "nominalVerified": {
@@ -373,7 +385,9 @@
         "source": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-40.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
         "artifactId": 15990627530,
         "confirmed": "Tres altas GS el 18/02 y 120 miembros del grupo; coincide con listado nominal."
-      }
+      },
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20200204-s5-v3",
@@ -383,7 +397,7 @@
         "Validación de la precisión económica y enlaces INE en revisión actual; otras medidas y reformas posteriores pendientes"
       ],
       "pr": 43,
-      "publicationRun": 47645062764,
+      "publicationRun": 47662238106,
       "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "postPublicationVerified": true,
       "nominalVerified": {
@@ -393,7 +407,9 @@
       },
       "includedInIntegrationPR": 49,
       "integrationHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
-      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote16"
+      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote16",
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20200204-s5-v4",
@@ -403,7 +419,7 @@
         "Validación de la precisión económica y enlaces INE en revisión actual; otras medidas y reformas posteriores pendientes"
       ],
       "pr": 43,
-      "publicationRun": 47645062764,
+      "publicationRun": 47662238106,
       "pendingHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
       "postPublicationVerified": true,
       "nominalVerified": {
@@ -413,7 +429,9 @@
       },
       "includedInIntegrationPR": 49,
       "integrationHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
-      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote16"
+      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote16",
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20210318-s85-v12",
@@ -423,7 +441,7 @@
         "Validar nueva nota y orden formal en CI"
       ],
       "pr": 43,
-      "publicationRun": 47645062764,
+      "publicationRun": 47662238106,
       "pendingHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
       "postPublicationVerified": true,
       "nominalVerified": {
@@ -447,7 +465,9 @@
           "GMx": 10
         },
         "limit": "Mantener recuentos del acta; ordenar según adscripción formal acreditada para esos grupos. Reconstrucción de todos los grupos pendiente."
-      }
+      },
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260930-s202-v10",
@@ -475,7 +495,10 @@
         "discrepancies": 0,
         "pdfSha256": "8ccce9b43237a08462746a726ae985c21180fa75063fcf915a31cfc20a6089ce",
         "jsonSha256": "8eb54aa2a790431154d3ce8673065349c4a3a6b6176493ad8111f115ae1daa49"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260929-s201-v1",
@@ -503,7 +526,10 @@
         "discrepancies": 0,
         "pdfSha256": "f6ade9fb637bfc6e12c3bc6fd37c9952d965b342810aa0edaf953d81f0532b17",
         "jsonSha256": "eb288b2373696ec7ea92ac1597910ae3ab009812b68abedc5a9c69ff56d5cad7"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260929-s201-v2",
@@ -531,7 +557,10 @@
         "discrepancies": 0,
         "pdfSha256": "c0ed89cfeb90b7fb8488e08308067b68d6abbb9b01c5d9419a377731009ada86",
         "jsonSha256": "bc823e079b66c9c9b87d6c795730f3010d9d416c01830b51ed4a25c9acfa7902"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260923-s200-v10",
@@ -556,7 +585,10 @@
         "pdfSha256": "212b3a30779183c06c614ddec8095c1e6f64ce80319138caf0b77f600c7b2b4d",
         "jsonSha256": "2c656ceac12f9bb9050b64955ddf608719d6672e96e0d3d81cd2302ddefa5973",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260922-s199-v2",
@@ -580,7 +612,10 @@
         "pdfSha256": "d5ebb698dc8626ca415a03c0d31bff4ed4d127d8d17ccd9c63ceb234e980873a",
         "jsonSha256": "754a3f93b2b9a141810903c622a585c246e1185894c30db9f3aeccb18a93daa7",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260922-s199-v1",
@@ -603,7 +638,10 @@
         "pdfSha256": "26e8440949ebe3ff6a070666d4c942005cc165f50e87e63f991eedc71fbf203f",
         "jsonSha256": "12141a5bfa50629a1818c67c9c81657c34f408856b98506f9a755a9e392d24ea",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260210-s157-v1",
@@ -628,7 +666,10 @@
         "pdfSha256": "4d54b52c9faf2aa26b64c74547f3d82f59bae8e767e0c39d71a9d1841b0bf66c",
         "jsonSha256": "aca21e6cb3849cadb817caef4cf6fd58b50be7f24b19119cc1e67f3b369f019c",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260127-s156-v1",
@@ -660,7 +701,10 @@
             "note": "Suspendido en sus derechos y deberes parlamentarios por acuerdo de la Mesa de 10 de diciembre de 2025"
           }
         ]
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20260127-s156-v2",
@@ -693,7 +737,10 @@
             "note": "Suspendido en sus derechos y deberes parlamentarios por acuerdo de la Mesa de 10 de diciembre de 2025"
           }
         ]
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20251119-s148-v6",
@@ -716,7 +763,10 @@
         "nextEligibleOn": "2026-12-13",
         "attempts": 1,
         "scope": "Solo fuente bloqueada; otras comprobaciones independientes siguen elegibles"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20250910-s130-v10",
@@ -737,7 +787,10 @@
         "pdfSha256": "4bc26df406cab5ed7cd6640474dd1a715366676730658cbd85bf458df6330200",
         "jsonSha256": "f8d587dece1e74b21af59dd69fa1b96ea6cf6e9da3ad1f5425b3ce9c1abeb74d",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20250212-s91-v12",
@@ -761,7 +814,10 @@
         "pdfSha256": "10a6abc0ce4483d7213f0069d223f103887d14f45d01ebae953b7972af116f19",
         "jsonSha256": "1f9779c0c7a0686efc348355340d5bb3d53726798449d867a6c49b6a1ee7f804",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20250122-s89-v1",
@@ -784,7 +840,10 @@
         "pdfSha256": "4398a287195152d034888fc356f8a303b3c59d98441bec24c259111f8b2a4080",
         "jsonSha256": "910d39c894a5bb880f594863c3073639c957b08d2710adf3041c8f01210126c3",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-xv-eficiencia-justicia-exp-121-000016",
@@ -807,7 +866,10 @@
         "nextEligibleOn": "2026-12-13",
         "attempts": 1,
         "scope": "Solo fuente bloqueada; otras comprobaciones independientes siguen elegibles"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20240620-s49-v19",
@@ -830,7 +892,10 @@
         "pdfSha256": "67819aed529267b056110bcd8a0a2d056579c01a08c4ce192b8aced337a7c6c5",
         "jsonSha256": "243159256ab22822c539693c65a7e0348e1739ecd65696d76886e421438919f2",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "voto-congreso-2024-01-18-articulo-49",
@@ -853,7 +918,10 @@
         "nextEligibleOn": "2026-12-13",
         "attempts": 1,
         "scope": "Solo fuente bloqueada; otras comprobaciones independientes siguen elegibles"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-15-20240110-s15-v3",
@@ -877,7 +945,10 @@
         "pdfSha256": "4f6fe59bde503204808ad9c43fb34eefca19312536ef4ccb06ca10b793cad7e4",
         "jsonSha256": "c914a75139ae14e9f60c34b108f7430cb657f9dc97b04d3da36a78658f1ceb89",
         "independentArtifactCheck": true
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20230518-s262-v1",
@@ -916,7 +987,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20230518-s262-v2",
@@ -956,7 +1030,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20230518-s262-v4",
@@ -995,7 +1072,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20230518-s262-v7",
@@ -1034,7 +1114,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20230214-s234-v1",
@@ -1075,7 +1158,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20230124-s230-v3",
@@ -1107,7 +1193,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20230124-s230-v1",
@@ -1139,7 +1228,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220825-s196-v2",
@@ -1171,7 +1263,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220609-s186-v68",
@@ -1203,7 +1298,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-xiv-rdl-32-2021-convalidacion",
@@ -1226,7 +1324,10 @@
         "nextEligibleOn": "2026-12-13",
         "attempts": 1,
         "scope": "Solo fuente bloqueada; otras comprobaciones independientes siguen elegibles"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220203-s149-v1",
@@ -1258,7 +1359,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220203-s149-v2",
@@ -1291,7 +1395,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220201-s147-v3",
@@ -1326,7 +1433,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220125-s146-v3",
@@ -1361,7 +1471,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220125-s146-v5",
@@ -1396,7 +1509,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20220125-s146-v1",
@@ -1431,7 +1547,10 @@
           "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
         "limitation": "No equivale a reconstrucción íntegra de todos los grupos."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20210318-s85-v11",
@@ -1476,7 +1595,10 @@
           "GMx": 10
         },
         "limit": "Mantener recuentos del acta; ordenar según adscripción formal acreditada para esos grupos. Reconstrucción de todos los grupos pendiente."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20210318-s85-v1",
@@ -1516,7 +1638,10 @@
           "GMx": 10
         },
         "limit": "Mantener recuentos del acta; ordenar según adscripción formal acreditada para esos grupos. Reconstrucción de todos los grupos pendiente."
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20210128-s70-v1",
@@ -1546,7 +1671,10 @@
         "pdfSha256": "862bff92d1ef6371fe04d372300e3be56922c5c6ec939d215a3672a2ccc3cac5",
         "jsonSha256": "dd5ad0bdcb3053113d521ad65c13ad2794cfae35e4a877983f69a17048e33e93"
       },
-      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote08.legalFollowUp"
+      "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote08.legalFollowUp",
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-xiv-imv-convalidacion-2020",
@@ -1569,7 +1697,10 @@
         "nextEligibleOn": "2026-12-13",
         "attempts": 1,
         "scope": "Solo fuente bloqueada; otras comprobaciones independientes siguen elegibles"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20200220-s10-v1",
@@ -1598,7 +1729,10 @@
         "discrepancies": 0,
         "pdfSha256": "073352cc0ff27a280fdc9feda3671f879efe163566b91bf4bbe511c2a23c7b41",
         "jsonSha256": "c490160d735bd5dcda7831f74adc4b0e62a6a5e629d7002ec340ab93fb2228dd"
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20200211-s6-v10",
@@ -1642,7 +1776,10 @@
           "runId": 47660386869,
           "status": "success"
         }
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     },
     {
       "identity": "congreso-14-20200204-s5-v6",
@@ -1676,7 +1813,10 @@
         "source": "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5",
         "confirmed": "Alta formal 05/02/2020, conservar dos votos sin grupo del día 04",
         "artifact": 15990627530
-      }
+      },
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "publicationHttpsVerified": true
     }
   ],
   "history": [
@@ -5816,6 +5956,38 @@
       "publicationRun": 47662238106,
       "previousMain": "4adf6ffa1e26810e3ffe3be8c9f651ef44a3225d",
       "notes": "Main divergence before integration consisted only of docs/DAILY_AUDIT_STATE.json and docs/FICHA_AUDIT_PROGRESS.json; GitHub confirmed clean merge. PR43–48 already included; do not merge separately. Keep the 45 pending identities, three acquisition candidates, previous source deferrals and no-change counters. Do not mark lastVerifiedPublication until deployment HTTPS is confirmed."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "publish",
+      "status": "published-verified",
+      "publicationStatus": "Deployment completed and exact public HTTPS revision verified by GitHub Actions",
+      "pr": 49,
+      "validatedHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
+      "validatedRuns": [
+        47661256624,
+        47661256727,
+        47661256618
+      ],
+      "unitIntegrationPassed": 219,
+      "e2ePassed": 106,
+      "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+      "publicationRun": 47662238106,
+      "previousMain": "4adf6ffa1e26810e3ffe3be8c9f651ef44a3225d",
+      "notes": "Keep remaining legal and parliamentary gaps, three acquisition candidates, previous source deferrals and no-change counters. Published revision includes documentation-only commit after merge. No new acquisition or new auditor publication initiated.",
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "verification": {
+        "revision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+        "runId": 47662238106,
+        "httpsVerified": true,
+        "completedAt": "2026-12-06T14:47:36Z",
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogCount": 45,
+        "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+        "verifiedBy": "GitHub Actions deploy job 146123818071, HTTPS exact revision check succeeded; pre-deploy Playwright job 146122162589 passed with Pages prefix",
+        "independentDirectAccess": "Unavailable via web tool; no independent post-deployment browser run claimed"
+      }
     }
   ],
   "reviewPolicy": {
@@ -6331,7 +6503,7 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "deployment-pending",
+    "status": "published-verified",
     "prepared": [],
     "approval": {
       "dateMadrid": "2026-12-06",
@@ -6361,7 +6533,9 @@
       "exclusive": true,
       "note": "PR49 acumulada; no integrar las anteriores adicionalmente. Requiere autorización posterior al informe del head final.",
       "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
-      "publicationRun": 47662238106
+      "publicationRun": 47662238106,
+      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+      "httpsVerified": true
     }
   },
   "acquisitionCandidateQueue": {
