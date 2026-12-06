@@ -5840,7 +5840,7 @@
     "pr": 49,
     "head": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
     "baseValidatedHead": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
-    "status": "testing; no publicar",
+    "status": "217 unitarias superadas; TypeScript TS2345 impidió E2E; guardia de identidad opcional corregida en 78988b5; validación final pendiente",
     "runs": [
       {
         "id": 47659868766,
@@ -6080,6 +6080,129 @@
       "congreso-xiv-rdl-32-2021-convalidacion",
       "congreso-xiv-imv-convalidacion-2020"
     ],
-    "notes": "Cinco fichas editoriales carecen de registro adquirido en archivos anuales (consultados, sin coincidencias exactas); no volver a intentar las fuentes bloqueadas antes de 13/12/2026. Evidencia oficial de bajas, grupos y cierre localizada por índices y BOE; accesos directos a dos páginas Congreso fallaron, no certificar todos los enlaces. Se añade nota de vacante solo a los 15 actos de 349 registros ya cotejados. Sin nueva adquisición ni publicación; no contar revisiones parciales."
+    "notes": "Cinco fichas editoriales carecen de registro adquirido en archivos anuales (consultados, sin coincidencias exactas); no volver a intentar las fuentes bloqueadas antes de 13/12/2026. Evidencia oficial de bajas, grupos y cierre localizada por índices y BOE; accesos directos a dos páginas Congreso fallaron, no certificar todos los enlaces. Se añade nota de vacante solo a los 15 actos de 349 registros ya cotejados. Sin nueva adquisición ni publicación; no contar revisiones parciales.",
+    "validation": {
+      "head": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
+      "runs": [
+        {
+          "id": 47659868766,
+          "name": "Verificar memoria del proyecto",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47659868627,
+          "name": "Verificar aplicación",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 47659868723,
+          "name": "Auditoría nominal y visual lote 1",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "unitIntegrationPassed": 217,
+      "failure": "CongressResult.tsx: identity string | undefined en Set.has",
+      "fix": "78988b5f25583718aa02e921ab4b549051f9c64b"
+    }
+  },
+  "lote15": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+    "basePriorHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
+    "status": "testing; no publicar",
+    "runs": [
+      {
+        "id": 47660386904,
+        "name": "Verificar memoria del proyecto",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47660387045,
+        "name": "Auditoría nominal y visual lote 1",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47660386869,
+        "name": "Verificar aplicación",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "entries": [
+      {
+        "identity": "congreso-14-20200204-s5-v3",
+        "finding": "RDL1/2020 art.1.2 y anexo: límite general 2683,34 euros mensuales / 37566,76 anuales; cuantía íntegra PNC 5538,40 euros anuales. Art.2 compensación condicionada antes 01/04/2021; no acredita abono efectivo.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501&lang=es"
+        ],
+        "remaining": [
+          "Comparación jurídica integral, abono efectivo de compensación y reformas posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v4",
+        "finding": "RDL2/2020 art.3.Dos: tramo variable desde PIB 2,1% (incremento global 2,20%) hasta PIB al menos 2,5% (3% global), sujeto a estimación avance del INE y acuerdo Consejo de Ministros con efectos 01/07/2020; 0,30% adicional de masa salarial para fines específicos, no aumento individual automático.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-909&lang=es"
+        ],
+        "remaining": [
+          "Comprobar eventual aplicación de incrementos adicionales y reformas posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200211-s6-v10",
+        "finding": "BOCG XIV D-40, 25/02/2020 pp.5–6: bajas Franco Pardo, Izquierdo Roncero y Marrodán Funes 11/02; altas Del Valle de Iscar, José Vélez y Pedraja Sáinz 18/02; GS 120 el 18. Comparación independiente de listados archivados de 04/02 (350, GS120), 11/02 (347, GS117), 18/02 (350, GS120) confirma exactamente esos tres nombres salientes y entrantes, sin otras altas/bajas. Medel y Pita pasan de grupo vacío a GCUP-EC-GC. Se aclara la diferencia de tres plazas sin imputar votos.",
+        "sources": [
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-40.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion006/20200211/Votacion010/VOT_20201204105928.pdf"
+        ],
+        "remaining": [
+          "Composición externa completa de otros grupos; comparación jurídica integral; validar nota en CI"
+        ]
+      }
+    ],
+    "compositionEvidence": {
+      "artifactId": 15990627530,
+      "artifactSha256": "0ef46f3ad24f8ddc854de35f0018a9abd071916ac6c9a6496ad6eaf962c47849",
+      "method": "Comparación local de conjuntos nombre/grupo de JSON originales archivados, SHA-256 verificados; contrastados con BOCG D-40 texto HTML oficial",
+      "records": [
+        {
+          "identity": "congreso-14-20200204-s5-v3",
+          "count": 350,
+          "GS": 120,
+          "sha256": "7941012e0b1906485275ec58fe9f653bb12040120659d9c63cb5c8a7b59f501e"
+        },
+        {
+          "identity": "congreso-14-20200211-s6-v10",
+          "count": 347,
+          "GS": 117,
+          "sha256": "c5228f1b0dd1cb5ee8021ca92b2a24d6bbc928a8d8d8bec13c2bf216fb051b89"
+        },
+        {
+          "identity": "congreso-14-20200218-s8-v2",
+          "count": 350,
+          "GS": 120,
+          "sha256": "e8700c53bcfc681e9bb2f22b7f4c909a5009bdb29a5af3630e1859f25b934359"
+        }
+      ],
+      "removed": [
+        "Franco Pardo, José Manuel",
+        "Izquierdo Roncero, José Javier",
+        "Marrodán Funes, María"
+      ],
+      "added": [
+        "Del Valle de Iscar, Julio",
+        "José Vélez, Rafael",
+        "Pedraja Sáinz, Raquel"
+      ],
+      "source": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-40.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    },
+    "notes": "Tres correcciones de contenido: dos cuantías/condiciones de 2020 y explicación acreditada de las tres plazas no cubiertas; corrección técnica de guardia opcional. Pruebas nuevas unitarias/E2E. No repetir fuentes aplazadas. No sumar cotejos previamente contados, mantener 13982 y 40 actos. Sin nueva adquisición ni publicación."
   }
 }
