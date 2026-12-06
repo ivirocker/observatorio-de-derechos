@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 54
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -37,6 +37,14 @@ jobs:
         if: always()
         timeout-minutes: 8
         run: python automation/audit/lote-01-nominal.py --lot-12
+      - name: Cotejar cinco actos de 2024 y 2025
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-13
+      - name: Cotejar seis actos de 2026
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-14
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         if: always()
         with:
@@ -60,4 +68,6 @@ jobs:
             audit-lote-10/
             audit-lote-11/
             audit-lote-12/
+            audit-lote-13/
+            audit-lote-14/
           retention-days: 7
