@@ -3488,7 +3488,15 @@
       }
     ],
     "pr": 45,
-    "head": "1d7146479ac668438959ac42820a707852d3573a",
-    "status": "testing; no publicar"
+    "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+    "status": "testing; no publicar",
+    "runs": {
+      "memory": 47649024620,
+      "application": 47649024634
+    },
+    "previousFailure": {
+      "runId": 47648907440,
+      "reason": "El test de lecturas exigía exactamente 42; al añadir dos nuevas obtuvo 44. Se conserva comprobación exacta y se exigen explícitamente las dos nuevas lecturas, manteniendo el recorrido de todo el catálogo."
+    }
   }
 }
