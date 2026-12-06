@@ -59,8 +59,8 @@
             "conclusion": "success"
           }
         ],
-        "mergeable": false,
-        "status": "testing",
+        "mergeable": true,
+        "status": "awaiting-user-publication",
         "summary": "Cotejo nominal 1750/1750 y comprobación pública; solo utilidades de auditoría."
       },
       {
@@ -81,8 +81,8 @@
             "conclusion": "success"
           }
         ],
-        "mergeable": false,
-        "status": "testing",
+        "mergeable": true,
+        "status": "awaiting-user-publication",
         "summary": "Precisiones documentales de los dos decretos de pensiones de 2025, sin cambiar votos."
       },
       {
@@ -103,7 +103,7 @@
             "conclusion": null
           }
         ],
-        "mergeable": false,
+        "mergeable": true,
         "status": "testing",
         "summary": "Fuentes, condiciones y lecturas ciudadanas de familia, jubilación anticipada y subsidio; pruebas nuevas."
       }
@@ -797,8 +797,8 @@
               "conclusion": "success"
             }
           ],
-          "mergeable": false,
-          "status": "testing",
+          "mergeable": true,
+          "status": "awaiting-user-publication",
           "summary": "Cotejo nominal 1750/1750 y comprobación pública; solo utilidades de auditoría."
         },
         {
@@ -819,8 +819,8 @@
               "conclusion": "success"
             }
           ],
-          "mergeable": false,
-          "status": "testing",
+          "mergeable": true,
+          "status": "awaiting-user-publication",
           "summary": "Precisiones documentales de los dos decretos de pensiones de 2025, sin cambiar votos."
         },
         {
@@ -841,7 +841,7 @@
               "conclusion": null
             }
           ],
-          "mergeable": false,
+          "mergeable": true,
           "status": "testing",
           "summary": "Fuentes, condiciones y lecturas ciudadanas de familia, jubilación anticipada y subsidio; pruebas nuevas."
         }
@@ -993,8 +993,59 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "testing",
-    "prepared": [],
+    "status": "awaiting-user-publication",
+    "prepared": [
+      {
+        "pr": 43,
+        "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+        "base": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+        "runs": [
+          {
+            "id": 47647472186,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47647472192,
+            "name": "Auditoría nominal y visual lote 1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47647472187,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true,
+        "status": "awaiting-user-publication",
+        "summary": "Cotejo nominal 1750/1750 y comprobación pública; solo utilidades de auditoría."
+      },
+      {
+        "pr": 44,
+        "head": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
+        "base": "c1a924bea0a00a686db341a0ffd208160000ff58",
+        "runs": [
+          {
+            "id": 47647312038,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47647312057,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true,
+        "status": "awaiting-user-publication",
+        "summary": "Precisiones documentales de los dos decretos de pensiones de 2025, sin cambiar votos."
+      }
+    ],
     "approval": null,
     "legacyInFlight": {
       "runId": 47645062764,
