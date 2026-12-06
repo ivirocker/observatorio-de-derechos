@@ -283,7 +283,11 @@ it('separa cuantías históricas de pensiones y aumentos salariales condicionado
   const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
   expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('5.538,40 euros');
   expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('2.683,34 euros mensuales');
-  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('no acredita que el pago se produjera');
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('media aproximada del −0,2 %');
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('no se cumplió esa condición');
+  expect(fact('congreso-14-20200204-s5-v3')?.sources).toContain('https://www.ine.es/daco/daco42/daco421/ipc1220.pdf#page=3');
   expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('2,20 % global para un PIB del 2,1 %');
   expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('no a cada nómina');
+  expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('no se activaba el incremento adicional ligado al PIB');
+  expect(fact('congreso-14-20200204-s5-v4')?.sources).toContain('https://ine.es/daco/daco42/daco4214/cntr0419a.pdf#page=1');
 });
