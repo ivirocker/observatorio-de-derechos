@@ -38,7 +38,7 @@ it('las 48 lecturas del corte tienen un contenido concreto, límites y fuentes l
  for(const [id,dossier,outcome,fragment] of [
    ['congreso-14-20210128-s70-v5','130/000036','approved','31 de enero de 2021'],
    ['congreso-14-20230207-s231-v2','122/000110','rejected','no amplió el plazo'],
-   ['congreso-15-20240110-s15-v1','130/000001','approved','falta cotejar reformas posteriores'],
+   ['congreso-15-20240110-s15-v1','130/000001','approved','Falta cotejar la vigencia de los restantes bloques'],
  ] as const){
    const vote=votes.find(v=>v.identity===id||v.id===id);
    expect(vote,id).toBeDefined();
@@ -49,6 +49,12 @@ it('las 48 lecturas del corte tienen un contenido concreto, límites y fuentes l
    expect(aid,id).toBeDefined();
    expect(aid!.sources.length,id).toBeGreaterThan(0);
  }
+ const justice=votes.find(v=>v.identity==='congreso-15-20240110-s15-v1')?.explanation?.fact;
+ expect(justice?.consequence).toContain('pero no el artículo 59');
+ expect(justice?.consequence).toContain('80 % hasta 250 euros');
+ expect(justice?.consequence).toContain('45 % sobre el exceso');
+ expect(justice?.contentPending).toBe(true);
+ expect(justice?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#df-29');
  const rent=votes.find(v=>v.identity==='congreso-14-20210128-s70-v5')?.explanation?.fact;
  expect(rent?.consequence).toContain('siete días hábiles');
  expect(rent?.consequence).toContain('85 %');
