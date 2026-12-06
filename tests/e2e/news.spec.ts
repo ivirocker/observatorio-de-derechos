@@ -75,6 +75,11 @@ test('las novedades conservan la tarjeta, las acciones y las fechas sin confundi
     await expect(newsCard.locator('h2 a')).toBeVisible();
     expect(await newsCard.evaluate(element=>{const s=getComputedStyle(element);return [s.paddingInlineStart,s.borderRadius,s.backgroundColor,getComputedStyle(element.querySelector('h2')!).fontSize];})).toEqual(styles);
     await expect(newsCard.locator('.news-kind')).toHaveText('Votaciones recientes');
+    await expect(newsCard.locator('.card-lead')).toHaveText(/\S/);
+    expect(await newsCard.evaluate(element => {
+      const blocks = ['.card-title-row', '.card-lead', '.card-facts', '.card-meta'].map(selector => element.querySelector(selector)!);
+      return blocks.slice(1).every((block, index) => Boolean(blocks[index]!.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING));
+    })).toBe(true);
     await expect(newsCard.locator('.vote-legal-preview')).toBeVisible();
     await expect(newsCard.locator('.news-affected')).toContainText('A quién afecta la propuesta');
     await expect(newsCard.locator('.news-consequence')).toContainText('Qué supuso la votación');

@@ -12,6 +12,7 @@ import { formatNumber, shortDate } from '../design-system/format';
 import { readableSourceUrls, sourceLabel } from '../data/readable-sources';
 import { newsCitizenSummary } from '../data/news-citizen-summary';
 import { citizenVoteSummary } from '../data/citizen-vote-summary';
+import { voteDecision } from '../data/vote-decision';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
 
 // A single semantic link remains the keyboard and assistive-technology target.
@@ -71,12 +72,33 @@ export function NewsCardSources({ item, contextSources = [] }: { item: NewsItem;
   </details> : <p className="vote-source-note">Fuente legible pendiente de incorporar.</p>;
 }
 
-export function NewsCardContent({item, vote, initiatives = []}: {item: NewsItem; vote?: CongressVote; initiatives?: readonly ParliamentaryInitiative[]}) {
-  const content = newsCitizenSummary(item, vote ? citizenVoteSummary(vote, initiatives) : undefined);
+type NewsSummary = ReturnType<typeof newsCitizenSummary>;
+
+function CardDate({ date }: { date: string }) {
+  return <time dateTime={date}>{shortDate(date)}</time>;
+}
+
+function CardTopic({ vote }: { vote: CongressVote }) {
+  if (!vote.topics.length) return null;
+  return <p className="vote-card-subject card-topics">{vote.topics.map(id => voteTopics[id]).join(' · ')}</p>;
+}
+
+function CardTitle({ title, href, action }: { title: string; href: string; action: ReactNode }) {
+  return <div className="card-title-row"><h2><a href={href}>{title}</a></h2>{action}</div>;
+}
+
+function NewsDescription({ item, content }: { item: NewsItem; content: NewsSummary }) {
+  return <p className="news-card-description"><strong>{item.kind === 'vote' ? 'Qué se proponía' : 'Qué ha ocurrido'}:</strong> {content.what}</p>;
+}
+
+export function NewsCardContent({item, vote, initiatives = [], summary, showDescription = true}: {
+  item: NewsItem; vote?: CongressVote; initiatives?: readonly ParliamentaryInitiative[]; summary?: NewsSummary; showDescription?: boolean;
+}) {
+  const content = summary ?? newsCitizenSummary(item, vote ? citizenVoteSummary(vote, initiatives) : undefined);
   const contextSources = [...content.sources, ...(item.kind === 'vote' ? vote?.sourceUrls ?? [] : [])];
   return <>
     <div className="news-citizen-content">
-      <p className="news-card-description"><strong>{item.kind === 'vote' ? 'Qué se proponía' : 'Qué ha ocurrido'}:</strong> {content.what}</p>
+      {showDescription && <NewsDescription item={item} content={content}/>}
       {content.contextTitle && content.contextTitle !== item.title && <p className="news-context-title">Medida de referencia: {content.contextTitle}</p>}
       {content.affected && <p className="news-affected"><strong>{content.affected.label}:</strong> {content.affected.text}</p>}
       {content.consequence && <p className="news-consequence"><strong>{content.consequence.label}:</strong> {content.consequence.text}</p>}
@@ -89,35 +111,46 @@ export function NewsCardContent({item, vote, initiatives = []}: {item: NewsItem;
   </>;
 }
 
+export function StandaloneNewsCard({ item }: { item: NewsItem }) {
+  const content = newsCitizenSummary(item);
+  return <article className="vote-card news-card-static">
+    <div className="card-title-row"><h3>{item.title}</h3></div>
+    <div className="card-lead"><NewsDescription item={item} content={content}/></div>
+    <div className="card-meta"><span className="news-kind">{item.milestone ?? newsTypes[item.kind]}</span><CardDate date={item.date}/></div>
+    <NewsCardContent item={item} summary={content} showDescription={false}/>
+  </article>;
+}
+
 // News events keep their own title/date; outcome and tally describe the linked vote, not the event.
-export function VoteCard({ vote, href, legalItems, personal, news, initiatives }: {
+export function VoteCard({ vote, href, legalItems, personal, news, initiatives = [] }: {
   vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; initiatives?: readonly ParliamentaryInitiative[];
 }) {
   const reviewedOn = legalItems.length === 1 ? legalItems[0]?.reviewedOn : undefined;
-  if (news) return <VoteCardSurface>
-    <div className="card-meta"><span className="news-kind">{news.milestone ?? newsTypes[news.kind]}</span><div className="card-meta-actions"><time dateTime={news.date}>{shortDate(news.date)}</time><FavoriteButton vote={vote} personal={personal} compact/></div></div>
-    <h2><a href={href}>{news.title}</a></h2>
-    <p className="vote-card-subject">{vote.topics.map(id => voteTopics[id]).join(' · ')}</p>
-    {news.kind === 'vote' && <div className="card-facts"><VoteOutcome vote={vote}/></div>}
-    <NewsCardContent item={news} vote={vote} initiatives={initiatives}/>
-    {news.kind === 'vote' ? <>
-      <p className="vote-legal-preview">Estado de la medida: <strong>{[...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown}</strong>{reviewedOn && <> · revisión <time dateTime={reviewedOn}>{shortDate(reviewedOn)}</time></>}</p>
+  const summary = citizenVoteSummary(vote, initiatives);
+  const continues = voteDecision(vote).outcome === 'continues';
+  const isVoteEvent = !news || news.kind === 'vote';
+  const content = news ? newsCitizenSummary(news, summary) : undefined;
+  const legal = [...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown;
+  return <VoteCardSurface>
+    <CardTitle title={news?.title ?? citizenVoteTitle(vote)} href={href} action={<FavoriteButton vote={vote} personal={personal} compact/>}/>
+    <div className="card-lead">
+      {isVoteEvent ? <p>{continues ? 'El proyecto pudo seguir tramitándose. Este voto no lo convirtió en ley.' : summary.outcome}</p> : news && content && <NewsDescription item={news} content={content}/>}
+    </div>
+    {isVoteEvent && <div className="card-facts"><VoteOutcome vote={vote} showFormalLabel={!continues}/>
+      {!news && vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
+    </div>}
+    <div className="card-meta">
+      {news ? <span className="news-kind">{news.milestone ?? newsTypes[news.kind]}</span> : <span>{vote.stage}</span>}
+      <CardDate date={news?.date ?? vote.date}/>
+    </div>
+    <CardTopic vote={vote}/>
+    {news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}/>
+      : 'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
+    {isVoteEvent ? <>
+      <p className="vote-legal-preview">{news ? 'Estado de la medida' : 'Situación jurídica'}: <strong>{legal}</strong>{reviewedOn && <> · revisión <CardDate date={reviewedOn}/></>}</p>
       {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every(count => !count)
         ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies}/>}
-    </> : <p className="vote-card-subject news-related-vote">Votación relacionada: <time dateTime={vote.date}>{shortDate(vote.date)}</time> · {vote.stage}</p>}
-    <span className="news-card-cta" aria-hidden="true">Ver ficha completa <span>›</span></span>
-  </VoteCardSurface>;
-  return <VoteCardSurface>
-    <div className="card-meta"><span>{vote.stage}</span><div className="card-meta-actions"><time dateTime={vote.date}>{shortDate(vote.date)}</time><FavoriteButton vote={vote} personal={personal} compact/></div></div>
-    <p className="vote-card-subject">Tema: {vote.topics.map(id => voteTopics[id]).join(' · ')}</p>
-    <div className="card-facts">
-      <VoteOutcome vote={vote} />
-      {vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
-    </div>
-    <p className="vote-legal-preview">Situación jurídica: <strong>{[...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown}</strong>{reviewedOn && <> · revisión <time dateTime={reviewedOn}>{shortDate(reviewedOn)}</time></>}</p>
-    <h2><a href={href}>{citizenVoteTitle(vote)}</a></h2>
-    {'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
-    {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every(count => !count)
-      ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies} />}
+    </> : <p className="vote-card-subject news-related-vote">Votación relacionada: <CardDate date={vote.date}/> · {vote.stage}</p>}
+    {news && <span className="news-card-cta" aria-hidden="true">Ver ficha completa <span>›</span></span>}
   </VoteCardSurface>;
 }

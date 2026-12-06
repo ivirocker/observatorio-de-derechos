@@ -4,6 +4,10 @@ La portada presenta un registro de la cobertura junto al titular y enlaza cada a
 
 Los controles de «Más filtros» conservan sus ayudas adyacentes y vinculadas a cada control. La casilla de explicación queda en una fila con espacio para pulsar la etiqueta completa.
 
+## Tarjetas de Votaciones y Novedades
+
+Abrir con el título y una frase sobre el hecho, luego mostrar el resultado parlamentario cuando corresponda. Fecha, tipo y tema tienen menos peso visual. Las novedades de BOE conservan la fecha de su propio hito y no heredan el resultado de una votación relacionada. Se mantienen los recuentos, la situación jurídica, las fuentes y las acciones. Un toque abre la ficha; un gesto de desplazamiento no la abre.
+
 ## Logotipo oficial
 
 La identidad es una O inspirada en el hemiciclo del Congreso, sin ojo en ninguna variante. La cabecera, el pie, la página 404 y la carga comparten la misma marca que la PWA, el favicon y la vista previa social. En modo oscuro, un contorno sutil delimita el fondo azul marino. La cabecera conserva el nombre accesible en pantallas estrechas.
