@@ -117,7 +117,11 @@ export async function publishCongressRegister(votes: readonly CongressRegisterVo
   for (const row of incoming.values()) {
     const id = congressSourceKey(row.url)!.id;
     const firstRecordedOn = previous ? previous.has(id) ? previous.get(id)?.firstRecordedOn : today : undefined;
-    const vote = preserveDocumentaryHistory(previous?.get(id), { ...row, firstRecordedOn }, today);
+    const material = row.aiExcerpt?.source === 'publication' ? row.publicationExcerpt?.text : row.initiativeObject;
+    const normalize = (value:string) => value.normalize('NFC').replace(/\s+/gu,' ').trim();
+    // A changed official text must not retain an incompatible highlighted quote.
+    const aiExcerpt = row.aiExcerpt && material && normalize(material).includes(normalize(row.aiExcerpt.quote)) ? row.aiExcerpt : undefined;
+    const vote = preserveDocumentaryHistory(previous?.get(id), { ...row, firstRecordedOn, aiExcerpt }, today);
     const year = vote.date.slice(0, 4);
     const rows = grouped.get(year) ?? [];
     rows.push(vote);
