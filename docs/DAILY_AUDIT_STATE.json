@@ -17,12 +17,14 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
+    "mode": "audit-only",
     "status": "partial",
-    "inputMain": "5e0dad5556962e5e2e97f517faa8184713f30f32",
-    "publicationStatus": "previous-publication-verified; new publication requires separate explicit approval",
+    "publicationStatus": "No new publication authorized or started",
     "reviewedReports": 8,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 2,
+    "nominalIndividualVerified": 5,
+    "nominalMatched": 1750,
+    "correctedInPreparedPR": 3,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -41,23 +43,25 @@
           {
             "id": 47647472186,
             "name": "Verificar memoria del proyecto",
-            "status": "queued",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 47647472192,
             "name": "Auditoría nominal y visual lote 1",
-            "status": "queued",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 47647472187,
             "name": "Verificar aplicación",
-            "status": "queued",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
-        "status": "testing"
+        "mergeable": false,
+        "status": "testing",
+        "summary": "Cotejo nominal 1750/1750 y comprobación pública; solo utilidades de auditoría."
       },
       {
         "pr": 44,
@@ -73,19 +77,43 @@
           {
             "id": 47647312057,
             "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": false,
+        "status": "testing",
+        "summary": "Precisiones documentales de los dos decretos de pensiones de 2025, sin cambiar votos."
+      },
+      {
+        "pr": 45,
+        "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+        "base": "c4462d7efc91953fc2b75183427b72f9688b63a7",
+        "runs": [
+          {
+            "id": 47649024620,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47649024634,
+            "name": "Verificar aplicación",
             "status": "in_progress",
             "conclusion": null
           }
         ],
-        "status": "testing"
+        "mergeable": false,
+        "status": "testing",
+        "summary": "Fuentes, condiciones y lecturas ciudadanas de familia, jubilación anticipada y subsidio; pruebas nuevas."
       }
     ],
-    "failedNominalRun": {
-      "runId": 47647083735,
-      "reason": "Error de doble escape de regex en parser nuevo; 0 filas detectadas; corregido en 2d5daa50d04916826ffb09a48e49aea94384af0a",
-      "postPublicationBrowserPassed": true
+    "failedCheckCorrected": {
+      "pr": 45,
+      "runId": 47648907440,
+      "reason": "42 lecturas esperadas, 44 reales; se corrigió la expectativa y se añadieron aserciones explícitas sin quitar cobertura."
     },
-    "notes": "PDF 1750 filas extraídas y agregados/representación coincidentes. Cotejo individual JSON/PDF pendiente del nuevo head de PR43. Se verificaron 15 vistas públicas y nota de adscripción a tres anchos. Tres fichas adicionales contrastadas documentalmente (jornada y dos decretos de pensiones); dos cambios preparados PR44, pendiente CI. Encargo 034 prevalece; no fusionar ni desplegar sin orden posterior al informe."
+    "notes": "Cinco cotejos nominales completos y 15 recorridos públicos superados; dos PR previas superan CI. Lote 3 añade tres fichas. Sin recontar revisiones del mismo día ni dar por cerradas comprobaciones jurídicas pendientes. No fusionar, ni desplegar. La cola persiste."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -97,7 +125,7 @@
     "e2ePassed": 102,
     "publicCatalogCount": 45,
     "postPublicationBrowser": {
-      "runId": 47647083735,
+      "runId": 47647472192,
       "passed": 15,
       "groupNoteChecks": 6,
       "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
@@ -114,59 +142,81 @@
       "identity": "congreso-14-20201015-s50-v16",
       "priority": "resume-lote-1",
       "remaining": [
-        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
+        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
       ],
       "pr": 43,
       "publicationRun": 47645062764,
       "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
-      "postPublicationVerified": true
+      "postPublicationVerified": true,
+      "nominalVerified": {
+        "runId": 47647472192,
+        "matched": 350,
+        "discrepancies": 0
+      }
     },
     {
       "identity": "congreso-14-20200218-s8-v2",
       "priority": "resume-lote-1",
       "remaining": [
-        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
+        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
       ],
       "pr": 43,
       "publicationRun": 47645062764,
       "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
-      "postPublicationVerified": true
+      "postPublicationVerified": true,
+      "nominalVerified": {
+        "runId": 47647472192,
+        "matched": 350,
+        "discrepancies": 0
+      }
     },
     {
       "identity": "congreso-14-20200204-s5-v3",
       "priority": "resume-lote-1",
       "remaining": [
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
+        "Completar verificaciones jurídicas/documentales integrales aplicables"
       ],
       "pr": 43,
       "publicationRun": 47645062764,
       "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
-      "postPublicationVerified": true
+      "postPublicationVerified": true,
+      "nominalVerified": {
+        "runId": 47647472192,
+        "matched": 350,
+        "discrepancies": 0
+      }
     },
     {
       "identity": "congreso-14-20200204-s5-v4",
       "priority": "resume-lote-1",
       "remaining": [
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
+        "Completar verificaciones jurídicas/documentales integrales aplicables"
       ],
       "pr": 43,
       "publicationRun": 47645062764,
       "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
-      "postPublicationVerified": true
+      "postPublicationVerified": true,
+      "nominalVerified": {
+        "runId": 47647472192,
+        "matched": 350,
+        "discrepancies": 0
+      }
     },
     {
       "identity": "congreso-14-20210318-s85-v12",
       "priority": "resume-lote-1",
       "remaining": [
-        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
+        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
       ],
       "pr": 43,
       "publicationRun": 47645062764,
       "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
-      "postPublicationVerified": true
+      "postPublicationVerified": true,
+      "nominalVerified": {
+        "runId": 47647472192,
+        "matched": 350,
+        "discrepancies": 0
+      }
     },
     {
       "identity": "congreso-15-20260930-s202-v10",
@@ -215,24 +265,28 @@
       "identity": "congreso-15-20260922-s199-v2",
       "priority": "historical-pending",
       "remaining": [
-        "evaluar comparación aplicable",
-        "situación jurídica",
-        "lectura ciudadana específica",
-        "verificación documental integral"
+        "Consulta íntegra del BOCG original (acceso directo fallido; localizado por índice y extractos)",
+        "Cotejo nominal PDF/JSON",
+        "Estado posterior y comparación jurídica",
+        "Validación visual del cambio en PR45"
       ],
-      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+      "pr": 45,
+      "pendingHead": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+      "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json lote03"
     },
     {
       "identity": "congreso-15-20260922-s199-v1",
       "priority": "historical-pending",
       "remaining": [
-        "expediente explícito",
-        "evaluar comparación aplicable",
-        "situación jurídica",
-        "lectura ciudadana específica",
-        "verificación documental integral"
+        "Cotejo nominal PDF/JSON",
+        "Estado posterior del expediente y comparación jurídica completa",
+        "Validación visual del cambio en PR45"
       ],
-      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+      "pr": 45,
+      "pendingHead": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+      "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json lote03"
     },
     {
       "identity": "congreso-15-20260210-s157-v1",
@@ -327,10 +381,14 @@
       "identity": "congreso-15-20240620-s49-v19",
       "priority": "historical-pending",
       "remaining": [
-        "cotejo del texto votado",
-        "evaluar comparación aplicable"
+        "Cotejo nominal PDF/JSON",
+        "Comparación integral y cambios posteriores",
+        "Validación visual del cambio en PR45"
       ],
-      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+      "pr": 45,
+      "pendingHead": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+      "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json lote03"
     },
     {
       "identity": "voto-congreso-2024-01-18-articulo-49",
@@ -694,6 +752,106 @@
         "postPublicationBrowserPassed": true
       },
       "notes": "PDF 1750 filas extraídas y agregados/representación coincidentes. Cotejo individual JSON/PDF pendiente del nuevo head de PR43. Se verificaron 15 vistas públicas y nota de adscripción a tres anchos. Tres fichas adicionales contrastadas documentalmente (jornada y dos decretos de pensiones); dos cambios preparados PR44, pendiente CI. Encargo 034 prevalece; no fusionar ni desplegar sin orden posterior al informe."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 8,
+      "fullyReviewed": 0,
+      "nominalIndividualVerified": 5,
+      "nominalMatched": 1750,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 43,
+          "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+          "base": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+          "runs": [
+            {
+              "id": 47647472186,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47647472192,
+              "name": "Auditoría nominal y visual lote 1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47647472187,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "testing",
+          "summary": "Cotejo nominal 1750/1750 y comprobación pública; solo utilidades de auditoría."
+        },
+        {
+          "pr": 44,
+          "head": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
+          "base": "c1a924bea0a00a686db341a0ffd208160000ff58",
+          "runs": [
+            {
+              "id": 47647312038,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47647312057,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": false,
+          "status": "testing",
+          "summary": "Precisiones documentales de los dos decretos de pensiones de 2025, sin cambiar votos."
+        },
+        {
+          "pr": 45,
+          "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+          "base": "c4462d7efc91953fc2b75183427b72f9688b63a7",
+          "runs": [
+            {
+              "id": 47649024620,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47649024634,
+              "name": "Verificar aplicación",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "mergeable": false,
+          "status": "testing",
+          "summary": "Fuentes, condiciones y lecturas ciudadanas de familia, jubilación anticipada y subsidio; pruebas nuevas."
+        }
+      ],
+      "failedCheckCorrected": {
+        "pr": 45,
+        "runId": 47648907440,
+        "reason": "42 lecturas esperadas, 44 reales; se corrigió la expectativa y se añadieron aserciones explícitas sin quitar cobertura."
+      },
+      "notes": "Cinco cotejos nominales completos y 15 recorridos públicos superados; dos PR previas superan CI. Lote 3 añade tres fichas. Sin recontar revisiones del mismo día ni dar por cerradas comprobaciones jurídicas pendientes. No fusionar, ni desplegar. La cola persiste."
     }
   ],
   "reviewPolicy": {
@@ -714,7 +872,7 @@
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
       "lastReviewedOn": "2026-12-06",
-      "lastOutcome": "partial-incomplete",
+      "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
       "lastEvidenceFingerprint": "22caabd07d120e57b703d77b4217fb2af32108d62abf8718165a33fb1b825220",
@@ -725,7 +883,7 @@
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
       "lastReviewedOn": "2026-12-06",
-      "lastOutcome": "partial-incomplete",
+      "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
       "lastEvidenceFingerprint": "e8700c53bcfc681e9bb2f22b7f4c909a5009bdb29a5af3630e1859f25b934359",
@@ -736,7 +894,7 @@
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
       "lastReviewedOn": "2026-12-06",
-      "lastOutcome": "partial-incomplete",
+      "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
       "lastEvidenceFingerprint": "7941012e0b1906485275ec58fe9f653bb12040120659d9c63cb5c8a7b59f501e",
@@ -747,7 +905,7 @@
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
       "lastReviewedOn": "2026-12-06",
-      "lastOutcome": "partial-incomplete",
+      "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
       "lastEvidenceFingerprint": "161141f514ab77c0e7909001072073e3f9475c1f7fce1fccfa59df377f448a61",
@@ -758,7 +916,7 @@
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
       "lastReviewedOn": "2026-12-06",
-      "lastOutcome": "partial-incomplete",
+      "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
       "lastEvidenceFingerprint": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
@@ -797,13 +955,46 @@
       "lastEvidenceFingerprint": null,
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
+    },
+    "congreso-15-20260922-s199-v1": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-15-20260922-s199-v2": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-15-20240620-s49-v19": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
     }
   },
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
     "status": "testing",
-    "prepared": null,
+    "prepared": [],
     "approval": null,
     "legacyInFlight": {
       "runId": 47645062764,
