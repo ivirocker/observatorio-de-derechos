@@ -1,7 +1,7 @@
 import { blockedRetryEligible } from '../../shared/model/ficha-policy.ts';
 import { readFile, readdir } from 'node:fs/promises';
 import { createBoeConnector } from '../sources/boe.ts';
-import { createSourceClient, SourceError, type SourceReference } from '../sources/http.ts';
+import { createSourceClient, sharedSourceCacheDirectory, SourceError, type SourceReference } from '../sources/http.ts';
 import { writeJson } from './checkpoints.ts';
 import { count, date, list, object, text } from '../../shared/validation/fields.ts';
 import { isRightsCategory } from '../../shared/model/rights-taxonomy.ts';
@@ -59,7 +59,7 @@ export async function reviewBoe(limit: number) {
   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   if (queue.schemaVersion !== 1) throw new Error('Versión de revisión del BOE incompatible.');
   const today = madridDay();
-  const client = createSourceClient({ attempts: 1, maxRequests: limit, timeoutMs: 8_000 });
+  const client = createSourceClient({ attempts: 1, maxRequests: limit, timeoutMs: 8_000, cacheDirectory: sharedSourceCacheDirectory() });
   const boe = createBoeConnector(client);
   const tail = queue.days ??= {};
   const spent = await extendBoeTail(client, tail, archivedThrough, today, Math.floor(limit / 2));
@@ -127,6 +127,7 @@ export async function reviewBoe(limit: number) {
   const report = parseBoeReviewCoverage({ schemaVersion: 1, lastAttempt: today, latestResolved, years: byYear });
   await writeJson(directory, file, queue);
   await writeJson('public/data', 'boe-review-coverage.json', report);
+  if (process.env.OBSERVATORIO_SOURCE_CACHE === '1') console.error('SOURCE CACHE boe-review', JSON.stringify(client.metrics()));
   return report;
 }
 

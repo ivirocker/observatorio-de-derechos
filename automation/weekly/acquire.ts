@@ -13,7 +13,7 @@ import { days, madridDay } from '../history/period.ts';
 import { select } from '../history/selection.ts';
 import { selectBoeVersions } from '../legislation/boe-versions.ts';
 import { createBoeConnector } from '../sources/boe.ts';
-import { createSourceClient, SourceError, type SourceClient } from '../sources/http.ts';
+import { createSourceClient, sharedSourceCacheDirectory, SourceError, type SourceClient } from '../sources/http.ts';
 import { collectCongress } from './parliament.ts';
 import { openWeeklyState, prepareAiSelection, writeWeeklyJson } from './state.ts';
 
@@ -121,11 +121,16 @@ export async function collectBoe(client: SourceClient, from: string, to: string)
 }
 
 async function collectWindow(from: string, to: string) {
+  const boeClient = createSourceClient({ maxRequests: 60, attempts: 2,
+    cacheDirectory: sharedSourceCacheDirectory() ?? (process.env.GITHUB_ACTIONS === 'true' ? sourceCache : undefined) });
+  const congressClient = createSourceClient({ maxRequests: 14, attempts: 2, cacheDirectory: sharedSourceCacheDirectory() });
   const [boe, congress] = await Promise.all([
-    collectBoe(createSourceClient({ maxRequests: 60, attempts: 2,
-      cacheDirectory: process.env.GITHUB_ACTIONS === 'true' ? sourceCache : undefined }), from, to),
-    collectCongress(createSourceClient({ maxRequests: 14, attempts: 2 }), from, to),
+    collectBoe(boeClient, from, to),
+    collectCongress(congressClient, from, to),
   ]);
+  if (process.env.OBSERVATORIO_SOURCE_CACHE === '1') console.error('SOURCE CACHE weekly', JSON.stringify({
+    boe: boeClient.metrics(), congress: congressClient.metrics(),
+  }));
   return { ...boe, congress, senate: { status: 'pending', entries: 0, sources: [] } as WeeklyBatch['senate'] };
 }
 

@@ -7,7 +7,7 @@ import { workersAiStatus } from './ai/workers-ai.ts';
 import { historyCommand } from './history/commands.ts';
 import { createBoeConnector } from './sources/boe.ts';
 import { createCongressConnector } from './sources/congress.ts';
-import { createSourceClient } from './sources/http.ts';
+import { createSourceClient, sharedSourceCacheDirectory } from './sources/http.ts';
 import { validatePublicData } from './validation/public-data.ts';
 import { acquireWeekly } from './weekly/acquire.ts';
 import { inspectWeeklyAi, recordWeeklyAi } from './weekly/state.ts';
@@ -49,7 +49,7 @@ async function boe(args: string[]) {
 }
 
 async function congress(args: string[]) {
-  const connector = createCongressConnector();
+  const connector = createCongressConnector(createSourceClient({ cacheDirectory: sharedSourceCacheDirectory() }));
   const [action, first, flag, file] = args;
   if (action === 'activity' && first && (args.length === 2 || (args.length === 3 && flag === '--check-pdfs'))) {
     return connector.activity(first, flag === '--check-pdfs');
