@@ -205,3 +205,32 @@ test('Más filtros ofrece cuatro criterios claros y permite retirar un filtro an
   await expect(more.locator('.vote-legacy-filter')).toHaveCount(0);
   await expect(more.getByRole('combobox', { name: 'Año de votación' })).toHaveValue('2025');
 });
+
+test('quita cada filtro activo desde el listado sin abrir Más filtros', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('./#/parlamento?topic=pensiones&outcome=rejected&page=2&q=' + 'x'.repeat(180));
+  const active = page.getByRole('region', { name: 'Filtros activos' });
+  const result = page.locator('.result-count');
+  await expect(result).toHaveText('0 votaciones documentadas');
+  await expect(active.getByRole('button')).toHaveCount(3);
+  const more = page.locator('.vote-more-filters');
+  await more.locator('summary').click();
+  await expect(more).toHaveJSProperty('open', false);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const query = active.getByRole('button', { name: /^Quitar filtro: Búsqueda/ });
+  expect((await query.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await query.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).not.toHaveURL(/[?&](q|page)=/);
+  await expect(result).toBeFocused();
+  await expect(active.getByRole('button', { name: 'Quitar filtro: Pensiones', exact: true })).toBeVisible();
+  await active.getByRole('button', { name: 'Quitar filtro: Resultado: Rechazada', exact: true }).click();
+  await expect(page).not.toHaveURL(/[?&]outcome=/);
+  await expect(page.getByRole('combobox', { name: 'Tema', exact: true })).toHaveValue('pensiones');
+  await expect(page.locator('.vote-card').first()).toBeVisible();
+  await expect(more).toHaveJSProperty('open', false);
+  await active.getByRole('button', { name: 'Quitar filtro: Pensiones', exact: true }).click();
+  await expect(active).toHaveCount(0);
+  await expect(page.getByRole('combobox', { name: 'Tema', exact: true })).toHaveValue('');
+});

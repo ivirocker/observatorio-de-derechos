@@ -147,9 +147,9 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       detailWarning={explanation?.detailPending ? 'Falta completar el contenido de la propuesta. ' + (explanation.detailReason ?? '') : undefined} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
-      {decision.formalLabel && <p>El recuento corresponde a la enmienda de devolución, no a la aprobación del proyecto.</p>}
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
-        ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed />}
+        ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed
+          context={decision.formalLabel ? 'Devolver el proyecto al Gobierno, no aprobarlo.' : citizenSummary.act} />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
       <CongressGroups groups={vote.groups} seats={vote.seats} identity={vote.identity} />
       <div className="vote-brief-sources">

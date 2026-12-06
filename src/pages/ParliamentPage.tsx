@@ -85,7 +85,21 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const resetPath = related ? (related.kind === 'initiative' ? initiativePath(related.id) : detailPath(related.id)) : paths.parliament;
   const back = withParams(resetPath, { q: query, year, topic, legislature, group, outcome, legal, explained: explained ? 'yes' : '',
     page: page > 1 ? String(page) : '' });
-  const filtered = Boolean(query || year || topic || legislature || group || outcome || legal || explained);
+  const activeFilters = [
+    { key: 'topic', label: topic ? voteTopics[topic] : '' },
+    { key: 'outcome', label: outcome ? 'Resultado: ' + (voteDecisionLabels[outcome as keyof typeof voteDecisionLabels] ?? outcome) : '' },
+    { key: 'legal', label: legal ? 'Situación jurídica: ' + legalStatusLabels[legal] : '' },
+    { key: 'year', label: year ? 'Año: ' + year : '' },
+    { key: 'q', label: query ? 'Búsqueda: ' + query : '' },
+    { key: 'legislature', label: legislature ? 'Legislatura: ' + legislature : '' },
+    { key: 'group', label: groupKey ? 'Grupo: ' + (groups.get(groupKey) ?? groupKey) : '' },
+    { key: 'explained', label: explained ? 'Con explicación' : '' },
+  ].filter(({ label }) => Boolean(label));
+  const filtered = activeFilters.length > 0;
+  const removeFilter = (key: string) => {
+    set(key, '');
+    resultCount.current?.focus({ preventScroll: true });
+  };
   const searchPath = savedSearchPath({q:query,year,topic,legislature,group:groupKey,outcome,legal,explained:explained?'yes':''});
   const saved = personal.library.searches.some(item=>item.path===searchPath);
   const searchTitle = [query,topic?voteTopics[topic]:'',year,legislature,groupKey?groups.get(groupKey)??groupKey:'',outcome?voteDecisionLabels[outcome as keyof typeof voteDecisionLabels]??outcome:'',legal?legalStatusLabels[legal]:'',explained?'Con explicación':''].filter(Boolean).join(' · ');
@@ -152,6 +166,14 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       <p ref={resultCount} className="result-count" role="status" tabIndex={-1}>{formatNumber(visible.length)} {visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'}</p>
       {filtered && <a className="text-link" href={resetPath} onClick={() => setFiltersExpanded(undefined)}>Borrar filtros</a>}
     </div>
+    {filtered && <section className="vote-active-filters" aria-labelledby="vote-active-filters-heading">
+      <h2 id="vote-active-filters-heading">Filtros activos</h2>
+      <ul>{activeFilters.map(({ key, label }) => <li key={key}>
+        <button type="button" className="vote-filter-chip" aria-label={'Quitar filtro: ' + label} onClick={() => removeFilter(key)}>
+          <span>{label}</span><span className="vote-filter-chip-remove" aria-hidden="true">×</span>
+        </button>
+      </li>)}</ul>
+    </section>}
     {visible.length ? <ul className="vote-list">
       {visible.slice((page - 1) * pageSize, page * pageSize).map((vote) => <li key={vote.id}>
         <VoteCard vote={vote} href={withParams(votePath(vote.id), { volver: back === paths.parliament ? '' : back })} legalItems={legalByVote.get(vote.id) ?? []} personal={personal}/>

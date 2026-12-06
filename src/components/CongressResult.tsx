@@ -42,11 +42,11 @@ export function VoteOutcome({ vote, showFormalLabel = true }: { vote: CongressVo
   </span>;
 }
 
-export function CongressTally({ tallies, detailed = false }: Pick<CongressVote, 'tallies'> & { detailed?: boolean }) {
+export function CongressTally({ tallies, detailed = false, context }: Pick<CongressVote, 'tallies'> & { detailed?: boolean; context?: string }) {
   const distribution = voteDistribution(tallies);
   const incomplete = directions.some(([key]) => tallies[key] === null);
   return <div className="congress-tally-panel">
-    {detailed && distribution && <p className="vote-distribution-note">{formatNumber(distribution.total)} votos contabilizados entre los tres sentidos.</p>}
+    {context && <p className="vote-tally-context"><strong>{detailed ? 'Qué se votó:' : 'Recuento:'}</strong> {context}</p>}
     <VoteDistributionBar tallies={tallies} />
     <dl className="congress-tally" aria-label="Recuento por sentido de voto">
       {directions.map(([key, label], index) => <div key={key} data-direction={key}>
@@ -55,7 +55,7 @@ export function CongressTally({ tallies, detailed = false }: Pick<CongressVote, 
       </div>)}
     </dl>
     {detailed && <p className="vote-distribution-note">{incomplete ? 'Recuento incompleto: no se calcula un porcentaje ni se dibuja una barra proporcional.' :
-      distribution ? 'Porcentajes sobre la suma de a favor, en contra y abstenciones; no sobre el total de escaños. Los colores identifican el sentido del voto, no si una medida es buena o mala.' :
+      distribution ? formatNumber(distribution.total) + ' votos contabilizados. Los porcentajes se calculan sobre esos votos, no sobre los escaños.' :
       'No hay votos numéricos positivos con los que calcular porcentajes.'}</p>}
   </div>;
 }

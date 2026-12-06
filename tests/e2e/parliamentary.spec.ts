@@ -16,6 +16,11 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByText('178', { exact: true })).toBeVisible();
   const chart = page.locator('.vote-result .congress-tally-panel .vote-distribution-bar');
   await expect(chart).toBeVisible();
+  const tally = page.locator('.vote-result .congress-tally-panel');
+  await expect(tally.locator('dt')).toHaveText(['A favor', 'En contra', 'Abstenciones']);
+  await expect(tally.locator('dd:not(.vote-percentage)')).toHaveText(['178', '170', '0']);
+  await expect(tally.locator('.vote-tally-context')).toContainText('Devolver el proyecto al Gobierno, no aprobarlo');
+  expect(await tally.evaluate(element => Boolean(element.querySelector('.vote-tally-context')!.compareDocumentPosition(element.querySelector('svg')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await expect(chart.locator('rect')).toHaveCount(2);
   await expect(page.locator('.vote-result .vote-percentage')).toHaveText(['51,1 %', '48,9 %', '0 %']);
   await expect(page.locator('.vote-result')).toContainText('348 votos contabilizados');
@@ -147,6 +152,12 @@ for (const width of [320, 360, 390, 800, 1440]) {
     await page.getByText('Ver detalles', { exact: true }).click();
     await page.locator('.vote-context > summary').click();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await page.evaluate(async () => document.fonts.ready);
+    expect(await page.locator('.congress-tally-panel dt').evaluateAll(labels => labels.map(label => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      return range.getClientRects().length;
+    }))).toEqual([1, 1, 1]);
     if (process.env.OBSERVATORIO_CAPTURE === '1') {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: info.outputPath('jornada-' + width + '.png'), fullPage: true });

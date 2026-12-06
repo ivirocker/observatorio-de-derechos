@@ -284,6 +284,17 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-filter-with-help { min-inline-size: 0; }
 .vote-filter-with-help .vote-topic-help { margin: .35rem 0 0; }
 .vote-list-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+
+.vote-active-filters { display: grid; gap: .35rem; margin-block: 0 .85rem; min-inline-size: 0; }
+.vote-active-filters h2 { margin: 0; font: 650 .82rem/1.35 var(--sans); color: var(--muted); }
+.vote-active-filters ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.vote-active-filters li { min-inline-size: 0; max-inline-size: 100%; }
+.vote-filter-chip { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 44px; max-inline-size: 100%; padding: .35rem .7rem; border: 1px solid var(--vote-indigo); border-radius: 999px; background: var(--vote-panel); color: var(--ink); font: 620 .84rem/1.35 var(--sans); text-align: start; cursor: pointer; }
+.vote-filter-chip > :first-child { min-inline-size: 0; overflow-wrap: anywhere; }
+.vote-filter-chip-remove { flex: none; color: var(--vote-indigo); font-size: 1.15rem; line-height: 1; }
+.vote-filter-chip:hover { background: var(--paper); }
+.vote-filter-chip:focus-visible { outline: 2px solid var(--vote-indigo); outline-offset: 2px; }
+
 .vote-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); margin-block-start: .35rem; }
 .vote-card { display: flex; flex-direction: column; border-radius: .5rem; padding: 1.15rem; overflow-wrap: anywhere; }
 .vote-card .card-facts { margin-top: .6rem; }
@@ -791,6 +802,19 @@ summary:hover { text-decoration: underline; }
 .vote-detail .congress-tally .vote-percentage { font-size: .85rem; line-height: 1.4; margin: 0; font-weight: 600; }
 .vote-distribution-note { font-size: .82rem; color: var(--muted); line-height: 1.5; margin-block: .4rem; }
 .congress-groups .group-distribution-bar { margin-block-start: .4rem; height: .4rem; }
+
+/* Keep the question beside the chart; the labelled totals double as its key. */
+.vote-tally-context { color: var(--ink); margin: 0 0 .6rem; font-size: .94rem; line-height: 1.45; }
+.vote-card .vote-tally-context { font-size: .79rem; margin-block-end: .4rem; }
+.congress-tally-panel > .vote-distribution-bar { border-radius: 999px; }
+.congress-tally-panel .congress-tally > div { border-block-start: 2px solid var(--sense); }
+.vote-detail .congress-tally-panel dt { color: var(--ink); }
+.vote-detail .congress-tally-panel .vote-distribution-note { margin-block-start: .55rem; }
+@media (max-width: 350px) {
+  .vote-detail .vote-result .congress-tally-panel .congress-tally { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.22fr); }
+  .vote-detail .vote-result .congress-tally-panel .congress-tally > div { padding-inline: .25rem; }
+  .vote-detail .vote-result .congress-tally-panel dt { font-size: .72rem; word-break: normal; }
+}
 
 /* Phase 4: a compact civic comparison, independent of the catalogue list. */
 .comparison-groups-picker { min-inline-size: 0; padding: 0; border: 0; margin: 1rem 0 0; }
