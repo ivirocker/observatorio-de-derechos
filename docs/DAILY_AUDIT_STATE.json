@@ -17,9 +17,9 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
-    "mode": "publication-authorized-conditional",
-    "status": "partial",
-    "publicationStatus": "Conditional authorization recorded; no merge or deploy before final CI",
+    "mode": "publication-authorized",
+    "status": "deployment-pending",
+    "publicationStatus": "Merged after all three exact head checks passed; public HTTPS verification pending",
     "reviewedReports": 1,
     "fullyReviewed": 0,
     "correctedInPreparedPR": 1,
@@ -32,36 +32,8 @@
       "conclusion": "success",
       "latestRunIndependentlyEnumerated": true
     },
-    "openPullRequests": [
-      {
-        "pr": 50,
-        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-        "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
-        "runs": [
-          {
-            "name": "Verificar memoria del proyecto",
-            "id": 47669380627,
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47669380679,
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "name": "Verificar aplicación",
-            "id": 47669380636,
-            "status": "queued",
-            "conclusion": null
-          }
-        ],
-        "mergeable": true,
-        "status": "testing"
-      }
-    ],
-    "notes": "Explicit user authorization conditional on all checks and incorporation of prepared improvement. Applied overseas vote comparison and reading aid plus regression in atomic branch commit; prior 43/48 nominal checks unchanged. Main since original PR base checked by comparison. New head CI pending; do not merge until successful. 15 source deferrals retained; no additional code outside authorized scope.",
+    "openPullRequests": [],
+    "notes": "PR50 merged with explicit conditional approval after all required checks; main divergence only docs/DAILY_AUDIT_STATE.json. Preserved 15 source deferrals, 43 nominal acts and 15031 unique rows; repeated nominal checks not counted. No public verification claimed yet.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -167,7 +139,29 @@
           "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
         ]
       }
-    ]
+    ],
+    "validatedCurrent": {
+      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+      "unitIntegrationPassed": 219,
+      "e2ePassed": 106,
+      "readingAids": 48,
+      "publicCatalogPrepared": 48,
+      "formalResults": 48,
+      "legalKnown": 17,
+      "partial": 42,
+      "nominalMatchedCumulative": 15031
+    },
+    "publication": {
+      "pr": 50,
+      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+      "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
+      "publicationRun": 47669974482,
+      "httpsVerified": false,
+      "unitIntegrationPassed": 219,
+      "e2ePassed": 106,
+      "publicCatalogPrepared": 48,
+      "nominalMatchedCumulative": 15031
+    }
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -1013,8 +1007,7 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
@@ -1054,7 +1047,8 @@
           "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
         ],
         "remaining": "Otros incentivos, cambios posteriores y composición externa; CI nuevo head."
-      }
+      },
+      "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65"
     },
     {
       "identity": "congreso-14-20230124-s230-v1",
@@ -1131,8 +1125,7 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
+        "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
@@ -1163,7 +1156,7 @@
       "publicationHttpsVerified": true,
       "latestLegalEvidence": {
         "dateMadrid": "2026-12-06",
-        "status": "applied-prepared-awaiting-ci",
+        "status": "applied-validated-merged",
         "finding": "LO2/2011 art. único.28 (art.75.1,3,5 LOREG): solicitud previa hasta día 25 tras convocatoria, envío documentación tras solicitud; depósito presencial 3 días (cuarto a segundo previos). LO12/2022 art. único.1: envío de oficio y doble envío, descarga opcional del juego íntegro de papeletas por secreto, depósito en urna del octavo al tercer día previos (seis días inclusivos en texto dispositivo, no reproducir los siete que anuncia el preámbulo); no voto por internet. Arts.103.1 y 107.2: nuevo escrutinio general a partir del quinto día posterior. Art.75 consolidado consultado mantiene reforma. RD189/2023 adapta datos del censo; Instrucción JEC1/2023 sustituye instrucciones anteriores y desarrolla procedimiento. No instrucciones para convocatoria específica.",
         "sources": [
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
@@ -1176,7 +1169,8 @@
         "implementationReason": "No modificar el head con CI pendiente: evitar cancelar pruebas de aplicación por cambios sucesivos. Aplicar ampliación en siguiente lote de código y añadir regresión tras cierre del CI actual.",
         "appliedCommit": "324a6976b3179d4457a3cf060699acc2c0b031a0"
       },
-      "preparedPR": 50
+      "preparedPR": 50,
+      "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65"
     },
     {
       "identity": "congreso-xiv-rdl-32-2021-convalidacion",
@@ -7016,6 +7010,154 @@
           ]
         }
       ]
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "publication-authorized",
+      "status": "deployment-pending",
+      "publicationStatus": "Merged after all three exact head checks passed; public HTTPS verification pending",
+      "reviewedReports": 1,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 1,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [],
+      "notes": "PR50 merged with explicit conditional approval after all required checks; main divergence only docs/DAILY_AUDIT_STATE.json. Preserved 15 source deferrals, 43 nominal acts and 15031 unique rows; repeated nominal checks not counted. No public verification claimed yet.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      },
+      "validatedPrevious": {
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "runs": [
+          47667243780,
+          47667243781,
+          47667243973
+        ],
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "nominalMatchedCumulative": 15031
+      },
+      "priorHeadRuns": [
+        {
+          "name": "Verificar memoria del proyecto",
+          "id": 47668571108,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Auditoría nominal y visual lote 1",
+          "id": 47668571130,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verificar aplicación",
+          "id": 47668571210,
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "scopeAudit": {
+        "dateMadrid": "2026-12-06",
+        "rawAdded": 25,
+        "alreadyReviewed": 3,
+        "preparedNew": 3,
+        "excluded": 19,
+        "excludedIds": [
+          "congreso-14-20200220-s10-v2",
+          "congreso-14-20210128-s70-v4",
+          "congreso-14-20210128-s70-v6",
+          "congreso-14-20220203-s149-v7",
+          "congreso-14-20220203-s149-v8",
+          "congreso-15-20240110-s15-v2",
+          "congreso-15-20260916-s198-v1",
+          "congreso-15-20260916-s198-v2",
+          "congreso-15-20260916-s198-v3",
+          "congreso-15-20260916-s198-v4",
+          "congreso-15-20260916-s198-v5",
+          "congreso-15-20260916-s198-v6",
+          "congreso-15-20260916-s198-v7",
+          "congreso-15-20260916-s198-v8",
+          "congreso-15-20260916-s198-v9",
+          "congreso-15-20260916-s198-v10",
+          "congreso-15-20260916-s198-v11",
+          "congreso-15-20260916-s198-v12",
+          "congreso-15-20260916-s198-v13"
+        ],
+        "breakdown": {
+          "procedural": 4,
+          "investigation": 2,
+          "nonBinding": 13
+        },
+        "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
+        "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "validatedRun": 47667243780
+      },
+      "documentaryEvidenceQueued": [],
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-14-20220609-s186-v68",
+          "commit": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-7413",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
+          ]
+        }
+      ],
+      "validatedCurrent": {
+        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "readingAids": 48,
+        "publicCatalogPrepared": 48,
+        "formalResults": 48,
+        "legalKnown": 17,
+        "partial": 42,
+        "nominalMatchedCumulative": 15031
+      },
+      "publication": {
+        "pr": 50,
+        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+        "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
+        "publicationRun": 47669974482,
+        "httpsVerified": false,
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "nominalMatchedCumulative": 15031
+      }
     }
   ],
   "reviewPolicy": {
@@ -7561,31 +7703,31 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "testing",
+    "status": "deployment-pending",
     "prepared": [
       {
         "pr": 50,
         "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
         "branch": "audit/lote-18-candidatas",
-        "status": "testing",
+        "status": "merged",
         "runs": [
           {
-            "name": "Verificar memoria del proyecto",
             "id": 47669380627,
-            "status": "queued",
-            "conclusion": null
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
           },
           {
-            "name": "Auditoría nominal y visual lote 1",
             "id": 47669380679,
-            "status": "queued",
-            "conclusion": null
+            "name": "Auditoría nominal y visual lote 1",
+            "status": "completed",
+            "conclusion": "success"
           },
           {
-            "name": "Verificar aplicación",
             "id": 47669380636,
-            "status": "queued",
-            "conclusion": null
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       }
@@ -7595,7 +7737,7 @@
       "source": "Explicit conditional user authorization to publish PR50 after all checks and prepared documentary amendments",
       "pr": 50,
       "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-      "consumed": false,
+      "consumed": true,
       "conditions": [
         "All CI on exact head successful",
         "Compatible with main",
@@ -7627,6 +7769,17 @@
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
       "httpsVerified": true
+    },
+    "integration": {
+      "pr": 50,
+      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+      "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
+      "publicationRun": 47669974482,
+      "httpsVerified": false,
+      "unitIntegrationPassed": 219,
+      "e2ePassed": 106,
+      "publicCatalogPrepared": 48,
+      "nominalMatchedCumulative": 15031
     }
   },
   "acquisitionCandidateQueue": {
@@ -7660,12 +7813,11 @@
         ],
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
-          "contraste externo de composición parlamentaria si procede",
-          "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
+          "contraste externo de composición parlamentaria si procede"
         ],
         "preparedPR": 50,
         "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-        "scopeDecision": "included-prepared-not-published",
+        "scopeDecision": "included-merged-deployment-pending",
         "nominalEvidence": {
           "runId": 47664953828,
           "artifactId": 15993553612,
@@ -7692,7 +7844,8 @@
             "GV (EAJ-PNV)": 6
           },
           "verifiedOn": "2026-12-06"
-        }
+        },
+        "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65"
       },
       {
         "identity": "congreso-14-20230207-s231-v2",
@@ -7715,12 +7868,11 @@
         },
         "remaining": [
           "composición externa de los demás grupos",
-          "fuente B-138-2 aplazada",
-          "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
+          "fuente B-138-2 aplazada"
         ],
         "preparedPR": 50,
         "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-        "scopeDecision": "included-prepared-not-published",
+        "scopeDecision": "included-merged-deployment-pending",
         "nominalEvidence": {
           "runId": 47664953828,
           "artifactId": 15993553612,
@@ -7755,7 +7907,8 @@
           "remaining": "Contrastar otros grupos y causa de diferencia 349/350 si evidencia externa disponible; captura visual del boletín no accesible.",
           "visualCapture": "unavailable",
           "artifactSha256": "db53fc26d8c1d865c697536066a99c7b27963a5cde6605310f09832d89df722b"
-        }
+        },
+        "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65"
       },
       {
         "identity": "congreso-15-20240110-s15-v1",
@@ -7778,12 +7931,11 @@
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
-          "contrastar restantes bloques y recurso 1863-2024",
-          "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
+          "contrastar restantes bloques y recurso 1863-2024"
         ],
         "preparedPR": 50,
         "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-        "scopeDecision": "included-prepared-not-published",
+        "scopeDecision": "included-merged-deployment-pending",
         "nominalEvidence": {
           "runId": 47664953828,
           "artifactId": 15993553612,
@@ -7818,7 +7970,8 @@
           "scope": "Solo URL fallida; otras versiones elegibles",
           "substantiveQuestionResolvedByAlternative": true,
           "note": "No reintentar URL fallida antes de fecha; la comparación ya está resuelta por fuente alternativa."
-        }
+        },
+        "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65"
       }
     ],
     "notes": "25 new identities reconciled: 3 previously reviewed, 3 prepared, 19 excluded; all exclusion regressions passed on 9f1c4de5. No new acquisition.",
