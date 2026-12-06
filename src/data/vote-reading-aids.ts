@@ -6,6 +6,25 @@ export type ReadingAid={headline:string;point:string;limit:string;metric?:{value
 // Aids are an editorial reading of the exact act and its already documented linked measure.
 // They do not certify legal currency or change the official result.
 export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
+  "congreso-14-20210128-s70-v5": {
+    "headline": "Alquiler de locales durante la pandemia",
+    "point": "Los artículos 1 a 4 permitían solicitar medidas temporales sobre la renta de locales e industrias con requisitos concretos.",
+    "limit": "El plazo terminó en enero de 2021; no era una rebaja universal ni una ayuda abierta en la actualidad.",
+    "metric": {
+      "value": "50 %",
+      "label": "Reducción histórica de renta en los supuestos del artículo 1"
+    }
+  },
+  "congreso-14-20230207-s231-v2": {
+    "headline": "Adaptación de parques nacionales",
+    "point": "Se proponía sustituir el plazo de seis años, vencido en diciembre de 2020, por otro anterior a diciembre de 2023. Los acuerdos con titulares de derechos ya estaban previstos.",
+    "limit": "La toma en consideración fue rechazada; este voto no amplió el plazo ni autorizó actividades prohibidas."
+  },
+  "congreso-15-20240110-s15-v1": {
+    "headline": "Acceso telemático a la justicia",
+    "point": "El decreto contemplaba atención no presencial cuando la persona la solicitase y el trámite lo permitiera.",
+    "limit": "No garantiza celebrar cualquier juicio por videoconferencia; la vigencia de cada artículo requiere cotejo."
+  },
   "congreso-14-20201015-s50-v16": {
     "headline": "Consentimiento y autonomía",
     "point": "Se elimina la excepción penal que permitía autorizar determinadas esterilizaciones sin consentimiento.",
@@ -90,8 +109,8 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   },
   "congreso-14-20220609-s186-v68": {
     "headline": "Voto sin solicitud previa",
-    "point": "El texto aprobado eliminaba la obligación de solicitar previamente el voto exterior.",
-    "limit": "La inscripción censal y los plazos electorales siguen siendo requisitos distintos."
+    "point": "La reforma eliminó la solicitud previa del voto exterior y amplió de tres a seis días el período legal de depósito presencial.",
+    "limit": "La inscripción censal y los plazos electorales siguen siendo requisitos; descargar papeletas no equivale a votar por internet."
   },
   "congreso-14-20220203-s149-v1": {
     "headline": "150 metros · propuesta rechazada",

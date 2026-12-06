@@ -13,6 +13,97 @@ export type ReviewedCongressFact = {
 };
 export const congressFactsReviewedOn='2026-12-05';
 export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>> = {
+  "congreso-14-20210128-s70-v5": {
+    "subject": "Real Decreto-ley 35/2020,",
+    "heading": "Convalidación o derogación",
+    "tallies": [
+      288,
+      5,
+      54
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 35/2020.",
+    "proposal": "Medidas temporales de apoyo a actividades económicas durante la pandemia. Los artículos 1 a 4 regulaban solicitudes de reducción de renta del 50 % o moratoria de locales e industrias, según el tipo de arrendador y los requisitos de actividad. El artículo 7 establecía exoneraciones de cotización para determinados ERTE; los artículos 9 a 13 incorporaban medidas fiscales para actividades económicas y arrendadores elegibles.",
+    "affected": "Autónomos, pymes y arrendadores de locales de negocio e industrias; empresas y trabajadores de las actividades comprendidas en las medidas de empleo.",
+    "consequence": "En ausencia de acuerdo, frente a empresas, entidades públicas o grandes tenedores, el artículo 1 preveía reducción del 50 % o moratoria durante el estado de alarma y hasta cuatro meses adicionales. La solicitud debía formularse antes del 31 de enero de 2021; la suspensión de actividad o una caída de facturación de al menos el 75 % eran condiciones del artículo 3, junto con otros requisitos. Para otros arrendadores el artículo 2 preveía solicitar aplazamiento, no una rebaja obligatoria general. El arrendador disponía de siete días hábiles para elegir entre reducción y moratoria; si no respondía, se aplicaba la solicitada. La moratoria no generaba intereses ni penalización y podía devolverse en dos años dentro de la vigencia del contrato. El artículo 6 excluía determinados supuestos de insolvencia del arrendador. El artículo 7 fijó exoneraciones empresariales del 85 % (menos de 50 trabajadores en alta el 29/02/2020) o 75 % (50 o más) para diciembre de 2020 y enero de 2021, con requisitos de actividad y ERTE. En materia fiscal, el artículo 9 elevó la reducción general del rendimiento neto por módulos del IRPF de 2020, que era del 5 % antes del decreto, al 20 % o 35 % según actividad; también redujo las cuotas de IVA devengadas por operaciones corrientes del régimen simplificado en esos porcentajes según sus propios epígrafes. Se aplicaron asimismo al cálculo de los pagos a cuenta del primer trimestre de 2021 en los términos del artículo. No eran rebajas generales de tipos impositivos. El artículo 10 permitió retornar a módulos en 2021 o 2022 tras la renuncia de 2020, o en 2022 tras la renuncia de 2021, cumpliendo requisitos. El artículo 11 excluyó del cómputo de actividad de 2020 los días del primer estado de alarma y los de suspensión obligatoria del segundo semestre. El artículo 13 permitió a determinados arrendadores particulares deducir en el IRPF de 2021 la rebaja voluntaria de alquiler de enero a marzo, con condiciones y exclusiones por vinculación, parentesco o compensación posterior. Son medidas históricas, no una ayuda abierta actualmente. El artículo 8 fue derogado por el RDL 5/2021.",
+    "dossier": "130/000036",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1612",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16823",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a9",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a1-2",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a1-3",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a1-5",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-17252",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1612",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-3946",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-74.PDF#page=38"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 35/2020",
+      "publishedOn": "2020-12-23",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16823"
+    },
+    "reviewedOn": "2026-12-06"
+  },
+  "congreso-14-20230207-s231-v2": {
+    "subject": "de Parques Nacionales, sobre las medidas precisas",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      148,
+      190,
+      4
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó tomar en consideración la proposición de ley.",
+    "proposal": "Modificar el apartado primero de la disposición adicional séptima de la Ley 30/2014, sustituyendo el plazo de seis años desde la entrada en vigor de la ley por un plazo anterior a diciembre de 2023 y extendiendo la redacción a todos los parques nacionales. Los acuerdos voluntarios, la expropiación o el rescate subsidiarios y la conservación de acuerdos anteriores ya estaban previstos en la ley.",
+    "affected": "Titulares de derechos y propietarios afectados por la adaptación de parques nacionales, así como personas que practicaban actividades recreativas reguladas en ellos.",
+    "consequence": "La propuesta fue rechazada el 7 de febrero de 2023, por lo que este acto no amplió el plazo ni autorizó la caza o pesca recreativas. La disposición adicional séptima.1 mantenía un plazo máximo de seis años desde el 5 de diciembre de 2014, es decir, hasta el 5 de diciembre de 2020. El texto consolidado consultado conserva esa redacción. No se atribuye al rechazo un cambio jurídico ni se deduce de él la situación administrativa de cada parque.",
+    "dossier": "122/000110",
+    "resultSource": "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-1.PDF#page=2",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-2.PDF#page=1",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588#daseptima"
+    ],
+    "reviewedOn": "2026-12-06"
+  },
+  "congreso-15-20240110-s15-v1": {
+    "subject": "Real Decreto-ley 6/2023,",
+    "heading": "Convalidación o derogación",
+    "tallies": [
+      172,
+      171,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 6/2023.",
+    "proposal": "Mantener las medidas de digitalización de la justicia y reformas procesales, junto con disposiciones de función pública, régimen local y mecenazgo. El artículo 59 contemplaba atención telemática a la ciudadanía cuando la solicitase y fuera posible por la naturaleza del trámite, con protección de datos y acceso seguro.",
+    "affected": "Personas usuarias de la justicia, profesionales, empleados públicos, contribuyentes que realizan donativos fiscalmente elegibles y entidades beneficiarias del mecenazgo.",
+    "consequence": "El decreto ya estaba publicado y la convalidación lo mantuvo. La disposición final novena fijó fechas diferentes: entrada general el 21 de diciembre de 2023, libro cuarto el 1 de enero de 2024, libro primero (incluido el artículo 59) el 9 de enero de 2024 y título VIII de ese libro el 20 de marzo de 2024. La atención telemática del artículo 59 no equivalía a un derecho incondicional a celebrar cualquier juicio por videoconferencia. El artículo 59 conserva su redacción en el texto consolidado consultado: exige acceso seguro y citas con comunicaciones cifradas. Desde el 3 de abril de 2025, la LO 1/2025 modificó los artículos 69, 72 y 93 y la disposición adicional sexta, pero no el artículo 59. Por separado, el libro cuarto modificó la deducción por donativos del artículo 19 de la Ley 49/2002 desde el 1 de enero de 2024: 80 % hasta 250 euros y 40 % sobre el exceso, o 45 % sobre el exceso si se cumplen las condiciones de reiteración de donaciones a la misma entidad. En el IRPF de 2023, el 80 % solo alcanzaba los primeros 150 euros, el exceso se deducía al 35 % y el porcentaje por reiteración era del 40 %. La reforma redujo de cuatro a tres ejercicios el requisito de recurrencia: donaciones a la misma entidad durante el ejercicio actual y los dos anteriores, manteniendo o aumentando su importe. Por ejemplo, una primera donación elegible de 250 euros daba una deducción de 155 euros en 2023 y de 200 euros en 2024, si se cumplen los restantes requisitos y límites de cuota y base. No se aplica a cualquier donación. Falta cotejar la vigencia de los restantes bloques y las incidencias constitucionales; no se certifica el decreto entero.",
+    "contentPending": true,
+    "detailReason": "Pendiente comparación completa de los distintos libros y reformas posteriores; no certificar vigencia global.",
+    "dossier": "130/000001",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-665",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#a5-11",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#df-9",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#df-29",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a19",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039&p=20200506&tn=1#a19",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-665",
+      "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-16.PDF#page=8"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 6/2023",
+      "publishedOn": "2023-12-20",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758"
+    },
+    "reviewedOn": "2026-12-06"
+  },
   "congreso-14-20230214-s234-v1": {
     "subject": "para incluir como inelegibles a los prófugos de la justicia",
     "heading": "Toma en consideración de Proposiciones de Ley",
@@ -862,11 +953,15 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reformar el voto de españoles residentes en el extranjero para eliminar la obligación de solicitarlo previamente.",
     "affected": "Electores españoles residentes en el extranjero inscritos en el censo correspondiente.",
-    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. La ley entró en vigor el 4 de octubre de 2022, según su disposición final. Se describe el cambio histórico de 2022, no las instrucciones de una convocatoria actual.",
+    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. La ley entró en vigor el 4 de octubre de 2022, según su disposición final. Antes de la reforma, los inscritos en el CERA debían solicitar la documentación electoral dentro de los 25 días posteriores a la convocatoria. La LO 12/2022 eliminó ese requisito, estableció dos envíos de oficio y la descarga opcional del juego completo de papeletas; amplió el período legal de depósito presencial de tres a seis días (artículo 75.4), y desplazó el escrutinio general del tercer al quinto día posterior a la elección. La descarga de papeletas no equivale a voto electrónico. El RD 189/2023 adaptó los ficheros censales y la Instrucción 1/2023 de la JEC actualizó el procedimiento. La redacción consolidada del artículo 75 conserva la reforma; no constituye instrucciones para una convocatoria concreta.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-7413",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
     ],
     "part": "Votación de conjunto",
     "dossier": "122/000122",
@@ -1123,12 +1218,15 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "outcome": "approved",
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reordenar incentivos a la contratación estable mediante bonificaciones y mejorar la protección social de las personas artistas.",
-    "affected": "Empleadores, trabajadores y artistas comprendidos en el decreto.",
-    "consequence": "Se convalidó el decreto. En su texto original, el artículo 21 previó bonificaciones empresariales por contratación indefinida de desempleados de larga duración de 110 euros mensuales durante tres años, o 128 euros si eran mujeres o personas de 45 o más años. El artículo 9 exige con carácter general mantener el alta durante tres años, con excepciones. La disposición final 13 fijó la entrada en vigor general el 1 de septiembre de 2023, con otras fechas para medidas específicas. No acredita los importes actuales.",
+    "affected": "Empleadores, personas desempleadas, artistas y personal técnico y auxiliar de la actividad artística comprendidos en el decreto.",
+    "consequence": "Se convalidó el decreto. En su texto original, el artículo 21 previó bonificaciones empresariales por contratación indefinida de desempleados de larga duración de 110 euros mensuales durante tres años, o 128 euros si eran mujeres o personas de 45 o más años. El artículo 9 exige con carácter general mantener el alta durante tres años, con excepciones. La disposición final 13 fijó la entrada en vigor general el 1 de septiembre de 2023, con otras fechas para medidas específicas. El artículo 21 del texto consolidado consultado mantiene esas cuantías y exige inscripción como demandante de empleo durante al menos 12 de los 18 meses previos al contrato. La disposición transitoria primera mantiene el régimen anterior para incentivos derivados de contratos anteriores a la entrada en vigor. Por otra parte, desde el 1 de julio de 2023, la disposición adicional 51 de la LGSS establece una prestación especial por desempleo para artistas y personal técnico y auxiliar comprendidos en la relación laboral especial: 120 días de prestación, con 60 días de actividad artística en los 18 meses previos o 180 días de cotización artística en los seis años previos, no utilizados para un derecho anterior, además de los requisitos legales. La cuantía es el 80 % del IPREM mensual, o el 100 % cuando la base diaria media de los últimos 60 días de actividad artística supera los 60 euros. La opción por la prestación especial puede extinguir una prestación contributiva suspendida. Estos requisitos y cuantías figuran en el texto consolidado consultado; no certifican todos los incentivos del decreto ni el derecho de una persona concreta.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-625#a2-3",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-625#dt-1",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
     ],
     "law": {
       "title": "Real Decreto-ley 1/2023",
