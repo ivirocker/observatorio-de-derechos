@@ -42,6 +42,65 @@ def nominal(data):
         raise ValueError("empty nominal roll")
     return data, rows
 
+PDF_GROUPS = {
+    "Grupo Parlamentario Socialista": "GS",
+    "Grupo Parlamentario Popular en el Congreso": "GP",
+    "Grupo Parlamentario VOX": "GVOX",
+    "Grupo Parlamentario Confederal de Unidas Podemos-En Comú Podem-Galicia en Común": "GCUP-EC-GC",
+    "Grupo Parlamentario Republicano": "GR",
+    "Grupo Parlamentario Plural": "GPlu",
+    "Grupo Parlamentario Ciudadanos": "GCs",
+    "Grupo Parlamentario Vasco (EAJ-PNV)": "GV (EAJ-PNV)",
+    "Grupo Parlamentario Euskal Herria Bildu": "GEH Bildu",
+    "Grupo Parlamentario Mixto": "GMx",
+    "Diputados pendientes de asignación a grupo parlamentario": "",
+}
+PDF_DIRECTIONS = {"SÍ": "si", "NO": "no", "ABSTENCIONES": "abstencion", "NO VOTAN": "no vota"}
+
+def compare_individual(text, rows):
+    # The PDF groups names under explicit direction and group headings.
+    # Preserve accents in names; normalize only canonical Unicode and spaces.
+    def name_key(name):
+        return " ".join(unicodedata.normalize("NFC", name).split())
+    def direction_key(value):
+        d = norm(value)
+        return "no vota" if d in ("no vota","no votan","no-vota","no emitido","ausente") else d
+    pdf_rows, json_rows = {}, {}
+    duplicates = []
+    direction = group = None
+    for line in text.splitlines():
+        line = line.strip()
+        if line in PDF_DIRECTIONS:
+            direction, group = PDF_DIRECTIONS[line], None
+        elif line in PDF_GROUPS:
+            group = PDF_GROUPS[line]
+        elif line.startswith(("Grupo Parlamentario", "Diputados pendientes")):
+            raise ValueError("unrecognized PDF group heading")
+        else:
+            match = re.fullmatch(r"(?:\d+|TELEMÁTICO)\s+-\s+(.+)", line)
+            if not match:
+                continue
+            if direction is None or group is None:
+                raise ValueError("nominal row without direction or group heading")
+            name = name_key(match[1])
+            if name in pdf_rows:
+                duplicates.append({"source":"pdf","name":name})
+            pdf_rows[name] = (group, direction)
+    for row in rows:
+        name = name_key(row["diputado"])
+        if name in json_rows:
+            duplicates.append({"source":"json","name":name})
+        json_rows[name] = (row["grupo"].strip(), direction_key(row["voto"]))
+    missing = sorted(json_rows.keys() - pdf_rows.keys())
+    extra = sorted(pdf_rows.keys() - json_rows.keys())
+    differences = [{"name": n, "pdf": pdf_rows[n], "json": json_rows[n]}
+                   for n in sorted(json_rows.keys() & pdf_rows.keys())
+                   if pdf_rows[n] != json_rows[n]]
+    return {"pdfRows":len(pdf_rows), "jsonRows":len(json_rows),
+            "matched":len(json_rows.keys() & pdf_rows.keys())-len(differences),
+            "duplicates":duplicates,"missing":missing,"extra":extra,"differences":differences,
+            "allMatched": bool(json_rows) and not (duplicates or missing or extra or differences)}
+
 def audit(record, session, number):
     url = record["url"]
     key = f"{record['date']}-s{session}-v{number}"
@@ -68,6 +127,7 @@ def audit(record, session, number):
     rows = []
     try:
         raw = fetch(url, 2_000_000)
+        (OUT/(key+".json")).write_bytes(raw)
         data, rows = nominal(json.loads(raw))
         info=data["informacion"]
         if int(info["sesion"])!=session or int(info["numeroVotacion"])!=number:
@@ -110,6 +170,7 @@ def audit(record, session, number):
             # This checks the name occurs in the nominal document, not that every
             # PDF line matches the JSON vote and group. The reviewer must read it.
             result["namesFoundInPdf"]=sum(norm(r["diputado"]) in norm(text) for r in rows if r.get("diputado"))
+            result["individualComparison"]=compare_individual(text,rows)
             break
         except Exception as e:
             result.setdefault("pdfErrors",[]).append({"url":pdf,"error":str(e)})
@@ -125,3 +186,6 @@ for year,session,number in IDS:
     report.append(audit(match[0],session,number))
     print("AUDIT NOMINAL: "+json.dumps(report[-1],ensure_ascii=False),flush=True)
 (OUT/"nominal-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+
+if len(report)!=len(IDS) or any(not r.get("individualComparison",{}).get("allMatched") or not r.get("globalTotalsMatch") or not r.get("groupCountsMatch") or r.get("jsonSha256")!=r.get("storedSha256") for r in report):
+    raise SystemExit("Cotejo nominal incompleto o discrepante: revisar informe")
