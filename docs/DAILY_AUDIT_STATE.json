@@ -20,9 +20,9 @@
     "mode": "AUDITAR",
     "status": "prepared-ci-pending",
     "publicationStatus": "not-authorized",
-    "reviewedReports": 2,
+    "reviewedReports": 3,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 2,
+    "correctedInPreparedPR": 3,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -41,14 +41,14 @@
     ],
     "previousValidation": {
       "pr": 52,
-      "head": "0768236b54fae0165925389dc2b13f0ee0165566",
+      "head": "b887846ab85e08666633b73204ff16af4b619b6f",
       "runs": [
         {
-          "id": 47706785614,
+          "id": 47707542512,
           "conclusion": "success"
         },
         {
-          "id": 47706785580,
+          "id": 47707542549,
           "conclusion": "success"
         }
       ],
@@ -56,41 +56,32 @@
     },
     "documentaryEvidenceApplied": [
       {
-        "identity": "congreso-14-20220201-s147-v3",
+        "identity": "congreso-15-20260127-s156-v1",
         "sources": [
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-3292"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+          "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-4668"
         ],
-        "finding": "RD286/2022 art. único, RD65/2023 y acuerdo SND/726/2023: distinguir fin de obligación general en transporte (08/02/2023) y cese del régimen extraordinario (05/07/2023). No extrapolar a nuevas medidas sanitarias."
+        "finding": "RDL 3/2026 art.2 y DF de entrada en vigor, acuerdo de convalidación BOE-A-2026-4668. Revalorización 2,7 % general, efectos 01/01/2026; no atribuir recuperación a decreto derogado ni extenderla a vivienda."
       },
       {
-        "identity": "congreso-14-20200204-s5-v6",
+        "identity": "congreso-14-20220825-s196-v2",
         "sources": [
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1652"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296&p=20260331&tn=1",
+          "https://boe.es/buscar/act.php?id=BOE-A-2007-13409&p=20260902&tn=1"
         ],
-        "finding": "RDL18/2019 arts.2 y 4 y DT1; RD231/2020 art.3. Umbrales de módulos 2020 y SMI anual de 13.300 euros a jornada completa, distinguiendo norma posterior de mera prórroga."
+        "finding": "Art.3 RDL3/2026 y art.18 Orden PJC/297/2026: continuidad de tablas de 2025, bases actualizadas, distinción base/cuota. Art.38 ter consolidado 02/09/2026 conserva reducción y posible ampliación condicionada. Importe reducido 2026 no certificado."
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v11",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#ac-4",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76"
+        ],
+        "finding": "LOPJ art.439 bis consolidado, modificación LO1/2025 art.1.87, vigor 23/01/2025. Conserva separación y colaboración municipal legalmente delimitada."
       }
     ],
-    "mainReconciliation": {
-      "previousBase": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
-      "newBase": "68915703e5bae8ff113307f006d96c4098e67681",
-      "mainChangedFiles": [
-        "automation/brand/generate.ts",
-        "config/brand-mark.ts",
-        "docs/DESIGN_SYSTEM.md",
-        "public/brand/icon-180.png",
-        "public/brand/icon-192.png",
-        "public/brand/icon-512.png",
-        "public/brand/icon-maskable-512.png",
-        "public/brand/logo-dark.svg",
-        "public/brand/logo-light.svg",
-        "tests/e2e/publication.spec.ts",
-        "tests/e2e/pwa.spec.ts"
-      ],
-      "overlap": [],
-      "method": "Merge commit on audit branch; tree based on latest main with only the three audit files replaced; preserve both parents. No main write."
-    },
-    "notes": "Consulta directa de fuentes HTML del BOE. Dos precisiones materiales; no revisión integral ni actualización de votos. No hubo adquisición nueva. Se respetan los aplazamientos y los contadores; cola intacta. Se incorpora main a la rama de auditoría, no al revés.",
+    "notes": "Contraste BOE HTML de normas originales, consolidadas y acuerdo de convalidación. Tres precisiones materiales, no se reabren fuentes aplazadas. Se conserva cola y evidencia nominal; no se incrementan contadores de revisión sin novedades ni se certifica vigencia global. No se determina la cuantía de cuota reducida 2026 ni situación posterior de todas las protecciones de vivienda. Sin adquisición nueva, sin publicación.",
     "branch": "audit/lote-19-precisiones-esenciales",
     "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. NO PUBLICAR."
   },
@@ -491,7 +482,16 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "latestMaterialEvidence": {
+        "dateMadrid": "2026-12-06",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+          "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-4668"
+        ],
+        "finding": "RDL 3/2026 art.2 y DF de entrada en vigor, acuerdo de convalidación BOE-A-2026-4668. Revalorización 2,7 % general, efectos 01/01/2026; no atribuir recuperación a decreto derogado ni extenderla a vivienda.",
+        "validation": "pending-new-head-ci"
+      }
     },
     {
       "identity": "congreso-15-20260127-s156-v2",
@@ -1066,7 +1066,17 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "latestMaterialEvidence": {
+        "dateMadrid": "2026-12-06",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296&p=20260331&tn=1",
+          "https://boe.es/buscar/act.php?id=BOE-A-2007-13409&p=20260902&tn=1"
+        ],
+        "finding": "Art.3 RDL3/2026 y art.18 Orden PJC/297/2026: continuidad de tablas de 2025, bases actualizadas, distinción base/cuota. Art.38 ter consolidado 02/09/2026 conserva reducción y posible ampliación condicionada. Importe reducido 2026 no certificado.",
+        "validation": "pending-new-head-ci"
+      }
     },
     {
       "identity": "congreso-14-20220609-s186-v68",
@@ -1415,7 +1425,16 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "latestMaterialEvidence": {
+        "dateMadrid": "2026-12-06",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#ac-4",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76"
+        ],
+        "finding": "LOPJ art.439 bis consolidado, modificación LO1/2025 art.1.87, vigor 23/01/2025. Conserva separación y colaboración municipal legalmente delimitada.",
+        "validation": "pending-new-head-ci"
+      }
     },
     {
       "identity": "congreso-14-20210318-s85-v1",
@@ -7623,6 +7642,76 @@
       "notes": "Consulta directa de fuentes HTML del BOE. Dos precisiones materiales; no revisión integral ni actualización de votos. No hubo adquisición nueva. Se respetan los aplazamientos y los contadores; cola intacta. Se incorpora main a la rama de auditoría, no al revés.",
       "branch": "audit/lote-19-precisiones-esenciales",
       "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. NO PUBLICAR."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "b887846ab85e08666633b73204ff16af4b619b6f",
+        "runs": [
+          {
+            "id": 47707542512,
+            "conclusion": "success"
+          },
+          {
+            "id": 47707542549,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20260127-s156-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+            "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-4668"
+          ],
+          "finding": "RDL 3/2026 art.2 y DF de entrada en vigor, acuerdo de convalidación BOE-A-2026-4668. Revalorización 2,7 % general, efectos 01/01/2026; no atribuir recuperación a decreto derogado ni extenderla a vivienda."
+        },
+        {
+          "identity": "congreso-14-20220825-s196-v2",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296&p=20260331&tn=1",
+            "https://boe.es/buscar/act.php?id=BOE-A-2007-13409&p=20260902&tn=1"
+          ],
+          "finding": "Art.3 RDL3/2026 y art.18 Orden PJC/297/2026: continuidad de tablas de 2025, bases actualizadas, distinción base/cuota. Art.38 ter consolidado 02/09/2026 conserva reducción y posible ampliación condicionada. Importe reducido 2026 no certificado."
+        },
+        {
+          "identity": "congreso-14-20210318-s85-v11",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#ac-4",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76"
+          ],
+          "finding": "LOPJ art.439 bis consolidado, modificación LO1/2025 art.1.87, vigor 23/01/2025. Conserva separación y colaboración municipal legalmente delimitada."
+        }
+      ],
+      "notes": "Contraste BOE HTML de normas originales, consolidadas y acuerdo de convalidación. Tres precisiones materiales, no se reabren fuentes aplazadas. Se conserva cola y evidencia nominal; no se incrementan contadores de revisión sin novedades ni se certifica vigencia global. No se determina la cuantía de cuota reducida 2026 ni situación posterior de todas las protecciones de vivienda. Sin adquisición nueva, sin publicación.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. NO PUBLICAR."
     }
   ],
   "reviewPolicy": {
@@ -8206,13 +8295,16 @@
           "congreso-15-20260922-s199-v2",
           "congreso-14-20230124-s230-v1",
           "congreso-14-20220201-s147-v3",
-          "congreso-14-20200204-s5-v6"
+          "congreso-14-20200204-s5-v6",
+          "congreso-15-20260127-s156-v1",
+          "congreso-14-20220825-s196-v2",
+          "congreso-14-20210318-s85-v11"
         ],
         "pr": 52,
-        "previousValidatedHead": "0768236b54fae0165925389dc2b13f0ee0165566",
+        "previousValidatedHead": "b887846ab85e08666633b73204ff16af4b619b6f",
         "previousValidatedRuns": [
-          47706785614,
-          47706785580
+          47707542512,
+          47707542549
         ]
       }
     ],

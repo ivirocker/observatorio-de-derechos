@@ -142,3 +142,18 @@ it('distingue el cese escalonado de mascarillas y las medidas salariales y fisca
     expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
   }
 });
+
+
+it('separa la recuperación de pensiones de 2026, las bases de autónomos y la reforma posterior del Registro Civil', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-15-20260127-s156-v1","outcome":"rejected","phrase":"2,7 % para 2026","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548"},{"id":"congreso-14-20220825-s196-v2","outcome":"approved","phrase":"653,59 euros","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548"},{"id":"congreso-14-20210318-s85-v11","outcome":"approved","phrase":"23 de enero de 2025","source":"https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#ac-4"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe(item.outcome);
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});
