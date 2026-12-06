@@ -60,6 +60,10 @@ it('las 48 lecturas del corte tienen un contenido concreto, límites y fuentes l
  expect(rent?.consequence).toContain('siete días hábiles');
  expect(rent?.consequence).toContain('85 %');
  expect(rent?.consequence).toContain('75 %');
+ expect(rent?.consequence).toContain('era del 5 % antes del decreto, al 20 % o 35 %');
+ expect(rent?.consequence).toContain('No eran rebajas generales de tipos impositivos');
+ expect(rent?.consequence).toContain('la rebaja voluntaria de alquiler de enero a marzo');
+ expect(rent?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2019-17252');
  const parks=votes.find(v=>v.identity==='congreso-14-20230207-s231-v2')?.explanation?.fact;
  expect(parks?.consequence).toContain('5 de diciembre de 2020');
  expect(parks?.proposal).toContain('ya estaban previstos en la ley');
