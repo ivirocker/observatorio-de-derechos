@@ -11,7 +11,7 @@ const sections = [
   { id: 'votes', label: 'Votaciones', name: 'Votaciones' },
   { id: 'news', label: 'Novedades', name: 'Novedades: noticias y novedades' },
   { id: 'compare', label: 'Comparar', name: 'Comparar: cómo vota cada partido' },
-  { id: 'following', label: 'Mi espacio', name: 'Mi espacio: Mi Observatorio' },
+  { id: 'following', label: 'Mi espacio', name: 'Mi espacio' },
 ] as const;
 
 function isList(page: Route['page']) {

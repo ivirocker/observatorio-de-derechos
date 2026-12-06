@@ -21,7 +21,7 @@ La geometría de ambas variantes vive en [el módulo de marca](../config/brand-m
 
 La portada muestra las fichas de votación del Congreso bajo el lema aprobado «Lo que votan. Lo que te afecta.». El lema es protagonista visual, sin sustituir el h1 funcional «Votaciones del Congreso», la explicación ni el aviso de cobertura parcial. Los filtros usan parámetros del fragmento de URL para que la búsqueda se pueda recargar y compartir bajo el prefijo de Pages. Cada votación conserva su enlace directo. Las rutas históricas de normas e iniciativas llevan a sus votaciones vinculadas. El contexto, las fuentes y las correcciones editoriales se abren dentro de la ficha.
 
-La navegación principal es una barra fija inferior de cuatro enlaces con icono y texto (Votaciones, Novedades, Comparar y Mi espacio) en todas las rutas. Reutiliza el índigo del sistema en el estado actual y el papel de cada tema, mantiene los blancos táctiles y reserva espacio inferior para no ocultar el contenido ni interferir con impresión. En móvil dispone los iconos sobre las etiquetas y en escritorio en horizontal. Mi espacio enlaza a Mi Observatorio. Las fichas conservan los retornos documentados y la sección de procedencia; la última URL del listado se conserva durante la sesión de navegación, sin almacenarla en servidor. En el listado, Novedades conserva el recuento semanal documentado y marca si es parcial. El comparador recibe tema y año del listado. Sin nuevas dependencias.
+La navegación principal es una barra fija inferior de cuatro enlaces con icono y texto (Votaciones, Novedades, Comparar y Mi espacio) en todas las rutas. Reutiliza el índigo del sistema en el estado actual y el papel de cada tema, mantiene los blancos táctiles y reserva espacio inferior para no ocultar el contenido ni interferir con impresión. En móvil dispone los iconos sobre las etiquetas y en escritorio en horizontal. Mi espacio muestra los contenidos guardados en el dispositivo. Las fichas conservan los retornos documentados y la sección de procedencia; la última URL del listado se conserva durante la sesión de navegación, sin almacenarla en servidor. En el listado, Novedades conserva el recuento semanal documentado y marca si es parcial. El comparador recibe tema y año del listado. Sin nuevas dependencias.
 
 ## Comprobaciones
 
@@ -71,7 +71,7 @@ Tablón cronológico sobrio, con accesos por tipo y recuentos, periodo de 7/30/9
 
 El acceso a novedades incluye contador compacto de siete días; el resumen semanal desglosa las cuatro categorías con fechas y enlaces, independiente de filtros. Reutiliza el cálculo documental, sin imágenes decorativas ni ranking de relevancia.
 
-## Mi Observatorio
+## Mi espacio
 
 Marcador compacto con estado accesible en tarjetas, acciones de ficha agrupadas con foco visible y biblioteca de favoritos y búsquedas. Los enlaces de compartir y aportar evidencia son acciones, no fuentes documentales. Mantener botones táctiles y diseño adaptable.
 
@@ -155,3 +155,7 @@ La fase 2 propone explicar la propuesta, colectivos y consecuencia de cada votac
 
 - Se reorganizan todos los textos del desplegable de Votaciones en cinco bloques: qué puedes consultar, qué queda fuera y por qué, cuándo se revisó la información, búsqueda de información en el Congreso y revisión del BOE. Etiquetas y avisos explican la diferencia entre localizar, obtener datos y verificar un cambio de derechos. Las cifras no cambian. Las consultas pendientes no equivalen a votaciones faltantes; latestResolved es la fecha más reciente con adquisición resuelta (incluye días sin edición), no la verificación jurídica de todos los días previos. Se mantiene la carga bajo demanda y la alternativa de reconsulta ante un fallo. Sin cambios en datos, automatización ni otras secciones.
 - Se actualizan recorridos de texto, reflujo y error/reintento. Pendiente CI y autorización de publicación. La simplificación de filtros fue publicada con HTTPS en 47581467111; esta revisión parte de main 37bf20a, que ya incorpora el nuevo logo parlamentario.
+
+## Mi espacio
+
+Reutiliza la cabecera de Novedades y el resultado de las tarjetas de Votaciones. La primera visita muestra una única invitación a guardar votaciones o elegir temas. Los favoritos aparecen primero y la gestión de datos queda en un desplegable independiente de Participación.
