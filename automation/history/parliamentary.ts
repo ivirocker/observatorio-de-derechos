@@ -1,3 +1,4 @@
+import { acquisitionRetryEligible, fichaPolicy, recentAcquisitionDay, retryEligible } from '../../shared/model/ficha-policy.ts';
 import { reviewedCongressNotes } from '../../shared/data/congress-explanation-notes.ts';
 import { singleAmendment } from '../../shared/data/amendment-identity.ts';
 import { amendmentPublication, extractAmendmentExcerpt, pdfText } from './amendment-excerpts.ts';
@@ -20,7 +21,7 @@ const htmlOptions = { accept: 'text/html', maxBytes: 3_000_000 };
 const kinds = ['congress-catalog', 'congress-session', 'congress-vote', 'senate-catalog', 'senate-dossier', 'congress-initiative-catalog', 'congress-initiatives', 'congress-initiative-detail', 'congress-publication'] as const;
 type Kind = typeof kinds[number];
 type Job = { kind: Kind; url: string; legislature: string; day?: string; dossier?: string; detailUrl?: string; initiativeUrl?: string };
-type Checkpoint = Job & { attempts: number; attemptedOn?: string; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
+type Checkpoint = Job & { attempts: number; attemptedOn?: string; consecutiveFailures?: number; hash?: string; error?: string; records?: object[]; vote?: CongressRegisterVote };
 type State = { schemaVersion: 1; jobs: Record<string, Checkpoint> };
 
 function congressCatalogue(legislature?: string, day?: string) {
@@ -66,7 +67,7 @@ function enqueue(state: State, job: Job) {
   const id = identity(job);
   const old = state.jobs[id];
   if (!old) state.jobs[id] = { ...job, attempts: 0 };
-  else if (old.url !== job.url) state.jobs[id] = { ...old, ...job, attemptedOn: undefined };
+  else if (old.url !== job.url) state.jobs[id] = { ...old, ...job, attemptedOn: undefined, consecutiveFailures: 0 };
   else {
     if (job.dossier) old.dossier = job.dossier;
     if (job.detailUrl) old.detailUrl = job.detailUrl;
@@ -125,13 +126,17 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     const slot=dailySlot(index,today);
     const next = Object.values(state.jobs).filter((job) => {
       if (!job.kind.startsWith('congress') || attempted.has(identity(job)) || (job.day && (job.day < SCOPE_START || job.day > today))) return false;
-      if (documentsOnly) return (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && (!job.hash || Boolean(job.error));
       if (job.attemptedOn === today) return false;
+      const discovery = refreshDaily(job) || job.kind === 'congress-initiative-catalog' ||
+        ((job.kind === 'congress-session' || job.kind === 'congress-vote') && recentAcquisitionDay(today,job.day));
+      if (job.error && !acquisitionRetryEligible(today,job.attemptedOn,job.consecutiveFailures ?? 1,discovery)) return false;
+      if (documentsOnly) return (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && (!job.hash || Boolean(job.error));
       if (!job.hash || job.error || !job.attemptedOn) return true;
       if (job.kind === 'congress-vote' && !job.vote) return true;
+      if (job.kind === 'congress-session' && recentAcquisitionDay(today,job.day)) return true;
       if (job.kind === 'congress-session' && (missingDetailDays.has(job.day)||missingDocumentDays.has(job.day)) &&
-          Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000) return true;
-      if ((job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && Date.parse(today) - Date.parse(job.attemptedOn) >= 14 * 86_400_000) return true;
+          retryEligible(today,job.attemptedOn,fichaPolicy.cooldownDays)) return true;
+      if ((job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && retryEligible(today,job.attemptedOn,fichaPolicy.cooldownDays)) return true;
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;
     }).sort((a,b)=>{
@@ -256,7 +261,9 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         next.hash = source.sha256;
       }
       delete next.error;
+      next.consecutiveFailures = 0;
     } catch (error) {
+      next.consecutiveFailures = (next.consecutiveFailures ?? 0) + 1;
       next.error = error instanceof SourceError
         ? error.category + (error.status ? '-' + error.status : '')
         : 'format';

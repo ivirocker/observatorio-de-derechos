@@ -31,3 +31,7 @@ Haz cambios incrementales que respeten la arquitectura y verifica cada modificac
 ## Fin de fase
 
 Contrasta el resultado con los [criterios de aceptación](docs/ROADMAP.md) y registra las comprobaciones y los pendientes. Aplica el [procedimiento de cierre](.agents/skills/cierre-de-fase/SKILL.md) y deja el resultado en Git.
+
+## Política común de fichas
+
+Antes de editar o adquirir información, aplicar [FICHA_POLICY.md](docs/FICHA_POLICY.md) y su contrato `shared/model/ficha-policy.ts`. Rige para el circuito diario, semanal y Auditor del Congreso; no sustituye la puerta de publicación manual del auditor.

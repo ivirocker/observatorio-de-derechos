@@ -147,3 +147,7 @@ El [encargo 032](../prompts/032-auditor-del-congreso.md) autorizó inicialmente 
 ## Descanso de fichas sin novedades
 
 El [encargo 033](../prompts/033-descanso-auditoria-fichas.md) añade al [Auditor del Congreso](../.agents/skills/auditor-del-congreso/SKILL.md) tres revisiones válidas consecutivas sin novedades (máximo una por día de Madrid) y descanso de 90 días por identidad estable. El descanso no certifica la ficha ni altera datos públicos; las carencias y los contadores quedan en GitHub. Una novedad material acreditada ya adquirida permite reabrir antes del plazo. Los bloqueos de fuentes se registran aparte y se aplazan sin contarlos como revisiones válidas. Las demás fichas elegibles continúan.
+
+## Fichas esenciales (2026-12-06)
+
+La [política común](FICHA_POLICY.md) reemplaza la obligatoriedad indiscriminada de apartados complementarios en todas las fichas y en los tres circuitos de trabajo. No borrar archivos, fuentes ni estados históricos; no confundir prioridad operativa con verificación factual.

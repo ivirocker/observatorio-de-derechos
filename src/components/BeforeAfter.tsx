@@ -10,10 +10,11 @@ export function ReadingComparison({ before, proposed, resulting, sources, result
 }) {
   const stages = [['Antes', before], ['Propuesta', proposed], ['Resultado real', resulting]] as const;
   const heading = useId();
+  if (stages.filter(([, statement]) => Boolean(statement)).length < 2) return null;
   return <section className="right-section" aria-labelledby={heading}>
     <h2 id={heading}>Antes, propuesta y resultado real</h2>
     <div className="right-comparison">
-      {stages.map(([label, statement], index) => <section key={label} className="right-stage" aria-label={label}
+      {stages.map(([label, statement], index) => statement && <section key={label} className="right-stage" aria-label={label}
         data-tone={statement && index === 2 ? resultTone : undefined} data-pending={!statement || undefined}>
         <h3>{label}</h3>
         <p>{statement?.text ?? 'Pendiente de documentación.'}</p>
