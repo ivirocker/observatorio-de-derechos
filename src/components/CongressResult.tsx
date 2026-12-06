@@ -50,6 +50,7 @@ export function CongressGroups({ groups, seats }: Pick<CongressVote, 'groups' | 
   }).sort((a, b) => (b.seats ?? -1) - (a.seats ?? -1) || a.label.localeCompare(b.label, 'es'));
   const documentedOrder = sorted.some(group => group.seats !== undefined);
   const missingSeats = sorted.some(group => group.seats === undefined);
+  const unknownGroup = sorted.some(group => group.label === 'Grupo sin identificar');
   const sources = readableSourceUrls(sorted.flatMap((group) => group.sources ?? []));
   return <section className="congress-groups" aria-labelledby="vote-groups-heading">
     <h2 id="vote-groups-heading">Votos por grupo parlamentario</h2>
@@ -57,6 +58,7 @@ export function CongressGroups({ groups, seats }: Pick<CongressVote, 'groups' | 
       ? 'Orden de mayor a menor por escaños en la fecha de la votación, incluidos quienes no votaron. Los empates se ordenan alfabéticamente.'
       : 'Composición de esta fecha no documentada: se muestra el orden alfabético, no un ranking por votos.'}
       {documentedOrder && missingSeats && ' Las filas sin representación documentada aparecen al final.'}</p>
+      {unknownGroup && <p className="vote-group-guide">Los votos de «Grupo sin identificar» están incluidos en el resultado total, pero su adscripción no consta en el registro utilizado. No se atribuyen a ningún grupo ni partido sin evidencia adicional.</p>}
       <p className="vote-group-guide">Cada barra representa la distribución de los tres sentidos dentro de su grupo, no el tamaño del grupo. Las columnas muestran los recuentos exactos. Un cero significa que no hubo votos en ese sentido; «Sin dato» significa que no consta el recuento. Sin recuento completo no se dibuja la barra.</p><table aria-label="Recuento por grupo parlamentario">
       <thead><tr><th scope="col">Grupo</th>{directions.map(([key, label]) =>
         <th key={key} scope="col" data-direction={key} aria-label={label}>{key === 'abstentions' ? <>

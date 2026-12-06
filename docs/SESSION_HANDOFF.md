@@ -339,3 +339,7 @@ La CI 47579789542 superó las 199 pruebas unitarias/de integración, lint, tipos
 ## Auditoría integral — lote 1 (2026-12-06)
 
 Publicación inicial verificada en Actions 47635362335. Segundo contraste jurídico: cinco comparaciones antes/propuesta/resultado y situación jurídica acotada a la medida. Véase [registro persistente](FICHA_AUDIT_PROGRESS.json). Pendientes: CI del segundo cambio, publicación, comprobación visual independiente y cotejo nominal de grupos y composición histórica. No certificar la auditoría íntegra por el mero resultado de CI.
+
+## Lote 1 — contraste nominal y público (2026-12-06)
+
+Se prepara el flujo de solo lectura `Auditoría nominal y visual lote 1`, con evidencia de fuentes y capturas en tres resoluciones. El estado está en [FICHA_AUDIT_PROGRESS.json](FICHA_AUDIT_PROGRESS.json). No asignar los votos de grupo vacío hasta comprobar los nombres y altas/bajas. La nota ciudadana aclara esta limitación. Pendientes: analizar informes y artefactos, comprobar composición independiente y publicar la nota si supera CI.

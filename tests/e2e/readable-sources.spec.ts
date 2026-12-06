@@ -105,3 +105,13 @@ test('el desglose es visible y los detalles se abren con teclado sin cambiar de 
   }
   expect(page.url()).toBe(before);
 });
+
+
+test('los votos sin adscripción acreditada no se atribuyen a un grupo', async ({ page }) => {
+  for (const id of ['congreso-14-20200204-s5-v3', 'congreso-14-20200204-s5-v4']) {
+    await page.goto('./#/parlamento/votaciones/' + id);
+    const group = page.getByRole('region', { name: 'Votos por grupo parlamentario' });
+    await expect(group.getByText('Grupo sin identificar', { exact: true })).toBeVisible();
+    await expect(group).toContainText('No se atribuyen a ningún grupo ni partido sin evidencia adicional.');
+  }
+});

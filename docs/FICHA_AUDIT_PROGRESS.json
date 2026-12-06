@@ -290,6 +290,25 @@
           "e2ePassed": 101,
           "httpsRevisionVerified": true
         }
+      },
+      "nominalFollowUp": {
+        "state": "awaiting-hosted-evidence",
+        "reviewedOn": "2026-12-06",
+        "reason": "PDF y Pages no recuperables desde el chat; se ejecuta auditoría en runner de GitHub con permisos de solo lectura",
+        "sourceNotes": [
+          "Diario de Sesiones 6, 04/02/2020: tres votos telemáticos a favor en pensiones; no acredita la adscripción de los dos votos con campo vacío.",
+          "Los perfiles históricos del repositorio excluyen explícitamente las dos entradas de grupo vacío; no se modifican por inferencia."
+        ],
+        "sources": [
+          "https://www.congreso.es/es/publicaciones-organo?_publicaciones_id_texto=DSCD-14-PL-6.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://app.congreso.es/est_memoriaXIV/"
+        ],
+        "runner": "Auditoría nominal y visual lote 1",
+        "visualWidths": [
+          320,
+          390,
+          1280
+        ]
       }
     }
   ],
