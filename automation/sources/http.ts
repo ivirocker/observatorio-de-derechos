@@ -66,7 +66,7 @@ export function sharedSourceCacheDirectory(): string | undefined {
 }
 
 export function historicalVoteDocument(url: URL, now: number): boolean {
-  if (!['www.congreso.es', 'congreso.es'].includes(url.hostname) || url.search) return false;
+  if (url.protocol !== 'https:' || !['www.congreso.es', 'congreso.es'].includes(url.hostname) || url.search || url.username || url.password || url.port) return false;
   const match = /^\/webpublica\/opendata\/votaciones\/Leg\d+\/Sesion\d+\/(\d{4})(\d{2})(\d{2})\/Votacion\d+\/VOT_\d+\.(?:json|pdf)$/i.exec(url.pathname);
   if (!match) return false;
   const day = match.slice(1).join('-');
@@ -103,7 +103,8 @@ interface StoredDocument { source: SourceReference; body: string }
 async function readCached(file: string, url: string, options: SourceOptions, now: number): Promise<SourceDocument | undefined> {
   try {
     const maxLength = Math.ceil((options.maxBytes ?? 8_000_000) * 4 / 3) + 4;
-    if ((await stat(file)).size > maxLength + 8192) return;
+    const entry = await stat(file);
+    if (!entry.isFile() || entry.size > maxLength + 8192) return;
     const cached = JSON.parse(await readFile(file, 'utf8')) as Partial<StoredDocument>;
     if (typeof cached.body !== 'string' || !cached.source ||
       cached.body.length > maxLength) return;

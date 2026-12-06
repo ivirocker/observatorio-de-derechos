@@ -45,6 +45,8 @@ def read_cached(url, limit, now, directory=DIRECTORY):
         item = json.loads(path.read_text(encoding="utf-8"))
         source = item["source"]
         age = now.timestamp() - datetime.fromisoformat(source["consultedAt"].replace("Z", "+00:00")).timestamp()
+        if len(item["body"]) > (limit * 4 + 2) // 3 + 4:
+            return None
         body = base64.b64decode(item["body"], validate=True)
         if (source["url"] != url or source["mediaType"] != media or not 0 <= age < TTL
                 or len(body) > limit or base64.b64encode(body).decode() != item["body"]
