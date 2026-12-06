@@ -12,12 +12,16 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
-IDS = [(2020,5,3), (2020,5,4), (2020,8,2), (2020,50,16), (2021,85,12)]
-if len(sys.argv)>1:
-    if sys.argv[1:] != ["--next-lot"]:
-        raise SystemExit("Unknown audit option")
-    IDS = [(2020,5,6), (2020,6,10), (2020,10,1), (2021,70,1), (2021,85,11)]
-OUT = Path("audit-lote-08" if len(sys.argv)>1 else "audit-lote-01")
+LOTS = {
+    (): ("audit-lote-01", [(2020,5,3), (2020,5,4), (2020,8,2), (2020,50,16), (2021,85,12)]),
+    ("--next-lot",): ("audit-lote-08", [(2020,5,6), (2020,6,10), (2020,10,1), (2021,70,1), (2021,85,11)]),
+    ("--lot-10",): ("audit-lote-10", [(2023,262,1), (2023,262,2), (2023,262,4), (2023,262,7), (2023,230,1), (2023,230,3)]),
+}
+try:
+    output, IDS = LOTS[tuple(sys.argv[1:])]
+except KeyError:
+    raise SystemExit("Unknown audit option")
+OUT = Path(output)
 OUT.mkdir(exist_ok=True)
 
 def norm(s):
@@ -80,7 +84,7 @@ def compare_individual(text, rows):
         elif line in PDF_GROUPS:
             group = PDF_GROUPS[line]
         elif line.startswith(("Grupo Parlamentario", "Diputados pendientes")):
-            raise ValueError("unrecognized PDF group heading")
+            raise ValueError("unrecognized PDF group heading: " + line)
         else:
             match = re.fullmatch(r"(?:\d+|TELEMÁTICO)\s+-\s+(.+)", line)
             if not match:
@@ -172,8 +176,7 @@ def audit(record, session, number):
             (OUT/(key+".txt")).write_text(text,encoding="utf-8")
             lines=text.splitlines()
             result.update(pdfUrl=pdf,pdfSha256=sha(raw),pdfTextLength=len(text),blankGroupPdfLines=[{"name":r["name"],"lines":[line.strip() for line in lines if norm(r["name"]) in norm(line)][:5]} for r in result.get("blankGroups",[])])
-            # This checks the name occurs in the nominal document, not that every
-            # PDF line matches the JSON vote and group. The reviewer must read it.
+            # The name count is diagnostic only; compare_individual checks the full tuple.
             result["namesFoundInPdf"]=sum(norm(r["diputado"]) in norm(text) for r in rows if r.get("diputado"))
             result["individualComparison"]=compare_individual(text,rows)
             break
