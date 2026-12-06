@@ -281,3 +281,19 @@ test('ordena por escaños en el momento de la votación, no por votos emitidos',
   await expect(headers.last()).toHaveText('Grupo sin identificar');
   await expect(page.getByText(/Las filas sin representación documentada aparecen al final/)).toBeVisible();
 });
+
+
+test('distingue votos sin adscripción y ausencias sin registro nominal', async ({page}) => {
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('./#/parlamento/votaciones/congreso-14-20200204-s5-v6');
+    const groups=page.getByRole('region',{name:'Votos por grupo parlamentario'});
+    await expect(groups.getByText(/Los dos votos a favor sin grupo corresponden/)).toBeVisible();
+    await expect(groups.getByRole('link',{name:'Consultar altas oficiales (BOCG)'})).toHaveAttribute('href',/BOCG-14-D-30/);
+    await expect(groups.getByRole('row',{name:/Grupo sin identificar/})).toContainText('2');
+    await page.goto('./#/parlamento/votaciones/congreso-14-20200211-s6-v10');
+    await expect(groups.getByText(/El listado nominal contiene 347 registros/)).toBeVisible();
+    await expect(groups.getByRole('link',{name:'Consultar acta nominal oficial'})).toHaveAttribute('href',/Sesion006\/20200211\/Votacion010/);
+    await expect(page.locator('.vote-result')).toContainText('345 votos contabilizados');
+  }
+});
