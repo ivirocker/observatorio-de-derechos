@@ -12,7 +12,7 @@ import { buildNews, newsStart, newsTypes, weeklyNewsSummary, type NewsKind, type
 import { madridDay } from '../data/recent-votes';
 import { EmptyState } from '../components/Interface';
 import { formatDate, formatNumber } from '../design-system/format';
-import { VoteCard, NewsCardContent } from '../components/VoteCard';
+import { VoteCard, StandaloneNewsCard } from '../components/VoteCard';
 import { voteLegalStatus } from '../data/vote-legal-status';
 import type { PersonalLibrary } from '../data/personal-library';
 import { paths, replaceParams, votePath, withParams } from '../navigation/routes';
@@ -158,10 +158,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
         const vote=item.voteId?voteById.get(item.voteId):undefined;
         return <li key={item.id} data-news-id={item.id} onClickCapture={event=>{
           if(event.target instanceof Element&&event.target.closest('h2 a'))remember(item,event.currentTarget);
-        }}>{vote?<VoteCard vote={vote} news={item} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<article className="vote-card news-card-static">
-          <div className="card-meta"><span className="news-kind">{item.milestone??newsTypes[item.kind]}</span><time dateTime={item.date}>{formatDate(item.date)}</time></div>
-          <h3>{item.title}</h3><NewsCardContent item={item}/>
-        </article>}<NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></li>;
+        }}>{vote?<VoteCard vote={vote} news={item} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}<NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></li>;
       })}</ul>
     </section>)}</div> : !pending && <EmptyState>
       <strong>{eventId?'Novedad compartida no disponible':activeFilters?'No hay novedades con estos filtros':news.partial?'No hay resultados con los datos disponibles':'No hay novedades registradas'}</strong>

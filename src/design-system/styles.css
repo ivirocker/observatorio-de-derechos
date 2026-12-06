@@ -1236,6 +1236,17 @@ summary:hover { text-decoration: underline; }
 .vote-detail .vote-document-link:focus-visible, .vote-detail .citizen-related a:focus-visible { outline-offset: 2px; }
 .vote-detail .vote-document-link > span { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
 
+/* Start with the title and the event, not parliamentary metadata. */
+.vote-card .card-title-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .55rem; }
+.vote-card .card-title-row :is(h2,h3) { min-inline-size: 0; margin: 0; font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.3; letter-spacing: -.012em; text-wrap: pretty; hyphens: auto; }
+.vote-card .card-title-row h2 a { padding-block: .16rem .25rem; }
+.vote-card .card-lead > p { margin: .12rem 0 .45rem; font-size: .94rem; line-height: 1.45; color: var(--ink); }
+.vote-card .card-facts { margin-block: 0 .55rem; }
+.vote-card > .card-meta { justify-content: flex-start; align-items: baseline; gap: .22rem .7rem; font-size: .78rem; }
+.vote-card .card-topics { margin-block: .15rem .55rem; font-size: .79rem; }
+.vote-card .card-meta .news-kind { color: var(--muted); }
+.vote-card > .vote-legal-preview { margin-block-start: .45rem; }
+
 /* Novedades comparte cuadrícula, superficie, jerarquía y recuentos con Votaciones. */
 .news-card-description { margin: 0 0 .75rem; font-size: .9rem; line-height: 1.5; }
 .news-card-sources { margin-block-start: .65rem; cursor: auto; }

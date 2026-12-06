@@ -238,6 +238,10 @@ test('clasifica devolución aprobada como proyecto rechazado y separa la devoluc
   await page.goto('./#/parlamento?outcome=rejected');
   const jornada = page.locator('.vote-card').filter({hasText:'Reducción de la jornada laboral a 37,5 horas'});
   await expect(jornada.locator('.vote-outcome')).toHaveText('Proyecto rechazado');
+  await expect(jornada.locator('.card-lead')).toHaveText('El Congreso aprobó la devolución del proyecto.');
+  expect(await jornada.evaluate(element => ['.card-title-row', '.card-lead', '.card-facts', '.card-meta']
+    .every((selector, index, sections) => index === 0 || Boolean(element.querySelector(sections[index - 1]!)!.compareDocumentPosition(element.querySelector(selector)!) & Node.DOCUMENT_POSITION_FOLLOWING))
+  )).toBe(true);
   await expect(jornada.locator('.vote-formal-outcome')).toHaveText('Devolución aprobada');
   await expect(page.locator('.vote-card').filter({hasText:'Violencia vicaria: enmienda de devolución'})).toHaveCount(0);
   await expect(page.getByRole('combobox', {name:'Resultado',exact:true})).toBeVisible();
