@@ -10,13 +10,32 @@ import { validatePublicData } from '../validation/public-data.ts';
 import { runEditorialBatch } from './batch.ts';
 import type { BatchResult } from './batch.ts';
 import type { EditorialTask } from './editorial-contract.ts';
-import { batchSize, catalogTask, officialBoeTask, readBoeSelections } from './tasks.ts';
+import { batchSize, canSendMaterial, catalogTask, officialBoeTask, readBoeSelections } from './tasks.ts';
 import { createWorkersAiProvider, workersAiDailyBudget, workersAiModel, workersAiProfile } from './workers-ai.ts';
 
 const state = fileURLToPath(new URL('../../local/ai/', import.meta.url));
 const sourceCache = fileURLToPath(new URL('../../local/source-cache/', import.meta.url));
 
+/** Choose a bounded, deterministic daily rotation of eligible, already verified catalogue entries. */
+export function dailyCatalogReviewIds(ids: readonly string[], day: string, limit = 2): string[] {
+  const unique = [...new Set(ids)].sort();
+  if (!unique.length || limit <= 0) return [];
+  const ordinal = Math.floor(Date.parse(day + 'T00:00:00Z') / 86_400_000);
+  if (!Number.isFinite(ordinal)) throw new Error('Día de revisión inválido.');
+  const offset = ((ordinal * limit) % unique.length + unique.length) % unique.length;
+  return Array.from({ length: Math.min(limit, unique.length) }, (_, i) => unique[(offset + i) % unique.length]!);
+}
+
 export async function aiCommand(args: string[]) {
+  if (args.length === 1 && args[0] === 'select-catalog') {
+    const dataset = await validatePublicData();
+    const day = new Date().toISOString().slice(0, 10);
+    const eligible = dataset.shards.flatMap(({ changes }) => changes).flatMap(({ id }) => {
+      const task = catalogTask(dataset, id);
+      return task && canSendMaterial(task) ? [id] : [];
+    });
+    return { day, ids: dailyCatalogReviewIds(eligible, day), eligible: eligible.length };
+  }
   const { positionals, values } = parseArgs({
     args, allowPositionals: true, options: { live: { type: 'boolean' }, boe: { type: 'string' } },
   });
