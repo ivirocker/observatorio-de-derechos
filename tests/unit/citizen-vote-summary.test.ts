@@ -131,3 +131,18 @@ it('conserva los colectivos del corte normativo y del catálogo reconciliado', a
     expect(citizenVoteSummary(vote, inventory.initiatives).affected, vote.id).not.toMatch(/^Colectivos concretos pendientes/);
   }
 });
+
+
+it('mantiene los hechos y límites jurídicos del lote 4 asociados al acto exacto', () => {
+  const rows = ['2024','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-15-20260923-s200-v10')?.dossier).toBe('130/000054');
+  expect(fact('congreso-15-20260210-s157-v1')?.consequence).toContain('3 de julio de 2026');
+  expect(fact('congreso-15-20260127-s156-v1')?.consequence).toContain('también fue derogado');
+  expect(fact('congreso-15-20260127-s156-v1')?.outcome).toBe('rejected');
+  expect(fact('congreso-15-20260127-s156-v2')?.proposal).toContain('20 euros');
+  expect(fact('congreso-15-20260127-s156-v2')?.consequence).toContain('no una tarifa universal');
+  expect(fact('congreso-15-20240110-s15-v3')?.consequence).toContain('fecha posterior a la derogación');
+  expect(fact('congreso-15-20240110-s15-v3')?.outcome).toBe('rejected');
+});
