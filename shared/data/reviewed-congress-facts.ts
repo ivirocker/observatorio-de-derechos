@@ -140,10 +140,11 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aceptó tramitar la proposición de ley.",
     "proposal": "Suprimir las reducciones de la pensión de jubilación para personas con cuarenta años cotizados y recalcular las pensiones de quienes ya se habían jubilado en las condiciones previstas por la propuesta.",
     "affected": "Trabajadores con carreras de cotización de cuarenta años y pensionistas afectados por coeficientes reductores, sujetos a los requisitos que finalmente se aprueben.",
-    "consequence": "Se inició la tramitación legislativa; este voto no eliminó las penalizaciones ni reconoció por sí mismo el derecho al recálculo.",
+    "consequence": "Se inició la tramitación legislativa; este voto no eliminó las penalizaciones ni reconoció por sí mismo el derecho al recálculo. Los artículos 207.2 y 208.2 de la Ley General de la Seguridad Social, en la versión consolidada de 3 de octubre de 2026, mantienen coeficientes reductores por cada mes o fracción de anticipación, según el período cotizado y los meses de adelanto. La propuesta de eliminar penalizaciones para carreras de cuarenta años no equivale a una exención general ya vigente. No se ha podido confirmar directamente la fase posterior del expediente.",
     "dossier": "122/000105",
     "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&lang=es&p=20261003&tn=0",
       "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
@@ -163,10 +164,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta.",
     "proposal": "Reformar los artículos 5.3 y 7 de la LO 1/2025 y la regla tercera del artículo 770 de la Ley de Enjuiciamiento Civil. La propuesta exceptúa la negociación previa en demandas de familia que soliciten medidas sobre derechos de menores; permite considerar el inicio de la negociación como inicio del procedimiento si se admite la demanda, y exige celebrar vista.",
     "affected": "Menores y familias que intervengan en los procedimientos judiciales incluidos en la propuesta.",
-    "consequence": "Se abrió la tramitación de la reforma; la votación no modificó por sí sola las reglas procesales vigentes.",
+    "consequence": "Se abrió la tramitación de la reforma; la votación no modificó por sí sola las reglas procesales vigentes. El artículo 5 de la LO 1/2025, en el texto consolidado consultado, mantiene como regla general la negociación previa en los procesos civiles declarativos y especiales, con excepciones ya previstas, entre ellas las medidas del artículo 158 del Código Civil, la filiación y determinados procedimientos de protección de menores. La propuesta pretende ampliar las excepciones en procesos de familia, no instaurar por primera vez todas esas excepciones. El boletín de 28 de septiembre de 2026 acredita la toma en consideración; no se ha podido confirmar directamente la fase posterior del expediente.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "dossier": "122/000247",
     "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/eli/es/lo/2025/01/02/1/con",
       "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
@@ -390,7 +393,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener un paquete de respuesta económica y social a la guerra de Ucrania, la recuperación de La Palma y situaciones de vulnerabilidad; incluye medidas para el ingreso mínimo vital en 2023.",
     "affected": "Hogares vulnerables y demás colectivos comprendidos en las distintas medidas económicas y sociales.",
-    "consequence": "Se convalidó el paquete. El artículo 79 mantuvo durante 2023 el incremento extraordinario del ingreso mínimo vital, vinculado al aumento total del 15 % de las pensiones no contributivas respecto de enero de 2022. No es una subida adicional del 15 % sobre diciembre de 2022 ni una cuantía vigente para años posteriores.",
+    "consequence": "Se convalidó el paquete. El artículo 79 mantuvo durante 2023 el incremento extraordinario del ingreso mínimo vital, vinculado al aumento total del 15 % de las pensiones no contributivas respecto de enero de 2022. No es una subida adicional del 15 % sobre diciembre de 2022 ni una cuantía vigente para años posteriores. Además, el artículo 72 original redujo temporalmente el IVA de los alimentos básicos enumerados del 4 % al 0 % y el de los aceites de oliva y semillas y las pastas alimenticias del 10 % al 5 %, inicialmente entre enero y junio de 2023, con una condición de revisión en mayo ligada a la inflación subyacente. Exigía trasladar toda la rebaja fiscal al consumidor. La redacción fue modificada posteriormente: estos tipos y fechas describen el decreto original, no el IVA actual.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685",

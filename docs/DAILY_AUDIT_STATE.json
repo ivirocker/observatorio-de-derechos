@@ -41,14 +41,14 @@
     ],
     "previousValidation": {
       "pr": 52,
-      "head": "ecd17fa693bb283df780f6ec6c4f9aa22b34ab99",
+      "head": "adbbb892db10ebbe74456011a736a195a1752c19",
       "runs": [
         {
-          "id": 47694244541,
+          "id": 47701922105,
           "conclusion": "success"
         },
         {
-          "id": 47694244550,
+          "id": 47701922108,
           "conclusion": "success"
         }
       ],
@@ -56,31 +56,41 @@
     },
     "documentaryEvidenceApplied": [
       {
-        "identity": "congreso-14-20210128-s70-v1",
+        "identity": "congreso-15-20260922-s199-v1",
         "sources": [
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17266",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146"
+          "https://www.boe.es/eli/es/lo/2025/01/02/1/con",
+          "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
         ],
-        "finding": "Artículo 10.3: requisitos acumulativos de ciudadanía UE, residencia española, desplazamiento diario y exclusión del Acuerdo de Retirada; cómputo antes y después y excepción de última cotización. Orden PJC/1474/2024 fija plazo 31/12/2026; no certificar prórroga ulterior."
+        "finding": "Art. 5 LO1/2025 consolidado: negociación previa general, excepciones anteriores art.158 CC, filiación y protección de menores. BOCG B-297-2 indexado acredita toma en consideración. Acceso directo a expediente fallido; fase posterior no confirmada."
       },
       {
-        "identity": "congreso-14-20220125-s146-v5",
+        "identity": "congreso-15-20260922-s199-v2",
         "sources": [
-          "https://boe.es/buscar/act.php?id=BOE-A-2013-13645&p=20261121&tn=0"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&lang=es&p=20261003&tn=0"
         ],
-        "finding": "Ley 24/2013 art.48.5, versión 21/11/2026: efecto desde la presentación, documentación, tributo cuando exigible, control y excepción BIC. No certificar toda la norma."
+        "finding": "LGSS consolidada 03/10/2026, arts.207.2 y 208.2: coeficientes por meses de anticipación y períodos cotizados. No certificar estado posterior de expediente: acceso directo fallido. No se reintenta BOCG original aplazado."
       },
       {
-        "identity": "congreso-14-20200220-s10-v1",
+        "identity": "congreso-14-20230124-s230-v1",
         "sources": [
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-87",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-88",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-89"
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"
         ],
-        "finding": "Arts.175–177 originales y consolidados: información incluso sin asesoramiento, recomendación personalizada cuando se asesora, documento previo en soporte duradero y exención de grandes riesgos."
+        "finding": "Art.72 original RDL20/2022: tipos 0/5%, productos delimitados, plazo inicial y condición inflación; traslado íntegro al consumidor. Redacción posteriormente modificada; no se afirma tipo actual."
       }
     ],
-    "notes": "Contraste directo HTML BOE en tres identidades elegibles, condiciones esenciales y alcance de medidas. Sin nueva adquisición. Sin revisar fuentes aplazadas, sin sumar revisiones sin novedades. Conserva tareas complementarias, cola e historial. No se certifican íntegramente los instrumentos ni se alteran votos. Revisión de artículos originales y consolidados acotada; no se afirma ausencia de reformas futuras.",
+    "blockedSources": [
+      {
+        "identity": "congreso-15-20260922-s199-v1",
+        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+        "nextEligibleOn": "2026-12-13"
+      },
+      {
+        "identity": "congreso-15-20260922-s199-v2",
+        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+        "nextEligibleOn": "2026-12-13"
+      }
+    ],
+    "notes": "Contraste directo HTML BOE; boletín parlamentario de toma en consideración localizado por índice oficial, sin confirmar fase posterior de dos expedientes por fallo de acceso directo. No se reintenta BOCG original aplazado. Tres precisiones, sin nueva adquisición, sin incrementar contadores ni alterar votos. Conserva cola y tareas complementarias. No certifica vigencia íntegra ni cierra fichas. Sin publicación.",
     "branch": "audit/lote-19-precisiones-esenciales",
     "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
   },
@@ -378,7 +388,14 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "expedienteDirectSourceRetry": {
+        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+        "reason": "Acceso directo al expediente fallido; contraste alternativo de legislación disponible.",
+        "attempts": 1,
+        "nextEligibleOn": "2026-12-13",
+        "scope": "Solo esta URL; no bloquear otras fuentes elegibles."
+      }
     },
     {
       "identity": "congreso-15-20260922-s199-v1",
@@ -404,7 +421,14 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "expedienteDirectSourceRetry": {
+        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+        "reason": "Acceso directo al expediente fallido; contraste alternativo de legislación disponible.",
+        "attempts": 1,
+        "nextEligibleOn": "2026-12-13",
+        "scope": "Solo esta URL; no bloquear otras fuentes elegibles."
+      }
     },
     {
       "identity": "congreso-15-20260210-s157-v1",
@@ -7441,6 +7465,85 @@
       "notes": "Contraste directo HTML BOE en tres identidades elegibles, condiciones esenciales y alcance de medidas. Sin nueva adquisición. Sin revisar fuentes aplazadas, sin sumar revisiones sin novedades. Conserva tareas complementarias, cola e historial. No se certifican íntegramente los instrumentos ni se alteran votos. Revisión de artículos originales y consolidados acotada; no se afirma ausencia de reformas futuras.",
       "branch": "audit/lote-19-precisiones-esenciales",
       "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "adbbb892db10ebbe74456011a736a195a1752c19",
+        "runs": [
+          {
+            "id": 47701922105,
+            "conclusion": "success"
+          },
+          {
+            "id": 47701922108,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20260922-s199-v1",
+          "sources": [
+            "https://www.boe.es/eli/es/lo/2025/01/02/1/con",
+            "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+          ],
+          "finding": "Art. 5 LO1/2025 consolidado: negociación previa general, excepciones anteriores art.158 CC, filiación y protección de menores. BOCG B-297-2 indexado acredita toma en consideración. Acceso directo a expediente fallido; fase posterior no confirmada."
+        },
+        {
+          "identity": "congreso-15-20260922-s199-v2",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&lang=es&p=20261003&tn=0"
+          ],
+          "finding": "LGSS consolidada 03/10/2026, arts.207.2 y 208.2: coeficientes por meses de anticipación y períodos cotizados. No certificar estado posterior de expediente: acceso directo fallido. No se reintenta BOCG original aplazado."
+        },
+        {
+          "identity": "congreso-14-20230124-s230-v1",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"
+          ],
+          "finding": "Art.72 original RDL20/2022: tipos 0/5%, productos delimitados, plazo inicial y condición inflación; traslado íntegro al consumidor. Redacción posteriormente modificada; no se afirma tipo actual."
+        }
+      ],
+      "blockedSources": [
+        {
+          "identity": "congreso-15-20260922-s199-v1",
+          "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "nextEligibleOn": "2026-12-13"
+        },
+        {
+          "identity": "congreso-15-20260922-s199-v2",
+          "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "nextEligibleOn": "2026-12-13"
+        }
+      ],
+      "notes": "Contraste directo HTML BOE; boletín parlamentario de toma en consideración localizado por índice oficial, sin confirmar fase posterior de dos expedientes por fallo de acceso directo. No se reintenta BOCG original aplazado. Tres precisiones, sin nueva adquisición, sin incrementar contadores ni alterar votos. Conserva cola y tareas complementarias. No certifica vigencia íntegra ni cierra fichas. Sin publicación.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
     }
   ],
   "reviewPolicy": {
@@ -8019,13 +8122,16 @@
           "congreso-15-20250122-s89-v1",
           "congreso-14-20210128-s70-v1",
           "congreso-14-20220125-s146-v5",
-          "congreso-14-20200220-s10-v1"
+          "congreso-14-20200220-s10-v1",
+          "congreso-15-20260922-s199-v1",
+          "congreso-15-20260922-s199-v2",
+          "congreso-14-20230124-s230-v1"
         ],
         "pr": 52,
-        "previousValidatedHead": "ecd17fa693bb283df780f6ec6c4f9aa22b34ab99",
+        "previousValidatedHead": "adbbb892db10ebbe74456011a736a195a1752c19",
         "previousValidatedRuns": [
-          47694244541,
-          47694244550
+          47701922105,
+          47701922108
         ]
       }
     ],

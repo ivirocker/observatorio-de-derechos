@@ -112,3 +112,18 @@ it('mantiene condiciones y excepciones esenciales de Gibraltar, recarga y seguro
     expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
   }
 });
+
+
+it('separa propuestas de familia y jubilación del derecho aplicable y acota el IVA histórico', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-15-20260922-s199-v1","phrase":"excepciones ya previstas","source":"https://www.boe.es/eli/es/lo/2025/01/02/1/con"},{"id":"congreso-15-20260922-s199-v2","phrase":"versión consolidada de 3 de octubre de 2026","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&lang=es&p=20261003&tn=0"},{"id":"congreso-14-20230124-s230-v1","phrase":"trasladar toda la rebaja fiscal al consumidor","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe('approved');
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});
