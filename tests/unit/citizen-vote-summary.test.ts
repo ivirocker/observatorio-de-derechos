@@ -182,3 +182,20 @@ it('separa la propuesta, el resultado y la caducidad de los actos del lote 5', (
   }
   expect(fact('congreso-14-20230518-s262-v2')?.contentPending).toBe(true);
 });
+
+
+it('delimita las medidas históricas y no convierte el voto en vigencia actual (lote 6)', () => {
+  const rows = ['2022','2023'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-14-20230124-s230-v3')?.consequence).toContain('110 euros mensuales');
+  expect(fact('congreso-14-20230124-s230-v1')?.consequence).toContain('No es una subida adicional');
+  expect(fact('congreso-14-20220825-s196-v2')?.consequence).toContain('No son descuentos directos');
+  expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('LO 12/2022');
+  for(const n of [1,2]) {
+    const item = fact('congreso-14-20220203-s149-v'+n);
+    expect(item?.outcome).toBe('rejected');
+    expect(item?.consequence).toContain('LO 4/2022');
+  }
+  expect(fact('congreso-14-20220203-s149-v2')?.contentPending).toBe(true);
+});
