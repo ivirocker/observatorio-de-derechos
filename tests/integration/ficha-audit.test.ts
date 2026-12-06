@@ -127,3 +127,18 @@ it('separa propuestas de familia y jubilación del derecho aplicable y acota el 
     expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
   }
 });
+
+
+it('distingue el cese escalonado de mascarillas y las medidas salariales y fiscales históricas de 2020', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-14-20220201-s147-v3","phrase":"8 de febrero de 2023","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2023-3292"},{"id":"congreso-14-20200204-s5-v6","phrase":"13.300 euros","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe('approved');
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});

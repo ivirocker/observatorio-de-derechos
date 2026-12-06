@@ -6,9 +6,9 @@ Los controles de «Más filtros» conservan sus ayudas adyacentes y vinculadas a
 
 ## Logotipo oficial
 
-La identidad aprobada el 6 de diciembre de 2026 en Madrid es una O inspirada en el hemiciclo del Congreso. La PWA, el favicon, los accesos del sistema y la vista previa social usan la O sola. La cabecera, el pie, la página 404 y los estados de carga muestran la versión con ojo, con un contorno sutil que delimita el fondo azul marino en modo oscuro. La cabecera conserva el nombre accesible en pantallas estrechas.
+La identidad es una O inspirada en el hemiciclo del Congreso, sin ojo en ninguna variante. La cabecera, el pie, la página 404 y la carga comparten la misma marca que la PWA, el favicon y la vista previa social. En modo oscuro, un contorno sutil delimita el fondo azul marino. La cabecera conserva el nombre accesible en pantallas estrechas.
 
-La geometría de ambas variantes vive en [el módulo de marca](../config/brand-mark.ts). Se regenera con `node automation/brand/generate.ts` y el Chromium de Playwright. El icono adaptable mantiene el símbolo completo en el círculo seguro; el icono para iOS usa fondo opaco. El favicon no cambia al alternar tema. Se conserva el [original anterior](../design/brand/original.jpg) sin modificar.
+La geometría vive en [el módulo de marca](../config/brand-mark.ts). Se regenera con `node automation/brand/generate.ts` y el Chromium de Playwright. Los iconos de instalación reducen el símbolo un 22 % sin reducir el fondo; Android mantiene así un margen adicional dentro de la zona segura de recorte. El icono para iOS usa fondo opaco. El favicon no cambia al alternar tema. Se conserva el [original anterior](../design/brand/original.jpg) sin modificar.
 
 ## Tipografía y componentes
 

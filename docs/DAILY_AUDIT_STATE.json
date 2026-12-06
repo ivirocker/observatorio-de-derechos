@@ -20,9 +20,9 @@
     "mode": "AUDITAR",
     "status": "prepared-ci-pending",
     "publicationStatus": "not-authorized",
-    "reviewedReports": 3,
+    "reviewedReports": 2,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 3,
+    "correctedInPreparedPR": 2,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -41,14 +41,14 @@
     ],
     "previousValidation": {
       "pr": 52,
-      "head": "adbbb892db10ebbe74456011a736a195a1752c19",
+      "head": "0768236b54fae0165925389dc2b13f0ee0165566",
       "runs": [
         {
-          "id": 47701922105,
+          "id": 47706785614,
           "conclusion": "success"
         },
         {
-          "id": 47701922108,
+          "id": 47706785580,
           "conclusion": "success"
         }
       ],
@@ -56,43 +56,43 @@
     },
     "documentaryEvidenceApplied": [
       {
-        "identity": "congreso-15-20260922-s199-v1",
+        "identity": "congreso-14-20220201-s147-v3",
         "sources": [
-          "https://www.boe.es/eli/es/lo/2025/01/02/1/con",
-          "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-3292"
         ],
-        "finding": "Art. 5 LO1/2025 consolidado: negociación previa general, excepciones anteriores art.158 CC, filiación y protección de menores. BOCG B-297-2 indexado acredita toma en consideración. Acceso directo a expediente fallido; fase posterior no confirmada."
+        "finding": "RD286/2022 art. único, RD65/2023 y acuerdo SND/726/2023: distinguir fin de obligación general en transporte (08/02/2023) y cese del régimen extraordinario (05/07/2023). No extrapolar a nuevas medidas sanitarias."
       },
       {
-        "identity": "congreso-15-20260922-s199-v2",
+        "identity": "congreso-14-20200204-s5-v6",
         "sources": [
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&lang=es&p=20261003&tn=0"
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1652"
         ],
-        "finding": "LGSS consolidada 03/10/2026, arts.207.2 y 208.2: coeficientes por meses de anticipación y períodos cotizados. No certificar estado posterior de expediente: acceso directo fallido. No se reintenta BOCG original aplazado."
-      },
-      {
-        "identity": "congreso-14-20230124-s230-v1",
-        "sources": [
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"
-        ],
-        "finding": "Art.72 original RDL20/2022: tipos 0/5%, productos delimitados, plazo inicial y condición inflación; traslado íntegro al consumidor. Redacción posteriormente modificada; no se afirma tipo actual."
+        "finding": "RDL18/2019 arts.2 y 4 y DT1; RD231/2020 art.3. Umbrales de módulos 2020 y SMI anual de 13.300 euros a jornada completa, distinguiendo norma posterior de mera prórroga."
       }
     ],
-    "blockedSources": [
-      {
-        "identity": "congreso-15-20260922-s199-v1",
-        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-        "nextEligibleOn": "2026-12-13"
-      },
-      {
-        "identity": "congreso-15-20260922-s199-v2",
-        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-        "nextEligibleOn": "2026-12-13"
-      }
-    ],
-    "notes": "Contraste directo HTML BOE; boletín parlamentario de toma en consideración localizado por índice oficial, sin confirmar fase posterior de dos expedientes por fallo de acceso directo. No se reintenta BOCG original aplazado. Tres precisiones, sin nueva adquisición, sin incrementar contadores ni alterar votos. Conserva cola y tareas complementarias. No certifica vigencia íntegra ni cierra fichas. Sin publicación.",
+    "mainReconciliation": {
+      "previousBase": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
+      "newBase": "68915703e5bae8ff113307f006d96c4098e67681",
+      "mainChangedFiles": [
+        "automation/brand/generate.ts",
+        "config/brand-mark.ts",
+        "docs/DESIGN_SYSTEM.md",
+        "public/brand/icon-180.png",
+        "public/brand/icon-192.png",
+        "public/brand/icon-512.png",
+        "public/brand/icon-maskable-512.png",
+        "public/brand/logo-dark.svg",
+        "public/brand/logo-light.svg",
+        "tests/e2e/publication.spec.ts",
+        "tests/e2e/pwa.spec.ts"
+      ],
+      "overlap": [],
+      "method": "Merge commit on audit branch; tree based on latest main with only the three audit files replaced; preserve both parents. No main write."
+    },
+    "notes": "Consulta directa de fuentes HTML del BOE. Dos precisiones materiales; no revisión integral ni actualización de votos. No hubo adquisición nueva. Se respetan los aplazamientos y los contadores; cola intacta. Se incorpora main a la rama de auditoría, no al revés.",
     "branch": "audit/lote-19-precisiones-esenciales",
-    "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
+    "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. NO PUBLICAR."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -7544,6 +7544,85 @@
       "notes": "Contraste directo HTML BOE; boletín parlamentario de toma en consideración localizado por índice oficial, sin confirmar fase posterior de dos expedientes por fallo de acceso directo. No se reintenta BOCG original aplazado. Tres precisiones, sin nueva adquisición, sin incrementar contadores ni alterar votos. Conserva cola y tareas complementarias. No certifica vigencia íntegra ni cierra fichas. Sin publicación.",
       "branch": "audit/lote-19-precisiones-esenciales",
       "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 2,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "0768236b54fae0165925389dc2b13f0ee0165566",
+        "runs": [
+          {
+            "id": 47706785614,
+            "conclusion": "success"
+          },
+          {
+            "id": 47706785580,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-14-20220201-s147-v3",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-3292"
+          ],
+          "finding": "RD286/2022 art. único, RD65/2023 y acuerdo SND/726/2023: distinguir fin de obligación general en transporte (08/02/2023) y cese del régimen extraordinario (05/07/2023). No extrapolar a nuevas medidas sanitarias."
+        },
+        {
+          "identity": "congreso-14-20200204-s5-v6",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1652"
+          ],
+          "finding": "RDL18/2019 arts.2 y 4 y DT1; RD231/2020 art.3. Umbrales de módulos 2020 y SMI anual de 13.300 euros a jornada completa, distinguiendo norma posterior de mera prórroga."
+        }
+      ],
+      "mainReconciliation": {
+        "previousBase": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
+        "newBase": "68915703e5bae8ff113307f006d96c4098e67681",
+        "mainChangedFiles": [
+          "automation/brand/generate.ts",
+          "config/brand-mark.ts",
+          "docs/DESIGN_SYSTEM.md",
+          "public/brand/icon-180.png",
+          "public/brand/icon-192.png",
+          "public/brand/icon-512.png",
+          "public/brand/icon-maskable-512.png",
+          "public/brand/logo-dark.svg",
+          "public/brand/logo-light.svg",
+          "tests/e2e/publication.spec.ts",
+          "tests/e2e/pwa.spec.ts"
+        ],
+        "overlap": [],
+        "method": "Merge commit on audit branch; tree based on latest main with only the three audit files replaced; preserve both parents. No main write."
+      },
+      "notes": "Consulta directa de fuentes HTML del BOE. Dos precisiones materiales; no revisión integral ni actualización de votos. No hubo adquisición nueva. Se respetan los aplazamientos y los contadores; cola intacta. Se incorpora main a la rama de auditoría, no al revés.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. NO PUBLICAR."
     }
   ],
   "reviewPolicy": {
@@ -8125,13 +8204,15 @@
           "congreso-14-20200220-s10-v1",
           "congreso-15-20260922-s199-v1",
           "congreso-15-20260922-s199-v2",
-          "congreso-14-20230124-s230-v1"
+          "congreso-14-20230124-s230-v1",
+          "congreso-14-20220201-s147-v3",
+          "congreso-14-20200204-s5-v6"
         ],
         "pr": 52,
-        "previousValidatedHead": "adbbb892db10ebbe74456011a736a195a1752c19",
+        "previousValidatedHead": "0768236b54fae0165925389dc2b13f0ee0165566",
         "previousValidatedRuns": [
-          47701922105,
-          47701922108
+          47706785614,
+          47706785580
         ]
       }
     ],

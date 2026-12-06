@@ -245,7 +245,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Prorrogar determinadas medidas fiscales y de cotización, y actualizar coeficientes catastrales para 2020.",
     "affected": "Contribuyentes afectados por los regímenes tributarios y personas o empresas sujetas a las reglas de cotización prorrogadas.",
-    "consequence": "La disposición adicional quinta prorrogó temporalmente el salario mínimo de 2019 hasta que se aprobara el de 2020; no aprobó una nueva cuantía. El RD 231/2020, publicado el 5 de febrero, fijó después 950 euros mensuales con efectos desde el 1 de enero de 2020. Los artículos 2 y 4 del decreto también prorrogaron determinados límites de los regímenes de IRPF e IVA. Son medidas históricas.",
+    "consequence": "La disposición adicional quinta prorrogó temporalmente el salario mínimo de 2019 hasta que se aprobara el de 2020; no aprobó una nueva cuantía. El RD 231/2020, publicado el 5 de febrero, fijó después 950 euros mensuales con efectos desde el 1 de enero de 2020. Para jornada completa, el RD 231/2020 estableció un mínimo anual de 13.300 euros. Los artículos 2 y 4 del decreto convalidado mantuvieron para 2020 determinados límites de acceso a módulos: en IRPF, 250.000 y 125.000 euros en las magnitudes de ingresos correspondientes y 250.000 euros en compras; en IVA, 250.000 euros para las magnitudes de los regímenes especiales afectados. Son umbrales de acceso sujetos a otros requisitos, no cantidades exentas de impuestos. La disposición transitoria primera estableció un mes desde el día siguiente a la publicación para renuncias y revocaciones de esos regímenes en 2020. Son medidas históricas, no umbrales o salarios actuales.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
@@ -308,9 +308,10 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener medidas sanitarias urgentes frente a la COVID-19, entre ellas las relativas al uso de mascarillas en el marco original.",
     "affected": "Personas sujetas a las medidas sanitarias y colectivos contemplados en el decreto.",
-    "consequence": "La convalidación mantuvo la obligación de mascarilla para personas desde seis años, incluso en exteriores, con las excepciones del artículo 6 de la Ley 2/2021. Desde el 10 de febrero de 2022 el RD 115/2022 redujo la obligación exterior a ciertos eventos multitudinarios; posteriormente el RD 286/2022 sustituyó esa regulación. El acuerdo publicado por Orden SND/726/2023 puso fin a las obligaciones de mascarilla de aquel régimen de crisis sanitaria.",
+    "consequence": "La convalidación mantuvo la obligación de mascarilla para personas desde seis años, incluso en exteriores, con las excepciones del artículo 6 de la Ley 2/2021. Desde el 10 de febrero de 2022 el RD 115/2022 redujo la obligación exterior a ciertos eventos multitudinarios; desde el 20 de abril de 2022 el RD 286/2022 limitó la obligación a determinados centros sanitarios, zonas compartidas de centros sociosanitarios para trabajadores y visitantes, y medios de transporte incluidos en la norma, con excepciones. El RD 65/2023 suprimió la obligación general en el transporte desde el 8 de febrero de 2023, manteniéndola en los supuestos sanitarios y sociosanitarios previstos. El acuerdo publicado el 5 de julio de 2023 por Orden SND/726/2023 puso fin a las obligaciones de mascarilla de aquel régimen de crisis sanitaria. Estas fechas no excluyen medidas sanitarias posteriores adoptadas bajo otros fundamentos.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856",
     "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-3292",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21307",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-2062",

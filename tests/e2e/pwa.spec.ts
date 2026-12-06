@@ -56,35 +56,44 @@ test('el modo móvil Chromium lee el manifiesto instalable y recarga una ficha s
   }
 });
 
-test('el icono adaptable conserva toda la marca dentro de la zona segura', async ({ page }) => {
+test('los iconos instalados dejan margen alrededor de la O, incluso al recortarlos', async ({ page }) => {
   await page.goto('./');
-  const { outside, ink, transparent, center } = await page.evaluate(async () => {
-    const size = 512;
+  const icons = await page.evaluate(async () => Promise.all([
+    ['icon-180.png', 180, true],
+    ['icon-192.png', 192, false],
+    ['icon-512.png', 512, false],
+    ['icon-maskable-512.png', 512, true],
+  ].map(async ([name, size, opaque]) => {
     const image = new Image();
-    image.src = new URL('brand/icon-maskable-512.png', document.baseURI).href;
+    image.src = new URL('brand/' + name, document.baseURI).href;
     await image.decode();
     const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = size;
+    const side = Number(size);
+    canvas.width = canvas.height = side;
     const context = canvas.getContext('2d')!;
     context.drawImage(image, 0, 0);
-    const { data } = context.getImageData(0, 0, size, size);
-    let outside = 0;
+    const { data } = context.getImageData(0, 0, side, side);
+    let radius = 0;
     let ink = 0;
     let transparent = 0;
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3] !== 255) transparent += 1;
-      if (data[i] === 8 && data[i + 1] === 36 && data[i + 2] === 61) continue;
+      // El verde de los dos trazos es claro; el fondo azul marino no cuenta.
+      if (data[i + 1]! <= 90 || data[i + 3] !== 255) continue;
       ink += 1;
       const pixel = i / 4;
-      if (Math.hypot(pixel % size + 0.5 - size / 2, Math.floor(pixel / size) + 0.5 - size / 2) > size * 0.4) outside += 1;
+      radius = Math.max(radius, Math.hypot(pixel % side + 0.5 - side / 2, Math.floor(pixel / side) + 0.5 - side / 2));
     }
-    const centerIndex = (size / 2 * size + size / 2) * 4;
-    return { outside, ink, transparent, center: Array.from(data.subarray(centerIndex, centerIndex + 4)) };
-  });
-  expect(ink).toBeGreaterThan(10_000);
-  expect(outside).toBe(0);
-  expect(transparent).toBe(0);
-  expect(center).toEqual([8, 36, 61, 255]);
+    const centerIndex = (side / 2 * side + side / 2) * 4;
+    return { name, radius: radius / side, ink: ink / (side * side), transparent, opaque, center: Array.from(data.subarray(centerIndex, centerIndex + 4)) };
+  })));
+  for (const { name, radius, ink, transparent, opaque, center } of icons) {
+    expect(ink, String(name)).toBeGreaterThan(0.06);
+    expect(radius, String(name)).toBeGreaterThan(0.24);
+    expect(radius, String(name)).toBeLessThan(0.27);
+    expect(center).toEqual([8, 36, 61, 255]);
+    if (opaque) expect(transparent).toBe(0);
+  }
 });
 
 test('reutiliza por huella los fragmentos validados con una sola consulta del manifiesto', async ({ page }) => {
