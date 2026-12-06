@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-06 · Una cabecera para las cuatro secciones
+
+- Novedades, Comparar y Mi espacio adoptan el estilo de Votaciones con un componente común, sin cambiar sus funciones ni las métricas del catálogo.
+
 ## 2026-12-06 · Mi espacio
 
 - Cabecera editorial común, tarjetas compactas de favoritos y un único mensaje si todavía no hay nada guardado. Importación, exportación y borrado en un apartado plegable.

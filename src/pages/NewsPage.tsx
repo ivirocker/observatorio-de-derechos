@@ -1,3 +1,4 @@
+import { SectionHero } from '../components/SectionHero';
 import type { DocumentedNews } from '../data/use-documented-news';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
@@ -92,12 +93,11 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     try{sessionStorage.setItem('observatorio-news-scroll',JSON.stringify({path:back,y:window.scrollY,id:item.id,offset:el.getBoundingClientRect().top}));}catch{/* restricted storage */}
   };
   const dateLabel=(date:string)=>date===today?'Hoy':date===newsStart(today,2)?'Ayer':formatDate(date);
-  return <section className="shell page content-section news-page">
-    <header className="vote-index-header news-heading">
-      <h1>Novedades</h1>
-      <p className="lead">Descubre qué se ha votado y qué cambios pueden afectar a tus derechos.</p>
-      <p className="vote-coverage">Registro parcial desde 2020.{checkedOn && <> Última consulta del Congreso: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</>}</p>
-    </header>
+  return <section className="shell page content-section section-screen news-page">
+    <SectionHero title="Novedades" kicker="Actualidad y archivo" art="news"
+      lines={['Lo nuevo.', 'Lo que cambia.']}
+      description="Descubre qué se ha votado y qué cambios pueden afectar a tus derechos."
+      coverage={<><span>Registro parcial desde 2020.</span>{checkedOn && <span>Última consulta del Congreso: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</span>}</>} />
     <div className="news-controls">
       {eventId&&<div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
       <label className="field news-search"><span>Buscar novedades</span><input type="search" value={q} maxLength={180} placeholder="Título, tema o colectivo…" onChange={event=>change({q:event.currentTarget.value,event:'',on:''})}/></label>

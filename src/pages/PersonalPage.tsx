@@ -1,3 +1,4 @@
+import { SectionHero } from '../components/SectionHero';
 import { voteTopicEntries,voteTopics } from '../../shared/model/vote-topics.ts';
 import { backupMaxBytes,exportLibrary,importLibrary,type Library } from '../data/personal-library';
 import { madridDay,recentVoteCounts } from '../data/recent-votes';
@@ -53,12 +54,11 @@ export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly
   const topicChooser = <button type="button" className="button" aria-expanded={choosingTopics} aria-controls="personal-topic-picker"
     onClick={() => setChoosingTopics(!choosingTopics)}>{choosingTopics ? 'Cerrar selector de temas' : 'Elegir temas'}</button>;
 
-  return <section className="shell content-section page personal-page">
-    <header className="vote-index-header personal-heading">
-      <h1>Mi espacio</h1>
-      <p className="lead">Tus votaciones favoritas, temas y búsquedas.</p>
-      <p className="vote-coverage">{personal.persistent ? 'Guardado en este dispositivo' : 'Almacenamiento restringido: las selecciones solo duran esta sesión.'}</p>
-    </header>
+  return <section className="shell content-section page section-screen personal-page">
+    <SectionHero title="Mi espacio" kicker="Tu selección personal" art="personal"
+      lines={['Lo que sigues.', 'Lo que guardas.']}
+      description="Tus votaciones favoritas, temas y búsquedas."
+      coverage={<span>{personal.persistent ? 'Guardado en este dispositivo' : 'Almacenamiento restringido: las selecciones solo duran esta sesión.'}</span>} />
 
     {!hasSaved && <section className="personal-section personal-panel personal-welcome" aria-labelledby="personal-empty-heading">
       <h2 id="personal-empty-heading">Aún no tienes nada guardado</h2>
