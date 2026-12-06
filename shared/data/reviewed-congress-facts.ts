@@ -145,17 +145,19 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Prorrogar determinadas medidas fiscales y de cotización, y actualizar coeficientes catastrales para 2020.",
     "affected": "Contribuyentes afectados por los regímenes tributarios y personas o empresas sujetas a las reglas de cotización prorrogadas.",
-    "consequence": "Se mantuvo el decreto, incluidas las medidas transitorias para 2020. No todas sus disposiciones tenían la misma duración.",
+    "consequence": "La disposición adicional quinta prorrogó temporalmente el salario mínimo de 2019 hasta que se aprobara el de 2020; no aprobó una nueva cuantía. El RD 231/2020, publicado el 5 de febrero, fijó después 950 euros mensuales con efectos desde el 1 de enero de 2020. Los artículos 2 y 4 del decreto también prorrogaron determinados límites de los regímenes de IRPF e IVA. Son medidas históricas.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1652"
     ],
     "law": {
       "title": "Real Decreto-ley 18/2019",
       "publishedOn": "2019-12-28",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210128-s70-v1": {
     "subject": "Real Decreto-ley 38/2020,",
@@ -164,7 +166,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Adaptar el marco jurídico español al fin del periodo transitorio del Brexit; contiene medidas en materias como asistencia sanitaria y Seguridad Social.",
     "affected": "Personas, trabajadores y operadores económicos afectados por la nueva situación del Reino Unido, según cada disposición.",
-    "consequence": "Se convalidó el régimen de adaptación. La aplicación concreta dependía de las condiciones y plazos de cada medida.",
+    "consequence": "El texto original del artículo 10 permitió computar determinados periodos de cotización británicos hasta el 31 de diciembre de 2020, bajo los requisitos de nacionalidad, residencia y última cotización aplicables; previó una regla específica para trabajadores fronterizos de Gibraltar. El artículo 11 reguló inicialmente la continuidad sanitaria hasta el 30 de junio de 2021 con reciprocidad y reembolso. No describe el régimen actual, que requiere revisar los acuerdos y modificaciones posteriores.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266",
@@ -174,7 +176,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 38/2020",
       "publishedOn": "2020-12-30",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210128-s70-v3": {
     "subject": "Real Decreto-ley 36/2020,",
@@ -202,17 +205,21 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener medidas sanitarias urgentes frente a la COVID-19, entre ellas las relativas al uso de mascarillas en el marco original.",
     "affected": "Personas sujetas a las medidas sanitarias y colectivos contemplados en el decreto.",
-    "consequence": "Se convalidó el decreto en febrero de 2022. No debe interpretarse como una obligación sanitaria vigente en la actualidad.",
+    "consequence": "La convalidación mantuvo la obligación de mascarilla para personas desde seis años, incluso en exteriores, con las excepciones del artículo 6 de la Ley 2/2021. Desde el 10 de febrero de 2022 el RD 115/2022 redujo la obligación exterior a ciertos eventos multitudinarios; posteriormente el RD 286/2022 sustituyó esa regulación. El acuerdo publicado por Orden SND/726/2023 puso fin a las obligaciones de mascarilla de aquel régimen de crisis sanitaria.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21307",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-2062",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6449",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-15552"
     ],
     "law": {
       "title": "Real Decreto-ley 30/2021",
       "publishedOn": "2021-12-23",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21307"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220125-s146-v1": {
     "subject": "Real Decreto-ley 31/2021,",
@@ -221,7 +228,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Modificar el régimen económico y fiscal de Canarias y establecer un nuevo plazo de renuncia o revocación en determinados regímenes tributarios.",
     "affected": "Contribuyentes y operadores económicos incluidos en las disposiciones fiscales afectadas.",
-    "consequence": "Se convalidaron esas modificaciones y el nuevo plazo. No implica una reducción fiscal general para todos los contribuyentes.",
+    "consequence": "La disposición adicional segunda amplió hasta el 31 de enero de 2022 el plazo para renunciar o revocar la opción por módulos del IRPF y determinados regímenes especiales de IVA; las opciones anteriores de diciembre de 2021 también se consideraban presentadas en plazo. El artículo único modificó el régimen canario con efectos desde el 1 de enero de 2022 y condicionantes expresos. No era una rebaja fiscal universal ni un plazo actual.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21654",
@@ -231,7 +238,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 31/2021",
       "publishedOn": "2021-12-29",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21654"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220125-s146-v3": {
     "subject": "Real Decreto-ley 28/2021,",
@@ -240,7 +248,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Establecer medidas complementarias de reparación y recuperación por la erupción volcánica de La Palma.",
     "affected": "Personas, actividades económicas y administraciones afectadas por la emergencia, en los términos del decreto.",
-    "consequence": "Se mantuvieron las medidas de recuperación previstas. El acceso a cada apoyo dependía de sus requisitos específicos.",
+    "consequence": "El decreto mantuvo medidas específicas de recuperación. Su artículo 5 permitió exonerar de cotización a autónomos del Régimen Especial de Trabajadores del Mar que acreditasen recibir ayudas por paralización de la flota, en las condiciones del RDL 18/2021; esas ayudas eran incompatibles con la prestación por cese de actividad en el supuesto descrito. No era una exención general ni se acredita su aplicación actual.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1419",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-20877",
@@ -250,7 +258,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 28/2021",
       "publishedOn": "2021-12-18",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-20877"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220125-s146-v5": {
     "subject": "Real Decreto-ley 29/2021,",
@@ -259,7 +268,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Impulsar la movilidad eléctrica, el autoconsumo y el despliegue de energías renovables mediante medidas regulatorias y de fomento.",
     "affected": "Usuarios y operadores de los ámbitos energético y de movilidad afectados por las disposiciones.",
-    "consequence": "Se convalidó el marco de medidas energéticas; no equivale a conceder automáticamente ayudas o descuentos individuales.",
+    "consequence": "El artículo 3 introdujo el apartado 5 del artículo 48 de la Ley del Sector Eléctrico: sustituyó determinadas licencias previas de puntos de recarga por declaración responsable, salvo en edificios del patrimonio histórico-artístico declarados bien de interés cultural. Se mantienen los requisitos legales y las facultades de inspección. No implica concesión automática de ayudas.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1420",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096",
@@ -269,7 +278,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 29/2021",
       "publishedOn": "2021-12-22",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230124-s230-v1": {
     "subject": "Real Decreto-ley 20/2022,",
@@ -563,16 +573,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Modificar la iniciativa de eutanasia mediante las enmiendas llegadas al Congreso, entre ellas la precisión del acceso a las instrucciones previas del paciente.",
     "affected": "Pacientes y profesionales sanitarios.",
-    "consequence": "Se aprobó el bloque de cambios. La aprobación del texto de conjunto fue otra votación de la sesión.",
+    "consequence": "Se aprobó el bloque de cambios, pero la aprobación final de conjunto fue otra votación de la sesión. La posterior LO 3/2021 entró en vigor con carácter general el 25 de junio de 2021, salvo el artículo 17. Sigue pendiente el cotejo individual de las enmiendas: no atribuir a este bloque por sí solo todos los efectos de la ley.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
     ],
     "part": "Votación en bloque de las enmiendas",
     "dossier": "122/000020",
     "contentPending": true,
-    "detailReason": "Falta cotejar por separado la redacción y el alcance de todas las enmiendas."
+    "detailReason": "Falta cotejar por separado la redacción y el alcance de todas las enmiendas.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210318-s85-v3": {
     "subject": "sobre el cumplimiento del artículo 27.1 y 27.2",
@@ -756,11 +768,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Adaptar la organización judicial al nuevo modelo de Registro Civil y modificar disposiciones penales relativas al blanqueo de capitales.",
     "affected": "Usuarios del Registro Civil, personal de Justicia y sujetos afectados por la regulación penal del blanqueo.",
-    "consequence": "El Congreso aprobó el conjunto. La reforma se publicó como Ley Orgánica 6/2021, distinta de la Ley 6/2021 ordinaria.",
+    "consequence": "El conjunto se aprobó y culminó en la LO 6/2021, vigente desde el 30 de abril de 2021. Introdujo el artículo 439 bis de la LOPJ, separando las oficinas del Registro Civil de las oficinas judiciales, y modificó normas de personal. Su artículo segundo agravó determinados supuestos de blanqueo de capitales. Es distinta de la Ley 6/2021 ordinaria del Registro Civil.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=32",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=32",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6945"
     ],
     "part": "Votación de conjunto",
     "dossier": "122/000131",
@@ -768,7 +781,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Ley Orgánica 6/2021",
       "publishedOn": "2021-04-29",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210318-s85-v12": {
     "subject": "Proposición de Ley Orgánica de regulación de la eutanasia",
@@ -1038,11 +1052,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó la toma en consideración.",
     "proposal": "Iniciar el debate legislativo de una proposición de ley orgánica para regular la ayuda para morir.",
     "affected": "Pacientes y profesionales sanitarios afectados por la futura regulación.",
-    "consequence": "La Cámara aceptó iniciar la tramitación, sin crear por sí misma los derechos o condiciones propuestos.",
+    "consequence": "La toma en consideración abrió el trámite legislativo, sin crear por sí sola el derecho. El texto posterior culminó en la LO 3/2021, publicada el 25 de marzo de 2021 y con entrada en vigor general el 25 de junio de 2021 (artículo 17 desde el 26 de marzo). La ley establece requisitos y garantías; la aprobación inicial no equivale a la votación final.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=6",
     "sources": [
-      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=6"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=6",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+    ],
+    "reviewedOn": "2026-12-06",
+    "dossier": "122/000020"
   },
   "congreso-14-20200211-s6-v9": {
     "subject": "Estatuto de Autonomía de la Región de Murcia",
@@ -1076,7 +1093,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Incorporar directivas europeas sobre contratación pública sectorial, seguros privados, planes de pensiones y materias tributarias y fiscales.",
     "affected": "Operadores de contratación sectorial, asegurados, participantes en planes de pensiones y contribuyentes comprendidos.",
-    "consequence": "Se convalidó el decreto publicado el 5 de febrero de 2020; cada ámbito tenía disposiciones y plazos propios.",
+    "consequence": "Se convalidó el decreto. Entre las medidas del texto original, el artículo 175 exigió a los distribuidores de seguros identificar las necesidades del cliente y ofrecer información comprensible antes del contrato; el artículo 176 reguló un documento informativo para seguros distintos del seguro de vida. Existen excepciones y reglas específicas. La votación abarcó también otros sectores; no acredita el régimen vigente de todos ellos.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-2897",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-2897",
@@ -1086,7 +1103,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 3/2020",
       "publishedOn": "2020-02-05",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1651"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230124-s230-v3": {
     "subject": "Real Decreto-ley 1/2023",
