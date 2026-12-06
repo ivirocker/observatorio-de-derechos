@@ -275,3 +275,15 @@ it('explica el límite del complemento de apoyo al empleo sin eliminar el régim
   expect(fact?.consequence).toContain('disposición transitoria cuarta mantiene el régimen anterior');
   expect(fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#dt-4');
 });
+
+
+it('separa cuantías históricas de pensiones y aumentos salariales condicionados de 2020', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2020.json', 'utf8')), '2020');
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('5.538,40 euros');
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('2.683,34 euros mensuales');
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('no acredita que el pago se produjera');
+  expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('2,20 % global para un PIB del 2,1 %');
+  expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('no a cada nómina');
+});
