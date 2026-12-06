@@ -311,3 +311,19 @@ test('la anotación de suspensión del acta no se confunde con una abstención',
     }
   }
 });
+
+
+test('distingue la vacante histórica de una abstención o una ausencia nominal', async ({page}) => {
+  const groups=page.getByRole('region',{name:'Votos por grupo parlamentario'});
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    for(const id of ['congreso-14-20220825-s196-v2','congreso-14-20230518-s262-v2','congreso-14-20230214-s234-v1']) {
+      await page.goto('./#/parlamento/votaciones/'+id);
+      await expect(groups.getByText(/El acta nominal contiene 349 registros/)).toContainText('No equivale a una abstención');
+      await expect(groups.getByRole('link',{name:'Sentencia 18/2024'})).toHaveAttribute('href',/BOE-A-2024-3940/);
+    }
+    await page.goto('./#/parlamento/votaciones/congreso-14-20200211-s6-v10');
+    await expect(groups.getByText(/El listado nominal contiene 347 registros/)).toBeVisible();
+    await expect(groups.getByText(/El acta nominal contiene 349 registros/)).toHaveCount(0);
+  }
+});
