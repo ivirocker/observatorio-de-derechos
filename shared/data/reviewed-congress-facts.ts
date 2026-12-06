@@ -25,7 +25,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso convalidó el Real Decreto-ley 35/2020.",
     "proposal": "Medidas temporales de apoyo a actividades económicas durante la pandemia. Los artículos 1 a 4 regulaban solicitudes de reducción de renta del 50 % o moratoria de locales e industrias, según el tipo de arrendador y los requisitos de actividad. El artículo 7 establecía exoneraciones de cotización para determinados ERTE.",
     "affected": "Autónomos, pymes y arrendadores de locales de negocio e industrias; empresas y trabajadores de las actividades comprendidas en las medidas de empleo.",
-    "consequence": "En ausencia de acuerdo, frente a empresas, entidades públicas o grandes tenedores, el artículo 1 preveía reducción del 50 % o moratoria durante el estado de alarma y hasta cuatro meses adicionales. La solicitud debía formularse antes del 31 de enero de 2021; la suspensión de actividad o una caída de facturación de al menos el 75 % eran condiciones del artículo 3, junto con otros requisitos. Para otros arrendadores el artículo 2 preveía solicitar aplazamiento, no una rebaja obligatoria general. Son medidas históricas, no una ayuda abierta actualmente. El artículo 8 fue derogado por el RDL 5/2021.",
+    "consequence": "En ausencia de acuerdo, frente a empresas, entidades públicas o grandes tenedores, el artículo 1 preveía reducción del 50 % o moratoria durante el estado de alarma y hasta cuatro meses adicionales. La solicitud debía formularse antes del 31 de enero de 2021; la suspensión de actividad o una caída de facturación de al menos el 75 % eran condiciones del artículo 3, junto con otros requisitos. Para otros arrendadores el artículo 2 preveía solicitar aplazamiento, no una rebaja obligatoria general. El arrendador disponía de siete días hábiles para elegir entre reducción y moratoria; si no respondía, se aplicaba la solicitada. La moratoria no generaba intereses ni penalización y podía devolverse en dos años dentro de la vigencia del contrato. El artículo 6 excluía determinados supuestos de insolvencia del arrendador. El artículo 7 fijó exoneraciones empresariales del 85 % (menos de 50 trabajadores en alta el 29/02/2020) o 75 % (50 o más) para diciembre de 2020 y enero de 2021, con requisitos de actividad y ERTE. Son medidas históricas, no una ayuda abierta actualmente. El artículo 8 fue derogado por el RDL 5/2021.",
     "dossier": "130/000036",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1612",
     "sources": [
@@ -51,16 +51,17 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Congreso rechazó tomar en consideración la proposición de ley.",
-    "proposal": "Modificar el apartado primero de la disposición adicional séptima de la Ley 30/2014, fijando diciembre de 2023 como límite de adaptación de parques existentes, con acuerdos voluntarios con titulares de derechos o procedimientos de expropiación o rescate en su defecto. La iniciativa también proponía conservar los acuerdos voluntarios anteriores.",
+    "proposal": "Modificar el apartado primero de la disposición adicional séptima de la Ley 30/2014, sustituyendo el plazo de seis años desde la entrada en vigor de la ley por un plazo anterior a diciembre de 2023 y extendiendo la redacción a todos los parques nacionales. Los acuerdos voluntarios, la expropiación o el rescate subsidiarios y la conservación de acuerdos anteriores ya estaban previstos en la ley.",
     "affected": "Titulares de derechos y propietarios afectados por la adaptación de parques nacionales, así como personas que practicaban actividades recreativas reguladas en ellos.",
-    "consequence": "La propuesta fue rechazada el 7 de febrero de 2023, por lo que este acto no amplió el plazo ni autorizó la caza o pesca recreativas. La ley de referencia y sus restricciones deben consultarse por separado; no se atribuye al rechazo un cambio jurídico.",
+    "consequence": "La propuesta fue rechazada el 7 de febrero de 2023, por lo que este acto no amplió el plazo ni autorizó la caza o pesca recreativas. La disposición adicional séptima.1 mantenía un plazo máximo de seis años desde el 5 de diciembre de 2014, es decir, hasta el 5 de diciembre de 2020. El texto consolidado consultado conserva esa redacción. No se atribuye al rechazo un cambio jurídico ni se deduce de él la situación administrativa de cada parque.",
     "dossier": "122/000110",
     "resultSource": "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
       "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-1.PDF#page=2",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-2.PDF#page=1",
-      "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588"
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588#daseptima"
     ],
     "reviewedOn": "2026-12-06"
   },
