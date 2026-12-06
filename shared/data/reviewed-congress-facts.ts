@@ -1214,12 +1214,15 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "outcome": "approved",
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reordenar incentivos a la contratación estable mediante bonificaciones y mejorar la protección social de las personas artistas.",
-    "affected": "Empleadores, trabajadores y artistas comprendidos en el decreto.",
-    "consequence": "Se convalidó el decreto. En su texto original, el artículo 21 previó bonificaciones empresariales por contratación indefinida de desempleados de larga duración de 110 euros mensuales durante tres años, o 128 euros si eran mujeres o personas de 45 o más años. El artículo 9 exige con carácter general mantener el alta durante tres años, con excepciones. La disposición final 13 fijó la entrada en vigor general el 1 de septiembre de 2023, con otras fechas para medidas específicas. No acredita los importes actuales.",
+    "affected": "Empleadores, personas desempleadas, artistas y personal técnico y auxiliar de la actividad artística comprendidos en el decreto.",
+    "consequence": "Se convalidó el decreto. En su texto original, el artículo 21 previó bonificaciones empresariales por contratación indefinida de desempleados de larga duración de 110 euros mensuales durante tres años, o 128 euros si eran mujeres o personas de 45 o más años. El artículo 9 exige con carácter general mantener el alta durante tres años, con excepciones. La disposición final 13 fijó la entrada en vigor general el 1 de septiembre de 2023, con otras fechas para medidas específicas. El artículo 21 del texto consolidado consultado mantiene esas cuantías y exige inscripción como demandante de empleo durante al menos 12 de los 18 meses previos al contrato. La disposición transitoria primera mantiene el régimen anterior para incentivos derivados de contratos anteriores a la entrada en vigor. Por otra parte, desde el 1 de julio de 2023, la disposición adicional 51 de la LGSS establece una prestación especial por desempleo para artistas y personal técnico y auxiliar comprendidos en la relación laboral especial: 120 días de prestación, con 60 días de actividad artística en los 18 meses previos o 180 días de cotización artística en los seis años previos, no utilizados para un derecho anterior, además de los requisitos legales. La cuantía es el 80 % del IPREM mensual, o el 100 % cuando la base diaria media de los últimos 60 días de actividad artística supera los 60 euros. La opción por la prestación especial puede extinguir una prestación contributiva suspendida. Estos requisitos y cuantías figuran en el texto consolidado consultado; no certifican todos los incentivos del decreto ni el derecho de una persona concreta.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-625#a2-3",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-625#dt-1",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
     ],
     "law": {
       "title": "Real Decreto-ley 1/2023",
