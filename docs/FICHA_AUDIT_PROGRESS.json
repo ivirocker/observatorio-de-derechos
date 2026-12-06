@@ -3809,7 +3809,7 @@
   "lote07": {
     "reviewedOn": "2026-12-06",
     "pr": 49,
-    "head": "1654c03a483fe3e81699accb9eff5603fe8c0175",
+    "head": "6ff12a9ad88eb0664bcd02ba1186182f64ea4632",
     "baseValidatedHead": "e183da8641c34923b5a0fb1786342b7287967df3",
     "status": "testing; no publicar",
     "entries": [
@@ -4017,6 +4017,60 @@
         ]
       }
     ],
-    "notes": "16 fichas examinadas y corregidas editorialmente; no certificación integral. Cinco actos editoriales conservan recuentos existentes sin inventar grupos. La propuesta electoral rechazada conserva su identidad y resultado. Fuentes parlamentarias directas bloqueadas en seis casos; se mantienen fuentes BOE e índices oficiales disponibles."
+    "notes": "16 fichas examinadas y corregidas editorialmente; no certificación integral. Cinco actos editoriales conservan recuentos existentes sin inventar grupos. La propuesta electoral rechazada conserva su identidad y resultado. Fuentes parlamentarias directas bloqueadas en seis casos; se mantienen fuentes BOE e índices oficiales disponibles.",
+    "previousHead": "1654c03a483fe3e81699accb9eff5603fe8c0175",
+    "previousValidation": {
+      "head": "1654c03a483fe3e81699accb9eff5603fe8c0175",
+      "failedRun": 47655787899,
+      "failedJob": 146101754106,
+      "reason": "TS2345 en prueba de lecturas: tuple inferida como string[] con noUncheckedIndexedAccess. npm test superado; compilación previa a E2E fallida.",
+      "correctedCommit": "b2bab9596493702b834c69430c17d177e96b637d",
+      "correction": "as const conserva las seis comprobaciones y su tipo de tupla."
+    }
+  },
+  "lote08": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "6ff12a9ad88eb0664bcd02ba1186182f64ea4632",
+    "kind": "continuación documental, no repetir revisión completa",
+    "nominalPending": [
+      "congreso-14-20200204-s5-v6",
+      "congreso-14-20200211-s6-v10",
+      "congreso-14-20200220-s10-v1",
+      "congreso-14-20210128-s70-v1",
+      "congreso-14-20210318-s85-v11"
+    ],
+    "method": "Ejecutar cotejo independiente PDF/JSON con nombres, grupo, sentido, ausencias, SHA y totales; conservar evidencia. No certificar antes de leer resultado.",
+    "runs": [
+      47656586537,
+      47656586535,
+      47656586546
+    ],
+    "sourceChecks": [
+      {
+        "identity": "congreso-15-20251119-s148-v6",
+        "finding": "Índice Congreso confirma expediente 130/000025; BOE confirma 4930 euros de nivel mínimo estatal y 9859 de máximo. Acceso directo al expediente sigue fallido; no contar reintento adicional.",
+        "sources": [
+          "https://www.congreso.es/es/iniciativas-organo?_iniciativas_id=130%2F000025&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-21205"
+        ]
+      },
+      {
+        "identity": "voto-congreso-2024-01-18-articulo-49",
+        "finding": "Índice BOCG 56-4 confirma expediente 100/000001 y aprobación del 18/01/2024. Acceso directo sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-56-4.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v5",
+        "finding": "BOE art.3 del RDL29/2021 confirma excepción BIC, declaración responsable, control posterior y régimen art.53.",
+        "sources": [
+          "https://www.boe.es/eli/es/rdl/2021/12/21/29"
+        ]
+      }
+    ],
+    "status": "pending CI",
+    "notes": "Sin nuevas correcciones jurídicas acreditadas en este turno; contraste de afirmaciones ya preparadas y nuevo cotejo nominal aún no ejecutado completamente. No incrementar contador ni certificar nuevas fichas."
   }
 }
