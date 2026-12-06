@@ -76,3 +76,24 @@ it('conserva las precisiones materiales de pensiones y mecenazgo', async () => {
   expect(justice?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a20');
   expect(justice?.tallies).toMatchObject({for:172,against:171,abstentions:0});
 });
+
+
+it('distingue la recuperación posterior de lactancia y ayudas de transporte de la derogación original', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const findVote = (id: string) => votes.find(v => v.identity === id || v.id === id || v.aliases.includes(id));
+  const lactation = findVote('congreso-15-20240110-s15-v3');
+  const approved = findVote('congreso-15-20250212-s91-v12');
+  const rejected = findVote('congreso-15-20250122-s89-v1');
+  expect(lactation?.outcome).toBe('rejected');
+  expect(lactation?.explanation?.fact?.consequence).toContain('23 de mayo de 2024');
+  expect(lactation?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37');
+  expect(approved?.outcome).toBe('approved');
+  expect(rejected?.outcome).toBe('rejected');
+  for (const vote of [approved, rejected]) {
+    expect(vote?.explanation?.fact?.consequence).toContain('julio-diciembre de 2025');
+    expect(vote?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7');
+  }
+});

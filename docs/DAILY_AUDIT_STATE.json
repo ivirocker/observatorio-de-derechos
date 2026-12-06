@@ -20,9 +20,9 @@
     "mode": "AUDITAR",
     "status": "prepared-ci-pending",
     "publicationStatus": "not-authorized",
-    "reviewedReports": 2,
+    "reviewedReports": 3,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 2,
+    "correctedInPreparedPR": 3,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -33,32 +33,58 @@
       "latestRunIndependentlyEnumerated": true
     },
     "openPullRequests": [
+      52,
       43,
       44,
       45,
       46
     ],
-    "notes": "Sin nueva ejecución programada. PR43–46 antiguas ya incorporadas según registro; no integrar otra vez. Política esencial v1 aplicada; no reintentar fuentes aplazadas. Dos precisiones materiales preparadas, CI pendiente; resto de cola conservada. Sin recuentos nuevos ni certificación integral.",
+    "previousValidation": {
+      "pr": 52,
+      "head": "2b779ea758e3e72b5e4deebdea4f7bc0629685fd",
+      "runs": [
+        {
+          "id": 47686175529,
+          "conclusion": "success"
+        },
+        {
+          "id": 47686175516,
+          "conclusion": "success"
+        }
+      ],
+      "mergeable": true
+    },
     "documentaryEvidenceApplied": [
       {
-        "identity": "congreso-15-20240110-s15-v1",
+        "identity": "congreso-15-20240110-s15-v3",
         "sources": [
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a20",
-          "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2023/diciembre/20/regimen-fiscal-entidades-sin-fines-mecenazgo.html"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#ap",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#df-14",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
         ],
-        "finding": "IS art.20: 35→40%, fidelización 40→50%, límite de base 10→15%, ejercicios iniciados desde 2024."
+        "finding": "Derecho individual a acumulación recuperado el 23/05/2024; art.37.4 ET consultado en versión de 03/10/2026. No atribuir recuperación al RDL7/2023 derogado."
       },
       {
-        "identity": "congreso-14-20200204-s5-v3",
+        "identity": "congreso-15-20250212-s91-v12",
         "sources": [
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560"
         ],
-        "finding": "DA única: suspensión de reglas ordinarias solo en 2020, no derogación permanente."
+        "finding": "Artículo 7: ayudas de transporte territorial para segundo semestre de 2025; condiciones de cofinanciación y títulos. No tarifas vigentes de 2026."
+      },
+      {
+        "identity": "congreso-15-20250122-s89-v1",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7"
+        ],
+        "finding": "Artículo 21 del RDL9/2024 y artículo 7 del RDL1/2025: medidas recuperadas, no pérdida definitiva."
       }
     ],
-    "base": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
+    "notes": "Contraste directo HTML BOE y AEAT en esta convocatoria; se confirmó asimismo la evidencia del lote anterior (DA única RDL1/2020 y art.20 Ley49/2002). Tres ampliaciones materiales, sin recertificar integralmente. Se preservan los contadores, la cola y los aplazamientos. Sin nueva adquisición. Las PR43–46 antiguas ya integradas no deben duplicarse.",
     "branch": "audit/lote-19-precisiones-esenciales",
-    "resume": "Verificar CI del nuevo head y continuar pendientes esenciales; mantener aplazamientos y los contadores sin incrementos."
+    "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -7277,6 +7303,77 @@
       "base": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
       "branch": "audit/lote-19-precisiones-esenciales",
       "resume": "Verificar CI del nuevo head y continuar pendientes esenciales; mantener aplazamientos y los contadores sin incrementos."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "2b779ea758e3e72b5e4deebdea4f7bc0629685fd",
+        "runs": [
+          {
+            "id": 47686175529,
+            "conclusion": "success"
+          },
+          {
+            "id": 47686175516,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20240110-s15-v3",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#ap",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#df-14",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+          ],
+          "finding": "Derecho individual a acumulación recuperado el 23/05/2024; art.37.4 ET consultado en versión de 03/10/2026. No atribuir recuperación al RDL7/2023 derogado."
+        },
+        {
+          "identity": "congreso-15-20250212-s91-v12",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560"
+          ],
+          "finding": "Artículo 7: ayudas de transporte territorial para segundo semestre de 2025; condiciones de cofinanciación y títulos. No tarifas vigentes de 2026."
+        },
+        {
+          "identity": "congreso-15-20250122-s89-v1",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7"
+          ],
+          "finding": "Artículo 21 del RDL9/2024 y artículo 7 del RDL1/2025: medidas recuperadas, no pérdida definitiva."
+        }
+      ],
+      "notes": "Contraste directo HTML BOE y AEAT en esta convocatoria; se confirmó asimismo la evidencia del lote anterior (DA única RDL1/2020 y art.20 Ley49/2002). Tres ampliaciones materiales, sin recertificar integralmente. Se preservan los contadores, la cola y los aplazamientos. Sin nueva adquisición. Las PR43–46 antiguas ya integradas no deben duplicarse.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
     }
   ],
   "reviewPolicy": {
@@ -7849,7 +7946,16 @@
         "status": "ci-pending",
         "identities": [
           "congreso-15-20240110-s15-v1",
-          "congreso-14-20200204-s5-v3"
+          "congreso-14-20200204-s5-v3",
+          "congreso-15-20240110-s15-v3",
+          "congreso-15-20250212-s91-v12",
+          "congreso-15-20250122-s89-v1"
+        ],
+        "pr": 52,
+        "previousValidatedHead": "2b779ea758e3e72b5e4deebdea4f7bc0629685fd",
+        "previousValidatedRuns": [
+          47686175529,
+          47686175516
         ]
       }
     ],

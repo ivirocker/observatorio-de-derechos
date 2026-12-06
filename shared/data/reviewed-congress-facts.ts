@@ -1513,9 +1513,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
     "proposal": "Reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
     "affected": "Personas desempleadas y trabajadoras con derechos de conciliación, en los supuestos previstos.",
-    "consequence": "El decreto entró en vigor con carácter general el 21 de diciembre de 2023 y fue derogado el 12 de enero de 2024. Según su disposición final novena, la mayor parte del artículo segundo (reforma del subsidio) debía aplicarse desde el 1 de junio de 2024, fecha posterior a la derogación. El RDL 2/2024 recuperó parte de las medidas; no cabe afirmar que todas se perdieran definitivamente.",
+    "consequence": "El decreto entró en vigor con carácter general el 21 de diciembre de 2023 y fue derogado el 12 de enero de 2024. Según su disposición final novena, la mayor parte del artículo segundo (reforma del subsidio) debía aplicarse desde el 1 de junio de 2024, fecha posterior a la derogación. El RDL 2/2024 recuperó parte de las medidas. Desde el 23 de mayo de 2024, su artículo primero.Uno restableció la posibilidad de acumular el permiso de cuidado del lactante en jornadas completas por decisión de la persona trabajadora, sin depender de un acuerdo previo. Se mantiene en el artículo 37.4 del Estatuto de los Trabajadores: una hora de ausencia hasta los nueve meses, con las alternativas y condiciones legales; no fija un número universal de días acumulados. Es un derecho individual, y la limitación del disfrute simultáneo en la misma empresa requiere razones objetivas motivadas por escrito y un plan alternativo. La recuperación corresponde a la norma posterior, no al decreto derogado.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
     "sources": [
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#df-14",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#ap",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
@@ -1537,9 +1540,10 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Recuperar medidas de protección social y transporte. El artículo 65 del RDL 1/2025 fijó para 2025 una subida general del 2,8 % respecto de la cuantía a 31 de diciembre de 2024, con excepciones; las pensiones no contributivas de jubilación e invalidez se fijaron en 7.905,80 euros anuales.",
     "affected": "Pensionistas, usuarios de transporte y hogares que cumplan las condiciones de las medidas de vulnerabilidad.",
-    "consequence": "El Congreso mantuvo el decreto. Los artículos 64 a 66 produjeron efectos económicos desde el 1 de enero de 2025 (disposición final novena), aunque el decreto entró en vigor el 30 de enero. El porcentaje del 2,8 % se refiere a 2025, no a ejercicios posteriores. Los importes y requisitos dependen de cada disposición.",
+    "consequence": "El Congreso mantuvo el decreto. Los artículos 64 a 66 produjeron efectos económicos desde el 1 de enero de 2025 (disposición final novena), aunque el decreto entró en vigor el 30 de enero. El porcentaje del 2,8 % se refiere a 2025, no a ejercicios posteriores. En transporte colectivo autonómico y local, el artículo 7 estableció para julio-diciembre de 2025 ayudas para gratuidad infantil hasta los catorce años, 50 % para títulos joven y 20 % estatal para abonos y multiviaje ordinarios, condicionado este último a otro descuento autonómico o local de al menos el 20 %. Se aplicaba a servicios de administraciones beneficiarias y títulos elegibles, no a cualquier billete. Estos porcentajes corresponden a aquel período, no a tarifas de 2026.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867",
     "sources": [
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867"
     ],
@@ -1558,9 +1562,10 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
     "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación. El artículo 79 del RDL 9/2024 fijó la revalorización general de las pensiones contributivas y de Clases Pasivas de 2025 en el 2,8 % sobre la cuantía a 31 de diciembre de 2024, con excepciones.",
     "affected": "Pensionistas, usuarios de transporte, contribuyentes y hogares incluidos en las medidas.",
-    "consequence": "El Congreso derogó este decreto el 22 de enero; el acuerdo se publicó el 23 de enero de 2025. El artículo 65 del RDL 1/2025 recuperó la revalorización general del 2,8 %, con efectos económicos desde el 1 de enero de 2025. La derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
+    "consequence": "El Congreso derogó este decreto el 22 de enero; el acuerdo se publicó el 23 de enero de 2025. El artículo 65 del RDL 1/2025 recuperó la revalorización general del 2,8 %, con efectos económicos desde el 1 de enero de 2025. También se recuperó en el artículo 7 del RDL 1/2025 el esquema previsto en el artículo 21 del decreto derogado para julio-diciembre de 2025: ayudas a la gratuidad infantil hasta los catorce años, 50 % para títulos joven y 20 % estatal para abonos y multiviaje ordinarios, con otro descuento local o autonómico de al menos el 20 % en este último caso. No fue una pérdida definitiva de esas medidas ni una garantía de gratuidad de cualquier transporte durante el intervalo entre normas.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
     "sources": [
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
