@@ -221,3 +221,15 @@ it('separa medidas históricas de sus cambios posteriores (lote 7)', () => {
   expect(fact('congreso-14-20210318-s85-v1')?.contentPending).toBe(true);
   expect(fact('congreso-14-20200211-s6-v10')?.dossier).toBe('122/000020');
 });
+
+
+it('distingue prórrogas, derogación parcial y transición de expedientes de la norma original', () => {
+  const rows = ['2021','2022'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-14-20220125-s146-v1')?.consequence).toContain('No derogó por ese motivo todo el decreto');
+  expect(fact('congreso-14-20220125-s146-v1')?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2023-26452');
+  expect(fact('congreso-14-20210128-s70-v1')?.consequence).toContain('31 de diciembre de 2026');
+  expect(fact('congreso-14-20210128-s70-v1')?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146');
+  expect(fact('congreso-14-20220125-s146-v5')?.consequence).toContain('procedimientos de autorización de puntos de recarga ya iniciados');
+});
