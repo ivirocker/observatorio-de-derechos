@@ -5070,7 +5070,7 @@
     "pr": 49,
     "head": "6b1fca287e15bc24192670151847919986c90585",
     "baseValidatedHead": "bb7471370094af27c23d960f2a39706222ebe184",
-    "status": "testing; no publicar",
+    "status": "Aplicación y memoria superadas; CI nominal falló por anotación de dos actas; 11 cotejos íntegros confirmados independientemente en artefacto original tras separar anotación",
     "runs": [
       {
         "id": 47658706785,
@@ -5091,19 +5091,7 @@
         "conclusion": null
       }
     ],
-    "nominalPending": [
-      "congreso-15-20250910-s130-v10",
-      "congreso-15-20250212-s91-v12",
-      "congreso-15-20250122-s89-v1",
-      "congreso-15-20240620-s49-v19",
-      "congreso-15-20240110-s15-v3",
-      "congreso-15-20260923-s200-v10",
-      "congreso-15-20260922-s199-v1",
-      "congreso-15-20260922-s199-v2",
-      "congreso-15-20260210-s157-v1",
-      "congreso-15-20260127-s156-v1",
-      "congreso-15-20260127-s156-v2"
-    ],
+    "nominalPending": [],
     "nominalRun": {
       "head": "3de7e681920032fabad531fe85abd8ae82e0a10b",
       "note": "Nuevos lotes XV con asignación explícita de SUMAR y Junts y detección de legislatura por ruta. No sumar hasta leer evidencia."
@@ -5134,6 +5122,558 @@
         ]
       }
     ],
-    "notes": "Nueve cotejos recuperados sin duplicar registros. Una nueva precisión jurídica y un contraste de resultado de jornada; once actos XV lanzados. Se conservan aplazamientos previos; no contar revisiones parciales."
+    "notes": "Nueve cotejos recuperados sin duplicar registros. Una nueva precisión jurídica y un contraste de resultado de jornada; once actos XV lanzados. Se conservan aplazamientos previos; no contar revisiones parciales.",
+    "validation": {
+      "head": "6b1fca287e15bc24192670151847919986c90585",
+      "runs": [
+        {
+          "id": 47658706785,
+          "conclusion": "success"
+        },
+        {
+          "id": 47658706780,
+          "conclusion": "success"
+        },
+        {
+          "id": 47658706767,
+          "conclusion": "failure"
+        }
+      ],
+      "unitIntegrationPassed": 217,
+      "e2ePassed": 103,
+      "readingAids": "45/45",
+      "failure": "Dos nombres PDF contienen anotación de suspensión que JSON omite; no diferencias en recuentos generales/grupos."
+    },
+    "nominalVerified": {
+      "head": "6b1fca287e15bc24192670151847919986c90585",
+      "runId": 47658706767,
+      "jobId": 146111042853,
+      "artifactId": 15991312771,
+      "artifactSha256": "5bec5cbefe8a933bee80af8582ac90639226334df460f202e0a3b8d49188aa04",
+      "method": "Descarga local del ZIP, comprobación SHA-256 del archivo y cada PDF/JSON original; extracción pdftotext -layout, comparación exacta de multiconjuntos de nombre NFC, grupo y sentido; separación exclusivamente de anotación oficial de suspensión en filas no vota. Sin duplicados ni discrepancias.",
+      "matched": 3850,
+      "records": [
+        {
+          "identity": "congreso-15-20250910-s130-v10",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "f8d587dece1e74b21af59dd69fa1b96ea6cf6e9da3ad1f5425b3ce9c1abeb74d",
+          "storedSha256": "f8d587dece1e74b21af59dd69fa1b96ea6cf6e9da3ad1f5425b3ce9c1abeb74d",
+          "pdfSha256": "4bc26df406cab5ed7cd6640474dd1a715366676730658cbd85bf458df6330200",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213533.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213544.json",
+          "representation": {
+            "GSUMAR": 26,
+            "GS": 120,
+            "GR": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5,
+            "GMx": 9,
+            "GP": 137,
+            "GVOX": 33,
+            "GJxCAT": 7
+          },
+          "absent": 2,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 348,
+            "afavor": 178,
+            "enContra": 170,
+            "abstenciones": 0,
+            "noVotan": 2
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20250212-s91-v12",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "1f9779c0c7a0686efc348355340d5bb3d53726798449d867a6c49b6a1ee7f804",
+          "storedSha256": "1f9779c0c7a0686efc348355340d5bb3d53726798449d867a6c49b6a1ee7f804",
+          "pdfSha256": "10a6abc0ce4483d7213f0069d223f103887d14f45d01ebae953b7972af116f19",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion091/20250212/Votacion012/VOT_20250212154038.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion091/20250212/Votacion012/VOT_20250212154047.json",
+          "representation": {
+            "GVOX": 33,
+            "GP": 137,
+            "GS": 120,
+            "GMx": 8,
+            "GR": 7,
+            "GSUMAR": 27,
+            "GJxCAT": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5
+          },
+          "absent": 1,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 349,
+            "afavor": 315,
+            "enContra": 33,
+            "abstenciones": 1,
+            "noVotan": 1
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20250122-s89-v1",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "910d39c894a5bb880f594863c3073639c957b08d2710adf3041c8f01210126c3",
+          "storedSha256": "910d39c894a5bb880f594863c3073639c957b08d2710adf3041c8f01210126c3",
+          "pdfSha256": "4398a287195152d034888fc356f8a303b3c59d98441bec24c259111f8b2a4080",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion089/20250122/Votacion001/VOT_20250122154424.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion089/20250122/Votacion001/VOT_20250122154425.json",
+          "representation": {
+            "GP": 137,
+            "GVOX": 33,
+            "GJxCAT": 7,
+            "GV (EAJ-PNV)": 5,
+            "GSUMAR": 27,
+            "GR": 7,
+            "GS": 120,
+            "GMx": 8,
+            "GEH Bildu": 6
+          },
+          "absent": 1,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 349,
+            "afavor": 171,
+            "enContra": 177,
+            "abstenciones": 1,
+            "noVotan": 1
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20240620-s49-v19",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "243159256ab22822c539693c65a7e0348e1739ecd65696d76886e421438919f2",
+          "storedSha256": "243159256ab22822c539693c65a7e0348e1739ecd65696d76886e421438919f2",
+          "pdfSha256": "67819aed529267b056110bcd8a0a2d056579c01a08c4ce192b8aced337a7c6c5",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion049/20240620/Votacion019/VOT_20240620132727.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion049/20240620/Votacion019/VOT_20240620132741.json",
+          "representation": {
+            "GEH Bildu": 6,
+            "GMx": 8,
+            "GS": 120,
+            "GSUMAR": 27,
+            "GV (EAJ-PNV)": 5,
+            "GR": 7,
+            "GJxCAT": 7,
+            "GP": 137,
+            "GVOX": 33
+          },
+          "absent": 1,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 349,
+            "afavor": 178,
+            "enContra": 0,
+            "abstenciones": 171,
+            "noVotan": 1
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20240110-s15-v3",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "c914a75139ae14e9f60c34b108f7430cb657f9dc97b04d3da36a78658f1ceb89",
+          "storedSha256": "c914a75139ae14e9f60c34b108f7430cb657f9dc97b04d3da36a78658f1ceb89",
+          "pdfSha256": "4f6fe59bde503204808ad9c43fb34eefca19312536ef4ccb06ca10b793cad7e4",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion003/VOT_20240111114808.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion003/VOT_20240111114814.json",
+          "representation": {
+            "GP": 137,
+            "GVOX": 33,
+            "GMx": 8,
+            "GSUMAR": 26,
+            "GS": 121,
+            "GR": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5,
+            "GJxCAT": 7
+          },
+          "absent": 7,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 343,
+            "afavor": 167,
+            "enContra": 176,
+            "abstenciones": 0,
+            "noVotan": 7
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20260923-s200-v10",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "2c656ceac12f9bb9050b64955ddf608719d6672e96e0d3d81cd2302ddefa5973",
+          "storedSha256": "2c656ceac12f9bb9050b64955ddf608719d6672e96e0d3d81cd2302ddefa5973",
+          "pdfSha256": "212b3a30779183c06c614ddec8095c1e6f64ce80319138caf0b77f600c7b2b4d",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion200/20260923/Votacion010/VOT_20260923145115.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion200/20260923/Votacion010/VOT_20260923145128.json",
+          "representation": {
+            "GVOX": 32,
+            "GJxCAT": 7,
+            "GP": 137,
+            "GS": 121,
+            "GMx": 9,
+            "GSUMAR": 26,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5,
+            "GR": 7
+          },
+          "absent": 2,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 348,
+            "afavor": 300,
+            "enContra": 38,
+            "abstenciones": 10,
+            "noVotan": 2
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20260922-s199-v1",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "12141a5bfa50629a1818c67c9c81657c34f408856b98506f9a755a9e392d24ea",
+          "storedSha256": "12141a5bfa50629a1818c67c9c81657c34f408856b98506f9a755a9e392d24ea",
+          "pdfSha256": "26e8440949ebe3ff6a070666d4c942005cc165f50e87e63f991eedc71fbf203f",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion199/20260922/Votacion001/VOT_20260922205117.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion199/20260922/Votacion001/VOT_20260922205120.json",
+          "representation": {
+            "GR": 7,
+            "GP": 137,
+            "GVOX": 32,
+            "GS": 121,
+            "GMx": 9,
+            "GSUMAR": 26,
+            "GJxCAT": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5
+          },
+          "absent": 3,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 347,
+            "afavor": 340,
+            "enContra": 7,
+            "abstenciones": 0,
+            "noVotan": 3
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20260922-s199-v2",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "754a3f93b2b9a141810903c622a585c246e1185894c30db9f3aeccb18a93daa7",
+          "storedSha256": "754a3f93b2b9a141810903c622a585c246e1185894c30db9f3aeccb18a93daa7",
+          "pdfSha256": "d5ebb698dc8626ca415a03c0d31bff4ed4d127d8d17ccd9c63ceb234e980873a",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion199/20260922/Votacion002/VOT_20260922205120.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion199/20260922/Votacion002/VOT_20260922205122.json",
+          "representation": {
+            "GVOX": 32,
+            "GMx": 9,
+            "GS": 121,
+            "GSUMAR": 26,
+            "GJxCAT": 7,
+            "GR": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5,
+            "GP": 137
+          },
+          "absent": 3,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 347,
+            "afavor": 178,
+            "enContra": 33,
+            "abstenciones": 136,
+            "noVotan": 3
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20260210-s157-v1",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "aca21e6cb3849cadb817caef4cf6fd58b50be7f24b19119cc1e67f3b369f019c",
+          "storedSha256": "aca21e6cb3849cadb817caef4cf6fd58b50be7f24b19119cc1e67f3b369f019c",
+          "pdfSha256": "4d54b52c9faf2aa26b64c74547f3d82f59bae8e767e0c39d71a9d1841b0bf66c",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion157/20260210/Votacion001/VOT_20260210205701.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion157/20260210/Votacion001/VOT_20260210205703.json",
+          "representation": {
+            "GVOX": 33,
+            "GR": 7,
+            "GS": 121,
+            "GSUMAR": 26,
+            "GJxCAT": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5,
+            "GMx": 8,
+            "GP": 137
+          },
+          "absent": 3,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 347,
+            "afavor": 176,
+            "enContra": 33,
+            "abstenciones": 138,
+            "noVotan": 3
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 350,
+            "allMatched": true
+          },
+          "independentArtifactCheck": true
+        },
+        {
+          "identity": "congreso-15-20260127-s156-v1",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "5cec1bf14dfbe9507d2550412de6e14aa0415f9ba5735984137fcf85cfdd7be3",
+          "storedSha256": "5cec1bf14dfbe9507d2550412de6e14aa0415f9ba5735984137fcf85cfdd7be3",
+          "pdfSha256": "fbf6bed24bee30dd4ee8751730bee35e68f59f014559d125356a7b3c1834c498",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion156/20260127/Votacion001/VOT_20260127153132.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion156/20260127/Votacion001/VOT_20260127153134.json",
+          "representation": {
+            "GP": 137,
+            "GVOX": 33,
+            "GMx": 9,
+            "GJxCAT": 7,
+            "GSUMAR": 26,
+            "GS": 120,
+            "GR": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5
+          },
+          "absent": 1,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 349,
+            "afavor": 171,
+            "enContra": 178,
+            "abstenciones": 0,
+            "noVotan": 1
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 349,
+            "allMatched": false
+          },
+          "independentArtifactCheck": true,
+          "pdfAnnotations": [
+            {
+              "name": "Ábalos Meco, José Luis",
+              "group": "GMx",
+              "direction": "no vota",
+              "note": "Suspendido en sus derechos y deberes parlamentarios por acuerdo de la Mesa de 10 de diciembre de 2025"
+            }
+          ]
+        },
+        {
+          "identity": "congreso-15-20260127-s156-v2",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "ed80cb76731e56fcd074624a20c3ed97434dbd6a31c7b6d4f3ac8b311c4e3359",
+          "storedSha256": "ed80cb76731e56fcd074624a20c3ed97434dbd6a31c7b6d4f3ac8b311c4e3359",
+          "pdfSha256": "1c5538c2ac61e6410bff861b0a243e2822ac214c65d29d2ac276466a74bbc3e1",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion156/20260127/Votacion002/VOT_20260127153135.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion156/20260127/Votacion002/VOT_20260127153137.json",
+          "representation": {
+            "GVOX": 33,
+            "GV (EAJ-PNV)": 5,
+            "GSUMAR": 26,
+            "GR": 7,
+            "GS": 120,
+            "GJxCAT": 7,
+            "GEH Bildu": 6,
+            "GMx": 9,
+            "GP": 137
+          },
+          "absent": 2,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 348,
+            "afavor": 179,
+            "enContra": 32,
+            "abstenciones": 137,
+            "noVotan": 2
+          },
+          "blankGroupsCount": 0,
+          "originalCI": {
+            "matched": 349,
+            "allMatched": false
+          },
+          "independentArtifactCheck": true,
+          "pdfAnnotations": [
+            {
+              "name": "Ábalos Meco, José Luis",
+              "group": "GMx",
+              "direction": "no vota",
+              "note": "Suspendido en sus derechos y deberes parlamentarios por acuerdo de la Mesa de 10 de diciembre de 2025"
+            }
+          ]
+        }
+      ],
+      "cumulativeUniqueMatches": 12583,
+      "limit": "La composición histórica externa sigue pendiente; CI de reparación no certificada hasta finalización."
+    }
+  },
+  "lote13": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
+    "basePriorHead": "6b1fca287e15bc24192670151847919986c90585",
+    "status": "testing; no publicar",
+    "runs": [
+      {
+        "id": 47659365244,
+        "name": "Auditoría nominal y visual lote 1",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47659365319,
+        "name": "Verificar memoria del proyecto",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47659365324,
+        "name": "Verificar aplicación",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "nominalPending": [
+      "congreso-15-20260930-s202-v10",
+      "congreso-15-20260929-s201-v1",
+      "congreso-15-20260929-s201-v2",
+      "congreso-14-20230214-s234-v1"
+    ],
+    "nominalRun": {
+      "head": "24d72ae0fe9f49e89e6086070fbb44659a46931a",
+      "note": "Cuatro actos con registro nominal almacenado; el aplazamiento de otras fuentes documentales sigue vigente."
+    },
+    "entries": [
+      {
+        "identity": "congreso-15-20260127-s156-v1",
+        "finding": "Acta PDF anota suspensión de derechos y deberes parlamentarios de José Luis Ábalos Meco por acuerdo de Mesa 10/12/2025; JSON conserva nombre, GMx, No vota. La anotación no es parte del nombre y no es una abstención. Nota visible y enlace a acta añadidos; sin alterar recuentos.",
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion156/20260127/Votacion001/VOT_20260127153132.pdf"
+        ],
+        "remaining": [
+          "Validar CI de reparación y nota en 320/390/1280px",
+          "Completar verificación jurídica y composición histórica externa"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260127-s156-v2",
+        "finding": "Acta PDF anota suspensión de derechos y deberes parlamentarios de José Luis Ábalos Meco por acuerdo de Mesa 10/12/2025; JSON conserva nombre, GMx, No vota. La anotación no es parte del nombre y no es una abstención. Nota visible y enlace a acta añadidos; sin alterar recuentos.",
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion156/20260127/Votacion002/VOT_20260127153135.pdf"
+        ],
+        "remaining": [
+          "Validar CI de reparación y nota en 320/390/1280px",
+          "Completar verificación jurídica y composición histórica externa"
+        ]
+      }
+    ],
+    "notes": "Comparador separa solo anotación oficial en fila no vota; conserva texto íntegro en pdfAnnotations. Regresiones sintéticas de grupo, sentido, anotación desconocida y duplicado. Se lanzan cuatro nuevos cotejos por fuentes nominales independientes, sin reabrir expedientes bloqueados. No publicar ni contar revisiones incompletas."
   }
 }
