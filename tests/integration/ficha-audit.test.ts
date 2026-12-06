@@ -1,0 +1,52 @@
+import { readFile } from 'node:fs/promises';
+import { expect, it } from 'vitest';
+import { readCatalog } from '../../shared/data/read-catalog.ts';
+import { readCongressRegister } from '../../shared/data/congress-register.ts';
+import { readParliamentaryCut } from '../../shared/data/parliamentary.ts';
+import { publicCongressVotes } from '../../src/data/congress-votes';
+import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
+import { voteLegalStatus } from '../../src/data/vote-legal-status';
+import { voteReadingAid } from '../../src/data/vote-reading-aids';
+import { readableSourceUrls } from '../../src/data/readable-sources';
+
+const read = (path: string) => readFile(new URL('../../public/data/' + path, import.meta.url), 'utf8');
+const ids = ["congreso-14-20201015-s50-v16","congreso-14-20200218-s8-v2","congreso-14-20200204-s5-v3","congreso-14-20200204-s5-v4","congreso-14-20210318-s85-v12"];
+it('inventaría el catálogo público reconciliado y controla el lote documental 01', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))),
+    readCongressRegister(read),
+    readParliamentaryCut(read),
+  ]);
+  const selection = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const rows = selection.votes.map(vote => {
+    const summary = citizenVoteSummary(vote, inventory.initiatives);
+    const legal = voteLegalStatus(vote, inventory, catalog);
+    const gaps: string[] = [];
+    if (!vote.dossier) gaps.push('expediente explícito');
+    if (!vote.explanation?.fact || vote.explanation.detailPending) gaps.push('cotejo del texto votado');
+    if (vote.outcome === 'unknown') gaps.push('resultado formal');
+    if (Object.values(vote.tallies).some(value => value === null)) gaps.push('recuento');
+    if (!vote.groups.length) gaps.push('desglose por grupos');
+    if (!vote.seats) gaps.push('representación histórica');
+    if (summary.affected.includes('pendientes de identificar')) gaps.push('colectivos');
+    if (!summary.comparison) gaps.push('evaluar comparación aplicable');
+    if (legal.some(item => item.status === 'unknown')) gaps.push('situación jurídica');
+    if (!voteReadingAid(vote, legal)) gaps.push('lectura ciudadana específica');
+    const sources = readableSourceUrls(vote.sourceUrls);
+    if (!sources.length) gaps.push('fuente legible');
+    if (summary.verification.level !== 'documented') gaps.push('verificación documental integral');
+    return { id: vote.identity ?? vote.id, routeId: vote.id, aliases: vote.aliases, date: vote.date,
+      title: vote.title, verification: summary.verification.level, gaps, sources };
+  });
+  expect(new Set(rows.map(row => row.id)).size).toBe(rows.length);
+  expect(rows.length).toBe(selection.counts.included);
+  console.log('INVENTARIO FICHAS: ' + JSON.stringify({ checkedOn: register.index.checkedOn, counts: selection.counts }));
+  for (const row of rows) console.log('FICHA AUDITORIA: ' + JSON.stringify(row));
+  for (const id of ids) {
+    const vote = selection.votes.find(row => row.identity === id || row.id === id || row.aliases.includes(id));
+    expect(vote, id).toBeDefined();
+    expect(vote?.explanation?.fact?.reviewedOn, id).toBe('2026-12-06');
+    expect(vote?.explanation?.fact?.sources.some(url => url.includes('boe.es')), id).toBe(true);
+    expect(vote?.outcome, id).toBe('approved');
+  }
+});

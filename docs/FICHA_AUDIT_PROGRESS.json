@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "6255bcfc91da140ed6a34be4fd9d978c82765e65",
+  "baselinePublicCountReported": 44,
+  "reviewedOn": "2026-12-06",
+  "method": "Inventario reproducible desde las tres fuentes que usa App.tsx; las comprobaciones estructurales no equivalen a certificación jurídica.",
+  "batches": [
+    {
+      "number": 1,
+      "entries": [
+        {
+          "id": "congreso-14-20201015-s50-v16",
+          "state": "partial",
+          "reviewedOn": "2026-12-06",
+          "sources": [
+            "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=124%2F000001&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345#au"
+          ],
+          "remaining": [
+            "Contrastar desglose por grupo con acta nominal original y composición histórica",
+            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
+            "Completar comparación estructurada y requisitos si procede"
+          ]
+        },
+        {
+          "id": "congreso-14-20200218-s8-v2",
+          "state": "partial",
+          "reviewedOn": "2026-12-06",
+          "sources": [
+            "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34809&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+            "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-49-5.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633#au"
+          ],
+          "remaining": [
+            "Contrastar desglose por grupo con acta nominal original y composición histórica",
+            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
+            "Completar comparación estructurada y requisitos si procede"
+          ]
+        },
+        {
+          "id": "congreso-14-20200204-s5-v3",
+          "state": "partial",
+          "reviewedOn": "2026-12-06",
+          "sources": [
+            "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+          ],
+          "remaining": [
+            "Contrastar desglose por grupo con acta nominal original y composición histórica",
+            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
+            "Completar comparación estructurada y requisitos si procede"
+          ]
+        },
+        {
+          "id": "congreso-14-20200204-s5-v4",
+          "state": "partial",
+          "reviewedOn": "2026-12-06",
+          "sources": [
+            "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+            "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+          ],
+          "remaining": [
+            "Contrastar desglose por grupo con acta nominal original y composición histórica",
+            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
+            "Completar comparación estructurada y requisitos si procede"
+          ]
+        },
+        {
+          "id": "congreso-14-20210318-s85-v12",
+          "state": "partial",
+          "reviewedOn": "2026-12-06",
+          "sources": [
+            "https://www.congreso.es/es/web/guest/busqueda-de-iniciativas?_iniciativas_id=122%2F000020&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+            "https://www.boe.es/eli/es/lo/2021/03/24/3/con"
+          ],
+          "remaining": [
+            "Contrastar desglose por grupo con acta nominal original y composición histórica",
+            "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
+            "Completar comparación estructurada y requisitos si procede"
+          ]
+        }
+      ]
+    }
+  ]
+}
