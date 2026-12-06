@@ -87,7 +87,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener la revalorización general del 0,9 % de las pensiones contributivas, no contributivas y de Clases Pasivas incluidas en el decreto, con efectos económicos desde el 1 de enero de 2020. El artículo 1 establece excepciones y el artículo 2 prevé una compensación condicionada a la inflación de referencia.",
     "affected": "Pensionistas de la Seguridad Social y de Clases Pasivas y perceptores de las prestaciones específicas del artículo 1, con las excepciones previstas.",
-    "consequence": "La convalidación mantuvo el régimen de 2020 ya publicado el 15 de enero. El anexo fija cuantías mínimas y límites de ingresos; la compensación dependía de que el IPC medio interanual de referencia superase el 0,9 %. No fija la subida ni las cuantías de ejercicios posteriores.",
+    "consequence": "La convalidación mantuvo el régimen de 2020 ya publicado el 15 de enero. El anexo fija cuantías mínimas y límites de ingresos; la compensación dependía de que el IPC medio interanual de referencia superase el 0,9 %. No fija la subida ni las cuantías de ejercicios posteriores. Como referencia histórica, la cuantía íntegra anual de la pensión no contributiva se fijó en 5.538,40 euros y el límite general de percepción de pensiones públicas en 2.683,34 euros mensuales (37.566,76 anuales), con las excepciones legales. El artículo 2 preveía un pago antes del 1 de abril de 2021 si se cumplía la condición de inflación; no acredita que el pago se produjera.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
     "sources": [
       "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion003/VOT_20201204110005.pdf",
@@ -95,7 +95,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
       "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
-      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501&lang=es"
     ],
     "law": {
       "title": "Real Decreto-ley 1/2020",
@@ -116,7 +117,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Convalidar las retribuciones públicas de 2020: incremento general del 2 % respecto a diciembre de 2019 y posibles incrementos adicionales según el PIB de 2019 y la autorización de masa salarial.",
     "affected": "Personal del sector público incluido en el ámbito de la norma.",
-    "consequence": "El artículo 3.Dos fijó un límite general del 2 % en términos homogéneos, con efectos desde el 1 de enero. Preveía hasta un 1 % adicional ligado al PIB y la posibilidad de autorizar un 0,30 % adicional de masa salarial para objetivos específicos. Esas previsiones no acreditan un incremento automático idéntico para cada empleado ni se aplican al sector privado.",
+    "consequence": "El artículo 3.Dos fijó un límite general del 2 % en términos homogéneos, con efectos desde el 1 de enero. Preveía hasta un 1 % adicional ligado al PIB y la posibilidad de autorizar un 0,30 % adicional de masa salarial para objetivos específicos. Esas previsiones no acreditan un incremento automático idéntico para cada empleado ni se aplican al sector privado. El tramo variable se refería a la estimación avance del PIB de 2019 publicada por el INE: la escala legal iba del 2,20 % global para un PIB del 2,1 % hasta el 3 % para un PIB de al menos el 2,5 %. Requería, en su caso, acuerdo del Consejo de Ministros con efectos del 1 de julio de 2020. La previsión del 0,30 % adicional afectaba a la masa salarial para fines específicos, no a cada nómina.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
     "sources": [
       "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion004/VOT_20201204110006.pdf",
