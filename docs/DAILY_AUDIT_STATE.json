@@ -17,9 +17,9 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
-    "mode": "audit-only",
-    "status": "partial",
-    "publicationStatus": "No new publication authorized or started",
+    "mode": "publish",
+    "status": "deployment-pending",
+    "publicationStatus": "Merged under explicit user authorization; deployment not yet verified",
     "reviewedReports": 3,
     "fullyReviewed": 0,
     "correctedInPreparedPR": 0,
@@ -58,7 +58,7 @@
           }
         ],
         "mergeable": false,
-        "status": "validated-included-in-pr47",
+        "status": "included-in-merged-pr49; do not merge",
         "summary": "Cotejo nominal individual y verificación pública posterior"
       },
       {
@@ -80,7 +80,7 @@
           }
         ],
         "mergeable": false,
-        "status": "validated-included-in-pr47",
+        "status": "included-in-merged-pr49; do not merge",
         "summary": "Lote 2: precisión documental de pensiones de 2025"
       },
       {
@@ -102,7 +102,7 @@
           }
         ],
         "mergeable": false,
-        "status": "validated-included-in-pr47",
+        "status": "included-in-merged-pr49; do not merge",
         "summary": "Lote 3: expedientes y condiciones de familia, jubilación y desempleo"
       },
       {
@@ -124,7 +124,7 @@
           }
         ],
         "mergeable": false,
-        "status": "validated-included-in-pr47",
+        "status": "included-in-merged-pr49; do not merge",
         "summary": "Lote 4: contraste BOE de cinco votaciones"
       },
       {
@@ -152,7 +152,7 @@
           }
         ],
         "mergeable": false,
-        "status": "validated-included-in-pr48",
+        "status": "included-in-merged-pr49; do not merge",
         "summary": "Lote 5: siete fichas y validación conjunta de PR 43–46"
       },
       {
@@ -180,7 +180,7 @@
           }
         ],
         "mergeable": false,
-        "status": "validated-included-in-pr49",
+        "status": "included-in-merged-pr49; do not merge",
         "summary": "Lote 6: seis fichas históricas sobre el lote conjunto validado"
       },
       {
@@ -208,7 +208,7 @@
           }
         ],
         "mergeable": true,
-        "status": "awaiting-user-publication",
+        "status": "merged-deployment-pending",
         "summary": "Correcciones económicas del INE conservadas; tres notas sobre adscripción formal frente a voto registrado, orden por representación formal de dos grupos, recuentos originales intactos; 40 cotejos nominales distintos."
       }
     ],
@@ -290,7 +290,26 @@
       "voto-congreso-2024-01-18-articulo-49",
       "congreso-xiv-rdl-32-2021-convalidacion",
       "congreso-xiv-imv-convalidacion-2020"
-    ]
+    ],
+    "publication": {
+      "dateMadrid": "2026-12-06",
+      "mode": "publish",
+      "status": "deployment-pending",
+      "publicationStatus": "Merged under explicit user authorization; deployment not yet verified",
+      "pr": 49,
+      "validatedHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
+      "validatedRuns": [
+        47661256624,
+        47661256727,
+        47661256618
+      ],
+      "unitIntegrationPassed": 219,
+      "e2ePassed": 106,
+      "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+      "publicationRun": 47662238106,
+      "previousMain": "4adf6ffa1e26810e3ffe3be8c9f651ef44a3225d",
+      "notes": "Main divergence before integration consisted only of docs/DAILY_AUDIT_STATE.json and docs/FICHA_AUDIT_PROGRESS.json; GitHub confirmed clean merge. PR43–48 already included; do not merge separately. Keep the 45 pending identities, three acquisition candidates, previous source deferrals and no-change counters. Do not mark lastVerifiedPublication until deployment HTTPS is confirmed."
+    }
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -5778,6 +5797,25 @@
         "congreso-xiv-rdl-32-2021-convalidacion",
         "congreso-xiv-imv-convalidacion-2020"
       ]
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "publish",
+      "status": "deployment-pending",
+      "publicationStatus": "Merged under explicit user authorization; deployment not yet verified",
+      "pr": 49,
+      "validatedHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
+      "validatedRuns": [
+        47661256624,
+        47661256727,
+        47661256618
+      ],
+      "unitIntegrationPassed": 219,
+      "e2ePassed": 106,
+      "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+      "publicationRun": 47662238106,
+      "previousMain": "4adf6ffa1e26810e3ffe3be8c9f651ef44a3225d",
+      "notes": "Main divergence before integration consisted only of docs/DAILY_AUDIT_STATE.json and docs/FICHA_AUDIT_PROGRESS.json; GitHub confirmed clean merge. PR43–48 already included; do not merge separately. Keep the 45 pending identities, three acquisition candidates, previous source deferrals and no-change counters. Do not mark lastVerifiedPublication until deployment HTTPS is confirmed."
     }
   ],
   "reviewPolicy": {
@@ -6293,9 +6331,15 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "awaiting-user-publication",
+    "status": "deployment-pending",
     "prepared": [],
-    "approval": null,
+    "approval": {
+      "dateMadrid": "2026-12-06",
+      "source": "Explicit user authorization after audit report",
+      "pr": 49,
+      "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
+      "consumed": true
+    },
     "legacyInFlight": {
       "runId": 47645062764,
       "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
@@ -6315,7 +6359,9 @@
         48
       ],
       "exclusive": true,
-      "note": "PR49 acumulada; no integrar las anteriores adicionalmente. Requiere autorización posterior al informe del head final."
+      "note": "PR49 acumulada; no integrar las anteriores adicionalmente. Requiere autorización posterior al informe del head final.",
+      "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+      "publicationRun": 47662238106
     }
   },
   "acquisitionCandidateQueue": {
