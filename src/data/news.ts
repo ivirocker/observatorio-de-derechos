@@ -57,6 +57,13 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
     if (recent(vote.date)) add({id:'vote:'+vote.id,kind:'vote',date:vote.date,title,description:vote.stage + '. Votación celebrada en el Congreso.',voteId:vote.id,sources,recordedOn:reg?.firstRecordedOn,retrievedOn:reg?.retrievedOn});
     if (reg?.firstRecordedOn && vote.date <= newsStart(reg.firstRecordedOn,historicalDelayDays+1) && recent(reg.firstRecordedOn)) add({id:'historical:'+vote.id,kind:'historical',date:reg.firstRecordedOn,title,
       description:'Se ha añadido al archivo una votación celebrada el '+vote.date.split('-').reverse().join('/')+'. No es una nueva votación ni un cambio legal reciente.',voteId:vote.id,sources,recordedOn:reg.firstRecordedOn,retrievedOn:reg.retrievedOn});
+    for (const update of reg?.documentaryUpdates ?? []) {
+      const labels = { links:'nuevas fuentes oficiales', object:'objeto del expediente', amendment:'texto de la enmienda',
+        groups:'desglose por grupos', representation:'representación parlamentaria', tallies:'recuento completado', 'ai-excerpt':'cita literal seleccionada y cotejada' } as const;
+      add({id:'correction:register:'+vote.id+':'+update.on,kind:'correction',date:update.on,title,
+        description:'Mejora documental del Observatorio: '+update.kinds.map(kind=>labels[kind]).join(', ')+'. No implica un cambio legal nuevo.',
+        voteId:vote.id,sources});
+    }
     const row = documentedInitiative(vote, inventory?.initiatives ?? []);
     if (row && inventory) {
       const resultSources = legalSources(row.resulting?.evidenceIds ?? [], inventory.evidence);
