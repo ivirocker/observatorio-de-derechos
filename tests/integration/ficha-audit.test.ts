@@ -62,3 +62,98 @@ it('inventaría el catálogo público reconciliado y controla el lote documental
     expect(citizenVoteSummary({...vote, outcome:'unknown'}, inventory.initiatives).comparison?.result, id).toBeUndefined();
   }
 });
+
+
+it('conserva las precisiones materiales de pensiones y mecenazgo', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const {votes} = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const pension = votes.find(v => v.identity === 'congreso-14-20200204-s5-v3' || v.id === 'congreso-14-20200204-s5-v3' || v.aliases.includes('congreso-14-20200204-s5-v3'));
+  const justice = votes.find(v => v.identity === 'congreso-15-20240110-s15-v1' || v.id === 'congreso-15-20240110-s15-v1' || v.aliases.includes('congreso-15-20240110-s15-v1'));
+  expect(pension?.explanation?.fact?.consequence).toContain('no fue una derogación permanente');
+  expect(justice?.explanation?.fact?.consequence).toContain('del 10 % al 15 %');
+  expect(justice?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a20');
+  expect(justice?.tallies).toMatchObject({for:172,against:171,abstentions:0});
+});
+
+
+it('distingue la recuperación posterior de lactancia y ayudas de transporte de la derogación original', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const findVote = (id: string) => votes.find(v => v.identity === id || v.id === id || v.aliases.includes(id));
+  const lactation = findVote('congreso-15-20240110-s15-v3');
+  const approved = findVote('congreso-15-20250212-s91-v12');
+  const rejected = findVote('congreso-15-20250122-s89-v1');
+  expect(lactation?.outcome).toBe('rejected');
+  expect(lactation?.explanation?.fact?.consequence).toContain('23 de mayo de 2024');
+  expect(lactation?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37');
+  expect(approved?.outcome).toBe('approved');
+  expect(rejected?.outcome).toBe('rejected');
+  for (const vote of [approved, rejected]) {
+    expect(vote?.explanation?.fact?.consequence).toContain('julio-diciembre de 2025');
+    expect(vote?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7');
+  }
+});
+
+
+it('mantiene condiciones y excepciones esenciales de Gibraltar, recarga y seguros', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-14-20210128-s70-v1","phrase":"sin exigir última cotización en España","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2020-17266"},{"id":"congreso-14-20220125-s146-v5","phrase":"desde su presentación","source":"https://boe.es/buscar/act.php?id=BOE-A-2013-13645&p=20261121&tn=0"},{"id":"congreso-14-20200220-s10-v1","phrase":"seguros de grandes riesgos","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-87"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe('approved');
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});
+
+
+it('separa propuestas de familia y jubilación del derecho aplicable y acota el IVA histórico', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-15-20260922-s199-v1","phrase":"excepciones ya previstas","source":"https://www.boe.es/eli/es/lo/2025/01/02/1/con"},{"id":"congreso-15-20260922-s199-v2","phrase":"versión consolidada de 3 de octubre de 2026","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&lang=es&p=20261003&tn=0"},{"id":"congreso-14-20230124-s230-v1","phrase":"trasladar toda la rebaja fiscal al consumidor","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe('approved');
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});
+
+
+it('distingue el cese escalonado de mascarillas y las medidas salariales y fiscales históricas de 2020', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-14-20220201-s147-v3","phrase":"8 de febrero de 2023","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2023-3292"},{"id":"congreso-14-20200204-s5-v6","phrase":"13.300 euros","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe('approved');
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});
+
+
+it('separa la recuperación de pensiones de 2026, las bases de autónomos y la reforma posterior del Registro Civil', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-15-20260127-s156-v1","outcome":"rejected","phrase":"2,7 % para 2026","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548"},{"id":"congreso-14-20220825-s196-v2","outcome":"approved","phrase":"653,59 euros","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548"},{"id":"congreso-14-20210318-s85-v11","outcome":"approved","phrase":"23 de enero de 2025","source":"https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#ac-4"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe(item.outcome);
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});

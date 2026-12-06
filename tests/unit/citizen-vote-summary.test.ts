@@ -158,6 +158,8 @@ it('mantiene los hechos y límites jurídicos del lote 4 asociados al acto exact
   expect(fact('congreso-15-20260923-s200-v10')?.dossier).toBe('130/000054');
   expect(fact('congreso-15-20260210-s157-v1')?.consequence).toContain('3 de julio de 2026');
   expect(fact('congreso-15-20260127-s156-v1')?.consequence).toContain('también fue derogado');
+  expect(fact('congreso-15-20260127-s156-v1')?.consequence).toContain('el BOE fecha la derogación el 28 de febrero de 2026');
+  expect(fact('congreso-15-20260127-s156-v1')?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667');
   expect(fact('congreso-15-20260127-s156-v1')?.outcome).toBe('rejected');
   expect(fact('congreso-15-20260127-s156-v2')?.proposal).toContain('20 euros');
   expect(fact('congreso-15-20260127-s156-v2')?.consequence).toContain('no una tarifa universal');
@@ -272,7 +274,8 @@ it('separa la cuota reducida histórica y la fecha de vigencia de la reforma del
   expect(autonomos?.consequence).toContain('1 de enero de 2023');
   expect(autonomos?.consequence).toContain('80 euros mensuales durante 2023–2025');
   expect(autonomos?.consequence).toContain('160 a partir del mes 25');
-  expect(autonomos?.consequence).toContain('No se acredita con ello la cuota aplicable en 2026');
+  expect(autonomos?.consequence).toContain('Son bases de cotización, no cuotas mensuales.');
+  expect(autonomos?.consequence).toContain('Las cuantías reducidas de 2023–2025 no prueban por sí solas el importe aplicable en 2026.');
   expect(autonomos?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12925');
   expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('4 de octubre de 2022');
 });

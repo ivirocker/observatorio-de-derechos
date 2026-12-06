@@ -104,8 +104,8 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   },
   "congreso-14-20220825-s196-v2": {
     "headline": "Cotización por rendimientos",
-    "point": "El sistema usa rendimientos netos, bases y regularización; también se reformó la protección por cese.",
-    "limit": "No implica que todos los autónomos paguen menos ni fija la cuota de cada año."
+    "point": "En 2026 se mantuvieron los tramos de rendimientos de 2025 y se actualizó la base máxima de los dos últimos. La base sirve para calcular la cuota: no es lo que se paga cada mes.",
+    "limit": "Los 80 euros mensuales de la cuota reducida ordinaria se fijaron para 2023–2025. Esa cifra histórica no confirma cuánto se paga en 2026."
   },
   "congreso-14-20220609-s186-v68": {
     "headline": "Voto sin solicitud previa",

@@ -17,9 +17,9 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
-    "mode": "publication-verification",
-    "status": "published-verified",
-    "publicationStatus": "Public HTTPS exact revision verified by successful GitHub Actions deployment",
+    "mode": "AUDITAR",
+    "status": "prepared-ci-pending",
+    "publicationStatus": "not-authorized",
     "reviewedReports": 1,
     "fullyReviewed": 0,
     "correctedInPreparedPR": 1,
@@ -32,138 +32,41 @@
       "conclusion": "success",
       "latestRunIndependentlyEnumerated": true
     },
-    "openPullRequests": [],
-    "notes": "Deployment 47669974482 completed successfully 16:04:08Z; exact SITE_REVISION 7c2c904 verified in HTTPS job logs. Main merge-to-deployed diff only persistent memory. 219 unit/integration, 106 Playwright, 48/48 readings; data integrity, PWA and redirect checked. Direct web access unavailable; no independent browser claim. 43/48 nominal and 15031 unique records preserved; documentary review pending and 15 deferrals unchanged. No new deployment authorized.",
-    "ciRepair": {
-      "failedRun": 47664327202,
-      "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
-      "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
-      "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
-    },
-    "nominalTarget": {
-      "ids": [
-        "congreso-14-20210128-s70-v5",
-        "congreso-14-20230207-s231-v2",
-        "congreso-15-20240110-s15-v1"
-      ],
-      "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
-      "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
-      "status": "verified",
-      "runId": 47664953828,
-      "artifactId": 15993553612,
-      "newActs": 3,
-      "newMatched": 1049,
-      "discrepancies": 0,
-      "cumulativeActsIncludingPrepared": 43,
-      "cumulativeMatched": 15031
-    },
-    "validatedPrevious": {
-      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
-      "runs": [
-        47667243780,
-        47667243781,
-        47667243973
-      ],
-      "unitIntegrationPassed": 219,
-      "e2ePassed": 106,
-      "publicCatalogPrepared": 48,
-      "nominalMatchedCumulative": 15031
-    },
-    "priorHeadRuns": [
-      {
-        "name": "Verificar memoria del proyecto",
-        "id": 47668571108,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Auditoría nominal y visual lote 1",
-        "id": 47668571130,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Verificar aplicación",
-        "id": 47668571210,
-        "status": "completed",
-        "conclusion": "cancelled"
-      }
+    "openPullRequests": [
+      52,
+      43,
+      44,
+      45,
+      46
     ],
-    "scopeAudit": {
-      "dateMadrid": "2026-12-06",
-      "rawAdded": 25,
-      "alreadyReviewed": 3,
-      "preparedNew": 3,
-      "excluded": 19,
-      "excludedIds": [
-        "congreso-14-20200220-s10-v2",
-        "congreso-14-20210128-s70-v4",
-        "congreso-14-20210128-s70-v6",
-        "congreso-14-20220203-s149-v7",
-        "congreso-14-20220203-s149-v8",
-        "congreso-15-20240110-s15-v2",
-        "congreso-15-20260916-s198-v1",
-        "congreso-15-20260916-s198-v2",
-        "congreso-15-20260916-s198-v3",
-        "congreso-15-20260916-s198-v4",
-        "congreso-15-20260916-s198-v5",
-        "congreso-15-20260916-s198-v6",
-        "congreso-15-20260916-s198-v7",
-        "congreso-15-20260916-s198-v8",
-        "congreso-15-20260916-s198-v9",
-        "congreso-15-20260916-s198-v10",
-        "congreso-15-20260916-s198-v11",
-        "congreso-15-20260916-s198-v12",
-        "congreso-15-20260916-s198-v13"
+    "previousValidation": {
+      "pr": 52,
+      "head": "e2fd91252e83c887c40f39be0e26cfc74d6e2266",
+      "runs": [
+        {
+          "id": 47708756433,
+          "conclusion": "failure"
+        },
+        {
+          "id": 47708756526,
+          "conclusion": "success"
+        }
       ],
-      "breakdown": {
-        "procedural": 4,
-        "investigation": 2,
-        "nonBinding": 13
-      },
-      "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
-      "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
-      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
-      "validatedRun": 47667243780
+      "failure": "Una prueba conservaba el literal anterior de la ficha de autónomos. Se ajusta la aserción para exigir la distinción entre bases y cuotas y la limitación temporal, sin fijar una cuota de 2026."
     },
-    "documentaryEvidenceQueued": [],
     "documentaryEvidenceApplied": [
       {
-        "identity": "congreso-14-20220609-s186-v68",
-        "commit": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+        "identity": "congreso-15-20260127-s156-v1",
         "sources": [
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-7413",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
-        ]
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667"
+        ],
+        "finding": "BOE del RDL 2/2026: entrada en vigor el 05/02/2026 y derogación el 28/02/2026. El acuerdo de derogación es del 26/02. La prórroga prevista hasta fin de año dejó de estar amparada por ese decreto; no se certifica el estado de todas las protecciones posteriores."
       }
     ],
-    "validatedCurrent": {
-      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-      "unitIntegrationPassed": 219,
-      "e2ePassed": 106,
-      "readingAids": 48,
-      "publicCatalogPrepared": 48,
-      "formalResults": 48,
-      "legalKnown": 17,
-      "partial": 42,
-      "nominalMatchedCumulative": 15031
-    },
-    "publication": {
-      "pr": 50,
-      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-      "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
-      "publicationRun": 47669974482,
-      "httpsVerified": true,
-      "unitIntegrationPassed": 219,
-      "e2ePassed": 106,
-      "publicCatalogPrepared": 48,
-      "nominalMatchedCumulative": 15031,
-      "publishedRevision": "7c2c904538f1be676395d90ffeb1e687adabc353",
-      "completedAt": "2026-12-06T16:04:08Z"
-    }
+    "notes": "No se observó otro flujo programado de adquisición tras 47613847825; 47707318158 publicó solo el ajuste del icono. Se contrastó el intervalo de aplicación del RDL 2/2026, se corrigió la prueba de autónomos y se conservaron los aplazamientos sin aumentar contadores. Sin publicar.",
+    "branch": "audit/lote-19-precisiones-esenciales",
+    "resume": "Comprobar el CI de la PR 52 tras corregir la prueba de autónomos. Seguir el contraste de protecciones posteriores y otros pendientes elegibles. NO PUBLICAR."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -459,7 +362,14 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "expedienteDirectSourceRetry": {
+        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+        "reason": "Acceso directo al expediente fallido; contraste alternativo de legislación disponible.",
+        "attempts": 1,
+        "nextEligibleOn": "2026-12-13",
+        "scope": "Solo esta URL; no bloquear otras fuentes elegibles."
+      }
     },
     {
       "identity": "congreso-15-20260922-s199-v1",
@@ -485,7 +395,14 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "expedienteDirectSourceRetry": {
+        "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+        "reason": "Acceso directo al expediente fallido; contraste alternativo de legislación disponible.",
+        "attempts": 1,
+        "nextEligibleOn": "2026-12-13",
+        "scope": "Solo esta URL; no bloquear otras fuentes elegibles."
+      }
     },
     {
       "identity": "congreso-15-20260210-s157-v1",
@@ -548,7 +465,23 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "latestMaterialEvidence": {
+        "dateMadrid": "2026-12-06",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+          "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-4668"
+        ],
+        "finding": "RDL 3/2026 art.2 y DF de entrada en vigor, acuerdo de convalidación BOE-A-2026-4668. Revalorización 2,7 % general, efectos 01/01/2026; no atribuir recuperación a decreto derogado ni extenderla a vivienda.",
+        "validation": "pending-new-head-ci"
+      },
+      "additionalHousingEvidence": {
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667"
+        ],
+        "finding": "BOE del RDL 2/2026: entrada en vigor el 05/02/2026 y derogación el 28/02/2026. El acuerdo de derogación es del 26/02. La prórroga prevista hasta fin de año dejó de estar amparada por ese decreto; no se certifica el estado de todas las protecciones posteriores."
+      }
     },
     {
       "identity": "congreso-15-20260127-s156-v2",
@@ -1123,7 +1056,17 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "latestMaterialEvidence": {
+        "dateMadrid": "2026-12-06",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296&p=20260331&tn=1",
+          "https://boe.es/buscar/act.php?id=BOE-A-2007-13409&p=20260902&tn=1"
+        ],
+        "finding": "Art.3 RDL3/2026 y art.18 Orden PJC/297/2026: continuidad de tablas de 2025, bases actualizadas, distinción base/cuota. Art.38 ter consolidado 02/09/2026 conserva reducción y posible ampliación condicionada. Importe reducido 2026 no certificado.",
+        "validation": "pending-new-head-ci"
+      }
     },
     {
       "identity": "congreso-14-20220609-s186-v68",
@@ -1472,7 +1415,16 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "latestMaterialEvidence": {
+        "dateMadrid": "2026-12-06",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#ac-4",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76"
+        ],
+        "finding": "LOPJ art.439 bis consolidado, modificación LO1/2025 art.1.87, vigor 23/01/2025. Conserva separación y colaboración municipal legalmente delimitada.",
+        "validation": "pending-new-head-ci"
+      }
     },
     {
       "identity": "congreso-14-20210318-s85-v1",
@@ -7337,6 +7289,472 @@
         "nominalActs": 43,
         "nominalEvidenceInherited": true
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 2,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "notes": "Sin nueva ejecución programada. PR43–46 antiguas ya incorporadas según registro; no integrar otra vez. Política esencial v1 aplicada; no reintentar fuentes aplazadas. Dos precisiones materiales preparadas, CI pendiente; resto de cola conservada. Sin recuentos nuevos ni certificación integral.",
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20240110-s15-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a20",
+            "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2023/diciembre/20/regimen-fiscal-entidades-sin-fines-mecenazgo.html"
+          ],
+          "finding": "IS art.20: 35→40%, fidelización 40→50%, límite de base 10→15%, ejercicios iniciados desde 2024."
+        },
+        {
+          "identity": "congreso-14-20200204-s5-v3",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+          ],
+          "finding": "DA única: suspensión de reglas ordinarias solo en 2020, no derogación permanente."
+        }
+      ],
+      "base": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Verificar CI del nuevo head y continuar pendientes esenciales; mantener aplazamientos y los contadores sin incrementos."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "2b779ea758e3e72b5e4deebdea4f7bc0629685fd",
+        "runs": [
+          {
+            "id": 47686175529,
+            "conclusion": "success"
+          },
+          {
+            "id": 47686175516,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20240110-s15-v3",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#ap",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#df-14",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+          ],
+          "finding": "Derecho individual a acumulación recuperado el 23/05/2024; art.37.4 ET consultado en versión de 03/10/2026. No atribuir recuperación al RDL7/2023 derogado."
+        },
+        {
+          "identity": "congreso-15-20250212-s91-v12",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560"
+          ],
+          "finding": "Artículo 7: ayudas de transporte territorial para segundo semestre de 2025; condiciones de cofinanciación y títulos. No tarifas vigentes de 2026."
+        },
+        {
+          "identity": "congreso-15-20250122-s89-v1",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7"
+          ],
+          "finding": "Artículo 21 del RDL9/2024 y artículo 7 del RDL1/2025: medidas recuperadas, no pérdida definitiva."
+        }
+      ],
+      "notes": "Contraste directo HTML BOE y AEAT en esta convocatoria; se confirmó asimismo la evidencia del lote anterior (DA única RDL1/2020 y art.20 Ley49/2002). Tres ampliaciones materiales, sin recertificar integralmente. Se preservan los contadores, la cola y los aplazamientos. Sin nueva adquisición. Las PR43–46 antiguas ya integradas no deben duplicarse.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "ecd17fa693bb283df780f6ec6c4f9aa22b34ab99",
+        "runs": [
+          {
+            "id": 47694244541,
+            "conclusion": "success"
+          },
+          {
+            "id": 47694244550,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-14-20210128-s70-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17266",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146"
+          ],
+          "finding": "Artículo 10.3: requisitos acumulativos de ciudadanía UE, residencia española, desplazamiento diario y exclusión del Acuerdo de Retirada; cómputo antes y después y excepción de última cotización. Orden PJC/1474/2024 fija plazo 31/12/2026; no certificar prórroga ulterior."
+        },
+        {
+          "identity": "congreso-14-20220125-s146-v5",
+          "sources": [
+            "https://boe.es/buscar/act.php?id=BOE-A-2013-13645&p=20261121&tn=0"
+          ],
+          "finding": "Ley 24/2013 art.48.5, versión 21/11/2026: efecto desde la presentación, documentación, tributo cuando exigible, control y excepción BIC. No certificar toda la norma."
+        },
+        {
+          "identity": "congreso-14-20200220-s10-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-87",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-88",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-89"
+          ],
+          "finding": "Arts.175–177 originales y consolidados: información incluso sin asesoramiento, recomendación personalizada cuando se asesora, documento previo en soporte duradero y exención de grandes riesgos."
+        }
+      ],
+      "notes": "Contraste directo HTML BOE en tres identidades elegibles, condiciones esenciales y alcance de medidas. Sin nueva adquisición. Sin revisar fuentes aplazadas, sin sumar revisiones sin novedades. Conserva tareas complementarias, cola e historial. No se certifican íntegramente los instrumentos ni se alteran votos. Revisión de artículos originales y consolidados acotada; no se afirma ausencia de reformas futuras.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "adbbb892db10ebbe74456011a736a195a1752c19",
+        "runs": [
+          {
+            "id": 47701922105,
+            "conclusion": "success"
+          },
+          {
+            "id": 47701922108,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20260922-s199-v1",
+          "sources": [
+            "https://www.boe.es/eli/es/lo/2025/01/02/1/con",
+            "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+          ],
+          "finding": "Art. 5 LO1/2025 consolidado: negociación previa general, excepciones anteriores art.158 CC, filiación y protección de menores. BOCG B-297-2 indexado acredita toma en consideración. Acceso directo a expediente fallido; fase posterior no confirmada."
+        },
+        {
+          "identity": "congreso-15-20260922-s199-v2",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&lang=es&p=20261003&tn=0"
+          ],
+          "finding": "LGSS consolidada 03/10/2026, arts.207.2 y 208.2: coeficientes por meses de anticipación y períodos cotizados. No certificar estado posterior de expediente: acceso directo fallido. No se reintenta BOCG original aplazado."
+        },
+        {
+          "identity": "congreso-14-20230124-s230-v1",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"
+          ],
+          "finding": "Art.72 original RDL20/2022: tipos 0/5%, productos delimitados, plazo inicial y condición inflación; traslado íntegro al consumidor. Redacción posteriormente modificada; no se afirma tipo actual."
+        }
+      ],
+      "blockedSources": [
+        {
+          "identity": "congreso-15-20260922-s199-v1",
+          "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "nextEligibleOn": "2026-12-13"
+        },
+        {
+          "identity": "congreso-15-20260922-s199-v2",
+          "url": "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "nextEligibleOn": "2026-12-13"
+        }
+      ],
+      "notes": "Contraste directo HTML BOE; boletín parlamentario de toma en consideración localizado por índice oficial, sin confirmar fase posterior de dos expedientes por fallo de acceso directo. No se reintenta BOCG original aplazado. Tres precisiones, sin nueva adquisición, sin incrementar contadores ni alterar votos. Conserva cola y tareas complementarias. No certifica vigencia íntegra ni cierra fichas. Sin publicación.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 2,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "0768236b54fae0165925389dc2b13f0ee0165566",
+        "runs": [
+          {
+            "id": 47706785614,
+            "conclusion": "success"
+          },
+          {
+            "id": 47706785580,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-14-20220201-s147-v3",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-3292"
+          ],
+          "finding": "RD286/2022 art. único, RD65/2023 y acuerdo SND/726/2023: distinguir fin de obligación general en transporte (08/02/2023) y cese del régimen extraordinario (05/07/2023). No extrapolar a nuevas medidas sanitarias."
+        },
+        {
+          "identity": "congreso-14-20200204-s5-v6",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1652"
+          ],
+          "finding": "RDL18/2019 arts.2 y 4 y DT1; RD231/2020 art.3. Umbrales de módulos 2020 y SMI anual de 13.300 euros a jornada completa, distinguiendo norma posterior de mera prórroga."
+        }
+      ],
+      "mainReconciliation": {
+        "previousBase": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
+        "newBase": "68915703e5bae8ff113307f006d96c4098e67681",
+        "mainChangedFiles": [
+          "automation/brand/generate.ts",
+          "config/brand-mark.ts",
+          "docs/DESIGN_SYSTEM.md",
+          "public/brand/icon-180.png",
+          "public/brand/icon-192.png",
+          "public/brand/icon-512.png",
+          "public/brand/icon-maskable-512.png",
+          "public/brand/logo-dark.svg",
+          "public/brand/logo-light.svg",
+          "tests/e2e/publication.spec.ts",
+          "tests/e2e/pwa.spec.ts"
+        ],
+        "overlap": [],
+        "method": "Merge commit on audit branch; tree based on latest main with only the three audit files replaced; preserve both parents. No main write."
+      },
+      "notes": "Consulta directa de fuentes HTML del BOE. Dos precisiones materiales; no revisión integral ni actualización de votos. No hubo adquisición nueva. Se respetan los aplazamientos y los contadores; cola intacta. Se incorpora main a la rama de auditoría, no al revés.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. NO PUBLICAR."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "b887846ab85e08666633b73204ff16af4b619b6f",
+        "runs": [
+          {
+            "id": 47707542512,
+            "conclusion": "success"
+          },
+          {
+            "id": 47707542549,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20260127-s156-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+            "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-4668"
+          ],
+          "finding": "RDL 3/2026 art.2 y DF de entrada en vigor, acuerdo de convalidación BOE-A-2026-4668. Revalorización 2,7 % general, efectos 01/01/2026; no atribuir recuperación a decreto derogado ni extenderla a vivienda."
+        },
+        {
+          "identity": "congreso-14-20220825-s196-v2",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296&p=20260331&tn=1",
+            "https://boe.es/buscar/act.php?id=BOE-A-2007-13409&p=20260902&tn=1"
+          ],
+          "finding": "Art.3 RDL3/2026 y art.18 Orden PJC/297/2026: continuidad de tablas de 2025, bases actualizadas, distinción base/cuota. Art.38 ter consolidado 02/09/2026 conserva reducción y posible ampliación condicionada. Importe reducido 2026 no certificado."
+        },
+        {
+          "identity": "congreso-14-20210318-s85-v11",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#ac-4",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76"
+          ],
+          "finding": "LOPJ art.439 bis consolidado, modificación LO1/2025 art.1.87, vigor 23/01/2025. Conserva separación y colaboración municipal legalmente delimitada."
+        }
+      ],
+      "notes": "Contraste BOE HTML de normas originales, consolidadas y acuerdo de convalidación. Tres precisiones materiales, no se reabren fuentes aplazadas. Se conserva cola y evidencia nominal; no se incrementan contadores de revisión sin novedades ni se certifica vigencia global. No se determina la cuantía de cuota reducida 2026 ni situación posterior de todas las protecciones de vivienda. Sin adquisición nueva, sin publicación.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. NO PUBLICAR."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 1,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 1,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "e2fd91252e83c887c40f39be0e26cfc74d6e2266",
+        "runs": [
+          {
+            "id": 47708756433,
+            "conclusion": "failure"
+          },
+          {
+            "id": 47708756526,
+            "conclusion": "success"
+          }
+        ],
+        "failure": "Una prueba conservaba el literal anterior de la ficha de autónomos. Se ajusta la aserción para exigir la distinción entre bases y cuotas y la limitación temporal, sin fijar una cuota de 2026."
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20260127-s156-v1",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667"
+          ],
+          "finding": "BOE del RDL 2/2026: entrada en vigor el 05/02/2026 y derogación el 28/02/2026. El acuerdo de derogación es del 26/02. La prórroga prevista hasta fin de año dejó de estar amparada por ese decreto; no se certifica el estado de todas las protecciones posteriores."
+        }
+      ],
+      "notes": "No se observó otro flujo programado de adquisición tras 47613847825; 47707318158 publicó solo el ajuste del icono. Se contrastó el intervalo de aplicación del RDL 2/2026, se corrigió la prueba de autónomos y se conservaron los aplazamientos sin aumentar contadores. Sin publicar.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar el CI de la PR 52 tras corregir la prueba de autónomos. Seguir el contraste de protecciones posteriores y otros pendientes elegibles. NO PUBLICAR."
     }
   ],
   "reviewPolicy": {
@@ -7882,7 +8300,7 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "published-verified",
+    "status": "prepared-ci-pending",
     "prepared": [
       {
         "pr": 51,
@@ -7903,20 +8321,37 @@
             "conclusion": "success"
           }
         ]
+      },
+      {
+        "branch": "audit/lote-19-precisiones-esenciales",
+        "status": "ci-pending",
+        "identities": [
+          "congreso-15-20240110-s15-v1",
+          "congreso-14-20200204-s5-v3",
+          "congreso-15-20240110-s15-v3",
+          "congreso-15-20250212-s91-v12",
+          "congreso-15-20250122-s89-v1",
+          "congreso-14-20210128-s70-v1",
+          "congreso-14-20220125-s146-v5",
+          "congreso-14-20200220-s10-v1",
+          "congreso-15-20260922-s199-v1",
+          "congreso-15-20260922-s199-v2",
+          "congreso-14-20230124-s230-v1",
+          "congreso-14-20220201-s147-v3",
+          "congreso-14-20200204-s5-v6",
+          "congreso-15-20260127-s156-v1",
+          "congreso-14-20220825-s196-v2",
+          "congreso-14-20210318-s85-v11"
+        ],
+        "pr": 52,
+        "previousValidatedHead": "b887846ab85e08666633b73204ff16af4b619b6f",
+        "previousValidatedRuns": [
+          47707542512,
+          47707542549
+        ]
       }
     ],
-    "approval": {
-      "dateMadrid": "2026-12-06",
-      "source": "Explicit user authorization to publish PR51 exact head",
-      "pr": 51,
-      "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
-      "consumed": true,
-      "conditions": [
-        "All CI on exact head successful",
-        "Compatible with main"
-      ],
-      "scope": "PR51 only"
-    },
+    "approval": null,
     "legacyInFlight": {
       "runId": 47645062764,
       "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
