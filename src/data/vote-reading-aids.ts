@@ -168,7 +168,7 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-15-20240620-s49-v19": {
     "headline": "Reforma del subsidio",
     "point": "El decreto convalidado reformó la protección asistencial por desempleo; la eliminación del mes de espera se aplica desde noviembre de 2024.",
-    "limit": "No implica que todo desempleado cumpla los requisitos de acceso."
+    "limit": "No implica acceso automático. Los subsidios anteriores y determinados hechos causantes previos al 1 de noviembre de 2024 conservan el régimen anterior hasta la extinción del derecho."
   },
   "congreso-15-20240110-s15-v3": {
     "headline": "Primer decreto de desempleo",
@@ -197,6 +197,16 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
     "headline": "Primer decreto de pensiones de 2025",
     "point": "El primer decreto no fue convalidado; un instrumento posterior recuperó medidas.",
     "limit": "No interpretar el rechazo de este paquete como una supresión definitiva de todas las medidas."
+  },
+  "congreso-15-20260922-s199-v1": {
+    "headline": "Procesos de familia con menores · propuesta",
+    "point": "La propuesta exceptúa la negociación previa en determinados procesos que afectan a derechos de menores y prevé la celebración obligatoria de vista.",
+    "limit": "El voto abrió la tramitación; no cambió por sí solo las reglas procesales ni la custodia de ningún menor."
+  },
+  "congreso-15-20260922-s199-v2": {
+    "headline": "Jubilación anticipada sin penalización · propuesta",
+    "point": "La iniciativa pretende suprimir coeficientes reductores para carreras largas de cotización y permitir el recálculo de pensiones en los supuestos previstos.",
+    "limit": "La toma en consideración no concede la eliminación de penalizaciones ni el recálculo."
   },
   "congreso-15-20260930-s202-v10": {
     "headline": "Continuidad de la reforma",
