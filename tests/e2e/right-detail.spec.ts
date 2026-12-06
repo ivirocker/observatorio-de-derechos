@@ -47,3 +47,15 @@ test('la ficha móvil muestra el colectivo de la enmienda y su fuente, sin hered
   await page.goto('./#/parlamento/votaciones/congreso-15-20260212-s159-v1');
   await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
 });
+
+test('las fichas explican el alcance de las medidas posteriores sin confundir bases con cuotas', async ({ page }) => {
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260127-s156-v1');
+  await expect(page.getByRole('region', { name: 'Qué pasó y qué cambia' }).getByText('el BOE fecha la derogación el 28 de febrero de 2026', { exact: false })).toBeVisible();
+
+  await page.goto('./#/parlamento/votaciones/congreso-14-20220825-s196-v2');
+  await page.getByText('Ver detalles', { exact: true }).click();
+  const reading = page.locator('.vote-audit-reading');
+  await expect(reading.getByText('La base sirve para calcular la cuota', { exact: false })).toBeVisible();
+  await expect(reading).toContainText('2023–2025');
+  await expect(reading.locator('a[href*="BOE-A-2026-7296"]')).toBeVisible();
+});
