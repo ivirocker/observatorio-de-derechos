@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect,it } from 'vitest';
 import { readCatalog } from '../../shared/data/read-catalog.ts';
-import { parseCongressYear } from '../../shared/data/congress-register.ts';
+import { parseCongressYear,congressSourceKey } from '../../shared/data/congress-register.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { publicCongressVotes } from '../../src/data/congress-votes';
 import { reviewedReadingAids,voteReadingAid } from '../../src/data/vote-reading-aids';
@@ -13,7 +13,8 @@ it('las 48 lecturas del corte tienen un contenido concreto, límites y fuentes l
  const catalog=await readCatalog(async path=>JSON.parse(readFileSync('public/data/'+path,'utf8')));
  const rows=Array.from({length:7},(_,i)=>String(2020+i)).flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
  const inventory=JSON.parse(readFileSync('public/data/parliamentary/2026-12-04.3.json','utf8')) as ParliamentaryInventory;
- const {votes}=publicCongressVotes(catalog.release.changes,inventory,rows,catalog.release.evidence);
+ const selection=publicCongressVotes(catalog.release.changes,inventory,rows,catalog.release.evidence);
+ const {votes}=selection;
  expect(Object.keys(reviewedReadingAids)).toHaveLength(48);
  for(const [id,dossier,fragment] of [
    ['congreso-xv-s148-v006-dependencia','130/000025','9.859'],
@@ -63,9 +64,16 @@ it('las 48 lecturas del corte tienen un contenido concreto, límites y fuentes l
  expect(parks?.consequence).toContain('5 de diciembre de 2020');
  expect(parks?.proposal).toContain('ya estaban previstos en la ley');
  expect(parks?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588#daseptima');
- for(const id of ['congreso-14-20210128-s70-v6','congreso-15-20240110-s15-v2','congreso-14-20200220-s10-v2']){
-   expect(votes.some(v=>v.identity===id||v.id===id),id).toBe(false);
+ // All nineteen non-material acts added by acquisition 3597fa2 must remain excluded.
+ const excludedIds=['congreso-14-20200220-s10-v2','congreso-14-20210128-s70-v4','congreso-14-20210128-s70-v6','congreso-14-20220203-s149-v7','congreso-14-20220203-s149-v8','congreso-15-20240110-s15-v2',...Array.from({length:13},(_,i)=>'congreso-15-20260916-s198-v'+(i+1))];
+ for(const id of excludedIds){
+   expect(rows.some(row=>congressSourceKey(row.url)?.id===id),id).toBe(true);
+   expect(votes.some(v=>v.identity===id||v.id===id||v.aliases.includes(id)),id).toBe(false);
+   expect(selection.excluded.get(id)?.state,id).toBe('excluded');
  }
+ expect(justice?.consequence).toContain('155 euros en 2023 y de 200 euros en 2024');
+ expect(justice?.consequence).toContain('de cuatro a tres ejercicios');
+ expect(justice?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039&p=20200506&tn=1#a19');
  for(const [id,aid] of Object.entries(reviewedReadingAids)){
    expect(aid.point.length,id).toBeGreaterThan(35);
    expect(aid.limit.length,id).toBeGreaterThan(35);
