@@ -294,6 +294,8 @@ test('distingue votos sin adscripción y ausencias sin registro nominal', async 
     await page.goto('./#/parlamento/votaciones/congreso-14-20200211-s6-v10');
     await expect(groups.getByText(/El listado nominal contiene 347 registros/)).toBeVisible();
     await expect(groups.getByRole('link',{name:'Consultar acta nominal oficial'})).toHaveAttribute('href',/Sesion006\/20200211\/Votacion010/);
+    await expect(groups.getByRole('link',{name:'Consultar altas y bajas oficiales (BOCG)'})).toHaveAttribute('href',/BOCG-14-D-40/);
+    await expect(groups.getByText(/El listado nominal contiene 347 registros/)).toContainText('tres plazas no cubiertas');
     await expect(page.locator('.vote-result')).toContainText('345 votos contabilizados');
   }
 });
