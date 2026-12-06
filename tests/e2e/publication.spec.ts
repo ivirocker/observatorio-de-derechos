@@ -24,7 +24,10 @@ test('publica los metadatos y los recursos estáticos bajo el prefijo del proyec
   expect(favicon).not.toContain('data-motif="eye"');
   for (const tone of ['light', 'dark']) {
     const logo = await page.request.get('./brand/logo-' + tone + '.svg');
-    expect(await logo.text()).toContain('data-motif="eye"');
+    const svg = await logo.text();
+    expect(svg).toContain('data-mark="header"');
+    expect(svg).not.toContain('data-motif="eye"');
+    expect(svg.match(/<path\b/g)).toHaveLength(2);
   }
   for (const name of ['icon-16.png', 'icon-32.png', 'icon-48.png', 'icon-180.png', 'social.png']) {
     const png = await page.request.get('./brand/' + name);

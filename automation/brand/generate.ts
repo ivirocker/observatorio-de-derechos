@@ -39,19 +39,20 @@ try {
 
   const entries = brandRasters.map(({ name, width, height }) => ({
     name, width, height,
-    // La marca ocupa un radio de 31,25/96, por debajo de la zona segura del 40 %.
+    // El sistema puede recortar la tesela. El margen adicional se aplica solo al símbolo.
     fullBleed: name === 'icon-maskable-512.png' || name === 'icon-180.png',
     markSize: name === 'social.png' ? 470 : width,
+    glyphScale: ['icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'].includes(name) ? 0.78 : 1,
   }));
-  const raster = await page.evaluate(async ({ tile, glyph, navy, entries }) => {
+  const raster = await page.evaluate(async ({ tile, glyph, navy, entries, background }) => {
     const loadMark = async (url: string) => {
       const mark = new Image();
       mark.src = url;
       await mark.decode();
       return mark;
     };
-    const [regular, fullBleedMark] = await Promise.all([loadMark(tile), loadMark(glyph)]);
-    return entries.map(({ name, width, height, fullBleed, markSize }) => {
+    const [regular, fullBleedMark, regularBackground] = await Promise.all([loadMark(tile), loadMark(glyph), loadMark(background)]);
+    return entries.map(({ name, width, height, fullBleed, markSize, glyphScale }) => {
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
@@ -60,12 +61,20 @@ try {
         context.fillStyle = fullBleed ? navy : '#fdfefa';
         context.fillRect(0, 0, width, height);
       }
-      context.drawImage(fullBleed ? fullBleedMark : regular, (width - markSize) / 2, (height - markSize) / 2, markSize, markSize);
+      if (!fullBleed) {
+        const background = glyphScale !== 1 ? regularBackground : regular;
+        context.drawImage(background, (width - markSize) / 2, (height - markSize) / 2, markSize, markSize);
+      }
+      if (fullBleed || glyphScale !== 1) {
+        const glyphSize = markSize * glyphScale;
+        context.drawImage(fullBleedMark, (width - glyphSize) / 2, (height - glyphSize) / 2, glyphSize, glyphSize);
+      }
       return [name, canvas.toDataURL('image/png').split(',')[1]!] as const;
     });
   }, {
     tile: 'data:image/svg+xml;base64,' + Buffer.from(brandArtwork['favicon.svg']).toString('base64'),
-    glyph: 'data:image/svg+xml;base64,' + Buffer.from(parliamentaryMark('app', false)).toString('base64'),
+    glyph: 'data:image/svg+xml;base64,' + Buffer.from(parliamentaryMark('app', 'glyph')).toString('base64'),
+    background: 'data:image/svg+xml;base64,' + Buffer.from(parliamentaryMark('app', 'tile')).toString('base64'),
     navy: brandNavy,
     entries,
   });
