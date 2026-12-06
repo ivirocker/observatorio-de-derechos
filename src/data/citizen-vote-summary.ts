@@ -99,7 +99,9 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
   const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
     ? explanation.summary
-    : explanation?.publicationExcerpt
+    : explanation?.aiExcerpt
+      ? 'Cita literal seleccionada por IA y cotejada con '+(explanation.aiExcerpt.source==='publication'?'la enmienda oficial':'el objeto oficial del expediente')+': «'+explanation.aiExcerpt.quote+'». El alcance completo sigue pendiente de revisión.'
+      : explanation?.publicationExcerpt
       ? 'Extracto oficial de la enmienda: «'+explanation.publicationExcerpt.text+'». Su alcance completo sigue pendiente de cotejo.'
       : explanation?.initiativeObject && !isAmendment
         ? 'Objeto oficial del expediente: «'+explanation.initiativeObject+'». El texto exacto votado y sus efectos pueden requerir cotejo.'
