@@ -233,3 +233,21 @@ it('distingue prórrogas, derogación parcial y transición de expedientes de la
   expect(fact('congreso-14-20210128-s70-v1')?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146');
   expect(fact('congreso-14-20220125-s146-v5')?.consequence).toContain('procedimientos de autorización de puntos de recarga ya iniciados');
 });
+
+
+it('no confunde las cuatro enmiendas del expediente de 2023 con el proyecto posterior ni una medida futura', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2023.json', 'utf8')), '2023');
+  const votes = congressVotes([], undefined, rows);
+  for(const n of [1,2,4,7]) {
+    const fact=votes.find(v=>v.identity==='congreso-14-20230518-s262-v'+n)?.explanation?.fact;
+    expect(fact?.dossier).toBe('121/000134');
+    expect(fact?.outcome).toBe('rejected');
+    expect(fact?.consequence).toContain('121/000018');
+    expect(fact?.consequence).toContain('expediente distinto');
+  }
+  const fact=votes.find(v=>v.identity==='congreso-14-20230518-s262-v2')?.explanation?.fact;
+  expect(fact?.contentPending).toBe(true);
+  expect(fact?.consequence).toContain('25 de enero de 2027');
+  expect(fact?.consequence).toContain('no está aún en vigor');
+  expect(fact?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24702');
+});
