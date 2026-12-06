@@ -75,3 +75,19 @@ it('no pierde actos, desgloses ni fuentes previas y acepta una cifra antes desco
     expect(saved.find(v=>v.url===partial.url)?.tallies).toEqual(row.tallies);
   } finally { await rm(dir,{recursive:true,force:true}); }
 });
+
+it('registra una mejora una sola vez por día y no confunde una consulta con una corrección',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'observatorio-documentation-'));
+  try {
+    await publishCongressRegister([row],'2026-12-04',dir);
+    const richer={...row,detailUrl:row.url.replace('.json','.pdf'),retrievedOn:'2026-12-05'};
+    await publishCongressRegister([richer],'2026-12-05',dir);
+    await publishCongressRegister([richer],'2026-12-05',dir);
+    await publishCongressRegister([{...richer,retrievedOn:'2026-12-06'}],'2026-12-06',dir);
+    const saved=JSON.parse(await readFile(join(dir,'2025.json'),'utf8')) as CongressRegisterVote[];
+    expect(saved[0]?.documentaryUpdates).toEqual([{on:'2026-12-05',kinds:['links']}]);
+    const items=buildNews({votes:congressVotes([],undefined,saved),register:saved,today:'2026-12-06',days:7});
+    expect(items.filter(item=>item.kind==='correction')).toHaveLength(1);
+    expect(items[0]?.date).toBe('2026-12-05');
+  } finally {await rm(dir,{recursive:true,force:true});}
+});

@@ -99,7 +99,15 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
   const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
     ? explanation.summary
-    : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
+    : explanation?.aiExcerpt
+      ? 'Cita literal seleccionada por IA y cotejada con '+(explanation.aiExcerpt.source==='publication'?'la enmienda oficial':'el objeto oficial del expediente')+': «'+explanation.aiExcerpt.quote+'». El alcance completo sigue pendiente de revisión.'
+      : explanation?.publicationExcerpt
+      ? 'Extracto oficial de la enmienda: «'+explanation.publicationExcerpt.text+'». Su alcance completo sigue pendiente de cotejo.'
+      : explanation?.initiativeObject && !isAmendment
+        ? 'Objeto oficial del expediente: «'+explanation.initiativeObject+'». El texto exacto votado y sus efectos pueden requerir cotejo.'
+        : explanation?.scope.startsWith('Inicio de tramitación') && registered
+          ? 'Propuesta identificada en el título oficial: '+(registered.subject ?? registered.title)+'. Los requisitos y el texto íntegro siguen pendientes de cotejo.'
+          : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
   const returnDecision = voteDecision(vote);
   const returnConsequence = returnDecision.outcome === 'rejected' && isReturn
     ? 'El proyecto quedó rechazado. Esta votación no modificó la legislación vigente.'
@@ -120,7 +128,9 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     scope: (row || fact) && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
       : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'
       : undefined,
-    context, affectedSource,
+    context: explanation?.aiExcerpt && (row?.proposed || fact || !explanation.detailPending)
+      ? [context,'Fragmento del documento seleccionado mediante IA y comprobado literalmente: «'+explanation.aiExcerpt.quote+'». No acredita por sí solo el alcance de la propuesta; consulta el documento completo.'].filter(Boolean).join(' ')
+      : context, affectedSource,
     comparison: row && !isBillProcedure ? comparison(row) : undefined,
   };
 }

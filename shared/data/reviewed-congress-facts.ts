@@ -7,12 +7,74 @@ import { congressSourceKey,type CongressRegisterVote } from './congress-register
 export type ReviewedCongressFact = {
   subject:string; heading:string; part?:string; tallies?:readonly [number,number,number];
   outcome:'approved'|'rejected'; resultText:string; proposal:string; affected:string; consequence:string;
-  contentPending?:boolean; detailReason?:string; dossier?:string;
+  reviewedOn?:string; contentPending?:boolean; detailReason?:string; dossier?:string;
   resultSource:string; sources:readonly string[];
   law?:{title:string;publishedOn:string;source:string;repealedOn?:string};
 };
 export const congressFactsReviewedOn='2026-12-05';
 export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>> = {
+  "congreso-14-20230214-s234-v1": {
+    "subject": "para incluir como inelegibles a los prófugos de la justicia",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      149,
+      188,
+      2
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó tomar en consideración la proposición de ley.",
+    "proposal": "Añadir una causa de inelegibilidad electoral para las personas prófugas de la justicia mediante una reforma de la Ley Orgánica del Régimen Electoral General.",
+    "affected": "Personas que se encuentren en esa situación y pretendan concurrir como candidatas a unas elecciones.",
+    "consequence": "La iniciativa no inició la tramitación parlamentaria. Esta votación no cambió las condiciones legales de elegibilidad.",
+    "dossier": "122/000266",
+    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-243.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-243.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-291-1.PDF#page=1",
+      "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion234/20230214/Votacion001/VOT_20230302125905.pdf"
+    ],
+    "reviewedOn": "2026-12-06"
+  },
+  "congreso-15-20260922-s199-v2": {
+    "subject": "de jubilación sin penalización",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      178,
+      33,
+      136
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aceptó tramitar la proposición de ley.",
+    "proposal": "Suprimir las reducciones de la pensión de jubilación para personas con cuarenta años cotizados y recalcular las pensiones de quienes ya se habían jubilado en las condiciones previstas por la propuesta.",
+    "affected": "Trabajadores con carreras de cotización de cuarenta años y pensionistas afectados por coeficientes reductores, sujetos a los requisitos que finalmente se aprueben.",
+    "consequence": "Se inició la tramitación legislativa; este voto no eliminó las penalizaciones ni reconoció por sí mismo el derecho al recálculo.",
+    "dossier": "122/000105",
+    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "reviewedOn": "2026-12-06"
+  },
+  "congreso-15-20260922-s199-v1": {
+    "subject": "en cuanto a los procesos de familia con personas menores de edad",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      340,
+      7,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta.",
+    "proposal": "Reformar los procedimientos judiciales de familia en los que intervienen menores, con excepciones a la negociación previa en determinados supuestos, regulación de sus efectos y celebración obligatoria de vista.",
+    "affected": "Menores y familias que intervengan en los procedimientos judiciales incluidos en la propuesta.",
+    "consequence": "Se abrió la tramitación de la reforma; la votación no modificó por sí sola las reglas procesales vigentes.",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "reviewedOn": "2026-12-06"
+  },
   "congreso-14-20200204-s5-v3": {
     "subject": "Real Decreto-ley 1/2020,",
     "heading": "Convalidación o derogación",

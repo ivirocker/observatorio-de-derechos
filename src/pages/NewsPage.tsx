@@ -5,6 +5,7 @@ import { voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts
 import { newsPeriod, newsEventDate, newsEventPath, newsSearchIndex, filterNews, groupNews } from '../data/news-filters';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
+import { congressSourceKey } from '../../shared/data/congress-register.ts';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import type { CongressVote } from '../data/congress-votes';
 import { buildNews, newsStart, newsTypes, weeklyNewsSummary, type NewsKind, type NewsItem } from '../data/news';
@@ -32,6 +33,15 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   news: DocumentedNews; votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; checkedOn?: string; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams; personal: PersonalLibrary;
 }) {
   const today = madridDay();
+  const lastDay = checkedOn ?? today;
+  const lastUpdates = useMemo(() => {
+    const ids = new Set(votes.flatMap(vote => [vote.id, vote.identity ?? vote.id, ...vote.aliases]));
+    const relevant = (register ?? []).filter(row => ids.has(congressSourceKey(row.url)?.id ?? ''));
+    const additions = relevant.filter(row => row.firstRecordedOn === lastDay).length;
+    const documentary = new Set(relevant.filter(row => row.documentaryUpdates?.some(update => update.on === lastDay)).map(row => congressSourceKey(row.url)?.id));
+    for (const vote of votes) if (vote.explanation?.fact?.reviewedOn === lastDay) documentary.add(vote.identity ?? vote.id);
+    return { additions, improvements:documentary.size, records:(register ?? []).filter(row => row.firstRecordedOn === lastDay).length };
+  },[register,votes,lastDay]);
   const days: Period = newsPeriod(params);
   const eventDate = newsEventDate(params,today);
   const eventId = eventDate ? (params.get('event')??'').slice(0,600) : '';
@@ -98,6 +108,16 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
       lines={['Lo nuevo.', 'Lo que cambia.']}
       description="Descubre qué se ha votado y qué cambios pueden afectar a tus derechos."
       coverage={<><span>Registro parcial desde 2020.</span>{checkedOn && <span>Última consulta del Congreso: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</span>}</>} />
+    {register && <section className="news-weekly-summary news-period-summary" aria-label="Actividad de la última fecha de consulta">
+      <h2>Última actividad registrada</h2>
+      <p className="news-meta">{formatDate(lastDay)} · acumulado del día</p>
+      <dl className="news-status-grid">
+        <div><dt>Votaciones incorporadas al registro</dt><dd>{formatNumber(lastUpdates.records)}</dd></div>
+        <div><dt>Votaciones incorporadas con ficha pública</dt><dd>{formatNumber(lastUpdates.additions)}</dd></div>
+        <div><dt>Fichas con mejoras documentales</dt><dd>{formatNumber(lastUpdates.improvements)}</dd></div>
+      </dl>
+      <p className="vote-source-note">La fecha de incorporación corresponde al registro oficial, no necesariamente a la primera publicación de la ficha. Las mejoras no son nuevas leyes. El archivo conserva las novedades documentadas.</p>
+    </section>}
     <div className="news-controls">
       {eventId&&<div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
       <label className="field news-search"><span>Buscar novedades</span><input type="search" value={q} maxLength={180} placeholder="Título, tema o colectivo…" onChange={event=>change({q:event.currentTarget.value,event:'',on:''})}/></label>

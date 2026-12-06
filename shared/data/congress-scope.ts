@@ -6,6 +6,7 @@ export const scopeReviewedOn='2026-12-05';
 // Explicit editorial decisions refer to an official act, not to the party, vote result or general topic.
 // See the official records and documentary notes associated with each identity.
 export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
+  "congreso-15-20260922-s199-v1": {state:"included",reason:"Reforma de garantías procesales en asuntos de familia con menores; alcance acreditado por el Congreso."},
   "congreso-14-20201015-s50-v16": {
     "state": "included",
     "reason": "Supresión de excepción penal para esterilización sin consentimiento."

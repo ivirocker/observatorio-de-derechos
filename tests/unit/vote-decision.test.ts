@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { readCatalog } from '../../shared/data/read-catalog.ts';
+import { reviewedCongressFact } from '../../shared/data/reviewed-congress-facts.ts';
 import { registerScope } from '../../shared/data/congress-scope.ts';
 import { congressSourceKey, parseCongressYear } from '../../shared/data/congress-register.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
@@ -56,5 +57,17 @@ it('admite propuestas materiales nuevas sin convertir sus trámites en leyes', (
     expect(registerScope(row!).state, id).toBe('included');
     expect(registerScope({...row!,heading:'Proposiciones no de Ley.'}).state,id).toBe('excluded');
     expect(registerScope({...row!,subject:'Tramitación como proyecto de ley '+row!.subject}).state,id).toBe('excluded');
+  }
+});
+
+it('contrasta los tres actos nuevos y no inventa una ley vigente',()=>{
+  const rows=['2023','2026'].flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
+  for (const [id,outcome] of [['congreso-14-20230214-s234-v1','rejected'],['congreso-15-20260922-s199-v1','approved'],['congreso-15-20260922-s199-v2','approved']]) {
+    const row=rows.find(item=>congressSourceKey(item.url)?.id===id)!;
+    expect(registerScope(row).state).toBe('included');
+    const fact=reviewedCongressFact(row);
+    expect(fact?.outcome).toBe(outcome);
+    expect(fact?.law).toBeUndefined();
+    expect(reviewedCongressFact({...row,tallies:{...row.tallies,for:0}})).toBeUndefined();
   }
 });

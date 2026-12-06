@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseCongressRegisterIndex, parseCongressYear,
-  congressYearMaxBytes, congressSourceKey, readCongressRegister, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
+  congressYearMaxBytes, congressSourceKey, readCongressRegister, type CongressRegisterVote, type DocumentaryKind } from '../../shared/data/congress-register.ts';
 import { writeJson } from './checkpoints.ts';
 import type { createCongressConnector } from '../sources/congress.ts';
 import { SourceError } from '../sources/http.ts';
@@ -44,6 +44,7 @@ export function consolidateCongressRegister(votes: readonly CongressRegisterVote
     const latest = richer ?? (vote.retrievedOn > prior.retrievedOn || (vote.retrievedOn === prior.retrievedOn && vote.url > prior.url) ? vote : prior);
     const older = latest === prior ? vote : prior;
     rows.set(key, { ...latest, representation: latest.representation ?? older.representation, dossier: latest.dossier ?? older.dossier,
+      ...(latest.aiExcerpt || older.aiExcerpt ? { aiExcerpt: latest.aiExcerpt ?? older.aiExcerpt } : {}),
       ...(latest.detailUrl || older.detailUrl ? { detailUrl: latest.detailUrl ?? older.detailUrl } : {}),
       ...(latest.initiativeUrl || older.initiativeUrl ? { initiativeUrl: latest.initiativeUrl ?? older.initiativeUrl } : {}),
       ...(latest.publicationExcerpt || older.publicationExcerpt ? { publicationExcerpt: latest.publicationExcerpt ?? older.publicationExcerpt } : {}),
@@ -51,6 +52,30 @@ export function consolidateCongressRegister(votes: readonly CongressRegisterVote
       ...(latest.publicationUrls || older.publicationUrls ? { publicationUrls: [...new Set([...(latest.publicationUrls ?? []), ...(older.publicationUrls ?? [])])] } : {}) });
   }
   return [...rows.values()];
+}
+
+/** Only actual additions to public evidence count; a new consultation date alone is not an improvement. */
+export function documentaryChanges(prior: CongressRegisterVote, next: CongressRegisterVote): DocumentaryKind[] {
+  const kinds: DocumentaryKind[] = [];
+  if ((!prior.detailUrl && next.detailUrl) || (!prior.initiativeUrl && next.initiativeUrl) ||
+      (next.publicationUrls ?? []).some(url => !(prior.publicationUrls ?? []).includes(url))) kinds.push('links');
+  if (!prior.initiativeObject && next.initiativeObject) kinds.push('object');
+  if (!prior.publicationExcerpt && next.publicationExcerpt) kinds.push('amendment');
+  if (!prior.groups.length && next.groups.length) kinds.push('groups');
+  if (!prior.representation && next.representation) kinds.push('representation');
+  if (Object.entries(prior.tallies).some(([key, value]) => value === null && next.tallies[key as keyof typeof next.tallies] !== null)) kinds.push('tallies');
+  if (!prior.aiExcerpt && next.aiExcerpt) kinds.push('ai-excerpt');
+  return kinds;
+}
+export function preserveDocumentaryHistory(prior: CongressRegisterVote | undefined, row: CongressRegisterVote, today: string): CongressRegisterVote {
+  if (!prior) return row;
+  const previous = prior.documentaryUpdates ?? [];
+  const kinds = documentaryChanges(prior, row);
+  if (!kinds.length) return { ...row, documentaryUpdates: prior.documentaryUpdates };
+  const existing = previous.find(item => item.on === today);
+  return { ...row, documentaryUpdates: [...previous.filter(item => item.on !== today), {
+    on: today, kinds: [...new Set([...(existing?.kinds ?? []), ...kinds])],
+  }].sort((a,b) => a.on.localeCompare(b.on)) };
 }
 
 export async function publishCongressRegister(votes: readonly CongressRegisterVote[], today: string, directory = 'public/data/congress') {
@@ -92,7 +117,11 @@ export async function publishCongressRegister(votes: readonly CongressRegisterVo
   for (const row of incoming.values()) {
     const id = congressSourceKey(row.url)!.id;
     const firstRecordedOn = previous ? previous.has(id) ? previous.get(id)?.firstRecordedOn : today : undefined;
-    const vote = { ...row, firstRecordedOn };
+    const material = row.aiExcerpt?.source === 'publication' ? row.publicationExcerpt?.text : row.initiativeObject;
+    const normalize = (value:string) => value.normalize('NFC').replace(/\s+/gu,' ').trim();
+    // A changed official text must not retain an incompatible highlighted quote.
+    const aiExcerpt = row.aiExcerpt && material && normalize(material).includes(normalize(row.aiExcerpt.quote)) ? row.aiExcerpt : undefined;
+    const vote = preserveDocumentaryHistory(previous?.get(id), { ...row, firstRecordedOn, aiExcerpt }, today);
     const year = vote.date.slice(0, 4);
     const rows = grouped.get(year) ?? [];
     rows.push(vote);

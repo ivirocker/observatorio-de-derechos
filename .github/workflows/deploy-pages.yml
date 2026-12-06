@@ -138,9 +138,10 @@ jobs:
         continue-on-error: true
         run: |
           npm --silent run ai -- select-catalog > "$RUNNER_TEMP/catalog-review.json"
-          node -e 'const p=require(process.argv[1]); console.log("Sin comparaciones BOE elegibles; fichas verificadas elegibles: " + p.eligible + "; seleccionadas: " + p.ids.length);' "$RUNNER_TEMP/catalog-review.json" >> "$GITHUB_STEP_SUMMARY"
+          node -e 'const p=require(process.argv[1]); console.log("Sin comparaciones BOE elegibles; fichas elegibles: " + p.eligible + "; seleccionadas: " + p.ids.length);' "$RUNNER_TEMP/catalog-review.json" >> "$GITHUB_STEP_SUMMARY"
           if [[ $(jq '.ids | length' "$RUNNER_TEMP/catalog-review.json") -gt 0 ]]; then
             echo 'candidate=true' >> "$GITHUB_OUTPUT"
+            echo "kind=$(jq -r '.kind' "$RUNNER_TEMP/catalog-review.json")" >> "$GITHUB_OUTPUT"
             echo "utc_day=$(jq -r '.day' "$RUNNER_TEMP/catalog-review.json")" >> "$GITHUB_OUTPUT"
           fi
       - name: Diagnóstico seguro de Workers AI
@@ -201,6 +202,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_AI_DAILY_NEURONS: ${{ vars.CLOUDFLARE_AI_DAILY_NEURONS }}
           CATALOG_REVIEW: ${{ steps.catalog-review.outputs.candidate }}
+          REVIEW_KIND: ${{ steps.catalog-review.outputs.kind }}
           RESERVATION_DAY: ${{ steps.weekly.outputs.utc_day || steps.catalog-review.outputs.utc_day }}
           OPERATION: ${{ inputs.operation }}
           EDITORIAL_CHANGE: ${{ inputs.change_id }}
@@ -213,7 +215,11 @@ jobs:
             elif [[ "$CATALOG_REVIEW" == true ]]; then
               mapfile -t ids < <(jq -r '.ids[]' "$RUNNER_TEMP/catalog-review.json")
               [[ ${#ids[@]} -ge 1 && ${#ids[@]} -le 2 ]]
-              npm --silent run ai -- batch "${ids[@]}" --live > "$RUNNER_TEMP/ai.json"
+              if [[ "$REVIEW_KIND" == congress ]]; then
+                npm --silent run ai -- batch "${ids[@]}" --congress --live > "$RUNNER_TEMP/ai.json"
+              else
+                npm --silent run ai -- batch "${ids[@]}" --live > "$RUNNER_TEMP/ai.json"
+              fi
             else
               npm --silent run ai -- batch --boe local/weekly/ai-selection.json --live > "$RUNNER_TEMP/ai.json"
             fi
@@ -247,11 +253,15 @@ jobs:
         env:
           ARCHIVE_URL: ${{ steps.ai-upload.outputs.artifact-url }}
           CATALOG_REVIEW: ${{ steps.catalog-review.outputs.candidate }}
+          REVIEW_KIND: ${{ steps.catalog-review.outputs.kind }}
           OPERATION: ${{ inputs.operation }}
         run: |
           if [[ "$OPERATION" == editorial ]]; then
             node -e 'const p = JSON.parse(require("node:fs").readFileSync(process.argv[1])); console.log("Estado editorial: " + p.results[0].status);' "$RUNNER_TEMP/ai.json" >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$CATALOG_REVIEW" == true ]]; then
+            if [[ "$REVIEW_KIND" == congress ]]; then
+              npm --silent run ai -- record-congress "$RUNNER_TEMP/ai.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
             node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1])); for(const r of p.results) console.log("Revisión de ficha " + r.id + ": " + r.status);' "$RUNNER_TEMP/ai.json" >> "$GITHUB_STEP_SUMMARY"
           else
             npm --silent run update:weekly -- --record-ai "$RUNNER_TEMP/ai.json"

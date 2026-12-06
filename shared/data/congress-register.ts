@@ -18,7 +18,12 @@ const yearValue = (value: unknown, path: string) => {
 const directionCounts = objectOf({ for: nullable(count), against: nullable(count), abstentions: nullable(count) });
 const publicationExcerpt = objectOf({ url: text, sha256: hash, dossier: text, amendment: count, text, truncated: (value: unknown, path: string) => typeof value === 'boolean' ? value : invalid(path, 'se esperaba booleano.') });
 export type CongressPublicationExcerpt = Infer<typeof publicationExcerpt>;
+export const documentaryKinds = ['links', 'object', 'amendment', 'groups', 'representation', 'tallies', 'ai-excerpt'] as const;
+export type DocumentaryKind = typeof documentaryKinds[number];
+const documentaryUpdate = objectOf({ on: date, kinds: arrayOf(oneOf(...documentaryKinds)) });
+const highlightedExcerpt = objectOf({ on: date, source: oneOf('publication', 'initiative'), quote: text });
 const rowSchema = objectOf({
+  documentaryUpdates: optional(arrayOf(documentaryUpdate)), aiExcerpt: optional(highlightedExcerpt),
   url: text, sha256: hash, date, title: text, subject: nullable(text), heading: nullable(text), subsection: arrayOf(text),
   dossier: nullable(text), byAssent: oneOf('yes', 'no'), retrievedOn: date, tallies: directionCounts,
   groups: arrayOf(objectOf({ label: text, tallies: directionCounts })),
@@ -28,7 +33,7 @@ const rowSchema = objectOf({
 const indexSchema = objectOf({
   schemaVersion: oneOf(1), checkedOn: date, years: arrayOf(objectOf({ year: yearValue, sha256: hash, count })),
 });
-export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'firstRecordedOn' | 'detailUrl' | 'initiativeUrl' | 'publicationUrls' | 'initiativeObject' | 'publicationExcerpt' | 'representation'> & { firstRecordedOn?: string; detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[]; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt; representation?: {label: string; seats: number}[] };
+export type CongressRegisterVote = Omit<Infer<typeof rowSchema>, 'firstRecordedOn' | 'detailUrl' | 'initiativeUrl' | 'publicationUrls' | 'initiativeObject' | 'publicationExcerpt' | 'representation' | 'documentaryUpdates' | 'aiExcerpt'> & { documentaryUpdates?: Infer<typeof documentaryUpdate>[]; aiExcerpt?: Infer<typeof highlightedExcerpt>; firstRecordedOn?: string; detailUrl?: string; initiativeUrl?: string; publicationUrls?: string[]; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt; representation?: {label: string; seats: number}[] };
 export type CongressRegisterIndex = Infer<typeof indexSchema>;
 
 export function congressSourceKey(address: string) {
@@ -87,6 +92,18 @@ export function parseCongressYear(value: unknown, year: string) {
       if (link.protocol !== 'https:' || !['congreso.es', 'www.congreso.es'].includes(link.host) || link.username || link.password ||
           !link.pathname.startsWith('/public_oficiales/L' + source?.legislature + '/CONG/') || !/\.pdf$/i.test(link.pathname)) invalid('votación del Congreso', 'publicación parlamentaria incoherente.');
     }
+    distinct(row.documentaryUpdates ?? [], item => item.on, 'fechas de mejora documental');
+    for (const update of row.documentaryUpdates ?? []) {
+      if (update.on < row.date || !update.kinds.length) invalid('mejora documental', 'fecha o tipo incoherente.');
+      distinct(update.kinds, kind => kind, 'tipos de mejora documental');
+    }
+    if (row.aiExcerpt) {
+      const excerpt = row.aiExcerpt;
+      const material = excerpt.source === 'publication' ? row.publicationExcerpt?.text : row.initiativeObject;
+      const normalize = (value: string) => value.normalize('NFC').replace(/\s+/gu, ' ').trim();
+      if (!material || excerpt.on < row.date || excerpt.quote.length < 45 || excerpt.quote.length > 360 ||
+          !normalize(material).includes(normalize(excerpt.quote))) invalid('cita seleccionada', 'no coincide con el documento oficial conservado.');
+    }
     distinct(row.groups, ({ label }) => label, 'grupos parlamentarios');
     if (row.representation) {
       distinct(row.representation, ({ label }) => label, 'composición parlamentaria');
@@ -122,7 +139,7 @@ export async function readCongressRegister(read: (path: string) => Promise<strin
     const digestHex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
     if (digestHex !== sha256) invalid(year, 'la huella no coincide.');
     const rows = parseCongressYear(payload, year);
-    if (rows.length !== count || rows.some(({ retrievedOn, firstRecordedOn }) => retrievedOn > index.checkedOn || Boolean(firstRecordedOn && firstRecordedOn > index.checkedOn))) invalid(year, 'cobertura incoherente.');
+    if (rows.length !== count || rows.some(({ retrievedOn, firstRecordedOn, documentaryUpdates, aiExcerpt }) => retrievedOn > index.checkedOn || Boolean(firstRecordedOn && firstRecordedOn > index.checkedOn) || (documentaryUpdates ?? []).some(update => update.on > index.checkedOn) || Boolean(aiExcerpt && aiExcerpt.on > index.checkedOn))) invalid(year, 'cobertura incoherente.');
     return rows;
   }));
   return { index, votes: years.flat() };

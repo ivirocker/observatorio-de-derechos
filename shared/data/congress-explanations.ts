@@ -13,7 +13,7 @@ export function congressSessionUrl(day: string, legislature: string | number) {
 }
 
 export type VoteExplanation = { summary: string; forMeaning?: string; againstMeaning?: string;
-  scope: string; sources: string[]; detailPending: boolean; fact?: ReviewedCongressFact; dossier?: string; locator?: string; detailReason?: string; officialText?: string; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt };
+  scope: string; sources: string[]; detailPending: boolean; fact?: ReviewedCongressFact; dossier?: string; locator?: string; detailReason?: string; officialText?: string; initiativeObject?: string; publicationExcerpt?: CongressPublicationExcerpt; aiExcerpt?: CongressRegisterVote['aiExcerpt'] };
 
 /** No infiere el contenido de una enmienda ni su resultado formal a partir del título de la iniciativa. */
 export function explainCongressRecord(row: CongressRegisterVote): VoteExplanation {
@@ -62,6 +62,7 @@ export function explainCongressRecord(row: CongressRegisterVote): VoteExplanatio
     detailReason: fact?.detailReason ?? note?.detailReason ?? 'El registro oficial identifica el asunto y el apartado; falta cotejar el texto íntegro para explicar las medidas concretas.',
     initiativeObject: row.initiativeObject,
     publicationExcerpt: row.publicationExcerpt,
+    aiExcerpt: row.aiExcerpt,
     officialText: [row.heading, row.subject ?? row.title, ...row.subsection].filter(Boolean).join('\n'),
     sources: [...new Set([...(note?.sources ?? []), ...(fact?.sources ?? []), ...(row.publicationUrls ?? []), ...(row.initiativeUrl ? [row.initiativeUrl] : []), ...(row.publicationExcerpt ? [row.publicationExcerpt.url] : [])])],
   };
