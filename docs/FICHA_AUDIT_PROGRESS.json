@@ -20,7 +20,16 @@
             "Contrastar desglose por grupo con acta nominal original y composición histórica",
             "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
             "Completar comparación estructurada y requisitos si procede"
-          ]
+          ],
+          "publicationChecks": {
+            "presentInValidatedCatalog": true,
+            "routeId": "congreso-xiv-s50-v16",
+            "structuralGaps": [
+              "evaluar comparación aplicable",
+              "verificación documental integral"
+            ],
+            "verification": "partial"
+          }
         },
         {
           "id": "congreso-14-20200218-s8-v2",
@@ -35,7 +44,17 @@
             "Contrastar desglose por grupo con acta nominal original y composición histórica",
             "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
             "Completar comparación estructurada y requisitos si procede"
-          ]
+          ],
+          "publicationChecks": {
+            "presentInValidatedCatalog": true,
+            "routeId": "congreso-14-20200218-s8-v2",
+            "structuralGaps": [
+              "evaluar comparación aplicable",
+              "situación jurídica",
+              "verificación documental integral"
+            ],
+            "verification": "partial"
+          }
         },
         {
           "id": "congreso-14-20200204-s5-v3",
@@ -49,7 +68,17 @@
             "Contrastar desglose por grupo con acta nominal original y composición histórica",
             "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
             "Completar comparación estructurada y requisitos si procede"
-          ]
+          ],
+          "publicationChecks": {
+            "presentInValidatedCatalog": true,
+            "routeId": "congreso-14-20200204-s5-v3",
+            "structuralGaps": [
+              "evaluar comparación aplicable",
+              "situación jurídica",
+              "verificación documental integral"
+            ],
+            "verification": "partial"
+          }
         },
         {
           "id": "congreso-14-20200204-s5-v4",
@@ -63,7 +92,17 @@
             "Contrastar desglose por grupo con acta nominal original y composición histórica",
             "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
             "Completar comparación estructurada y requisitos si procede"
-          ]
+          ],
+          "publicationChecks": {
+            "presentInValidatedCatalog": true,
+            "routeId": "congreso-14-20200204-s5-v4",
+            "structuralGaps": [
+              "evaluar comparación aplicable",
+              "situación jurídica",
+              "verificación documental integral"
+            ],
+            "verification": "partial"
+          }
         },
         {
           "id": "congreso-14-20210318-s85-v12",
@@ -77,7 +116,16 @@
             "Contrastar desglose por grupo con acta nominal original y composición histórica",
             "Comprobar vigencia consolidada, modificaciones posteriores y ficha renderizada",
             "Completar comparación estructurada y requisitos si procede"
-          ]
+          ],
+          "publicationChecks": {
+            "presentInValidatedCatalog": true,
+            "routeId": "congreso-xiv-eutanasia-conjunto",
+            "structuralGaps": [
+              "evaluar comparación aplicable",
+              "verificación documental integral"
+            ],
+            "verification": "partial"
+          }
         }
       ],
       "checks": {
@@ -87,7 +135,18 @@
         "unitIntegrationPassed": 208,
         "e2ePassed": 101,
         "conclusion": "success",
-        "publication": "pending"
+        "publication": "success"
+      },
+      "publication": {
+        "revision": "94b0cbac57c2c41b0e3fa6779def24c402ca9319",
+        "runId": 47635362335,
+        "completedAt": "2026-12-06T09:59:49Z",
+        "unitIntegrationPassed": 208,
+        "e2ePassed": 101,
+        "httpsRevisionVerified": true,
+        "publicCatalogCount": 45,
+        "independentVisualCheck": "blocked: el navegador de esta conversación no permite acceder al sitio",
+        "editorialState": "partial"
       }
     }
   ],
@@ -1099,5 +1158,1013 @@
       }
     ]
   },
-  "baselinePublicCountMeasured": 45
+  "baselinePublicCountMeasured": 45,
+  "publishedInventory": {
+    "generatedOn": "2026-12-06",
+    "commit": "94b0cbac57c2c41b0e3fa6779def24c402ca9319",
+    "runId": 47635362335,
+    "counts": {
+      "included": 45,
+      "excluded": 109,
+      "pending": 59
+    },
+    "levels": {
+      "partial": 34,
+      "pending": 5,
+      "documented": 6
+    },
+    "gapCounts": {
+      "cotejo del texto votado": 15,
+      "evaluar comparación aplicable": 44,
+      "situación jurídica": 31,
+      "verificación documental integral": 39,
+      "expediente explícito": 8,
+      "lectura ciudadana específica": 3,
+      "desglose por grupos": 5,
+      "representación histórica": 5
+    },
+    "rows": [
+      {
+        "id": "congreso-15-20260930-s202-v10",
+        "routeId": "congreso-15-20260930-s202-v10",
+        "aliases": [
+          "congreso-15-20260930-s202-v10"
+        ],
+        "date": "2026-09-30",
+        "title": "Votación de la enmienda a la totalidad de devolución al Proyecto de Ley Orgánica de medidas en materia de violencia vicaria, presentada por el Grupo Parlamentario VOX.",
+        "verification": "partial",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "id": "congreso-15-20260929-s201-v1",
+        "routeId": "congreso-15-20260929-s201-v1",
+        "aliases": [
+          "congreso-15-20260929-s201-v1"
+        ],
+        "date": "2026-09-29",
+        "title": "Proposición de Ley del Grupo Parlamentario Popular en el Congreso, de modificación del artículo 307 de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial, que regula el curso de selección de los aspirantes a ingresar en la Carrera Judicial (Orgánica).",
+        "verification": "partial",
+        "gaps": [
+          "expediente explícito",
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=29%2F09%2F2026&targetLegislatura=XV",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52453&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "id": "congreso-15-20260929-s201-v2",
+        "routeId": "congreso-15-20260929-s201-v2",
+        "aliases": [
+          "congreso-15-20260929-s201-v2"
+        ],
+        "date": "2026-09-29",
+        "title": "Proposición de Ley del Grupo Parlamentario Socialista, por la que se modifica el Real Decreto Legislativo 6/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, relativa a la reducción de la tasa máxima de alcohol en la conducción.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=29%2F09%2F2026&targetLegislatura=XV",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52454&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-358-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "id": "congreso-15-20260923-s200-v10",
+        "routeId": "congreso-15-20260923-s200-v10",
+        "aliases": [
+          "congreso-15-20260923-s200-v10"
+        ],
+        "date": "2026-09-23",
+        "title": "Real Decreto-ley 23/2026, de 8 de septiembre, por el que se adoptan medidas fiscales y financieras urgentes que contribuyan a la reconstrucción económica y social de la isla de La Palma, así como medidas tendentes a promover la ejecución de inversiones por parte de las comunidades autónomas que han registrado superávits presupuestarios y excesos de financiación pendientes de aplicar de ejercicios anteriores a 2026.",
+        "verification": "partial",
+        "gaps": [
+          "expediente explícito",
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=23%2F09%2F2026&targetLegislatura=XV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845"
+        ]
+      },
+      {
+        "id": "congreso-15-20260922-s199-v2",
+        "routeId": "congreso-15-20260922-s199-v2",
+        "aliases": [
+          "congreso-15-20260922-s199-v2"
+        ],
+        "date": "2026-09-22",
+        "title": "Proposición de Ley del Grupo Parlamentario Mixto, de jubilación sin penalización.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "lectura ciudadana específica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=22%2F09%2F2026&targetLegislatura=XV",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "id": "congreso-15-20260922-s199-v1",
+        "routeId": "congreso-15-20260922-s199-v1",
+        "aliases": [
+          "congreso-15-20260922-s199-v1"
+        ],
+        "date": "2026-09-22",
+        "title": "Proposición de Ley del Grupo Parlamentario Vasco (EAJ-PNV), de reforma de la Ley Orgánica 1/2025, de 2 de enero, de medidas en materia de eficiencia en el Servicio Público de Justicia; y de modificación de la Ley 1/2000, de 7 de enero, de Enjuiciamiento Civil, en cuanto a los procesos de familia con personas menores de edad.",
+        "verification": "partial",
+        "gaps": [
+          "expediente explícito",
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "lectura ciudadana específica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=22%2F09%2F2026&targetLegislatura=XV",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "id": "congreso-15-20260210-s157-v1",
+        "routeId": "congreso-15-20260210-s157-v1",
+        "aliases": [
+          "congreso-15-20260210-s157-v1"
+        ],
+        "date": "2026-02-10",
+        "title": "Proposición del Parlamento de las Illes Balears, de Ley para la reforma del artículo 69.3 de la Constitución española a los efectos de que la isla de Formentera elija un senador propio, con independencia del que elija la isla de Eivissa (corresponde a los números de expediente 101/000004/0000 de la XII Legislatura, 101/000004/0000 de la XIII Legislatura y 101/000002/0000 de la XIV Legislatura).",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=10%2F02%2F2026&targetLegislatura=XV",
+          "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-10881",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14329"
+        ]
+      },
+      {
+        "id": "congreso-15-20260127-s156-v1",
+        "routeId": "congreso-15-20260127-s156-v1",
+        "aliases": [
+          "congreso-15-20260127-s156-v1"
+        ],
+        "date": "2026-01-27",
+        "title": "Real Decreto-ley 16/2025, de 23 de diciembre, por el que se prorrogan determinadas medidas para hacer frente a situaciones de vulnerabilidad social, y se adoptan medidas urgentes en materia tributaria y de Seguridad Social.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=27%2F01%2F2026&targetLegislatura=XV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26458",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024"
+        ]
+      },
+      {
+        "id": "congreso-15-20260127-s156-v2",
+        "routeId": "congreso-15-20260127-s156-v2",
+        "aliases": [
+          "congreso-15-20260127-s156-v2"
+        ],
+        "date": "2026-01-27",
+        "title": "Real Decreto-ley 17/2025, de 23 de diciembre, de medidas de promoción del uso del transporte público mediante la bonificación de abonos y títulos multiviaje.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=27%2F01%2F2026&targetLegislatura=XV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26459",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2025"
+        ]
+      },
+      {
+        "id": "congreso-15-20251119-s148-v6",
+        "routeId": "congreso-xv-s148-v006-dependencia",
+        "aliases": [
+          "congreso-xv-s148-v006-dependencia",
+          "congreso-15-20251119-s148-v6"
+        ],
+        "date": "2025-11-19",
+        "title": "Grado III+ de dependencia extrema y acceso a apoyos domiciliarios",
+        "verification": "pending",
+        "gaps": [
+          "expediente explícito",
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion148/20251119/Votacion006/VOT_20251119145816.pdf#page=1",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23614"
+        ]
+      },
+      {
+        "id": "congreso-15-20250910-s130-v10",
+        "routeId": "congreso-xv-130-10",
+        "aliases": [
+          "congreso-xv-130-10",
+          "congreso-15-20250910-s130-v10"
+        ],
+        "date": "2025-09-10",
+        "title": "Reducción de la jornada laboral a 37,5 horas",
+        "verification": "documented",
+        "gaps": [
+          "cotejo del texto votado"
+        ],
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion130/20250910/Votacion010/VOT_20250910213533.pdf#page=1",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=10%2F09%2F2025&targetLegislatura=XV"
+        ]
+      },
+      {
+        "id": "congreso-15-20250212-s91-v12",
+        "routeId": "congreso-xv-91-12",
+        "aliases": [
+          "congreso-xv-91-12",
+          "congreso-15-20250212-s91-v12"
+        ],
+        "date": "2025-02-12",
+        "title": "Revalorización de las pensiones en 2025: segundo decreto convalidado",
+        "verification": "documented",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable",
+          "situación jurídica"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=12%2F02%2F2025&targetLegislatura=XV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867"
+        ]
+      },
+      {
+        "id": "congreso-15-20250122-s89-v1",
+        "routeId": "congreso-xv-89-1",
+        "aliases": [
+          "congreso-xv-89-1",
+          "congreso-15-20250122-s89-v1"
+        ],
+        "date": "2025-01-22",
+        "title": "Revalorización de las pensiones en 2025: primer decreto derogado",
+        "verification": "documented",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable"
+        ],
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion089/20250122/Votacion001/VOT_20250122154424.pdf#page=1",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=22%2F01%2F2025&targetLegislatura=XV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867"
+        ]
+      },
+      {
+        "id": "congreso-xv-eficiencia-justicia-exp-121-000016",
+        "routeId": "congreso-xv-eficiencia-justicia-exp-121-000016",
+        "aliases": [
+          "congreso-xv-eficiencia-justicia-exp-121-000016"
+        ],
+        "date": "2024-12-19",
+        "title": "Supresión del visado de residencia para nuevas solicitudes por inversión",
+        "verification": "pending",
+        "gaps": [
+          "expediente explícito",
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20241219.pdf#page=97"
+        ]
+      },
+      {
+        "id": "congreso-15-20240620-s49-v19",
+        "routeId": "congreso-xv-49-19",
+        "aliases": [
+          "congreso-xv-49-19",
+          "congreso-15-20240620-s49-v19"
+        ],
+        "date": "2024-06-20",
+        "title": "Reforma del subsidio por desempleo: supresión del mes de espera",
+        "verification": "documented",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable"
+        ],
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion049/20240620/Votacion019/VOT_20240620132727.pdf#page=1",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=20%2F06%2F2024&targetLegislatura=XV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+        ]
+      },
+      {
+        "id": "voto-congreso-2024-01-18-articulo-49",
+        "routeId": "voto-congreso-2024-01-18-articulo-49",
+        "aliases": [
+          "voto-congreso-2024-01-18-articulo-49"
+        ],
+        "date": "2024-01-18",
+        "title": "Reforma del artículo 49 de la Constitución",
+        "verification": "pending",
+        "gaps": [
+          "expediente explícito",
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/docu/tramit/LegXV/AT/ATCD_15_PL_20240118.pdf#page=42",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=46249&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "id": "congreso-15-20240110-s15-v3",
+        "routeId": "congreso-xv-15-3",
+        "aliases": [
+          "congreso-xv-15-3",
+          "congreso-15-20240110-s15-v3"
+        ],
+        "date": "2024-01-10",
+        "title": "Primera reforma del subsidio por desempleo: decreto derogado",
+        "verification": "documented",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable"
+        ],
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion003/VOT_20240111114808.pdf#page=1",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=10%2F01%2F2024&targetLegislatura=XV",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion003/VOT_20240111114808.pdf",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
+          "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-67.PDF#page=8",
+          "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-16.PDF#page=22",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=130/000002"
+        ]
+      },
+      {
+        "id": "congreso-14-20230518-s262-v1",
+        "routeId": "congreso-14-20230518-s262-v1",
+        "aliases": [
+          "congreso-14-20230518-s262-v1"
+        ],
+        "date": "2023-05-18",
+        "title": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero para la resolución extrajudicial de conflictos entre las entidades financieras y sus clientes.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F05%2F2023&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62"
+        ]
+      },
+      {
+        "id": "congreso-14-20230518-s262-v2",
+        "routeId": "congreso-14-20230518-s262-v2",
+        "aliases": [
+          "congreso-14-20230518-s262-v2"
+        ],
+        "date": "2023-05-18",
+        "title": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero para la resolución extrajudicial de conflictos entre las entidades financieras y sus clientes.",
+        "verification": "partial",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F05%2F2023&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62"
+        ]
+      },
+      {
+        "id": "congreso-14-20230518-s262-v4",
+        "routeId": "congreso-14-20230518-s262-v4",
+        "aliases": [
+          "congreso-14-20230518-s262-v4"
+        ],
+        "date": "2023-05-18",
+        "title": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero para la resolución extrajudicial de conflictos entre las entidades financieras y sus clientes.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F05%2F2023&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=85"
+        ]
+      },
+      {
+        "id": "congreso-14-20230518-s262-v7",
+        "routeId": "congreso-14-20230518-s262-v7",
+        "aliases": [
+          "congreso-14-20230518-s262-v7"
+        ],
+        "date": "2023-05-18",
+        "title": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero para la resolución extrajudicial de conflictos entre las entidades financieras y sus clientes.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F05%2F2023&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=107",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=17",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF"
+        ]
+      },
+      {
+        "id": "congreso-14-20230214-s234-v1",
+        "routeId": "congreso-14-20230214-s234-v1",
+        "aliases": [
+          "congreso-14-20230214-s234-v1"
+        ],
+        "date": "2023-02-14",
+        "title": "Proposición de Ley del Grupo Parlamentario VOX, Orgánica por la que se modifica la Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General, para incluir como inelegibles a los prófugos de la justicia.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "lectura ciudadana específica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=14%2F02%2F2023&targetLegislatura=XIV",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion234/20230214/Votacion001/VOT_20230302125905.pdf",
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-243.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-291-1.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-291-2.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-243.PDF#page=5",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XIV&_iniciativas_id=122/000266"
+        ]
+      },
+      {
+        "id": "congreso-14-20230124-s230-v3",
+        "routeId": "congreso-14-20230124-s230-v3",
+        "aliases": [
+          "congreso-14-20230124-s230-v3"
+        ],
+        "date": "2023-01-24",
+        "title": "Real Decreto-ley 1/2023, de 10 de enero, de medidas urgentes en materia de incentivos a la contratación laboral y mejora de la protección social de las personas artistas.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=24%2F01%2F2023&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625"
+        ]
+      },
+      {
+        "id": "congreso-14-20230124-s230-v1",
+        "routeId": "congreso-14-20230124-s230-v1",
+        "aliases": [
+          "congreso-14-20230124-s230-v1"
+        ],
+        "date": "2023-01-24",
+        "title": "Real Decreto-ley 20/2022, de 27 de diciembre, de medidas de respuesta a las consecuencias económicas y sociales de la Guerra de Ucrania y de apoyo a la reconstrucción de la isla de La Palma y a otras situaciones de vulnerabilidad.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=24%2F01%2F2023&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157"
+        ]
+      },
+      {
+        "id": "congreso-14-20220825-s196-v2",
+        "routeId": "congreso-xiv-196-2",
+        "aliases": [
+          "congreso-xiv-196-2",
+          "congreso-14-20220825-s196-v2"
+        ],
+        "date": "2022-08-25",
+        "title": "Cotización de autónomos según rendimientos netos",
+        "verification": "documented",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable"
+        ],
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion196/20220825/Votacion002/VOT_20230302181451.pdf#page=1",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=25%2F08%2F2022&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220"
+        ]
+      },
+      {
+        "id": "congreso-14-20220609-s186-v68",
+        "routeId": "congreso-xiv-voto-exterior-sesion-186-068",
+        "aliases": [
+          "congreso-xiv-voto-exterior-sesion-186-068",
+          "congreso-14-20220609-s186-v68"
+        ],
+        "date": "2022-06-09",
+        "title": "Supresión de la solicitud previa para ejercer el voto desde el extranjero",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/web/guest/proposiciones-de-ley?_iniciativas_id=122%2F000122&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=09%2F06%2F2022&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018"
+        ]
+      },
+      {
+        "id": "congreso-xiv-rdl-32-2021-convalidacion",
+        "routeId": "congreso-xiv-rdl-32-2021-convalidacion",
+        "aliases": [
+          "congreso-xiv-rdl-32-2021-convalidacion"
+        ],
+        "date": "2022-02-03",
+        "title": "Limitación de las causas del contrato de duración determinada",
+        "verification": "pending",
+        "gaps": [
+          "expediente explícito",
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000072&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1982"
+        ]
+      },
+      {
+        "id": "congreso-14-20220203-s149-v1",
+        "routeId": "congreso-14-20220203-s149-v1",
+        "aliases": [
+          "congreso-14-20220203-s149-v1"
+        ],
+        "date": "2022-02-03",
+        "title": "Proposición de Ley Orgánica por la que se modifica la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal, para penalizar el acoso en las mujeres que acuden a clínicas para la interrupción voluntaria del embarazo.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=03%2F02%2F2022&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=15",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=28",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16"
+        ]
+      },
+      {
+        "id": "congreso-14-20220203-s149-v2",
+        "routeId": "congreso-14-20220203-s149-v2",
+        "aliases": [
+          "congreso-14-20220203-s149-v2"
+        ],
+        "date": "2022-02-03",
+        "title": "Proposición de Ley Orgánica por la que se modifica la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal, para penalizar el acoso en las mujeres que acuden a clínicas para la interrupción voluntaria del embarazo.",
+        "verification": "partial",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=03%2F02%2F2022&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=28",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17"
+        ]
+      },
+      {
+        "id": "congreso-14-20220201-s147-v3",
+        "routeId": "congreso-14-20220201-s147-v3",
+        "aliases": [
+          "congreso-14-20220201-s147-v3"
+        ],
+        "date": "2022-02-01",
+        "title": "Real Decreto-ley 30/2021, de 23 de diciembre, por el que se adoptan medidas urgentes de prevención y contención para hacer frente a la crisis sanitaria ocasionada por la COVID-19.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=01%2F02%2F2022&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21307",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856"
+        ]
+      },
+      {
+        "id": "congreso-14-20220125-s146-v3",
+        "routeId": "congreso-14-20220125-s146-v3",
+        "aliases": [
+          "congreso-14-20220125-s146-v3"
+        ],
+        "date": "2022-01-25",
+        "title": "Real Decreto-ley 28/2021, de 17 de diciembre, por el que se adoptan medidas complementarias de carácter urgente para la reparación de los daños ocasionados por las erupciones volcánicas y para la recuperación económica y social de la isla de La Palma.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=25%2F01%2F2022&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-20877",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1419"
+        ]
+      },
+      {
+        "id": "congreso-14-20220125-s146-v5",
+        "routeId": "congreso-14-20220125-s146-v5",
+        "aliases": [
+          "congreso-14-20220125-s146-v5"
+        ],
+        "date": "2022-01-25",
+        "title": "Real Decreto-ley 29/2021, de 21 de diciembre, por el que se adoptan medidas urgentes en el ámbito energético para el fomento de la movilidad eléctrica, el autoconsumo y el despliegue de energías renovables.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=25%2F01%2F2022&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1420"
+        ]
+      },
+      {
+        "id": "congreso-14-20220125-s146-v1",
+        "routeId": "congreso-14-20220125-s146-v1",
+        "aliases": [
+          "congreso-14-20220125-s146-v1"
+        ],
+        "date": "2022-01-25",
+        "title": "Real Decreto-ley 31/2021, de 28 de diciembre, por el que se modifica la Ley 19/1994, de 6 de julio, de modificación del Régimen Económico y Fiscal de Canarias, y se fija un nuevo plazo para presentar las renuncias o revocaciones a métodos y regímenes especiales de tributación.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=25%2F01%2F2022&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21654",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421"
+        ]
+      },
+      {
+        "id": "congreso-14-20210318-s85-v11",
+        "routeId": "congreso-14-20210318-s85-v11",
+        "aliases": [
+          "congreso-14-20210318-s85-v11"
+        ],
+        "date": "2021-03-18",
+        "title": "Proposición de Ley Orgánica complementaria de la Ley por la que se modifica la Ley 20/2011, de 21 de julio, del Registro Civil, de modificación de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial y de modificación de la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal (antes denominada Proposición de Ley Orgánica complementaria de la Ley por la que se modifica la Ley 20/2011, de 21 de julio, del Registro Civil, de modificación de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial).",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F03%2F2021&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=32",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944"
+        ]
+      },
+      {
+        "id": "congreso-14-20210318-s85-v1",
+        "routeId": "congreso-14-20210318-s85-v1",
+        "aliases": [
+          "congreso-14-20210318-s85-v1"
+        ],
+        "date": "2021-03-18",
+        "title": "Proposición de Ley Orgánica de regulación de la eutanasia.",
+        "verification": "partial",
+        "gaps": [
+          "cotejo del texto votado",
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F03%2F2021&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22"
+        ]
+      },
+      {
+        "id": "congreso-14-20210318-s85-v12",
+        "routeId": "congreso-xiv-eutanasia-conjunto",
+        "aliases": [
+          "congreso-xiv-eutanasia-conjunto",
+          "congreso-14-20210318-s85-v12"
+        ],
+        "date": "2021-03-18",
+        "title": "Reconocimiento de la prestación de ayuda para morir en los supuestos legales",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89.PDF#page=33",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F03%2F2021&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=33",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628",
+          "https://www.congreso.es/es/web/guest/busqueda-de-iniciativas?_iniciativas_id=122%2F000020&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/eli/es/lo/2021/03/24/3/con"
+        ]
+      },
+      {
+        "id": "congreso-14-20210128-s70-v1",
+        "routeId": "congreso-14-20210128-s70-v1",
+        "aliases": [
+          "congreso-14-20210128-s70-v1"
+        ],
+        "date": "2021-01-28",
+        "title": "Real Decreto-ley 38/2020, de 29 de diciembre, por el que se adoptan medidas de adaptación a la situación de Estado tercero del Reino Unido de Gran Bretaña e Irlanda del Norte tras la finalización del periodo transitorio previsto en el Acuerdo sobre la retirada del Reino Unido de Gran Bretaña e Irlanda del Norte de la Unión Europea y de la Comunidad Europea de la Energía Atómica, de 31 de enero de 2020.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=28%2F01%2F2021&targetLegislatura=XIV",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion070/20210128/Votacion001/VOT_20210128190121.pdf",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-214.PDF#page=3",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-74.PDF#page=5",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XIV&_iniciativas_id=130/000038"
+        ]
+      },
+      {
+        "id": "congreso-14-20201015-s50-v16",
+        "routeId": "congreso-xiv-s50-v16",
+        "aliases": [
+          "congreso-xiv-s50-v16",
+          "congreso-14-20201015-s50-v16"
+        ],
+        "date": "2020-10-15",
+        "title": "Supresión de la excepción penal para la esterilización no consentida",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-53.PDF#page=128",
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F10%2F2020&targetLegislatura=XIV",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=124%2F000001&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion050/20201015/Votacion016/VOT_20201120105230.pdf#page=8",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16345",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345#au"
+        ]
+      },
+      {
+        "id": "congreso-xiv-imv-convalidacion-2020",
+        "routeId": "congreso-xiv-imv-convalidacion-2020",
+        "aliases": [
+          "congreso-xiv-imv-convalidacion-2020"
+        ],
+        "date": "2020-06-10",
+        "title": "Creación del ingreso mínimo vital",
+        "verification": "pending",
+        "gaps": [
+          "expediente explícito",
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/gl/publicaciones-organo?_publicaciones_id_texto=DSCD-14-PL-27.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=36391&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "id": "congreso-14-20200220-s10-v1",
+        "routeId": "congreso-14-20200220-s10-v1",
+        "aliases": [
+          "congreso-14-20200220-s10-v1"
+        ],
+        "date": "2020-02-20",
+        "title": "Real Decreto-ley 3/2020, de 4 de febrero, de medidas urgentes por el que se incorporan al ordenamiento jurídico español diversas directivas de la Unión Europea en el ámbito de la contratación pública en determinados sectores; de seguros privados; de planes y fondos de pensiones; del ámbito tributario y de litigios fiscales.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=20%2F02%2F2020&targetLegislatura=XIV",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion010/20200220/Votacion001/VOT_20201204105858.pdf",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-2897",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1651",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-41.PDF#page=3",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-11.PDF#page=2",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XIV&_iniciativas_id=130/000004"
+        ]
+      },
+      {
+        "id": "congreso-14-20200218-s8-v2",
+        "routeId": "congreso-14-20200218-s8-v2",
+        "aliases": [
+          "congreso-14-20200218-s8-v2"
+        ],
+        "date": "2020-02-18",
+        "title": "Proposición de Ley del Grupo Parlamentario Confederal de Unidas Podemos-En Comú Podem-Galicia en Común, de derogación del plazo máximo previsto para la instrucción en la Ley de Enjuiciamiento Criminal.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=18%2F02%2F2020&targetLegislatura=XIV",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion008/20200218/Votacion002/VOT_20201204105908.pdf",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=75",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-8633",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34809&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-49-5.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633#au",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-49-1.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-49-2.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-49-3.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-49-4.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-49-5.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-49-6.PDF#page=1",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-9.PDF#page=21",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-30.PDF#page=62",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/CO/DSCD-14-CO-118.PDF#page=2",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XIV&_iniciativas_id=122/000024"
+        ]
+      },
+      {
+        "id": "congreso-14-20200211-s6-v10",
+        "routeId": "congreso-14-20200211-s6-v10",
+        "aliases": [
+          "congreso-14-20200211-s6-v10"
+        ],
+        "date": "2020-02-11",
+        "title": "Proposición de Ley del Grupo Parlamentario Socialista, Orgánica de regulación de la eutanasia.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=11%2F02%2F2020&targetLegislatura=XIV",
+          "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=6"
+        ]
+      },
+      {
+        "id": "congreso-14-20200204-s5-v3",
+        "routeId": "congreso-14-20200204-s5-v3",
+        "aliases": [
+          "congreso-14-20200204-s5-v3"
+        ],
+        "date": "2020-02-04",
+        "title": "Real Decreto-ley 1/2020, de 14 de enero, por el que se establece la revalorización y mantenimiento de las pensiones y prestaciones públicas del sistema de Seguridad Social.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+        ]
+      },
+      {
+        "id": "congreso-14-20200204-s5-v6",
+        "routeId": "congreso-14-20200204-s5-v6",
+        "aliases": [
+          "congreso-14-20200204-s5-v6"
+        ],
+        "date": "2020-02-04",
+        "title": "Real Decreto-ley 18/2019, de 27 de diciembre, por el que se adoptan determinadas medidas en materia tributaria, catastral y de seguridad social.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934"
+        ]
+      },
+      {
+        "id": "congreso-14-20200204-s5-v4",
+        "routeId": "congreso-14-20200204-s5-v4",
+        "aliases": [
+          "congreso-14-20200204-s5-v4"
+        ],
+        "date": "2020-02-04",
+        "title": "Real Decreto-ley 2/2020, de 21 de enero, por el que se aprueban medidas urgentes en materia de retribuciones en el ámbito del sector público.",
+        "verification": "partial",
+        "gaps": [
+          "evaluar comparación aplicable",
+          "situación jurídica",
+          "verificación documental integral"
+        ],
+        "sources": [
+          "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-909",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
+          "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      }
+    ]
+  }
 }
