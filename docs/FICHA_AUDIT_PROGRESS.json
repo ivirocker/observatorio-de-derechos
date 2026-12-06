@@ -3510,7 +3510,7 @@
     "reviewedOn": "2026-12-06",
     "pr": 46,
     "head": "a93e926a14a9cf162d04e4699fcc082965599bcc",
-    "status": "testing; no publicar",
+    "status": "CI superada; incluida en rama de integración PR47; no publicar",
     "entries": [
       {
         "identity": "congreso-15-20260923-s200-v10",
@@ -3581,6 +3581,127 @@
           "Validación del cambio PR46"
         ]
       }
-    ]
+    ],
+    "validation": {
+      "head": "a93e926a14a9cf162d04e4699fcc082965599bcc",
+      "runId": 47651210291,
+      "unitIntegrationPassed": 209,
+      "e2ePassed": 102,
+      "publicCatalogCount": 45
+    }
+  },
+  "lote05": {
+    "reviewedOn": "2026-12-06",
+    "pr": 47,
+    "head": "45a63303af59a2b75bec918744bd264438fcd86f",
+    "status": "testing; no publicar",
+    "entries": [
+      {
+        "identity": "congreso-15-20260929-s201-v1",
+        "finding": "Expediente 122/000287; BOCG 340-1 (12/06/2026), art. único, art.307.2 y 5: formación teórico-práctica mínima de nueve meses, prácticas mínimas de cuatro meses, simultaneidad posible, evaluación continua. No es duración máxima ni ley vigente por la toma en consideración.",
+        "sources": [
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-B-340-1.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000287&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON",
+          "Estado posterior del expediente (acceso directo a ficha falló; texto BOCG consultado íntegramente)",
+          "Comparación integral"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260929-s201-v2",
+        "finding": "Se añade referencia histórica de art.20 RD1428/2003 versión 26/06/2026: 0,25 mg/l general; 0,15 mg/l profesionales en supuestos del artículo y noveles. Art.14 RDL6/2015 versión 04/12/2025: cero menores. Se distingue propuesta de modificación y vigencia posterior no verificada.",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=0#a20",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722&p=20251204&tn=0#a14",
+          "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=122%2F000300&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Texto íntegro de la propuesta y excepciones (acceso directo falló)",
+          "Estado posterior y vigencia actual",
+          "Cotejo nominal"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260930-s202-v10",
+        "finding": "Identificado BOCG A-107-1 de 27/07/2026 y expediente 121/000106; se votó devolver el proyecto, no cada medida de protección. El rechazo de la devolución no promulga la ley.",
+        "sources": [
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-107-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Texto íntegro del proyecto y enmienda (acceso directo falló)",
+          "Cotejo nominal",
+          "Estado posterior y vigencia"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v1",
+        "finding": "Ficha oficial del expediente 121/000134 XIV consultada: Caducado; el rechazo de la enmienda no es rechazo del proyecto completo y el expediente histórico no culminó en ley. No trasladar a otros expedientes.",
+        "sources": [
+          "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON",
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v2",
+        "finding": "Ficha oficial del expediente 121/000134 XIV consultada: Caducado; el rechazo de la enmienda no es rechazo del proyecto completo y el expediente histórico no culminó en ley. No trasladar a otros expedientes.",
+        "sources": [
+          "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON",
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior",
+          "Umbral económico exacto no acreditado"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v4",
+        "finding": "Ficha oficial del expediente 121/000134 XIV consultada: Caducado; el rechazo de la enmienda no es rechazo del proyecto completo y el expediente histórico no culminó en ley. No trasladar a otros expedientes.",
+        "sources": [
+          "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON",
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v7",
+        "finding": "Ficha oficial del expediente 121/000134 XIV consultada: Caducado; el rechazo de la enmienda no es rechazo del proyecto completo y el expediente histórico no culminó en ley. No trasladar a otros expedientes.",
+        "sources": [
+          "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON",
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior"
+        ]
+      }
+    ],
+    "integration": {
+      "originalPRs": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "originalHeads": [
+        "2d5daa50d04916826ffb09a48e49aea94384af0a",
+        "e00a986817d2f51d7b52d18e89164734c1ac1d68",
+        "983559917317c0ee814eaf80a1fb2d844c640c1c",
+        "a93e926a14a9cf162d04e4699fcc082965599bcc"
+      ],
+      "tenDisjointEditorIdentities": true,
+      "allOriginalsPreserved": true,
+      "notes": "La PR47 reúne cambios previos con siete nuevos; no integrar las originales adicionalmente si se autoriza el head conjunto. Falta CI conjunta."
+    }
   }
 }
