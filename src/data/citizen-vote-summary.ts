@@ -99,7 +99,13 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
   const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
     ? explanation.summary
-    : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
+    : explanation?.publicationExcerpt
+      ? 'Extracto oficial de la enmienda: «'+explanation.publicationExcerpt.text+'». Su alcance completo sigue pendiente de cotejo.'
+      : explanation?.initiativeObject && !isAmendment
+        ? 'Objeto oficial del expediente: «'+explanation.initiativeObject+'». El texto exacto votado y sus efectos pueden requerir cotejo.'
+        : explanation?.scope.startsWith('Inicio de tramitación') && registered
+          ? 'Propuesta identificada en el título oficial: '+(registered.subject ?? registered.title)+'. Los requisitos y el texto íntegro siguen pendientes de cotejo.'
+          : 'La medida concreta o el texto íntegro del acto está pendiente de cotejo.');
   const returnDecision = voteDecision(vote);
   const returnConsequence = returnDecision.outcome === 'rejected' && isReturn
     ? 'El proyecto quedó rechazado. Esta votación no modificó la legislación vigente.'
