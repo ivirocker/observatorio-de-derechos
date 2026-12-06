@@ -127,6 +127,32 @@ function groupTotals(input: unknown, official: ReturnType<typeof totals> | null)
   return [...groups].map(([label, tallies]) => ({ label, tallies }));
 }
 
+// A complete nominal roll includes absences. Votes alone never determine representation.
+export function groupRepresentation(input: unknown, official: ReturnType<typeof totals> | null,
+  groups: CongressRegisterVote['groups']): CongressRegisterVote['representation'] {
+  const rows = Array.isArray(input) ? input : input && typeof input === 'object' && 'votacion' in input ? input.votacion : null;
+  if (!Array.isArray(rows) || !groups.length || !official || official.present === null || official.notVoting === null ||
+      official.yes === null || official.against === null || official.abstentions === null ||
+      official.present !== official.yes + official.against + official.abstentions ||
+      rows.length !== official.present + official.notVoting || rows.length > 350) return;
+  const deputies = new Set<string>();
+  const seats = new Map<string, number>();
+  let absent = 0;
+  for (const row of rows) {
+    if (!row || typeof row !== 'object' || typeof row.diputado !== 'string' || typeof row.grupo !== 'string' ||
+        typeof row.voto !== 'string') return;
+    const deputy = row.diputado.trim().replace(/\s+/g, ' ').toLowerCase();
+    if (!deputy || deputies.has(deputy)) return;
+    deputies.add(deputy);
+    const group = row.grupo.trim().replace(/\s+/g, ' ');
+    const vote = row.voto.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    if (['no vota', 'no votan', 'no-vota', 'no emitido', 'ausente'].includes(vote)) absent++;
+    if (group) seats.set(group, (seats.get(group) ?? 0) + 1);
+  }
+  if (absent !== official.notVoting || !seats.size) return;
+  return [...seats].map(([label, seats]) => ({ label, seats })).sort((a, b) => a.label.localeCompare(b.label, 'es'));
+}
+
 function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
   const row = object(input, 'respuesta de votación');
   const data = Object.hasOwn(row, 'data') ? object(row.data, 'datos de votación') : row;
@@ -148,6 +174,8 @@ function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
   const tallies = !hasNumbers && byAssent ? null : totals({
     present: official.presentes, cast: null, yes: official.afavor, against: official.enContra, abstentions: official.abstenciones, notVoting: official.noVotan,
   });
+  const groups = groupTotals(data.votaciones, tallies);
+  const representation = groupRepresentation(data.votaciones, tallies, groups);
   return {
     id: 'congreso-' + expected.legislature + '-s' + session + '-v' + number,
     kind: 'vote' as const,
@@ -162,7 +190,7 @@ function parseVote(input: unknown, expected: ReturnType<typeof voteLocation>) {
     assent,
     byAssent,
     totals: tallies,
-    groups: groupTotals(data.votaciones, tallies),
+    groups, ...(representation ? { representation } : {}),
   };
 }
 
