@@ -5,6 +5,7 @@ import type { CongressVote } from './congress-votes';
 import { documentedInitiative } from './documented-initiative';
 import { voteDecision, returnRuleSource } from './vote-decision';
 import { readableSourceUrls } from './readable-sources';
+import { reviewedMeasureLegalStatus } from './reviewed-vote-measures';
 
 export const legalStatusLabels = {
   'in-force': 'En vigor', 'partly-in-force': 'En vigor parcialmente',
@@ -72,6 +73,8 @@ function linkedLawStatus(change: Change, catalog: Catalog): LegalStatusItem {
 }
 
 export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
+  const reviewedMeasure = reviewedMeasureLegalStatus(vote);
+  if (reviewedMeasure) return [reviewedMeasure];
   const row = documentedInitiative(vote, inventory?.initiatives ?? []);
   if (row && inventory) return [initiativeStatus(row, inventory)];
   const decision = voteDecision(vote);

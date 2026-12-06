@@ -36,12 +36,14 @@ export function VoteExplanationDetails({ summary }: { summary: CitizenVoteSummar
   return <>
     {summary.act !== summary.proposal && <p><HighlightedText value={summary.act} /></p>}
     {summary.comparison && <div className="citizen-comparison">
-      <h3>Antes y propuesta</h3>
+      <h3>{summary.comparison.result ? 'Antes, propuesta y resultado' : 'Antes y propuesta'}</h3>
       <div className="citizen-compare-values">
-        <div><span>Antes del proyecto</span><strong>{summary.comparison.before}</strong></div>
+        <div><span>Situación anterior</span><strong>{summary.comparison.before}</strong></div>
         <div><span>Propuesta</span><strong>{summary.comparison.proposed}</strong></div>
       </div>
+      {summary.comparison.result && <p><strong>Resultado:</strong> {summary.comparison.result}</p>}
       <p>{summary.comparison.basis}. La propuesta no equivale al resultado.</p>
+      {summary.comparison.sources?.length ? <ul>{summary.comparison.sources.map((url, index) => <li key={url}><a href={url}>Documento oficial {index + 1}</a></li>)}</ul> : null}
     </div>}
   </>;
 }

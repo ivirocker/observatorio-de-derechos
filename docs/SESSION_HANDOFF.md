@@ -335,3 +335,7 @@ La CI 47579789542 superó las 199 pruebas unitarias/de integración, lint, tipos
 
 - Se reorganizan todos los textos del desplegable de Votaciones en cinco bloques: qué puedes consultar, qué queda fuera y por qué, cuándo se revisó la información, búsqueda de información en el Congreso y revisión del BOE. Etiquetas y avisos explican la diferencia entre localizar, obtener datos y verificar un cambio de derechos. Las cifras no cambian. Las consultas pendientes no equivalen a votaciones faltantes; latestResolved es la fecha más reciente con adquisición resuelta (incluye días sin edición), no la verificación jurídica de todos los días previos. Se mantiene la carga bajo demanda y la alternativa de reconsulta ante un fallo. Sin cambios en datos, automatización ni otras secciones.
 - Se actualizan recorridos de texto, reflujo y error/reintento. Pendiente CI y autorización de publicación. La simplificación de filtros fue publicada con HTTPS en 47581467111; esta revisión parte de main 37bf20a, que ya incorpora el nuevo logo parlamentario.
+
+## Auditoría integral — lote 1 (2026-12-06)
+
+Publicación inicial verificada en Actions 47635362335. Segundo contraste jurídico: cinco comparaciones antes/propuesta/resultado y situación jurídica acotada a la medida. Véase [registro persistente](FICHA_AUDIT_PROGRESS.json). Pendientes: CI del segundo cambio, publicación, comprobación visual independiente y cotejo nominal de grupos y composición histórica. No certificar la auditoría íntegra por el mero resultado de CI.
