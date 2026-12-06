@@ -1146,13 +1146,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 85: precisar el deber de conservar documentación contractual y precontractual de servicios financieros durante un mínimo de seis años.",
     "affected": "Clientes y entidades financieras.",
-    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 85.",
     "dossier": "121/000134",
@@ -1170,13 +1171,15 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 86: modificar el artículo 42 sobre las reclamaciones que darían lugar a resolución vinculante de la Autoridad, incluido el umbral económico.",
     "affected": "Clientes con reclamaciones y entidades financieras.",
-    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente. Como contexto posterior, la disposición transitoria séptima del RDL 44/2026 prevé que el Banco de España atienda determinadas reclamaciones de crédito hasta que funcione la autoridad independiente. El decreto se publicó el 25 de noviembre de 2026 y su entrada en vigor general está prevista para el 25 de enero de 2027; esta medida no está aún en vigor a 6 de diciembre de 2026 ni acredita el umbral de la enmienda rechazada.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24702"
     ],
     "part": "Enmienda 86.",
     "dossier": "121/000134",
@@ -1220,13 +1223,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 119: delimitar cuándo una cláusula podía considerarse abusiva a efectos del proyecto, mediante determinados precedentes judiciales.",
     "affected": "Clientes con contratos financieros y entidades financieras.",
-    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 119.",
     "dossier": "121/000134",
@@ -1290,13 +1294,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 151: incorporar el personal de los servicios de reclamaciones a la nueva Autoridad, posibilidad de pedir permanecer en el organismo anterior en quince días hábiles y compatibilizar funciones para reclamaciones pendientes.",
     "affected": "Personal de los servicios de reclamaciones.",
-    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=17",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=17",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
-      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 151.",
     "dossier": "121/000134",
