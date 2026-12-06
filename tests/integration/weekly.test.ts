@@ -165,12 +165,22 @@ describe('actualización semanal versionada', () => {
       const calls:string[]=[];
       const result=await acquireWeekly({today:'2026-11-28',dataRoot:root,workingRoot:root,now:()=>new Date('2026-12-04T08:30:00.000Z'),collect:async(from,to)=>{
         calls.push(from+'/'+to);
-        return {...emptyBatch(),days:[{day:newest,outcome:'edition' as const,source:{...source,url:sumario.replace('20261126','20261127')},documents:0,candidates:[]}],sampled:[],comparisons:[],congress:{status:'checked' as const,links:0,votes:[]}};
+        return {...emptyBatch(),days:[{day:newest,outcome:'edition' as const,source:{...source,url:sumario.replace('20261126','20261127')},documents:0,candidates:[]}],sampled:[],comparisons:[],congress:{status:'checked' as const,links:1,votes:[]}};
       }});
       expect(calls).toEqual([newest+'/'+newest]);
       expect(result?.acquisition).toMatchObject({from:newest,to:newest});
       expect(result?.recheck).toBeNull();
       expect(await read(root,weeklyPath(day))).toEqual(emptyBatch());
+    });
+  });
+  it('no repite un intervalo si solo faltan comparaciones y conserva su evidencia',async()=>{
+    await withWeeklyFiles(async root=>{
+      await writeWeeklyJson(root,weeklyIndexPath,{schemaVersion:1,batches:[day]});
+      const originalBatch:WeeklyBatch={...emptyBatch(),sampled:[{id,day,source:comparison.original}],pendingBoe:[{id,reason:'versions'}],congress:{status:'checked',links:1,votes:[]}};
+      await writeWeeklyJson(root,weeklyPath(day),originalBatch);
+      const result=await acquireWeekly({today:'2026-11-27',dataRoot:root,workingRoot:root,now:()=>new Date(stamp),collect:async()=>{throw Error('No debe repetir complementos');}});
+      expect(result).toBeNull();
+      expect(await read(root,weeklyPath(day))).toEqual(originalBatch);
     });
   });
   it('acota a cuatro comparaciones por lote y deja el resto disponible', () => {

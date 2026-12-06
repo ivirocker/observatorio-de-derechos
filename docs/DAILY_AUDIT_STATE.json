@@ -8488,6 +8488,347 @@
         ]
       }
     ],
-    "rule": "Excluir de la cola activa solo estas tareas complementarias cuando no exista contradicción material. Los registros originales permanecen como evidencia; reabrir ante evidencia nueva material. No altera el estado de verificación."
+    "rule": "Excluir de la cola activa solo estas tareas complementarias cuando no exista contradicción material. Los registros originales permanecen como evidencia; reabrir ante evidencia nueva material. No altera el estado de verificación.",
+    "activePending": [
+      {
+        "identity": "congreso-14-20200204-s5-v3",
+        "remaining": [
+          "Completar verificaciones jurídicas/documentales integrales aplicables",
+          "Validación de la precisión económica y enlaces INE en revisión actual; otras medidas y reformas posteriores pendientes"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v4",
+        "remaining": [
+          "Completar verificaciones jurídicas/documentales integrales aplicables",
+          "Validación de la precisión económica y enlaces INE en revisión actual; otras medidas y reformas posteriores pendientes"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v12",
+        "remaining": [
+          "Validar nueva nota y orden formal en CI"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260930-s202-v10",
+        "remaining": [
+          "Texto íntegro del proyecto y enmienda (acceso directo falló)",
+          "Estado posterior y vigencia"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260929-s201-v1",
+        "remaining": [
+          "Estado posterior del expediente (acceso directo a ficha falló; texto BOCG consultado íntegramente)"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260929-s201-v2",
+        "remaining": [
+          "Texto íntegro de la propuesta y excepciones (acceso directo falló)",
+          "Estado posterior y vigencia actual"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260923-s200-v10",
+        "remaining": [
+          "situación jurídica",
+          "Validación PR46 y contraste de medidas posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260922-s199-v2",
+        "remaining": [
+          "Consulta íntegra del BOCG original (acceso directo fallido; localizado por índice y extractos)",
+          "Estado posterior y comparación jurídica",
+          "Validación visual del cambio en PR45"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260922-s199-v1",
+        "remaining": [
+          "Estado posterior del expediente y comparación jurídica completa",
+          "Validación visual del cambio en PR45"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260210-s157-v1",
+        "remaining": [
+          "situación jurídica",
+          "Validación PR46 y contraste de medidas posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260127-s156-v1",
+        "remaining": [
+          "Validación PR46 y contraste de medidas posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260127-s156-v2",
+        "remaining": [
+          "situación jurídica",
+          "Validación PR46 y contraste de medidas posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-15-20251119-s148-v6",
+        "remaining": [
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-15-20250910-s130-v10",
+        "remaining": [
+          "cotejo del texto votado"
+        ]
+      },
+      {
+        "identity": "congreso-15-20250212-s91-v12",
+        "remaining": [
+          "cotejo del texto votado",
+          "situación jurídica"
+        ]
+      },
+      {
+        "identity": "congreso-15-20250122-s89-v1",
+        "remaining": [
+          "cotejo del texto votado"
+        ]
+      },
+      {
+        "identity": "congreso-xv-eficiencia-justicia-exp-121-000016",
+        "remaining": [
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-15-20240620-s49-v19",
+        "remaining": [
+          "Comparación integral y cambios posteriores",
+          "Validación visual del cambio en PR45"
+        ]
+      },
+      {
+        "identity": "voto-congreso-2024-01-18-articulo-49",
+        "remaining": [
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-15-20240110-s15-v3",
+        "remaining": [
+          "cotejo del texto votado",
+          "Validación PR46 y contraste de medidas posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v1",
+        "remaining": [
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v2",
+        "remaining": [
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior",
+          "Umbral económico exacto no acreditado"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v4",
+        "remaining": [
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v7",
+        "remaining": [
+          "Texto exacto de la enmienda y comparación",
+          "Estado de normativa posterior"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230214-s234-v1",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230124-s230-v3",
+        "remaining": [
+          "Comparación integral y cambios jurídicos posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230124-s230-v1",
+        "remaining": [
+          "Comparación integral y cambios jurídicos posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220825-s196-v2",
+        "remaining": [
+          "Comparación integral y cambios jurídicos posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220609-s186-v68",
+        "remaining": [
+          "Comparación integral y cambios jurídicos posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-xiv-rdl-32-2021-convalidacion",
+        "remaining": [
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v1",
+        "remaining": [
+          "Comparación integral y cambios jurídicos posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v2",
+        "remaining": [
+          "Comparación integral y cambios jurídicos posteriores",
+          "Identificar todas las enmiendas vivas del bloque"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220201-s147-v3",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v3",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v5",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v1",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v11",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49",
+          "Validar nueva nota y orden formal en CI"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v1",
+        "remaining": [
+          "cotejo del texto votado",
+          "situación jurídica",
+          "Validación de PR49",
+          "Validar nueva nota y orden formal en CI"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210128-s70-v1",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-xiv-imv-convalidacion-2020",
+        "remaining": [
+          "cotejo del texto votado",
+          "desglose por grupos",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200220-s10-v1",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200211-s6-v10",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49",
+          "Reconstrucción externa completa de los demás grupos"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v6",
+        "remaining": [
+          "situación jurídica",
+          "Validación de PR49"
+        ]
+      }
+    ],
+    "validation": {
+      "pr": 51,
+      "base": "4f176d3c9635b7441d67c76762a13457e1780ea7",
+      "initialHead": "194be0cfad2cd640d172b990ada1a59d1215bb04",
+      "initialRuns": [
+        {
+          "id": 47672861400,
+          "conclusion": "success"
+        },
+        {
+          "id": 47672861413,
+          "conclusion": "failure",
+          "unitIntegrationPassed": 222,
+          "e2ePassed": 104,
+          "e2eFailed": 2,
+          "catalogCount": 48,
+          "lint": true,
+          "typecheck": true,
+          "data": true,
+          "pagesBuild": true
+        }
+      ],
+      "repairedHead": "6b5f4387d4b7f1e7e11423c99564baa57587874e",
+      "repairedRuns": [
+        47674482295,
+        47674482309
+      ],
+      "status": "repaired-pending-exact-head-validation",
+      "fixes": [
+        "Ocultar cronología sin actos relacionados y probar exclusión de trámite auxiliar.",
+        "Advertencia de alcance única con motivo específico.",
+        "Excluir adquisición activa y últimos 14 días de descansos históricos.",
+        "Ventana nueva semanal independiente; persistir contador de intentos incompletos.",
+        "Pruebas de novedades y de complementos opcionales."
+      ],
+      "note": "La validación de la revisión final de esta PR no se presume; consultar Actions por SHA de head actual. No integrar ni publicar. Se conserva última publicación PR50."
+    }
   }
 }

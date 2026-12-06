@@ -408,3 +408,5 @@ La CI 47579789542 superó las 199 pruebas unitarias/de integración, lint, tipos
 ## Simplificación de fichas — preparación 2026-12-06
 
 Propuesta autorizada para implementar y probar en rama, NO PUBLICAR: [política común](FICHA_POLICY.md). Mantener las 48 identidades y datos; adaptar plantilla, cola de revisiones, recolectores y pruebas. Verificación pendiente de CI de la PR; no afirmar despliegue.
+
+PR 51: CI inicial 47672861400 correcta; 47672861413 pasó 222 unitarias/integración, lint, tipos, datos y build Pages, 104/106 E2E (48 fichas recorridas); dos regresiones identificadas. Se prepara corrección de advertencia duplicada y cronología vacía, excepción para adquisición reciente, pruebas de novedades y descansos semanales. Nueva CI pendiente, no integrar ni publicar.

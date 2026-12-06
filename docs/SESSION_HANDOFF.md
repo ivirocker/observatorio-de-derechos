@@ -351,3 +351,5 @@ Se prepara el flujo de solo lectura `Auditoría nominal y visual lote 1`, con ev
 ## Relevo: simplificación 2026-12-06
 
 Rama `feature/fichas-esenciales-20261206`: [política común](FICHA_POLICY.md). Preparar PR, revisar CI del head exacto y no fusionar/publicar hasta autorización expresa nueva. La publicación PR50 anterior se conserva como último despliegue acreditado.
+
+PR 51 sigue abierta: head inicial 194be0cfad2cd640d172b990ada1a59d1215bb04 con dos fallos de Playwright, reparados en 6b5f4387d4b7f1e7e11423c99564baa57587874e. La memoria y las pruebas adicionales quedan en la revisión posterior. Recuperar el head exacto vigente y revisar sus controles en Actions. Las ejecuciones 47674482295/47674482309 corresponden a la revisión intermedia, no son certificación de la final. No publicar. Ver `fichaPolicyMigration.validation` y `activePending` en el registro diario.

@@ -142,3 +142,5 @@ El auditor evita ciclos de revisión: después de tres revisiones válidas sin i
 ## Política común de fichas esenciales
 
 Ambos horarios aplican [FICHA_POLICY.md](FICHA_POLICY.md). El reintento de un intervalo no se activa solo por versiones comparativas no disponibles; se conserva `pendingBoe` como evidencia de cobertura. El recolector histórico aplica espera de 7/90 días ante fallos y revisión documental de 90 días para recursos adquiridos; una URL nueva reabre su control. La adquisición de nuevas votaciones y ediciones continúa. No cambia la publicación automática preexistente ni la autorización manual del auditor.
+
+La excepción de adquisición en PR 51 protege los catálogos activos y las sesiones/votaciones o ediciones de los últimos 14 días del descanso histórico: se reintentan al día siguiente si fallan. La ventana semanal nueva no depende de la cola de reintentos históricos; la cola persistente limita los intervalos incompletos a siete días entre intentos y 90 después de tres intentos no resueltos sin nueva evidencia esencial. Se conservan las evidencias y errores originales.

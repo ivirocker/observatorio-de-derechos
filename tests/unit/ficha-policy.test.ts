@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockedRetryEligible, complementaryAvailability, fichaPolicy, hasEssentialWeeklyGap, retryEligible } from '../../shared/model/ficha-policy.ts';
+import { acquisitionRetryEligible, recentAcquisitionDay, blockedRetryEligible, complementaryAvailability, fichaPolicy, hasEssentialWeeklyGap, retryEligible } from '../../shared/model/ficha-policy.ts';
 describe('política común de fichas', () => {
   it('no convierte complementos ausentes en carencias esenciales', () => {
     expect(complementaryAvailability(false)).toBe('complementary-unavailable');
@@ -12,6 +12,13 @@ describe('política común de fichas', () => {
     expect(hasEssentialWeeklyGap({congress:{status:'available'},pendingBoe:[{reason:'versions'}]})).toBe(false);
     expect(hasEssentialWeeklyGap({congress:{status:'available'},pendingBoe:[{reason:'original'}]})).toBe(true);
     expect(hasEssentialWeeklyGap({congress:{status:'pending'}})).toBe(true);
+  });
+  it('las fuentes activas no heredan el descanso histórico',()=>{
+    expect(acquisitionRetryEligible('2026-12-06','2026-12-05',3,true)).toBe(true);
+    expect(acquisitionRetryEligible('2026-12-06','2026-12-05',3,false)).toBe(false);
+    expect(acquisitionRetryEligible('2026-12-06','2026-12-06',3,true)).toBe(false);
+    expect(recentAcquisitionDay('2027-01-03','2026-12-25')).toBe(true);
+    expect(recentAcquisitionDay('2027-01-03','2026-12-01')).toBe(false);
   });
   it('espacia bloqueos y reabre cuando vence el descanso', () => {
     expect(blockedRetryEligible('2026-12-06','2026-12-05',1)).toBe(false);
