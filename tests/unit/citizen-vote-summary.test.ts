@@ -197,6 +197,12 @@ it('delimita las medidas históricas y no convierte el voto en vigencia actual (
   expect(fact('congreso-14-20230124-s230-v1')?.consequence).toContain('No es una subida adicional');
   expect(fact('congreso-14-20220825-s196-v2')?.consequence).toContain('No son descuentos directos');
   expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('LO 12/2022');
+  const externalVote=fact('congreso-14-20220609-s186-v68');
+  expect(externalVote?.consequence).toContain('de tres a seis días');
+  expect(externalVote?.consequence).toContain('del tercer al quinto día');
+  expect(externalVote?.consequence).toContain('no equivale a voto electrónico');
+  expect(externalVote?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639');
+  expect(externalVote?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463');
   for(const n of [1,2]) {
     const item = fact('congreso-14-20220203-s149-v'+n);
     expect(item?.outcome).toBe('rejected');

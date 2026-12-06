@@ -109,8 +109,8 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   },
   "congreso-14-20220609-s186-v68": {
     "headline": "Voto sin solicitud previa",
-    "point": "El texto aprobado eliminaba la obligación de solicitar previamente el voto exterior.",
-    "limit": "La inscripción censal y los plazos electorales siguen siendo requisitos distintos."
+    "point": "La reforma eliminó la solicitud previa del voto exterior y amplió de tres a seis días el período legal de depósito presencial.",
+    "limit": "La inscripción censal y los plazos electorales siguen siendo requisitos; descargar papeletas no equivale a votar por internet."
   },
   "congreso-14-20220203-s149-v1": {
     "headline": "150 metros · propuesta rechazada",

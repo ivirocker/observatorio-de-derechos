@@ -953,11 +953,15 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reformar el voto de españoles residentes en el extranjero para eliminar la obligación de solicitarlo previamente.",
     "affected": "Electores españoles residentes en el extranjero inscritos en el censo correspondiente.",
-    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. La ley entró en vigor el 4 de octubre de 2022, según su disposición final. Se describe el cambio histórico de 2022, no las instrucciones de una convocatoria actual.",
+    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. La ley entró en vigor el 4 de octubre de 2022, según su disposición final. Antes de la reforma, los inscritos en el CERA debían solicitar la documentación electoral dentro de los 25 días posteriores a la convocatoria. La LO 12/2022 eliminó ese requisito, estableció dos envíos de oficio y la descarga opcional del juego completo de papeletas; amplió el período legal de depósito presencial de tres a seis días (artículo 75.4), y desplazó el escrutinio general del tercer al quinto día posterior a la elección. La descarga de papeletas no equivale a voto electrónico. El RD 189/2023 adaptó los ficheros censales y la Instrucción 1/2023 de la JEC actualizó el procedimiento. La redacción consolidada del artículo 75 conserva la reforma; no constituye instrucciones para una convocatoria concreta.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-7413",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
     ],
     "part": "Votación de conjunto",
     "dossier": "122/000122",
