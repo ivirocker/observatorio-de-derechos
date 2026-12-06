@@ -3594,7 +3594,7 @@
     "reviewedOn": "2026-12-06",
     "pr": 47,
     "head": "45a63303af59a2b75bec918744bd264438fcd86f",
-    "status": "testing; no publicar",
+    "status": "CI conjunta superada; conservada íntegramente en PR48; sin publicar",
     "entries": [
       {
         "identity": "congreso-15-20260929-s201-v1",
@@ -3702,6 +3702,99 @@
       "tenDisjointEditorIdentities": true,
       "allOriginalsPreserved": true,
       "notes": "La PR47 reúne cambios previos con siete nuevos; no integrar las originales adicionalmente si se autoriza el head conjunto. Falta CI conjunta."
+    },
+    "validation": {
+      "head": "45a63303af59a2b75bec918744bd264438fcd86f",
+      "runs": [
+        47652037503,
+        47652037486,
+        47652037765
+      ],
+      "unitIntegrationPassed": 211,
+      "e2ePassed": 102,
+      "nominalMatched": 1750
     }
+  },
+  "lote06": {
+    "reviewedOn": "2026-12-06",
+    "pr": 48,
+    "head": "e183da8641c34923b5a0fb1786342b7287967df3",
+    "baseValidatedHead": "45a63303af59a2b75bec918744bd264438fcd86f",
+    "status": "testing; no publicar",
+    "entries": [
+      {
+        "identity": "congreso-14-20230124-s230-v3",
+        "finding": "RDL 1/2023 arts. 9 y 21, DF13: importes originales 110/128 euros mensuales durante tres años, mantenimiento del alta y entrada en vigor general 01/09/2023.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR48"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230124-s230-v1",
+        "finding": "Art.79 RDL20/2022: incremento extraordinario IMV de 2023 vinculado al aumento total de 15% de no contributivas respecto enero 2022; no subida adicional sobre diciembre 2022.",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22685&p=20230509&tn=1#a79"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR48"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220825-s196-v2",
+        "finding": "Texto original RDL13/2022: deducción por gastos genéricos 7%/3% supuestos legales y art.45 reglamento de cotización: hasta seis cambios anuales de base; no descuentos directos en cuotas.",
+        "sources": [
+          "https://www.boe.es/eli/es/rdl/2022/07/26/13/con/20220727"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR48"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220609-s186-v68",
+        "finding": "LO12/2022: art.75 LOREG posterior a votación de junio; suprime solicitud previa y prevé remisión de oficio; alcance histórico.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR48"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v1",
+        "finding": "Enmienda rechazada de zona administrativa 150 m, distinta de LO4/2022 posterior: art.172 quater, penas en supuestos de acoso concretos, no prohibición general de concentraciones.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR48"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v2",
+        "finding": "Rechazo del bloque de enmiendas distinto de aprobación final; LO4/2022 incorporó art.172 quater; no se acredita la lista completa de enmiendas vivas.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
+        ],
+        "remaining": [
+          "Cotejo nominal y comprobaciones parlamentarias pendientes",
+          "Comparación integral y cambios jurídicos posteriores",
+          "Validación de PR48",
+          "Identificar todas las enmiendas vivas del bloque"
+        ]
+      }
+    ]
   }
 }
