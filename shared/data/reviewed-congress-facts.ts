@@ -1387,11 +1387,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Reformar el subsidio por desempleo: con carácter general, 95 % del IPREM durante los primeros 180 días, 90 % durante los siguientes 180 y 80 % después (art. 278 LGSS); el subsidio para mayores de 52 años mantiene el 80 %. El artículo 1 modifica el art. 37.4 ET para permitir acumular el permiso de lactancia sin depender de un acuerdo previo.",
     "affected": "Personas desempleadas que reúnan las condiciones del subsidio y personas trabajadoras titulares del permiso de lactancia.",
-    "consequence": "La convalidación mantuvo el decreto. La reforma del nivel asistencial se aplica con carácter general desde el 1 de noviembre de 2024: elimina el mes de espera y cambia las cuantías. La disposición transitoria tercera conserva la regulación anterior hasta la extinción del derecho en los casos previstos, incluidos hechos causantes anteriores a esa fecha. No todas las personas desempleadas perciben el mismo subsidio.",
+    "consequence": "La convalidación mantuvo el decreto. La reforma del nivel asistencial se aplica con carácter general desde el 1 de noviembre de 2024: elimina el mes de espera y cambia las cuantías. La disposición transitoria tercera conserva la regulación anterior hasta la extinción del derecho en los casos previstos, incluidos hechos causantes anteriores a esa fecha. No todas las personas desempleadas perciben el mismo subsidio. El artículo 282.3 LGSS introdujo la compatibilidad del subsidio con trabajo por cuenta ajena mediante el complemento de apoyo al empleo, con límites y exclusiones y un máximo de 180 días. La disposición transitoria cuarta mantiene el régimen anterior de compatibilidad para los subsidios que ya estuvieran sujetos a él, hasta el fin de la relación laboral o, en su caso, del subsidio.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#dt-4"
     ],
     "law": {
       "title": "Real Decreto-ley 2/2024",
