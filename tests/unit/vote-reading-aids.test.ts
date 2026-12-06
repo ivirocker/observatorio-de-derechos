@@ -22,7 +22,7 @@ it('las 45 lecturas del corte tienen un contenido concreto, límites y fuentes l
    ['congreso-xiv-rdl-32-2021-convalidacion','130/000072','seis meses'],
    ['congreso-xiv-imv-convalidacion-2020','130/000021','cuantías de 2020'],
    ['congreso-14-20230214-s234-v1','122/000266','no modificó'],
- ]){
+ ] as const){
    const vote=votes.find(v=>v.id===id||v.identity===id||v.aliases.includes(id));
    expect(vote,id).toBeDefined();
    expect(vote!.dossier,id).toBe(dossier);
