@@ -49,6 +49,14 @@ it('las 48 lecturas del corte tienen un contenido concreto, límites y fuentes l
    expect(aid,id).toBeDefined();
    expect(aid!.sources.length,id).toBeGreaterThan(0);
  }
+ const rent=votes.find(v=>v.identity==='congreso-14-20210128-s70-v5')?.explanation?.fact;
+ expect(rent?.consequence).toContain('siete días hábiles');
+ expect(rent?.consequence).toContain('85 %');
+ expect(rent?.consequence).toContain('75 %');
+ const parks=votes.find(v=>v.identity==='congreso-14-20230207-s231-v2')?.explanation?.fact;
+ expect(parks?.consequence).toContain('5 de diciembre de 2020');
+ expect(parks?.proposal).toContain('ya estaban previstos en la ley');
+ expect(parks?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588#daseptima');
  for(const id of ['congreso-14-20210128-s70-v6','congreso-15-20240110-s15-v2','congreso-14-20200220-s10-v2']){
    expect(votes.some(v=>v.identity===id||v.id===id),id).toBe(false);
  }
