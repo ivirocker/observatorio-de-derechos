@@ -278,17 +278,19 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener un paquete de respuesta económica y social a la guerra de Ucrania, la recuperación de La Palma y situaciones de vulnerabilidad; incluye medidas para el ingreso mínimo vital en 2023.",
     "affected": "Hogares vulnerables y demás colectivos comprendidos en las distintas medidas económicas y sociales.",
-    "consequence": "Se convalidó el paquete. Algunas medidas tenían plazos específicos, por lo que su aplicación actual exige revisar las modificaciones posteriores.",
+    "consequence": "Se convalidó el paquete. El artículo 79 mantuvo durante 2023 el incremento extraordinario del ingreso mínimo vital, vinculado al aumento total del 15 % de las pensiones no contributivas respecto de enero de 2022. No es una subida adicional del 15 % sobre diciembre de 2022 ni una cuantía vigente para años posteriores.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22685&p=20230509&tn=1#a79"
     ],
     "law": {
       "title": "Real Decreto-ley 20/2022",
       "publishedOn": "2022-12-28",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260127-s156-v2": {
     "subject": "Real Decreto-ley 17/2025,",
@@ -840,7 +842,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reformar el voto de españoles residentes en el extranjero para eliminar la obligación de solicitarlo previamente.",
     "affected": "Electores españoles residentes en el extranjero inscritos en el censo correspondiente.",
-    "consequence": "El Congreso aprobó el texto de conjunto en junio. La reforma culminó con la Ley Orgánica 12/2022, que suprimió el voto rogado y modificó plazos y mecanismos de votación exterior.",
+    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. Se describe el cambio histórico de 2022, no las instrucciones de una convocatoria actual.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
@@ -852,7 +854,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Ley Orgánica 12/2022",
       "publishedOn": "2022-10-03",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210128-s70-v2": {
     "subject": "Tramitación como Proyecto de Ley por el procedimiento de urgencia del Real Decreto-ley 38/2020",
@@ -1097,7 +1100,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reordenar incentivos a la contratación estable mediante bonificaciones y mejorar la protección social de las personas artistas.",
     "affected": "Empleadores, trabajadores y artistas comprendidos en el decreto.",
-    "consequence": "Se convalidó el decreto, con fechas de entrada en vigor y condiciones distintas según medida; no todas las bonificaciones se aplican a cualquier contrato.",
+    "consequence": "Se convalidó el decreto. En su texto original, el artículo 21 previó bonificaciones empresariales por contratación indefinida de desempleados de larga duración de 110 euros mensuales durante tres años, o 128 euros si eran mujeres o personas de 45 o más años. El artículo 9 exige con carácter general mantener el alta durante tres años, con excepciones. La disposición final 13 fijó la entrada en vigor general el 1 de septiembre de 2023, con otras fechas para medidas específicas. No acredita los importes actuales.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
@@ -1107,7 +1110,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 1/2023",
       "publishedOn": "2023-01-11",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v1": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1332,11 +1336,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Establecer desde 2023 un sistema de cotización de autónomos basado en tramos de rendimientos netos, con bases provisionales y regularización posterior (artículo 308 de la Ley General de la Seguridad Social), y reformar la protección por cese de actividad.",
     "affected": "Personas trabajadoras por cuenta propia comprendidas en el régimen y beneficiarios de la protección por cese que cumplan los requisitos.",
-    "consequence": "Se mantuvo la reforma. La cuota individual depende de los rendimientos, la base aplicable y las reglas de regularización; no supone una rebaja universal.",
+    "consequence": "Se mantuvo la reforma. El texto original introdujo, para calcular los rendimientos computables, una deducción por gastos genéricos del 7 %, o del 3 % en los supuestos societarios previstos. El nuevo artículo 45 del reglamento de cotización permitió modificar la base hasta seis veces al año dentro de los límites aplicables. No son descuentos directos en la cuota ni acreditan las tablas actuales.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220",
+      "https://www.boe.es/eli/es/rdl/2022/07/26/13/con/20220727"
     ],
     "law": {
       "title": "Real Decreto-ley 13/2022",
@@ -1344,7 +1349,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482"
     },
     "contentPending": true,
-    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20240620-s49-v19": {
     "subject": "Real Decreto-ley 2/2024,",
@@ -1767,14 +1773,16 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda 7.",
     "proposal": "Introducir una infracción administrativa muy grave por participar en concentraciones a menos de 150 metros de centros habilitados para la interrupción voluntaria del embarazo, cuando los hechos no constituyeran delito.",
     "affected": "Mujeres que acuden a centros acreditados para interrumpir un embarazo y personas que participan en concentraciones en su entorno.",
-    "consequence": "La enmienda fue rechazada. La zona de 150 metros propuesta no se incorporó mediante este acto; la iniciativa penal siguió su tramitación separada.",
+    "consequence": "La enmienda fue rechazada; la zona administrativa de 150 metros no se incorporó mediante ese voto. La posterior LO 4/2022 introdujo el artículo 172 quater del Código Penal: tipificó determinados actos de acoso destinados a obstaculizar la interrupción voluntaria del embarazo o el trabajo de profesionales sanitarios. El texto aprobado previó prisión de tres meses a un año o trabajos comunitarios de 31 a 80 días. No equivale a prohibir toda concentración en un radio fijo.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=15",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
     ],
-    "dossier": "122/000143"
+    "dossier": "122/000143",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220203-s149-v2": {
     "subject": "Proposición de Ley Orgánica por la que se modifica la Ley Orgánica 10/1995",
@@ -1789,16 +1797,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó el bloque de enmiendas del Grupo Popular.",
     "proposal": "Entre las enmiendas publicadas del Grupo Popular, la número 9 proponía suprimir el artículo único que introducía el nuevo delito de acoso. Las números 8, 10 y 11 planteaban suprimir la exposición de motivos y las disposiciones finales.",
     "affected": "Mujeres que acuden a centros de interrupción voluntaria del embarazo, profesionales sanitarios y personas sujetas a la regulación penal propuesta.",
-    "consequence": "El bloque fue rechazado; no se suprimió el artículo mediante esta votación. No equivale al voto final de la ley.",
+    "consequence": "El bloque fue rechazado; no se suprimió el artículo mediante esta votación. Posteriormente la LO 4/2022 incorporó el artículo 172 quater al Código Penal, con penas para los supuestos de acoso que define. El voto del bloque no equivale a la aprobación final de la ley; sigue pendiente identificar todas las enmiendas vivas en ese momento.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
     ],
     "dossier": "122/000143",
     "contentPending": true,
-    "detailReason": "El Diario acredita el rechazo del bloque y el boletín acredita las enmiendas presentadas. Falta confirmar individualmente todas las enmiendas que seguían vivas en el momento de la votación."
+    "detailReason": "El Diario acredita el rechazo del bloque y el boletín acredita las enmiendas presentadas. Falta confirmar individualmente todas las enmiendas que seguían vivas en el momento de la votación.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260923-s200-v10": {
     "subject": "Real Decreto-ley 23/2026",
