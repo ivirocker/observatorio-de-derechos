@@ -811,6 +811,7 @@ summary:hover { text-decoration: underline; }
 .vote-detail .congress-tally-panel dt { color: var(--ink); }
 .vote-detail .congress-tally-panel .vote-distribution-note { margin-block-start: .55rem; }
 @media (max-width: 350px) {
+  .vote-detail .vote-result .congress-tally-panel .congress-tally { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.22fr); }
   .vote-detail .vote-result .congress-tally-panel .congress-tally > div { padding-inline: .25rem; }
   .vote-detail .vote-result .congress-tally-panel dt { font-size: .72rem; word-break: normal; }
 }
