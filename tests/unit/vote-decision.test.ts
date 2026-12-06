@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { readCatalog } from '../../shared/data/read-catalog.ts';
-import { parseCongressYear } from '../../shared/data/congress-register.ts';
+import { registerScope } from '../../shared/data/congress-scope.ts';
+import { congressSourceKey, parseCongressYear } from '../../shared/data/congress-register.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { publicCongressVotes } from '../../src/data/congress-votes';
 import { isProjectReturn, voteDecision } from '../../src/data/vote-decision';
@@ -45,4 +46,15 @@ it('audita todas las fichas del catálogo público y conserva los resultados for
   expect(voteDecision(violencia).outcome).toBe('continues');
   expect(violencia.outcome).toBe('rejected');
   console.log('Auditoría de decisiones: '+JSON.stringify({total:votes.length,returns}));
+});
+
+it('admite propuestas materiales nuevas sin convertir sus trámites en leyes', () => {
+  const rows = ['2023','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
+  for (const id of ['congreso-14-20230214-s234-v1','congreso-15-20260922-s199-v2']) {
+    const row = rows.find(item => congressSourceKey(item.url)?.id === id);
+    expect(row, id).toBeDefined();
+    expect(registerScope(row!).state, id).toBe('included');
+    expect(registerScope({...row!,heading:'Proposiciones no de Ley.'}).state,id).toBe('excluded');
+    expect(registerScope({...row!,subject:'Tramitación como proyecto de ley '+row!.subject}).state,id).toBe('excluded');
+  }
 });
