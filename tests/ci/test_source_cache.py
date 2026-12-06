@@ -45,3 +45,21 @@ class SourceCacheTests(unittest.TestCase):
             (root / "unexpected.txt").write_text("do not archive")
             with self.assertRaises(ValueError):
                 prune(root)
+
+    def test_storage_cap_and_expiry(self):
+        import os
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            recent, old, older = [root / (char * 64 + ".json") for char in "abc"]
+            for path in (recent, old, older):
+                path.write_bytes(b"012345")
+            current = NOW.timestamp()
+            os.utime(recent, (current, current))
+            os.utime(old, (current - 1, current - 1))
+            os.utime(older, (current - 3 * 86400, current - 3 * 86400))
+            with patch("automation.validation.prune_source_cache.MAX_BYTES", 10):
+                self.assertEqual(prune(root, current), (1, 6))
+            self.assertTrue(recent.exists())
+            self.assertFalse(old.exists())
+            self.assertFalse(older.exists())

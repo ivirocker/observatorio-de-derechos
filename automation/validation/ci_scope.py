@@ -31,10 +31,6 @@ def classify():
     try:
         paths = changed_paths()
         if documentation_only(paths):
-            for path in set(paths) & MEMORY_JSON:
-                with open(path, encoding="utf-8") as handle:
-                    if not isinstance(json.load(handle), dict):
-                        return "full"
             return "documentation"
     except (OSError, ValueError, subprocess.SubprocessError):
         pass
@@ -42,4 +38,8 @@ def classify():
 
 
 if __name__ == "__main__":
+    for path in MEMORY_JSON:
+        with open(path, encoding="utf-8") as handle:
+            if not isinstance(json.load(handle), dict):
+                raise ValueError("Invalid memory JSON: " + path)
     print(classify())

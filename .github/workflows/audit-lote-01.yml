@@ -5,15 +5,18 @@ on:
       - automation/audit/lote-01-nominal.py
       - automation/audit/source_cache.py
       - automation/validation/prune_source_cache.py
-      - automation/audit/lote-01-public.mjs
       - .github/workflows/audit-lote-01.yml
   workflow_dispatch:
     inputs:
       scope:
-        description: Alcance del cotejo nominal
+        description: Cotejo nominal (all o lot-18) o verificación visual pública separada (public)
         type: choice
-        options: [all, lot-18]
+        options: [all, lot-18, public]
         default: all
+      revision:
+        description: SHA completo de la revisión pública autorizada (obligatorio para public)
+        type: string
+        required: false
       fresh_sources:
         description: Descargar fuentes originales de nuevo (sin reutilizar caché de disco)
         type: boolean
@@ -92,19 +95,6 @@ jobs:
         with:
           path: local/source-cache
           key: observatorio-source-docs-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        if: always()
-        with:
-          node-version: '24'
-          cache: npm
-      - run: npm ci
-        if: always()
-      - run: npx playwright install --only-shell chromium
-        if: always()
-      - name: Verificar las cinco fichas públicas en tres tamaños
-        if: always()
-        timeout-minutes: 7
-        run: node automation/audit/lote-01-public.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -162,3 +152,28 @@ jobs:
           name: audit-lote-18-evidencias
           path: audit-lote-18/
           retention-days: 7
+  public-visual:
+    if: github.event_name == 'workflow_dispatch' && inputs.scope == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - name: Cotejar revisión pública explícitamente autorizada
+        env:
+          EXPECTED_PUBLIC_REVISION: ${{ inputs.revision }}
+        run: node automation/audit/lote-01-public.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: audit-public-visual
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: warn
