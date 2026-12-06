@@ -1,3 +1,4 @@
+import { complementaryAvailability } from '../../shared/model/ficha-policy.ts';
 import { readFile } from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import { readCatalog } from '../../shared/data/read-catalog.ts';
@@ -27,16 +28,16 @@ it('inventaría el catálogo público reconciliado y controla el lote documental
     if (vote.outcome === 'unknown') gaps.push('resultado formal');
     if (Object.values(vote.tallies).some(value => value === null)) gaps.push('recuento');
     if (!vote.groups.length) gaps.push('desglose por grupos');
-    if (!vote.seats) gaps.push('representación histórica');
+    const complementary = { historicalComposition: complementaryAvailability(Boolean(vote.seats)),
+      comparison: complementaryAvailability(Boolean(summary.comparison)),
+      readingAid: complementaryAvailability(Boolean(voteReadingAid(vote,legal))) };
     if (summary.affected.includes('pendientes de identificar')) gaps.push('colectivos');
-    if (!summary.comparison) gaps.push('evaluar comparación aplicable');
     if (legal.some(item => item.status === 'unknown')) gaps.push('situación jurídica');
-    if (!voteReadingAid(vote, legal)) gaps.push('lectura ciudadana específica');
     const sources = readableSourceUrls(vote.sourceUrls);
     if (!sources.length) gaps.push('fuente legible');
-    if (summary.verification.level !== 'documented') gaps.push('verificación documental integral');
+    if (summary.verification.level === 'pending') gaps.push('explicación ciudadana pendiente');
     return { id: vote.identity ?? vote.id, routeId: vote.id, aliases: vote.aliases, date: vote.date,
-      title: vote.title, verification: summary.verification.level, gaps, sources };
+      title: vote.title, verification: summary.verification.level, gaps, complementary, sources };
   });
   expect(new Set(rows.map(row => row.id)).size).toBe(rows.length);
   expect(rows.length).toBe(selection.counts.included);

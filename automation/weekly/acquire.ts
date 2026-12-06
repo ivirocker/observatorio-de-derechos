@@ -1,3 +1,4 @@
+import { hasEssentialWeeklyGap } from '../../shared/model/ficha-policy.ts';
 import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -128,7 +129,7 @@ async function collectWindow(from: string, to: string) {
   return { ...boe, congress, senate: { status: 'pending', entries: 0, sources: [] } as WeeklyBatch['senate'] };
 }
 
-const pending = (batch: WeeklyBatch) => batch.congress.status === 'pending' || Boolean(batch.pendingBoe?.length);
+const pending = (batch: WeeklyBatch) => hasEssentialWeeklyGap(batch);
 
 function recoverEvidence(previous: WeeklyBatch, observed: WeeklyBatch): WeeklyBatch {
   const includes = (old: readonly string[], current: readonly string[]) => {
@@ -164,7 +165,7 @@ export async function acquireWeekly(options: {
   const utcDay = now().toISOString().slice(0, 10);
   const retry = batches.filter((batch) => {
     const attempt = attempted.get(batch.to);
-    return (pending(batch) || attempt?.result === 'partial' || attempt?.result === 'failed') &&
+    return pending(batch) &&
       (attempt?.attemptedAt.slice(0, 10) ?? '') < utcDay;
   })
     .sort((a, b) => (attempted.get(a.to)?.attemptedAt ?? a.capturedAt ?? a.to).localeCompare(attempted.get(b.to)?.attemptedAt ?? b.capturedAt ?? b.to))[0];
