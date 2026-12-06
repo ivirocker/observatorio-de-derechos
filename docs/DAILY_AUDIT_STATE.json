@@ -41,14 +41,14 @@
     ],
     "previousValidation": {
       "pr": 52,
-      "head": "2b779ea758e3e72b5e4deebdea4f7bc0629685fd",
+      "head": "ecd17fa693bb283df780f6ec6c4f9aa22b34ab99",
       "runs": [
         {
-          "id": 47686175529,
+          "id": 47694244541,
           "conclusion": "success"
         },
         {
-          "id": 47686175516,
+          "id": 47694244550,
           "conclusion": "success"
         }
       ],
@@ -56,33 +56,31 @@
     },
     "documentaryEvidenceApplied": [
       {
-        "identity": "congreso-15-20240110-s15-v3",
+        "identity": "congreso-14-20210128-s70-v1",
         "sources": [
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#ap",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#df-14",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17266",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146"
         ],
-        "finding": "Derecho individual a acumulación recuperado el 23/05/2024; art.37.4 ET consultado en versión de 03/10/2026. No atribuir recuperación al RDL7/2023 derogado."
+        "finding": "Artículo 10.3: requisitos acumulativos de ciudadanía UE, residencia española, desplazamiento diario y exclusión del Acuerdo de Retirada; cómputo antes y después y excepción de última cotización. Orden PJC/1474/2024 fija plazo 31/12/2026; no certificar prórroga ulterior."
       },
       {
-        "identity": "congreso-15-20250212-s91-v12",
+        "identity": "congreso-14-20220125-s146-v5",
         "sources": [
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560"
+          "https://boe.es/buscar/act.php?id=BOE-A-2013-13645&p=20261121&tn=0"
         ],
-        "finding": "Artículo 7: ayudas de transporte territorial para segundo semestre de 2025; condiciones de cofinanciación y títulos. No tarifas vigentes de 2026."
+        "finding": "Ley 24/2013 art.48.5, versión 21/11/2026: efecto desde la presentación, documentación, tributo cuando exigible, control y excepción BIC. No certificar toda la norma."
       },
       {
-        "identity": "congreso-15-20250122-s89-v1",
+        "identity": "congreso-14-20200220-s10-v1",
         "sources": [
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7"
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-87",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-88",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-89"
         ],
-        "finding": "Artículo 21 del RDL9/2024 y artículo 7 del RDL1/2025: medidas recuperadas, no pérdida definitiva."
+        "finding": "Arts.175–177 originales y consolidados: información incluso sin asesoramiento, recomendación personalizada cuando se asesora, documento previo en soporte duradero y exención de grandes riesgos."
       }
     ],
-    "notes": "Contraste directo HTML BOE y AEAT en esta convocatoria; se confirmó asimismo la evidencia del lote anterior (DA única RDL1/2020 y art.20 Ley49/2002). Tres ampliaciones materiales, sin recertificar integralmente. Se preservan los contadores, la cola y los aplazamientos. Sin nueva adquisición. Las PR43–46 antiguas ya integradas no deben duplicarse.",
+    "notes": "Contraste directo HTML BOE en tres identidades elegibles, condiciones esenciales y alcance de medidas. Sin nueva adquisición. Sin revisar fuentes aplazadas, sin sumar revisiones sin novedades. Conserva tareas complementarias, cola e historial. No se certifican íntegramente los instrumentos ni se alteran votos. Revisión de artículos originales y consolidados acotada; no se afirma ausencia de reformas futuras.",
     "branch": "audit/lote-19-precisiones-esenciales",
     "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
   },
@@ -7374,6 +7372,75 @@
       "notes": "Contraste directo HTML BOE y AEAT en esta convocatoria; se confirmó asimismo la evidencia del lote anterior (DA única RDL1/2020 y art.20 Ley49/2002). Tres ampliaciones materiales, sin recertificar integralmente. Se preservan los contadores, la cola y los aplazamientos. Sin nueva adquisición. Las PR43–46 antiguas ya integradas no deben duplicarse.",
       "branch": "audit/lote-19-precisiones-esenciales",
       "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        52,
+        43,
+        44,
+        45,
+        46
+      ],
+      "previousValidation": {
+        "pr": 52,
+        "head": "ecd17fa693bb283df780f6ec6c4f9aa22b34ab99",
+        "runs": [
+          {
+            "id": 47694244541,
+            "conclusion": "success"
+          },
+          {
+            "id": 47694244550,
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true
+      },
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-14-20210128-s70-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17266",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146"
+          ],
+          "finding": "Artículo 10.3: requisitos acumulativos de ciudadanía UE, residencia española, desplazamiento diario y exclusión del Acuerdo de Retirada; cómputo antes y después y excepción de última cotización. Orden PJC/1474/2024 fija plazo 31/12/2026; no certificar prórroga ulterior."
+        },
+        {
+          "identity": "congreso-14-20220125-s146-v5",
+          "sources": [
+            "https://boe.es/buscar/act.php?id=BOE-A-2013-13645&p=20261121&tn=0"
+          ],
+          "finding": "Ley 24/2013 art.48.5, versión 21/11/2026: efecto desde la presentación, documentación, tributo cuando exigible, control y excepción BIC. No certificar toda la norma."
+        },
+        {
+          "identity": "congreso-14-20200220-s10-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-87",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-88",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-89"
+          ],
+          "finding": "Arts.175–177 originales y consolidados: información incluso sin asesoramiento, recomendación personalizada cuando se asesora, documento previo en soporte duradero y exención de grandes riesgos."
+        }
+      ],
+      "notes": "Contraste directo HTML BOE en tres identidades elegibles, condiciones esenciales y alcance de medidas. Sin nueva adquisición. Sin revisar fuentes aplazadas, sin sumar revisiones sin novedades. Conserva tareas complementarias, cola e historial. No se certifican íntegramente los instrumentos ni se alteran votos. Revisión de artículos originales y consolidados acotada; no se afirma ausencia de reformas futuras.",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Comprobar CI del nuevo head de PR52; proseguir carencias esenciales elegibles y mantener aplazamientos. No publicar."
     }
   ],
   "reviewPolicy": {
@@ -7949,13 +8016,16 @@
           "congreso-14-20200204-s5-v3",
           "congreso-15-20240110-s15-v3",
           "congreso-15-20250212-s91-v12",
-          "congreso-15-20250122-s89-v1"
+          "congreso-15-20250122-s89-v1",
+          "congreso-14-20210128-s70-v1",
+          "congreso-14-20220125-s146-v5",
+          "congreso-14-20200220-s10-v1"
         ],
         "pr": 52,
-        "previousValidatedHead": "2b779ea758e3e72b5e4deebdea4f7bc0629685fd",
+        "previousValidatedHead": "ecd17fa693bb283df780f6ec6c4f9aa22b34ab99",
         "previousValidatedRuns": [
-          47686175529,
-          47686175516
+          47694244541,
+          47694244550
         ]
       }
     ],

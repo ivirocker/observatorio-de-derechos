@@ -263,9 +263,10 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Adaptar el marco jurídico español al fin del periodo transitorio del Brexit; contiene medidas en materias como asistencia sanitaria y Seguridad Social.",
     "affected": "Personas, trabajadores y operadores económicos afectados por la nueva situación del Reino Unido, según cada disposición.",
-    "consequence": "El texto original del artículo 10 permitió computar determinados periodos de cotización británicos hasta el 31 de diciembre de 2020, bajo los requisitos de nacionalidad, residencia y última cotización aplicables; previó una regla específica para trabajadores fronterizos de Gibraltar. El artículo 11 reguló inicialmente la continuidad sanitaria hasta el 30 de junio de 2021 con reciprocidad y reembolso. No describe el régimen actual, que requiere revisar los acuerdos y modificaciones posteriores. Las órdenes posteriores prorrogaron la medida sanitaria del artículo 11 hasta el 30 de junio de 2022 y la específica de desempleo para trabajadores fronterizos de Gibraltar del artículo 10.3 hasta el 31 de diciembre de 2026 (Orden PJC/1474/2024). Son plazos de medidas distintas, no una prórroga íntegra del decreto.",
+    "consequence": "El texto original del artículo 10 permitió computar determinados periodos de cotización británicos hasta el 31 de diciembre de 2020, bajo los requisitos de nacionalidad, residencia y última cotización aplicables; previó una regla específica para trabajadores fronterizos de Gibraltar. El artículo 11 reguló inicialmente la continuidad sanitaria hasta el 30 de junio de 2021 con reciprocidad y reembolso. No describe el régimen actual, que requiere revisar los acuerdos y modificaciones posteriores. Las órdenes posteriores prorrogaron la medida sanitaria del artículo 11 hasta el 30 de junio de 2022 y la específica de desempleo para trabajadores fronterizos de Gibraltar del artículo 10.3 hasta el 31 de diciembre de 2026 (Orden PJC/1474/2024). La excepción del artículo 10.3 se refiere a ciudadanos de la UE residentes en España que trabajan desplazándose diariamente a Gibraltar y no están cubiertos por el Acuerdo de Retirada: permite computar periodos de seguro en Gibraltar anteriores y posteriores al fin del periodo transitorio sin exigir última cotización en España. La orden de 2024 fijó su plazo hasta el 31 de diciembre de 2026; no se presupone una extensión posterior. Son plazos de medidas distintas, no una prórroga íntegra del decreto.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
     "sources": [
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17266",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21792",
@@ -368,9 +369,10 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Impulsar la movilidad eléctrica, el autoconsumo y el despliegue de energías renovables mediante medidas regulatorias y de fomento.",
     "affected": "Usuarios y operadores de los ámbitos energético y de movilidad afectados por las disposiciones.",
-    "consequence": "El artículo 3 introdujo el apartado 5 del artículo 48 de la Ley del Sector Eléctrico: sustituyó determinadas licencias previas de puntos de recarga por declaración responsable, salvo en edificios del patrimonio histórico-artístico declarados bien de interés cultural. Se mantienen los requisitos legales y las facultades de inspección. No implica concesión automática de ayudas. La disposición transitoria segunda mantuvo la normativa anterior para los procedimientos de autorización de puntos de recarga ya iniciados antes de la entrada en vigor.",
+    "consequence": "El artículo 3 introdujo el apartado 5 del artículo 48 de la Ley del Sector Eléctrico: sustituyó determinadas licencias previas de puntos de recarga por declaración responsable, salvo en edificios del patrimonio histórico-artístico declarados bien de interés cultural. El artículo 48.5 de la Ley 24/2013 conserva esta medida en la versión consolidada de 21 de noviembre de 2026: la declaración permite instalar e iniciar el servicio desde su presentación, siempre que se cumplan los requisitos exigibles, se disponga de la documentación acreditativa y, cuando proceda, del justificante del tributo. La administración mantiene sus facultades de comprobación e inspección. No implica concesión automática de ayudas. La disposición transitoria segunda mantuvo la normativa anterior para los procedimientos de autorización de puntos de recarga ya iniciados antes de la entrada en vigor.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1420",
     "sources": [
+      "https://boe.es/buscar/act.php?id=BOE-A-2013-13645&p=20261121&tn=0",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1420"
     ],
@@ -1197,9 +1199,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Incorporar directivas europeas sobre contratación pública sectorial, seguros privados, planes de pensiones y materias tributarias y fiscales.",
     "affected": "Operadores de contratación sectorial, asegurados, participantes en planes de pensiones y contribuyentes comprendidos.",
-    "consequence": "Se convalidó el decreto. Entre las medidas del texto original, el artículo 175 exigió a los distribuidores de seguros identificar las necesidades del cliente y ofrecer información comprensible antes del contrato; el artículo 176 reguló un documento informativo para seguros distintos del seguro de vida. Existen excepciones y reglas específicas. La votación abarcó también otros sectores; no acredita el régimen vigente de todos ellos.",
+    "consequence": "Se convalidó el decreto. Entre las medidas del texto original, el artículo 175 exigió a los distribuidores de seguros identificar las necesidades del cliente y ofrecer información comprensible antes del contrato; el artículo 176 reguló un documento informativo para seguros distintos del seguro de vida. Los artículos 175 a 177 del texto consolidado consultado mantienen esas obligaciones: si se presta asesoramiento, debe explicarse de forma personalizada la adecuación del producto a las necesidades del cliente; la información comprensible es exigible también sin asesoramiento. Para seguros distintos de vida, el documento previo se facilita en papel u otro soporte duradero e incluye, entre otros datos, coberturas y exclusiones. El artículo 177 exime de estas obligaciones de información a la distribución de seguros de grandes riesgos. La votación abarcó también otros sectores; no acredita el régimen vigente de todos ellos.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-2897",
     "sources": [
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-89",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-88",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-87",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-2897",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1651"
     ],

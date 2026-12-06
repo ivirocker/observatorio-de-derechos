@@ -97,3 +97,18 @@ it('distingue la recuperación posterior de lactancia y ayudas de transporte de 
     expect(vote?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560#a7');
   }
 });
+
+
+it('mantiene condiciones y excepciones esenciales de Gibraltar, recarga y seguros', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const cases = [{"id":"congreso-14-20210128-s70-v1","phrase":"sin exigir última cotización en España","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2020-17266"},{"id":"congreso-14-20220125-s146-v5","phrase":"desde su presentación","source":"https://boe.es/buscar/act.php?id=BOE-A-2013-13645&p=20261121&tn=0"},{"id":"congreso-14-20200220-s10-v1","phrase":"seguros de grandes riesgos","source":"https://www.boe.es/buscar/act.php?id=BOE-A-2020-1651#a1-87"}];
+  for (const item of cases) {
+    const vote = votes.find(v => v.identity === item.id || v.id === item.id || v.aliases.includes(item.id));
+    expect(vote?.outcome, item.id).toBe('approved');
+    expect(vote?.explanation?.fact?.consequence, item.id).toContain(item.phrase);
+    expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
+  }
+});
