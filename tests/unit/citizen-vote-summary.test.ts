@@ -251,3 +251,17 @@ it('no confunde las cuatro enmiendas del expediente de 2023 con el proyecto post
   expect(fact?.consequence).toContain('no está aún en vigor');
   expect(fact?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24702');
 });
+
+
+it('separa la cuota reducida histórica y la fecha de vigencia de la reforma del voto exterior', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2022.json', 'utf8')), '2022');
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  const autonomos = fact('congreso-14-20220825-s196-v2');
+  expect(autonomos?.consequence).toContain('1 de enero de 2023');
+  expect(autonomos?.consequence).toContain('80 euros mensuales durante 2023–2025');
+  expect(autonomos?.consequence).toContain('160 a partir del mes 25');
+  expect(autonomos?.consequence).toContain('No se acredita con ello la cuota aplicable en 2026');
+  expect(autonomos?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12925');
+  expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('4 de octubre de 2022');
+});
