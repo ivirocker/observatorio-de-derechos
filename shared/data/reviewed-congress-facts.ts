@@ -1381,9 +1381,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Recuperar medidas de protección social y transporte; entre ellas la revalorización general del 2,8 % de las pensiones contributivas y de Clases Pasivas en 2025, con excepciones y especialidades.",
+    "proposal": "Recuperar medidas de protección social y transporte. El artículo 65 del RDL 1/2025 fijó para 2025 una subida general del 2,8 % respecto de la cuantía a 31 de diciembre de 2024, con excepciones; las pensiones no contributivas de jubilación e invalidez se fijaron en 7.905,80 euros anuales.",
     "affected": "Pensionistas, usuarios de transporte y hogares que cumplan las condiciones de las medidas de vulnerabilidad.",
-    "consequence": "La convalidación mantuvo el conjunto de medidas del RDL 1/2025. Los importes, plazos y requisitos dependen de cada disposición; no establece por sí solo las cuantías de ejercicios posteriores.",
+    "consequence": "El Congreso mantuvo el decreto. Los artículos 64 a 66 produjeron efectos económicos desde el 1 de enero de 2025 (disposición final novena), aunque el decreto entró en vigor el 30 de enero. El porcentaje del 2,8 % se refiere a 2025, no a ejercicios posteriores. Los importes y requisitos dependen de cada disposición.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
@@ -1402,9 +1402,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "rejected",
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
-    "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación, y establecer, entre otras disposiciones, una revalorización general del 2,8 % de pensiones contributivas y de Clases Pasivas para 2025.",
+    "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación. El artículo 79 del RDL 9/2024 fijó la revalorización general de las pensiones contributivas y de Clases Pasivas de 2025 en el 2,8 % sobre la cuantía a 31 de diciembre de 2024, con excepciones.",
     "affected": "Pensionistas, usuarios de transporte, contribuyentes y hogares incluidos en las medidas.",
-    "consequence": "El Congreso derogó este decreto; el acuerdo se publicó el 23 de enero de 2025. El RDL 1/2025 recuperó posteriormente medidas como la revalorización de pensiones; la derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
+    "consequence": "El Congreso derogó este decreto el 22 de enero; el acuerdo se publicó el 23 de enero de 2025. El artículo 65 del RDL 1/2025 recuperó la revalorización general del 2,8 %, con efectos económicos desde el 1 de enero de 2025. La derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
