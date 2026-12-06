@@ -17,12 +17,12 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
-    "mode": "AUDITAR",
-    "status": "prepared-ci-pending",
-    "publicationStatus": "not-authorized",
-    "reviewedReports": 1,
+    "mode": "publication-verification",
+    "status": "published-verified",
+    "publicationStatus": "PR 52 publicada y revisión exacta HTTPS comprobada",
+    "reviewedReports": 0,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 1,
+    "correctedInPreparedPR": 0,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -33,56 +33,50 @@
       "latestRunIndependentlyEnumerated": true
     },
     "openPullRequests": [
-      52,
       43,
       44,
       45,
       46
     ],
-    "previousValidation": {
+    "publication": {
       "pr": 52,
-      "head": "e2fd91252e83c887c40f39be0e26cfc74d6e2266",
-      "runs": [
+      "head": "39feed340a7ed1ef85f01bfe7be93ef029fa9a8e",
+      "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+      "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+      "publicationRun": 47711764031,
+      "completedAt": "2026-12-06T22:45:25Z",
+      "httpsVerified": true,
+      "approvedScope": "Solo las correcciones del Auditor (#52); no incluye optimizaciones de rendimiento.",
+      "checks": [
         {
-          "id": 47708756433,
-          "conclusion": "failure"
+          "id": 47709664051,
+          "name": "Verificar aplicación",
+          "conclusion": "success"
         },
         {
-          "id": 47708756526,
+          "id": 47709664031,
+          "name": "Verificar memoria del proyecto",
           "conclusion": "success"
         }
-      ],
-      "failure": "Una prueba conservaba el literal anterior de la ficha de autónomos. Se ajusta la aserción para exigir la distinción entre bases y cuotas y la limitación temporal, sin fijar una cuota de 2026."
+      ]
     },
-    "documentaryEvidenceApplied": [
-      {
-        "identity": "congreso-15-20260127-s156-v1",
-        "sources": [
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667"
-        ],
-        "finding": "BOE del RDL 2/2026: entrada en vigor el 05/02/2026 y derogación el 28/02/2026. El acuerdo de derogación es del 26/02. La prórroga prevista hasta fin de año dejó de estar amparada por ese decreto; no se certifica el estado de todas las protecciones posteriores."
-      }
-    ],
-    "notes": "No se observó otro flujo programado de adquisición tras 47613847825; 47707318158 publicó solo el ajuste del icono. Se contrastó el intervalo de aplicación del RDL 2/2026, se corrigió la prueba de autónomos y se conservaron los aplazamientos sin aumentar contadores. Sin publicar.",
-    "branch": "audit/lote-19-precisiones-esenciales",
-    "resume": "Comprobar el CI de la PR 52 tras corregir la prueba de autónomos. Seguir el contraste de protecciones posteriores y otros pendientes elegibles. NO PUBLICAR."
+    "notes": "La autorización se consume en esta revisión de la PR 52 y no se extiende a otros cambios. Se conservan las comprobaciones documentales pendientes, los aplazamientos y los contadores. Sin cambios en la adquisición ni en la política de publicación manual.",
+    "resume": "En la siguiente convocatoria, consultar main y las PR abiertas y retomar la cola de comprobaciones esenciales. NO PUBLICAR sin autorización expresa."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
-    "revision": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
-    "runId": 47678456802,
+    "revision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+    "runId": 47711764031,
     "httpsVerified": true,
-    "completedAt": "2026-12-06T17:24:11Z",
-    "unitIntegrationPassed": 227,
-    "e2ePassed": 106,
+    "completedAt": "2026-12-06T22:45:25Z",
+    "unitIntegrationPassed": 233,
+    "e2ePassed": 107,
     "publicCatalogCount": 48,
     "nominalActs": 43,
     "nominalMatchedCumulative": 15031,
     "nominalEvidenceInherited": true,
-    "mergedCommit": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
-    "verifiedBy": "GitHub Actions deploy job 146174853144: exact public revision, canonical, sitemap, data manifest, parliamentary data hash, PWA manifest, service worker, 404 and HTTP redirect verified; prepare job 146173650502: 227 unit/integration and 106 Playwright passed, 48/48 readings",
-    "independentDirectAccess": "Direct web access unavailable; no independent post-deployment browser run claimed"
+    "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+    "verifiedBy": "Checks de la PR 52, despliegue de Pages y marcador HTTPS exacto de la revisión. Comprobación adicional de las dos fichas intervenidas en navegador móvil emulado."
   },
   "initialResume": {
     "pr": 42,
@@ -7755,6 +7749,54 @@
       "notes": "No se observó otro flujo programado de adquisición tras 47613847825; 47707318158 publicó solo el ajuste del icono. Se contrastó el intervalo de aplicación del RDL 2/2026, se corrigió la prueba de autónomos y se conservaron los aplazamientos sin aumentar contadores. Sin publicar.",
       "branch": "audit/lote-19-precisiones-esenciales",
       "resume": "Comprobar el CI de la PR 52 tras corregir la prueba de autónomos. Seguir el contraste de protecciones posteriores y otros pendientes elegibles. NO PUBLICAR."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "publication-verification",
+      "status": "published-verified",
+      "publicationStatus": "PR 52 publicada y revisión exacta HTTPS comprobada",
+      "reviewedReports": 0,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 0,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "publication": {
+        "pr": 52,
+        "head": "39feed340a7ed1ef85f01bfe7be93ef029fa9a8e",
+        "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+        "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+        "publicationRun": 47711764031,
+        "completedAt": "2026-12-06T22:45:25Z",
+        "httpsVerified": true,
+        "approvedScope": "Solo las correcciones del Auditor (#52); no incluye optimizaciones de rendimiento.",
+        "checks": [
+          {
+            "id": 47709664051,
+            "name": "Verificar aplicación",
+            "conclusion": "success"
+          },
+          {
+            "id": 47709664031,
+            "name": "Verificar memoria del proyecto",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "notes": "La autorización se consume en esta revisión de la PR 52 y no se extiende a otros cambios. Se conservan las comprobaciones documentales pendientes, los aplazamientos y los contadores. Sin cambios en la adquisición ni en la política de publicación manual.",
+      "resume": "En la siguiente convocatoria, consultar main y las PR abiertas y retomar la cola de comprobaciones esenciales. NO PUBLICAR sin autorización expresa."
     }
   ],
   "reviewPolicy": {
@@ -8300,7 +8342,7 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "prepared-ci-pending",
+    "status": "published-verified",
     "prepared": [
       {
         "pr": 51,
@@ -8324,7 +8366,7 @@
       },
       {
         "branch": "audit/lote-19-precisiones-esenciales",
-        "status": "ci-pending",
+        "status": "published",
         "identities": [
           "congreso-15-20240110-s15-v1",
           "congreso-14-20200204-s5-v3",
@@ -8348,7 +8390,22 @@
         "previousValidatedRuns": [
           47707542512,
           47707542549
-        ]
+        ],
+        "head": "39feed340a7ed1ef85f01bfe7be93ef029fa9a8e",
+        "runs": [
+          {
+            "id": 47709664051,
+            "name": "Verificar aplicación",
+            "conclusion": "success"
+          },
+          {
+            "id": 47709664031,
+            "name": "Verificar memoria del proyecto",
+            "conclusion": "success"
+          }
+        ],
+        "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+        "publicationRun": 47711764031
       }
     ],
     "approval": null,
@@ -8373,22 +8430,46 @@
       "completedAt": "2026-12-06T16:04:08Z"
     },
     "integration": {
-      "pr": 51,
-      "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
-      "mergedCommit": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
-      "publicationRun": 47678456802,
-      "publishedRevision": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+      "pr": 52,
+      "head": "39feed340a7ed1ef85f01bfe7be93ef029fa9a8e",
+      "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+      "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+      "publicationRun": 47711764031,
+      "completedAt": "2026-12-06T22:45:25Z",
       "httpsVerified": true,
-      "completedAt": "2026-12-06T17:24:11Z",
-      "unitIntegrationPassed": 227,
-      "e2ePassed": 106,
-      "publicCatalogPrepared": 48,
-      "prepareJob": 146173650502,
-      "deployJob": 146174853144,
-      "nominalMatchedCumulative": 15031,
-      "nominalActs": 43,
-      "nominalEvidenceInherited": true
-    }
+      "approvedScope": "Solo las correcciones del Auditor (#52); no incluye optimizaciones de rendimiento.",
+      "checks": [
+        {
+          "id": 47709664051,
+          "name": "Verificar aplicación",
+          "conclusion": "success"
+        },
+        {
+          "id": 47709664031,
+          "name": "Verificar memoria del proyecto",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "integrationHistory": [
+      {
+        "pr": 51,
+        "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
+        "mergedCommit": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+        "publicationRun": 47678456802,
+        "publishedRevision": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+        "httpsVerified": true,
+        "completedAt": "2026-12-06T17:24:11Z",
+        "unitIntegrationPassed": 227,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "prepareJob": 146173650502,
+        "deployJob": 146174853144,
+        "nominalMatchedCumulative": 15031,
+        "nominalActs": 43,
+        "nominalEvidenceInherited": true
+      }
+    ]
   },
   "acquisitionCandidateQueue": {
     "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
