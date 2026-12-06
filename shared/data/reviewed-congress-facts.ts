@@ -57,6 +57,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "dossier": "122/000110",
     "resultSource": "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-1.PDF#page=2",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-2.PDF#page=1",
       "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588"
@@ -75,13 +76,15 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso convalidó el Real Decreto-ley 6/2023.",
     "proposal": "Mantener las medidas de digitalización de la justicia y reformas procesales, junto con disposiciones de función pública, régimen local y mecenazgo. El artículo 59 contemplaba atención telemática a la ciudadanía cuando la solicitase y fuera posible por la naturaleza del trámite, con protección de datos y acceso seguro.",
     "affected": "Personas usuarias de la justicia, profesionales, empleados públicos y destinatarios de las restantes medidas del decreto.",
-    "consequence": "El decreto ya estaba publicado y la convalidación lo mantuvo. La disposición final novena fijó fechas de entrada en vigor distintas por bloques. La atención telemática del artículo 59 no equivalía a un derecho incondicional a celebrar cualquier juicio por videoconferencia. Se describe el texto original; falta cotejar reformas posteriores y vigencia de cada artículo.",
+    "consequence": "El decreto ya estaba publicado y la convalidación lo mantuvo. La disposición final novena fijó fechas diferentes: entrada general el 21 de diciembre de 2023, libro cuarto el 1 de enero de 2024, libro primero (incluido el artículo 59) el 9 de enero de 2024 y título VIII de ese libro el 20 de marzo de 2024. La atención telemática del artículo 59 no equivalía a un derecho incondicional a celebrar cualquier juicio por videoconferencia. Se describe el texto original; falta cotejar reformas posteriores y vigencia de cada artículo.",
     "contentPending": true,
     "detailReason": "Pendiente comparación completa de los distintos libros y reformas posteriores; no certificar vigencia global.",
     "dossier": "130/000001",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-665",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#a5-11",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#df-9",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-665",
       "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-16.PDF#page=8"
     ],
