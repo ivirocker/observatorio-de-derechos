@@ -6,10 +6,17 @@ on:
       - automation/audit/lote-01-public.mjs
       - .github/workflows/audit-lote-01.yml
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Alcance del cotejo nominal
+        type: choice
+        options: [all, lot-18]
+        default: all
 permissions:
   contents: read
 jobs:
   audit:
+    if: (github.event_name == 'pull_request' && github.head_ref != 'audit/lote-18-candidatas') || (github.event_name == 'workflow_dispatch' && inputs.scope == 'all')
     runs-on: ubuntu-24.04
     timeout-minutes: 78
     steps:
@@ -75,4 +82,23 @@ jobs:
             audit-lote-13/
             audit-lote-14/
             audit-lote-15/
+          retention-days: 7
+  audit-new:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'audit/lote-18-candidatas') || (github.event_name == 'workflow_dispatch' && inputs.scope == 'lot-18')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Cotejar exclusivamente los tres actos del lote 18
+        timeout-minutes: 8
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          python automation/audit/lote-01-nominal.py --lot-18
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: audit-lote-18-evidencias
+          path: audit-lote-18/
           retention-days: 7
