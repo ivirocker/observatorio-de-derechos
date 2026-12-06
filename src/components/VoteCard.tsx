@@ -12,6 +12,7 @@ import { formatNumber, shortDate } from '../design-system/format';
 import { readableSourceUrls, sourceLabel } from '../data/readable-sources';
 import { newsCitizenSummary } from '../data/news-citizen-summary';
 import { citizenVoteSummary } from '../data/citizen-vote-summary';
+import { voteDecision } from '../data/vote-decision';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
 
 // A single semantic link remains the keyboard and assistive-technology target.
@@ -126,15 +127,16 @@ export function VoteCard({ vote, href, legalItems, personal, news, initiatives =
 }) {
   const reviewedOn = legalItems.length === 1 ? legalItems[0]?.reviewedOn : undefined;
   const summary = citizenVoteSummary(vote, initiatives);
+  const continues = voteDecision(vote).outcome === 'continues';
   const isVoteEvent = !news || news.kind === 'vote';
   const content = news ? newsCitizenSummary(news, summary) : undefined;
   const legal = [...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown;
   return <VoteCardSurface>
     <CardTitle title={news?.title ?? citizenVoteTitle(vote)} href={href} action={<FavoriteButton vote={vote} personal={personal} compact/>}/>
     <div className="card-lead">
-      {isVoteEvent ? <p>{summary.outcome}</p> : news && content && <NewsDescription item={news} content={content}/>}
+      {isVoteEvent ? <p>{continues ? 'El proyecto pudo seguir tramitándose. Este voto no lo convirtió en ley.' : summary.outcome}</p> : news && content && <NewsDescription item={news} content={content}/>}
     </div>
-    {isVoteEvent && <div className="card-facts"><VoteOutcome vote={vote}/>
+    {isVoteEvent && <div className="card-facts"><VoteOutcome vote={vote} showFormalLabel={!continues}/>
       {!news && vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
     </div>}
     <div className="card-meta">

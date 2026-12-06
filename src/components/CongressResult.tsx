@@ -34,11 +34,11 @@ function VoteDistributionBar({ tallies, compact = false }: { tallies: VoteTallie
   </svg>;
 }
 
-export function VoteOutcome({ vote }: { vote: CongressVote }) {
+export function VoteOutcome({ vote, showFormalLabel = true }: { vote: CongressVote; showFormalLabel?: boolean }) {
   const decision = voteDecision(vote);
   return <span className="vote-decision" data-formal-outcome={vote.outcome}>
     <span className="vote-outcome" data-outcome={decision.outcome}>{decision.label}</span>
-    {decision.formalLabel && <span className="vote-formal-outcome">{decision.formalLabel}</span>}
+    {showFormalLabel && decision.formalLabel && <span className="vote-formal-outcome">{decision.formalLabel}</span>}
   </span>;
 }
 

@@ -248,6 +248,8 @@ test('clasifica devolución aprobada como proyecto rechazado y separa la devoluc
   await page.getByRole('combobox', {name:'Resultado',exact:true}).selectOption('continues');
   const violencia = page.locator('.vote-card').filter({hasText:'Violencia vicaria: enmienda de devolución'});
   await expect(violencia.locator('.vote-outcome')).toHaveText('Devolución rechazada (tramitación)');
+  await expect(violencia.locator('.vote-formal-outcome')).toHaveCount(0);
+  await expect(violencia.locator('.card-lead')).toHaveText('El proyecto pudo seguir tramitándose. Este voto no lo convirtió en ley.');
   await expect(jornada).toHaveCount(0);
   await violencia.getByRole('heading', {level:2}).getByRole('link').click();
   await expect(page.locator('.vote-brief')).toContainText('Esta votación no lo convirtió en ley');
