@@ -22,7 +22,7 @@
     "publicationStatus": "No new publication authorized or started",
     "reviewedReports": 3,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 1,
+    "correctedInPreparedPR": 0,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -39,12 +39,6 @@
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47664953828,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "name": "Verificar aplicación",
             "id": 47664953834,
             "status": "in_progress",
@@ -55,13 +49,19 @@
             "id": 47664953875,
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47664953828,
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
         "mergeable": true,
         "status": "testing"
       }
     ],
-    "notes": "Reparado enlace faltante sin reducir aserciones; verificado BOE art.59, DF9, arts.1–3 y derogación art.8. Añadidas fechas precisas a justicia. Intento de captura del PDF B-138-1 no accesible, texto indexado confirma propuesta; B-138-2 aplazado intacto. Nuevo cotejo dirigido a 3 actos, no relanzar los 40 anteriores; se preserva el flujo histórico manual y otras PR. No cambiar contadores de revisión sin novedades; no publicar. Sin adquisición programada adicional.",
+    "notes": "Cotejo nominal dirigido confirmado por logs: 350 + 349 + 350 = 1049 filas, ninguna discrepancia; totales globales y por grupo y huellas JSON coinciden. No imputar una plaza vacante ni certificar composición formal externa. Se mantiene publicación anterior 45 fichas/40 actos cotejados, cobertura preparada 43/48. Sin nueva adquisición ni edición de código. No recontar 40 cotejos anteriores ni contabilizar revisiones incompletas. Aplazamientos intactos; no publicar.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -76,7 +76,14 @@
       ],
       "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
       "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
-      "status": "testing"
+      "status": "verified",
+      "runId": 47664953828,
+      "artifactId": 15993553612,
+      "newActs": 3,
+      "newMatched": 1049,
+      "discrepancies": 0,
+      "cumulativeActsIncludingPrepared": 43,
+      "cumulativeMatched": 15031
     }
   },
   "lastFullyAuditedAcquisition": null,
@@ -5848,6 +5855,77 @@
         "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
         "status": "testing"
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 0,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Verificar aplicación",
+              "id": 47664953834,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47664953875,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47664953828,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": true,
+          "status": "testing"
+        }
+      ],
+      "notes": "Cotejo nominal dirigido confirmado por logs: 350 + 349 + 350 = 1049 filas, ninguna discrepancia; totales globales y por grupo y huellas JSON coinciden. No imputar una plaza vacante ni certificar composición formal externa. Se mantiene publicación anterior 45 fichas/40 actos cotejados, cobertura preparada 43/48. Sin nueva adquisición ni edición de código. No recontar 40 cotejos anteriores ni contabilizar revisiones incompletas. Aplazamientos intactos; no publicar.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      }
     }
   ],
   "reviewPolicy": {
@@ -6366,7 +6444,7 @@
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": null,
+      "lastEvidenceFingerprint": "f9f5b4e8aed9e2ccdf930e753f817f5a01f5ab433399f2ef363163ad0bd91af0",
       "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
     },
     "congreso-14-20230207-s231-v2": {
@@ -6376,7 +6454,7 @@
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": null,
+      "lastEvidenceFingerprint": "89b602275eb95f414a257e17f375ed0fd3fa800d144d3fb7f6dbc6b352354028",
       "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
     },
     "congreso-15-20240110-s15-v1": {
@@ -6386,7 +6464,7 @@
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": null,
+      "lastEvidenceFingerprint": "3073214234bcd9ed50fbeee67fb46c03d776fc157bf6019391b63976edf84544",
       "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
     }
   },
@@ -6402,12 +6480,6 @@
         "status": "testing",
         "runs": [
           {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47664953828,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "name": "Verificar aplicación",
             "id": 47664953834,
             "status": "in_progress",
@@ -6416,6 +6488,12 @@
           {
             "name": "Verificar memoria del proyecto",
             "id": 47664953875,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47664953828,
             "status": "completed",
             "conclusion": "success"
           }
@@ -6475,12 +6553,39 @@
         ],
         "remaining": [
           "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
-          "cotejo nominal independiente lote 18",
-          "comparación jurídica integral y vigencia aplicable"
+          "comparación jurídica integral y vigencia aplicable",
+          "contraste externo de composición parlamentaria si procede"
         ],
         "preparedPR": 50,
         "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
-        "scopeDecision": "included-prepared-not-published"
+        "scopeDecision": "included-prepared-not-published",
+        "nominalEvidence": {
+          "runId": 47664953828,
+          "artifactId": 15993553612,
+          "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion070/20210128/Votacion005/VOT_20210128190131.json",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion070/20210128/Votacion005/VOT_20210128190125.pdf",
+          "jsonSha256": "f9f5b4e8aed9e2ccdf930e753f817f5a01f5ab433399f2ef363163ad0bd91af0",
+          "pdfSha256": "1f757d7750ba76a438d1cc9dcfea2560b8f5fc6f0c8770f7ccfdd5f4b4a4115e",
+          "matched": 350,
+          "discrepancies": 0,
+          "absent": 3,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "representationInRoll": {
+            "GPlu": 12,
+            "GVOX": 52,
+            "GS": 120,
+            "GP": 88,
+            "GCUP-EC-GC": 35,
+            "GCs": 10,
+            "GEH Bildu": 5,
+            "GMx": 9,
+            "GR": 13,
+            "GV (EAJ-PNV)": 6
+          },
+          "verifiedOn": "2026-12-06"
+        }
       },
       {
         "identity": "congreso-14-20230207-s231-v2",
@@ -6501,12 +6606,39 @@
         },
         "remaining": [
           "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
-          "cotejo nominal independiente lote 18",
-          "comparación jurídica integral y vigencia aplicable"
+          "comparación jurídica integral y vigencia aplicable",
+          "contraste externo de composición parlamentaria si procede"
         ],
         "preparedPR": 50,
         "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
-        "scopeDecision": "included-prepared-not-published"
+        "scopeDecision": "included-prepared-not-published",
+        "nominalEvidence": {
+          "runId": 47664953828,
+          "artifactId": 15993553612,
+          "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion231/20230207/Votacion002/VOT_20230302131756.json",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion231/20230207/Votacion002/VOT_20230302131753.pdf",
+          "jsonSha256": "89b602275eb95f414a257e17f375ed0fd3fa800d144d3fb7f6dbc6b352354028",
+          "pdfSha256": "4c5009f313618b6b79cdd80425bc49be766bfa1e21b890c32efb09c8478f3d3e",
+          "matched": 349,
+          "discrepancies": 0,
+          "absent": 7,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "representationInRoll": {
+            "GS": 120,
+            "GCUP-EC-GC": 33,
+            "GPlu": 12,
+            "GCs": 9,
+            "GEH Bildu": 5,
+            "GMx": 11,
+            "GR": 13,
+            "GV (EAJ-PNV)": 6,
+            "GP": 88,
+            "GVOX": 52
+          },
+          "verifiedOn": "2026-12-06"
+        }
       },
       {
         "identity": "congreso-15-20240110-s15-v1",
@@ -6522,12 +6654,38 @@
         ],
         "remaining": [
           "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
-          "cotejo nominal independiente lote 18",
-          "comparación jurídica integral y vigencia aplicable"
+          "comparación jurídica integral y vigencia aplicable",
+          "contraste externo de composición parlamentaria si procede"
         ],
         "preparedPR": 50,
         "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
-        "scopeDecision": "included-prepared-not-published"
+        "scopeDecision": "included-prepared-not-published",
+        "nominalEvidence": {
+          "runId": 47664953828,
+          "artifactId": 15993553612,
+          "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion001/VOT_20240111114809.json",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion001/VOT_20240111114807.pdf",
+          "jsonSha256": "3073214234bcd9ed50fbeee67fb46c03d776fc157bf6019391b63976edf84544",
+          "pdfSha256": "e2df4186d8ebe1f3903b96089110beae5ef63cf3d143f2776cc7159912c9b515",
+          "matched": 350,
+          "discrepancies": 0,
+          "absent": 7,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "representationInRoll": {
+            "GVOX": 33,
+            "GP": 137,
+            "GMx": 8,
+            "GSUMAR": 26,
+            "GS": 121,
+            "GR": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5,
+            "GJxCAT": 7
+          },
+          "verifiedOn": "2026-12-06"
+        }
       }
     ],
     "notes": "Comparación por URL y SHA; nuevos registros no equivalen a fichas nuevas. Otros 19 actos son trámites urgentes, dictámenes o mociones/PNL identificados por encabezado; falta confirmar decisión efectiva del selector. No modificar catálogo sin regresión."
