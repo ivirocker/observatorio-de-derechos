@@ -51,6 +51,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "dossier": "122/000105",
     "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
@@ -66,11 +68,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta.",
-    "proposal": "Reformar los procedimientos judiciales de familia en los que intervienen menores, con excepciones a la negociación previa en determinados supuestos, regulación de sus efectos y celebración obligatoria de vista.",
+    "proposal": "Reformar los artículos 5.3 y 7 de la LO 1/2025 y la regla tercera del artículo 770 de la Ley de Enjuiciamiento Civil. La propuesta exceptúa la negociación previa en demandas de familia que soliciten medidas sobre derechos de menores; permite considerar el inicio de la negociación como inicio del procedimiento si se admite la demanda, y exige celebrar vista.",
     "affected": "Menores y familias que intervengan en los procedimientos judiciales incluidos en la propuesta.",
     "consequence": "Se abrió la tramitación de la reforma; la votación no modificó por sí sola las reglas procesales vigentes.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "dossier": "122/000247",
     "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "reviewedOn": "2026-12-06"
@@ -82,7 +87,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener la revalorización general del 0,9 % de las pensiones contributivas, no contributivas y de Clases Pasivas incluidas en el decreto, con efectos económicos desde el 1 de enero de 2020. El artículo 1 establece excepciones y el artículo 2 prevé una compensación condicionada a la inflación de referencia.",
     "affected": "Pensionistas de la Seguridad Social y de Clases Pasivas y perceptores de las prestaciones específicas del artículo 1, con las excepciones previstas.",
-    "consequence": "La convalidación mantuvo el régimen de 2020 ya publicado el 15 de enero. El anexo fija cuantías mínimas y límites de ingresos; la compensación dependía de que el IPC medio interanual de referencia superase el 0,9 %. No fija la subida ni las cuantías de ejercicios posteriores.",
+    "consequence": "La convalidación mantuvo el régimen de 2020 ya publicado el 15 de enero. El anexo fija cuantías mínimas y límites de ingresos; la compensación dependía de que el IPC medio interanual de referencia superase el 0,9 %. No fija la subida ni las cuantías de ejercicios posteriores. Como referencia histórica, la cuantía íntegra anual de la pensión no contributiva se fijó en 5.538,40 euros y el límite general de percepción de pensiones públicas en 2.683,34 euros mensuales (37.566,76 anuales), con las excepciones legales. El artículo 2 contemplaba una compensación antes del 1 de abril de 2021 si la inflación media superaba el 0,9 %. Las doce tasas interanuales del IPC general publicadas por el INE para diciembre de 2019 a noviembre de 2020 dan una media aproximada del −0,2 % (tasas redondeadas a una décima): no se cumplió esa condición. No debe confundirse con la compensación del ejercicio 2021.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
     "sources": [
       "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion003/VOT_20201204110005.pdf",
@@ -90,7 +95,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1936",
       "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
-      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501&lang=es",
+      "https://www.ine.es/daco/daco42/daco421/ipc1220.pdf#page=3"
     ],
     "law": {
       "title": "Real Decreto-ley 1/2020",
@@ -111,7 +118,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Convalidar las retribuciones públicas de 2020: incremento general del 2 % respecto a diciembre de 2019 y posibles incrementos adicionales según el PIB de 2019 y la autorización de masa salarial.",
     "affected": "Personal del sector público incluido en el ámbito de la norma.",
-    "consequence": "El artículo 3.Dos fijó un límite general del 2 % en términos homogéneos, con efectos desde el 1 de enero. Preveía hasta un 1 % adicional ligado al PIB y la posibilidad de autorizar un 0,30 % adicional de masa salarial para objetivos específicos. Esas previsiones no acreditan un incremento automático idéntico para cada empleado ni se aplican al sector privado.",
+    "consequence": "El artículo 3.Dos fijó un límite general del 2 % en términos homogéneos, con efectos desde el 1 de enero. Preveía hasta un 1 % adicional ligado al PIB y la posibilidad de autorizar un 0,30 % adicional de masa salarial para objetivos específicos. Esas previsiones no acreditan un incremento automático idéntico para cada empleado ni se aplican al sector privado. El tramo variable se refería a la estimación avance del PIB de 2019 publicada por el INE: la escala legal iba del 2,20 % global para un PIB del 2,1 % hasta el 3 % para un PIB de al menos el 2,5 %. Requería, en su caso, acuerdo del Consejo de Ministros con efectos del 1 de julio de 2020. La previsión del 0,30 % adicional afectaba a la masa salarial para fines específicos, no a cada nómina. El avance del INE publicado el 31 de enero de 2020 situó el crecimiento anual de 2019 en el 2,0 %, inferior al primer escalón de la norma (2,1 %). Por tanto, con ese dato de referencia no se activaba el incremento adicional ligado al PIB; ello no excluye otros ajustes permitidos por el decreto.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
     "sources": [
       "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion004/VOT_20201204110006.pdf",
@@ -119,7 +126,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-909",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1935",
       "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://ine.es/daco/daco42/daco4214/cntr0419a.pdf#page=1"
     ],
     "law": {
       "title": "Real Decreto-ley 2/2020",
@@ -140,17 +148,19 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Prorrogar determinadas medidas fiscales y de cotización, y actualizar coeficientes catastrales para 2020.",
     "affected": "Contribuyentes afectados por los regímenes tributarios y personas o empresas sujetas a las reglas de cotización prorrogadas.",
-    "consequence": "Se mantuvo el decreto, incluidas las medidas transitorias para 2020. No todas sus disposiciones tenían la misma duración.",
+    "consequence": "La disposición adicional quinta prorrogó temporalmente el salario mínimo de 2019 hasta que se aprobara el de 2020; no aprobó una nueva cuantía. El RD 231/2020, publicado el 5 de febrero, fijó después 950 euros mensuales con efectos desde el 1 de enero de 2020. Los artículos 2 y 4 del decreto también prorrogaron determinados límites de los regímenes de IRPF e IVA. Son medidas históricas.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1934",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1652"
     ],
     "law": {
       "title": "Real Decreto-ley 18/2019",
       "publishedOn": "2019-12-28",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210128-s70-v1": {
     "subject": "Real Decreto-ley 38/2020,",
@@ -159,17 +169,20 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Adaptar el marco jurídico español al fin del periodo transitorio del Brexit; contiene medidas en materias como asistencia sanitaria y Seguridad Social.",
     "affected": "Personas, trabajadores y operadores económicos afectados por la nueva situación del Reino Unido, según cada disposición.",
-    "consequence": "Se convalidó el régimen de adaptación. La aplicación concreta dependía de las condiciones y plazos de cada medida.",
+    "consequence": "El texto original del artículo 10 permitió computar determinados periodos de cotización británicos hasta el 31 de diciembre de 2020, bajo los requisitos de nacionalidad, residencia y última cotización aplicables; previó una regla específica para trabajadores fronterizos de Gibraltar. El artículo 11 reguló inicialmente la continuidad sanitaria hasta el 30 de junio de 2021 con reciprocidad y reembolso. No describe el régimen actual, que requiere revisar los acuerdos y modificaciones posteriores. Las órdenes posteriores prorrogaron la medida sanitaria del artículo 11 hasta el 30 de junio de 2022 y la específica de desempleo para trabajadores fronterizos de Gibraltar del artículo 10.3 hasta el 31 de diciembre de 2026 (Orden PJC/1474/2024). Son plazos de medidas distintas, no una prórroga íntegra del decreto.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21792",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146"
     ],
     "law": {
       "title": "Real Decreto-ley 38/2020",
       "publishedOn": "2020-12-30",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210128-s70-v3": {
     "subject": "Real Decreto-ley 36/2020,",
@@ -197,17 +210,21 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener medidas sanitarias urgentes frente a la COVID-19, entre ellas las relativas al uso de mascarillas en el marco original.",
     "affected": "Personas sujetas a las medidas sanitarias y colectivos contemplados en el decreto.",
-    "consequence": "Se convalidó el decreto en febrero de 2022. No debe interpretarse como una obligación sanitaria vigente en la actualidad.",
+    "consequence": "La convalidación mantuvo la obligación de mascarilla para personas desde seis años, incluso en exteriores, con las excepciones del artículo 6 de la Ley 2/2021. Desde el 10 de febrero de 2022 el RD 115/2022 redujo la obligación exterior a ciertos eventos multitudinarios; posteriormente el RD 286/2022 sustituyó esa regulación. El acuerdo publicado por Orden SND/726/2023 puso fin a las obligaciones de mascarilla de aquel régimen de crisis sanitaria.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21307",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1856",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-2062",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6449",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-15552"
     ],
     "law": {
       "title": "Real Decreto-ley 30/2021",
       "publishedOn": "2021-12-23",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21307"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220125-s146-v1": {
     "subject": "Real Decreto-ley 31/2021,",
@@ -216,17 +233,19 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Modificar el régimen económico y fiscal de Canarias y establecer un nuevo plazo de renuncia o revocación en determinados regímenes tributarios.",
     "affected": "Contribuyentes y operadores económicos incluidos en las disposiciones fiscales afectadas.",
-    "consequence": "Se convalidaron esas modificaciones y el nuevo plazo. No implica una reducción fiscal general para todos los contribuyentes.",
+    "consequence": "La disposición adicional segunda amplió hasta el 31 de enero de 2022 el plazo para renunciar o revocar la opción por módulos del IRPF y determinados regímenes especiales de IVA; las opciones anteriores de diciembre de 2021 también se consideraban presentadas en plazo. El artículo único modificó el régimen canario con efectos desde el 1 de enero de 2022 y condicionantes expresos. No era una rebaja fiscal universal ni un plazo actual. El RDL 8/2023 derogó la disposición adicional primera (condición de autorización del mapa de ayudas regionales) y modificó de nuevo los artículos 27.11 y 29 de la Ley 19/1994 con efectos desde el 1 de enero de 2024. No derogó por ese motivo todo el decreto de 2021.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21654",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-26452"
     ],
     "law": {
       "title": "Real Decreto-ley 31/2021",
       "publishedOn": "2021-12-29",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21654"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220125-s146-v3": {
     "subject": "Real Decreto-ley 28/2021,",
@@ -235,7 +254,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Establecer medidas complementarias de reparación y recuperación por la erupción volcánica de La Palma.",
     "affected": "Personas, actividades económicas y administraciones afectadas por la emergencia, en los términos del decreto.",
-    "consequence": "Se mantuvieron las medidas de recuperación previstas. El acceso a cada apoyo dependía de sus requisitos específicos.",
+    "consequence": "El decreto mantuvo medidas específicas de recuperación. Su artículo 5 permitió exonerar de cotización a autónomos del Régimen Especial de Trabajadores del Mar que acreditasen recibir ayudas por paralización de la flota, en las condiciones del RDL 18/2021; esas ayudas eran incompatibles con la prestación por cese de actividad en el supuesto descrito. No era una exención general ni se acredita su aplicación actual.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1419",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-20877",
@@ -245,7 +264,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 28/2021",
       "publishedOn": "2021-12-18",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-20877"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220125-s146-v5": {
     "subject": "Real Decreto-ley 29/2021,",
@@ -254,7 +274,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Impulsar la movilidad eléctrica, el autoconsumo y el despliegue de energías renovables mediante medidas regulatorias y de fomento.",
     "affected": "Usuarios y operadores de los ámbitos energético y de movilidad afectados por las disposiciones.",
-    "consequence": "Se convalidó el marco de medidas energéticas; no equivale a conceder automáticamente ayudas o descuentos individuales.",
+    "consequence": "El artículo 3 introdujo el apartado 5 del artículo 48 de la Ley del Sector Eléctrico: sustituyó determinadas licencias previas de puntos de recarga por declaración responsable, salvo en edificios del patrimonio histórico-artístico declarados bien de interés cultural. Se mantienen los requisitos legales y las facultades de inspección. No implica concesión automática de ayudas. La disposición transitoria segunda mantuvo la normativa anterior para los procedimientos de autorización de puntos de recarga ya iniciados antes de la entrada en vigor.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1420",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096",
@@ -264,7 +284,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 29/2021",
       "publishedOn": "2021-12-22",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230124-s230-v1": {
     "subject": "Real Decreto-ley 20/2022,",
@@ -273,26 +294,28 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Mantener un paquete de respuesta económica y social a la guerra de Ucrania, la recuperación de La Palma y situaciones de vulnerabilidad; incluye medidas para el ingreso mínimo vital en 2023.",
     "affected": "Hogares vulnerables y demás colectivos comprendidos en las distintas medidas económicas y sociales.",
-    "consequence": "Se convalidó el paquete. Algunas medidas tenían plazos específicos, por lo que su aplicación actual exige revisar las modificaciones posteriores.",
+    "consequence": "Se convalidó el paquete. El artículo 79 mantuvo durante 2023 el incremento extraordinario del ingreso mínimo vital, vinculado al aumento total del 15 % de las pensiones no contributivas respecto de enero de 2022. No es una subida adicional del 15 % sobre diciembre de 2022 ni una cuantía vigente para años posteriores.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2157",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22685&p=20230509&tn=1#a79"
     ],
     "law": {
       "title": "Real Decreto-ley 20/2022",
       "publishedOn": "2022-12-28",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-22685"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260127-s156-v2": {
     "subject": "Real Decreto-ley 17/2025,",
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Regular las bonificaciones de abonos y títulos multiviaje de transporte público en 2026, con condiciones según servicio y ámbito territorial.",
+    "proposal": "Regular las bonificaciones de transporte en 2026. El artículo 3.2.a establece, en los núcleos de Cercanías y Rodalies sujetos a tarifa zonal, un abono mensual nominativo de 20 euros, otro de 10 euros para jóvenes nacidos entre 2000 y 2011 y abono infantil gratuito para nacidos entre 2012 y 2026; en los dos últimos casos se exige nacionalidad española o residencia legal en España.",
     "affected": "Personas usuarias de los títulos y servicios de transporte incluidos en la norma y administraciones beneficiarias de las ayudas.",
-    "consequence": "Se convalidó el decreto el 27 de enero de 2026. Las condiciones y descuentos concretos dependen del servicio, territorio y vigencia aplicable.",
+    "consequence": "Se convalidó el decreto el 27 de enero de 2026. Los abonos citados corresponden a 2026; la cobertura de otros servicios y territorios tiene sus propias condiciones. El artículo 8 regula ayudas a administraciones para descuentos en sus títulos, no una tarifa universal.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2025",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26459",
@@ -311,9 +334,11 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la convalidación y acordó derogar el real decreto-ley.",
     "proposal": "Prorrogar medidas de protección ante determinadas situaciones de vulnerabilidad, incluidas medidas de vivienda, tributación y Seguridad Social.",
     "affected": "Hogares y demás personas comprendidas en las medidas de protección y contribuyentes afectados.",
-    "consequence": "El Congreso acordó derogar el decreto el 27 de enero de 2026; el BOE indica derogación desde el 28 de enero. No permite concluir que todas las protecciones desaparecieran definitivamente: otras normas pueden regularlas.",
+    "consequence": "El Congreso acordó derogar el decreto el 27 de enero de 2026; el BOE indica derogación desde el 28 de enero. El RDL 2/2026 recuperó determinadas medidas de vulnerabilidad, incluidas suspensiones de desahucios, pero también fue derogado por acuerdo del Congreso de 26 de febrero de 2026. Estos dos rechazos no acreditan por sí solos la situación jurídica actual de cada protección.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024",
     "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26458",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024"
     ],
@@ -554,16 +579,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Modificar la iniciativa de eutanasia mediante las enmiendas llegadas al Congreso, entre ellas la precisión del acceso a las instrucciones previas del paciente.",
     "affected": "Pacientes y profesionales sanitarios.",
-    "consequence": "Se aprobó el bloque de cambios. La aprobación del texto de conjunto fue otra votación de la sesión.",
+    "consequence": "Se aprobó el bloque de cambios, pero la aprobación final de conjunto fue otra votación de la sesión. La posterior LO 3/2021 entró en vigor con carácter general el 25 de junio de 2021, salvo el artículo 17. Sigue pendiente el cotejo individual de las enmiendas: no atribuir a este bloque por sí solo todos los efectos de la ley.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
     ],
     "part": "Votación en bloque de las enmiendas",
     "dossier": "122/000020",
     "contentPending": true,
-    "detailReason": "Falta cotejar por separado la redacción y el alcance de todas las enmiendas."
+    "detailReason": "Falta cotejar por separado la redacción y el alcance de todas las enmiendas.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210318-s85-v3": {
     "subject": "sobre el cumplimiento del artículo 27.1 y 27.2",
@@ -747,11 +774,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Adaptar la organización judicial al nuevo modelo de Registro Civil y modificar disposiciones penales relativas al blanqueo de capitales.",
     "affected": "Usuarios del Registro Civil, personal de Justicia y sujetos afectados por la regulación penal del blanqueo.",
-    "consequence": "El Congreso aprobó el conjunto. La reforma se publicó como Ley Orgánica 6/2021, distinta de la Ley 6/2021 ordinaria.",
+    "consequence": "El conjunto se aprobó y culminó en la LO 6/2021, vigente desde el 30 de abril de 2021. Introdujo el artículo 439 bis de la LOPJ, separando las oficinas del Registro Civil de las oficinas judiciales, y modificó normas de personal. Su artículo segundo agravó determinados supuestos de blanqueo de capitales. Es distinta de la Ley 6/2021 ordinaria del Registro Civil.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=32",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=32",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6945"
     ],
     "part": "Votación de conjunto",
     "dossier": "122/000131",
@@ -759,7 +787,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Ley Orgánica 6/2021",
       "publishedOn": "2021-04-29",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-6944"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210318-s85-v12": {
     "subject": "Proposición de Ley Orgánica de regulación de la eutanasia",
@@ -833,7 +862,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reformar el voto de españoles residentes en el extranjero para eliminar la obligación de solicitarlo previamente.",
     "affected": "Electores españoles residentes en el extranjero inscritos en el censo correspondiente.",
-    "consequence": "El Congreso aprobó el texto de conjunto en junio. La reforma culminó con la Ley Orgánica 12/2022, que suprimió el voto rogado y modificó plazos y mecanismos de votación exterior.",
+    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. La ley entró en vigor el 4 de octubre de 2022, según su disposición final. Se describe el cambio histórico de 2022, no las instrucciones de una convocatoria actual.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
@@ -845,7 +874,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Ley Orgánica 12/2022",
       "publishedOn": "2022-10-03",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20210128-s70-v2": {
     "subject": "Tramitación como Proyecto de Ley por el procedimiento de urgencia del Real Decreto-ley 38/2020",
@@ -1028,11 +1058,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó la toma en consideración.",
     "proposal": "Iniciar el debate legislativo de una proposición de ley orgánica para regular la ayuda para morir.",
     "affected": "Pacientes y profesionales sanitarios afectados por la futura regulación.",
-    "consequence": "La Cámara aceptó iniciar la tramitación, sin crear por sí misma los derechos o condiciones propuestos.",
+    "consequence": "La toma en consideración abrió el trámite legislativo, sin crear por sí sola el derecho. El texto posterior culminó en la LO 3/2021, publicada el 25 de marzo de 2021 y con entrada en vigor general el 25 de junio de 2021 (artículo 17 desde el 26 de marzo). La ley establece requisitos y garantías; la aprobación inicial no equivale a la votación final.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=6",
     "sources": [
-      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=6"
-    ]
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-7.PDF#page=6",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+    ],
+    "reviewedOn": "2026-12-06",
+    "dossier": "122/000020"
   },
   "congreso-14-20200211-s6-v9": {
     "subject": "Estatuto de Autonomía de la Región de Murcia",
@@ -1066,7 +1099,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Incorporar directivas europeas sobre contratación pública sectorial, seguros privados, planes de pensiones y materias tributarias y fiscales.",
     "affected": "Operadores de contratación sectorial, asegurados, participantes en planes de pensiones y contribuyentes comprendidos.",
-    "consequence": "Se convalidó el decreto publicado el 5 de febrero de 2020; cada ámbito tenía disposiciones y plazos propios.",
+    "consequence": "Se convalidó el decreto. Entre las medidas del texto original, el artículo 175 exigió a los distribuidores de seguros identificar las necesidades del cliente y ofrecer información comprensible antes del contrato; el artículo 176 reguló un documento informativo para seguros distintos del seguro de vida. Existen excepciones y reglas específicas. La votación abarcó también otros sectores; no acredita el régimen vigente de todos ellos.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-2897",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-2897",
@@ -1076,7 +1109,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 3/2020",
       "publishedOn": "2020-02-05",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1651"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230124-s230-v3": {
     "subject": "Real Decreto-ley 1/2023",
@@ -1090,7 +1124,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reordenar incentivos a la contratación estable mediante bonificaciones y mejorar la protección social de las personas artistas.",
     "affected": "Empleadores, trabajadores y artistas comprendidos en el decreto.",
-    "consequence": "Se convalidó el decreto, con fechas de entrada en vigor y condiciones distintas según medida; no todas las bonificaciones se aplican a cualquier contrato.",
+    "consequence": "Se convalidó el decreto. En su texto original, el artículo 21 previó bonificaciones empresariales por contratación indefinida de desempleados de larga duración de 110 euros mensuales durante tres años, o 128 euros si eran mujeres o personas de 45 o más años. El artículo 9 exige con carácter general mantener el alta durante tres años, con excepciones. La disposición final 13 fijó la entrada en vigor general el 1 de septiembre de 2023, con otras fechas para medidas específicas. No acredita los importes actuales.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2156",
@@ -1100,7 +1134,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "title": "Real Decreto-ley 1/2023",
       "publishedOn": "2023-01-11",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625"
-    }
+    },
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v1": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1114,15 +1149,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 85: precisar el deber de conservar documentación contractual y precontractual de servicios financieros durante un mínimo de seis años.",
     "affected": "Clientes y entidades financieras.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 85.",
-    "dossier": "121/000134"
+    "dossier": "121/000134",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v2": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1136,17 +1174,21 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 86: modificar el artículo 42 sobre las reclamaciones que darían lugar a resolución vinculante de la Autoridad, incluido el umbral económico.",
     "affected": "Clientes con reclamaciones y entidades financieras.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente. Como contexto posterior, la disposición transitoria séptima del RDL 44/2026 prevé que el Banco de España atienda determinadas reclamaciones de crédito hasta que funcione la autoridad independiente. El decreto se publicó el 25 de noviembre de 2026 y su entrada en vigor general está prevista para el 25 de enero de 2027; esta medida no está aún en vigor a 6 de diciembre de 2026 ni acredita el umbral de la enmienda rechazada.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24702"
     ],
     "part": "Enmienda 86.",
     "dossier": "121/000134",
     "contentPending": true,
-    "detailReason": "El extracto mezcla las cifras de la redacción y de la propuesta; falta verificar el umbral exacto."
+    "detailReason": "El extracto mezcla las cifras de la redacción y de la propuesta; falta verificar el umbral exacto.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v3": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1184,15 +1226,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 119: delimitar cuándo una cláusula podía considerarse abusiva a efectos del proyecto, mediante determinados precedentes judiciales.",
     "affected": "Clientes con contratos financieros y entidades financieras.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 119.",
-    "dossier": "121/000134"
+    "dossier": "121/000134",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v5": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1252,15 +1297,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 151: incorporar el personal de los servicios de reclamaciones a la nueva Autoridad, posibilidad de pedir permanecer en el organismo anterior en quince días hábiles y compatibilizar funciones para reclamaciones pendientes.",
     "affected": "Personal de los servicios de reclamaciones.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=17",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=17",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 151.",
-    "dossier": "121/000134"
+    "dossier": "121/000134",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v8": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1317,11 +1365,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Establecer desde 2023 un sistema de cotización de autónomos basado en tramos de rendimientos netos, con bases provisionales y regularización posterior (artículo 308 de la Ley General de la Seguridad Social), y reformar la protección por cese de actividad.",
     "affected": "Personas trabajadoras por cuenta propia comprendidas en el régimen y beneficiarios de la protección por cese que cumplan los requisitos.",
-    "consequence": "Se mantuvo la reforma. La cuota individual depende de los rendimientos, la base aplicable y las reglas de regularización; no supone una rebaja universal.",
+    "consequence": "Se mantuvo la reforma. El texto original introdujo, para calcular los rendimientos computables, una deducción por gastos genéricos del 7 %, o del 3 % en los supuestos societarios previstos. El nuevo artículo 45 del reglamento de cotización permitió modificar la base hasta seis veces al año dentro de los límites aplicables. No son descuentos directos en la cuota ni acreditan las tablas actuales. La reforma entró en vigor el 1 de enero de 2023. La disposición transitoria tercera conservó las bonificaciones anteriores hasta agotar sus plazos. La quinta, modificada por el RDL 14/2022 con efectos desde esa fecha, fijó la cuota reducida ordinaria en 80 euros mensuales durante 2023–2025; para los supuestos especiales del artículo 38 ter.10, estableció 80 euros los primeros 24 meses completos y 160 a partir del mes 25 dentro del período indicado. No se acredita con ello la cuota aplicable en 2026.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220",
+      "https://www.boe.es/eli/es/rdl/2022/07/26/13/con/20220727",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12925",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482#dt-5"
     ],
     "law": {
       "title": "Real Decreto-ley 13/2022",
@@ -1329,7 +1380,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482"
     },
     "contentPending": true,
-    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20240620-s49-v19": {
     "subject": "Real Decreto-ley 2/2024,",
@@ -1338,11 +1390,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Reformar el subsidio por desempleo: con carácter general, 95 % del IPREM durante los primeros 180 días, 90 % durante los siguientes 180 y 80 % después (art. 278 LGSS); el subsidio para mayores de 52 años mantiene el 80 %. El artículo 1 modifica el art. 37.4 ET para permitir acumular el permiso de lactancia sin depender de un acuerdo previo.",
     "affected": "Personas desempleadas que reúnan las condiciones del subsidio y personas trabajadoras titulares del permiso de lactancia.",
-    "consequence": "La convalidación mantuvo el decreto. Las medidas tienen fechas de aplicación y regímenes transitorios distintos; no todas las personas desempleadas perciben el mismo subsidio.",
+    "consequence": "La convalidación mantuvo el decreto. La reforma del nivel asistencial se aplica con carácter general desde el 1 de noviembre de 2024: elimina el mes de espera y cambia las cuantías. La disposición transitoria tercera conserva la regulación anterior hasta la extinción del derecho en los casos previstos, incluidos hechos causantes anteriores a esa fecha. No todas las personas desempleadas perciben el mismo subsidio. El artículo 282.3 LGSS introdujo la compatibilidad del subsidio con trabajo por cuenta ajena mediante el complemento de apoyo al empleo, con límites y exclusiones y un máximo de 180 días. La disposición transitoria cuarta mantiene el régimen anterior de compatibilidad para los subsidios que ya estuvieran sujetos a él, hasta el fin de la relación laboral o, en su caso, del subsidio.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#dt-4"
     ],
     "law": {
       "title": "Real Decreto-ley 2/2024",
@@ -1359,7 +1412,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
     "proposal": "Reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
     "affected": "Personas desempleadas y trabajadoras con derechos de conciliación, en los supuestos previstos.",
-    "consequence": "El decreto fue derogado tras la votación, con publicación del acuerdo el 12 de enero de 2024. Parte de las medidas se recuperaron en otro instrumento, el RDL 2/2024; no se puede atribuir a este rechazo una pérdida permanente de todas ellas.",
+    "consequence": "El decreto entró en vigor con carácter general el 21 de diciembre de 2023 y fue derogado el 12 de enero de 2024. Según su disposición final novena, la mayor parte del artículo segundo (reforma del subsidio) debía aplicarse desde el 1 de junio de 2024, fecha posterior a la derogación. El RDL 2/2024 recuperó parte de las medidas; no cabe afirmar que todas se perdieran definitivamente.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
@@ -1381,9 +1434,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Recuperar medidas de protección social y transporte; entre ellas la revalorización general del 2,8 % de las pensiones contributivas y de Clases Pasivas en 2025, con excepciones y especialidades.",
+    "proposal": "Recuperar medidas de protección social y transporte. El artículo 65 del RDL 1/2025 fijó para 2025 una subida general del 2,8 % respecto de la cuantía a 31 de diciembre de 2024, con excepciones; las pensiones no contributivas de jubilación e invalidez se fijaron en 7.905,80 euros anuales.",
     "affected": "Pensionistas, usuarios de transporte y hogares que cumplan las condiciones de las medidas de vulnerabilidad.",
-    "consequence": "La convalidación mantuvo el conjunto de medidas del RDL 1/2025. Los importes, plazos y requisitos dependen de cada disposición; no establece por sí solo las cuantías de ejercicios posteriores.",
+    "consequence": "El Congreso mantuvo el decreto. Los artículos 64 a 66 produjeron efectos económicos desde el 1 de enero de 2025 (disposición final novena), aunque el decreto entró en vigor el 30 de enero. El porcentaje del 2,8 % se refiere a 2025, no a ejercicios posteriores. Los importes y requisitos dependen de cada disposición.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
@@ -1402,9 +1455,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "rejected",
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
-    "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación, y establecer, entre otras disposiciones, una revalorización general del 2,8 % de pensiones contributivas y de Clases Pasivas para 2025.",
+    "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación. El artículo 79 del RDL 9/2024 fijó la revalorización general de las pensiones contributivas y de Clases Pasivas de 2025 en el 2,8 % sobre la cuantía a 31 de diciembre de 2024, con excepciones.",
     "affected": "Pensionistas, usuarios de transporte, contribuyentes y hogares incluidos en las medidas.",
-    "consequence": "El Congreso derogó este decreto; el acuerdo se publicó el 23 de enero de 2025. El RDL 1/2025 recuperó posteriormente medidas como la revalorización de pensiones; la derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
+    "consequence": "El Congreso derogó este decreto el 22 de enero; el acuerdo se publicó el 23 de enero de 2025. El artículo 65 del RDL 1/2025 recuperó la revalorización general del 2,8 %, con efectos económicos desde el 1 de enero de 2025. La derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
@@ -1643,17 +1696,19 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Pleno rechazó la enmienda de devolución.",
-    "proposal": "Decidir si devolver al Gobierno el proyecto de medidas en materia de violencia vicaria.",
+    "proposal": "Se votó una enmienda a la totalidad de devolución del proyecto de ley orgánica sobre violencia vicaria (expediente 121/000106), cuyo texto inicial se publicó el 27 de julio de 2026. No se votó por separado cada medida de protección.",
     "affected": "Mujeres y menores afectados por la violencia vicaria.",
     "consequence": "El rechazo de la devolución permite que el proyecto continúe su tramitación. No supone por sí solo la entrada en vigor de las medidas.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-107-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "dossier": "121/000106",
     "contentPending": true,
-    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+    "detailReason": "Identificado el texto inicial BOCG 107-1; falta acceder al texto íntegro de la enmienda de devolución y cotejarlo con el proyecto y los hitos posteriores.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260923-s200-v1": {
     "subject": "Variante sur Ferroviaria",
@@ -1750,14 +1805,16 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda 7.",
     "proposal": "Introducir una infracción administrativa muy grave por participar en concentraciones a menos de 150 metros de centros habilitados para la interrupción voluntaria del embarazo, cuando los hechos no constituyeran delito.",
     "affected": "Mujeres que acuden a centros acreditados para interrumpir un embarazo y personas que participan en concentraciones en su entorno.",
-    "consequence": "La enmienda fue rechazada. La zona de 150 metros propuesta no se incorporó mediante este acto; la iniciativa penal siguió su tramitación separada.",
+    "consequence": "La enmienda fue rechazada; la zona administrativa de 150 metros no se incorporó mediante ese voto. La posterior LO 4/2022 introdujo el artículo 172 quater del Código Penal: tipificó determinados actos de acoso destinados a obstaculizar la interrupción voluntaria del embarazo o el trabajo de profesionales sanitarios. El texto aprobado previó prisión de tres meses a un año o trabajos comunitarios de 31 a 80 días. No equivale a prohibir toda concentración en un radio fijo.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=15",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
     ],
-    "dossier": "122/000143"
+    "dossier": "122/000143",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20220203-s149-v2": {
     "subject": "Proposición de Ley Orgánica por la que se modifica la Ley Orgánica 10/1995",
@@ -1772,16 +1829,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó el bloque de enmiendas del Grupo Popular.",
     "proposal": "Entre las enmiendas publicadas del Grupo Popular, la número 9 proponía suprimir el artículo único que introducía el nuevo delito de acoso. Las números 8, 10 y 11 planteaban suprimir la exposición de motivos y las disposiciones finales.",
     "affected": "Mujeres que acuden a centros de interrupción voluntaria del embarazo, profesionales sanitarios y personas sujetas a la regulación penal propuesta.",
-    "consequence": "El bloque fue rechazado; no se suprimió el artículo mediante esta votación. No equivale al voto final de la ley.",
+    "consequence": "El bloque fue rechazado; no se suprimió el artículo mediante esta votación. Posteriormente la LO 4/2022 incorporó el artículo 172 quater al Código Penal, con penas para los supuestos de acoso que define. El voto del bloque no equivale a la aprobación final de la ley; sigue pendiente identificar todas las enmiendas vivas en ese momento.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
     ],
     "dossier": "122/000143",
     "contentPending": true,
-    "detailReason": "El Diario acredita el rechazo del bloque y el boletín acredita las enmiendas presentadas. Falta confirmar individualmente todas las enmiendas que seguían vivas en el momento de la votación."
+    "detailReason": "El Diario acredita el rechazo del bloque y el boletín acredita las enmiendas presentadas. Falta confirmar individualmente todas las enmiendas que seguían vivas en el momento de la votación.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260923-s200-v10": {
     "subject": "Real Decreto-ley 23/2026",
@@ -1793,11 +1852,13 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso convalidó el Real Decreto-ley 23/2026.",
-    "proposal": "Facilitar la recuperación económica de La Palma mediante medidas fiscales y financieras. El artículo 4 prevé una nueva suspensión de pagos de determinados préstamos agrícolas; el artículo 5 modifica requisitos de la prestación extraordinaria por cese de actividad de autónomos afectados.",
+    "proposal": "Facilitar la recuperación económica de La Palma: entre otras medidas, extender al ejercicio 2026 la deducción de IRPF para residentes habituales y efectivos en la isla. El artículo 4 prevé una nueva suspensión de pagos de determinados préstamos agrícolas; el artículo 5 modifica requisitos de la prestación extraordinaria por cese de actividad de autónomos afectados.",
     "affected": "Agricultores y autónomos afectados por la erupción y contribuyentes comprendidos en las medidas; también comunidades autónomas en las disposiciones de inversión.",
     "consequence": "El decreto se mantuvo tras la convalidación del 23 de septiembre. La suspensión de pagos prevista en el artículo 4 comprende, con sus requisitos, octubre de 2026 a marzo de 2027; el plazo de solicitud era hasta el 15 de octubre de 2026. No es una moratoria universal.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845",
+    "dossier": "130/000054",
     "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000054&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845"
     ],
@@ -1819,7 +1880,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso tomó en consideración la reforma constitucional.",
     "proposal": "Permitir que Ibiza y Formentera sean circunscripciones separadas y que cada isla elija un senador propio.",
     "affected": "Electores de Ibiza y Formentera.",
-    "consequence": "El acto inició la tramitación. La reforma constitucional posterior se publicó y entró en vigor el 20 de mayo de 2026; la nueva circunscripción produce efectos desde las primeras elecciones senatoriales posteriores a su entrada en vigor.",
+    "consequence": "El acto inició la tramitación. Antes, Ibiza y Formentera compartían circunscripción; la reforma posterior del artículo 69.3 entró en vigor el 20 de mayo de 2026. La LO 2/2026 adaptó los artículos 161.2 y 165.2 de la LOREG desde el 3 de julio de 2026. La separación electoral surtirá efecto en la primera convocatoria de elecciones al Senado posterior a la reforma.",
     "resultSource": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
     "sources": [
       "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
@@ -1837,14 +1898,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta de reforma del curso de selección.",
-    "proposal": "Reorganizar la formación de aspirantes a la carrera judicial: un curso intensivo de nueve meses, compatibilizando formación y prácticas tuteladas y eliminando la fase de sustitución y refuerzo, con evaluación continua.",
+    "proposal": "Reformar el artículo 307 de la LOPJ: programa teórico-práctico de al menos nueve meses y prácticas tuteladas de al menos cuatro meses, que podrían desarrollarse simultáneamente; se elimina la fase de sustitución y refuerzo y se mantiene la evaluación continua. No fija nueve meses como duración máxima.",
     "affected": "Aspirantes a ingresar en la carrera judicial mediante el curso selectivo de la Escuela Judicial.",
     "consequence": "Se inició la tramitación de la propuesta. El acto no modifica por sí solo el artículo 307 de la Ley Orgánica del Poder Judicial ni acredita que el curso de nueve meses sea ya aplicable.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52453&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52453&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-B-340-1.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000287&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "122/000287",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260929-s201-v2": {
     "subject": "relativa a la reducción de la tasa máxima de alcohol en la conducción",
@@ -1858,13 +1923,17 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó iniciar la tramitación de la reforma de la Ley de Tráfico.",
     "proposal": "Establecer para todos los conductores una tasa máxima de alcohol de 0,1 mg/l de aire espirado (0,2 g/l en sangre), mediante la modificación de la Ley de Tráfico.",
     "affected": "Conductores de vehículos sujetos a los límites legales de alcoholemia.",
-    "consequence": "Se inició la tramitación de la proposición de ley. La toma en consideración no hizo exigible el nuevo límite; faltan los hitos de aprobación y aplicación de la reforma.",
+    "consequence": "La toma en consideración no hizo exigible el nuevo límite. Como referencia histórica, el artículo 20 del Reglamento General de Circulación en su versión de 26 de junio de 2026 fijaba 0,25 mg/l en aire para el régimen general y 0,15 mg/l para determinados profesionales y noveles; el artículo 14 de la Ley de Tráfico establecía tasa cero para menores. No se afirma la vigencia actual ni la modificación de estas excepciones sin comprobar los hitos posteriores.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52454&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52454&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-358-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-358-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=0#a20",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722&p=20251204&tn=0#a14",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=122%2F000300&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
-    "dossier": "122/000300"
+    "dossier": "122/000300",
+    "reviewedOn": "2026-12-06"
   }
 };
 const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();

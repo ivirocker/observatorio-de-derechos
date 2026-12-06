@@ -131,3 +131,163 @@ it('conserva los colectivos del corte normativo y del catálogo reconciliado', a
     expect(citizenVoteSummary(vote, inventory.initiatives).affected, vote.id).not.toMatch(/^Colectivos concretos pendientes/);
   }
 });
+
+
+it('conserva los expedientes, condiciones y límites del lote documental 3', () => {
+  const rows = ['2024','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const byIdentity = (identity: string) => votes.find(vote => vote.identity === identity)!;
+  const family = byIdentity('congreso-15-20260922-s199-v1');
+  expect(family.explanation?.fact?.dossier).toBe('122/000247');
+  expect(family.explanation?.fact?.proposal).toContain('artículo 770');
+  expect(family.explanation?.fact?.consequence).toContain('no modificó por sí sola');
+  expect(family.explanation?.fact?.sources.some(url => url.includes('BOCG-15-B-297-1'))).toBe(true);
+  const retirement = byIdentity('congreso-15-20260922-s199-v2');
+  expect(retirement.explanation?.fact?.sources.some(url => url.includes('BOCG-15-B-117-1'))).toBe(true);
+  expect(retirement.explanation?.fact?.consequence).toContain('no eliminó las penalizaciones');
+  const subsidy = byIdentity('congreso-15-20240620-s49-v19');
+  expect(subsidy.explanation?.fact?.consequence).toContain('1 de noviembre de 2024');
+  expect(subsidy.explanation?.fact?.consequence).toContain('disposición transitoria tercera');
+});
+
+
+it('mantiene los hechos y límites jurídicos del lote 4 asociados al acto exacto', () => {
+  const rows = ['2024','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-15-20260923-s200-v10')?.dossier).toBe('130/000054');
+  expect(fact('congreso-15-20260210-s157-v1')?.consequence).toContain('3 de julio de 2026');
+  expect(fact('congreso-15-20260127-s156-v1')?.consequence).toContain('también fue derogado');
+  expect(fact('congreso-15-20260127-s156-v1')?.outcome).toBe('rejected');
+  expect(fact('congreso-15-20260127-s156-v2')?.proposal).toContain('20 euros');
+  expect(fact('congreso-15-20260127-s156-v2')?.consequence).toContain('no una tarifa universal');
+  expect(fact('congreso-15-20240110-s15-v3')?.consequence).toContain('fecha posterior a la derogación');
+  expect(fact('congreso-15-20240110-s15-v3')?.outcome).toBe('rejected');
+});
+
+
+it('separa la propuesta, el resultado y la caducidad de los actos del lote 5', () => {
+  const rows = ['2023','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-15-20260929-s201-v1')?.dossier).toBe('122/000287');
+  expect(fact('congreso-15-20260929-s201-v1')?.proposal).toContain('al menos cuatro meses');
+  expect(fact('congreso-15-20260929-s201-v2')?.consequence).toContain('tasa cero para menores');
+  expect(fact('congreso-15-20260930-s202-v10')?.contentPending).toBe(true);
+  expect(fact('congreso-15-20260930-s202-v10')?.outcome).toBe('rejected');
+  for(const n of [1,2,4,7]) {
+    const item = fact('congreso-14-20230518-s262-v'+n);
+    expect(item?.consequence).toContain('caducó');
+    expect(item?.outcome).toBe('rejected');
+  }
+  expect(fact('congreso-14-20230518-s262-v2')?.contentPending).toBe(true);
+});
+
+
+it('delimita las medidas históricas y no convierte el voto en vigencia actual (lote 6)', () => {
+  const rows = ['2022','2023'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-14-20230124-s230-v3')?.consequence).toContain('110 euros mensuales');
+  expect(fact('congreso-14-20230124-s230-v1')?.consequence).toContain('No es una subida adicional');
+  expect(fact('congreso-14-20220825-s196-v2')?.consequence).toContain('No son descuentos directos');
+  expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('LO 12/2022');
+  for(const n of [1,2]) {
+    const item = fact('congreso-14-20220203-s149-v'+n);
+    expect(item?.outcome).toBe('rejected');
+    expect(item?.consequence).toContain('LO 4/2022');
+  }
+  expect(fact('congreso-14-20220203-s149-v2')?.contentPending).toBe(true);
+});
+
+
+it('separa medidas históricas de sus cambios posteriores (lote 7)', () => {
+  const rows = ['2020','2021','2022'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  const expected: Record<string,string> = {
+    'congreso-14-20220201-s147-v3':'10 de febrero de 2022',
+    'congreso-14-20220125-s146-v3':'paralización de la flota',
+    'congreso-14-20220125-s146-v5':'declaración responsable',
+    'congreso-14-20220125-s146-v1':'31 de enero de 2022',
+    'congreso-14-20210318-s85-v11':'artículo 439 bis',
+    'congreso-14-20200204-s5-v6':'950 euros mensuales',
+    'congreso-14-20210128-s70-v1':'30 de junio de 2021',
+    'congreso-14-20200220-s10-v1':'artículo 175',
+    'congreso-14-20200211-s6-v10':'25 de junio de 2021',
+    'congreso-14-20210318-s85-v1':'otra votación de la sesión',
+  };
+  for(const [id,part] of Object.entries(expected)) expect(fact(id)?.consequence,id).toContain(part);
+  expect(fact('congreso-14-20210318-s85-v1')?.contentPending).toBe(true);
+  expect(fact('congreso-14-20200211-s6-v10')?.dossier).toBe('122/000020');
+});
+
+
+it('distingue prórrogas, derogación parcial y transición de expedientes de la norma original', () => {
+  const rows = ['2021','2022'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-14-20220125-s146-v1')?.consequence).toContain('No derogó por ese motivo todo el decreto');
+  expect(fact('congreso-14-20220125-s146-v1')?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2023-26452');
+  expect(fact('congreso-14-20210128-s70-v1')?.consequence).toContain('31 de diciembre de 2026');
+  expect(fact('congreso-14-20210128-s70-v1')?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146');
+  expect(fact('congreso-14-20220125-s146-v5')?.consequence).toContain('procedimientos de autorización de puntos de recarga ya iniciados');
+});
+
+
+it('no confunde las cuatro enmiendas del expediente de 2023 con el proyecto posterior ni una medida futura', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2023.json', 'utf8')), '2023');
+  const votes = congressVotes([], undefined, rows);
+  for(const n of [1,2,4,7]) {
+    const fact=votes.find(v=>v.identity==='congreso-14-20230518-s262-v'+n)?.explanation?.fact;
+    expect(fact?.dossier).toBe('121/000134');
+    expect(fact?.outcome).toBe('rejected');
+    expect(fact?.consequence).toContain('121/000018');
+    expect(fact?.consequence).toContain('expediente distinto');
+  }
+  const fact=votes.find(v=>v.identity==='congreso-14-20230518-s262-v2')?.explanation?.fact;
+  expect(fact?.contentPending).toBe(true);
+  expect(fact?.consequence).toContain('25 de enero de 2027');
+  expect(fact?.consequence).toContain('no está aún en vigor');
+  expect(fact?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24702');
+});
+
+
+it('separa la cuota reducida histórica y la fecha de vigencia de la reforma del voto exterior', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2022.json', 'utf8')), '2022');
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  const autonomos = fact('congreso-14-20220825-s196-v2');
+  expect(autonomos?.consequence).toContain('1 de enero de 2023');
+  expect(autonomos?.consequence).toContain('80 euros mensuales durante 2023–2025');
+  expect(autonomos?.consequence).toContain('160 a partir del mes 25');
+  expect(autonomos?.consequence).toContain('No se acredita con ello la cuota aplicable en 2026');
+  expect(autonomos?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12925');
+  expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('4 de octubre de 2022');
+});
+
+
+it('explica el límite del complemento de apoyo al empleo sin eliminar el régimen transitorio', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2024.json', 'utf8')), '2024');
+  const fact = congressVotes([], undefined, rows).find(v=>v.identity==='congreso-15-20240620-s49-v19')?.explanation?.fact;
+  expect(fact?.consequence).toContain('complemento de apoyo al empleo');
+  expect(fact?.consequence).toContain('máximo de 180 días');
+  expect(fact?.consequence).toContain('disposición transitoria cuarta mantiene el régimen anterior');
+  expect(fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#dt-4');
+});
+
+
+it('separa cuantías históricas de pensiones y aumentos salariales condicionados de 2020', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2020.json', 'utf8')), '2020');
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('5.538,40 euros');
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('2.683,34 euros mensuales');
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('media aproximada del −0,2 %');
+  expect(fact('congreso-14-20200204-s5-v3')?.consequence).toContain('no se cumplió esa condición');
+  expect(fact('congreso-14-20200204-s5-v3')?.sources).toContain('https://www.ine.es/daco/daco42/daco421/ipc1220.pdf#page=3');
+  expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('2,20 % global para un PIB del 2,1 %');
+  expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('no a cada nómina');
+  expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('no se activaba el incremento adicional ligado al PIB');
+  expect(fact('congreso-14-20200204-s5-v4')?.sources).toContain('https://ine.es/daco/daco42/daco4214/cntr0419a.pdf#page=1');
+});

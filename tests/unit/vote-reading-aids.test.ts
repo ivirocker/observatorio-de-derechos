@@ -9,12 +9,32 @@ import { voteLegalStatus } from '../../src/data/vote-legal-status';
 import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
 import { readableSourceUrl } from '../../src/data/readable-sources';
 
-it('las 42 lecturas del corte tienen un contenido concreto, límites y fuentes legibles; informa del estado documental actual',async()=>{
+it('las 45 lecturas del corte tienen un contenido concreto, límites y fuentes legibles; informa del estado documental actual',async()=>{
  const catalog=await readCatalog(async path=>JSON.parse(readFileSync('public/data/'+path,'utf8')));
  const rows=Array.from({length:7},(_,i)=>String(2020+i)).flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
  const inventory=JSON.parse(readFileSync('public/data/parliamentary/2026-12-04.3.json','utf8')) as ParliamentaryInventory;
  const {votes}=publicCongressVotes(catalog.release.changes,inventory,rows,catalog.release.evidence);
- expect(Object.keys(reviewedReadingAids)).toHaveLength(42);
+ expect(Object.keys(reviewedReadingAids)).toHaveLength(45);
+ for(const [id,dossier,fragment] of [
+   ['congreso-xv-s148-v006-dependencia','130/000025','9.859'],
+   ['congreso-xv-eficiencia-justicia-exp-121-000016','121/000016','reglas transitorias'],
+   ['voto-congreso-2024-01-18-articulo-49','100/000001','mujeres y menores'],
+   ['congreso-xiv-rdl-32-2021-convalidacion','130/000072','seis meses'],
+   ['congreso-xiv-imv-convalidacion-2020','130/000021','cuantías de 2020'],
+   ['congreso-14-20230214-s234-v1','122/000266','no modificó'],
+ ] as const){
+   const vote=votes.find(v=>v.id===id||v.identity===id||v.aliases.includes(id));
+   expect(vote,id).toBeDefined();
+   expect(vote!.dossier,id).toBe(dossier);
+   const aid=voteReadingAid(vote!,voteLegalStatus(vote!,inventory,catalog));
+   expect(aid?.limit,id).toContain(fragment);
+   expect(aid?.sources.some(url=>new URL(url).hostname.endsWith('congreso.es')),id).toBe(true);
+ }
+ for(const id of ['congreso-15-20260922-s199-v1','congreso-15-20260922-s199-v2']) {
+   const vote=votes.find(v=>v.identity===id||v.id===id);
+   expect(vote,id).toBeDefined();
+   expect(voteReadingAid(vote!,voteLegalStatus(vote!,inventory,catalog))?.limit,id).toMatch(/no cambió|no concede/);
+ }
  for(const [id,aid] of Object.entries(reviewedReadingAids)){
    expect(aid.point.length,id).toBeGreaterThan(35);
    expect(aid.limit.length,id).toBeGreaterThan(35);

@@ -42,6 +42,8 @@ export function readableSourceUrl(address: string | null | undefined): string | 
     if (/^\/eli\//.test(path) || /^\/boe\/dias\/\d{4}\/\d{2}\/\d{2}\/pdfs\/[^/]+\.pdf$/i.test(path)) return url.href;
     return;
   }
+  // Publicaciones estadísticas originales que acreditan condiciones legales históricas.
+  if (host === 'ine.es' && /^\/daco\/daco42\/(?:daco421\/ipc1220|daco4214\/cntr0419a)\.pdf$/i.test(path) && !url.search) return url.href;
   if (host === 'senado.es' && (/\.pdf$/i.test(path) || (path === '/web/download' && /^[A-Z0-9_]+$/i.test(url.searchParams.get('file') ?? '')))) return url.href;
   if (host === 'eur-lex.europa.eu' && /\/legal-content\/[A-Z]+\/(?:TXT|PDF)\//i.test(path) && url.searchParams.has('uri')) return url.href;
   if (host === 'publications.europa.eu' && /^\/resource\/cellar\/[^/]+\/DOC_\d+$/.test(path)) return url.href;
@@ -67,5 +69,6 @@ export function sourceLabel(address: string): string {
   if (url.searchParams.has('_iniciativas_id')) return 'Expediente parlamentario';
   if (url.searchParams.has('_notasprensa_notaId')) return 'Información oficial del Congreso';
   if (url.hostname.endsWith('boe.es')) return 'Texto oficial del BOE';
+  if (url.hostname.replace(/^www\./, '') === 'ine.es') return 'Publicación estadística oficial del INE';
   return 'Documento oficial';
 }

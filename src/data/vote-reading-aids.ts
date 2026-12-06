@@ -168,7 +168,7 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   "congreso-15-20240620-s49-v19": {
     "headline": "Reforma del subsidio",
     "point": "El decreto convalidado reformó la protección asistencial por desempleo; la eliminación del mes de espera se aplica desde noviembre de 2024.",
-    "limit": "No implica que todo desempleado cumpla los requisitos de acceso."
+    "limit": "No implica acceso automático. Los subsidios anteriores y determinados hechos causantes previos al 1 de noviembre de 2024 conservan el régimen anterior hasta la extinción del derecho."
   },
   "congreso-15-20240110-s15-v3": {
     "headline": "Primer decreto de desempleo",
@@ -197,6 +197,16 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
     "headline": "Primer decreto de pensiones de 2025",
     "point": "El primer decreto no fue convalidado; un instrumento posterior recuperó medidas.",
     "limit": "No interpretar el rechazo de este paquete como una supresión definitiva de todas las medidas."
+  },
+  "congreso-15-20260922-s199-v1": {
+    "headline": "Procesos de familia con menores · propuesta",
+    "point": "La propuesta exceptúa la negociación previa en determinados procesos que afectan a derechos de menores y prevé la celebración obligatoria de vista.",
+    "limit": "El voto abrió la tramitación; no cambió por sí solo las reglas procesales ni la custodia de ningún menor."
+  },
+  "congreso-15-20260922-s199-v2": {
+    "headline": "Jubilación anticipada sin penalización · propuesta",
+    "point": "La iniciativa pretende suprimir coeficientes reductores para carreras largas de cotización y permitir el recálculo de pensiones en los supuestos previstos.",
+    "limit": "La toma en consideración no concede la eliminación de penalizaciones ni el recálculo."
   },
   "congreso-15-20260930-s202-v10": {
     "headline": "Continuidad de la reforma",
@@ -259,30 +269,35 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
     "point": "El decreto convalidado regula ayudas a abonos y títulos multiviaje.",
     "limit": "La cuantía y elegibilidad varían según servicio, territorio y condiciones."
   },
+  "congreso-14-20230214-s234-v1": {
+    "headline": "Nueva causa de inelegibilidad · propuesta rechazada",
+    "point": "La Cámara rechazó iniciar la tramitación de la propuesta para incluir a los prófugos de la justicia entre las causas de inelegibilidad.",
+    "limit": "Este voto no modificó la Ley Orgánica del Régimen Electoral General ni acredita la elegibilidad de una persona concreta."
+  },
   "congreso-xiv-imv-convalidacion-2020": {
     "headline": "Ingreso mínimo vital",
-    "point": "El cambio vinculado creó una prestación para hogares en situación de vulnerabilidad económica.",
-    "limit": "No es una renta incondicional: su reconocimiento depende de requisitos y composición del hogar."
+    "point": "El RDL 20/2020 creó la prestación para hogares en vulnerabilidad económica; la Ley 19/2021 estableció su regulación posterior.",
+    "limit": "No es una renta incondicional. La Ley 19/2021 contempla procedimientos pendientes y complementos; las cuantías de 2020 no deben presentarse como actuales."
   },
   "congreso-xiv-rdl-32-2021-convalidacion": {
     "headline": "Contratación temporal",
-    "point": "La reforma laboral vinculada limitó las causas del contrato de duración determinada.",
-    "limit": "No convierte automáticamente todo contrato existente en indefinido; importa el régimen transitorio."
+    "point": "La reforma del artículo 15 del Estatuto de los Trabajadores limita la contratación temporal a circunstancias de la producción o sustitución.",
+    "limit": "Los contratos anteriores tienen régimen transitorio; determinados contratos celebrados entre el 31 de diciembre de 2021 y el 30 de marzo de 2022 tenían un máximo de seis meses. No convierte automáticamente todo contrato en indefinido."
   },
   "voto-congreso-2024-01-18-articulo-49": {
     "headline": "Derechos de las personas con discapacidad",
-    "point": "La reforma constitucional reconoce derechos, autonomía e inclusión de las personas con discapacidad.",
-    "limit": "No fija por sí sola la cuantía de prestaciones o ayudas individuales."
+    "point": "La reforma constitucional, vigente desde el 17 de febrero de 2024, reconoce el ejercicio de derechos en igualdad real y efectiva, autonomía e inclusión en entornos accesibles.",
+    "limit": "No fija por sí sola la cuantía de prestaciones. Prevé especial atención a las necesidades de mujeres y menores con discapacidad."
   },
   "congreso-xv-eficiencia-justicia-exp-121-000016": {
     "headline": "Residencia por inversión",
-    "point": "La ley vinculada suprimió la posibilidad de nuevas solicitudes del régimen de visado por inversión.",
-    "limit": "No confundir el cierre de nuevas solicitudes con la revocación automática de autorizaciones anteriores."
+    "point": "Desde el 3 de abril de 2025 quedaron sin contenido los artículos 63 a 67 de la Ley 14/2013 relativos a inversores.",
+    "limit": "Las solicitudes anteriores, autorizaciones válidas y renovaciones tienen reglas transitorias. El acto parlamentario levantó un veto sobre el proyecto completo."
   },
   "congreso-xv-s148-v006-dependencia": {
     "headline": "Dependencia extrema",
-    "point": "El cambio documentado reconoce el grado III+ y acceso a apoyos domiciliarios en el ámbito regulado.",
-    "limit": "No todas las personas en situación de dependencia cumplen los requisitos del grado III+."
+    "point": "El RDL 11/2025 regula el grado III+ para personas con grado III y ELA avanzada u otras enfermedades incluidas, con prestaciones vinculadas a ayuda a domicilio o asistencia personal.",
+    "limit": "El máximo previsto de 9.859 euros no es un pago automático; el nivel mínimo estatal de 4.930 euros mensuales tampoco equivale a una cuantía individual garantizada."
   }
 };
 export function voteReadingAid(vote:CongressVote,legal:readonly LegalStatusItem[]) {

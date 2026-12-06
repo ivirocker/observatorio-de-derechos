@@ -281,3 +281,67 @@ test('ordena por escaños en el momento de la votación, no por votos emitidos',
   await expect(headers.last()).toHaveText('Grupo sin identificar');
   await expect(page.getByText(/Las filas sin representación documentada aparecen al final/)).toBeVisible();
 });
+
+
+test('distingue votos sin adscripción y ausencias sin registro nominal', async ({page}) => {
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('./#/parlamento/votaciones/congreso-14-20200204-s5-v6');
+    const groups=page.getByRole('region',{name:'Votos por grupo parlamentario'});
+    await expect(groups.getByText(/Los dos votos a favor sin grupo corresponden/)).toBeVisible();
+    await expect(groups.getByRole('link',{name:'Consultar altas oficiales (BOCG)'})).toHaveAttribute('href',/BOCG-14-D-30/);
+    await expect(groups.getByRole('row',{name:/Grupo sin identificar/})).toContainText('2');
+    await page.goto('./#/parlamento/votaciones/congreso-14-20200211-s6-v10');
+    await expect(groups.getByText(/El listado nominal contiene 347 registros/)).toBeVisible();
+    await expect(groups.getByRole('link',{name:'Consultar acta nominal oficial'})).toHaveAttribute('href',/Sesion006\/20200211\/Votacion010/);
+    await expect(groups.getByRole('link',{name:'Consultar altas y bajas oficiales (BOCG)'})).toHaveAttribute('href',/BOCG-14-D-40/);
+    await expect(groups.getByText(/El listado nominal contiene 347 registros/)).toContainText('tres plazas no cubiertas');
+    await expect(page.locator('.vote-result')).toContainText('345 votos contabilizados');
+  }
+});
+
+
+test('la anotación de suspensión del acta no se confunde con una abstención', async ({page}) => {
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    for(const n of [1,2]) {
+      await page.goto('./#/parlamento/votaciones/congreso-15-20260127-s156-v'+n);
+      const groups=page.getByRole('region',{name:'Votos por grupo parlamentario'});
+      await expect(groups.getByText(/El acta nominal incluye a José Luis Ábalos Meco/)).toContainText('No se contabiliza como abstención');
+      await expect(groups.getByRole('link',{name:'Consultar anotación del acta oficial'})).toHaveAttribute('href',new RegExp('Sesion156/20260127/Votacion00'+n+'/'));
+      await expect(page.locator('.vote-result')).toContainText(n===1?'349 votos contabilizados':'348 votos contabilizados');
+    }
+  }
+});
+
+
+test('distingue la vacante histórica de una abstención o una ausencia nominal', async ({page}) => {
+  const groups=page.getByRole('region',{name:'Votos por grupo parlamentario'});
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    for(const id of ['congreso-14-20220825-s196-v2','congreso-14-20230518-s262-v2','congreso-14-20230214-s234-v1']) {
+      await page.goto('./#/parlamento/votaciones/'+id);
+      await expect(groups.getByText(/El acta nominal contiene 349 registros/)).toContainText('No equivale a una abstención');
+      await expect(groups.getByRole('link',{name:'Sentencia 18/2024'})).toHaveAttribute('href',/BOE-A-2024-3940/);
+    }
+    await page.goto('./#/parlamento/votaciones/congreso-14-20200211-s6-v10');
+    await expect(groups.getByText(/El listado nominal contiene 347 registros/)).toBeVisible();
+    await expect(groups.getByText(/El acta nominal contiene 349 registros/)).toHaveCount(0);
+  }
+});
+
+
+test('ordena por adscripción formal sin reasignar votos cuando el acta conserva el grupo anterior', async ({page}) => {
+  const groups = page.getByRole('region',{name:'Votos por grupo parlamentario'});
+  const headers = groups.getByRole('rowheader');
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    for(const n of [1,11,12]) {
+      await page.goto('./#/parlamento/votaciones/congreso-14-20210318-s85-v'+n);
+      await expect(groups.getByText(/El BOCG núm. 250 documenta la baja de Pablo Cambronero/)).toContainText('sin reasignarlos');
+      await expect(groups.getByRole('link',{name:'Consultar cambio oficial de grupo (BOCG)'})).toHaveAttribute('href',/BOCG-14-D-250.PDF#page=6/);
+      await expect(headers).toHaveText(['Socialista (PSOE)','Popular (PP)','VOX','Confederal de Unidas Podemos (GCUP-EC-GC)','Republicano (ERC)','Plural (GPlu)','Mixto (GMx)','Ciudadanos (Cs)','Vasco (EAJ-PNV)','Euskal Herria Bildu (EH Bildu)']);
+      await expect(groups.getByRole('row',{name:/^Ciudadanos/}).locator('td[data-direction="for"] .group-vote-count')).toHaveText('10');
+    }
+  }
+});

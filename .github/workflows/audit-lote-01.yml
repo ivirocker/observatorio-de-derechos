@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 78
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -21,6 +21,34 @@ jobs:
         run: |
           command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
           python automation/audit/lote-01-nominal.py
+      - name: Cotejar cinco actos históricos adicionales
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --next-lot
+      - name: Cotejar seis actos de 2023
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-10
+      - name: Cotejar cinco actos de 2022
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-11
+      - name: Cotejar cuatro actos adicionales de 2021 y 2022
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-12
+      - name: Cotejar cinco actos de 2024 y 2025
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-13
+      - name: Cotejar seis actos de 2026
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-14
+      - name: Cotejar cuatro actos adicionales con registro nominal
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-15
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         if: always()
         with:
@@ -38,5 +66,13 @@ jobs:
         if: always()
         with:
           name: audit-lote-01-evidencias
-          path: audit-lote-01/
+          path: |
+            audit-lote-01/
+            audit-lote-08/
+            audit-lote-10/
+            audit-lote-11/
+            audit-lote-12/
+            audit-lote-13/
+            audit-lote-14/
+            audit-lote-15/
           retention-days: 7
