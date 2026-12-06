@@ -41,4 +41,4 @@ La entrega añadió una [medición móvil de LCP y CLS](../INFORME_FINAL.md#rend
 
 ## Fases de rendimiento 1 y 2 (2026-12-06)
 
-Preparación sin publicación: [línea base, contrato de caché, pruebas y relevo](PERFORMANCE_PHASES_1_2.md). Sin ampliación de presupuesto, horario ni alcance.
+Publicado con autorización expresa: [línea base, contrato de caché, pruebas y relevo](PERFORMANCE_PHASES_1_2.md). Cotejo nominal comparable 120→40 consultas (-66,7%), 139,3→109,5 s (-21,4%); falta medir adquisición productiva. Sin ampliación de presupuesto, horario ni alcance.

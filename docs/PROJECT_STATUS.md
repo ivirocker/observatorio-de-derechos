@@ -421,6 +421,6 @@ PR 51: controles completos superados en 822a67ee768a3ca931d95a818303040c65bda30b
 
 Head autorizado c11bcf3e133e89385be4d874f4de46328f2b92f4, integrado y servido por HTTPS como 2bf54048e3ee10ce27bb06cbbe49689abb471bb3. [Despliegue 47678456802](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47678456802): 227 unitarias/integración, 106 Playwright, 48/48 fichas leídas, revisión pública exacta, manifiestos, integridad parlamentaria, PWA y redirección correctos. Memoria del merge 47678456834 correcta. Se mantienen los datos históricos y la separación de tareas esenciales y complementarias. El cron de adquisición no se ejecutó en este despliegue; queda por comprobar su próxima ejecución real. Acceso directo desde el chat no disponible; HTTPS verificado por Actions. Autorización consumida. No publicar otra vez.
 
-## Optimización de rendimiento 1–2 — preparada, no publicada
+## Optimización de rendimiento 1–2 — publicada y verificada (2026-12-06, 23:58 Madrid)
 
-[Informe de cambios y validación](PERFORMANCE_PHASES_1_2.md). Rama independiente de PR 52; pruebas y mediciones del head pendientes de registrar en su conversación. No integrar ni publicar sin autorización.
+[Informe de cambios, mediciones y publicación](PERFORMANCE_PHASES_1_2.md). PR 54 integrada con autorización expresa, revisión pública `97d7d7c83eac49e38d17933dd0c0080a2a178393`, [despliegue 47713072474](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47713072474) correcto: 235 Vitest, 110 Playwright, 48/48 fichas y HTTPS exacto. Cotejo nominal previo 40 actos, 13.982 registros; 120→40 peticiones y -21,4% de tiempo con caché caliente. Próximo control: cron productivo real, no ejecutado aquí. Fases 3–7 sin implementar. Autorización consumida.

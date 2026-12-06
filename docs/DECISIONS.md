@@ -314,4 +314,4 @@ Se separa adquisición de publicación, con decisión por acto y motivo conserva
 
 ## Rendimiento 1–2: clasificación conservadora y caché documental compartida
 
-Decisión preparada el 2026-12-06: [contrato y evidencias](PERFORMANCE_PHASES_1_2.md). No omitir controles de datos/código; caché opcional, fresca, acotada, de fuentes públicas; fechas y huellas originales preservadas. Alternativa descartada: reutilizar ciegamente CI o persistir catálogos recientes. Sin cambio de costes ni autorización de publicación.
+Decisión adoptada y publicada con autorización expresa para PR 54 el 2026-12-06: [contrato y evidencias](PERFORMANCE_PHASES_1_2.md). No omitir controles de datos/código; caché opcional, fresca, acotada, de fuentes públicas; fechas y huellas originales preservadas. Alternativa descartada: reutilizar ciegamente CI o persistir catálogos recientes. Se mantiene la autorización manual de futuras correcciones del Auditor y no se amplían costes ni alcance.
