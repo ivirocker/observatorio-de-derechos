@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readableSourceUrl, readableSourceUrls } from '../../src/data/readable-sources';
+import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../../src/data/readable-sources';
 describe('fuentes legibles para ciudadanía', () => {
   const session = 'https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV';
   const base = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion202/20260930/Votacion010/VOT_20260930153547';
@@ -22,6 +22,12 @@ describe('fuentes legibles para ciudadanía', () => {
     const rule = 'https://www.congreso.es/es/cem/tit5';
     expect(readableSourceUrl(rule)).toBe(rule);
     expect(readableSourceUrl('https://www.congreso.es/es/cem')).toBeUndefined();
+  });
+  it('expone solamente las publicaciones estadísticas concretas verificadas', () => {
+    const sources = ['https://www.ine.es/daco/daco42/daco421/ipc1220.pdf#page=3', 'https://ine.es/daco/daco42/daco4214/cntr0419a.pdf#page=1'];
+    expect(readableSourceUrls(sources)).toEqual(sources);
+    expect(sourceLabel(sources[0]!)).toBe('Publicación estadística oficial del INE');
+    for (const address of ['https://www.ine.es/', 'https://www.ine.es/daco/daco42/daco421/unknown.pdf', 'https://www.ine.es/daco/daco42/daco421/ipc1220.pdf?format=json', 'https://ine.es.example.com/daco/daco42/daco421/ipc1220.pdf']) expect(readableSourceUrl(address)).toBeUndefined();
   });
   it('oculta archivos técnicos, portadas y buscadores genéricos', () => {
     for (const address of ['/data/manifest.json', 'https://www.boe.es/datosabiertos/api/api.php',
