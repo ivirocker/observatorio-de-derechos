@@ -6,6 +6,10 @@
  * listado). Cotejo de Grupo Socialista con el apartado de altas y bajas de
  * la [Memoria XIV](https://app.congreso.es/est_memoriaXIV/resource?id=01%2F03.pdf).
  * 04-02-2020: las dos entradas de grupo vacío no se atribuyen a ningún grupo.
+ * Medel y Pita adquirieron la condición de diputadas el día 4; alta formal
+ * en GCUP-EC-GC el día 5 (BOCG-14-D-30, pp. 3-5). Los 33 escaños de ese
+ * grupo el día 4 se mantienen; las dos altas completaron 35 al día siguiente.
+ * Fuente: https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5
  */
 const profiles = {
   a: { GP:137, GS:121, GVOX:32, GSUMAR:26, GMx:9, GJxCAT:7, GR:7, 'GEH Bildu':6, 'GV (EAJ-PNV)':5 },

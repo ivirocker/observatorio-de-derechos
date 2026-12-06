@@ -1,0 +1,42 @@
+name: Auditoría nominal y visual lote 1
+on:
+  pull_request:
+    paths:
+      - automation/audit/lote-01-nominal.py
+      - automation/audit/lote-01-public.mjs
+      - .github/workflows/audit-lote-01.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recuperar fuentes originales
+        timeout-minutes: 8
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          python automation/audit/lote-01-nominal.py
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        if: always()
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+        if: always()
+      - run: npx playwright install --only-shell chromium
+        if: always()
+      - name: Verificar las cinco fichas públicas en tres tamaños
+        if: always()
+        timeout-minutes: 7
+        run: node automation/audit/lote-01-public.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: audit-lote-01-evidencias
+          path: audit-lote-01/
+          retention-days: 7
