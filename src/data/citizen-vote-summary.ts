@@ -128,7 +128,9 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     scope: (row || fact) && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
       : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'
       : undefined,
-    context, affectedSource,
+    context: explanation?.aiExcerpt && (row?.proposed || fact || !explanation.detailPending)
+      ? [context,'Fragmento del documento seleccionado mediante IA y comprobado literalmente: «'+explanation.aiExcerpt.quote+'». No acredita por sí solo el alcance de la propuesta; consulta el documento completo.'].filter(Boolean).join(' ')
+      : context, affectedSource,
     comparison: row && !isBillProcedure ? comparison(row) : undefined,
   };
 }
