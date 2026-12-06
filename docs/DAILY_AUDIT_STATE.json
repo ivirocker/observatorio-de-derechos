@@ -18,38 +18,90 @@
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
     "status": "partial",
-    "inputMain": "9701bcd7b93adeb850807cf81b55eb0f4a332667",
-    "mergedCommit": "7206084d7869dc1a9930e900eb8b59a86083c83a",
-    "pr": 42,
-    "validatedHead": "68287bbc29ede446feba39af3ec99bffa356ab7e",
-    "runs": {
-      "memory": 47641835580,
-      "application": 47641835548,
-      "nominalVisual": 47641835621,
-      "publication": 47645062764
-    },
-    "artifactId": 15984766243,
-    "publicationStatus": "in_progress",
+    "inputMain": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+    "publicationStatus": "previous-publication-verified; new publication requires separate explicit approval",
+    "reviewedReports": 8,
+    "fullyReviewed": 0,
+    "correctedInPreparedPR": 2,
+    "noChangeCounted": 0,
+    "resting": 0,
+    "reactivated": 0,
     "scheduledAcquisitionObserved": {
       "runId": 47613847825,
       "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
       "conclusion": "success",
-      "latestRunNotIndependentlyEnumerated": true
+      "latestRunIndependentlyEnumerated": true
     },
-    "reviewedReports": 5,
-    "fullyReviewed": 0,
-    "correctedInIntegratedPR": 2,
-    "noChangeCounted": 0,
-    "resting": 0,
-    "reactivated": 0,
-    "notes": "Los cinco informes nominales coinciden en recuentos, presencia de nombres y huellas con la evidencia anterior; 15 comprobaciones públicas sobre la revisión anterior superadas. Falta cotejo PDF/JSON del sentido individual y comprobación de la nota tras publicación. No contar revisión sin novedades incompleta ni adelantar corte auditado."
+    "openPullRequests": [
+      {
+        "pr": 43,
+        "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+        "base": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+        "runs": [
+          {
+            "id": 47647472186,
+            "name": "Verificar memoria del proyecto",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47647472192,
+            "name": "Auditoría nominal y visual lote 1",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47647472187,
+            "name": "Verificar aplicación",
+            "status": "queued",
+            "conclusion": null
+          }
+        ],
+        "status": "testing"
+      },
+      {
+        "pr": 44,
+        "head": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
+        "base": "c1a924bea0a00a686db341a0ffd208160000ff58",
+        "runs": [
+          {
+            "id": 47647312038,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47647312057,
+            "name": "Verificar aplicación",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "status": "testing"
+      }
+    ],
+    "failedNominalRun": {
+      "runId": 47647083735,
+      "reason": "Error de doble escape de regex en parser nuevo; 0 filas detectadas; corregido en 2d5daa50d04916826ffb09a48e49aea94384af0a",
+      "postPublicationBrowserPassed": true
+    },
+    "notes": "PDF 1750 filas extraídas y agregados/representación coincidentes. Cotejo individual JSON/PDF pendiente del nuevo head de PR43. Se verificaron 15 vistas públicas y nota de adscripción a tres anchos. Tres fichas adicionales contrastadas documentalmente (jornada y dos decretos de pensiones); dos cambios preparados PR44, pendiente CI. Encargo 034 prevalece; no fusionar ni desplegar sin orden posterior al informe."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
-    "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
-    "runId": 47637871826,
+    "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
+    "runId": 47645062764,
     "httpsVerified": true,
-    "scope": "última publicación comprobada en esta convocatoria; nueva publicación pendiente"
+    "completedAt": "2026-12-06T11:43:47Z",
+    "unitIntegrationPassed": 208,
+    "e2ePassed": 102,
+    "publicCatalogCount": 45,
+    "postPublicationBrowser": {
+      "runId": 47647083735,
+      "passed": 15,
+      "groupNoteChecks": 6,
+      "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
+    }
   },
   "initialResume": {
     "pr": 42,
@@ -63,53 +115,58 @@
       "priority": "resume-lote-1",
       "remaining": [
         "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
       ],
-      "pr": 42,
-      "publicationRun": 47645062764
+      "pr": 43,
+      "publicationRun": 47645062764,
+      "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+      "postPublicationVerified": true
     },
     {
       "identity": "congreso-14-20200218-s8-v2",
       "priority": "resume-lote-1",
       "remaining": [
         "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
       ],
-      "pr": 42,
-      "publicationRun": 47645062764
+      "pr": 43,
+      "publicationRun": 47645062764,
+      "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+      "postPublicationVerified": true
     },
     {
       "identity": "congreso-14-20200204-s5-v3",
       "priority": "resume-lote-1",
       "remaining": [
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
       ],
-      "pr": 42,
-      "publicationRun": 47645062764
+      "pr": 43,
+      "publicationRun": 47645062764,
+      "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+      "postPublicationVerified": true
     },
     {
       "identity": "congreso-14-20200204-s5-v4",
       "priority": "resume-lote-1",
       "remaining": [
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
       ],
-      "pr": 42,
-      "publicationRun": 47645062764
+      "pr": 43,
+      "publicationRun": 47645062764,
+      "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+      "postPublicationVerified": true
     },
     {
       "identity": "congreso-14-20210318-s85-v12",
       "priority": "resume-lote-1",
       "remaining": [
         "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres"
       ],
-      "pr": 42,
-      "publicationRun": 47645062764
+      "pr": 43,
+      "publicationRun": 47645062764,
+      "pendingHead": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+      "postPublicationVerified": true
     },
     {
       "identity": "congreso-15-20260930-s202-v10",
@@ -225,7 +282,8 @@
       "remaining": [
         "cotejo del texto votado"
       ],
-      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+      "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json additionalDocumentaryReview"
     },
     {
       "identity": "congreso-15-20250212-s91-v12",
@@ -235,7 +293,10 @@
         "evaluar comparación aplicable",
         "situación jurídica"
       ],
-      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+      "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json additionalDocumentaryReview",
+      "pr": 44,
+      "pendingHead": "e00a986817d2f51d7b52d18e89164734c1ac1d68"
     },
     {
       "identity": "congreso-15-20250122-s89-v1",
@@ -244,7 +305,10 @@
         "cotejo del texto votado",
         "evaluar comparación aplicable"
       ],
-      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+      "documentaryProgress": "Ver docs/FICHA_AUDIT_PROGRESS.json additionalDocumentaryReview",
+      "pr": 44,
+      "pendingHead": "e00a986817d2f51d7b52d18e89164734c1ac1d68"
     },
     {
       "identity": "congreso-xv-eficiencia-justicia-exp-121-000016",
@@ -558,6 +622,78 @@
       "resting": 0,
       "reactivated": 0,
       "notes": "Los cinco informes nominales coinciden en recuentos, presencia de nombres y huellas con la evidencia anterior; 15 comprobaciones públicas sobre la revisión anterior superadas. Falta cotejo PDF/JSON del sentido individual y comprobación de la nota tras publicación. No contar revisión sin novedades incompleta ni adelantar corte auditado."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "status": "partial",
+      "inputMain": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+      "publicationStatus": "previous-publication-verified; new publication requires separate explicit approval",
+      "reviewedReports": 8,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 43,
+          "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+          "base": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+          "runs": [
+            {
+              "id": 47647472186,
+              "name": "Verificar memoria del proyecto",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47647472192,
+              "name": "Auditoría nominal y visual lote 1",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47647472187,
+              "name": "Verificar aplicación",
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "status": "testing"
+        },
+        {
+          "pr": 44,
+          "head": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
+          "base": "c1a924bea0a00a686db341a0ffd208160000ff58",
+          "runs": [
+            {
+              "id": 47647312038,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47647312057,
+              "name": "Verificar aplicación",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "testing"
+        }
+      ],
+      "failedNominalRun": {
+        "runId": 47647083735,
+        "reason": "Error de doble escape de regex en parser nuevo; 0 filas detectadas; corregido en 2d5daa50d04916826ffb09a48e49aea94384af0a",
+        "postPublicationBrowserPassed": true
+      },
+      "notes": "PDF 1750 filas extraídas y agregados/representación coincidentes. Cotejo individual JSON/PDF pendiente del nuevo head de PR43. Se verificaron 15 vistas públicas y nota de adscripción a tres anchos. Tres fichas adicionales contrastadas documentalmente (jornada y dos decretos de pensiones); dos cambios preparados PR44, pendiente CI. Encargo 034 prevalece; no fusionar ni desplegar sin orden posterior al informe."
     }
   ],
   "reviewPolicy": {
@@ -628,19 +764,53 @@
       "lastEvidenceFingerprint": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
+    },
+    "congreso-15-20250910-s130-v10": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-15-20250122-s89-v1": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-15-20250212-s91-v12": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
     }
   },
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "no-new-approved-publication",
+    "status": "testing",
     "prepared": null,
     "approval": null,
     "legacyInFlight": {
       "runId": 47645062764,
       "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
-      "action": "verify-only",
-      "note": "Iniciado bajo autorización anterior; no iniciar nuevos despliegues ni revertir sin autorización."
+      "action": "verified",
+      "note": "Iniciado bajo autorización anterior; no iniciar nuevos despliegues ni revertir sin autorización.",
+      "conclusion": "success"
     }
   }
 }
