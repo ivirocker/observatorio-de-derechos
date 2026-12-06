@@ -4661,7 +4661,7 @@
     "pr": 49,
     "head": "bb7471370094af27c23d960f2a39706222ebe184",
     "baseValidatedHead": "6c484bcd35059e2d646621f7eeac6e44938e7820",
-    "status": "testing; no publicar",
+    "status": "CI conjunta superada; nueve cotejos confirmados; conservada en revisión posterior; sin publicar",
     "runs": [
       {
         "id": 47658240014,
@@ -4682,17 +4682,7 @@
         "conclusion": null
       }
     ],
-    "nominalPending": [
-      "congreso-14-20220825-s196-v2",
-      "congreso-14-20220609-s186-v68",
-      "congreso-14-20220203-s149-v1",
-      "congreso-14-20220203-s149-v2",
-      "congreso-14-20220201-s147-v3",
-      "congreso-14-20220125-s146-v1",
-      "congreso-14-20220125-s146-v3",
-      "congreso-14-20220125-s146-v5",
-      "congreso-14-20210318-s85-v1"
-    ],
+    "nominalPending": [],
     "nominalRun": {
       "head": "34fd127bf04a38c73e0a1eb26130c084bdc75baf",
       "runId": 47658180453,
@@ -4725,6 +4715,425 @@
         ]
       }
     ],
-    "notes": "Dos precisiones históricas contrastadas con BOE, pruebas de regresión añadidas. Nueve cotejos nominales distintos lanzados en dos lotes. Mantener el acumulado 5591 registros y 16 actos hasta recibir evidencia. No contar revisiones parciales ni repetir fuentes bloqueadas."
+    "notes": "Dos precisiones históricas contrastadas con BOE, pruebas de regresión añadidas. Nueve cotejos nominales distintos lanzados en dos lotes. Mantener el acumulado 5591 registros y 16 actos hasta recibir evidencia. No contar revisiones parciales ni repetir fuentes bloqueadas.",
+    "validation": {
+      "head": "bb7471370094af27c23d960f2a39706222ebe184",
+      "runs": [
+        47658239933,
+        47658239927,
+        47658240014
+      ],
+      "unitIntegrationPassed": 216,
+      "e2ePassed": 103,
+      "readingAids": "45/45"
+    },
+    "nominalVerified": {
+      "head": "34fd127bf04a38c73e0a1eb26130c084bdc75baf",
+      "runId": 47658180453,
+      "jobId": 146109411198,
+      "notes": "Logs todavía no disponibles (404 del almacenamiento de logs); no computar cotejos hasta leer resultados y comprobar huellas.",
+      "artifactId": 15991316666,
+      "artifactSha256": "42e02d2fc6e7053aca6a9aae5641367fcb691fa43d22c5dd11b92c7e6f3857f7",
+      "matched": 3142,
+      "records": [
+        {
+          "identity": "congreso-14-20220825-s196-v2",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "504b6f22c9dd69461eeaa6fd6825982c97bad9521f3f83872bae0c57e41cfa45",
+          "storedSha256": "504b6f22c9dd69461eeaa6fd6825982c97bad9521f3f83872bae0c57e41cfa45",
+          "pdfSha256": "cb3534376b6890503689f3f96883f3e75dcabb5e752bfbee9b22d991038900cb",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion196/20220825/Votacion002/VOT_20230302181451.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion196/20220825/Votacion002/VOT_20230302181458.json",
+          "representation": {
+            "GVOX": 52,
+            "GMx": 11,
+            "GCs": 9,
+            "GS": 120,
+            "GP": 88,
+            "GCUP-EC-GC": 33,
+            "GPlu": 12,
+            "GV (EAJ-PNV)": 6,
+            "GR": 13,
+            "GEH Bildu": 5
+          },
+          "absent": 0,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 349,
+            "afavor": 260,
+            "enContra": 64,
+            "abstenciones": 25,
+            "noVotan": 0
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20220609-s186-v68",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "d75efdd77fcd9eb9ece3eded4a7843fcf5a3efbf4aa473145c231b4e1824307f",
+          "storedSha256": "d75efdd77fcd9eb9ece3eded4a7843fcf5a3efbf4aa473145c231b4e1824307f",
+          "pdfSha256": "b7c3622b94ceab123a26f53e41a6d79e1d2d12674b30b19687500b5193409d22",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion186/20220609/Votacion068/VOT_20230302184400.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion186/20220609/Votacion068/VOT_20230302184600.json",
+          "representation": {
+            "GVOX": 52,
+            "GS": 120,
+            "GP": 88,
+            "GCUP-EC-GC": 33,
+            "GPlu": 12,
+            "GMx": 11,
+            "GCs": 9,
+            "GEH Bildu": 5,
+            "GR": 13,
+            "GV (EAJ-PNV)": 6
+          },
+          "absent": 7,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 342,
+            "afavor": 339,
+            "enContra": 1,
+            "abstenciones": 2,
+            "noVotan": 7
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20220203-s149-v1",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "2f6e9042dbb9a361fca5c09ecab73cc0514db37d29a1e50657bc76b1abd7b08e",
+          "storedSha256": "2f6e9042dbb9a361fca5c09ecab73cc0514db37d29a1e50657bc76b1abd7b08e",
+          "pdfSha256": "421ba5aa592811e770386382f2065ef670f6300ab1258c365d84a7f6c7a5d839",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion149/20220203/Votacion001/VOT_20230303100512.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion149/20220203/Votacion001/VOT_20230303100515.json",
+          "representation": {
+            "GS": 120,
+            "GP": 88,
+            "GCUP-EC-GC": 34,
+            "GMx": 10,
+            "GVOX": 52,
+            "GCs": 9,
+            "GPlu": 12,
+            "GR": 13,
+            "GEH Bildu": 5,
+            "GV (EAJ-PNV)": 6
+          },
+          "absent": 0,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 349,
+            "afavor": 39,
+            "enContra": 308,
+            "abstenciones": 2,
+            "noVotan": 0
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20220203-s149-v2",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "41d2d29f5ae5d0f7b0b75da996eeb410ae241c8fddd70f991bf4b39bdfc9c146",
+          "storedSha256": "41d2d29f5ae5d0f7b0b75da996eeb410ae241c8fddd70f991bf4b39bdfc9c146",
+          "pdfSha256": "63d57cf76111822cc40e420d75d71287b285681b813f18e7c98e84486c3a1324",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion149/20220203/Votacion002/VOT_20230303100513.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion149/20220203/Votacion002/VOT_20230303100518.json",
+          "representation": {
+            "GS": 120,
+            "GCUP-EC-GC": 34,
+            "GPlu": 12,
+            "GCs": 9,
+            "GEH Bildu": 5,
+            "GMx": 10,
+            "GR": 13,
+            "GV (EAJ-PNV)": 6,
+            "GVOX": 52,
+            "GP": 88
+          },
+          "absent": 0,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 349,
+            "afavor": 144,
+            "enContra": 205,
+            "abstenciones": 0,
+            "noVotan": 0
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20220201-s147-v3",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "43bd7b4391c9da2771e37587f66bbd6d43f2ed2db47abb40b642a7fe0a047a18",
+          "storedSha256": "43bd7b4391c9da2771e37587f66bbd6d43f2ed2db47abb40b642a7fe0a047a18",
+          "pdfSha256": "ce184e54b5c83994ebebbeca4b7ab854be929839de8556b8b4e2cea1c4b4de80",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion147/20220201/Votacion003/VOT_20230303100839.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion147/20220201/Votacion003/VOT_20230303100845.json",
+          "representation": {
+            "GP": 88,
+            "GVOX": 52,
+            "GCs": 9,
+            "GMx": 10,
+            "GS": 120,
+            "GCUP-EC-GC": 34,
+            "GPlu": 12,
+            "GV (EAJ-PNV)": 6,
+            "GR": 13,
+            "GEH Bildu": 5
+          },
+          "absent": 6,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 343,
+            "afavor": 162,
+            "enContra": 153,
+            "abstenciones": 28,
+            "noVotan": 6
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20220125-s146-v1",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "b6e782c230fae8dd63f1b1ed47553ec6c07621994a155982b97aef56b0106fc0",
+          "storedSha256": "b6e782c230fae8dd63f1b1ed47553ec6c07621994a155982b97aef56b0106fc0",
+          "pdfSha256": "de38fbf21f10eaafb4fc9fb1d504ab40d3f53842fae0cd65244b6e83b372c033",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion146/20220125/Votacion001/VOT_20230303101241.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion146/20220125/Votacion001/VOT_20230303101244.json",
+          "representation": {
+            "GEH Bildu": 5,
+            "GS": 120,
+            "GP": 88,
+            "GCUP-EC-GC": 34,
+            "GPlu": 12,
+            "GMx": 10,
+            "GCs": 9,
+            "GV (EAJ-PNV)": 6,
+            "GVOX": 52,
+            "GR": 13
+          },
+          "absent": 8,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 341,
+            "afavor": 271,
+            "enContra": 1,
+            "abstenciones": 69,
+            "noVotan": 8
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20220125-s146-v3",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "4d945b13307c2f180c5eab2c1db8fa8a073509e94419532924a18e3bea176d17",
+          "storedSha256": "4d945b13307c2f180c5eab2c1db8fa8a073509e94419532924a18e3bea176d17",
+          "pdfSha256": "375091736b208ee7af444d87e307c7d69f4c4c7005ff17869d0fbf8ef947cf7f",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion146/20220125/Votacion003/VOT_20230303101242.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion146/20220125/Votacion003/VOT_20230303101248.json",
+          "representation": {
+            "GS": 120,
+            "GP": 88,
+            "GCUP-EC-GC": 34,
+            "GPlu": 12,
+            "GMx": 10,
+            "GVOX": 52,
+            "GCs": 9,
+            "GEH Bildu": 5,
+            "GV (EAJ-PNV)": 6,
+            "GR": 13
+          },
+          "absent": 2,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 347,
+            "afavor": 334,
+            "enContra": 0,
+            "abstenciones": 13,
+            "noVotan": 2
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20220125-s146-v5",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "37577827afc04e123dcb429a66434ea5f34f1457aa09b652da0f5d5d8c84e6e1",
+          "storedSha256": "37577827afc04e123dcb429a66434ea5f34f1457aa09b652da0f5d5d8c84e6e1",
+          "pdfSha256": "091cb50054242f4e6524033cef0d068c6283d8ba70b8950a809f76868b13c851",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion146/20220125/Votacion005/VOT_20230303101243.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion146/20220125/Votacion005/VOT_20230303101252.json",
+          "representation": {
+            "GMx": 10,
+            "GVOX": 52,
+            "GS": 120,
+            "GCUP-EC-GC": 34,
+            "GPlu": 12,
+            "GCs": 9,
+            "GEH Bildu": 5,
+            "GR": 13,
+            "GV (EAJ-PNV)": 6,
+            "GP": 88
+          },
+          "absent": 2,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 347,
+            "afavor": 197,
+            "enContra": 3,
+            "abstenciones": 147,
+            "noVotan": 2
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20210318-s85-v1",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "67f17a26957aa692b22b2555f7f4b21c4b281bf1ce4d177d4929760cb33af70f",
+          "storedSha256": "67f17a26957aa692b22b2555f7f4b21c4b281bf1ce4d177d4929760cb33af70f",
+          "pdfSha256": "fb6a77a37962ebbaaf455414ebabd6afa91b780c10a0e49abdf7f8aae19f7566",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion001/VOT_20210318133118.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion001/VOT_20210318133120.json",
+          "representation": {
+            "GVOX": 52,
+            "GP": 88,
+            "GPlu": 12,
+            "GMx": 9,
+            "GS": 120,
+            "GCUP-EC-GC": 35,
+            "GCs": 10,
+            "GEH Bildu": 5,
+            "GR": 13,
+            "GV (EAJ-PNV)": 6
+          },
+          "absent": 8,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 342,
+            "afavor": 198,
+            "enContra": 142,
+            "abstenciones": 2,
+            "noVotan": 8
+          },
+          "blankGroupsCount": 0
+        }
+      ],
+      "cumulativeUniqueMatches": 8733,
+      "limit": "Ocho actos tienen 349 registros y uno 350. No deducir causa de diferencia con 350 escaños ni certificar composición histórica externa."
+    }
+  },
+  "lote12": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "6b1fca287e15bc24192670151847919986c90585",
+    "baseValidatedHead": "bb7471370094af27c23d960f2a39706222ebe184",
+    "status": "testing; no publicar",
+    "runs": [
+      {
+        "id": 47658706785,
+        "name": "Verificar memoria del proyecto",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47658706767,
+        "name": "Auditoría nominal y visual lote 1",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47658706780,
+        "name": "Verificar aplicación",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "nominalPending": [
+      "congreso-15-20250910-s130-v10",
+      "congreso-15-20250212-s91-v12",
+      "congreso-15-20250122-s89-v1",
+      "congreso-15-20240620-s49-v19",
+      "congreso-15-20240110-s15-v3",
+      "congreso-15-20260923-s200-v10",
+      "congreso-15-20260922-s199-v1",
+      "congreso-15-20260922-s199-v2",
+      "congreso-15-20260210-s157-v1",
+      "congreso-15-20260127-s156-v1",
+      "congreso-15-20260127-s156-v2"
+    ],
+    "nominalRun": {
+      "head": "3de7e681920032fabad531fe85abd8ae82e0a10b",
+      "note": "Nuevos lotes XV con asignación explícita de SUMAR y Junts y detección de legislatura por ruta. No sumar hasta leer evidencia."
+    },
+    "entries": [
+      {
+        "identity": "congreso-15-20240620-s49-v19",
+        "finding": "RDL2/2024 artículo segundo.11, art.282.3 LGSS: complemento de apoyo al empleo compatible con trabajo por cuenta ajena hasta 180 días y DT4 conserva régimen anterior en casos previstos.",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#dt-4",
+          "https://www.boe.es/eli/es/rdl/2024/05/21/2"
+        ],
+        "remaining": [
+          "Cotejo nominal",
+          "Comparación integral y cambios posteriores"
+        ]
+      },
+      {
+        "identity": "congreso-15-20250910-s130-v10",
+        "finding": "BOCG XV A-58-3, 16/09/2025, documento completo comprobado: devolución del proyecto 121/000058 acordada el 10/09/2025. Índice Congreso identifica votación conjunta de las tres enmiendas de devolución de Junts, VOX y PP. Se confirma resultado sin cambiar ficha ni certificar texto íntegro de cada enmienda.",
+        "sources": [
+          "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-3.PDF",
+          "https://www.congreso.es/es/iniciativas-organo?_iniciativas_id=121%2F000058&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Cotejo nominal",
+          "Texto íntegro de las enmiendas de devolución"
+        ]
+      }
+    ],
+    "notes": "Nueve cotejos recuperados sin duplicar registros. Una nueva precisión jurídica y un contraste de resultado de jornada; once actos XV lanzados. Se conservan aplazamientos previos; no contar revisiones parciales."
   }
 }
