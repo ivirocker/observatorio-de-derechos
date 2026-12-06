@@ -347,3 +347,13 @@ Se prepara el flujo de solo lectura `Auditoría nominal y visual lote 1`, con ev
 ## Lote 1 — evidencia recuperada (2026-12-06)
 
 [Actions 47641069163](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47641069163) recuperó cinco PDF y cinco JSON originales (350 nombres por acto, huellas JSON coincidentes, subtotales exactos) y verificó las 15 visitas en Pages. El BOCG-14-D-30 acredita que Medel y Pita tomaron posesión el día 4 y fueron dadas de alta en GCUP-EC-GC el 5. Se conservan los votos sin grupo del día 4. Se añade la nota específica y los PDF a las fichas. Pendientes: CI del cambio, despliegue y cotejo PDF línea a línea si se desea cerrar la auditoría documental al máximo nivel. El informe y los límites quedan en [FICHA_AUDIT_PROGRESS.json](FICHA_AUDIT_PROGRESS.json).
+
+## Relevo: simplificación 2026-12-06
+
+Rama `feature/fichas-esenciales-20261206`: [política común](FICHA_POLICY.md). Preparar PR, revisar CI del head exacto y no fusionar/publicar hasta autorización expresa nueva. La publicación PR50 anterior se conserva como último despliegue acreditado.
+
+PR 51 sigue abierta: head inicial 194be0cfad2cd640d172b990ada1a59d1215bb04 con dos fallos de Playwright, reparados en 6b5f4387d4b7f1e7e11423c99564baa57587874e. La memoria y las pruebas adicionales quedan en la revisión posterior. Recuperar el head exacto vigente y revisar sus controles en Actions. Las ejecuciones 47674482295/47674482309 corresponden a la revisión intermedia, no son certificación de la final. No publicar. Ver `fichaPolicyMigration.validation` y `activePending` en el registro diario.
+
+PR 51, revisión 005cb1bcc5a843c3da70c5fe72db37786b50a449: memoria 47674671902 correcta; aplicación 47674671945 con 225/227 unitarias/integración. Las comprobaciones específicas de adquisición diaria Congreso/BOE y omisión de comparación opcional pasan. Los dos fallos son fixtures semanales: fecha de reintento anterior a siete días y fechas from/to heredadas de la ventana antigua. Se corrigen y se añaden comprobaciones del contador y reentrada a 90 días. CI del head nuevo pendiente; no se ha ejecutado Playwright en esta revisión fallida. NO PUBLICAR.
+
+PR 51, revisión 400f26a169ffa029a345d5de9371ed19217e1833: 227/227 unitarias/integración superadas en 47675066491, lint correcto, Chromium instalado. TypeScript detectó TS2322 en fixture semanal por pendingBoe opcional frente a obligatorio en collectWindow; se añade [] al mock. No llegó a ejecutar navegador. Control de memoria: job correcto, ejecución completed/success. Pendiente CI completa del nuevo head. NO PUBLICAR.

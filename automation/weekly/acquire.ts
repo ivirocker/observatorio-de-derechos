@@ -1,3 +1,4 @@
+import { blockedRetryEligible, hasEssentialWeeklyGap } from '../../shared/model/ficha-policy.ts';
 import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -128,7 +129,7 @@ async function collectWindow(from: string, to: string) {
   return { ...boe, congress, senate: { status: 'pending', entries: 0, sources: [] } as WeeklyBatch['senate'] };
 }
 
-const pending = (batch: WeeklyBatch) => batch.congress.status === 'pending' || Boolean(batch.pendingBoe?.length);
+const pending = (batch: WeeklyBatch) => hasEssentialWeeklyGap(batch);
 
 function recoverEvidence(previous: WeeklyBatch, observed: WeeklyBatch): WeeklyBatch {
   const includes = (old: readonly string[], current: readonly string[]) => {
@@ -164,8 +165,7 @@ export async function acquireWeekly(options: {
   const utcDay = now().toISOString().slice(0, 10);
   const retry = batches.filter((batch) => {
     const attempt = attempted.get(batch.to);
-    return (pending(batch) || attempt?.result === 'partial' || attempt?.result === 'failed') &&
-      (attempt?.attemptedAt.slice(0, 10) ?? '') < utcDay;
+    return pending(batch) && blockedRetryEligible(utcDay, attempt?.attemptedAt, attempt?.consecutiveUnresolved ?? 1);
   })
     .sort((a, b) => (attempted.get(a.to)?.attemptedAt ?? a.capturedAt ?? a.to).localeCompare(attempted.get(b.to)?.attemptedAt ?? b.capturedAt ?? b.to))[0];
   const capture = async ({ from, to }: { from: string; to: string }) => {
@@ -184,9 +184,14 @@ export async function acquireWeekly(options: {
       result = pending(observed) || pending(rechecked) ? 'partial' : 'checked';
     }
     catch (error) { console.warn('Reintento del intervalo ' + retry.to + ' pendiente (' + compactError(error) + ').'); }
+    const prior = attempted.get(retry.to);
+    // New essential evidence resets the unresolved counter; a partial source is not a successful no-change audit.
+    const improved = Boolean(rechecked && (rechecked.congress.votes.length > retry.congress.votes.length ||
+      rechecked.sampled.length > retry.sampled.length || (retry.congress.status === 'pending' && rechecked.congress.status === 'checked') ||
+      (rechecked.pendingBoe ?? []).filter(item => item.reason === 'original').length < (retry.pendingBoe ?? []).filter(item => item.reason === 'original').length));
     attempted.set(retry.to, { end: retry.to, attemptedAt: rechecked?.capturedAt ?? now().toISOString(),
-      result,
-      snapshotAt: rechecked?.capturedAt ?? attempted.get(retry.to)?.snapshotAt ?? null });
+      result, consecutiveUnresolved: result === 'checked' || improved ? 0 : (prior?.consecutiveUnresolved ?? 0) + 1,
+      snapshotAt: rechecked?.capturedAt ?? prior?.snapshotAt ?? null });
   }
   const available = [...originals, ...batches, ...(newest ? [newest] : []), ...(rechecked ? [rechecked] : [])];
   const selections = prepareAiSelection(available, status, now());

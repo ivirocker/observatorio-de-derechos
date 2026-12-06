@@ -8,11 +8,7 @@ test('el contexto de la votación conserva la comparación, la corrección hist�
   await expect(context.getByRole('region', { name: '¿A quién afecta esta medida?' })).toContainText(/personas con discapacidad/i);
   const proposal = context.getByRole('region', { name: 'Propuesta', exact: true });
   await expect(proposal.getByText('Contenido de la propuesta pendiente de documentación.', { exact: false })).toBeVisible();
-  const corrections = context.getByRole('region', { name: 'Historial de correcciones' });
-  await corrections.getByText('Consultar correcciones de esta ficha').focus();
-  await page.keyboard.press('Enter');
-  await expect(corrections.getByText('Corrección en el corte 2026-12-03.2', { exact: true })).toBeVisible();
-  await expect(corrections.getByText(/Se acredita la iniciativa conjunta/)).toBeVisible();
+  await expect(context.getByRole('region', { name: 'Historial de correcciones' })).toHaveCount(0);
   await context.getByText('Consultar fuentes y localizadores', { exact: false }).click();
   await expect(context.getByRole('region', { name: 'Fuentes oficiales' }).locator('a[href*="BOE-A-2024-3099"]')).toBeVisible();
   await context.getByText('Consultar hitos y actuaciones', { exact: true }).click();

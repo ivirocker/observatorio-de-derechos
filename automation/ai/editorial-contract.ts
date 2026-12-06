@@ -1,3 +1,4 @@
+import { fichaPolicy } from '../../shared/model/ficha-policy.ts';
 import { dimensions } from '../../shared/model/comparison.ts';
 import { ids } from '../../shared/model/dataset.ts';
 import { identifier, text } from '../../shared/validation/fields.ts';
@@ -69,6 +70,7 @@ const instructions = [
   'Usa únicamente articleId y collectiveId aportados. Cada comparación debe citar el hecho previo y el posterior en su lado. Usa null para lo desconocido y undetermined si falta un lado o colectivo.',
   'Clasifica provisionalmente gain, loss o mixed según sus efectos acreditados. Usa pending si falta un dato material, hay ambigüedades o no hay efecto direccional.',
   'Registra ambigüedades como dudas, no conclusiones. No inventes datos que no consten en el material.',
+  'Política ' + fichaPolicy.revision + ': las comparaciones son complementarias; no fuerces comparaciones sin redacciones comparables y evidencia suficiente.',
 ].join(' ');
 
 export function editorialRequest(task: EditorialTask): AnalysisRequest {

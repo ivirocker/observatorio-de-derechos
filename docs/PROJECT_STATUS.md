@@ -404,3 +404,13 @@ La CI 47579789542 superó las 199 pruebas unitarias/de integración, lint, tipos
 
 - Se reorganizan todos los textos del desplegable de Votaciones en cinco bloques: qué puedes consultar, qué queda fuera y por qué, cuándo se revisó la información, búsqueda de información en el Congreso y revisión del BOE. Etiquetas y avisos explican la diferencia entre localizar, obtener datos y verificar un cambio de derechos. Las cifras no cambian. Las consultas pendientes no equivalen a votaciones faltantes; latestResolved es la fecha más reciente con adquisición resuelta (incluye días sin edición), no la verificación jurídica de todos los días previos. Se mantiene la carga bajo demanda y la alternativa de reconsulta ante un fallo. Sin cambios en datos, automatización ni otras secciones.
 - Se actualizan recorridos de texto, reflujo y error/reintento. Pendiente CI y autorización de publicación. La simplificación de filtros fue publicada con HTTPS en 47581467111; esta revisión parte de main 37bf20a, que ya incorpora el nuevo logo parlamentario.
+
+## Simplificación de fichas — preparación 2026-12-06
+
+Propuesta autorizada para implementar y probar en rama, NO PUBLICAR: [política común](FICHA_POLICY.md). Mantener las 48 identidades y datos; adaptar plantilla, cola de revisiones, recolectores y pruebas. Verificación pendiente de CI de la PR; no afirmar despliegue.
+
+PR 51: CI inicial 47672861400 correcta; 47672861413 pasó 222 unitarias/integración, lint, tipos, datos y build Pages, 104/106 E2E (48 fichas recorridas); dos regresiones identificadas. Se prepara corrección de advertencia duplicada y cronología vacía, excepción para adquisición reciente, pruebas de novedades y descansos semanales. Nueva CI pendiente, no integrar ni publicar.
+
+Seguimiento PR 51: memoria 47674671902 correcta; 225/227 unitarias/integración en 47674671945, incluidas las excepciones de adquisición de novedades y el caso de complementos opcionales. Se corrigen los dos escenarios semanales incompatibles con fechas de descanso y se prueba la reentrada exacta. Pendiente CI completa del nuevo head. Sin publicación.
+
+PR 51: 227/227 unitarias/integración superadas. Se corrige el tipo del mock semanal (pendingBoe obligatorio), único error TS2322 detectado. Pendiente compilación y navegador en la nueva revisión. Sin publicación.

@@ -12,7 +12,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page).toHaveURL(/parlamento\/votaciones\/congreso-xv-130-10\?volver=/);
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   await expect(page.getByText('Devolución aprobada', { exact: true })).toBeVisible();
-  await expect(page.getByText('Qué significaba votar a favor')).toBeHidden();
+  await expect(page.getByText('Qué significaba votar a favor')).toHaveCount(0);
   await expect(page.getByText('178', { exact: true })).toBeVisible();
   const chart = page.locator('.vote-result .congress-tally-panel .vote-distribution-bar');
   await expect(chart).toBeVisible();
@@ -169,7 +169,9 @@ test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await expect(summary).toContainText('convalidó el real decreto-ley');
   await expect(summary).toContainText('1 de enero de 2023');
-  await expect(page.locator('.citizen-timeline')).not.toContainText('Tramitación como proyecto de ley');
+  await page.getByText('Ver detalles', { exact: true }).click();
+  await expect(page.locator('.citizen-timeline')).toHaveCount(0);
+  await expect(page.locator('.vote-detail a[href*="congreso-xiv-196-3"]')).toHaveCount(0);
 
 });
 
@@ -180,10 +182,9 @@ test('el trámite auxiliar de autónomos no reaparece mediante su ruta editorial
   }
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await page.getByText('Ver detalles', { exact: true }).click();
-  await page.getByText('Estado de la documentación', { exact: true }).click();
-  await expect(page.locator('.citizen-verification')).toBeVisible();
-  await expect(page.locator('.vote-documentary-facts')).toContainText('Resumen con respaldo documental');
-  await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
+  await expect(page.getByText('Estado de la documentación', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('region',{name:'Situación jurídica de la medida'})).toBeVisible();
+  if (await page.locator('.citizen-timeline').count()) await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
 });
 
 test('muestra la cobertura diferenciando adquisición y revisión jurídica',async({page})=>{

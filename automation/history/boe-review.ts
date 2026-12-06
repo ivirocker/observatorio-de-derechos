@@ -1,3 +1,4 @@
+import { blockedRetryEligible } from '../../shared/model/ficha-policy.ts';
 import { readFile, readdir } from 'node:fs/promises';
 import { createBoeConnector } from '../sources/boe.ts';
 import { createSourceClient, SourceError, type SourceReference } from '../sources/http.ts';
@@ -11,7 +12,7 @@ import { madridDay } from './period.ts';
 const directory = 'data/history';
 const file = 'boe-review.json';
 type Checkpoint = {
-  attempts: number; attemptedOn: string; error?: string;
+  attempts: number; attemptedOn: string; error?: string; consecutiveFailures?: number;
   metadata?: { source: SourceReference; rank: string | null; published: string | null; consolidated: string | null };
   analysis?: { source: SourceReference; subjects: string[]; previous: string[]; following: string[] };
 };
@@ -89,7 +90,7 @@ export async function reviewBoe(limit: number) {
     }
   }
   const items = queue.items;
-  const ordered = [...candidates.values()].filter(({ id }) => !items[id]?.analysis).sort((a, b) => {
+  const ordered = [...candidates.values()].filter(({ id }) => !items[id]?.analysis && (!items[id]?.error || blockedRetryEligible(today,items[id]?.attemptedOn,items[id]?.consecutiveFailures ?? 1))).sort((a, b) => {
     const priority = (id: string) => items[id]?.error ? -(items[id]?.attempts ?? 1) : items[id]?.metadata ? 1 : 0;
     return priority(b.id) - priority(a.id) || b.rank - a.rank || Number(b.amendment) - Number(a.amendment) || a.day.localeCompare(b.day);
   });
@@ -111,7 +112,9 @@ export async function reviewBoe(limit: number) {
           previous: references(data.previous), following: references(data.following) };
       }
       delete entry.error;
+      entry.consecutiveFailures = 0;
     } catch (error) {
+      entry.consecutiveFailures = (entry.consecutiveFailures ?? 0) + 1;
       entry.error = error instanceof SourceError ? error.category + (error.status ? '-' + error.status : '') : 'format';
     }
     items[id] = entry;

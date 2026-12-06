@@ -76,7 +76,7 @@ const parseStatus = objectOf({
   schemaVersion: version,
   recordedAt: timestamp,
   runId: nullable(matching(/^\d{1,20}$/)),
-  rechecks: arrayOf(objectOf({ end: date, attemptedAt: timestamp, result: oneOf('partial', 'checked', 'failed'), snapshotAt: nullable(timestamp) })),
+  rechecks: arrayOf(objectOf({ end: date, attemptedAt: timestamp, result: oneOf('partial', 'checked', 'failed'), snapshotAt: nullable(timestamp), consecutiveUnresolved: optional(count) })),
   ai: arrayOf(objectOf({ selection: aiSelection, status: oneOf(...aiStatuses), attemptedAt: timestamp, review: optional(parseWeeklyAiReview) })),
 });
 export type WeeklyStatus = ReturnType<typeof parseStatus>;
