@@ -297,3 +297,17 @@ test('distingue votos sin adscripción y ausencias sin registro nominal', async 
     await expect(page.locator('.vote-result')).toContainText('345 votos contabilizados');
   }
 });
+
+
+test('la anotación de suspensión del acta no se confunde con una abstención', async ({page}) => {
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    for(const n of [1,2]) {
+      await page.goto('./#/parlamento/votaciones/congreso-15-20260127-s156-v'+n);
+      const groups=page.getByRole('region',{name:'Votos por grupo parlamentario'});
+      await expect(groups.getByText(/El acta nominal incluye a José Luis Ábalos Meco/)).toContainText('No se contabiliza como abstención');
+      await expect(groups.getByRole('link',{name:'Consultar anotación del acta oficial'})).toHaveAttribute('href',new RegExp('Sesion156/20260127/Votacion00'+n+'/'));
+      await expect(page.locator('.vote-result')).toContainText(n===1?'349 votos contabilizados':'348 votos contabilizados');
+    }
+  }
+});
