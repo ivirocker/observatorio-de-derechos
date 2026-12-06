@@ -22,7 +22,7 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 
 ## Auditoría diaria bajo demanda
 
-Cuando Iván convoque «Auditor del Congreso», activa [auditor-del-congreso](.agents/skills/auditor-del-congreso/SKILL.md). Reanuda desde el [registro diario](docs/DAILY_AUDIT_STATE.json). El encargo autoriza la corrección y publicación dentro del destino existente sin aprobación editorial rutinaria, con todas las puertas de validación vigentes.
+Cuando Iván convoque «Auditor del Congreso», activa [auditor-del-congreso](.agents/skills/auditor-del-congreso/SKILL.md). Reanuda desde el [registro diario](docs/DAILY_AUDIT_STATE.json). El encargo autoriza auditoría, corrección y pruebas sin aprobación rutinaria. El [encargo 034](prompts/034-publicacion-manual-auditor.md) exige autorización expresa separada para integrar o publicar las correcciones del auditor. Por defecto, no publicar. Conservar PR y SHA preparados y ofrecer ambos botones al cierre.
 
 ## Durante el trabajo
 

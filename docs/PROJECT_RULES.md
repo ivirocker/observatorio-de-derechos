@@ -142,7 +142,7 @@ Conservar el resultado formal y los recuentos sin alteración. La clasificación
 
 ## Autorización permanente del auditor bajo demanda
 
-El [encargo 032](../prompts/032-auditor-del-congreso.md) autoriza al [Auditor del Congreso](../.agents/skills/auditor-del-congreso/SKILL.md), al ser convocado, a revisar las fichas de la actualización automática y sus pendientes, corregirlas y publicar en el repositorio y Pages existentes sin aceptación editorial rutinaria si supera las comprobaciones. No se eliminan los límites anteriores, la revisión documental independiente ni las aprobaciones técnicas obligatorias del proveedor. No se autoriza el gasto adicional ni cambios de credenciales. El 100 % es objetivo de cobertura de campos aplicables, nunca una declaración de certeza sin evidencia.
+El [encargo 032](../prompts/032-auditor-del-congreso.md) autorizó inicialmente al [Auditor del Congreso](../.agents/skills/auditor-del-congreso/SKILL.md) a revisar, corregir y publicar. El [encargo 034](../prompts/034-publicacion-manual-auditor.md) sustituye únicamente la autorización de publicación: auditar, corregir y probar autónomamente; conservar cambios en PR y no integrar ni desplegar sin orden expresa posterior del propietario para la revisión preparada. Las instrucciones antiguas de inicio o reanudación no autorizan publicación. La adquisición automática diaria no se modifica. No se eliminan los límites anteriores, la revisión documental independiente ni las aprobaciones técnicas obligatorias del proveedor. No se autoriza el gasto adicional ni cambios de credenciales. El 100 % es objetivo de cobertura de campos aplicables, nunca una declaración de certeza sin evidencia.
 
 ## Descanso de fichas sin novedades
 

@@ -6,10 +6,14 @@
   "repository": "ivirocker/observatorio-de-derechos",
   "publicUrl": "https://ivirocker.github.io/observatorio-de-derechos/",
   "authorization": {
-    "source": "prompts/032-auditor-del-congreso.md",
+    "source": "prompts/034-publicacion-manual-auditor.md",
     "routineEditorialApprovalRequired": false,
-    "publication": "solo con controles superados y destino autorizado",
-    "newCostsAllowed": false
+    "publication": "solo por orden expresa del propietario sobre correcciones preparadas e identificadas, tras superar todos los controles",
+    "newCostsAllowed": false,
+    "supersedes": "prompts/032-auditor-del-congreso.md (solo autorización de publicación)",
+    "publicationApprovalRequired": true,
+    "automaticAuditorPublicationAllowed": false,
+    "automaticAcquisitionUnchanged": true
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
@@ -624,6 +628,19 @@
       "lastEvidenceFingerprint": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
+    }
+  },
+  "publicationGate": {
+    "mode": "manual",
+    "defaultAction": "audit-only",
+    "status": "no-new-approved-publication",
+    "prepared": null,
+    "approval": null,
+    "legacyInFlight": {
+      "runId": 47645062764,
+      "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
+      "action": "verify-only",
+      "note": "Iniciado bajo autorización anterior; no iniciar nuevos despliegues ni revertir sin autorización."
     }
   }
 }
