@@ -35,33 +35,33 @@
     "openPullRequests": [
       {
         "pr": 50,
-        "head": "0203ea4ae4df563bb89881cebeecf457bf028470",
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
             "name": "Auditoría nominal y visual lote 1",
-            "id": 47666943784,
+            "id": 47667243781,
             "status": "in_progress",
             "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47666943714,
+            "id": 47667243780,
             "status": "in_progress",
             "conclusion": null
           },
           {
             "name": "Verificar memoria del proyecto",
-            "id": 47666943727,
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47667243973,
+            "status": "in_progress",
+            "conclusion": null
           }
         ],
         "mergeable": true,
         "status": "testing"
       }
     ],
-    "notes": "Confirmados tres CI del head anterior y mergeable clean. BOE consolidado art.59 y LO1/2025 DF29 verificados; incorpora deducción por donativos art.19 y alcance de colectivos. URL histórica específica no accesible, diferida hasta 13/12; conservar 14 aplazamientos anteriores más uno nuevo. No repetir ni sumar cotejos nominales. No certificar toda vigencia. Última adquisición programada sin cambios. Nuevas regresiones, CI de head nuevo pendiente; no publicar.",
+    "notes": "Clasificadas las 25 incorporaciones mediante comparación exacta de registros: 3 existentes, 3 nuevas preparadas, 19 auxiliares/no vinculantes (4 trámites de urgencia, 2 dictámenes, 13 PNL/mociones); regresión para todas. Comparación IRPF 2023/2024 resuelta por BOE alternativo y AEAT; URL fallida respetada, no nueva revisión sin novedades. Conservados 43/48 cotejos y 15031 registros sin duplicar; sin nuevo lote automático. Nuevo head pendiente de controles. No publicar.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -96,6 +96,62 @@
       "e2ePassed": 106,
       "publicCatalogPrepared": 48,
       "nominalMatchedCumulative": 15031
+    },
+    "priorHeadRuns": [
+      {
+        "name": "Verificar aplicación",
+        "id": 47666943714,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verificar memoria del proyecto",
+        "id": 47666943727,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Auditoría nominal y visual lote 1",
+        "id": 47666943784,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "scopeAudit": {
+      "dateMadrid": "2026-12-06",
+      "rawAdded": 25,
+      "alreadyReviewed": 3,
+      "preparedNew": 3,
+      "excluded": 19,
+      "excludedIds": [
+        "congreso-14-20200220-s10-v2",
+        "congreso-14-20210128-s70-v4",
+        "congreso-14-20210128-s70-v6",
+        "congreso-14-20220203-s149-v7",
+        "congreso-14-20220203-s149-v8",
+        "congreso-15-20240110-s15-v2",
+        "congreso-15-20260916-s198-v1",
+        "congreso-15-20260916-s198-v2",
+        "congreso-15-20260916-s198-v3",
+        "congreso-15-20260916-s198-v4",
+        "congreso-15-20260916-s198-v5",
+        "congreso-15-20260916-s198-v6",
+        "congreso-15-20260916-s198-v7",
+        "congreso-15-20260916-s198-v8",
+        "congreso-15-20260916-s198-v9",
+        "congreso-15-20260916-s198-v10",
+        "congreso-15-20260916-s198-v11",
+        "congreso-15-20260916-s198-v12",
+        "congreso-15-20260916-s198-v13"
+      ],
+      "breakdown": {
+        "procedural": 4,
+        "investigation": 2,
+        "nonBinding": 13
+      },
+      "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
+      "verification": "Matched actual 25 new source URLs between a23d950 and 3597fa2, classified actual heading/subject against source selector; regression for all 19 added, CI pending",
+      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
     }
   },
   "lastFullyAuditedAcquisition": null,
@@ -6185,6 +6241,145 @@
         "publicCatalogPrepared": 48,
         "nominalMatchedCumulative": 15031
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 1,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 1,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47667243781,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar aplicación",
+              "id": 47667243780,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47667243973,
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "mergeable": true,
+          "status": "testing"
+        }
+      ],
+      "notes": "Clasificadas las 25 incorporaciones mediante comparación exacta de registros: 3 existentes, 3 nuevas preparadas, 19 auxiliares/no vinculantes (4 trámites de urgencia, 2 dictámenes, 13 PNL/mociones); regresión para todas. Comparación IRPF 2023/2024 resuelta por BOE alternativo y AEAT; URL fallida respetada, no nueva revisión sin novedades. Conservados 43/48 cotejos y 15031 registros sin duplicar; sin nuevo lote automático. Nuevo head pendiente de controles. No publicar.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      },
+      "validatedPrevious": {
+        "head": "32950299f04529fd0431c866b56fbeae0f422871",
+        "runs": [
+          47665608751,
+          47665608793,
+          47665608898
+        ],
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "nominalMatchedCumulative": 15031
+      },
+      "priorHeadRuns": [
+        {
+          "name": "Verificar aplicación",
+          "id": 47666943714,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verificar memoria del proyecto",
+          "id": 47666943727,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Auditoría nominal y visual lote 1",
+          "id": 47666943784,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "scopeAudit": {
+        "dateMadrid": "2026-12-06",
+        "rawAdded": 25,
+        "alreadyReviewed": 3,
+        "preparedNew": 3,
+        "excluded": 19,
+        "excludedIds": [
+          "congreso-14-20200220-s10-v2",
+          "congreso-14-20210128-s70-v4",
+          "congreso-14-20210128-s70-v6",
+          "congreso-14-20220203-s149-v7",
+          "congreso-14-20220203-s149-v8",
+          "congreso-15-20240110-s15-v2",
+          "congreso-15-20260916-s198-v1",
+          "congreso-15-20260916-s198-v2",
+          "congreso-15-20260916-s198-v3",
+          "congreso-15-20260916-s198-v4",
+          "congreso-15-20260916-s198-v5",
+          "congreso-15-20260916-s198-v6",
+          "congreso-15-20260916-s198-v7",
+          "congreso-15-20260916-s198-v8",
+          "congreso-15-20260916-s198-v9",
+          "congreso-15-20260916-s198-v10",
+          "congreso-15-20260916-s198-v11",
+          "congreso-15-20260916-s198-v12",
+          "congreso-15-20260916-s198-v13"
+        ],
+        "breakdown": {
+          "procedural": 4,
+          "investigation": 2,
+          "nonBinding": 13
+        },
+        "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
+        "verification": "Matched actual 25 new source URLs between a23d950 and 3597fa2, classified actual heading/subject against source selector; regression for all 19 added, CI pending",
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
+      }
     }
   ],
   "reviewPolicy": {
@@ -6734,27 +6929,27 @@
     "prepared": [
       {
         "pr": 50,
-        "head": "0203ea4ae4df563bb89881cebeecf457bf028470",
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
         "branch": "audit/lote-18-candidatas",
         "status": "testing",
         "runs": [
           {
             "name": "Auditoría nominal y visual lote 1",
-            "id": 47666943784,
+            "id": 47667243781,
             "status": "in_progress",
             "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47666943714,
+            "id": 47667243780,
             "status": "in_progress",
             "conclusion": null
           },
           {
             "name": "Verificar memoria del proyecto",
-            "id": 47666943727,
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47667243973,
+            "status": "in_progress",
+            "conclusion": null
           }
         ]
       }
@@ -6813,10 +7008,10 @@
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
-          "CI de nuevo head 0203ea4ae4df563bb89881cebeecf457bf028470"
+          "CI de nuevo head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
         ],
         "preparedPR": 50,
-        "pendingHead": "0203ea4ae4df563bb89881cebeecf457bf028470",
+        "pendingHead": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -6868,10 +7063,10 @@
         "remaining": [
           "composición externa de los demás grupos",
           "fuente B-138-2 aplazada",
-          "CI de nuevo head 0203ea4ae4df563bb89881cebeecf457bf028470"
+          "CI de nuevo head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
         ],
         "preparedPR": 50,
-        "pendingHead": "0203ea4ae4df563bb89881cebeecf457bf028470",
+        "pendingHead": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -6913,7 +7108,7 @@
         "identity": "congreso-15-20240110-s15-v1",
         "priority": "new-acquisition-candidate",
         "dossier": "130/000001",
-        "finding": "Art.59 RDL6/2023: atención telemática a solicitud y cuando naturaleza del trámite lo permite, con acceso seguro y protección de datos. DF9 fechas diferenciadas. Convalidación en BOE. No certificar vigencia global ni reformas posteriores. DF9: general 21/12/2023, libro IV 01/01/2024, libro I (art.59) 09/01/2024, título VIII 20/03/2024. Texto consolidado consultado, sin certificar todos los artículos. Art.59 conserva redacción en BOE consolidado consultado; LO1/2025 DF29 modifica arts.69,72,93 y DA6 desde 03/04/2025, no art.59. Libro IV reforma art.19 Ley49/2002 desde 01/01/2024: 80% primeros 250 euros, 40% exceso, 45% exceso con reiteración y requisitos; no toda donación es elegible. BOE análisis distingue cuestión constitucional 2940-2024 extinguida por STC9/2026 de recurso 1863-2024; no afirmar resolución de este último.",
+        "finding": "Art.59 RDL6/2023: atención telemática a solicitud y cuando naturaleza del trámite lo permite, con acceso seguro y protección de datos. DF9 fechas diferenciadas. Convalidación en BOE. No certificar vigencia global ni reformas posteriores. DF9: general 21/12/2023, libro IV 01/01/2024, libro I (art.59) 09/01/2024, título VIII 20/03/2024. Texto consolidado consultado, sin certificar todos los artículos. Art.59 conserva redacción en BOE consolidado consultado; LO1/2025 DF29 modifica arts.69,72,93 y DA6 desde 03/04/2025, no art.59. Libro IV reforma art.19 Ley49/2002 desde 01/01/2024: 80% primeros 250 euros, 40% exceso, 45% exceso con reiteración y requisitos; no toda donación es elegible. BOE análisis distingue cuestión constitucional 2940-2024 extinguida por STC9/2026 de recurso 1863-2024; no afirmar resolución de este último. Comparación fiscal acreditada por fuente alternativa BOE histórica (p=20200506) y AEAT manual 2023/novedades 2024: 80% primeros 150€ en 2023 frente a 250€ en 2024; exceso 35→40%, fidelización 40→45%, 4→3 ejercicios. Ejemplo primera donación elegible 250€: 155→200€ de deducción, sujeto a restantes límites. Solo IRPF; no certificar todos los bloques.",
         "sources": [
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-665",
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758",
@@ -6922,17 +7117,19 @@
           "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#df-9",
           "https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#df-29",
           "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a19",
-          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5212"
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5212",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039&p=20200506&tn=1#a19",
+          "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2023/principales-novedades-real-decreto-ley-6-19-diciembre.html",
+          "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2023/c16-deducciones-generales-cuota/deducciones-donativos-otras-aportaciones/donativos-realizados-entidades-incluidas/general-donativos-donaciones-entidades-beneficiarias-mecenazgo/porcentajes-deduccion.html"
         ],
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
-          "CI de nuevo head 0203ea4ae4df563bb89881cebeecf457bf028470",
-          "comparar redacción anterior de art.19 Ley49/2002 por fuente alternativa elegible",
-          "contrastar restantes bloques y recurso 1863-2024"
+          "contrastar restantes bloques y recurso 1863-2024",
+          "CI de nuevo head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
         ],
         "preparedPR": 50,
-        "pendingHead": "0203ea4ae4df563bb89881cebeecf457bf028470",
+        "pendingHead": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -6965,10 +7162,48 @@
           "reason": "URL de redacción histórica no accesible; no afirmar comparación cuantitativa anterior",
           "attempts": 1,
           "nextEligibleOn": "2026-12-13",
-          "scope": "Solo URL fallida; otras versiones elegibles"
+          "scope": "Solo URL fallida; otras versiones elegibles",
+          "substantiveQuestionResolvedByAlternative": true,
+          "note": "No reintentar URL fallida antes de fecha; la comparación ya está resuelta por fuente alternativa."
         }
       }
     ],
-    "notes": "Comparación por URL y SHA; nuevos registros no equivalen a fichas nuevas. Otros 19 actos son trámites urgentes, dictámenes o mociones/PNL identificados por encabezado; falta confirmar decisión efectiva del selector. No modificar catálogo sin regresión."
+    "notes": "25 new identities reconciled: three already reviewed, three prepared in PR50 and nineteen excluded by hard scope rules; full exclusion regression pending CI. No other material candidate found in this delta.",
+    "scopeAudit": {
+      "dateMadrid": "2026-12-06",
+      "rawAdded": 25,
+      "alreadyReviewed": 3,
+      "preparedNew": 3,
+      "excluded": 19,
+      "excludedIds": [
+        "congreso-14-20200220-s10-v2",
+        "congreso-14-20210128-s70-v4",
+        "congreso-14-20210128-s70-v6",
+        "congreso-14-20220203-s149-v7",
+        "congreso-14-20220203-s149-v8",
+        "congreso-15-20240110-s15-v2",
+        "congreso-15-20260916-s198-v1",
+        "congreso-15-20260916-s198-v2",
+        "congreso-15-20260916-s198-v3",
+        "congreso-15-20260916-s198-v4",
+        "congreso-15-20260916-s198-v5",
+        "congreso-15-20260916-s198-v6",
+        "congreso-15-20260916-s198-v7",
+        "congreso-15-20260916-s198-v8",
+        "congreso-15-20260916-s198-v9",
+        "congreso-15-20260916-s198-v10",
+        "congreso-15-20260916-s198-v11",
+        "congreso-15-20260916-s198-v12",
+        "congreso-15-20260916-s198-v13"
+      ],
+      "breakdown": {
+        "procedural": 4,
+        "investigation": 2,
+        "nonBinding": 13
+      },
+      "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
+      "verification": "Matched actual 25 new source URLs between a23d950 and 3597fa2, classified actual heading/subject against source selector; regression for all 19 added, CI pending",
+      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
+    }
   }
 }
