@@ -329,3 +329,19 @@ test('distingue la vacante histórica de una abstención o una ausencia nominal'
     await expect(groups.getByText(/El acta nominal contiene 349 registros/)).toHaveCount(0);
   }
 });
+
+
+test('ordena por adscripción formal sin reasignar votos cuando el acta conserva el grupo anterior', async ({page}) => {
+  const groups = page.getByRole('region',{name:'Votos por grupo parlamentario'});
+  const headers = groups.getByRole('rowheader');
+  for(const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900});
+    for(const n of [1,11,12]) {
+      await page.goto('./#/parlamento/votaciones/congreso-14-20210318-s85-v'+n);
+      await expect(groups.getByText(/El BOCG núm. 250 documenta la baja de Pablo Cambronero/)).toContainText('sin reasignarlos');
+      await expect(groups.getByRole('link',{name:'Consultar cambio oficial de grupo (BOCG)'})).toHaveAttribute('href',/BOCG-14-D-250.PDF#page=6/);
+      await expect(headers).toHaveText(['Socialista (PSOE)','Popular (PP)','VOX','Confederal de Unidas Podemos (GCUP-EC-GC)','Republicano (ERC)','Plural (GPlu)','Mixto (GMx)','Ciudadanos (Cs)','Vasco (EAJ-PNV)','Euskal Herria Bildu (EH Bildu)']);
+      await expect(groups.getByRole('row',{name:/^Ciudadanos/}).locator('td[data-direction="for"] .group-vote-count')).toHaveText('10');
+    }
+  }
+});
