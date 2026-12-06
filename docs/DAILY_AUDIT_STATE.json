@@ -22,7 +22,7 @@
     "publicationStatus": "No new publication authorized or started",
     "reviewedReports": 3,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 3,
+    "correctedInPreparedPR": 1,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -35,26 +35,49 @@
     "openPullRequests": [
       {
         "pr": 50,
-        "head": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47664953828,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
             "name": "Verificar aplicación",
-            "id": 47664327202,
-            "status": "queued",
+            "id": 47664953834,
+            "status": "in_progress",
             "conclusion": null
           },
           {
             "name": "Verificar memoria del proyecto",
-            "id": 47664327226,
-            "status": "queued",
-            "conclusion": null
+            "id": 47664953875,
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
+        "mergeable": true,
         "status": "testing"
       }
     ],
-    "notes": "Tres candidatas materiales incorporadas en rama de auditoría con hechos, alcance, lecturas y regresiones. No cambiar registros ni imputar votos. Las 45 fichas previas no se repiten; 13 aplazamientos previos y uno de candidata conservados. Mantener último despliegue confirmado y 40/45 cotejos nominales previos, 13982 filas. No contar revisión incompleta. Sin adquisición nueva; los otros actos auxiliares conservan el filtro. CI pendiente."
+    "notes": "Reparado enlace faltante sin reducir aserciones; verificado BOE art.59, DF9, arts.1–3 y derogación art.8. Añadidas fechas precisas a justicia. Intento de captura del PDF B-138-1 no accesible, texto indexado confirma propuesta; B-138-2 aplazado intacto. Nuevo cotejo dirigido a 3 actos, no relanzar los 40 anteriores; se preserva el flujo histórico manual y otras PR. No cambiar contadores de revisión sin novedades; no publicar. Sin adquisición programada adicional.",
+    "ciRepair": {
+      "failedRun": 47664327202,
+      "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+      "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+      "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+    },
+    "nominalTarget": {
+      "ids": [
+        "congreso-14-20210128-s70-v5",
+        "congreso-14-20230207-s231-v2",
+        "congreso-15-20240110-s15-v1"
+      ],
+      "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+      "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+      "status": "testing"
+    }
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -5761,6 +5784,70 @@
         }
       ],
       "notes": "Tres candidatas materiales incorporadas en rama de auditoría con hechos, alcance, lecturas y regresiones. No cambiar registros ni imputar votos. Las 45 fichas previas no se repiten; 13 aplazamientos previos y uno de candidata conservados. Mantener último despliegue confirmado y 40/45 cotejos nominales previos, 13982 filas. No contar revisión incompleta. Sin adquisición nueva; los otros actos auxiliares conservan el filtro. CI pendiente."
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 1,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47664953828,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar aplicación",
+              "id": 47664953834,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47664953875,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": true,
+          "status": "testing"
+        }
+      ],
+      "notes": "Reparado enlace faltante sin reducir aserciones; verificado BOE art.59, DF9, arts.1–3 y derogación art.8. Añadidas fechas precisas a justicia. Intento de captura del PDF B-138-1 no accesible, texto indexado confirma propuesta; B-138-2 aplazado intacto. Nuevo cotejo dirigido a 3 actos, no relanzar los 40 anteriores; se preserva el flujo histórico manual y otras PR. No cambiar contadores de revisión sin novedades; no publicar. Sin adquisición programada adicional.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "testing"
+      }
     }
   ],
   "reviewPolicy": {
@@ -6310,21 +6397,27 @@
     "prepared": [
       {
         "pr": 50,
-        "head": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
         "branch": "audit/lote-18-candidatas",
         "status": "testing",
         "runs": [
           {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47664953828,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
             "name": "Verificar aplicación",
-            "id": 47664327202,
-            "status": "queued",
+            "id": 47664953834,
+            "status": "in_progress",
             "conclusion": null
           },
           {
             "name": "Verificar memoria del proyecto",
-            "id": 47664327226,
-            "status": "queued",
-            "conclusion": null
+            "id": 47664953875,
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       }
@@ -6381,12 +6474,12 @@
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-3946"
         ],
         "remaining": [
-          "CI del head de PR50",
-          "cotejo nominal independiente",
+          "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
+          "cotejo nominal independiente lote 18",
           "comparación jurídica integral y vigencia aplicable"
         ],
         "preparedPR": 50,
-        "pendingHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
         "scopeDecision": "included-prepared-not-published"
       },
       {
@@ -6407,31 +6500,33 @@
           "scope": "Solo acceso directo fallido"
         },
         "remaining": [
-          "CI del head de PR50",
-          "cotejo nominal independiente",
+          "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
+          "cotejo nominal independiente lote 18",
           "comparación jurídica integral y vigencia aplicable"
         ],
         "preparedPR": 50,
-        "pendingHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
         "scopeDecision": "included-prepared-not-published"
       },
       {
         "identity": "congreso-15-20240110-s15-v1",
         "priority": "new-acquisition-candidate",
         "dossier": "130/000001",
-        "finding": "Art.59 RDL6/2023: atención telemática a solicitud y cuando naturaleza del trámite lo permite, con acceso seguro y protección de datos. DF9 fechas diferenciadas. Convalidación en BOE. No certificar vigencia global ni reformas posteriores.",
+        "finding": "Art.59 RDL6/2023: atención telemática a solicitud y cuando naturaleza del trámite lo permite, con acceso seguro y protección de datos. DF9 fechas diferenciadas. Convalidación en BOE. No certificar vigencia global ni reformas posteriores. DF9: general 21/12/2023, libro IV 01/01/2024, libro I (art.59) 09/01/2024, título VIII 20/03/2024. Texto consolidado consultado, sin certificar todos los artículos.",
         "sources": [
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-665",
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-8474"
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-8474",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#a5-11",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#df-9"
         ],
         "remaining": [
-          "CI del head de PR50",
-          "cotejo nominal independiente",
+          "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
+          "cotejo nominal independiente lote 18",
           "comparación jurídica integral y vigencia aplicable"
         ],
         "preparedPR": 50,
-        "pendingHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "pendingHead": "d3c018dfcc901bb40cbc616386e722605ffde582",
         "scopeDecision": "included-prepared-not-published"
       }
     ],
