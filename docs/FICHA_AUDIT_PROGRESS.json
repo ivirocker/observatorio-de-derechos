@@ -17,19 +17,29 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345#au"
           ],
           "remaining": [
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
-            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
+            "Verificar presentación en navegador de la aplicación pública"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
             "routeId": "congreso-xiv-s50-v16",
             "structuralGaps": [
-              "evaluar comparación aplicable",
               "verificación documental integral"
             ],
             "verification": "partial"
           },
-          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
+          "legalReview": "Contraste de la medida destacada completado, CI superado y publicación verificada",
+          "parliamentaryReview": {
+            "reviewedOn": "2026-12-06",
+            "totals": [
+              348,
+              0,
+              0
+            ],
+            "source": "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F10%2F2020&targetLegislatura=XIV",
+            "globalTotalsMatched": true,
+            "groupSumMatched": true
+          }
         },
         {
           "id": "congreso-14-20200218-s8-v2",
@@ -41,20 +51,29 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633#au"
           ],
           "remaining": [
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
-            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
+            "Verificar presentación en navegador de la aplicación pública"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
             "routeId": "congreso-14-20200218-s8-v2",
             "structuralGaps": [
-              "evaluar comparación aplicable",
-              "situación jurídica",
               "verificación documental integral"
             ],
             "verification": "partial"
           },
-          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
+          "legalReview": "Contraste de la medida destacada completado, CI superado y publicación verificada",
+          "parliamentaryReview": {
+            "reviewedOn": "2026-12-06",
+            "totals": [
+              251,
+              1,
+              90
+            ],
+            "source": "https://www.congreso.es/ca/proposiciones-de-ley?_iniciativas_id=122%2F000024&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+            "globalTotalsMatched": true,
+            "groupSumMatched": true
+          }
         },
         {
           "id": "congreso-14-20200204-s5-v3",
@@ -65,20 +84,31 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
           ],
           "remaining": [
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
-            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
+            "Identificar dos votos favorables sin grupo en el registro; conservar sin atribución hasta acreditar la pertenencia",
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
+            "Verificar presentación en navegador de la aplicación pública"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
             "routeId": "congreso-14-20200204-s5-v3",
             "structuralGaps": [
-              "evaluar comparación aplicable",
-              "situación jurídica",
               "verificación documental integral"
             ],
             "verification": "partial"
           },
-          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
+          "legalReview": "Contraste de la medida destacada completado, CI superado y publicación verificada",
+          "parliamentaryReview": {
+            "reviewedOn": "2026-12-06",
+            "totals": [
+              289,
+              0,
+              49
+            ],
+            "source": "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+            "unidentifiedGroupVotes": 2,
+            "globalTotalsMatched": true,
+            "groupSumMatched": true
+          }
         },
         {
           "id": "congreso-14-20200204-s5-v4",
@@ -89,20 +119,31 @@
             "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
           ],
           "remaining": [
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
-            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
+            "Identificar dos votos favorables sin grupo en el registro; conservar sin atribución hasta acreditar la pertenencia",
+            "Contrastar voto nominal y composición histórica con fuente primaria independiente (PDF no recuperado en esta sesión)",
+            "Verificar presentación en navegador de la aplicación pública"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
             "routeId": "congreso-14-20200204-s5-v4",
             "structuralGaps": [
-              "evaluar comparación aplicable",
-              "situación jurídica",
               "verificación documental integral"
             ],
             "verification": "partial"
           },
-          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
+          "legalReview": "Contraste de la medida destacada completado, CI superado y publicación verificada",
+          "parliamentaryReview": {
+            "reviewedOn": "2026-12-06",
+            "totals": [
+              291,
+              0,
+              52
+            ],
+            "source": "https://www.congreso.es/es/opendata/votaciones?targetDate=04%2F02%2F2020&targetLegislatura=XIV",
+            "unidentifiedGroupVotes": 2,
+            "globalTotalsMatched": true,
+            "groupSumMatched": true
+          }
         },
         {
           "id": "congreso-14-20210318-s85-v12",
@@ -113,19 +154,44 @@
             "https://www.boe.es/eli/es/lo/2021/03/24/3/con"
           ],
           "remaining": [
-            "Contrastar voto nominal y composición histórica con fuente primaria independiente",
-            "Verificar presentación de la comparación y situación jurídica en la ficha publicada"
+            "Comparar nombres individuales con JSON original y cotejar composición con registro de altas/bajas",
+            "Verificar presentación en navegador de la aplicación pública"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
             "routeId": "congreso-xiv-eutanasia-conjunto",
             "structuralGaps": [
-              "evaluar comparación aplicable",
               "verificación documental integral"
             ],
             "verification": "partial"
           },
-          "legalReview": "Contraste de la medida destacada completado; cambios pendientes de CI"
+          "legalReview": "Contraste de la medida destacada completado, CI superado y publicación verificada",
+          "parliamentaryReview": {
+            "reviewedOn": "2026-12-06",
+            "totals": [
+              202,
+              141,
+              2
+            ],
+            "source": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133123.pdf#page=1",
+            "groupSubtotalReview": "matched",
+            "groupCompositionFromNominalReport": {
+              "GS": 120,
+              "GP": 88,
+              "GVOX": 52,
+              "GCUP-EC-GC": 35,
+              "GR": 13,
+              "GPlu": 12,
+              "GCs": 10,
+              "GV (EAJ-PNV)": 6,
+              "GEH Bildu": 5,
+              "GMx": 9
+            },
+            "nonVoting": 5,
+            "method": "Subtotales por grupo y sentido, más no votantes de la página 11. No es una comparación nombre a nombre con el JSON original.",
+            "globalTotalsMatched": true,
+            "groupSumMatched": true
+          }
         }
       ],
       "checks": {
@@ -150,7 +216,7 @@
       },
       "legalReview": {
         "reviewedOn": "2026-12-06",
-        "state": "implemented-awaiting-ci",
+        "state": "published",
         "scope": "Medidas destacadas, no todos los artículos de cada decreto; BOE consolidado y publicaciones originales",
         "entries": [
           {
@@ -215,7 +281,15 @@
               "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a143"
             ]
           }
-        ]
+        ],
+        "publication": {
+          "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+          "runId": 47637871826,
+          "completedAt": "2026-12-06T10:25:38Z",
+          "unitIntegrationPassed": 208,
+          "e2ePassed": 101,
+          "httpsRevisionVerified": true
+        }
       }
     }
   ],
@@ -1230,8 +1304,8 @@
   "baselinePublicCountMeasured": 45,
   "publishedInventory": {
     "generatedOn": "2026-12-06",
-    "commit": "94b0cbac57c2c41b0e3fa6779def24c402ca9319",
-    "runId": 47635362335,
+    "commit": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+    "runId": 47637871826,
     "counts": {
       "included": 45,
       "excluded": 109,
@@ -1244,8 +1318,8 @@
     },
     "gapCounts": {
       "cotejo del texto votado": 15,
-      "evaluar comparación aplicable": 44,
-      "situación jurídica": 31,
+      "evaluar comparación aplicable": 39,
+      "situación jurídica": 28,
       "verificación documental integral": 39,
       "expediente explícito": 8,
       "lectura ciudadana específica": 3,
@@ -2014,7 +2088,6 @@
         "title": "Reconocimiento de la prestación de ayuda para morir en los supuestos legales",
         "verification": "partial",
         "gaps": [
-          "evaluar comparación aplicable",
           "verificación documental integral"
         ],
         "sources": [
@@ -2061,7 +2134,6 @@
         "title": "Supresión de la excepción penal para la esterilización no consentida",
         "verification": "partial",
         "gaps": [
-          "evaluar comparación aplicable",
           "verificación documental integral"
         ],
         "sources": [
@@ -2129,8 +2201,6 @@
         "title": "Proposición de Ley del Grupo Parlamentario Confederal de Unidas Podemos-En Comú Podem-Galicia en Común, de derogación del plazo máximo previsto para la instrucción en la Ley de Enjuiciamiento Criminal.",
         "verification": "partial",
         "gaps": [
-          "evaluar comparación aplicable",
-          "situación jurídica",
           "verificación documental integral"
         ],
         "sources": [
@@ -2182,8 +2252,6 @@
         "title": "Real Decreto-ley 1/2020, de 14 de enero, por el que se establece la revalorización y mantenimiento de las pensiones y prestaciones públicas del sistema de Seguridad Social.",
         "verification": "partial",
         "gaps": [
-          "evaluar comparación aplicable",
-          "situación jurídica",
           "verificación documental integral"
         ],
         "sources": [
@@ -2223,8 +2291,6 @@
         "title": "Real Decreto-ley 2/2020, de 21 de enero, por el que se aprueban medidas urgentes en materia de retribuciones en el ámbito del sector público.",
         "verification": "partial",
         "gaps": [
-          "evaluar comparación aplicable",
-          "situación jurídica",
           "verificación documental integral"
         ],
         "sources": [
