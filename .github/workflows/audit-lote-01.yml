@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 38
+    timeout-minutes: 54
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -29,6 +29,14 @@ jobs:
         if: always()
         timeout-minutes: 8
         run: python automation/audit/lote-01-nominal.py --lot-10
+      - name: Cotejar cinco actos de 2022
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-11
+      - name: Cotejar cuatro actos adicionales de 2021 y 2022
+        if: always()
+        timeout-minutes: 8
+        run: python automation/audit/lote-01-nominal.py --lot-12
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         if: always()
         with:
@@ -50,4 +58,6 @@ jobs:
             audit-lote-01/
             audit-lote-08/
             audit-lote-10/
+            audit-lote-11/
+            audit-lote-12/
           retention-days: 7
