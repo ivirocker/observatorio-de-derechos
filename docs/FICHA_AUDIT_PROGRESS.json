@@ -6113,7 +6113,7 @@
     "pr": 49,
     "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
     "basePriorHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
-    "status": "testing; no publicar",
+    "status": "CI conjunta superada en ce64db7d; conservada en revisión posterior; sin publicar",
     "runs": [
       {
         "id": 47660386904,
@@ -6203,6 +6203,73 @@
       ],
       "source": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-40.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     },
-    "notes": "Tres correcciones de contenido: dos cuantías/condiciones de 2020 y explicación acreditada de las tres plazas no cubiertas; corrección técnica de guardia opcional. Pruebas nuevas unitarias/E2E. No repetir fuentes aplazadas. No sumar cotejos previamente contados, mantener 13982 y 40 actos. Sin nueva adquisición ni publicación."
+    "notes": "Tres correcciones de contenido: dos cuantías/condiciones de 2020 y explicación acreditada de las tres plazas no cubiertas; corrección técnica de guardia opcional. Pruebas nuevas unitarias/E2E. No repetir fuentes aplazadas. No sumar cotejos previamente contados, mantener 13982 y 40 actos. Sin nueva adquisición ni publicación.",
+    "validation": {
+      "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+      "runs": [
+        47660386904,
+        47660386869,
+        47660387045
+      ],
+      "unitIntegrationPassed": 218,
+      "e2ePassed": 105,
+      "readingAids": "45/45",
+      "nominalActs": 40,
+      "nominalMatched": 13982,
+      "nominalJob": 146116336289,
+      "applicationJob": 146116362829
+    }
+  },
+  "lote16": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
+    "baseValidatedHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
+    "status": "testing; no publicar",
+    "runs": [
+      {
+        "id": 47660919831,
+        "name": "Verificar memoria del proyecto",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47660919826,
+        "name": "Verificar aplicación",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "changedFiles": [
+      "shared/data/reviewed-congress-facts.ts",
+      "src/data/readable-sources.ts",
+      "tests/unit/citizen-vote-summary.test.ts",
+      "tests/unit/readable-sources.test.ts"
+    ],
+    "entries": [
+      {
+        "identity": "congreso-14-20200204-s5-v3",
+        "finding": "Artículo 2 RDL1/2020 exige media de tasas interanuales del IPC general diciembre 2019–noviembre 2020 superior a 0,9%. INE IPC diciembre 2020 p.3, contrastada visualmente: 0,8; 1,1; 0,7; 0,0; −0,7; −0,9; −0,3; −0,6; −0,5; −0,4; −0,8; −0,8. Suma −2,4 puntos /12 = −0,2% aproximado, tasas publicadas redondeadas. No se cumplió condición; no confundir con compensación de 2021.",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501#a2",
+          "https://www.ine.es/daco/daco42/daco421/ipc1220.pdf#page=3"
+        ],
+        "remaining": [
+          "Comparación jurídica integral y reformas posteriores; CI de texto y enlaces"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v4",
+        "finding": "Artículo 3.Dos RDL2/2020 toma como referencia estimación avance del INE. Nota oficial de 31/01/2020 p.1 confirma crecimiento anual 2019 de 2,0%, inferior a primer escalón 2,1%. No se activa incremento adicional ligado a PIB según ese dato, sin excluir otros ajustes ni afirmar pago individual.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-909&lang=es",
+          "https://ine.es/daco/daco42/daco4214/cntr0419a.pdf#page=1"
+        ],
+        "remaining": [
+          "Comparación jurídica integral y reformas posteriores; CI de texto y enlaces"
+        ]
+      }
+    ],
+    "notes": "Dos campos económicos pendientes aclarados con fuentes estadísticas primarias, no mera redacción. Se permiten exactamente dos PDF INE con localizador y sin query; pruebas rechazan archivos genéricos, JSON y hosts impostores. No se han modificado datos nominales. Cotejos acumulados 40/45 y 13982 registros, no sumar repetidos. Sin nuevas adquisiciones ni publicación; fuentes aplazadas intactas. Composición externa integral restante no acreditada en esta ejecución."
   }
 }
