@@ -363,3 +363,7 @@ PR 51: revisión 822a67ee768a3ca931d95a818303040c65bda30b validada sin errores (
 ## Cierre PR 51 — publicación acreditada
 
 PR 51 integrada y publicada con autorización expresa, head c11bcf3e133e89385be4d874f4de46328f2b92f4; revisión pública 2bf54048e3ee10ce27bb06cbbe49689abb471bb3, ejecución 47678456802 exitosa a 2026-12-06T17:24:11Z. Jobs 146173650502 (227 pruebas unitarias/integración y 106 Playwright, 48 fichas) y 146174853144 (HTTPS y revisión exacta). Memoria 47678456834 correcta. Consultar fichaPolicyMigration.publication y activePending en DAILY_AUDIT_STATE.json. Preservar el corte anterior de auditoría jurídica y evidencias nominales; no repetir la publicación. Próximo control: ejecución real programada, no confundir con las pruebas simuladas. El commit de cierre solo cambia docs; no dispara otro despliegue. Toda nueva corrección del auditor requiere autorización independiente.
+
+## Rendimiento 1–2 (2026-12-06)
+
+Reanudar desde [informe de optimización](PERFORMANCE_PHASES_1_2.md) y PR de la rama `perf/fases-1-2-pruebas-cache`. Comprobar CI y mediciones de ese head; no interferir con PR 52 ni publicar. La memoria diaria del Auditor no cambia.

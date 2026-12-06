@@ -241,3 +241,7 @@
 - 2026-12-05: propuesta de ajustes responsive y matriz de regresión de todas las vistas; pendiente de CI y revisión física.
 
 - 2026-12-05: tarjetas compartidas en Votaciones y Novedades; misma cuadrícula, accesibilidad y gestos, distinguiendo fecha del hecho y de la votación. Pendiente CI y publicación.
+
+## 2026-12-06 — rendimiento 1–2 (preparado)
+
+- CI documental acotada, cancelación de auditorías de PR obsoletas y caché compartida de originales oficiales, con pruebas y telemetría. [Informe](docs/PERFORMANCE_PHASES_1_2.md). NO PUBLICAR.

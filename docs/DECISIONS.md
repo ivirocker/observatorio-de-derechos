@@ -311,3 +311,7 @@ Se carga el módulo de reconciliación de votaciones mediante importación diná
 ## Alcance material del Observatorio (2026-12-05)
 
 Se separa adquisición de publicación, con decisión por acto y motivo conservado. Se elige un criterio conservador: no basta mencionar un derecho o colectivo, ni tener resultado favorable, ni pertenecer a un expediente relevante; se precisa una decisión material. Las mociones y PNL se excluyen incluso si fueron aprobadas. Los procedimientos auxiliares de decretos quedan fuera de las fichas, sin borrar sus antecedentes. Los nuevos actos ambiguos esperan evidencia; el número público puede crecer más lentamente. Favoritos de actos retirados se preservan localmente y sus rutas explican el alcance. Ver APP-017 y shared/data/congress-scope.ts.
+
+## Rendimiento 1–2: clasificación conservadora y caché documental compartida
+
+Decisión preparada el 2026-12-06: [contrato y evidencias](PERFORMANCE_PHASES_1_2.md). No omitir controles de datos/código; caché opcional, fresca, acotada, de fuentes públicas; fechas y huellas originales preservadas. Alternativa descartada: reutilizar ciegamente CI o persistir catálogos recientes. Sin cambio de costes ni autorización de publicación.
