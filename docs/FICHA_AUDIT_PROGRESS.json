@@ -5619,7 +5619,7 @@
     "pr": 49,
     "head": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
     "basePriorHead": "6b1fca287e15bc24192670151847919986c90585",
-    "status": "testing; no publicar",
+    "status": "CI conjunta superada, cuatro cotejos confirmados; conservada en revisión posterior; sin publicar",
     "runs": [
       {
         "id": 47659365244,
@@ -5640,12 +5640,7 @@
         "conclusion": null
       }
     ],
-    "nominalPending": [
-      "congreso-15-20260930-s202-v10",
-      "congreso-15-20260929-s201-v1",
-      "congreso-15-20260929-s201-v2",
-      "congreso-14-20230214-s234-v1"
-    ],
+    "nominalPending": [],
     "nominalRun": {
       "head": "24d72ae0fe9f49e89e6086070fbb44659a46931a",
       "note": "Cuatro actos con registro nominal almacenado; el aplazamiento de otras fuentes documentales sigue vigente."
@@ -5674,6 +5669,417 @@
         ]
       }
     ],
-    "notes": "Comparador separa solo anotación oficial en fila no vota; conserva texto íntegro en pdfAnnotations. Regresiones sintéticas de grupo, sentido, anotación desconocida y duplicado. Se lanzan cuatro nuevos cotejos por fuentes nominales independientes, sin reabrir expedientes bloqueados. No publicar ni contar revisiones incompletas."
+    "notes": "Comparador separa solo anotación oficial en fila no vota; conserva texto íntegro en pdfAnnotations. Regresiones sintéticas de grupo, sentido, anotación desconocida y duplicado. Se lanzan cuatro nuevos cotejos por fuentes nominales independientes, sin reabrir expedientes bloqueados. No publicar ni contar revisiones incompletas.",
+    "validation": {
+      "head": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
+      "runs": [
+        47659365319,
+        47659365324,
+        47659365244
+      ],
+      "unitIntegrationPassed": 217,
+      "e2ePassed": 104,
+      "readingAids": "45/45",
+      "annotationRepair": "both 350/350, annotations retained"
+    },
+    "nominalVerified": {
+      "head": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
+      "runId": 47659365244,
+      "jobId": 146113103047,
+      "artifactId": 15991572539,
+      "artifactSha256": "2511ed6035c23fc38eef7870392350c75460a95339398cd6562ba63341953bed",
+      "matched": 1399,
+      "records": [
+        {
+          "identity": "congreso-15-20260930-s202-v10",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "8eb54aa2a790431154d3ce8673065349c4a3a6b6176493ad8111f115ae1daa49",
+          "storedSha256": "8eb54aa2a790431154d3ce8673065349c4a3a6b6176493ad8111f115ae1daa49",
+          "pdfSha256": "8ccce9b43237a08462746a726ae985c21180fa75063fcf915a31cfc20a6089ce",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion202/20260930/Votacion010/VOT_20260930153548.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion202/20260930/Votacion010/VOT_20260930153609.json",
+          "representation": {
+            "GP": 137,
+            "GS": 121,
+            "GMx": 9,
+            "GR": 7,
+            "GSUMAR": 26,
+            "GJxCAT": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5,
+            "GVOX": 32
+          },
+          "absent": 4,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 346,
+            "afavor": 34,
+            "enContra": 312,
+            "abstenciones": 0,
+            "noVotan": 4
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-15-20260929-s201-v1",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "eb288b2373696ec7ea92ac1597910ae3ab009812b68abedc5a9c69ff56d5cad7",
+          "storedSha256": "eb288b2373696ec7ea92ac1597910ae3ab009812b68abedc5a9c69ff56d5cad7",
+          "pdfSha256": "f6ade9fb637bfc6e12c3bc6fd37c9952d965b342810aa0edaf953d81f0532b17",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion201/20260929/Votacion001/VOT_20260929202710.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion201/20260929/Votacion001/VOT_20260929202712.json",
+          "representation": {
+            "GMx": 9,
+            "GSUMAR": 26,
+            "GEH Bildu": 6,
+            "GP": 137,
+            "GVOX": 32,
+            "GS": 121,
+            "GV (EAJ-PNV)": 5,
+            "GR": 7,
+            "GJxCAT": 7
+          },
+          "absent": 4,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 346,
+            "afavor": 295,
+            "enContra": 36,
+            "abstenciones": 15,
+            "noVotan": 4
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-15-20260929-s201-v2",
+          "matched": 350,
+          "pdfRows": 350,
+          "jsonRows": 350,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "bc823e079b66c9c9b87d6c795730f3010d9d416c01830b51ed4a25c9acfa7902",
+          "storedSha256": "bc823e079b66c9c9b87d6c795730f3010d9d416c01830b51ed4a25c9acfa7902",
+          "pdfSha256": "c0ed89cfeb90b7fb8488e08308067b68d6abbb9b01c5d9419a377731009ada86",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion201/20260929/Votacion002/VOT_20260929202711.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion201/20260929/Votacion002/VOT_20260929202713.json",
+          "representation": {
+            "GP": 137,
+            "GVOX": 32,
+            "GMx": 9,
+            "GSUMAR": 26,
+            "GR": 7,
+            "GS": 121,
+            "GJxCAT": 7,
+            "GEH Bildu": 6,
+            "GV (EAJ-PNV)": 5
+          },
+          "absent": 4,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 346,
+            "afavor": 173,
+            "enContra": 168,
+            "abstenciones": 5,
+            "noVotan": 4
+          },
+          "blankGroupsCount": 0
+        },
+        {
+          "identity": "congreso-14-20230214-s234-v1",
+          "matched": 349,
+          "pdfRows": 349,
+          "jsonRows": 349,
+          "allMatched": true,
+          "globalTotalsMatch": true,
+          "groupCountsMatch": true,
+          "jsonSha256": "ea3cfd35084940274091ac275ebd7fbdd7a0af9eea935d427089f3d07639b601",
+          "storedSha256": "ea3cfd35084940274091ac275ebd7fbdd7a0af9eea935d427089f3d07639b601",
+          "pdfSha256": "daa0e89e7dc86377825055da85ef5ffe596f492d951c3c978c6e6b33056d1100",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion234/20230214/Votacion001/VOT_20230302125905.pdf",
+          "jsonUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion234/20230214/Votacion001/VOT_20230302125908.json",
+          "representation": {
+            "GS": 119,
+            "GCUP-EC-GC": 33,
+            "GPlu": 12,
+            "GEH Bildu": 5,
+            "GMx": 11,
+            "GR": 13,
+            "GV (EAJ-PNV)": 6,
+            "GP": 88,
+            "GVOX": 52,
+            "GCs": 9
+          },
+          "absent": 10,
+          "officialTotals": {
+            "asentimiento": "No",
+            "presentes": 339,
+            "afavor": 149,
+            "enContra": 188,
+            "abstenciones": 2,
+            "noVotan": 10
+          },
+          "blankGroupsCount": 1
+        }
+      ],
+      "cumulativeUniqueMatches": 13982
+    }
+  },
+  "lote14": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
+    "baseValidatedHead": "01d5b5b6827ee211e78eec3cee50484f630ac6c3",
+    "status": "testing; no publicar",
+    "runs": [
+      {
+        "id": 47659868766,
+        "name": "Verificar memoria del proyecto",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47659868723,
+        "name": "Auditoría nominal y visual lote 1",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47659868627,
+        "name": "Verificar aplicación",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "entries": [
+      {
+        "identity": "congreso-14-20220125-s146-v1",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v3",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v5",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220201-s147-v3",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v1",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v2",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220609-s186-v68",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220825-s196-v2",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230124-s230-v1",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230124-s230-v3",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230214-s234-v1",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v1",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v2",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v4",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v7",
+        "finding": "Acta nominal previamente contrastada: 349 registros. BOCG XIV D-357 documenta baja Alberto Rodríguez 22/10/2021, grupo confederal 34; BOCG XV CG A-15 recoge 349 miembros al 30/05/2023; STC18/2024 anuló acuerdo de sustitución. BOCG D-430 documenta traslado de Pita 24/03/2022, confederal 33 y mixto 11. Los recuentos coinciden con la documentación histórica y la vacante no equivale a una abstención ni ausencia. Nota visible limitada a 15 actas confirmadas. La reconstrucción completa de todos los grupos por altas/bajas sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-357.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/ca/publicaciones-organo?_publicaciones_id_texto=BOCG-15-CG-A-15.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3940",
+          "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-D-430.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Validar nota y enlaces en CI",
+          "Contraste externo completo de composición de todos los grupos y revisión jurídica integral"
+        ]
+      }
+    ],
+    "remainingWithoutNominal": [
+      "congreso-15-20251119-s148-v6",
+      "congreso-xv-eficiencia-justicia-exp-121-000016",
+      "voto-congreso-2024-01-18-articulo-49",
+      "congreso-xiv-rdl-32-2021-convalidacion",
+      "congreso-xiv-imv-convalidacion-2020"
+    ],
+    "notes": "Cinco fichas editoriales carecen de registro adquirido en archivos anuales (consultados, sin coincidencias exactas); no volver a intentar las fuentes bloqueadas antes de 13/12/2026. Evidencia oficial de bajas, grupos y cierre localizada por índices y BOE; accesos directos a dos páginas Congreso fallaron, no certificar todos los enlaces. Se añade nota de vacante solo a los 15 actos de 349 registros ya cotejados. Sin nueva adquisición ni publicación; no contar revisiones parciales."
   }
 }
