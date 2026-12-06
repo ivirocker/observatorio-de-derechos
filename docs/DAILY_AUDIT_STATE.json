@@ -35,24 +35,24 @@
     "openPullRequests": [
       {
         "pr": 50,
-        "head": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
+        "head": "226640549328bfcff2510c08f0f68235c0b0dace",
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
-            "name": "Verificar memoria del proyecto",
-            "id": 47668571108,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47668571130,
+            "name": "Verificar aplicación",
+            "id": 47668801679,
             "status": "queued",
             "conclusion": null
           },
           {
-            "name": "Verificar aplicación",
-            "id": 47668571210,
+            "name": "Verificar memoria del proyecto",
+            "id": 47668801680,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47668801715,
             "status": "queued",
             "conclusion": null
           }
@@ -61,7 +61,7 @@
         "status": "testing"
       }
     ],
-    "notes": "Confirmados tres CI del head anterior, incluido filtro 19 actos excluidos, mergeable clean y verificación de memoria. Nueva evidencia BOE arts.9–13 RDL35/2020 y Orden HAC/1164/2019; amplía alcance fiscal histórico con regresiones, sin repetir comprobaciones anteriores. 15 aplazamientos respetados. 43/48 nominales y 15031 registros sin duplicar; ninguna nueva adquisición. Nueva revisión requiere CI, no publicar. Queda contraste integral de otros bloques y composición externa.",
+    "notes": "No nuevo lote programado. Nueva evidencia oficial independiente para ficha histórica RDL1/2023: art.21, DT1, DA51 LGSS. Corregido texto y añadidas regresiones; revisión de código nueva en PR50, sin recontar nominales. Se conservan 15 aplazamientos; 43/48 nominales y 15031 registros acumulados. CI anterior consultada, no atribuir éxito si no concluida; CI nuevo head pendiente. No publicar.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -99,22 +99,22 @@
     },
     "priorHeadRuns": [
       {
-        "name": "Verificar aplicación",
-        "id": 47666943714,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
         "name": "Verificar memoria del proyecto",
-        "id": 47666943727,
+        "id": 47668571108,
         "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Auditoría nominal y visual lote 1",
-        "id": 47666943784,
+        "id": 47668571130,
         "status": "completed",
         "conclusion": "success"
+      },
+      {
+        "name": "Verificar aplicación",
+        "id": 47668571210,
+        "status": "completed",
+        "conclusion": "cancelled"
       }
     ],
     "scopeAudit": {
@@ -999,11 +999,12 @@
       "priority": "historical-pending",
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
-        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
+        "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
+        "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
-      "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
+      "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
       "integrationHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
@@ -1027,7 +1028,19 @@
       },
       "publicationRun": 47662238106,
       "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "publicationHttpsVerified": true
+      "publicationHttpsVerified": true,
+      "preparedPR": 50,
+      "latestLegalEvidence": {
+        "dateMadrid": "2026-12-06",
+        "finding": "RDL 1/2023 art.21 consolidado: 110/128 euros mensuales durante 3 años, 12 de 18 meses de inscripción; DT1 régimen anterior. DA51 LGSS vigente según texto consolidado: prestación artistas y técnicos/auxiliares 120 días, 60 días en 18 meses o 180 en 6 años, 80/100% IPREM según base media superior a 60 euros, opción sobre contributiva suspendida. Vigencia desde 01/07/2023. No certificar todos los incentivos ni elegibilidad individual.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-625",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2023-625#a2-3",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2023-625#dt-1",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        ],
+        "remaining": "Otros incentivos, cambios posteriores y composición externa; CI nuevo head."
+      }
     },
     {
       "identity": "congreso-14-20230124-s230-v1",
@@ -6521,6 +6534,146 @@
         "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
         "validatedRun": 47667243780
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 1,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 1,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "226640549328bfcff2510c08f0f68235c0b0dace",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Verificar aplicación",
+              "id": 47668801679,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47668801680,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47668801715,
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "mergeable": true,
+          "status": "testing"
+        }
+      ],
+      "notes": "No nuevo lote programado. Nueva evidencia oficial independiente para ficha histórica RDL1/2023: art.21, DT1, DA51 LGSS. Corregido texto y añadidas regresiones; revisión de código nueva en PR50, sin recontar nominales. Se conservan 15 aplazamientos; 43/48 nominales y 15031 registros acumulados. CI anterior consultada, no atribuir éxito si no concluida; CI nuevo head pendiente. No publicar.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      },
+      "validatedPrevious": {
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "runs": [
+          47667243780,
+          47667243781,
+          47667243973
+        ],
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "nominalMatchedCumulative": 15031
+      },
+      "priorHeadRuns": [
+        {
+          "name": "Verificar memoria del proyecto",
+          "id": 47668571108,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Auditoría nominal y visual lote 1",
+          "id": 47668571130,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verificar aplicación",
+          "id": 47668571210,
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "scopeAudit": {
+        "dateMadrid": "2026-12-06",
+        "rawAdded": 25,
+        "alreadyReviewed": 3,
+        "preparedNew": 3,
+        "excluded": 19,
+        "excludedIds": [
+          "congreso-14-20200220-s10-v2",
+          "congreso-14-20210128-s70-v4",
+          "congreso-14-20210128-s70-v6",
+          "congreso-14-20220203-s149-v7",
+          "congreso-14-20220203-s149-v8",
+          "congreso-15-20240110-s15-v2",
+          "congreso-15-20260916-s198-v1",
+          "congreso-15-20260916-s198-v2",
+          "congreso-15-20260916-s198-v3",
+          "congreso-15-20260916-s198-v4",
+          "congreso-15-20260916-s198-v5",
+          "congreso-15-20260916-s198-v6",
+          "congreso-15-20260916-s198-v7",
+          "congreso-15-20260916-s198-v8",
+          "congreso-15-20260916-s198-v9",
+          "congreso-15-20260916-s198-v10",
+          "congreso-15-20260916-s198-v11",
+          "congreso-15-20260916-s198-v12",
+          "congreso-15-20260916-s198-v13"
+        ],
+        "breakdown": {
+          "procedural": 4,
+          "investigation": 2,
+          "nonBinding": 13
+        },
+        "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
+        "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "validatedRun": 47667243780
+      }
     }
   ],
   "reviewPolicy": {
@@ -7070,25 +7223,25 @@
     "prepared": [
       {
         "pr": 50,
-        "head": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
+        "head": "226640549328bfcff2510c08f0f68235c0b0dace",
         "branch": "audit/lote-18-candidatas",
         "status": "testing",
         "runs": [
           {
-            "name": "Verificar memoria del proyecto",
-            "id": 47668571108,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47668571130,
+            "name": "Verificar aplicación",
+            "id": 47668801679,
             "status": "queued",
             "conclusion": null
           },
           {
-            "name": "Verificar aplicación",
-            "id": 47668571210,
+            "name": "Verificar memoria del proyecto",
+            "id": 47668801680,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47668801715,
             "status": "queued",
             "conclusion": null
           }
@@ -7154,10 +7307,10 @@
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
-          "CI de nuevo head 5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24"
+          "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
         ],
         "preparedPR": 50,
-        "pendingHead": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
+        "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -7209,10 +7362,10 @@
         "remaining": [
           "composición externa de los demás grupos",
           "fuente B-138-2 aplazada",
-          "CI de nuevo head 5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24"
+          "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
         ],
         "preparedPR": 50,
-        "pendingHead": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
+        "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -7272,10 +7425,10 @@
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
           "contrastar restantes bloques y recurso 1863-2024",
-          "CI de nuevo head 5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24"
+          "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
         ],
         "preparedPR": 50,
-        "pendingHead": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
+        "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
