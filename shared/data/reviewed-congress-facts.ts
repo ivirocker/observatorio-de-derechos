@@ -51,6 +51,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "dossier": "122/000105",
     "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
@@ -66,11 +68,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta.",
-    "proposal": "Reformar los procedimientos judiciales de familia en los que intervienen menores, con excepciones a la negociación previa en determinados supuestos, regulación de sus efectos y celebración obligatoria de vista.",
+    "proposal": "Reformar los artículos 5.3 y 7 de la LO 1/2025 y la regla tercera del artículo 770 de la Ley de Enjuiciamiento Civil. La propuesta exceptúa la negociación previa en demandas de familia que soliciten medidas sobre derechos de menores; permite considerar el inicio de la negociación como inicio del procedimiento si se admite la demanda, y exige celebrar vista.",
     "affected": "Menores y familias que intervengan en los procedimientos judiciales incluidos en la propuesta.",
     "consequence": "Se abrió la tramitación de la reforma; la votación no modificó por sí sola las reglas procesales vigentes.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "dossier": "122/000247",
     "sources": [
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52354&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "reviewedOn": "2026-12-06"
@@ -290,9 +295,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Regular las bonificaciones de abonos y títulos multiviaje de transporte público en 2026, con condiciones según servicio y ámbito territorial.",
+    "proposal": "Regular las bonificaciones de transporte en 2026. El artículo 3.2.a establece, en los núcleos de Cercanías y Rodalies sujetos a tarifa zonal, un abono mensual nominativo de 20 euros, otro de 10 euros para jóvenes nacidos entre 2000 y 2011 y abono infantil gratuito para nacidos entre 2012 y 2026; en los dos últimos casos se exige nacionalidad española o residencia legal en España.",
     "affected": "Personas usuarias de los títulos y servicios de transporte incluidos en la norma y administraciones beneficiarias de las ayudas.",
-    "consequence": "Se convalidó el decreto el 27 de enero de 2026. Las condiciones y descuentos concretos dependen del servicio, territorio y vigencia aplicable.",
+    "consequence": "Se convalidó el decreto el 27 de enero de 2026. Los abonos citados corresponden a 2026; la cobertura de otros servicios y territorios tiene sus propias condiciones. El artículo 8 regula ayudas a administraciones para descuentos en sus títulos, no una tarifa universal.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2025",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26459",
@@ -311,9 +316,11 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la convalidación y acordó derogar el real decreto-ley.",
     "proposal": "Prorrogar medidas de protección ante determinadas situaciones de vulnerabilidad, incluidas medidas de vivienda, tributación y Seguridad Social.",
     "affected": "Hogares y demás personas comprendidas en las medidas de protección y contribuyentes afectados.",
-    "consequence": "El Congreso acordó derogar el decreto el 27 de enero de 2026; el BOE indica derogación desde el 28 de enero. No permite concluir que todas las protecciones desaparecieran definitivamente: otras normas pueden regularlas.",
+    "consequence": "El Congreso acordó derogar el decreto el 27 de enero de 2026; el BOE indica derogación desde el 28 de enero. El RDL 2/2026 recuperó determinadas medidas de vulnerabilidad, incluidas suspensiones de desahucios, pero también fue derogado por acuerdo del Congreso de 26 de febrero de 2026. Estos dos rechazos no acreditan por sí solos la situación jurídica actual de cada protección.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024",
     "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-4667",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26458",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024"
     ],
@@ -1114,15 +1121,17 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 85: precisar el deber de conservar documentación contractual y precontractual de servicios financieros durante un mínimo de seis años.",
     "affected": "Clientes y entidades financieras.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 85.",
-    "dossier": "121/000134"
+    "dossier": "121/000134",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v2": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1136,17 +1145,19 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 86: modificar el artículo 42 sobre las reclamaciones que darían lugar a resolución vinculante de la Autoridad, incluido el umbral económico.",
     "affected": "Clientes con reclamaciones y entidades financieras.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 86.",
     "dossier": "121/000134",
     "contentPending": true,
-    "detailReason": "El extracto mezcla las cifras de la redacción y de la propuesta; falta verificar el umbral exacto."
+    "detailReason": "El extracto mezcla las cifras de la redacción y de la propuesta; falta verificar el umbral exacto.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v3": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1184,15 +1195,17 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 119: delimitar cuándo una cláusula podía considerarse abusiva a efectos del proyecto, mediante determinados precedentes judiciales.",
     "affected": "Clientes con contratos financieros y entidades financieras.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 119.",
-    "dossier": "121/000134"
+    "dossier": "121/000134",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v5": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1252,15 +1265,17 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
     "proposal": "Enmienda 151: incorporar el personal de los servicios de reclamaciones a la nueva Autoridad, posibilidad de pedir permanecer en el organismo anterior en quince días hábiles y compatibilizar funciones para reclamaciones pendientes.",
     "affected": "Personal de los servicios de reclamaciones.",
-    "consequence": "El cambio o bloque fue rechazado. No se incorporó mediante este acto; no equivale al rechazo del proyecto completo ni acredita un cambio vigente de derechos.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. No se deduce de ello el estado de otros expedientes ni de la normativa vigente.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=17",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=17",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
+      "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "part": "Enmienda 151.",
-    "dossier": "121/000134"
+    "dossier": "121/000134",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-14-20230518-s262-v8": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1338,7 +1353,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Reformar el subsidio por desempleo: con carácter general, 95 % del IPREM durante los primeros 180 días, 90 % durante los siguientes 180 y 80 % después (art. 278 LGSS); el subsidio para mayores de 52 años mantiene el 80 %. El artículo 1 modifica el art. 37.4 ET para permitir acumular el permiso de lactancia sin depender de un acuerdo previo.",
     "affected": "Personas desempleadas que reúnan las condiciones del subsidio y personas trabajadoras titulares del permiso de lactancia.",
-    "consequence": "La convalidación mantuvo el decreto. Las medidas tienen fechas de aplicación y regímenes transitorios distintos; no todas las personas desempleadas perciben el mismo subsidio.",
+    "consequence": "La convalidación mantuvo el decreto. La reforma del nivel asistencial se aplica con carácter general desde el 1 de noviembre de 2024: elimina el mes de espera y cambia las cuantías. La disposición transitoria tercera conserva la regulación anterior hasta la extinción del derecho en los casos previstos, incluidos hechos causantes anteriores a esa fecha. No todas las personas desempleadas perciben el mismo subsidio.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
@@ -1359,7 +1374,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
     "proposal": "Reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
     "affected": "Personas desempleadas y trabajadoras con derechos de conciliación, en los supuestos previstos.",
-    "consequence": "El decreto fue derogado tras la votación, con publicación del acuerdo el 12 de enero de 2024. Parte de las medidas se recuperaron en otro instrumento, el RDL 2/2024; no se puede atribuir a este rechazo una pérdida permanente de todas ellas.",
+    "consequence": "El decreto entró en vigor con carácter general el 21 de diciembre de 2023 y fue derogado el 12 de enero de 2024. Según su disposición final novena, la mayor parte del artículo segundo (reforma del subsidio) debía aplicarse desde el 1 de junio de 2024, fecha posterior a la derogación. El RDL 2/2024 recuperó parte de las medidas; no cabe afirmar que todas se perdieran definitivamente.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
@@ -1381,9 +1396,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Recuperar medidas de protección social y transporte; entre ellas la revalorización general del 2,8 % de las pensiones contributivas y de Clases Pasivas en 2025, con excepciones y especialidades.",
+    "proposal": "Recuperar medidas de protección social y transporte. El artículo 65 del RDL 1/2025 fijó para 2025 una subida general del 2,8 % respecto de la cuantía a 31 de diciembre de 2024, con excepciones; las pensiones no contributivas de jubilación e invalidez se fijaron en 7.905,80 euros anuales.",
     "affected": "Pensionistas, usuarios de transporte y hogares que cumplan las condiciones de las medidas de vulnerabilidad.",
-    "consequence": "La convalidación mantuvo el conjunto de medidas del RDL 1/2025. Los importes, plazos y requisitos dependen de cada disposición; no establece por sí solo las cuantías de ejercicios posteriores.",
+    "consequence": "El Congreso mantuvo el decreto. Los artículos 64 a 66 produjeron efectos económicos desde el 1 de enero de 2025 (disposición final novena), aunque el decreto entró en vigor el 30 de enero. El porcentaje del 2,8 % se refiere a 2025, no a ejercicios posteriores. Los importes y requisitos dependen de cada disposición.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2867",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
@@ -1402,9 +1417,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "rejected",
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
-    "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación, y establecer, entre otras disposiciones, una revalorización general del 2,8 % de pensiones contributivas y de Clases Pasivas para 2025.",
+    "proposal": "Prorrogar medidas de vulnerabilidad social, transporte y tributación. El artículo 79 del RDL 9/2024 fijó la revalorización general de las pensiones contributivas y de Clases Pasivas de 2025 en el 2,8 % sobre la cuantía a 31 de diciembre de 2024, con excepciones.",
     "affected": "Pensionistas, usuarios de transporte, contribuyentes y hogares incluidos en las medidas.",
-    "consequence": "El Congreso derogó este decreto; el acuerdo se publicó el 23 de enero de 2025. El RDL 1/2025 recuperó posteriormente medidas como la revalorización de pensiones; la derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
+    "consequence": "El Congreso derogó este decreto el 22 de enero; el acuerdo se publicó el 23 de enero de 2025. El artículo 65 del RDL 1/2025 recuperó la revalorización general del 2,8 %, con efectos económicos desde el 1 de enero de 2025. La derogación de este instrumento no acredita la desaparición definitiva de cada medida.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
@@ -1643,17 +1658,19 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Pleno rechazó la enmienda de devolución.",
-    "proposal": "Decidir si devolver al Gobierno el proyecto de medidas en materia de violencia vicaria.",
+    "proposal": "Se votó una enmienda a la totalidad de devolución del proyecto de ley orgánica sobre violencia vicaria (expediente 121/000106), cuyo texto inicial se publicó el 27 de julio de 2026. No se votó por separado cada medida de protección.",
     "affected": "Mujeres y menores afectados por la violencia vicaria.",
     "consequence": "El rechazo de la devolución permite que el proyecto continúe su tramitación. No supone por sí solo la entrada en vigor de las medidas.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000106&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-107-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "dossier": "121/000106",
     "contentPending": true,
-    "detailReason": "Resultado contrastado; queda pendiente la revisión completa del texto definitivo y de las enmiendas."
+    "detailReason": "Identificado el texto inicial BOCG 107-1; falta acceder al texto íntegro de la enmienda de devolución y cotejarlo con el proyecto y los hitos posteriores.",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260923-s200-v1": {
     "subject": "Variante sur Ferroviaria",
@@ -1793,11 +1810,13 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso convalidó el Real Decreto-ley 23/2026.",
-    "proposal": "Facilitar la recuperación económica de La Palma mediante medidas fiscales y financieras. El artículo 4 prevé una nueva suspensión de pagos de determinados préstamos agrícolas; el artículo 5 modifica requisitos de la prestación extraordinaria por cese de actividad de autónomos afectados.",
+    "proposal": "Facilitar la recuperación económica de La Palma: entre otras medidas, extender al ejercicio 2026 la deducción de IRPF para residentes habituales y efectivos en la isla. El artículo 4 prevé una nueva suspensión de pagos de determinados préstamos agrícolas; el artículo 5 modifica requisitos de la prestación extraordinaria por cese de actividad de autónomos afectados.",
     "affected": "Agricultores y autónomos afectados por la erupción y contribuyentes comprendidos en las medidas; también comunidades autónomas en las disposiciones de inversión.",
     "consequence": "El decreto se mantuvo tras la convalidación del 23 de septiembre. La suspensión de pagos prevista en el artículo 4 comprende, con sus requisitos, octubre de 2026 a marzo de 2027; el plazo de solicitud era hasta el 15 de octubre de 2026. No es una moratoria universal.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845",
+    "dossier": "130/000054",
     "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000054&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19845"
     ],
@@ -1819,7 +1838,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso tomó en consideración la reforma constitucional.",
     "proposal": "Permitir que Ibiza y Formentera sean circunscripciones separadas y que cada isla elija un senador propio.",
     "affected": "Electores de Ibiza y Formentera.",
-    "consequence": "El acto inició la tramitación. La reforma constitucional posterior se publicó y entró en vigor el 20 de mayo de 2026; la nueva circunscripción produce efectos desde las primeras elecciones senatoriales posteriores a su entrada en vigor.",
+    "consequence": "El acto inició la tramitación. Antes, Ibiza y Formentera compartían circunscripción; la reforma posterior del artículo 69.3 entró en vigor el 20 de mayo de 2026. La LO 2/2026 adaptó los artículos 161.2 y 165.2 de la LOREG desde el 3 de julio de 2026. La separación electoral surtirá efecto en la primera convocatoria de elecciones al Senado posterior a la reforma.",
     "resultSource": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
     "sources": [
       "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-6-2.PDF#page=1",
@@ -1837,14 +1856,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó iniciar la tramitación de la propuesta de reforma del curso de selección.",
-    "proposal": "Reorganizar la formación de aspirantes a la carrera judicial: un curso intensivo de nueve meses, compatibilizando formación y prácticas tuteladas y eliminando la fase de sustitución y refuerzo, con evaluación continua.",
+    "proposal": "Reformar el artículo 307 de la LOPJ: programa teórico-práctico de al menos nueve meses y prácticas tuteladas de al menos cuatro meses, que podrían desarrollarse simultáneamente; se elimina la fase de sustitución y refuerzo y se mantiene la evaluación continua. No fija nueve meses como duración máxima.",
     "affected": "Aspirantes a ingresar en la carrera judicial mediante el curso selectivo de la Escuela Judicial.",
     "consequence": "Se inició la tramitación de la propuesta. El acto no modifica por sí solo el artículo 307 de la Ley Orgánica del Poder Judicial ni acredita que el curso de nueve meses sea ya aplicable.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52453&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52453&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
-    ]
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-B-340-1.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000287&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "dossier": "122/000287",
+    "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260929-s201-v2": {
     "subject": "relativa a la reducción de la tasa máxima de alcohol en la conducción",
@@ -1858,13 +1881,17 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó iniciar la tramitación de la reforma de la Ley de Tráfico.",
     "proposal": "Establecer para todos los conductores una tasa máxima de alcohol de 0,1 mg/l de aire espirado (0,2 g/l en sangre), mediante la modificación de la Ley de Tráfico.",
     "affected": "Conductores de vehículos sujetos a los límites legales de alcoholemia.",
-    "consequence": "Se inició la tramitación de la proposición de ley. La toma en consideración no hizo exigible el nuevo límite; faltan los hitos de aprobación y aplicación de la reforma.",
+    "consequence": "La toma en consideración no hizo exigible el nuevo límite. Como referencia histórica, el artículo 20 del Reglamento General de Circulación en su versión de 26 de junio de 2026 fijaba 0,25 mg/l en aire para el régimen general y 0,15 mg/l para determinados profesionales y noveles; el artículo 14 de la Ley de Tráfico establecía tasa cero para menores. No se afirma la vigencia actual ni la modificación de estas excepciones sin comprobar los hitos posteriores.",
     "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52454&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
       "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52454&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-358-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-358-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=0#a20",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722&p=20251204&tn=0#a14",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=122%2F000300&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
-    "dossier": "122/000300"
+    "dossier": "122/000300",
+    "reviewedOn": "2026-12-06"
   }
 };
 const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
