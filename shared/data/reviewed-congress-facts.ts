@@ -13,6 +13,85 @@ export type ReviewedCongressFact = {
 };
 export const congressFactsReviewedOn='2026-12-05';
 export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>> = {
+  "congreso-14-20210128-s70-v5": {
+    "subject": "Real Decreto-ley 35/2020,",
+    "heading": "Convalidación o derogación",
+    "tallies": [
+      288,
+      5,
+      54
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 35/2020.",
+    "proposal": "Medidas temporales de apoyo a actividades económicas durante la pandemia. Los artículos 1 a 4 regulaban solicitudes de reducción de renta del 50 % o moratoria de locales e industrias, según el tipo de arrendador y los requisitos de actividad. El artículo 7 establecía exoneraciones de cotización para determinados ERTE.",
+    "affected": "Autónomos, pymes y arrendadores de locales de negocio e industrias; empresas y trabajadores de las actividades comprendidas en las medidas de empleo.",
+    "consequence": "En ausencia de acuerdo, frente a empresas, entidades públicas o grandes tenedores, el artículo 1 preveía reducción del 50 % o moratoria durante el estado de alarma y hasta cuatro meses adicionales. La solicitud debía formularse antes del 31 de enero de 2021; la suspensión de actividad o una caída de facturación de al menos el 75 % eran condiciones del artículo 3, junto con otros requisitos. Para otros arrendadores el artículo 2 preveía solicitar aplazamiento, no una rebaja obligatoria general. Son medidas históricas, no una ayuda abierta actualmente. El artículo 8 fue derogado por el RDL 5/2021.",
+    "dossier": "130/000036",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1612",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16823",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1612",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-3946",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-74.PDF#page=38"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 35/2020",
+      "publishedOn": "2020-12-23",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16823"
+    },
+    "reviewedOn": "2026-12-06"
+  },
+  "congreso-14-20230207-s231-v2": {
+    "subject": "de Parques Nacionales, sobre las medidas precisas",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [
+      148,
+      190,
+      4
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó tomar en consideración la proposición de ley.",
+    "proposal": "Modificar el apartado primero de la disposición adicional séptima de la Ley 30/2014, fijando diciembre de 2023 como límite de adaptación de parques existentes, con acuerdos voluntarios con titulares de derechos o procedimientos de expropiación o rescate en su defecto. La iniciativa también proponía conservar los acuerdos voluntarios anteriores.",
+    "affected": "Titulares de derechos y propietarios afectados por la adaptación de parques nacionales, así como personas que practicaban actividades recreativas reguladas en ellos.",
+    "consequence": "La propuesta fue rechazada el 7 de febrero de 2023, por lo que este acto no amplió el plazo ni autorizó la caza o pesca recreativas. La ley de referencia y sus restricciones deben consultarse por separado; no se atribuye al rechazo un cambio jurídico.",
+    "dossier": "122/000110",
+    "resultSource": "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-1.PDF#page=2",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-2.PDF#page=1",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588"
+    ],
+    "reviewedOn": "2026-12-06"
+  },
+  "congreso-15-20240110-s15-v1": {
+    "subject": "Real Decreto-ley 6/2023,",
+    "heading": "Convalidación o derogación",
+    "tallies": [
+      172,
+      171,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 6/2023.",
+    "proposal": "Mantener las medidas de digitalización de la justicia y reformas procesales, junto con disposiciones de función pública, régimen local y mecenazgo. El artículo 59 contemplaba atención telemática a la ciudadanía cuando la solicitase y fuera posible por la naturaleza del trámite, con protección de datos y acceso seguro.",
+    "affected": "Personas usuarias de la justicia, profesionales, empleados públicos y destinatarios de las restantes medidas del decreto.",
+    "consequence": "El decreto ya estaba publicado y la convalidación lo mantuvo. La disposición final novena fijó fechas de entrada en vigor distintas por bloques. La atención telemática del artículo 59 no equivalía a un derecho incondicional a celebrar cualquier juicio por videoconferencia. Se describe el texto original; falta cotejar reformas posteriores y vigencia de cada artículo.",
+    "contentPending": true,
+    "detailReason": "Pendiente comparación completa de los distintos libros y reformas posteriores; no certificar vigencia global.",
+    "dossier": "130/000001",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-665",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-665",
+      "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-16.PDF#page=8"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 6/2023",
+      "publishedOn": "2023-12-20",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758"
+    },
+    "reviewedOn": "2026-12-06"
+  },
   "congreso-14-20230214-s234-v1": {
     "subject": "para incluir como inelegibles a los prófugos de la justicia",
     "heading": "Toma en consideración de Proposiciones de Ley",
