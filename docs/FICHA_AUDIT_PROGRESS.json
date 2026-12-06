@@ -17,9 +17,7 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345#au"
           ],
           "remaining": [
-            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-            "Verificar actualización de fuentes y nota ciudadana tras publicación"
+            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -60,17 +58,26 @@
             "representationSum": 350,
             "nominalNamesPresentInPdf": 350,
             "blankGroups": [],
-            "groupResolution": "No hay registros con grupo vacío"
+            "groupResolution": "No hay registros con grupo vacío",
+            "individualComparison": {
+              "runId": 47647472192,
+              "matched": 350,
+              "missing": 0,
+              "extra": 0,
+              "differences": 0,
+              "duplicates": 0,
+              "method": "Nombre, grupo y sentido, incluidas ausencias; PDF/JSON originales"
+            }
           },
           "visualReview": {
             "state": "passed",
-            "runId": 47641069163,
+            "runId": 47647472192,
             "widths": [
               320,
               390,
               1280
             ],
-            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+            "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
           }
         },
         {
@@ -83,9 +90,7 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633#au"
           ],
           "remaining": [
-            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-            "Verificar actualización de fuentes y nota ciudadana tras publicación"
+            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -126,17 +131,26 @@
             "representationSum": 350,
             "nominalNamesPresentInPdf": 350,
             "blankGroups": [],
-            "groupResolution": "No hay registros con grupo vacío"
+            "groupResolution": "No hay registros con grupo vacío",
+            "individualComparison": {
+              "runId": 47647472192,
+              "matched": 350,
+              "missing": 0,
+              "extra": 0,
+              "differences": 0,
+              "duplicates": 0,
+              "method": "Nombre, grupo y sentido, incluidas ausencias; PDF/JSON originales"
+            }
           },
           "visualReview": {
             "state": "passed",
-            "runId": 47641069163,
+            "runId": 47647472192,
             "widths": [
               320,
               390,
               1280
             ],
-            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+            "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
           }
         },
         {
@@ -148,8 +162,7 @@
             "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
           ],
           "remaining": [
-            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-            "Verificar actualización de fuentes y nota ciudadana tras publicación"
+            "Completar comprobaciones jurídicas y documentales integrales aplicables; no certificar todos los artículos por el cotejo nominal."
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -200,17 +213,26 @@
                 "vote": "Sí"
               }
             ],
-            "groupResolution": "Altas en GCUP-EC-GC al día siguiente; BOCG-14-D-30. Mantener sin adscripción el día 4."
+            "groupResolution": "Altas en GCUP-EC-GC al día siguiente; BOCG-14-D-30. Mantener sin adscripción el día 4.",
+            "individualComparison": {
+              "runId": 47647472192,
+              "matched": 350,
+              "missing": 0,
+              "extra": 0,
+              "differences": 0,
+              "duplicates": 0,
+              "method": "Nombre, grupo y sentido, incluidas ausencias; PDF/JSON originales"
+            }
           },
           "visualReview": {
             "state": "passed",
-            "runId": 47641069163,
+            "runId": 47647472192,
             "widths": [
               320,
               390,
               1280
             ],
-            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+            "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
           }
         },
         {
@@ -222,8 +244,7 @@
             "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=34570&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
           ],
           "remaining": [
-            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-            "Verificar actualización de fuentes y nota ciudadana tras publicación"
+            "Completar comprobaciones jurídicas y documentales integrales aplicables; no certificar todos los artículos por el cotejo nominal."
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -274,17 +295,26 @@
                 "vote": "Sí"
               }
             ],
-            "groupResolution": "Altas en GCUP-EC-GC al día siguiente; BOCG-14-D-30. Mantener sin adscripción el día 4."
+            "groupResolution": "Altas en GCUP-EC-GC al día siguiente; BOCG-14-D-30. Mantener sin adscripción el día 4.",
+            "individualComparison": {
+              "runId": 47647472192,
+              "matched": 350,
+              "missing": 0,
+              "extra": 0,
+              "differences": 0,
+              "duplicates": 0,
+              "method": "Nombre, grupo y sentido, incluidas ausencias; PDF/JSON originales"
+            }
           },
           "visualReview": {
             "state": "passed",
-            "runId": 47641069163,
+            "runId": 47647472192,
             "widths": [
               320,
               390,
               1280
             ],
-            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+            "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
           }
         },
         {
@@ -296,9 +326,7 @@
             "https://www.boe.es/eli/es/lo/2021/03/24/3/con"
           ],
           "remaining": [
-            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
-            "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
-            "Verificar actualización de fuentes y nota ciudadana tras publicación"
+            "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
           ],
           "publicationChecks": {
             "presentInValidatedCatalog": true,
@@ -354,17 +382,26 @@
             "representationSum": 350,
             "nominalNamesPresentInPdf": 350,
             "blankGroups": [],
-            "groupResolution": "No hay registros con grupo vacío"
+            "groupResolution": "No hay registros con grupo vacío",
+            "individualComparison": {
+              "runId": 47647472192,
+              "matched": 350,
+              "missing": 0,
+              "extra": 0,
+              "differences": 0,
+              "duplicates": 0,
+              "method": "Nombre, grupo y sentido, incluidas ausencias; PDF/JSON originales"
+            }
           },
           "visualReview": {
             "state": "passed",
-            "runId": 47641069163,
+            "runId": 47647472192,
             "widths": [
               320,
               390,
               1280
             ],
-            "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+            "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
           }
         }
       ],
@@ -1260,7 +1297,9 @@
           "previousFailure": {
             "runId": 47647083735,
             "reason": "Doble escape de regex; no detectaba filas PDF, sin discrepancia documental acreditada"
-          }
+          },
+          "state": "resolved",
+          "resolvedRun": 47647472192
         },
         "publication": {
           "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
@@ -1272,7 +1311,7 @@
           "publicCatalogCount": 45,
           "postPublicationNoteCheckPending": false,
           "postPublicationBrowser": {
-            "runId": 47647083735,
+            "runId": 47647472192,
             "passed": 15,
             "notesPassed": 6,
             "widths": [
@@ -1282,6 +1321,82 @@
             ],
             "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a"
           }
+        },
+        "individualComparison": {
+          "state": "passed",
+          "runId": 47647472192,
+          "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+          "artifactId": 15987045918,
+          "artifactSha256": "e130fa23cef3ac3cd9987996342bfeb3dfabb5a92d93cff06caa42bb241e0556",
+          "matched": 1750,
+          "results": [
+            {
+              "id": "2020-02-04-s5-v3",
+              "pdfRows": 350,
+              "jsonRows": 350,
+              "matched": 350,
+              "duplicates": [],
+              "missing": [],
+              "extra": [],
+              "differences": [],
+              "allMatched": true,
+              "jsonSha256": "7941012e0b1906485275ec58fe9f653bb12040120659d9c63cb5c8a7b59f501e",
+              "pdfSha256": "940ccbe401a05169fbcb8faa84c339f9ceb080be179ecd12f0735a10f5dfcd4f"
+            },
+            {
+              "id": "2020-02-04-s5-v4",
+              "pdfRows": 350,
+              "jsonRows": 350,
+              "matched": 350,
+              "duplicates": [],
+              "missing": [],
+              "extra": [],
+              "differences": [],
+              "allMatched": true,
+              "jsonSha256": "161141f514ab77c0e7909001072073e3f9475c1f7fce1fccfa59df377f448a61",
+              "pdfSha256": "2348b4fe24c444b1f2df9d41a7e1fcb69cf3d00a4d1f26332d42b463c99cecf2"
+            },
+            {
+              "id": "2020-02-18-s8-v2",
+              "pdfRows": 350,
+              "jsonRows": 350,
+              "matched": 350,
+              "duplicates": [],
+              "missing": [],
+              "extra": [],
+              "differences": [],
+              "allMatched": true,
+              "jsonSha256": "e8700c53bcfc681e9bb2f22b7f4c909a5009bdb29a5af3630e1859f25b934359",
+              "pdfSha256": "20ae130268cec6fa6db3abd2a534f30bb3b19bde9f4caba4fb86149e57aa9a3b"
+            },
+            {
+              "id": "2020-10-15-s50-v16",
+              "pdfRows": 350,
+              "jsonRows": 350,
+              "matched": 350,
+              "duplicates": [],
+              "missing": [],
+              "extra": [],
+              "differences": [],
+              "allMatched": true,
+              "jsonSha256": "22caabd07d120e57b703d77b4217fb2af32108d62abf8718165a33fb1b825220",
+              "pdfSha256": "a7fe51c80f0331c562e7dfbfdeea3d0008b3c59eb815ed5a8f8d786ccd98f7b4"
+            },
+            {
+              "id": "2021-03-18-s85-v12",
+              "pdfRows": 350,
+              "jsonRows": 350,
+              "matched": 350,
+              "duplicates": [],
+              "missing": [],
+              "extra": [],
+              "differences": [],
+              "allMatched": true,
+              "jsonSha256": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
+              "pdfSha256": "0aac615029ca28955738998e255d023a73526f43a5b40f258f4cd12333065e5f"
+            }
+          ],
+          "limitation": "Cotejo PDF/JSON completo, no equivale a certificar todos los aspectos jurídicos o composición histórica por una fuente externa al acto."
         }
       }
     }
@@ -3329,6 +3444,51 @@
         "pr": 44
       }
     ],
-    "publication": "pending CI and explicit authorization; encargo 034"
+    "publication": "CI PR44 superada (47647312038,47647312057); pendiente autorización explícita y prueba de integración"
+  },
+  "lote03": {
+    "reviewedOn": "2026-12-06",
+    "entries": [
+      {
+        "identity": "congreso-15-20260922-s199-v1",
+        "finding": "Expediente 122/000247; BOCG 297-1, artículos 1 y 2: reforma arts. 5.3 y 7 LO 1/2025 y regla tercera art. 770 LEC; excepciones de negociación previa, efectos de su inicio condicionados a admisión de demanda y vista preceptiva. Toma en consideración 340/7/0, sin cambio legal por el acto.",
+        "sources": [
+          "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-297-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000247&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Cotejo nominal PDF/JSON",
+          "Estado posterior del expediente y comparación jurídica completa"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260922-s199-v2",
+        "finding": "Localizados expediente 122/000105 y publicación inicial BOCG 117-1 de 31/05/2024, distinta de la toma en consideración de 22/09/2026. Añadidos enlaces y lectura específica sin afirmar derecho reconocido.",
+        "sources": [
+          "https://www.congreso.es/es/proposiciones-de-ley?_iniciativas_id=122%2F000105&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-117-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ],
+        "remaining": [
+          "Texto íntegro de propuesta (consulta directa falló; localizado en índice y extractos oficiales)",
+          "Cotejo nominal",
+          "Estado posterior y comparación jurídica"
+        ]
+      },
+      {
+        "identity": "congreso-15-20240620-s49-v19",
+        "finding": "DT tercera RDL 2/2024: régimen anterior para subsidios ya solicitados/reconocidos/suspendidos y hechos causantes anteriores a 01/11/2024, en términos legales; art. 278 cuantías; resolución convalidación 20/06/2024. Se añade precisión de transición.",
+        "sources": [
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+        ],
+        "remaining": [
+          "Cotejo nominal",
+          "Comparación integral y cambios posteriores"
+        ]
+      }
+    ],
+    "pr": 45,
+    "head": "1d7146479ac668438959ac42820a707852d3573a",
+    "status": "testing; no publicar"
   }
 }
