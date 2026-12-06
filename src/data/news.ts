@@ -85,6 +85,12 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
       }
     }
     const reviewed=vote.explanation?.fact;
+    if (reviewed?.reviewedOn && reviewed.outcome===vote.outcome) {
+      const proof=withoutSenate([reviewed.resultSource,...reviewed.sources]);
+      if (proof.length) add({id:'correction:review:'+vote.id+':'+reviewed.reviewedOn,kind:'correction',date:reviewed.reviewedOn,title,
+        description:'Cotejo editorial del objeto, colectivos y resultado formal del acto. No implica un cambio legal nuevo.',
+        voteId:vote.id,sources:proof,reviewedOn:reviewed.reviewedOn});
+    }
     if (reviewed?.law && reviewed.outcome===vote.outcome) {
       const law=reviewed.law;
       const publication=withoutSenate([law.source]);
