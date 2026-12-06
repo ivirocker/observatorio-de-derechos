@@ -6225,19 +6225,25 @@
     "pr": 49,
     "head": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
     "baseValidatedHead": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
-    "status": "testing; no publicar",
+    "status": "Conservada en revisión posterior; comprobar CI final",
     "runs": [
       {
         "id": 47660919831,
         "name": "Verificar memoria del proyecto",
-        "status": "queued",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47660919850,
+        "name": "Auditoría nominal y visual lote 1",
+        "status": "in_progress",
         "conclusion": null
       },
       {
         "id": 47660919826,
         "name": "Verificar aplicación",
-        "status": "queued",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "cancelled"
       }
     ],
     "changedFiles": [
@@ -6270,6 +6276,165 @@
         ]
       }
     ],
-    "notes": "Dos campos económicos pendientes aclarados con fuentes estadísticas primarias, no mera redacción. Se permiten exactamente dos PDF INE con localizador y sin query; pruebas rechazan archivos genéricos, JSON y hosts impostores. No se han modificado datos nominales. Cotejos acumulados 40/45 y 13982 registros, no sumar repetidos. Sin nuevas adquisiciones ni publicación; fuentes aplazadas intactas. Composición externa integral restante no acreditada en esta ejecución."
+    "notes": "Dos campos económicos pendientes aclarados con fuentes estadísticas primarias, no mera redacción. Se permiten exactamente dos PDF INE con localizador y sin query; pruebas rechazan archivos genéricos, JSON y hosts impostores. No se han modificado datos nominales. Cotejos acumulados 40/45 y 13982 registros, no sumar repetidos. Sin nuevas adquisiciones ni publicación; fuentes aplazadas intactas. Composición externa integral restante no acreditada en esta ejecución.",
+    "independentConfirmation": {
+      "ipcRates": [
+        0.8,
+        1.1,
+        0.7,
+        0,
+        -0.7,
+        -0.9,
+        -0.3,
+        -0.6,
+        -0.5,
+        -0.4,
+        -0.8,
+        -0.8
+      ],
+      "period": "2019-12 a 2020-11",
+      "meanPercent": -0.2,
+      "publishedRatesRounded": true,
+      "pibAdvancePercent": 2,
+      "sourceVisualVerified": true,
+      "notes": "Contrastados visualmente INE IPC diciembre 2020 p.3 y avance CNTR 31/01/2020 p.1, y BOE textos de RDL1/2020 y RDL2/2020. Confirmadas correcciones concurrentes; no duplicarlas."
+    }
+  },
+  "lote17": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
+    "basePriorHead": "1ffa451c6631d7cd55e494f6faf99ce255bc8f8f",
+    "status": "testing; no publicar",
+    "runs": [
+      {
+        "id": 47661256618,
+        "name": "Verificar aplicación",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47661256727,
+        "name": "Auditoría nominal y visual lote 1",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47661256624,
+        "name": "Verificar memoria del proyecto",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "entries": [
+      {
+        "identity": "congreso-14-20210318-s85-v1",
+        "finding": "BOCG XIV D-250 p.6: baja de Pablo Cambronero Piqueras de Ciudadanos y alta en Mixto efectivas 17/03/2021; composición publicada al 22/03 Ciudadanos 9 y Mixto 10. En acta del 18/03 y JSON original se conserva Ciudadanos 10, Mixto 9; Cambronero aparece con Sí telemático en Ciudadanos en los tres actos. No se conoce causa administrativa de diferencia; no atribuir motivo. Ordenar esos dos grupos según adscripción formal documentada, conservar recuentos oficiales intactos, mostrar nota y enlace. D-242 pp.3–4 confirma bajas y altas de Alonso-Cuevillas/Pagès y Borràs/Calvo y Garriga/Segura; los nuevos diputados figuran en los tres JSON y los anteriores no. Reconstrucción completa de todos los grupos sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-250.PDF#page=6",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-242.PDF#page=3",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion001/VOT_20210318133118.pdf"
+        ],
+        "remaining": [
+          "Validar orden, nota y recuentos intactos en CI",
+          "Contraste de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v11",
+        "finding": "BOCG XIV D-250 p.6: baja de Pablo Cambronero Piqueras de Ciudadanos y alta en Mixto efectivas 17/03/2021; composición publicada al 22/03 Ciudadanos 9 y Mixto 10. En acta del 18/03 y JSON original se conserva Ciudadanos 10, Mixto 9; Cambronero aparece con Sí telemático en Ciudadanos en los tres actos. No se conoce causa administrativa de diferencia; no atribuir motivo. Ordenar esos dos grupos según adscripción formal documentada, conservar recuentos oficiales intactos, mostrar nota y enlace. D-242 pp.3–4 confirma bajas y altas de Alonso-Cuevillas/Pagès y Borràs/Calvo y Garriga/Segura; los nuevos diputados figuran en los tres JSON y los anteriores no. Reconstrucción completa de todos los grupos sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-250.PDF#page=6",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-242.PDF#page=3",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion011/VOT_20210318133123.pdf"
+        ],
+        "remaining": [
+          "Validar orden, nota y recuentos intactos en CI",
+          "Contraste de todos los grupos y revisión jurídica integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v12",
+        "finding": "BOCG XIV D-250 p.6: baja de Pablo Cambronero Piqueras de Ciudadanos y alta en Mixto efectivas 17/03/2021; composición publicada al 22/03 Ciudadanos 9 y Mixto 10. En acta del 18/03 y JSON original se conserva Ciudadanos 10, Mixto 9; Cambronero aparece con Sí telemático en Ciudadanos en los tres actos. No se conoce causa administrativa de diferencia; no atribuir motivo. Ordenar esos dos grupos según adscripción formal documentada, conservar recuentos oficiales intactos, mostrar nota y enlace. D-242 pp.3–4 confirma bajas y altas de Alonso-Cuevillas/Pagès y Borràs/Calvo y Garriga/Segura; los nuevos diputados figuran en los tres JSON y los anteriores no. Reconstrucción completa de todos los grupos sigue pendiente.",
+        "sources": [
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-250.PDF#page=6",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-242.PDF#page=3",
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133123.pdf"
+        ],
+        "remaining": [
+          "Validar orden, nota y recuentos intactos en CI",
+          "Contraste de todos los grupos y revisión jurídica integral"
+        ]
+      }
+    ],
+    "compositionEvidence": {
+      "artifactId": 15991693437,
+      "artifactSha256": "e1af85416748721dec5c0921c31a0dc7ec76f6402def6b1ddeb59a209d2ae6f0",
+      "method": "SHA-256 del ZIP y JSON originales comprobados en contenedor; tres listas de 350, Counter por grupo; comprobación de filas de Cambronero, Pagès, Calvo y Segura y ausencia de salientes. BOCG D-250 y D-242 consultados mediante texto de PDF indexado; captura de páginas no accesible, no afirmar inspección visual directa del BOCG.",
+      "records": [
+        {
+          "identity": "congreso-14-20210318-s85-v1",
+          "jsonSha256": "67f17a26957aa692b22b2555f7f4b21c4b281bf1ce4d177d4929760cb33af70f",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion001/VOT_20210318133118.pdf",
+          "rollSeats": {
+            "GCs": 10,
+            "GMx": 9
+          },
+          "formalSeats": {
+            "GCs": 9,
+            "GMx": 10
+          },
+          "vote": {
+            "name": "Cambronero Piqueras, Pablo",
+            "group": "GCs",
+            "direction": "Sí",
+            "mode": "TELEMÁTICO"
+          }
+        },
+        {
+          "identity": "congreso-14-20210318-s85-v11",
+          "jsonSha256": "a9d0cddd9be5d347d5ffc52d93e61c42552500bbcabb6bf1dbffb6d3226accf5",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion011/VOT_20210318133123.pdf",
+          "rollSeats": {
+            "GCs": 10,
+            "GMx": 9
+          },
+          "formalSeats": {
+            "GCs": 9,
+            "GMx": 10
+          },
+          "vote": {
+            "name": "Cambronero Piqueras, Pablo",
+            "group": "GCs",
+            "direction": "Sí",
+            "mode": "TELEMÁTICO"
+          }
+        },
+        {
+          "identity": "congreso-14-20210318-s85-v12",
+          "jsonSha256": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
+          "pdfUrl": "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion085/20210318/Votacion012/VOT_20210318133123.pdf",
+          "rollSeats": {
+            "GCs": 10,
+            "GMx": 9
+          },
+          "formalSeats": {
+            "GCs": 9,
+            "GMx": 10
+          },
+          "vote": {
+            "name": "Cambronero Piqueras, Pablo",
+            "group": "GCs",
+            "direction": "Sí",
+            "mode": "TELEMÁTICO"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-250.PDF#page=6",
+        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-242.PDF#page=3"
+      ]
+    },
+    "notes": "No modificar registros JSON ni tallies. Tres nuevas notas y orden de dos grupos, E2E a 320/390/1280. Sin nueva adquisición; mantener acumulado 40/45 y 13982; 13 fichas con fuentes aplazadas. No sumar revisiones repetidas ni publicar."
   }
 }
