@@ -8820,7 +8820,7 @@
         47674482295,
         47674482309
       ],
-      "status": "repaired-pending-exact-head-validation",
+      "status": "pending-validation-of-repaired-tests",
       "fixes": [
         "Ocultar cronología sin actos relacionados y probar exclusión de trámite auxiliar.",
         "Advertencia de alcance única con motivo específico.",
@@ -8828,7 +8828,33 @@
         "Ventana nueva semanal independiente; persistir contador de intentos incompletos.",
         "Pruebas de novedades y de complementos opcionales."
       ],
-      "note": "La validación de la revisión final de esta PR no se presume; consultar Actions por SHA de head actual. No integrar ni publicar. Se conserva última publicación PR50."
+      "note": "Consultar Actions por SHA de head actual. No integrar ni publicar. Se conserva última publicación PR50.",
+      "followup": {
+        "head": "005cb1bcc5a843c3da70c5fe72db37786b50a449",
+        "runs": [
+          {
+            "id": 47674671902,
+            "conclusion": "success"
+          },
+          {
+            "id": 47674671945,
+            "conclusion": "failure",
+            "unitIntegrationPassed": 225,
+            "unitIntegrationFailed": 2
+          }
+        ],
+        "failedTests": [
+          "weekly: fixture esperaba repetir antes de siete días",
+          "weekly: fixture del intervalo nuevo conservaba from/to del intervalo antiguo"
+        ],
+        "passedSpecificControls": [
+          "Congress discovery after 3 failures",
+          "BOE new edition with old source resting",
+          "comparison-only gap not rechecked"
+        ],
+        "browserNotRun": true,
+        "repair": "Alinear escenarios temporales al contrato; corregir from/to de nueva ventana; comprobar contador hasta tres y reentrada exacta a los 90 días."
+      }
     }
   }
 }

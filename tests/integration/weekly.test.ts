@@ -145,13 +145,21 @@ describe('actualización semanal versionada', () => {
       expect(await read(root, weeklyRecheckPath(day))).toMatchObject({ capturedAt: stamp, comparisons: [{ block: 'a6' }] });
       expect(parseWeeklyStatus(await read(root, weeklyStatusPath), [day]).runId).toBe('274');
       expect(await acquireWeekly({ ...options, collect: async () => { throw new Error('No debe repetir el mismo día.'); } })).toBeNull();
-      const retryStamp = '2026-12-04T08:30:00.000Z';
+      expect(await acquireWeekly({ ...options, now: () => new Date('2026-12-04T08:30:00.000Z'), collect: async () => { throw new Error('No debe repetir antes de siete días'); } })).toBeNull();
+      const retryStamp = '2026-12-10T08:30:00.000Z';
       await acquireWeekly({ ...options, now: () => new Date(retryStamp), collect: async () => ({ ...emptyBatch(), pendingBoe: [] }) });
       expect(await read(root, weeklyRecheckPath(day))).toMatchObject({ capturedAt: retryStamp, comparisons: [{ block: 'a6' }] });
-      expect(await acquireWeekly({ ...options, now: () => new Date('2026-12-05T08:30:00.000Z'), collect: async () => { throw new Error('No debe repetir en descanso'); } })).toBeNull();
-      await acquireWeekly({ ...options, now: () => new Date('2026-12-11T08:30:00.000Z'), collect: async () => { throw new Error('Interrumpido'); } });
+      expect(await acquireWeekly({ ...options, now: () => new Date('2026-12-11T08:30:00.000Z'), collect: async () => { throw new Error('No debe repetir en descanso'); } })).toBeNull();
+      await acquireWeekly({ ...options, now: () => new Date('2026-12-17T08:30:00.000Z'), collect: async () => { throw new Error('Interrumpido'); } });
       expect(parseWeeklyStatus(await read(root, weeklyStatusPath), [day]).rechecks[0])
-        .toMatchObject({ end: day, snapshotAt: retryStamp, result: 'failed' });
+        .toMatchObject({ end: day, snapshotAt: retryStamp, result: 'failed', consecutiveUnresolved: 2 });
+      await acquireWeekly({ ...options, now: () => new Date('2026-12-24T08:30:00.000Z'), collect: async () => { throw new Error('Sigue inaccesible'); } });
+      expect(parseWeeklyStatus(await read(root, weeklyStatusPath), [day]).rechecks[0]).toMatchObject({consecutiveUnresolved:3,result:'failed',snapshotAt:retryStamp});
+      let calls=0;
+      expect(await acquireWeekly({ ...options, now: () => new Date('2027-03-23T08:30:00.000Z'), collect: async () => { calls++; throw Error('Aún en descanso'); } })).toBeNull();
+      expect(calls).toBe(0);
+      await acquireWeekly({ ...options, now: () => new Date('2027-03-24T08:30:00.000Z'), collect: async () => { calls++; throw Error('Reintento tras 90 días'); } });
+      expect(calls).toBe(1);
       expect(await read(root, weeklyRecheckPath(day))).toMatchObject({ capturedAt: retryStamp, comparisons: [{ block: 'a6' }] });
     });
   });
@@ -165,7 +173,7 @@ describe('actualización semanal versionada', () => {
       const calls:string[]=[];
       const result=await acquireWeekly({today:'2026-11-28',dataRoot:root,workingRoot:root,now:()=>new Date('2026-12-04T08:30:00.000Z'),collect:async(from,to)=>{
         calls.push(from+'/'+to);
-        return {...emptyBatch(),days:[{day:newest,outcome:'edition' as const,source:{...source,url:sumario.replace('20261126','20261127')},documents:0,candidates:[]}],sampled:[],comparisons:[],congress:{status:'checked' as const,links:1,votes:[]}};
+        return {...emptyBatch(),from,to,days:[{day:newest,outcome:'edition' as const,source:{...source,url:sumario.replace('20261126','20261127')},documents:0,candidates:[]}],sampled:[],comparisons:[],congress:{status:'checked' as const,links:1,votes:[]}};
       }});
       expect(calls).toEqual([newest+'/'+newest]);
       expect(result?.acquisition).toMatchObject({from:newest,to:newest});
