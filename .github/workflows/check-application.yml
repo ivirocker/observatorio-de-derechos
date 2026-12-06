@@ -37,13 +37,33 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Determinar alcance de las pruebas
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          scope=full
+          if [[ "$EVENT" == pull_request ]]; then scope=$(python3 automation/validation/ci_scope.py); fi
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "Alcance de CI: $scope" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comprobar alcance y caché documental
+        run: python3 -m unittest discover -s tests/ci -v
+      - name: Validar memoria documental
+        if: steps.scope.outputs.scope == 'documentation'
+        run: python3 .github/workflows/check_memory.py
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        if: steps.scope.outputs.scope != 'documentation'
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
+        if: steps.scope.outputs.scope != 'documentation'
       - run: npm test
+        if: steps.scope.outputs.scope != 'documentation'
       - name: Instalar Chromium de Playwright
+        if: steps.scope.outputs.scope != 'documentation'
         timeout-minutes: 2
         run: npx playwright install --only-shell chromium
       - run: npm run test:e2e
+        if: steps.scope.outputs.scope != 'documentation'
