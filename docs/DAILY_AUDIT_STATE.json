@@ -11,17 +11,551 @@
     "publication": "solo con controles superados y destino autorizado",
     "newCostsAllowed": false
   },
-  "lastAttempt": null,
+  "lastAttempt": {
+    "dateMadrid": "2026-12-06",
+    "status": "partial",
+    "inputMain": "9701bcd7b93adeb850807cf81b55eb0f4a332667",
+    "mergedCommit": "7206084d7869dc1a9930e900eb8b59a86083c83a",
+    "pr": 42,
+    "validatedHead": "68287bbc29ede446feba39af3ec99bffa356ab7e",
+    "runs": {
+      "memory": 47641835580,
+      "application": 47641835548,
+      "nominalVisual": 47641835621,
+      "publication": 47645062764
+    },
+    "artifactId": 15984766243,
+    "publicationStatus": "in_progress",
+    "scheduledAcquisitionObserved": {
+      "runId": 47613847825,
+      "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+      "conclusion": "success",
+      "latestRunNotIndependentlyEnumerated": true
+    },
+    "reviewedReports": 5,
+    "fullyReviewed": 0,
+    "correctedInIntegratedPR": 2,
+    "noChangeCounted": 0,
+    "resting": 0,
+    "reactivated": 0,
+    "notes": "Los cinco informes nominales coinciden en recuentos, presencia de nombres y huellas con la evidencia anterior; 15 comprobaciones públicas sobre la revisión anterior superadas. Falta cotejo PDF/JSON del sentido individual y comprobación de la nota tras publicación. No contar revisión sin novedades incompleta ni adelantar corte auditado."
+  },
   "lastFullyAuditedAcquisition": null,
-  "lastVerifiedPublication": null,
+  "lastVerifiedPublication": {
+    "revision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
+    "runId": 47637871826,
+    "httpsVerified": true,
+    "scope": "última publicación comprobada en esta convocatoria; nueva publicación pendiente"
+  },
   "initialResume": {
     "pr": 42,
     "head": "68287bbc29ede446feba39af3ec99bffa356ab7e",
     "reason": "Retomar auditoría previa del lote 1; comprobar de nuevo CI, evidencia documental y estado real de publicación antes de actuar.",
     "detail": "docs/FICHA_AUDIT_PROGRESS.json"
   },
-  "pending": [],
-  "history": [],
+  "pending": [
+    {
+      "identity": "congreso-14-20201015-s50-v16",
+      "priority": "resume-lote-1",
+      "remaining": [
+        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+      ],
+      "pr": 42,
+      "publicationRun": 47645062764
+    },
+    {
+      "identity": "congreso-14-20200218-s8-v2",
+      "priority": "resume-lote-1",
+      "remaining": [
+        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+      ],
+      "pr": 42,
+      "publicationRun": 47645062764
+    },
+    {
+      "identity": "congreso-14-20200204-s5-v3",
+      "priority": "resume-lote-1",
+      "remaining": [
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+      ],
+      "pr": 42,
+      "publicationRun": 47645062764
+    },
+    {
+      "identity": "congreso-14-20200204-s5-v4",
+      "priority": "resume-lote-1",
+      "remaining": [
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+      ],
+      "pr": 42,
+      "publicationRun": 47645062764
+    },
+    {
+      "identity": "congreso-14-20210318-s85-v12",
+      "priority": "resume-lote-1",
+      "remaining": [
+        "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional",
+        "Cotejo independiente línea por línea del sentido de voto en PDF, no solo nombres",
+        "Verificar actualización de fuentes y nota ciudadana tras publicación"
+      ],
+      "pr": 42,
+      "publicationRun": 47645062764
+    },
+    {
+      "identity": "congreso-15-20260930-s202-v10",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260929-s201-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260929-s201-v2",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260923-s200-v10",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260922-s199-v2",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "lectura ciudadana específica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260922-s199-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "lectura ciudadana específica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260210-s157-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260127-s156-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20260127-s156-v2",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20251119-s148-v6",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "cotejo del texto votado",
+        "desglose por grupos",
+        "representación histórica",
+        "evaluar comparación aplicable",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20250910-s130-v10",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20250212-s91-v12",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable",
+        "situación jurídica"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20250122-s89-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-xv-eficiencia-justicia-exp-121-000016",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "cotejo del texto votado",
+        "desglose por grupos",
+        "representación histórica",
+        "evaluar comparación aplicable",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20240620-s49-v19",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "voto-congreso-2024-01-18-articulo-49",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "cotejo del texto votado",
+        "desglose por grupos",
+        "representación histórica",
+        "evaluar comparación aplicable",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-15-20240110-s15-v3",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20230518-s262-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20230518-s262-v2",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20230518-s262-v4",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20230518-s262-v7",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20230214-s234-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "lectura ciudadana específica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20230124-s230-v3",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20230124-s230-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220825-s196-v2",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220609-s186-v68",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-xiv-rdl-32-2021-convalidacion",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "cotejo del texto votado",
+        "desglose por grupos",
+        "representación histórica",
+        "evaluar comparación aplicable",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220203-s149-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220203-s149-v2",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220201-s147-v3",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220125-s146-v3",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220125-s146-v5",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20220125-s146-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20210318-s85-v11",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20210318-s85-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "cotejo del texto votado",
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20210128-s70-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-xiv-imv-convalidacion-2020",
+      "priority": "historical-pending",
+      "remaining": [
+        "expediente explícito",
+        "cotejo del texto votado",
+        "desglose por grupos",
+        "representación histórica",
+        "evaluar comparación aplicable",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20200220-s10-v1",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20200211-s6-v10",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    },
+    {
+      "identity": "congreso-14-20200204-s5-v6",
+      "priority": "historical-pending",
+      "remaining": [
+        "evaluar comparación aplicable",
+        "situación jurídica",
+        "verificación documental integral"
+      ],
+      "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20"
+    }
+  ],
+  "history": [
+    {
+      "dateMadrid": "2026-12-06",
+      "status": "partial",
+      "inputMain": "9701bcd7b93adeb850807cf81b55eb0f4a332667",
+      "mergedCommit": "7206084d7869dc1a9930e900eb8b59a86083c83a",
+      "pr": 42,
+      "validatedHead": "68287bbc29ede446feba39af3ec99bffa356ab7e",
+      "runs": {
+        "memory": 47641835580,
+        "application": 47641835548,
+        "nominalVisual": 47641835621,
+        "publication": 47645062764
+      },
+      "artifactId": 15984766243,
+      "publicationStatus": "in_progress",
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunNotIndependentlyEnumerated": true
+      },
+      "reviewedReports": 5,
+      "fullyReviewed": 0,
+      "correctedInIntegratedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "notes": "Los cinco informes nominales coinciden en recuentos, presencia de nombres y huellas con la evidencia anterior; 15 comprobaciones públicas sobre la revisión anterior superadas. Falta cotejo PDF/JSON del sentido individual y comprobación de la nota tras publicación. No contar revisión sin novedades incompleta ni adelantar corte auditado."
+    }
+  ],
   "reviewPolicy": {
     "source": "prompts/033-descanso-auditoria-fichas.md",
     "consecutiveNoChangeLimit": 3,
@@ -35,5 +569,61 @@
     "closedVerifiedWithoutChanges": "skip",
     "clock": "Europe/Madrid calendar dates"
   },
-  "reviewStateByIdentity": {}
+  "reviewStateByIdentity": {
+    "congreso-14-20201015-s50-v16": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-incomplete",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": "22caabd07d120e57b703d77b4217fb2af32108d62abf8718165a33fb1b825220",
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-14-20200218-s8-v2": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-incomplete",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": "e8700c53bcfc681e9bb2f22b7f4c909a5009bdb29a5af3630e1859f25b934359",
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-14-20200204-s5-v3": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-incomplete",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": "7941012e0b1906485275ec58fe9f653bb12040120659d9c63cb5c8a7b59f501e",
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-14-20200204-s5-v4": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-incomplete",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": "161141f514ab77c0e7909001072073e3f9475c1f7fce1fccfa59df377f448a61",
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    },
+    "congreso-14-20210318-s85-v12": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-incomplete",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": "668b7a90e480d541c4546d670ea0bf4df793b0acef645e623d68731742ca17e9",
+      "lastAcquisitionRevision": null,
+      "consecutiveBlockedAttempts": 0
+    }
+  }
 }
