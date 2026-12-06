@@ -62,3 +62,17 @@ it('inventaría el catálogo público reconciliado y controla el lote documental
     expect(citizenVoteSummary({...vote, outcome:'unknown'}, inventory.initiatives).comparison?.result, id).toBeUndefined();
   }
 });
+
+
+it('conserva las precisiones materiales de pensiones y mecenazgo', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const {votes} = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const pension = votes.find(v => v.identity === 'congreso-14-20200204-s5-v3' || v.id === 'congreso-14-20200204-s5-v3' || v.aliases.includes('congreso-14-20200204-s5-v3'));
+  const justice = votes.find(v => v.identity === 'congreso-15-20240110-s15-v1' || v.id === 'congreso-15-20240110-s15-v1' || v.aliases.includes('congreso-15-20240110-s15-v1'));
+  expect(pension?.explanation?.fact?.consequence).toContain('no fue una derogación permanente');
+  expect(justice?.explanation?.fact?.consequence).toContain('del 10 % al 15 %');
+  expect(justice?.explanation?.fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a20');
+  expect(justice?.tallies).toMatchObject({for:172,against:171,abstentions:0});
+});

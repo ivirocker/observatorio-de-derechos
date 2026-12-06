@@ -17,12 +17,12 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
-    "mode": "publication-verification",
-    "status": "published-verified",
-    "publicationStatus": "Public HTTPS exact revision verified by successful GitHub Actions deployment",
-    "reviewedReports": 1,
+    "mode": "AUDITAR",
+    "status": "prepared-ci-pending",
+    "publicationStatus": "not-authorized",
+    "reviewedReports": 2,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 1,
+    "correctedInPreparedPR": 2,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -32,138 +32,33 @@
       "conclusion": "success",
       "latestRunIndependentlyEnumerated": true
     },
-    "openPullRequests": [],
-    "notes": "Deployment 47669974482 completed successfully 16:04:08Z; exact SITE_REVISION 7c2c904 verified in HTTPS job logs. Main merge-to-deployed diff only persistent memory. 219 unit/integration, 106 Playwright, 48/48 readings; data integrity, PWA and redirect checked. Direct web access unavailable; no independent browser claim. 43/48 nominal and 15031 unique records preserved; documentary review pending and 15 deferrals unchanged. No new deployment authorized.",
-    "ciRepair": {
-      "failedRun": 47664327202,
-      "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
-      "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
-      "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
-    },
-    "nominalTarget": {
-      "ids": [
-        "congreso-14-20210128-s70-v5",
-        "congreso-14-20230207-s231-v2",
-        "congreso-15-20240110-s15-v1"
-      ],
-      "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
-      "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
-      "status": "verified",
-      "runId": 47664953828,
-      "artifactId": 15993553612,
-      "newActs": 3,
-      "newMatched": 1049,
-      "discrepancies": 0,
-      "cumulativeActsIncludingPrepared": 43,
-      "cumulativeMatched": 15031
-    },
-    "validatedPrevious": {
-      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
-      "runs": [
-        47667243780,
-        47667243781,
-        47667243973
-      ],
-      "unitIntegrationPassed": 219,
-      "e2ePassed": 106,
-      "publicCatalogPrepared": 48,
-      "nominalMatchedCumulative": 15031
-    },
-    "priorHeadRuns": [
-      {
-        "name": "Verificar memoria del proyecto",
-        "id": 47668571108,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Auditoría nominal y visual lote 1",
-        "id": 47668571130,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Verificar aplicación",
-        "id": 47668571210,
-        "status": "completed",
-        "conclusion": "cancelled"
-      }
+    "openPullRequests": [
+      43,
+      44,
+      45,
+      46
     ],
-    "scopeAudit": {
-      "dateMadrid": "2026-12-06",
-      "rawAdded": 25,
-      "alreadyReviewed": 3,
-      "preparedNew": 3,
-      "excluded": 19,
-      "excludedIds": [
-        "congreso-14-20200220-s10-v2",
-        "congreso-14-20210128-s70-v4",
-        "congreso-14-20210128-s70-v6",
-        "congreso-14-20220203-s149-v7",
-        "congreso-14-20220203-s149-v8",
-        "congreso-15-20240110-s15-v2",
-        "congreso-15-20260916-s198-v1",
-        "congreso-15-20260916-s198-v2",
-        "congreso-15-20260916-s198-v3",
-        "congreso-15-20260916-s198-v4",
-        "congreso-15-20260916-s198-v5",
-        "congreso-15-20260916-s198-v6",
-        "congreso-15-20260916-s198-v7",
-        "congreso-15-20260916-s198-v8",
-        "congreso-15-20260916-s198-v9",
-        "congreso-15-20260916-s198-v10",
-        "congreso-15-20260916-s198-v11",
-        "congreso-15-20260916-s198-v12",
-        "congreso-15-20260916-s198-v13"
-      ],
-      "breakdown": {
-        "procedural": 4,
-        "investigation": 2,
-        "nonBinding": 13
-      },
-      "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
-      "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
-      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
-      "validatedRun": 47667243780
-    },
-    "documentaryEvidenceQueued": [],
+    "notes": "Sin nueva ejecución programada. PR43–46 antiguas ya incorporadas según registro; no integrar otra vez. Política esencial v1 aplicada; no reintentar fuentes aplazadas. Dos precisiones materiales preparadas, CI pendiente; resto de cola conservada. Sin recuentos nuevos ni certificación integral.",
     "documentaryEvidenceApplied": [
       {
-        "identity": "congreso-14-20220609-s186-v68",
-        "commit": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+        "identity": "congreso-15-20240110-s15-v1",
         "sources": [
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-7413",
-          "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
-        ]
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a20",
+          "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2023/diciembre/20/regimen-fiscal-entidades-sin-fines-mecenazgo.html"
+        ],
+        "finding": "IS art.20: 35→40%, fidelización 40→50%, límite de base 10→15%, ejercicios iniciados desde 2024."
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v3",
+        "sources": [
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+        ],
+        "finding": "DA única: suspensión de reglas ordinarias solo en 2020, no derogación permanente."
       }
     ],
-    "validatedCurrent": {
-      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-      "unitIntegrationPassed": 219,
-      "e2ePassed": 106,
-      "readingAids": 48,
-      "publicCatalogPrepared": 48,
-      "formalResults": 48,
-      "legalKnown": 17,
-      "partial": 42,
-      "nominalMatchedCumulative": 15031
-    },
-    "publication": {
-      "pr": 50,
-      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-      "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
-      "publicationRun": 47669974482,
-      "httpsVerified": true,
-      "unitIntegrationPassed": 219,
-      "e2ePassed": 106,
-      "publicCatalogPrepared": 48,
-      "nominalMatchedCumulative": 15031,
-      "publishedRevision": "7c2c904538f1be676395d90ffeb1e687adabc353",
-      "completedAt": "2026-12-06T16:04:08Z"
-    }
+    "base": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
+    "branch": "audit/lote-19-precisiones-esenciales",
+    "resume": "Verificar CI del nuevo head y continuar pendientes esenciales; mantener aplazamientos y los contadores sin incrementos."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -7337,6 +7232,51 @@
         "nominalActs": 43,
         "nominalEvidenceInherited": true
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "AUDITAR",
+      "status": "prepared-ci-pending",
+      "publicationStatus": "not-authorized",
+      "reviewedReports": 2,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 2,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "notes": "Sin nueva ejecución programada. PR43–46 antiguas ya incorporadas según registro; no integrar otra vez. Política esencial v1 aplicada; no reintentar fuentes aplazadas. Dos precisiones materiales preparadas, CI pendiente; resto de cola conservada. Sin recuentos nuevos ni certificación integral.",
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-15-20240110-s15-v1",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a20",
+            "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2023/diciembre/20/regimen-fiscal-entidades-sin-fines-mecenazgo.html"
+          ],
+          "finding": "IS art.20: 35→40%, fidelización 40→50%, límite de base 10→15%, ejercicios iniciados desde 2024."
+        },
+        {
+          "identity": "congreso-14-20200204-s5-v3",
+          "sources": [
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
+          ],
+          "finding": "DA única: suspensión de reglas ordinarias solo en 2020, no derogación permanente."
+        }
+      ],
+      "base": "eccd6296442f01e7bd26f6c0354fe24f51a70ac5",
+      "branch": "audit/lote-19-precisiones-esenciales",
+      "resume": "Verificar CI del nuevo head y continuar pendientes esenciales; mantener aplazamientos y los contadores sin incrementos."
     }
   ],
   "reviewPolicy": {
@@ -7882,7 +7822,7 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "published-verified",
+    "status": "prepared-ci-pending",
     "prepared": [
       {
         "pr": 51,
@@ -7903,20 +7843,17 @@
             "conclusion": "success"
           }
         ]
+      },
+      {
+        "branch": "audit/lote-19-precisiones-esenciales",
+        "status": "ci-pending",
+        "identities": [
+          "congreso-15-20240110-s15-v1",
+          "congreso-14-20200204-s5-v3"
+        ]
       }
     ],
-    "approval": {
-      "dateMadrid": "2026-12-06",
-      "source": "Explicit user authorization to publish PR51 exact head",
-      "pr": 51,
-      "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
-      "consumed": true,
-      "conditions": [
-        "All CI on exact head successful",
-        "Compatible with main"
-      ],
-      "scope": "PR51 only"
-    },
+    "approval": null,
     "legacyInFlight": {
       "runId": 47645062764,
       "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
