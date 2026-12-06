@@ -166,11 +166,13 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Adaptar el marco jurídico español al fin del periodo transitorio del Brexit; contiene medidas en materias como asistencia sanitaria y Seguridad Social.",
     "affected": "Personas, trabajadores y operadores económicos afectados por la nueva situación del Reino Unido, según cada disposición.",
-    "consequence": "El texto original del artículo 10 permitió computar determinados periodos de cotización británicos hasta el 31 de diciembre de 2020, bajo los requisitos de nacionalidad, residencia y última cotización aplicables; previó una regla específica para trabajadores fronterizos de Gibraltar. El artículo 11 reguló inicialmente la continuidad sanitaria hasta el 30 de junio de 2021 con reciprocidad y reembolso. No describe el régimen actual, que requiere revisar los acuerdos y modificaciones posteriores.",
+    "consequence": "El texto original del artículo 10 permitió computar determinados periodos de cotización británicos hasta el 31 de diciembre de 2020, bajo los requisitos de nacionalidad, residencia y última cotización aplicables; previó una regla específica para trabajadores fronterizos de Gibraltar. El artículo 11 reguló inicialmente la continuidad sanitaria hasta el 30 de junio de 2021 con reciprocidad y reembolso. No describe el régimen actual, que requiere revisar los acuerdos y modificaciones posteriores. Las órdenes posteriores prorrogaron la medida sanitaria del artículo 11 hasta el 30 de junio de 2022 y la específica de desempleo para trabajadores fronterizos de Gibraltar del artículo 10.3 hasta el 31 de diciembre de 2026 (Orden PJC/1474/2024). Son plazos de medidas distintas, no una prórroga íntegra del decreto.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17266",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1615",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21792",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-27146"
     ],
     "law": {
       "title": "Real Decreto-ley 38/2020",
@@ -228,11 +230,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Modificar el régimen económico y fiscal de Canarias y establecer un nuevo plazo de renuncia o revocación en determinados regímenes tributarios.",
     "affected": "Contribuyentes y operadores económicos incluidos en las disposiciones fiscales afectadas.",
-    "consequence": "La disposición adicional segunda amplió hasta el 31 de enero de 2022 el plazo para renunciar o revocar la opción por módulos del IRPF y determinados regímenes especiales de IVA; las opciones anteriores de diciembre de 2021 también se consideraban presentadas en plazo. El artículo único modificó el régimen canario con efectos desde el 1 de enero de 2022 y condicionantes expresos. No era una rebaja fiscal universal ni un plazo actual.",
+    "consequence": "La disposición adicional segunda amplió hasta el 31 de enero de 2022 el plazo para renunciar o revocar la opción por módulos del IRPF y determinados regímenes especiales de IVA; las opciones anteriores de diciembre de 2021 también se consideraban presentadas en plazo. El artículo único modificó el régimen canario con efectos desde el 1 de enero de 2022 y condicionantes expresos. No era una rebaja fiscal universal ni un plazo actual. El RDL 8/2023 derogó la disposición adicional primera (condición de autorización del mapa de ayudas regionales) y modificó de nuevo los artículos 27.11 y 29 de la Ley 19/1994 con efectos desde el 1 de enero de 2024. No derogó por ese motivo todo el decreto de 2021.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21654",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1421",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-26452"
     ],
     "law": {
       "title": "Real Decreto-ley 31/2021",
@@ -268,7 +271,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Impulsar la movilidad eléctrica, el autoconsumo y el despliegue de energías renovables mediante medidas regulatorias y de fomento.",
     "affected": "Usuarios y operadores de los ámbitos energético y de movilidad afectados por las disposiciones.",
-    "consequence": "El artículo 3 introdujo el apartado 5 del artículo 48 de la Ley del Sector Eléctrico: sustituyó determinadas licencias previas de puntos de recarga por declaración responsable, salvo en edificios del patrimonio histórico-artístico declarados bien de interés cultural. Se mantienen los requisitos legales y las facultades de inspección. No implica concesión automática de ayudas.",
+    "consequence": "El artículo 3 introdujo el apartado 5 del artículo 48 de la Ley del Sector Eléctrico: sustituyó determinadas licencias previas de puntos de recarga por declaración responsable, salvo en edificios del patrimonio histórico-artístico declarados bien de interés cultural. Se mantienen los requisitos legales y las facultades de inspección. No implica concesión automática de ayudas. La disposición transitoria segunda mantuvo la normativa anterior para los procedimientos de autorización de puntos de recarga ya iniciados antes de la entrada en vigor.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1420",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096",
