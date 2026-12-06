@@ -6,6 +6,18 @@ export const scopeReviewedOn='2026-12-05';
 // Explicit editorial decisions refer to an official act, not to the party, vote result or general topic.
 // See the official records and documentary notes associated with each identity.
 export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
+  "congreso-14-20210128-s70-v5": {
+    "state": "included",
+    "reason": "Reducción o aplazamiento de rentas de negocio y protección del empleo en actividades afectadas."
+  },
+  "congreso-14-20230207-s231-v2": {
+    "state": "included",
+    "reason": "Propuesta de modificar el plazo de adaptación y acuerdos relativos a derechos de terceros en parques nacionales."
+  },
+  "congreso-15-20240110-s15-v1": {
+    "state": "included",
+    "reason": "Garantías de acceso telemático a justicia y cambios procesales y de función pública."
+  },
   "congreso-15-20260922-s199-v1": {state:"included",reason:"Reforma de garantías procesales en asuntos de familia con menores; alcance acreditado por el Congreso."},
   "congreso-14-20201015-s50-v16": {
     "state": "included",
