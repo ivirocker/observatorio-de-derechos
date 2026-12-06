@@ -39,12 +39,6 @@
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
-            "name": "Verificar aplicación",
-            "id": 47664953834,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "name": "Verificar memoria del proyecto",
             "id": 47664953875,
             "status": "completed",
@@ -55,13 +49,19 @@
             "id": 47664953828,
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "name": "Verificar aplicación",
+            "id": 47664953834,
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
         "mergeable": true,
-        "status": "testing"
+        "status": "awaiting-user-publication"
       }
     ],
-    "notes": "Cotejo nominal dirigido confirmado por logs: 350 + 349 + 350 = 1049 filas, ninguna discrepancia; totales globales y por grupo y huellas JSON coinciden. No imputar una plaza vacante ni certificar composición formal externa. Se mantiene publicación anterior 45 fichas/40 actos cotejados, cobertura preparada 43/48. Sin nueva adquisición ni edición de código. No recontar 40 cotejos anteriores ni contabilizar revisiones incompletas. Aplazamientos intactos; no publicar.",
+    "notes": "Cotejo nominal dirigido confirmado por logs: 350 + 349 + 350 = 1049 filas, ninguna discrepancia; totales globales y por grupo y huellas JSON coinciden. No imputar una plaza vacante ni certificar composición formal externa. Se mantiene publicación anterior 45 fichas/40 actos cotejados, cobertura preparada 43/48. Sin nueva adquisición ni edición de código. No recontar 40 cotejos anteriores ni contabilizar revisiones incompletas. Aplazamientos intactos; no publicar. CI final: 219 unitarias/integración, 106 E2E, 48/48 lecturas. GitHub REST confirma mergeable clean; divergencia de main solo memoria. BOCG D-568 p.2 aporta cambio de diputado el 7/02/2023; cotejo de nombres e instante pendiente, captura inaccesible. Sin cambios de aplicación adicionales, sin publicar.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -84,6 +84,17 @@
       "discrepancies": 0,
       "cumulativeActsIncludingPrepared": 43,
       "cumulativeMatched": 15031
+    },
+    "validatedCurrent": {
+      "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+      "unitIntegrationPassed": 219,
+      "e2ePassed": 106,
+      "publicCatalogPrepared": 48,
+      "readingAids": 48,
+      "formalResults": 48,
+      "legalKnown": 17,
+      "partial": 42,
+      "nominalMatchedCumulative": 15031
     }
   },
   "lastFullyAuditedAcquisition": null,
@@ -5926,6 +5937,88 @@
         "cumulativeActsIncludingPrepared": 43,
         "cumulativeMatched": 15031
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 0,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47664953875,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47664953828,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verificar aplicación",
+              "id": 47664953834,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "mergeable": true,
+          "status": "awaiting-user-publication"
+        }
+      ],
+      "notes": "Cotejo nominal dirigido confirmado por logs: 350 + 349 + 350 = 1049 filas, ninguna discrepancia; totales globales y por grupo y huellas JSON coinciden. No imputar una plaza vacante ni certificar composición formal externa. Se mantiene publicación anterior 45 fichas/40 actos cotejados, cobertura preparada 43/48. Sin nueva adquisición ni edición de código. No recontar 40 cotejos anteriores ni contabilizar revisiones incompletas. Aplazamientos intactos; no publicar. CI final: 219 unitarias/integración, 106 E2E, 48/48 lecturas. GitHub REST confirma mergeable clean; divergencia de main solo memoria. BOCG D-568 p.2 aporta cambio de diputado el 7/02/2023; cotejo de nombres e instante pendiente, captura inaccesible. Sin cambios de aplicación adicionales, sin publicar.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      },
+      "validatedCurrent": {
+        "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "readingAids": 48,
+        "formalResults": 48,
+        "legalKnown": 17,
+        "partial": 42,
+        "nominalMatchedCumulative": 15031
+      }
     }
   ],
   "reviewPolicy": {
@@ -6471,20 +6564,14 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "testing",
+    "status": "awaiting-user-publication",
     "prepared": [
       {
         "pr": 50,
         "head": "d3c018dfcc901bb40cbc616386e722605ffde582",
         "branch": "audit/lote-18-candidatas",
-        "status": "testing",
+        "status": "awaiting-user-publication",
         "runs": [
-          {
-            "name": "Verificar aplicación",
-            "id": 47664953834,
-            "status": "in_progress",
-            "conclusion": null
-          },
           {
             "name": "Verificar memoria del proyecto",
             "id": 47664953875,
@@ -6494,6 +6581,12 @@
           {
             "name": "Auditoría nominal y visual lote 1",
             "id": 47664953828,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verificar aplicación",
+            "id": 47664953834,
             "status": "completed",
             "conclusion": "success"
           }
@@ -6552,7 +6645,6 @@
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-3946"
         ],
         "remaining": [
-          "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede"
         ],
@@ -6605,7 +6697,6 @@
           "scope": "Solo acceso directo fallido"
         },
         "remaining": [
-          "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede"
         ],
@@ -6638,6 +6729,13 @@
             "GVOX": 52
           },
           "verifiedOn": "2026-12-06"
+        },
+        "compositionEvidence": {
+          "source": "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-568.PDF#page=2",
+          "finding": "BOCG 9/02/2023, p.2: baja de Odón Elorza González el 01/02 y alta de María Luisa García Gurrutxaga el 07/02. Consultado texto extraído; captura visual no accesible. No se ha comprobado aún si ambos nombres están ausentes/presentes en el JSON del acto, ni el instante de alta; no atribuir causalidad a las 349 filas ni imputar voto.",
+          "verifiedScope": "partial-external-composition",
+          "remaining": "Contrastar filas de ambos nombres en artefacto nominal y composición completa; no inferir plaza vacante.",
+          "visualCapture": "unavailable"
         }
       },
       {
@@ -6653,7 +6751,6 @@
           "https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758#df-9"
         ],
         "remaining": [
-          "CI de PR50 head d3c018dfcc901bb40cbc616386e722605ffde582",
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede"
         ],
