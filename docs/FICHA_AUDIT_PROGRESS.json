@@ -4214,7 +4214,8 @@
           "blankGroupsCount": 0
         }
       ],
-      "limit": "La votación 2020-02-11 contiene 347 registros; no presumir identidad o grupo de los tres no incluidos. Dos grupos sin adscripción en 04/02/2020 se mantienen sin asignación. Representación histórica independiente y contexto jurídico siguen pendientes."
+      "limit": "La votación 2020-02-11 contiene 347 registros; no presumir identidad o grupo de los tres no incluidos. Dos grupos sin adscripción en 04/02/2020 se mantienen sin asignación. Representación histórica independiente y contexto jurídico siguen pendientes.",
+      "artifactSha256": "0ef46f3ad24f8ddc854de35f0018a9abd071916ac6c9a6496ad6eaf962c47849"
     },
     "legalFollowUp": [
       {
@@ -4239,6 +4240,94 @@
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21096"
         ]
       }
-    ]
+    ],
+    "validation": {
+      "head": "8cba9fdc8f003307135a57f3587a65054734ea32",
+      "runs": [
+        47656723721,
+        47656723754,
+        47656723758
+      ],
+      "status": "all three workflows success",
+      "logSummary": [
+        "2026-12-06T13:46:26.6742065Z  Test Files  40 passed (40)",
+        "2026-12-06T13:46:26.6743516Z       Tests  214 passed (214)",
+        "2026-12-06T13:48:15.1569902Z ·····Fichas auditadas: 45",
+        "2026-12-06T13:48:27.8527132Z ····Fichas con lectura individual: 45 / 45",
+        "2026-12-06T13:48:49.6116000Z   102 passed (2.1m)"
+      ]
+    }
+  },
+  "lote09": {
+    "reviewedOn": "2026-12-06",
+    "pr": 49,
+    "head": "8f8a7ed5a34d13dfc45cc2644de249bf0c078213",
+    "baseValidatedHead": "8cba9fdc8f003307135a57f3587a65054734ea32",
+    "status": "testing; no publicar",
+    "runs": [
+      47657217368,
+      47657217376,
+      47657217501
+    ],
+    "independentArtifactCheck": {
+      "artifactId": 15990627530,
+      "sha256": "0ef46f3ad24f8ddc854de35f0018a9abd071916ac6c9a6496ad6eaf962c47849",
+      "method": "Local: extracción pdftotext -layout desde los cinco PDF originales, comparación multiconjunto de nombre NFC, grupo y sentido con JSON originales; verificación de huellas frente al informe CI y registro almacenado. No se repitió recuperación remota.",
+      "matched": 1747,
+      "discrepancies": 0,
+      "records": [
+        {
+          "identity": "congreso-14-20200204-s5-v6",
+          "matched": 350,
+          "shaMatch": true,
+          "allMatched": true
+        },
+        {
+          "identity": "congreso-14-20200211-s6-v10",
+          "matched": 347,
+          "shaMatch": true,
+          "allMatched": true
+        },
+        {
+          "identity": "congreso-14-20200220-s10-v1",
+          "matched": 350,
+          "shaMatch": true,
+          "allMatched": true
+        },
+        {
+          "identity": "congreso-14-20210128-s70-v1",
+          "matched": 350,
+          "shaMatch": true,
+          "allMatched": true
+        },
+        {
+          "identity": "congreso-14-20210318-s85-v11",
+          "matched": 350,
+          "shaMatch": true,
+          "allMatched": true
+        }
+      ],
+      "cumulativeUniqueMatches": 3497
+    },
+    "entries": [
+      {
+        "identity": "congreso-14-20200211-s6-v10",
+        "finding": "Resumen PDF y JSON: 345 emitidos (203 sí, 140 no, 2 abstenciones), 5 no votan. Solo 347 registros nominales, de los que 2 no votan. Diario de Sesiones 7, p.70, corrobora 345 votos emitidos. Se añade nota visible, sin imputar identidad o grupo a tres personas omitidas. Queda pendiente composición externa y causa de omisión.",
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion006/20200211/Votacion010/VOT_20201204105928.pdf",
+          "https://www.congreso.es/es/publicaciones-organo?_publicaciones_id_texto=DSCD-14-PL-7.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v6",
+        "finding": "Dos entradas sin grupo son las mismas dos diputadas de v3 y v4, ambas Sí. Reutilizada nota documental de altas del 4 y 5 de febrero, sin imputación a grupo. Se conserva fuente BOCG y desglose original.",
+        "sources": [
+          "https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion005/20200204/Votacion006/VOT_20201204110006.pdf",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5"
+        ]
+      }
+    ],
+    "tests": "Regresión E2E para ambos actos a 320/390/1280px; pendiente resultado head final.",
+    "notes": "No se cuentan otras cinco auditorías por repetir el cotejo a partir del mismo artefacto. Dos campos nuevos aclarados; no certificar revisión completa. Sin nueva adquisición ni despliegue. Mantener aplazamientos previos."
   }
 }
