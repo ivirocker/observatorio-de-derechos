@@ -6,6 +6,25 @@ export type ReadingAid={headline:string;point:string;limit:string;metric?:{value
 // Aids are an editorial reading of the exact act and its already documented linked measure.
 // They do not certify legal currency or change the official result.
 export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
+  "congreso-14-20210128-s70-v5": {
+    "headline": "Alquiler de locales durante la pandemia",
+    "point": "Los artículos 1 a 4 permitían solicitar medidas temporales sobre la renta de locales e industrias con requisitos concretos.",
+    "limit": "El plazo terminó en enero de 2021; no era una rebaja universal ni una ayuda abierta en la actualidad.",
+    "metric": {
+      "value": "50 %",
+      "label": "Reducción histórica de renta en los supuestos del artículo 1"
+    }
+  },
+  "congreso-14-20230207-s231-v2": {
+    "headline": "Adaptación de parques nacionales",
+    "point": "Se proponía ampliar el plazo hasta diciembre de 2023 y regular acuerdos con los titulares de derechos afectados.",
+    "limit": "La toma en consideración fue rechazada; este voto no amplió el plazo ni autorizó actividades prohibidas."
+  },
+  "congreso-15-20240110-s15-v1": {
+    "headline": "Acceso telemático a la justicia",
+    "point": "El decreto contemplaba atención no presencial cuando la persona la solicitase y el trámite lo permitiera.",
+    "limit": "No garantiza celebrar cualquier juicio por videoconferencia; la vigencia de cada artículo requiere cotejo."
+  },
   "congreso-14-20201015-s50-v16": {
     "headline": "Consentimiento y autonomía",
     "point": "Se elimina la excepción penal que permitía autorizar determinadas esterilizaciones sin consentimiento.",
