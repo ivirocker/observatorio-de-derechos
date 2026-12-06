@@ -113,10 +113,10 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
       <p className="news-meta">{formatDate(lastDay)} · acumulado del día</p>
       <dl className="news-status-grid">
         <div><dt>Votaciones incorporadas al registro</dt><dd>{formatNumber(lastUpdates.records)}</dd></div>
-        <div><dt>Fichas públicas incorporadas</dt><dd>{formatNumber(lastUpdates.additions)}</dd></div>
+        <div><dt>Votaciones incorporadas con ficha pública</dt><dd>{formatNumber(lastUpdates.additions)}</dd></div>
         <div><dt>Fichas con mejoras documentales</dt><dd>{formatNumber(lastUpdates.improvements)}</dd></div>
       </dl>
-      <p className="vote-source-note">Se cuentan incorporaciones y mejoras de información identificadas por fecha, no nuevas leyes. El archivo conserva las novedades documentadas.</p>
+      <p className="vote-source-note">La fecha de incorporación corresponde al registro oficial, no necesariamente a la primera publicación de la ficha. Las mejoras no son nuevas leyes. El archivo conserva las novedades documentadas.</p>
     </section>}
     <div className="news-controls">
       {eventId&&<div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
