@@ -347,3 +347,7 @@ Se prepara el flujo de solo lectura `Auditoría nominal y visual lote 1`, con ev
 ## Lote 1 — evidencia recuperada (2026-12-06)
 
 [Actions 47641069163](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47641069163) recuperó cinco PDF y cinco JSON originales (350 nombres por acto, huellas JSON coincidentes, subtotales exactos) y verificó las 15 visitas en Pages. El BOCG-14-D-30 acredita que Medel y Pita tomaron posesión el día 4 y fueron dadas de alta en GCUP-EC-GC el 5. Se conservan los votos sin grupo del día 4. Se añade la nota específica y los PDF a las fichas. Pendientes: CI del cambio, despliegue y cotejo PDF línea a línea si se desea cerrar la auditoría documental al máximo nivel. El informe y los límites quedan en [FICHA_AUDIT_PROGRESS.json](FICHA_AUDIT_PROGRESS.json).
+
+## Relevo: simplificación 2026-12-06
+
+Rama `feature/fichas-esenciales-20261206`: [política común](FICHA_POLICY.md). Preparar PR, revisar CI del head exacto y no fusionar/publicar hasta autorización expresa nueva. La publicación PR50 anterior se conserva como último despliegue acreditado.

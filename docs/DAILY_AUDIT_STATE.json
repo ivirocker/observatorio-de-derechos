@@ -8177,5 +8177,317 @@
       "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
       "validatedRun": 47667243780
     }
+  },
+  "fichaPolicyMigration": {
+    "revision": "ficha-esencial-v1",
+    "status": "prepared-not-published",
+    "source": "docs/FICHA_POLICY.md",
+    "branch": "feature/fichas-esenciales-20261206",
+    "previousPendingPreserved": true,
+    "complementaryDeferred": [
+      {
+        "identity": "congreso-14-20201015-s50-v16",
+        "tasks": [
+          "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200218-s8-v2",
+        "tasks": [
+          "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v12",
+        "tasks": [
+          "Contrastar composición nominal con altas y bajas externas del día exacto si se exige verificación independiente adicional"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260930-s202-v10",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260929-s201-v1",
+        "tasks": [
+          "Comparación integral",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260929-s201-v2",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260923-s200-v10",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260922-s199-v2",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260922-s199-v1",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260210-s157-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260127-s156-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20260127-s156-v2",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20251119-s148-v6",
+        "tasks": [
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ]
+      },
+      {
+        "identity": "congreso-15-20250910-s130-v10",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20250212-s91-v12",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-15-20250122-s89-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-xv-eficiencia-justicia-exp-121-000016",
+        "tasks": [
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ]
+      },
+      {
+        "identity": "congreso-15-20240620-s49-v19",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "voto-congreso-2024-01-18-articulo-49",
+        "tasks": [
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ]
+      },
+      {
+        "identity": "congreso-15-20240110-s15-v3",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v1",
+        "tasks": [
+          "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v2",
+        "tasks": [
+          "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v4",
+        "tasks": [
+          "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230518-s262-v7",
+        "tasks": [
+          "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230214-s234-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230124-s230-v3",
+        "tasks": [
+          "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20230124-s230-v1",
+        "tasks": [
+          "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220825-s196-v2",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220609-s186-v68",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-xiv-rdl-32-2021-convalidacion",
+        "tasks": [
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v1",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220203-s149-v2",
+        "tasks": [
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220201-s147-v3",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v3",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v5",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20220125-s146-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v11",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica independiente de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210318-s85-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica externa de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-14-20210128-s70-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica independiente de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-xiv-imv-convalidacion-2020",
+        "tasks": [
+          "representación histórica",
+          "evaluar comparación aplicable",
+          "verificación documental integral"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200220-s10-v1",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica independiente de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200211-s6-v10",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica independiente de la fecha exacta"
+        ]
+      },
+      {
+        "identity": "congreso-14-20200204-s5-v6",
+        "tasks": [
+          "evaluar comparación aplicable",
+          "verificación documental integral",
+          "Contrastar composición histórica independiente de la fecha exacta"
+        ]
+      }
+    ],
+    "rule": "Excluir de la cola activa solo estas tareas complementarias cuando no exista contradicción material. Los registros originales permanecen como evidencia; reabrir ante evidencia nueva material. No altera el estado de verificación."
   }
 }
