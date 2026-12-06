@@ -1,3 +1,4 @@
+import { SectionHero } from '../components/SectionHero';
 import { lazy,Suspense } from 'react';
 import type { ScopeCounts } from '../../shared/data/congress-scope.ts';
 const DocumentaryCoverage=lazy(()=>import('../components/DocumentaryCoverage'));
@@ -93,7 +94,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     resultCount.current?.focus();
   };
 
-  return <section className="shell page content-section vote-index">
+  return <section className="shell page content-section section-screen vote-index">
     {related ? <header className="vote-index-header">
       <h1>Votaciones del Congreso</h1>
       <p className="lead vote-tagline">Lo que votan. Lo que te afecta.</p>
@@ -102,35 +103,12 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         {checkedOn && <> · Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></>}
       </p>
       <a href={paths.parliament}>Ver todas las votaciones</a>
-    </header> : <header className="vote-index-header vote-home-hero">
-      <p className="vote-home-kicker">Democracia y transparencia</p>
-      <svg className="vote-home-art" viewBox="0 0 240 156" width="240" height="156" fill="none" aria-hidden="true" focusable="false">
-        <g className="vote-home-art-orbits" stroke="currentColor" strokeWidth="1">
-          <path d="M37 139a100 100 0 0 1 166 0M14 139a124 124 0 0 1 212 0"/>
-          <path d="M120 12v13M17 51l11 8M212 59l11-8"/>
-        </g>
-        <g className="vote-home-art-building" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-          <path d="M25 67 120 22l95 45H25ZM40 76h160M47 125h146M36 132h168M25 139h190"/>
-          <path d="M55 80v41m8-41v41m27-41v41m8-41v41m44-41v41m8-41v41m27-41v41m8-41v41"/>
-          <path d="M108 121V98a12 12 0 0 1 24 0v23M103 54h34M113 47h14"/>
-          <circle cx="120" cy="40" r="2" fill="currentColor" stroke="none"/>
-        </g>
-        <path className="vote-home-art-baseline" d="M12 146h216" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-      </svg>
-      <div className="vote-home-copy">
-        <p className="vote-tagline"><span>Lo que votan.</span>{' '}<span>Lo que te afecta.</span></p>
-        <div className="vote-home-rule" aria-hidden="true"/>
-        <h1>Votaciones del Congreso</h1>
-        <p className="vote-index-description">Consulta las decisiones sobre tus derechos, obligaciones y prestaciones y cómo vota cada grupo.</p>
-      </div>
-      <dl className="vote-home-metrics" aria-label="Alcance del catálogo">
-        <div><dt>Votaciones en el catálogo</dt><dd>{formatNumber(votes.length)}</dd></div>
-        <div><dt>Desde el año</dt><dd>2020</dd></div>
-      </dl>
-      <p className="vote-coverage vote-home-coverage"><span>Cobertura parcial desde 2020 · Fuentes oficiales</span>
-        {checkedOn && <span>Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></span>}
-      </p>
-    </header>}
+    </header> : <SectionHero title="Votaciones del Congreso" kicker="Democracia y transparencia" art="votes"
+      lines={['Lo que votan.', 'Lo que te afecta.']}
+      description="Consulta las decisiones sobre tus derechos, obligaciones y prestaciones y cómo vota cada grupo."
+      metrics={{label:'Alcance del catálogo',values:[{label:'Votaciones en el catálogo',value:formatNumber(votes.length)},{label:'Desde el año',value:'2020'}]}}
+      coverage={<><span>Cobertura parcial desde 2020 · Fuentes oficiales</span>
+        {checkedOn && <span>Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></span>}</>} />}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <TopicQuickAccess selected={topic} counts={counts} recent={recent} onSelect={id => set('topic', id)} />
       <div className="vote-search-fields">

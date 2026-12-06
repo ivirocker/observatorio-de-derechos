@@ -267,7 +267,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
   color: var(--vote-indigo);
 }
 .vote-index-header h1, .vote-hero h1 { margin: 0; max-width: 33ch; text-wrap: balance; }
-.vote-index.content-section, .vote-detail.content-section { padding-block-start: clamp(1.1rem, 3.2vw, 2.25rem); }
+.section-screen.content-section, .vote-detail.content-section { padding-block-start: clamp(1.1rem, 3.2vw, 2.25rem); }
 .vote-index-header { padding: clamp(1rem, 3vw, 2.25rem); }
 .vote-index-header h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); }
 .vote-index-header .lead { color: inherit; margin: .65rem 0 0; }
@@ -793,7 +793,6 @@ summary:hover { text-decoration: underline; }
 .congress-groups .group-distribution-bar { margin-block-start: .4rem; height: .4rem; }
 
 /* Phase 4: a compact civic comparison, independent of the catalogue list. */
-.group-comparison .vote-index-header .lead { max-inline-size: 64ch; font-size: 1.05rem; line-height: 1.5; }
 .comparison-groups-picker { min-inline-size: 0; padding: 0; border: 0; margin: 1rem 0 0; }
 .comparison-groups-picker legend { font-weight: 650; padding: 0; margin-bottom: .45rem; }
 .comparison-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 13rem),1fr)); gap: .35rem; }
@@ -897,9 +896,6 @@ summary:hover { text-decoration: underline; }
 .personal-save-search { margin-block:.6rem; }
 .vote-personal-actions { margin-block:.7rem 1rem; }
 .vote-personal-actions .button { font-size:.84rem; padding:.45rem .65rem; }
-.personal-heading h1 { margin-block-end: .3rem; }
-.personal-heading .lead { max-inline-size: 58ch; margin-block: .35rem; }
-.personal-heading .vote-coverage { margin-block: .45rem 0; }
 .personal-panel { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:clamp(.85rem,2.1vw,1.2rem); min-inline-size:0; overflow-wrap:anywhere; }
 .personal-welcome { border-inline-start:.35rem solid var(--vote-indigo); }
 .personal-welcome h2 { margin:0 0 .45rem; }
@@ -1252,10 +1248,6 @@ summary:hover { text-decoration: underline; }
 .news-weekly-latest a:hover { text-decoration: underline; }
 
 /* Novedades: lectura cronológica compacta, con actualidad y archivo separados. */
-.news-page { padding-block-start: clamp(1.05rem, 3vw, 2rem); }
-.news-heading h1 { margin-block-end: .3rem; }
-.news-heading .lead { margin-block: .35rem; max-inline-size: 58ch; }
-.news-heading .vote-coverage { margin-block: .45rem 0; }
 .news-page .news-controls { margin-block: .85rem 1rem; }
 .news-periods, .news-views { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; min-inline-size: 0; }
 .news-views { grid-template-columns: repeat(2,minmax(0,1fr)); }

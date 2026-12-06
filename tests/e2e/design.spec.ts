@@ -298,3 +298,37 @@ test('títulos y accesos documentales tienen estilo editorial sin perder navegac
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 });
+
+test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escritorio', async ({page}) => {
+  const routes = [
+    ['parlamento','Votaciones del Congreso','votes'],
+    ['novedades','Novedades','news'],
+    ['comparador','Cómo vota cada partido','compare'],
+    ['seguimiento','Mi espacio','personal'],
+  ] as const;
+  for (const [width,colorScheme] of [[320,'light'],[390,'dark'],[1280,'light']] as const) {
+    await page.setViewportSize({width,height:844});
+    await page.emulateMedia({colorScheme,reducedMotion:'reduce'});
+    let baseline: Record<string,string> | undefined;
+    for (const [route,name,variant] of routes) {
+      await page.goto('./#/'+route);
+      const hero=page.locator('.section-hero');
+      await expect(hero).toHaveCount(1);
+      await expect(hero).toHaveAttribute('data-section-hero',variant);
+      await expect(hero.getByRole('heading',{name,level:1,exact:true})).toBeVisible();
+      await expect(hero.locator('.vote-home-art')).toHaveAttribute('aria-hidden','true');
+      await expect(hero.locator('.vote-home-coverage')).not.toBeEmpty();
+      const visual=await hero.evaluate(el=>{
+        const styles=getComputedStyle(el), title=getComputedStyle(el.querySelector('h1')!);
+        return { appearance:{background:styles.backgroundImage, padding:styles.padding, radius:styles.borderRadius,
+          family:title.fontFamily, size:title.fontSize, artWidth:getComputedStyle(el.querySelector('svg')!).width},
+          width:document.documentElement.scrollWidth, clipped:el.scrollWidth>el.clientWidth+1, height:el.getBoundingClientRect().height };
+      });
+      if (!baseline) baseline=visual.appearance;
+      expect(visual.appearance).toEqual(baseline);
+      expect(visual.width).toBe(width);
+      expect(visual.clipped).toBe(false);
+      if (width <= 390) expect(visual.height).toBeLessThan(400);
+    }
+  }
+});

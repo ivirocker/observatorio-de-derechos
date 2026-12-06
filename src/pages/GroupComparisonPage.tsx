@@ -1,3 +1,4 @@
+import { SectionHero } from '../components/SectionHero';
 import { useMemo, useRef, useState } from 'react';
 import { voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
 import { comparisonGroups, compareCongressGroups, comparisonKinds, comparisonLabels, type GroupPosition } from '../data/group-comparison';
@@ -55,12 +56,11 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
     }
   }
   const toggle = (key: string) => set('groups', (selectedKeys.includes(key) ? selectedKeys.filter(item => item !== key) : [...selectedKeys,key].slice(0,maxGroups)).join(','));
-  return <section className="shell page content-section group-comparison">
-    <header className="vote-index-header">
-      <h1>Cómo vota cada partido</h1>
-      <p className="lead">Compara las votaciones de los grupos parlamentarios por tema y periodo.</p>
-      <p className="vote-coverage">Cobertura parcial del Congreso desde 2020. Los datos corresponden a grupos parlamentarios, que pueden reunir a varios partidos.</p>
-    </header>
+  return <section className="shell page content-section section-screen group-comparison">
+    <SectionHero title="Cómo vota cada partido" kicker="Comparador de grupos" art="compare"
+      lines={['Las mismas votaciones.', 'Cada grupo, su voto.']}
+      description="Compara las votaciones de los grupos parlamentarios por tema y periodo."
+      coverage={<span>Cobertura parcial del Congreso desde 2020. Los datos corresponden a grupos parlamentarios, que pueden reunir a varios partidos.</span>} />
     <div className="comparison-controls vote-search">
       <div className="filter-grid">
         <label className="field"><span>Tema</span><select aria-label="Tema" value={topic} onChange={event => set('topic',event.target.value)}>

@@ -158,4 +158,8 @@ La fase 2 propone explicar la propuesta, colectivos y consecuencia de cada votac
 
 ## Mi espacio
 
-Reutiliza la cabecera de Novedades y el resultado de las tarjetas de Votaciones. La primera visita muestra una única invitación a guardar votaciones o elegir temas. Los favoritos aparecen primero y la gestión de datos queda en un desplegable independiente de Participación.
+Reutiliza la cabecera editorial de Votaciones y el resultado de sus tarjetas. La primera visita muestra una única invitación a guardar votaciones o elegir temas. Los favoritos aparecen primero y la gestión de datos queda en un desplegable independiente de Participación.
+
+## Cabeceras de las cuatro secciones
+
+Votaciones, Novedades, Comparar y Mi espacio comparten `SectionHero`: fondo editorial de Votaciones, textos a dos tonos, tipografía, espaciado y un dibujo lineal por sección. Cada cabecera conserva su título funcional y sus avisos. Solo se muestran métricas de portada donde ya existen.
