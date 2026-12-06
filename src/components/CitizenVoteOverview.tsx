@@ -14,11 +14,12 @@ export function CitizenVoteOverview({ summary, legalStatus }: { summary: Citizen
   return <section className="citizen-summary vote-brief" aria-labelledby="vote-explanation-heading">
     <h2 id="vote-explanation-heading">Qué pasó y qué cambia</h2>
     <p className="citizen-summary-act"><HighlightedText value={summary.outcome} /></p>
-    {summary.proposal && <p><HighlightedText value={summary.proposal} /></p>}
+    {summary.act !== summary.proposal && summary.act !== summary.outcome && <p><HighlightedText value={summary.act} /></p>}
+    {summary.proposal && summary.proposal !== summary.outcome && <p><HighlightedText value={summary.proposal} /></p>}
     <p><HighlightedText value={summary.consequence} /></p>
     <p className="vote-brief-status"><strong>Situación jurídica:</strong> {legalStatus}</p>
     {summary.scope && <p className="vote-source-note vote-scope">{summary.scope}</p>}
-    {summary.verification.level === 'pending' &&
+    {summary.verification.level !== 'documented' &&
       <p className="vote-review">{summary.verification.detail}</p>}
     <dl className="citizen-summary-facts">
       <div>
@@ -34,7 +35,6 @@ export function CitizenVoteOverview({ summary, legalStatus }: { summary: Citizen
 
 export function VoteExplanationDetails({ summary }: { summary: CitizenVoteSummary }) {
   return <>
-    {summary.act !== summary.proposal && <p><HighlightedText value={summary.act} /></p>}
     {summary.comparison && <div className="citizen-comparison">
       <h3>{summary.comparison.result ? 'Antes, propuesta y resultado' : 'Antes y propuesta'}</h3>
       <div className="citizen-compare-values">
@@ -51,6 +51,7 @@ export function VoteExplanationDetails({ summary }: { summary: CitizenVoteSummar
 type TimelineCurrent = Pick<RelatedVote, 'id' | 'title' | 'date' | 'stage' | 'outcome' | 'decisionLabel'>;
 const outcomeLabels = { approved: 'Acto aprobado', rejected: 'Acto rechazado', unknown: 'Resultado formal pendiente', other: 'Otro resultado' } as const;
 export function RelatedCitizenVotes({ rows, current, back }: { rows: readonly RelatedVote[]; current: TimelineCurrent; back: string }) {
+  if (!rows.length) return null;
   const timeline = [...rows, { ...current, reason: 'Votación que estás consultando' }].sort((a,b) => a.date.localeCompare(b.date) || (a.id === current.id ? 0 : a.id.localeCompare(b.id)));
   return <section className="citizen-related citizen-timeline" aria-labelledby="citizen-related-heading">
     <h3 id="citizen-related-heading">Cronología de votaciones documentadas</h3>
@@ -60,6 +61,5 @@ export function RelatedCitizenVotes({ rows, current, back }: { rows: readonly Re
       {row.id === current.id ? <p className="citizen-timeline-current" aria-current="step">{row.title}</p> : <a href={withParams(votePath(row.id), { volver: back })}>{row.title}</a>}
       <p>{row.stage} · {row.decisionLabel ?? outcomeLabels[row.outcome]} · {row.reason}</p>
     </li>)}</ol>
-    {rows.length === 0 && <p className="vote-source-note">No constan otras votaciones relacionadas en este corte.</p>}
   </section>;
 }

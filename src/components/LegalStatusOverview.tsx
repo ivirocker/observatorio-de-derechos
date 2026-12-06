@@ -11,7 +11,8 @@ export function LegalStatusOverview({ items }: { items: readonly LegalStatusItem
       <div className="vote-legal-head"><span className="vote-legal-label" data-legal={item.status}>{legalStatusLabels[item.status]}</span><span className="vote-legal-scope">{item.scope}</span></div>
       {item.reviewedOn && <p className="vote-source-note">Revisión jurídica: <time dateTime={item.reviewedOn}>{formatDate(item.reviewedOn)}</time></p>}
       <p className="vote-legal-title">{item.title}</p>
-      <p>{item.note}</p>
+      {item.status !== 'unknown' && <p>{item.note}</p>}
+      {item.status === 'unknown' && <p>Vigencia no confirmada. La aprobación parlamentaria no acredita por sí sola la entrada en vigor.</p>}
       {item.dates.length > 0 && <dl className="vote-legal-dates">{item.dates.map(({label,date}) => <div key={label + date}><dt>{label}</dt><dd><time dateTime={date}>{formatDate(date)}</time></dd></div>)}</dl>}
       {!!item.uncertainties?.length && <details className="right-disclosure"><summary>Alcance y cuestiones pendientes</summary><ul>{item.uncertainties.map(note => <li key={note}>{note}</li>)}</ul></details>}
       {item.sources.length > 0 && <details className="right-disclosure"><summary>Fuentes de la situación jurídica</summary><ul>{item.sources.map((url,i) => <li key={url}><a href={url}>{sourceLabel(url)} · {i+1}</a></li>)}</ul></details>}
