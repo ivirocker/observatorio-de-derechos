@@ -167,18 +167,19 @@
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
-    "revision": "7c2c904538f1be676395d90ffeb1e687adabc353",
-    "runId": 47669974482,
+    "revision": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+    "runId": 47678456802,
     "httpsVerified": true,
-    "completedAt": "2026-12-06T16:04:08Z",
-    "unitIntegrationPassed": 219,
+    "completedAt": "2026-12-06T17:24:11Z",
+    "unitIntegrationPassed": 227,
     "e2ePassed": 106,
     "publicCatalogCount": 48,
     "nominalActs": 43,
     "nominalMatchedCumulative": 15031,
-    "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
-    "verifiedBy": "GitHub Actions deploy job 146148173710: exact public revision, data manifest, parliamentary data hash, PWA manifest and HTTP redirect verified; prepare job 146146578623: 219 unit/integration and 106 Playwright tests passed with Pages prefix, 48/48 readings",
-    "independentDirectAccess": "Web tool could not open public URL or revision marker; no independent post-deployment browser run claimed"
+    "nominalEvidenceInherited": true,
+    "mergedCommit": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+    "verifiedBy": "GitHub Actions deploy job 146174853144: exact public revision, canonical, sitemap, data manifest, parliamentary data hash, PWA manifest, service worker, 404 and HTTP redirect verified; prepare job 146173650502: 227 unit/integration and 106 Playwright passed, 48/48 readings",
+    "independentDirectAccess": "Direct web access unavailable; no independent post-deployment browser run claimed"
   },
   "initialResume": {
     "pr": 42,
@@ -7312,6 +7313,30 @@
         "publishedRevision": "7c2c904538f1be676395d90ffeb1e687adabc353",
         "completedAt": "2026-12-06T16:04:08Z"
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "PUBLICAR",
+      "status": "published-verified",
+      "publicationStatus": "published-verified",
+      "notes": "PR51 simplificación y adquisición protegida. No es una nueva auditoría jurídica ni cambia el último corte auditado. Se conserva el historial y la cola activa/complementaria. Autorización consumida.",
+      "publication": {
+        "pr": 51,
+        "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
+        "mergedCommit": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+        "publicationRun": 47678456802,
+        "publishedRevision": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+        "httpsVerified": true,
+        "completedAt": "2026-12-06T17:24:11Z",
+        "unitIntegrationPassed": 227,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "prepareJob": 146173650502,
+        "deployJob": 146174853144,
+        "nominalMatchedCumulative": 15031,
+        "nominalActs": 43,
+        "nominalEvidenceInherited": true
+      }
     }
   ],
   "reviewPolicy": {
@@ -7860,26 +7885,20 @@
     "status": "published-verified",
     "prepared": [
       {
-        "pr": 50,
-        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
-        "branch": "audit/lote-18-candidatas",
+        "pr": 51,
+        "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
+        "branch": "feature/fichas-esenciales-20261206",
         "status": "published",
         "runs": [
           {
-            "id": 47669380627,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47669380679,
-            "name": "Auditoría nominal y visual lote 1",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47669380636,
+            "id": 47676335433,
             "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47676335429,
+            "name": "Verificar memoria del proyecto",
             "status": "completed",
             "conclusion": "success"
           }
@@ -7888,16 +7907,15 @@
     ],
     "approval": {
       "dateMadrid": "2026-12-06",
-      "source": "Explicit conditional user authorization to publish PR50 after all checks and prepared documentary amendments",
-      "pr": 50,
-      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+      "source": "Explicit user authorization to publish PR51 exact head",
+      "pr": 51,
+      "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
       "consumed": true,
       "conditions": [
         "All CI on exact head successful",
-        "Compatible with main",
-        "All prepared documentary amendments incorporated"
+        "Compatible with main"
       ],
-      "scope": "PR50 and explicitly requested prepared overseas-vote amendment only"
+      "scope": "PR51 only"
     },
     "legacyInFlight": {
       "runId": 47645062764,
@@ -7907,24 +7925,6 @@
       "conclusion": "success"
     },
     "previousIntegration": {
-      "pr": 49,
-      "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
-      "originalPRs": [
-        43,
-        44,
-        45,
-        46,
-        47,
-        48
-      ],
-      "exclusive": true,
-      "note": "PR49 acumulada; no integrar las anteriores adicionalmente. Requiere autorización posterior al informe del head final.",
-      "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
-      "publicationRun": 47662238106,
-      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "httpsVerified": true
-    },
-    "integration": {
       "pr": 50,
       "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
       "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
@@ -7936,6 +7936,23 @@
       "nominalMatchedCumulative": 15031,
       "publishedRevision": "7c2c904538f1be676395d90ffeb1e687adabc353",
       "completedAt": "2026-12-06T16:04:08Z"
+    },
+    "integration": {
+      "pr": 51,
+      "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
+      "mergedCommit": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+      "publicationRun": 47678456802,
+      "publishedRevision": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+      "httpsVerified": true,
+      "completedAt": "2026-12-06T17:24:11Z",
+      "unitIntegrationPassed": 227,
+      "e2ePassed": 106,
+      "publicCatalogPrepared": 48,
+      "prepareJob": 146173650502,
+      "deployJob": 146174853144,
+      "nominalMatchedCumulative": 15031,
+      "nominalActs": 43,
+      "nominalEvidenceInherited": true
     }
   },
   "acquisitionCandidateQueue": {
@@ -8180,7 +8197,7 @@
   },
   "fichaPolicyMigration": {
     "revision": "ficha-esencial-v1",
-    "status": "validated-code-not-published",
+    "status": "published-verified",
     "source": "docs/FICHA_POLICY.md",
     "branch": "feature/fichas-esenciales-20261206",
     "previousPendingPreserved": true,
@@ -8820,7 +8837,7 @@
         47674482295,
         47674482309
       ],
-      "status": "validated-code-awaiting-user-publication",
+      "status": "published-verified",
       "fixes": [
         "Ocultar cronología sin actos relacionados y probar exclusión de trámite auxiliar.",
         "Advertencia de alcance única con motivo específico.",
@@ -8828,7 +8845,7 @@
         "Ventana nueva semanal independiente; persistir contador de intentos incompletos.",
         "Pruebas de novedades y de complementos opcionales."
       ],
-      "note": "La revisión 822a67ee superó todos los controles. El siguiente commit solo registra memoria documental; comprobar su head exacto y CI antes de publicar. Mantener publicación manual. No hacer otro commit solo para anotar la CI del commit documental: registrar evidencia final en comentario de PR 51 para no generar un ciclo de validaciones. Se conserva última publicación PR50.",
+      "note": "PR51 publicada y verificada por HTTPS. La autorización se ha consumido; no repetir despliegue. Los siguientes cambios del auditor exigen autorización nueva.",
       "followup": {
         "head": "005cb1bcc5a843c3da70c5fe72db37786b50a449",
         "runs": [
@@ -8910,6 +8927,145 @@
           "Aviso no bloqueante de Vite sobre futura carga nativa de configuración (src/data/corrections.ts).",
           "No equivale a certificar jurídicamente las 48 fichas."
         ]
+      },
+      "finalHeadValidation": {
+        "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
+        "base": "4f176d3c9635b7441d67c76762a13457e1780ea7",
+        "runs": [
+          {
+            "id": 47676335433,
+            "conclusion": "success",
+            "unitIntegrationPassed": 227,
+            "e2ePassed": 106,
+            "catalogCount": 48
+          },
+          {
+            "id": 47676335429,
+            "conclusion": "success"
+          }
+        ],
+        "recordComment": 7461443169
+      }
+    },
+    "publication": {
+      "pr": 51,
+      "head": "c11bcf3e133e89385be4d874f4de46328f2b92f4",
+      "mergedCommit": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+      "publicationRun": 47678456802,
+      "publishedRevision": "2bf54048e3ee10ce27bb06cbbe49689abb471bb3",
+      "httpsVerified": true,
+      "completedAt": "2026-12-06T17:24:11Z",
+      "unitIntegrationPassed": 227,
+      "e2ePassed": 106,
+      "publicCatalogPrepared": 48,
+      "prepareJob": 146173650502,
+      "deployJob": 146174853144,
+      "nominalMatchedCumulative": 15031,
+      "nominalActs": 43,
+      "nominalEvidenceInherited": true,
+      "approvalComment": 7461518339,
+      "previousVerifiedPublication": {
+        "revision": "7c2c904538f1be676395d90ffeb1e687adabc353",
+        "runId": 47669974482,
+        "httpsVerified": true,
+        "completedAt": "2026-12-06T16:04:08Z",
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogCount": 48,
+        "nominalActs": 43,
+        "nominalMatchedCumulative": 15031,
+        "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
+        "verifiedBy": "GitHub Actions deploy job 146148173710: exact public revision, data manifest, parliamentary data hash, PWA manifest and HTTP redirect verified; prepare job 146146578623: 219 unit/integration and 106 Playwright tests passed with Pages prefix, 48/48 readings",
+        "independentDirectAccess": "Web tool could not open public URL or revision marker; no independent post-deployment browser run claimed"
+      },
+      "limitations": [
+        "No se ejecutó el cron real de adquisición durante este despliegue; pruebas simuladas superadas.",
+        "El acceso directo desde el chat no está disponible; evidencia pública HTTPS comprobada en el job de despliegue.",
+        "No se recertifica jurídicamente ni se vuelve a contar el contraste nominal previo."
+      ]
+    },
+    "previousPublicationGate": {
+      "mode": "manual",
+      "defaultAction": "audit-only",
+      "status": "published-verified",
+      "prepared": [
+        {
+          "pr": 50,
+          "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+          "branch": "audit/lote-18-candidatas",
+          "status": "published",
+          "runs": [
+            {
+              "id": 47669380627,
+              "name": "Verificar memoria del proyecto",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47669380679,
+              "name": "Auditoría nominal y visual lote 1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47669380636,
+              "name": "Verificar aplicación",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "approval": {
+        "dateMadrid": "2026-12-06",
+        "source": "Explicit conditional user authorization to publish PR50 after all checks and prepared documentary amendments",
+        "pr": 50,
+        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+        "consumed": true,
+        "conditions": [
+          "All CI on exact head successful",
+          "Compatible with main",
+          "All prepared documentary amendments incorporated"
+        ],
+        "scope": "PR50 and explicitly requested prepared overseas-vote amendment only"
+      },
+      "legacyInFlight": {
+        "runId": 47645062764,
+        "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
+        "action": "verified",
+        "note": "Iniciado bajo autorización anterior; no iniciar nuevos despliegues ni revertir sin autorización.",
+        "conclusion": "success"
+      },
+      "previousIntegration": {
+        "pr": 49,
+        "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
+        "originalPRs": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "exclusive": true,
+        "note": "PR49 acumulada; no integrar las anteriores adicionalmente. Requiere autorización posterior al informe del head final.",
+        "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
+        "publicationRun": 47662238106,
+        "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
+        "httpsVerified": true
+      },
+      "integration": {
+        "pr": 50,
+        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+        "mergedCommit": "7a405d79d79105c0ce3d14b258064191d6f18f65",
+        "publicationRun": 47669974482,
+        "httpsVerified": true,
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "nominalMatchedCumulative": 15031,
+        "publishedRevision": "7c2c904538f1be676395d90ffeb1e687adabc353",
+        "completedAt": "2026-12-06T16:04:08Z"
       }
     }
   }
