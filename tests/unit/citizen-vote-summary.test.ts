@@ -265,3 +265,13 @@ it('separa la cuota reducida histórica y la fecha de vigencia de la reforma del
   expect(autonomos?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12925');
   expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('4 de octubre de 2022');
 });
+
+
+it('explica el límite del complemento de apoyo al empleo sin eliminar el régimen transitorio', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2024.json', 'utf8')), '2024');
+  const fact = congressVotes([], undefined, rows).find(v=>v.identity==='congreso-15-20240620-s49-v19')?.explanation?.fact;
+  expect(fact?.consequence).toContain('complemento de apoyo al empleo');
+  expect(fact?.consequence).toContain('máximo de 180 días');
+  expect(fact?.consequence).toContain('disposición transitoria cuarta mantiene el régimen anterior');
+  expect(fact?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#dt-4');
+});
