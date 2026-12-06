@@ -5,7 +5,7 @@ import { amendmentPublication, extractAmendmentExcerpt, pdfText } from './amendm
 import { readFile } from 'node:fs/promises';
 import { writeJson } from './checkpoints.ts';
 import { createCongressConnector } from '../sources/congress.ts';
-import { createSourceClient, publicSourceUrl, sourceText, SourceError, type SourceClient } from '../sources/http.ts';
+import { createSourceClient, sharedSourceCacheDirectory, publicSourceUrl, sourceText, SourceError, type SourceClient } from '../sources/http.ts';
 import { congressVoteLinks } from '../weekly/parliament.ts';
 import { date } from '../../shared/validation/fields.ts';
 import { SCOPE_START } from '../../shared/model/dataset.ts';
@@ -190,7 +190,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
         next.hash = source.sha256;
       } else if (next.kind === 'congress-publication') {
         if (!next.dossier || !amendmentPublication(next.url, Number(next.legislature))) throw new SourceError('format', 'Publicación no identificada.');
-        const { bytes, source } = await client.get(next.url, { accept: 'application/pdf', mediaTypes: ['application/pdf', 'application/octet-stream'], maxBytes: 12_000_000 });
+        const { bytes, source } = await client.get(next.url, { accept: 'application/pdf', mediaTypes: ['application/pdf', 'application/octet-stream'], maxBytes: 12_000_000, persistent: true });
         if (Buffer.from(bytes.subarray(0, 5)).toString('ascii') !== '%PDF-') throw new SourceError('format', 'El documento no contiene una cabecera PDF.');
         const document = pdfText(bytes);
         const excerpts: Record<string, CongressPublicationExcerpt> = {};
@@ -361,7 +361,7 @@ async function main() {
   }
   if (state.schemaVersion !== 1 || !state.jobs || Array.isArray(state.jobs)) throw new Error('Versión de puntos de control incompatible.');
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid', dateStyle: 'short' }).format(new Date());
-  const client = createSourceClient({ attempts: 1, timeoutMs: 8_000, maxRequests: Number(argument) });
+  const client = createSourceClient({ attempts: 1, timeoutMs: 8_000, maxRequests: Number(argument), cacheDirectory: sharedSourceCacheDirectory() });
   await acquireParliament(client, state, today, Number(argument), process.argv.includes('--retry-documentation'));
   const report = parliamentaryCoverage(state, today);
   await writeJson('data/history/parliamentary', 'acquisition.json', state);
@@ -382,6 +382,7 @@ async function main() {
       ...(records?.[0]?.excerpt && initiativeUrl ? { initiativeObject: records[0].excerpt } : {}),
       ...(excerpt && (!dossier || dossier === excerpt.dossier) ? { publicationExcerpt: excerpt } : {}) }];
   }), today);
+  if (process.env.OBSERVATORIO_SOURCE_CACHE === '1') console.error('SOURCE CACHE parliament', JSON.stringify(client.metrics()));
   console.log(JSON.stringify(report));
 }
 

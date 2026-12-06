@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export interface SourceReference {
   url: string;
@@ -15,6 +16,7 @@ export interface SourceOptions {
   maxBytes?: number;
   ttlMs?: number;
   persistent?: boolean;
+  historicalVoteOnly?: boolean;
 }
 
 export interface SourceDocument {
@@ -48,6 +50,7 @@ interface ClientSettings {
   attempts?: number;
   timeoutMs?: number;
   cacheDirectory?: string;
+  fresh?: boolean;
 }
 
 const retryableStatus = new Set([408, 429, 500, 502, 503, 504]);
@@ -55,6 +58,22 @@ const maxRetryDelayMs = 15_000;
 const officialHosts = new Set(['www.boe.es', 'boe.es', 'www.congreso.es', 'congreso.es', 'www.senado.es', 'senado.es']);
 const defaultWait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const digest = (body: Uint8Array | string) => createHash('sha256').update(body).digest('hex');
+
+/** Only public official source documents, never editorial drafts or credentials. */
+export function sharedSourceCacheDirectory(): string | undefined {
+  return process.env.OBSERVATORIO_SOURCE_CACHE === '1'
+    ? fileURLToPath(new URL('../../local/source-cache/', import.meta.url)) : undefined;
+}
+
+export function historicalVoteDocument(url: URL, now: number): boolean {
+  if (url.protocol !== 'https:' || !['www.congreso.es', 'congreso.es'].includes(url.hostname) || url.search || url.username || url.password || url.port) return false;
+  const match = /^\/webpublica\/opendata\/votaciones\/Leg\d+\/Sesion\d+\/(\d{4})(\d{2})(\d{2})\/Votacion\d+\/VOT_\d+\.(?:json|pdf)$/i.exec(url.pathname);
+  if (!match) return false;
+  const day = match.slice(1).join('-');
+  const timestamp = Date.parse(day + 'T00:00:00Z');
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === day &&
+    now - timestamp >= 15 * 86_400_000;
+}
 
 export function publicSourceUrl(value: string): URL {
   let url: URL;
@@ -84,11 +103,13 @@ interface StoredDocument { source: SourceReference; body: string }
 async function readCached(file: string, url: string, options: SourceOptions, now: number): Promise<SourceDocument | undefined> {
   try {
     const maxLength = Math.ceil((options.maxBytes ?? 8_000_000) * 4 / 3) + 4;
-    if ((await stat(file)).size > maxLength + 8192) return;
+    const entry = await stat(file);
+    if (!entry.isFile() || entry.size > maxLength + 8192) return;
     const cached = JSON.parse(await readFile(file, 'utf8')) as Partial<StoredDocument>;
     if (typeof cached.body !== 'string' || !cached.source ||
       cached.body.length > maxLength) return;
     const raw = Buffer.from(cached.body, 'base64');
+    if (raw.toString('base64') !== cached.body) return;
     const bytes = new Uint8Array(raw.buffer, raw.byteOffset, raw.byteLength);
     const document = { source: cached.source, bytes };
     if (current(document, url, options, now) && digest(bytes) === cached.source.sha256) return document;
@@ -160,6 +181,8 @@ export function createSourceClient(settings: ClientSettings = {}) {
   const maxRequests = settings.maxRequests ?? 24;
   const interval = settings.minIntervalMs ?? 1000;
   const cacheDirectory = settings.cacheDirectory;
+  const fresh = settings.fresh ?? (process.env.OBSERVATORIO_FRESH_SOURCES === '1');
+  let diskHits = 0, memoryHits = 0, coalesced = 0, cacheWriteErrors = 0;
   const nextAt = new Map<string, number>();
   const memory = new Map<string, SourceDocument>();
   const memoryLimit = 16 * 1024 * 1024;
@@ -250,22 +273,28 @@ export function createSourceClient(settings: ClientSettings = {}) {
     const cacheKey = digest(JSON.stringify([url.href, options.accept, options.mediaTypes, options.maxBytes]));
     const hit = memory.get(cacheKey);
     if (hit && current(hit, url.href, options, now())) {
+      memoryHits += 1;
       remember(cacheKey, hit);
       return hit;
     }
     const existing = inflight.get(cacheKey);
-    if (existing) return existing;
+    if (existing) { coalesced += 1; return existing; }
 
     async function readOrFetch() {
-      const file = options.persistent && cacheDirectory ? join(cacheDirectory, cacheKey + '.json') : undefined;
-      const cached = file && await readCached(file, url.href, options, now());
+      const eligible = options.persistent && (!options.historicalVoteOnly || historicalVoteDocument(url, now()));
+      const file = eligible && cacheDirectory ? join(cacheDirectory, cacheKey + '.json') : undefined;
+      const cached = !fresh && file && await readCached(file, url.href, options, now());
       if (cached) {
+        diskHits += 1;
         remember(cacheKey, cached);
         return cached;
       }
       const document = await download(url, options);
       remember(cacheKey, document);
-      if (file && cacheDirectory) await writeCached(cacheDirectory, file, document);
+      if (file && cacheDirectory) {
+        try { await writeCached(cacheDirectory, file, document); }
+        catch { cacheWriteErrors += 1; }
+      }
       return document;
     }
 
@@ -278,10 +307,10 @@ export function createSourceClient(settings: ClientSettings = {}) {
     }
   }
 
-  return { get };
+  return { get, metrics: () => ({ networkRequests: requests, diskHits, memoryHits, coalesced, cacheWriteErrors }) };
 }
 
-export type SourceClient = ReturnType<typeof createSourceClient>;
+export type SourceClient = Pick<ReturnType<typeof createSourceClient>, 'get'>;
 
 export function decoded<T>(document: SourceDocument, parse: (bytes: Uint8Array) => T): SourceResult<T> {
   return { source: document.source, data: parse(document.bytes) };

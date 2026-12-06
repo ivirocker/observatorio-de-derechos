@@ -5,9 +5,9 @@ import { optionalText, readJson, records } from './records.ts';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 
 const congressHosts = ['www.congreso.es', 'congreso.es'];
-const voteOptions = { accept: 'application/json', maxBytes: 2_000_000 };
-const initiativeOptions = { ...voteOptions, maxBytes: 8_000_000 };
-const pdfOptions = { accept: 'application/pdf', maxBytes: 12_000_000 };
+const voteOptions = { accept: 'application/json', maxBytes: 2_000_000, persistent: true, historicalVoteOnly: true };
+const initiativeOptions = { accept: 'application/json', maxBytes: 8_000_000 };
+const pdfOptions = { accept: 'application/pdf', maxBytes: 12_000_000, persistent: true, historicalVoteOnly: true };
 
 function congressUrl(address: string): URL {
   const url = publicSourceUrl(address);

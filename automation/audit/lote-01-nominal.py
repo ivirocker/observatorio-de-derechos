@@ -4,6 +4,9 @@ Never reassign a missing group automatically. Report evidence for editorial revi
 import hashlib
 import html
 import json
+import os
+from datetime import datetime, timezone
+from source_cache import read_cached, write_cached
 import re
 import subprocess
 import sys
@@ -33,16 +36,34 @@ OUT.mkdir(exist_ok=True)
 def norm(s):
     return " ".join("".join(c for c in unicodedata.normalize("NFD", str(s)) if not unicodedata.combining(c)).lower().split())
 
+source_provenance = {}
+cache_enabled = os.environ.get("OBSERVATORIO_SOURCE_CACHE") == "1"
+fresh_sources = os.environ.get("OBSERVATORIO_FRESH_SOURCES") == "1"
+cache_hits = network_requests = 0
+
 def fetch(url, limit):
+    global cache_hits, network_requests
     u = urlsplit(url)
     if u.scheme != "https" or u.hostname not in ("congreso.es", "www.congreso.es", "app.congreso.es"):
         raise ValueError("unapproved source")
+    now = datetime.now(timezone.utc)
+    cached = read_cached(url, limit, now) if cache_enabled and not fresh_sources else None
+    if cached:
+        body, source = cached
+        cache_hits += 1
+        source_provenance[url] = {"consultedAt": source["consultedAt"], "cacheHit": True}
+        return body
+    network_requests += 1
     with urlopen(Request(url, headers={"User-Agent":"Observatorio del Congreso / auditoria documental","Accept":"*/*"}), timeout=20) as r:
         if urlsplit(r.geturl()).hostname not in ("congreso.es", "www.congreso.es", "app.congreso.es"):
             raise ValueError("unapproved redirect")
         b = r.read(limit+1)
         if len(b)>limit:
             raise ValueError("source too large")
+        now = datetime.now(timezone.utc)
+        source_provenance[url] = {"consultedAt": now.isoformat(), "cacheHit": False}
+        if cache_enabled and r.geturl() == url:
+            write_cached(url, limit, now, r.headers.get_content_type(), b)
         return b
 
 def sha(b):
@@ -172,6 +193,7 @@ def audit(record, session, number):
     rows = []
     try:
         raw = fetch(url, 2_000_000)
+        result["jsonAcquisition"] = source_provenance[url]
         (OUT/(key+".json")).write_bytes(raw)
         data, rows = nominal(json.loads(raw))
         info=data["informacion"]
@@ -204,6 +226,7 @@ def audit(record, session, number):
     for pdf in result["pdfCandidates"]:
         try:
             raw=fetch(pdf,12_000_000)
+            result["pdfAcquisition"] = source_provenance[pdf]
             if not raw.startswith(b"%PDF-"):
                 raise ValueError("not a PDF")
             dest=OUT/(key+".pdf")
@@ -230,6 +253,8 @@ for year,session,number in IDS:
     report.append(audit(match[0],session,number))
     print("AUDIT NOMINAL: "+json.dumps(report[-1],ensure_ascii=False),flush=True)
 (OUT/"nominal-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+
+print("SOURCE CACHE nominal: "+json.dumps({"networkRequests":network_requests,"diskHits":cache_hits}),flush=True)
 
 if len(report)!=len(IDS) or any(not r.get("individualComparison",{}).get("allMatched") or not r.get("globalTotalsMatch") or not r.get("groupCountsMatch") or r.get("jsonSha256")!=r.get("storedSha256") for r in report):
     raise SystemExit("Cotejo nominal incompleto o discrepante: revisar informe")
