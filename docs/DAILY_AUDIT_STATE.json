@@ -57,8 +57,8 @@
             "conclusion": "success"
           }
         ],
-        "mergeable": false,
-        "status": "testing",
+        "mergeable": true,
+        "status": "awaiting-user-publication",
         "summary": "Cotejo nominal 1750/1750 y comprobación pública; utilidades de auditoría."
       },
       {
@@ -79,8 +79,8 @@
             "conclusion": "success"
           }
         ],
-        "mergeable": false,
-        "status": "testing",
+        "mergeable": true,
+        "status": "awaiting-user-publication",
         "summary": "Precisiones documentales de los dos decretos de pensiones de 2025."
       },
       {
@@ -101,8 +101,8 @@
             "conclusion": "success"
           }
         ],
-        "mergeable": false,
-        "status": "testing",
+        "mergeable": true,
+        "status": "awaiting-user-publication",
         "summary": "Fuentes, condiciones y lecturas ciudadanas de familia, jubilación anticipada y subsidio."
       },
       {
@@ -113,7 +113,7 @@
           {
             "id": 47651210291,
             "name": "Verificar aplicación",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null
           },
           {
@@ -123,7 +123,7 @@
             "conclusion": "success"
           }
         ],
-        "mergeable": false,
+        "mergeable": true,
         "status": "testing",
         "summary": "Cinco precisiones de La Palma, Formentera, vulnerabilidad, transporte y primer decreto de subsidios."
       }
@@ -134,7 +134,7 @@
       "unitIntegrationPassed": 209,
       "e2ePassed": 102
     },
-    "notes": "Lote 4: cinco fichas contrastadas con BOE y expediente Congreso. No repetir las fichas ya examinadas hoy ni incrementar contadores por revisión parcial. No certificar la auditoría jurídica integral. Sin integración ni publicación. Continuar con identidades elegibles."
+    "notes": "Lote 4: cinco fichas contrastadas con BOE y expediente Congreso. No repetir las fichas ya examinadas hoy ni incrementar contadores por revisión parcial. No certificar la auditoría jurídica integral. Sin integración ni publicación. Continuar con identidades elegibles. Las PR 43–45 superaron CI individual y GitHub confirmó mergeable frente a main en la consulta posterior. PR44–46 comparten módulo editorial; PR45–46 comparten archivo de pruebas. Reconciliar y comprobar la combinación antes de cualquier integración autorizada; no confundir CI individual con prueba conjunta."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -940,8 +940,8 @@
               "conclusion": "success"
             }
           ],
-          "mergeable": false,
-          "status": "testing",
+          "mergeable": true,
+          "status": "awaiting-user-publication",
           "summary": "Cotejo nominal 1750/1750 y comprobación pública; utilidades de auditoría."
         },
         {
@@ -962,8 +962,8 @@
               "conclusion": "success"
             }
           ],
-          "mergeable": false,
-          "status": "testing",
+          "mergeable": true,
+          "status": "awaiting-user-publication",
           "summary": "Precisiones documentales de los dos decretos de pensiones de 2025."
         },
         {
@@ -984,8 +984,8 @@
               "conclusion": "success"
             }
           ],
-          "mergeable": false,
-          "status": "testing",
+          "mergeable": true,
+          "status": "awaiting-user-publication",
           "summary": "Fuentes, condiciones y lecturas ciudadanas de familia, jubilación anticipada y subsidio."
         },
         {
@@ -996,7 +996,7 @@
             {
               "id": 47651210291,
               "name": "Verificar aplicación",
-              "status": "queued",
+              "status": "in_progress",
               "conclusion": null
             },
             {
@@ -1006,7 +1006,7 @@
               "conclusion": "success"
             }
           ],
-          "mergeable": false,
+          "mergeable": true,
           "status": "testing",
           "summary": "Cinco precisiones de La Palma, Formentera, vulnerabilidad, transporte y primer decreto de subsidios."
         }
@@ -1017,7 +1017,7 @@
         "unitIntegrationPassed": 209,
         "e2ePassed": 102
       },
-      "notes": "Lote 4: cinco fichas contrastadas con BOE y expediente Congreso. No repetir las fichas ya examinadas hoy ni incrementar contadores por revisión parcial. No certificar la auditoría jurídica integral. Sin integración ni publicación. Continuar con identidades elegibles."
+      "notes": "Lote 4: cinco fichas contrastadas con BOE y expediente Congreso. No repetir las fichas ya examinadas hoy ni incrementar contadores por revisión parcial. No certificar la auditoría jurídica integral. Sin integración ni publicación. Continuar con identidades elegibles. Las PR 43–45 superaron CI individual y GitHub confirmó mergeable frente a main en la consulta posterior. PR44–46 comparten módulo editorial; PR45–46 comparten archivo de pruebas. Reconciliar y comprobar la combinación antes de cualquier integración autorizada; no confundir CI individual con prueba conjunta."
     }
   ],
   "reviewPolicy": {
@@ -1214,8 +1214,81 @@
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "testing",
-    "prepared": [],
+    "status": "awaiting-user-publication",
+    "prepared": [
+      {
+        "pr": 43,
+        "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
+        "base": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+        "runs": [
+          {
+            "id": 47647472186,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47647472192,
+            "name": "Auditoría nominal y visual lote 1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47647472187,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true,
+        "status": "awaiting-user-publication",
+        "summary": "Cotejo nominal 1750/1750 y comprobación pública; utilidades de auditoría."
+      },
+      {
+        "pr": 44,
+        "head": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
+        "base": "c1a924bea0a00a686db341a0ffd208160000ff58",
+        "runs": [
+          {
+            "id": 47647312038,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47647312057,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true,
+        "status": "awaiting-user-publication",
+        "summary": "Precisiones documentales de los dos decretos de pensiones de 2025."
+      },
+      {
+        "pr": 45,
+        "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
+        "base": "c4462d7efc91953fc2b75183427b72f9688b63a7",
+        "runs": [
+          {
+            "id": 47649024620,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47649024634,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "mergeable": true,
+        "status": "awaiting-user-publication",
+        "summary": "Fuentes, condiciones y lecturas ciudadanas de familia, jubilación anticipada y subsidio."
+      }
+    ],
     "approval": null,
     "legacyInFlight": {
       "runId": 47645062764,
