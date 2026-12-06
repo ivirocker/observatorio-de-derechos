@@ -17,12 +17,12 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
-    "mode": "audit-only",
+    "mode": "publication-authorized-conditional",
     "status": "partial",
-    "publicationStatus": "No new publication authorized or started",
+    "publicationStatus": "Conditional authorization recorded; no merge or deploy before final CI",
     "reviewedReports": 1,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 0,
+    "correctedInPreparedPR": 1,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -35,25 +35,25 @@
     "openPullRequests": [
       {
         "pr": 50,
-        "head": "226640549328bfcff2510c08f0f68235c0b0dace",
+        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
             "name": "Verificar memoria del proyecto",
-            "id": 47668801680,
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47669380627,
+            "status": "queued",
+            "conclusion": null
           },
           {
             "name": "Auditoría nominal y visual lote 1",
-            "id": 47668801715,
-            "status": "in_progress",
+            "id": 47669380679,
+            "status": "queued",
             "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47668801679,
-            "status": "in_progress",
+            "id": 47669380636,
+            "status": "queued",
             "conclusion": null
           }
         ],
@@ -61,7 +61,7 @@
         "status": "testing"
       }
     ],
-    "notes": "No nuevo lote programado. Se verifica nueva comparación documental del voto exterior mediante BOE 2011/2022, LOREG consolidada, RD189/2023 e Instrucción JEC1/2023. Se guarda texto propuesto, sin modificar código para evitar cancelar CI pendiente. 15 aplazamientos respetados; 43/48 nominales y 15031 registros sin duplicar; ninguna revisión sin novedades contabilizada. No publicar. Pendiente aplicar mejora tras cierre de CI.",
+    "notes": "Explicit user authorization conditional on all checks and incorporation of prepared improvement. Applied overseas vote comparison and reading aid plus regression in atomic branch commit; prior 43/48 nominal checks unchanged. Main since original PR base checked by comparison. New head CI pending; do not merge until successful. 15 source deferrals retained; no additional code outside authorized scope.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -154,21 +154,18 @@
       "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
       "validatedRun": 47667243780
     },
-    "documentaryEvidenceQueued": [
+    "documentaryEvidenceQueued": [],
+    "documentaryEvidenceApplied": [
       {
         "identity": "congreso-14-20220609-s186-v68",
-        "dateMadrid": "2026-12-06",
-        "status": "verified-documentary-amendment-not-yet-applied",
-        "finding": "LO2/2011 art. único.28 (art.75.1,3,5 LOREG): solicitud previa hasta día 25 tras convocatoria, envío documentación tras solicitud; depósito presencial 3 días (cuarto a segundo previos). LO12/2022 art. único.1: envío de oficio y doble envío, descarga opcional del juego íntegro de papeletas por secreto, depósito en urna del octavo al tercer día previos (seis días inclusivos en texto dispositivo, no reproducir los siete que anuncia el preámbulo); no voto por internet. Arts.103.1 y 107.2: nuevo escrutinio general a partir del quinto día posterior. Art.75 consolidado consultado mantiene reforma. RD189/2023 adapta datos del censo; Instrucción JEC1/2023 sustituye instrucciones anteriores y desarrolla procedimiento. No instrucciones para convocatoria específica.",
+        "commit": "324a6976b3179d4457a3cf060699acc2c0b031a0",
         "sources": [
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018",
           "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-7413",
           "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
-        ],
-        "proposedConsequence": "Antes de la reforma, los inscritos en el CERA debían solicitar la documentación electoral dentro de los 25 días posteriores a la convocatoria. La LO 12/2022 eliminó ese requisito, estableció dos envíos de oficio y la descarga opcional del juego completo de papeletas; amplió el período legal de depósito presencial de tres a seis días (artículo 75.4), y desplazó el escrutinio general del tercer al quinto día posterior a la elección. La descarga de papeletas no equivale a voto electrónico. El RD 189/2023 adaptó los ficheros censales y la Instrucción 1/2023 de la JEC actualizó el procedimiento. La redacción consolidada del artículo 75 conserva la reforma; no constituye instrucciones para una convocatoria concreta.",
-        "implementationReason": "No modificar el head con CI pendiente: evitar cancelar pruebas de aplicación por cambios sucesivos. Aplicar ampliación en siguiente lote de código y añadir regresión tras cierre del CI actual."
+        ]
       }
     ]
   },
@@ -1017,11 +1014,11 @@
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
         "Contrastar composición histórica externa de 349 registros y diferencia respecto de 350 escaños",
-        "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
+        "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
-      "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
+      "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
       "integrationHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
@@ -1135,11 +1132,11 @@
       "remaining": [
         "Comparación integral y cambios jurídicos posteriores",
         "Contrastar composición histórica externa de la fecha exacta y diferencia respecto de 350 escaños",
-        "Aplicar comparación documental verificada del voto exterior cuando termine CI del head actual; añadir regresión"
+        "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
       ],
       "sourceInventoryRevision": "128a2ba148b769c37ac8c90068c5e87f0c0dfb20",
       "pr": 48,
-      "pendingHead": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
+      "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
       "documentaryProgress": "Ver FICHA_AUDIT_PROGRESS.json lote14",
       "includedInIntegrationPR": 49,
       "integrationHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
@@ -1166,7 +1163,7 @@
       "publicationHttpsVerified": true,
       "latestLegalEvidence": {
         "dateMadrid": "2026-12-06",
-        "status": "verified-documentary-amendment-not-yet-applied",
+        "status": "applied-prepared-awaiting-ci",
         "finding": "LO2/2011 art. único.28 (art.75.1,3,5 LOREG): solicitud previa hasta día 25 tras convocatoria, envío documentación tras solicitud; depósito presencial 3 días (cuarto a segundo previos). LO12/2022 art. único.1: envío de oficio y doble envío, descarga opcional del juego íntegro de papeletas por secreto, depósito en urna del octavo al tercer día previos (seis días inclusivos en texto dispositivo, no reproducir los siete que anuncia el preámbulo); no voto por internet. Arts.103.1 y 107.2: nuevo escrutinio general a partir del quinto día posterior. Art.75 consolidado consultado mantiene reforma. RD189/2023 adapta datos del censo; Instrucción JEC1/2023 sustituye instrucciones anteriores y desarrolla procedimiento. No instrucciones para convocatoria específica.",
         "sources": [
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
@@ -1176,8 +1173,10 @@
           "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
         ],
         "proposedConsequence": "Antes de la reforma, los inscritos en el CERA debían solicitar la documentación electoral dentro de los 25 días posteriores a la convocatoria. La LO 12/2022 eliminó ese requisito, estableció dos envíos de oficio y la descarga opcional del juego completo de papeletas; amplió el período legal de depósito presencial de tres a seis días (artículo 75.4), y desplazó el escrutinio general del tercer al quinto día posterior a la elección. La descarga de papeletas no equivale a voto electrónico. El RD 189/2023 adaptó los ficheros censales y la Instrucción 1/2023 de la JEC actualizó el procedimiento. La redacción consolidada del artículo 75 conserva la reforma; no constituye instrucciones para una convocatoria concreta.",
-        "implementationReason": "No modificar el head con CI pendiente: evitar cancelar pruebas de aplicación por cambios sucesivos. Aplicar ampliación en siguiente lote de código y añadir regresión tras cierre del CI actual."
-      }
+        "implementationReason": "No modificar el head con CI pendiente: evitar cancelar pruebas de aplicación por cambios sucesivos. Aplicar ampliación en siguiente lote de código y añadir regresión tras cierre del CI actual.",
+        "appliedCommit": "324a6976b3179d4457a3cf060699acc2c0b031a0"
+      },
+      "preparedPR": 50
     },
     {
       "identity": "congreso-xiv-rdl-32-2021-convalidacion",
@@ -6863,6 +6862,160 @@
           "implementationReason": "No modificar el head con CI pendiente: evitar cancelar pruebas de aplicación por cambios sucesivos. Aplicar ampliación en siguiente lote de código y añadir regresión tras cierre del CI actual."
         }
       ]
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "publication-authorized-conditional",
+      "status": "partial",
+      "publicationStatus": "Conditional authorization recorded; no merge or deploy before final CI",
+      "reviewedReports": 1,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 1,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47669380627,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47669380679,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar aplicación",
+              "id": 47669380636,
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "mergeable": true,
+          "status": "testing"
+        }
+      ],
+      "notes": "Explicit user authorization conditional on all checks and incorporation of prepared improvement. Applied overseas vote comparison and reading aid plus regression in atomic branch commit; prior 43/48 nominal checks unchanged. Main since original PR base checked by comparison. New head CI pending; do not merge until successful. 15 source deferrals retained; no additional code outside authorized scope.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      },
+      "validatedPrevious": {
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "runs": [
+          47667243780,
+          47667243781,
+          47667243973
+        ],
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "nominalMatchedCumulative": 15031
+      },
+      "priorHeadRuns": [
+        {
+          "name": "Verificar memoria del proyecto",
+          "id": 47668571108,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Auditoría nominal y visual lote 1",
+          "id": 47668571130,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verificar aplicación",
+          "id": 47668571210,
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "scopeAudit": {
+        "dateMadrid": "2026-12-06",
+        "rawAdded": 25,
+        "alreadyReviewed": 3,
+        "preparedNew": 3,
+        "excluded": 19,
+        "excludedIds": [
+          "congreso-14-20200220-s10-v2",
+          "congreso-14-20210128-s70-v4",
+          "congreso-14-20210128-s70-v6",
+          "congreso-14-20220203-s149-v7",
+          "congreso-14-20220203-s149-v8",
+          "congreso-15-20240110-s15-v2",
+          "congreso-15-20260916-s198-v1",
+          "congreso-15-20260916-s198-v2",
+          "congreso-15-20260916-s198-v3",
+          "congreso-15-20260916-s198-v4",
+          "congreso-15-20260916-s198-v5",
+          "congreso-15-20260916-s198-v6",
+          "congreso-15-20260916-s198-v7",
+          "congreso-15-20260916-s198-v8",
+          "congreso-15-20260916-s198-v9",
+          "congreso-15-20260916-s198-v10",
+          "congreso-15-20260916-s198-v11",
+          "congreso-15-20260916-s198-v12",
+          "congreso-15-20260916-s198-v13"
+        ],
+        "breakdown": {
+          "procedural": 4,
+          "investigation": 2,
+          "nonBinding": 13
+        },
+        "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
+        "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "validatedRun": 47667243780
+      },
+      "documentaryEvidenceQueued": [],
+      "documentaryEvidenceApplied": [
+        {
+          "identity": "congreso-14-20220609-s186-v68",
+          "commit": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+          "sources": [
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1639",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-16018",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
+            "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-7413",
+            "https://www.boe.es/buscar/act.php?id=BOE-A-2023-8463"
+          ]
+        }
+      ]
     }
   ],
   "reviewPolicy": {
@@ -7412,32 +7565,44 @@
     "prepared": [
       {
         "pr": 50,
-        "head": "226640549328bfcff2510c08f0f68235c0b0dace",
+        "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
         "branch": "audit/lote-18-candidatas",
         "status": "testing",
         "runs": [
           {
             "name": "Verificar memoria del proyecto",
-            "id": 47668801680,
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47669380627,
+            "status": "queued",
+            "conclusion": null
           },
           {
             "name": "Auditoría nominal y visual lote 1",
-            "id": 47668801715,
-            "status": "in_progress",
+            "id": 47669380679,
+            "status": "queued",
             "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47668801679,
-            "status": "in_progress",
+            "id": 47669380636,
+            "status": "queued",
             "conclusion": null
           }
         ]
       }
     ],
-    "approval": null,
+    "approval": {
+      "dateMadrid": "2026-12-06",
+      "source": "Explicit conditional user authorization to publish PR50 after all checks and prepared documentary amendments",
+      "pr": 50,
+      "head": "324a6976b3179d4457a3cf060699acc2c0b031a0",
+      "consumed": false,
+      "conditions": [
+        "All CI on exact head successful",
+        "Compatible with main",
+        "All prepared documentary amendments incorporated"
+      ],
+      "scope": "PR50 and explicitly requested prepared overseas-vote amendment only"
+    },
     "legacyInFlight": {
       "runId": 47645062764,
       "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
@@ -7496,10 +7661,10 @@
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
-          "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
+          "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
         ],
         "preparedPR": 50,
-        "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
+        "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -7551,10 +7716,10 @@
         "remaining": [
           "composición externa de los demás grupos",
           "fuente B-138-2 aplazada",
-          "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
+          "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
         ],
         "preparedPR": 50,
-        "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
+        "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -7614,10 +7779,10 @@
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
           "contrastar restantes bloques y recurso 1863-2024",
-          "CI de nuevo head 226640549328bfcff2510c08f0f68235c0b0dace"
+          "CI de nuevo head 324a6976b3179d4457a3cf060699acc2c0b031a0"
         ],
         "preparedPR": 50,
-        "pendingHead": "226640549328bfcff2510c08f0f68235c0b0dace",
+        "pendingHead": "324a6976b3179d4457a3cf060699acc2c0b031a0",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
