@@ -189,6 +189,11 @@ it('delimita las medidas históricas y no convierte el voto en vigencia actual (
   const votes = congressVotes([], undefined, rows);
   const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
   expect(fact('congreso-14-20230124-s230-v3')?.consequence).toContain('110 euros mensuales');
+  expect(fact('congreso-14-20230124-s230-v3')?.consequence).toContain('120 días de prestación');
+  expect(fact('congreso-14-20230124-s230-v3')?.consequence).toContain('180 días de cotización artística');
+  expect(fact('congreso-14-20230124-s230-v3')?.consequence).toContain('80 % del IPREM mensual');
+  expect(fact('congreso-14-20230124-s230-v3')?.consequence).toContain('12 de los 18 meses');
+  expect(fact('congreso-14-20230124-s230-v3')?.sources).toContain('https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724');
   expect(fact('congreso-14-20230124-s230-v1')?.consequence).toContain('No es una subida adicional');
   expect(fact('congreso-14-20220825-s196-v2')?.consequence).toContain('No son descuentos directos');
   expect(fact('congreso-14-20220609-s186-v68')?.consequence).toContain('LO 12/2022');
