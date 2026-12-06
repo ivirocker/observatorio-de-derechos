@@ -88,6 +88,52 @@ function mergeVotes(prior: UnclassifiedCongressVote, next: UnclassifiedCongressV
     outcome: preferred.outcome === 'unknown' && compatible ? secondary.outcome : preferred.outcome };
 }
 
+// Contexto documental de actos históricos; no imputa votos nominales ni modifica recuentos.
+const reviewedLegacyContext:Readonly<Record<string,{date:string;dossier:string;sources:readonly string[]}>> = {
+  "congreso-xv-s148-v006-dependencia": {
+    "date": "2025-11-19",
+    "dossier": "130/000025",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000025&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-21205",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23614"
+    ]
+  },
+  "congreso-xv-eficiencia-justicia-exp-121-000016": {
+    "date": "2024-12-19",
+    "dossier": "121/000016",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000016&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76"
+    ]
+  },
+  "voto-congreso-2024-01-18-articulo-49": {
+    "date": "2024-01-18",
+    "dossier": "100/000001",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=100%2F000001&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-3099"
+    ]
+  },
+  "congreso-xiv-rdl-32-2021-convalidacion": {
+    "date": "2022-02-03",
+    "dossier": "130/000072",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000072&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21788"
+    ]
+  },
+  "congreso-xiv-imv-convalidacion-2020": {
+    "date": "2020-06-10",
+    "dossier": "130/000021",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000021&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5493",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21007"
+    ]
+  }
+};
+
 export function congressVotes(changes: readonly Change[], data?: ParliamentaryInventory, register: readonly CongressRegisterVote[] = [],
   evidence: readonly Evidence[] = []): CongressVote[] {
   const rows = new Map<string, UnclassifiedCongressVote>();
@@ -115,7 +161,9 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
     if (vote.chamber !== congress && vote.chamber !== 'Congreso') continue;
     const id = voteKey(vote);
     const stage = vote.stage ? voteStages[vote.stage] : 'Votación parlamentaria';
-    const sourceUrls = unique([vote.reference, ...(vote.evidenceIds ?? [])].flatMap((key) => legacyUrls.get(key) ?? []));
+    const reviewed = reviewedLegacyContext[id];
+    const context = reviewed?.date === vote.date ? reviewed : undefined;
+    const sourceUrls = unique([... [vote.reference, ...(vote.evidenceIds ?? [])].flatMap((key) => legacyUrls.get(key) ?? []), ...(context?.sources ?? [])]);
     const identity = congressIdentity({ id, date: vote.date, legislature: vote.legislature ?? '',
       session: vote.sessionKey, number: vote.itemKey, urls: sourceUrls });
     add({
@@ -124,7 +172,7 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
       date: vote.date, stage, legislature: vote.legislature?.toUpperCase() ?? '', outcome: vote.outcome ?? 'unknown',
       tallies: vote, groups: (vote.groups ?? []).map((group) => ({ id: group.name, label: group.name, tallies: group,
         sources: group.references.flatMap((id) => legacyUrls.get(id) ?? []) })),
-      changes: records, initiativeIds: [], officialUrl: legacyUrls.get(vote.reference), record: { legacy: vote },
+      changes: records, initiativeIds: [], dossier: context?.dossier, officialUrl: legacyUrls.get(vote.reference), record: { legacy: vote },
     });
   }
   for (const vote of data?.votes ?? []) {
