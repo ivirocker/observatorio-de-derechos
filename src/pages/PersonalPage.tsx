@@ -8,10 +8,11 @@ import { voteKeys,type PersonalLibrary } from '../data/personal-library';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { formatDate } from '../design-system/format';
 import { paths,votePath,withParams } from '../navigation/routes';
-import { EmptyState } from '../components/Interface';
+import { VoteOutcome } from '../components/CongressResult';
 
 export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly CongressVote[];personal:PersonalLibrary;outOfScope?:ReadonlyMap<string,ScopeDecision>}) {
   const [confirmClear,setConfirmClear]=useState(false);
+  const [choosingTopics,setChoosingTopics]=useState(false);
   const {favorites,searches,topics}=personal.library;
   const [backup,setBackup]=useState<Library>();
   const [backupMessage,setBackupMessage]=useState('');
@@ -48,35 +49,106 @@ export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly
     if(seen.has(key))return [];
     seen.add(key);return [{item,vote}];
   });
+  const hasSaved = Boolean(entries.length || topics.length || searches.length);
+  const topicChooser = <button type="button" className="button" aria-expanded={choosingTopics} aria-controls="personal-topic-picker"
+    onClick={() => setChoosingTopics(!choosingTopics)}>{choosingTopics ? 'Cerrar selector de temas' : 'Elegir temas'}</button>;
+
   return <section className="shell content-section page personal-page">
-    <h1>Mi Observatorio</h1><p className="lead">Tus temas, favoritos y búsquedas guardadas.</p>
-    <p className="vote-source-note">Sin cuenta ni sincronización entre dispositivos. Los datos se guardan en este navegador; pueden desaparecer si borras sus datos.</p>
-    {!personal.persistent&&<p className="vote-source-note">Almacenamiento restringido: las selecciones solo duran esta sesión.</p>}
-    <section className="personal-section" aria-labelledby="topics-heading"><h2 id="topics-heading">Temas que sigo ({topics.length})</h2>
-      <a className="button" href={withParams(paths.news,{followed:"1"})}>Ver novedades de mis temas</a>
-      <p className="vote-source-note">Selecciona tus temas. Los recuentos se refieren al catálogo disponible; «recientes» cuenta votaciones celebradas en los últimos siete días, no incorporaciones históricas.</p>
-      {topics.length?<ul className="personal-list personal-topics">{topics.map(id=><li key={id}><div><a href={withParams(paths.parliament,{topic:id})}>{voteTopics[id]}</a><p className="vote-source-note">{counts.get(id)??0} votaciones · {recent.get(id)??0} recientes</p></div><button type="button" className="button" aria-label={'Dejar de seguir '+voteTopics[id]} onClick={()=>personal.toggleTopic(id)}>Quitar</button></li>)}</ul>:<EmptyState>Aún no sigues ningún tema.</EmptyState>}
-      <details className="right-disclosure"><summary>Elegir temas para seguir</summary><fieldset className="personal-topic-options"><legend>Temas del Congreso</legend>{voteTopicEntries.filter(([id])=>id!=='pendiente').map(([id,label])=><label key={id}><input type="checkbox" checked={topics.includes(id)} onChange={()=>personal.toggleTopic(id)}/><span>{label}</span></label>)}</fieldset></details>
+    <header className="vote-index-header personal-heading">
+      <h1>Mi espacio</h1>
+      <p className="lead">Tus votaciones favoritas, temas y búsquedas.</p>
+      <p className="vote-coverage">{personal.persistent ? 'Guardado en este dispositivo' : 'Almacenamiento restringido: las selecciones solo duran esta sesión.'}</p>
+    </header>
+
+    {!hasSaved && <section className="personal-section personal-panel personal-welcome" aria-labelledby="personal-empty-heading">
+      <h2 id="personal-empty-heading">Aún no tienes nada guardado</h2>
+      <p>Guarda una votación con el marcador o sigue un tema para encontrarlo aquí.</p>
+      <div className="personal-action-row">
+        <a className="button personal-primary" href={paths.parliament}>Explorar votaciones</a>
+        {topicChooser}
+      </div>
+    </section>}
+
+    {hasSaved && <section className="personal-section" aria-labelledby="favorite-heading">
+      <h2 id="favorite-heading">Votaciones favoritas ({entries.length})</h2>
+      {entries.length ? <ul className="personal-saved-grid">{entries.map(({item,vote}) => {
+        const title = vote ? citizenVoteTitle(vote) : item.title;
+        return <li key={item.id} className="personal-saved-vote personal-panel">
+          {vote ? <>
+            <div className="personal-vote-meta"><span>{voteTopics[vote.topics[0]]}</span><time dateTime={vote.date}>{formatDate(vote.date)}</time></div>
+            <h3><a href={withParams(votePath(vote.id),{volver:paths.following})}>{title}</a></h3>
+          </> : <>
+            <h3>{title}</h3>
+            <p className="vote-source-note">{outOfScope?.get(item.id)?.state==='excluded'?'Votación fuera del alcance actual.':outOfScope?.has(item.id)?'Votación pendiente de revisión de alcance.':'Ficha no disponible en el catálogo actual.'} El favorito se conserva.</p>
+          </>}
+          <div className="personal-saved-actions">
+            {vote && <VoteOutcome vote={vote} />}
+            <button type="button" className="personal-secondary" aria-label={'Quitar favorito: '+title}
+              onClick={() => vote ? personal.toggleFavorite(vote,title) : personal.removeFavorite(item.id)}>Quitar</button>
+          </div>
+        </li>;
+      })}</ul> : <p className="vote-source-note">Guarda una votación con el marcador de su ficha o tarjeta.</p>}
+    </section>}
+
+    <section className="personal-section" aria-labelledby="topics-heading" hidden={!hasSaved && !choosingTopics}>
+      <div className="personal-section-head">
+        <h2 id="topics-heading">Temas que sigo ({topics.length})</h2>
+        {hasSaved && topicChooser}
+      </div>
+      {topics.length > 0 && <>
+        <ul className="personal-list personal-topics">{topics.map(id => <li key={id}>
+          <div><a href={withParams(paths.parliament,{topic:id})}>{voteTopics[id]}</a><p className="vote-source-note">{counts.get(id)??0} votaciones · {recent.get(id)??0} recientes</p></div>
+          <button type="button" className="personal-secondary" aria-label={'Dejar de seguir '+voteTopics[id]} onClick={() => personal.toggleTopic(id)}>Quitar</button>
+        </li>)}</ul>
+        <a className="button" href={withParams(paths.news,{followed:'1'})}>Ver novedades de mis temas</a>
+        <p className="vote-source-note personal-topic-note">«Recientes» cuenta votaciones celebradas en los últimos siete días.</p>
+      </>}
+      <fieldset id="personal-topic-picker" className="personal-topic-options personal-panel" hidden={!choosingTopics}>
+        <legend>Temas del Congreso</legend>
+        {voteTopicEntries.filter(([id]) => id !== 'pendiente').map(([id,label]) => <label key={id}>
+          <input type="checkbox" checked={topics.includes(id)} onChange={() => personal.toggleTopic(id)} /><span>{label}</span>
+        </label>)}
+      </fieldset>
     </section>
-    <section className="personal-section" aria-labelledby="favorite-heading"><h2 id="favorite-heading">Votaciones favoritas ({entries.length})</h2>
-      {entries.length?<ul className="personal-list">{entries.map(({item,vote})=><li key={item.id}><div>
-        {vote?<><a href={withParams(votePath(vote.id),{volver:paths.following})}>{citizenVoteTitle(vote)}</a><p className="vote-source-note">{formatDate(vote.date)}</p></>:<><strong>{item.title}</strong><p className="vote-source-note">{outOfScope?.get(item.id)?.state==='excluded'?'Votación fuera del alcance actual.':outOfScope?.has(item.id)?'Votación pendiente de revisión de alcance.':'Ficha no disponible en el catálogo actual.'} El favorito se conserva.</p></>}
-        </div><button type="button" className="button" aria-label={'Quitar favorito: '+(vote?citizenVoteTitle(vote):item.title)} onClick={()=>vote?personal.toggleFavorite(vote,citizenVoteTitle(vote)):personal.removeFavorite(item.id)}>Quitar</button></li>)}</ul>:<EmptyState>Aún no has guardado ninguna votación. Utiliza el marcador en una tarjeta o ficha.</EmptyState>}
-    </section>
-    <section className="personal-section" aria-labelledby="search-heading"><h2 id="search-heading">Búsquedas guardadas ({searches.length})</h2>
-      {searches.length?<ul className="personal-list">{searches.map(item=><li key={item.path}><a href={item.path}>{item.title}</a><button type="button" className="button" aria-label={'Quitar búsqueda: '+item.title} onClick={()=>personal.removeSearch(item.path)}>Quitar</button></li>)}</ul>:<EmptyState>Aplica filtros en el listado y pulsa «Guardar búsqueda». Recuperarás los filtros, no una copia fija de los resultados.</EmptyState>}
-    </section>
-    <section className="personal-section" aria-labelledby="backup-heading"><h2 id="backup-heading">Copia de preferencias</h2>
-      <p>Descarga tus temas, favoritos y búsquedas para trasladarlos a otro navegador. El archivo puede revelar tus intereses; guárdalo de forma privada. No se sube a ningún servidor.</p>
-      <div className="personal-action-row"><button type="button" className="button" onClick={downloadBackup}>Exportar preferencias</button></div>
-      <label className="field personal-import"><span>Importar copia de preferencias</span><input type="file" accept=".json,application/json" onChange={event=>{const file=event.currentTarget.files?.[0];event.currentTarget.value='';void loadBackup(file);}}/></label>
-      {backup&&<div className="personal-clear"><p>Copia válida: {backup.topics.length} temas, {backup.favorites.length} favoritos y {backup.searches.length} búsquedas. Al confirmar, se reemplazarán las preferencias actuales de este navegador.</p><div className="personal-action-row"><button type="button" className="button" onClick={()=>{personal.restore(backup);setBackup(undefined);setBackupMessage('Preferencias importadas.');}}>Confirmar importación</button><button type="button" className="button" onClick={()=>setBackup(undefined)}>Cancelar importación</button></div></div>}
-      {backupError&&<p role="alert">{backupError}</p>}{backupMessage&&<p aria-live="polite">{backupMessage}</p>}
-    </section>
-    <section className="personal-section"><h2>Privacidad y participación</h2><p>No se envían tus temas, favoritos ni búsquedas al Observatorio. Compartir o enviar un aviso requiere tu intervención.</p>
+
+    {hasSaved && <section className="personal-section" aria-labelledby="search-heading">
+      <h2 id="search-heading">Búsquedas guardadas ({searches.length})</h2>
+      {searches.length ? <ul className="personal-list">{searches.map(item => <li key={item.path}>
+        <a href={item.path}>{item.title}</a><button type="button" className="personal-secondary" aria-label={'Quitar búsqueda: '+item.title}
+          onClick={() => personal.removeSearch(item.path)}>Quitar</button>
+      </li>)}</ul> : <p className="vote-source-note">Aplica filtros en Votaciones y pulsa «Guardar búsqueda» para volver a usarlos.</p>}
+    </section>}
+
+    <details className="personal-section personal-panel right-disclosure personal-data">
+      <summary>Gestionar mis datos</summary>
+      <div className="personal-data-body">
+        <p>Sin cuenta ni sincronización. Lo que guardas se queda en este navegador; se puede perder si borras sus datos.</p>
+        <p>Para trasladarlo a otro navegador, descarga una copia. Puede revelar tus intereses: guárdala de forma privada. No se sube a ningún servidor.</p>
+        <div className="personal-action-row"><button type="button" className="button" onClick={downloadBackup}>Exportar preferencias</button></div>
+        <label className="field personal-import"><span>Importar copia de preferencias</span><input type="file" accept=".json,application/json" onChange={event => {
+          const file=event.currentTarget.files?.[0];event.currentTarget.value='';void loadBackup(file);
+        }}/></label>
+        {backup && <div className="personal-clear"><p>Copia válida: {backup.topics.length} temas, {backup.favorites.length} favoritos y {backup.searches.length} búsquedas. Al confirmar, se reemplazarán las preferencias actuales de este navegador.</p>
+          <div className="personal-action-row"><button type="button" className="button" onClick={() => {
+            personal.restore(backup);setBackup(undefined);setBackupMessage('Preferencias importadas.');
+          }}>Confirmar importación</button><button type="button" className="button" onClick={() => setBackup(undefined)}>Cancelar importación</button></div>
+        </div>}
+        {backupError && <p role="alert">{backupError}</p>}{backupMessage && <p aria-live="polite">{backupMessage}</p>}
+        <div className="personal-delete">
+          <button type="button" className="button" disabled={!hasSaved} onClick={() => setConfirmClear(true)}>Borrar mis datos guardados</button>
+          {confirmClear && <div className="personal-clear"><p>Se eliminarán todos tus temas, favoritos y búsquedas de este navegador.</p>
+            <div className="personal-action-row"><button type="button" className="button" onClick={() => {
+              personal.clear();setConfirmClear(false);
+            }}>Confirmar borrado</button><button type="button" className="button" onClick={() => setConfirmClear(false)}>Cancelar</button></div>
+          </div>}
+        </div>
+      </div>
+    </details>
+
+    <section className="personal-section personal-participation" aria-labelledby="personal-participation-heading">
+      <h2 id="personal-participation-heading">Participación</h2>
+      <a className="button" href={paths.feedback}>Comunicar error o aportar fuente</a>
       <aside className="editorial-pending" aria-label="Estado del buzón editorial"><strong>Buzón editorial · Mejora en proceso</strong><p>El envío privado por correo aún no está disponible. Puedes preparar avisos y utilizar el canal público de GitHub.</p></aside>
-      <div className="personal-action-row"><a className="button" href={paths.feedback}>Comunicar error o aportar fuente</a><button type="button" className="button" disabled={!favorites.length&&!searches.length&&!topics.length} onClick={()=>setConfirmClear(true)}>Borrar mis datos guardados</button></div>
-      {confirmClear&&<div className="personal-clear"><p>Se eliminarán todos tus temas, favoritos y búsquedas de este navegador.</p><div className="personal-action-row"><button type="button" className="button" onClick={()=>{personal.clear();setConfirmClear(false);}}>Confirmar borrado</button><button type="button" className="button" onClick={()=>setConfirmClear(false)}>Cancelar</button></div></div>}
     </section>
   </section>;
 }

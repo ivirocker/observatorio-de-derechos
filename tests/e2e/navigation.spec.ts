@@ -9,7 +9,7 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   const votes = nav.getByRole('link', { name: 'Votaciones', exact: true });
   const compare = nav.getByRole('link', { name: 'Comparar: cómo vota cada partido' });
   const news = nav.getByRole('link', { name: 'Novedades: noticias y novedades' });
-  const personal = nav.getByRole('link', { name: 'Mi espacio: Mi Observatorio' });
+  const personal = nav.getByRole('link', { name: 'Mi espacio' });
   await expect(nav.getByRole('link')).toHaveCount(4);
   await expect(votes).toHaveAttribute('aria-current', 'page');
   await expect(compare).toHaveAttribute('href', '#/comparador?year=2024');
@@ -42,7 +42,7 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(news).toHaveAttribute('aria-current', 'page');
   await personal.click();
-  await expect(page.getByRole('heading', { name: 'Mi Observatorio', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mi espacio', exact: true })).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(personal).toHaveAttribute('aria-current', 'page');
   await votes.click();

@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-06 · Mi espacio
+
+- Cabecera editorial común, tarjetas compactas de favoritos y un único mensaje si todavía no hay nada guardado. Importación, exportación y borrado en un apartado plegable.
+
 ## 2026-12-06 · Orden por representación parlamentaria
 
 - Los grupos se ordenan por el número de escaños documentado para el acto, no por el número de votos. Los empates son alfabéticos y las filas sin identificación documentada quedan al final.
