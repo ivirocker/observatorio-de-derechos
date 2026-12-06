@@ -1,4 +1,4 @@
-import { blockedRetryEligible, fichaPolicy, retryEligible } from '../../shared/model/ficha-policy.ts';
+import { acquisitionRetryEligible, fichaPolicy, recentAcquisitionDay, retryEligible } from '../../shared/model/ficha-policy.ts';
 import { reviewedCongressNotes } from '../../shared/data/congress-explanation-notes.ts';
 import { singleAmendment } from '../../shared/data/amendment-identity.ts';
 import { amendmentPublication, extractAmendmentExcerpt, pdfText } from './amendment-excerpts.ts';
@@ -127,12 +127,15 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     const next = Object.values(state.jobs).filter((job) => {
       if (!job.kind.startsWith('congress') || attempted.has(identity(job)) || (job.day && (job.day < SCOPE_START || job.day > today))) return false;
       if (job.attemptedOn === today) return false;
-      if (job.error && !blockedRetryEligible(today,job.attemptedOn,job.consecutiveFailures ?? 1)) return false;
+      const discovery = refreshDaily(job) || job.kind === 'congress-initiative-catalog' ||
+        ((job.kind === 'congress-session' || job.kind === 'congress-vote') && recentAcquisitionDay(today,job.day));
+      if (job.error && !acquisitionRetryEligible(today,job.attemptedOn,job.consecutiveFailures ?? 1,discovery)) return false;
       if (documentsOnly) return (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && (!job.hash || Boolean(job.error));
       if (!job.hash || job.error || !job.attemptedOn) return true;
       if (job.kind === 'congress-vote' && !job.vote) return true;
+      if (job.kind === 'congress-session' && recentAcquisitionDay(today,job.day)) return true;
       if (job.kind === 'congress-session' && (missingDetailDays.has(job.day)||missingDocumentDays.has(job.day)) &&
-          Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000) return true;
+          retryEligible(today,job.attemptedOn,fichaPolicy.cooldownDays)) return true;
       if ((job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && retryEligible(today,job.attemptedOn,fichaPolicy.cooldownDays)) return true;
       if (!job.kind.endsWith('catalog')) return false;
       return refreshDaily(job) || Date.parse(today) - Date.parse(job.attemptedOn) >= 7 * 86_400_000;

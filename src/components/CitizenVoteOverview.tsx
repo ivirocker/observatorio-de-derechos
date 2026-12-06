@@ -10,7 +10,7 @@ function HighlightedText({ value }: { value: string }) {
     ? <strong className="citizen-quantity" key={index}>{part}</strong> : part)}</>;
 }
 
-export function CitizenVoteOverview({ summary, legalStatus }: { summary: CitizenVoteSummary; legalStatus: string }) {
+export function CitizenVoteOverview({ summary, legalStatus, detailWarning }: { summary: CitizenVoteSummary; legalStatus: string; detailWarning?: string }) {
   return <section className="citizen-summary vote-brief" aria-labelledby="vote-explanation-heading">
     <h2 id="vote-explanation-heading">Qué pasó y qué cambia</h2>
     <p className="citizen-summary-act"><HighlightedText value={summary.outcome} /></p>
@@ -20,7 +20,7 @@ export function CitizenVoteOverview({ summary, legalStatus }: { summary: Citizen
     <p className="vote-brief-status"><strong>Situación jurídica:</strong> {legalStatus}</p>
     {summary.scope && <p className="vote-source-note vote-scope">{summary.scope}</p>}
     {summary.verification.level !== 'documented' &&
-      <p className="vote-review">{summary.verification.detail}</p>}
+      <p className="vote-review">{detailWarning ?? summary.verification.detail}</p>}
     <dl className="citizen-summary-facts">
       <div>
         <dt><DetailIcon name="people"/>¿A quién afecta?</dt>

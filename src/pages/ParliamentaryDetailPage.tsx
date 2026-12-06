@@ -143,8 +143,8 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <h1>{citizenTitle}</h1>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
     </header>
-    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} />
-    {explanation?.detailPending && citizenSummary.verification.level !== 'documented' && <p className="vote-review"><strong>Falta completar el contenido de la propuesta.</strong>{' '}{explanation.detailReason}</p>}
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus}
+      detailWarning={explanation?.detailPending ? 'Falta completar el contenido de la propuesta. ' + (explanation.detailReason ?? '') : undefined} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {decision.formalLabel && <p>El recuento corresponde a la enmienda de devolución, no a la aprobación del proyecto.</p>}
@@ -192,7 +192,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
           {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
 
         {documents.length > 0 && <>
-          <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El texto y los recuentos se conservan aquí.</p>
+          <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El recuento y las referencias documentales se conservan en el Observatorio.</p>
           <ul>{documents.map((url, index) => <li key={url}><DetailSourceLink url={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</DetailSourceLink></li>)}</ul>
         </>}
           {vote.topics.length > 1 && <p className="vote-source-note">Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</p>}

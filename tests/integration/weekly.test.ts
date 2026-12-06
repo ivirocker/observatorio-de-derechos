@@ -148,13 +148,31 @@ describe('actualización semanal versionada', () => {
       const retryStamp = '2026-12-04T08:30:00.000Z';
       await acquireWeekly({ ...options, now: () => new Date(retryStamp), collect: async () => ({ ...emptyBatch(), pendingBoe: [] }) });
       expect(await read(root, weeklyRecheckPath(day))).toMatchObject({ capturedAt: retryStamp, comparisons: [{ block: 'a6' }] });
-      await acquireWeekly({ ...options, now: () => new Date('2026-12-05T08:30:00.000Z'), collect: async () => { throw new Error('Interrumpido'); } });
+      expect(await acquireWeekly({ ...options, now: () => new Date('2026-12-05T08:30:00.000Z'), collect: async () => { throw new Error('No debe repetir en descanso'); } })).toBeNull();
+      await acquireWeekly({ ...options, now: () => new Date('2026-12-11T08:30:00.000Z'), collect: async () => { throw new Error('Interrumpido'); } });
       expect(parseWeeklyStatus(await read(root, weeklyStatusPath), [day]).rechecks[0])
         .toMatchObject({ end: day, snapshotAt: retryStamp, result: 'failed' });
       expect(await read(root, weeklyRecheckPath(day))).toMatchObject({ capturedAt: retryStamp, comparisons: [{ block: 'a6' }] });
     });
   });
 
+  it('adquiere una edición nueva aunque una ventana histórica esté en descanso', async () => {
+    await withWeeklyFiles(async root => {
+      await writeWeeklyJson(root,weeklyIndexPath,{schemaVersion:1,batches:[day],status:'status.json'});
+      await writeWeeklyJson(root,weeklyPath(day),emptyBatch());
+      await writeWeeklyJson(root,weeklyStatusPath,{schemaVersion:1,recordedAt:stamp,runId:null,ai:[],rechecks:[{end:day,attemptedAt:stamp,result:'failed',snapshotAt:null,consecutiveUnresolved:3}]});
+      const newest='2026-11-27';
+      const calls:string[]=[];
+      const result=await acquireWeekly({today:'2026-11-28',dataRoot:root,workingRoot:root,now:()=>new Date('2026-12-04T08:30:00.000Z'),collect:async(from,to)=>{
+        calls.push(from+'/'+to);
+        return {...emptyBatch(),days:[{day:newest,outcome:'edition' as const,source:{...source,url:sumario.replace('20261126','20261127')},documents:0,candidates:[]}],sampled:[],comparisons:[],congress:{status:'checked' as const,links:0,votes:[]}};
+      }});
+      expect(calls).toEqual([newest+'/'+newest]);
+      expect(result?.acquisition).toMatchObject({from:newest,to:newest});
+      expect(result?.recheck).toBeNull();
+      expect(await read(root,weeklyPath(day))).toEqual(emptyBatch());
+    });
+  });
   it('acota a cuatro comparaciones por lote y deja el resto disponible', () => {
     const now = new Date(stamp);
     const status = parseWeeklyStatus({ schemaVersion: 1, recordedAt: stamp, rechecks: [], ai: [], runId: null }, [day]);

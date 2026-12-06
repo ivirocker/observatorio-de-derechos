@@ -169,7 +169,9 @@ test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await expect(summary).toContainText('convalidó el real decreto-ley');
   await expect(summary).toContainText('1 de enero de 2023');
-  await expect(page.locator('.citizen-timeline')).not.toContainText('Tramitación como proyecto de ley');
+  await page.getByText('Ver detalles', { exact: true }).click();
+  await expect(page.locator('.citizen-timeline')).toHaveCount(0);
+  await expect(page.locator('.vote-detail a[href*="congreso-xiv-196-3"]')).toHaveCount(0);
 
 });
 

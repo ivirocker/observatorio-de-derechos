@@ -78,3 +78,29 @@ it('reserva trabajo de recuperación para los dos bloques y no vuelve a intentar
   await acquireParliament(client,state,today,10);
   expect(Object.entries(earlier).every(([id,count])=>(state.jobs[id]?.attempts??0)===count)).toBe(true);
 });
+
+it('no aplica el descanso histórico a catálogos activos ni a nuevas sesiones', async()=>{
+  const today='2026-12-06';
+  const base='https://www.congreso.es/es/opendata/votaciones';
+  const current=base+'?targetLegislatura=XV';
+  const historic=base+'?targetLegislatura=XIV&targetDate=05%2F01%2F2020';
+  const requested:string[]=[];
+  const request=async(input:RequestInfo|URL)=>{
+    const url=new URL(String(input));requested.push(url.href);
+    const html='<script>var diasVotaciones = [20261205]</script>';
+    return new Response(html,{headers:{'content-type':'text/html'}});
+  };
+  const failed={attempts:3,attemptedOn:'2026-12-05',error:'http-503',consecutiveFailures:3};
+  const state=await acquireParliament(createSourceClient({attempts:1,minIntervalMs:0,request}),{
+    schemaVersion:1,jobs:{
+      ['congress-catalog:'+base]:{kind:'congress-catalog',url:base,legislature:'',...failed},
+      ['congress-catalog:'+current]:{kind:'congress-catalog',url:current,legislature:'XV',...failed},
+      ['congress-session:'+historic]:{kind:'congress-session',url:historic,legislature:'XIV',day:'2020-01-05',...failed},
+    }
+  },today,6);
+  expect(requested).toContain(base);
+  expect(requested).toContain(current);
+  expect(requested).not.toContain(historic);
+  expect(Object.values(state.jobs).some(job=>job.kind==='congress-session'&&job.day==='2026-12-05')).toBe(true);
+  expect(state.jobs['congress-session:'+historic]?.attempts).toBe(3);
+});

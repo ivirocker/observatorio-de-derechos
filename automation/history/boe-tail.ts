@@ -1,3 +1,4 @@
+import { acquisitionRetryEligible, recentAcquisitionDay } from '../../shared/model/ficha-policy.ts';
 import { createBoeConnector } from '../sources/boe.ts';
 import { SourceError, type SourceClient, type SourceReference } from '../sources/http.ts';
 import { nextDay } from '../../shared/model/weekly.ts';
@@ -18,7 +19,7 @@ export async function extendBoeTail(client: SourceClient, tail: BoeTail, archive
   const pending = [...days(nextDay(archivedThrough), through)].flatMap((day) => {
     const saved = tail[day];
     if (!saved) return [{ day, attempts: 0 }];
-    return saved.state === 'failed' && saved.attemptedOn < today ? [{ day, attempts: saved.attempts }] : [];
+    return saved.state === 'failed' && acquisitionRetryEligible(today,saved.attemptedOn,saved.attempts,recentAcquisitionDay(today,day)) ? [{ day, attempts: saved.attempts }] : [];
   }).sort((a, b) => a.attempts - b.attempts || a.day.localeCompare(b.day));
   const latestYear = pending[0]?.day.slice(0, 4);
   if (!latestYear || budget < 2) return 0;

@@ -25,3 +25,13 @@ export function blockedRetryEligible(today: string, last?: string, consecutiveFa
 export function hasEssentialWeeklyGap(batch: { congress: { status: string }; pendingBoe?: readonly { reason: string }[] }): boolean {
   return batch.congress.status === 'pending' || Boolean(batch.pendingBoe?.some(item => item.reason === 'original'));
 }
+
+/** Discovery is never subject to long historical cooldowns. */
+export function acquisitionRetryEligible(today: string, last: string | undefined, failures: number, discovery: boolean): boolean {
+  return discovery ? retryEligible(today,last,1) : blockedRetryEligible(today,last,failures);
+}
+export function recentAcquisitionDay(today: string, day?: string): boolean {
+  if (!day) return false;
+  const age = (Date.parse(today) - Date.parse(day)) / 86_400_000;
+  return age >= 0 && age <= 14;
+}
