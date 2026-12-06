@@ -35,25 +35,25 @@
     "openPullRequests": [
       {
         "pr": 50,
-        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "head": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
         "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47667243781,
+            "name": "Verificar memoria del proyecto",
+            "id": 47668571108,
             "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47668571130,
+            "status": "queued",
             "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47667243780,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "name": "Verificar memoria del proyecto",
-            "id": 47667243973,
-            "status": "in_progress",
+            "id": 47668571210,
+            "status": "queued",
             "conclusion": null
           }
         ],
@@ -61,7 +61,7 @@
         "status": "testing"
       }
     ],
-    "notes": "Clasificadas las 25 incorporaciones mediante comparación exacta de registros: 3 existentes, 3 nuevas preparadas, 19 auxiliares/no vinculantes (4 trámites de urgencia, 2 dictámenes, 13 PNL/mociones); regresión para todas. Comparación IRPF 2023/2024 resuelta por BOE alternativo y AEAT; URL fallida respetada, no nueva revisión sin novedades. Conservados 43/48 cotejos y 15031 registros sin duplicar; sin nuevo lote automático. Nuevo head pendiente de controles. No publicar.",
+    "notes": "Confirmados tres CI del head anterior, incluido filtro 19 actos excluidos, mergeable clean y verificación de memoria. Nueva evidencia BOE arts.9–13 RDL35/2020 y Orden HAC/1164/2019; amplía alcance fiscal histórico con regresiones, sin repetir comprobaciones anteriores. 15 aplazamientos respetados. 43/48 nominales y 15031 registros sin duplicar; ninguna nueva adquisición. Nueva revisión requiere CI, no publicar. Queda contraste integral de otros bloques y composición externa.",
     "ciRepair": {
       "failedRun": 47664327202,
       "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
@@ -86,11 +86,11 @@
       "cumulativeMatched": 15031
     },
     "validatedPrevious": {
-      "head": "32950299f04529fd0431c866b56fbeae0f422871",
+      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
       "runs": [
-        47665608751,
-        47665608793,
-        47665608898
+        47667243780,
+        47667243781,
+        47667243973
       ],
       "unitIntegrationPassed": 219,
       "e2ePassed": 106,
@@ -150,8 +150,9 @@
         "nonBinding": 13
       },
       "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
-      "verification": "Matched actual 25 new source URLs between a23d950 and 3597fa2, classified actual heading/subject against source selector; regression for all 19 added, CI pending",
-      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
+      "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+      "validatedRun": 47667243780
     }
   },
   "lastFullyAuditedAcquisition": null,
@@ -6380,6 +6381,146 @@
         "verification": "Matched actual 25 new source URLs between a23d950 and 3597fa2, classified actual heading/subject against source selector; regression for all 19 added, CI pending",
         "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 1,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 1,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47668571108,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Auditoría nominal y visual lote 1",
+              "id": 47668571130,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar aplicación",
+              "id": 47668571210,
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "mergeable": true,
+          "status": "testing"
+        }
+      ],
+      "notes": "Confirmados tres CI del head anterior, incluido filtro 19 actos excluidos, mergeable clean y verificación de memoria. Nueva evidencia BOE arts.9–13 RDL35/2020 y Orden HAC/1164/2019; amplía alcance fiscal histórico con regresiones, sin repetir comprobaciones anteriores. 15 aplazamientos respetados. 43/48 nominales y 15031 registros sin duplicar; ninguna nueva adquisición. Nueva revisión requiere CI, no publicar. Queda contraste integral de otros bloques y composición externa.",
+      "ciRepair": {
+        "failedRun": 47664327202,
+        "failedHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "failure": "218/219 unitarias; faltaba resultSource en sources de parques nacionales, no se ejecutó E2E",
+        "fix": "912bb1cd56af5db9ce2f66cd2bc8f5e787666eff"
+      },
+      "nominalTarget": {
+        "ids": [
+          "congreso-14-20210128-s70-v5",
+          "congreso-14-20230207-s231-v2",
+          "congreso-15-20240110-s15-v1"
+        ],
+        "scriptCommit": "90c1828ff1b5e422b6bc5af1c577af437e27479c",
+        "workflowCommit": "d3c018dfcc901bb40cbc616386e722605ffde582",
+        "status": "verified",
+        "runId": 47664953828,
+        "artifactId": 15993553612,
+        "newActs": 3,
+        "newMatched": 1049,
+        "discrepancies": 0,
+        "cumulativeActsIncludingPrepared": 43,
+        "cumulativeMatched": 15031
+      },
+      "validatedPrevious": {
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "runs": [
+          47667243780,
+          47667243781,
+          47667243973
+        ],
+        "unitIntegrationPassed": 219,
+        "e2ePassed": 106,
+        "publicCatalogPrepared": 48,
+        "nominalMatchedCumulative": 15031
+      },
+      "priorHeadRuns": [
+        {
+          "name": "Verificar aplicación",
+          "id": 47666943714,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verificar memoria del proyecto",
+          "id": 47666943727,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Auditoría nominal y visual lote 1",
+          "id": 47666943784,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "scopeAudit": {
+        "dateMadrid": "2026-12-06",
+        "rawAdded": 25,
+        "alreadyReviewed": 3,
+        "preparedNew": 3,
+        "excluded": 19,
+        "excludedIds": [
+          "congreso-14-20200220-s10-v2",
+          "congreso-14-20210128-s70-v4",
+          "congreso-14-20210128-s70-v6",
+          "congreso-14-20220203-s149-v7",
+          "congreso-14-20220203-s149-v8",
+          "congreso-15-20240110-s15-v2",
+          "congreso-15-20260916-s198-v1",
+          "congreso-15-20260916-s198-v2",
+          "congreso-15-20260916-s198-v3",
+          "congreso-15-20260916-s198-v4",
+          "congreso-15-20260916-s198-v5",
+          "congreso-15-20260916-s198-v6",
+          "congreso-15-20260916-s198-v7",
+          "congreso-15-20260916-s198-v8",
+          "congreso-15-20260916-s198-v9",
+          "congreso-15-20260916-s198-v10",
+          "congreso-15-20260916-s198-v11",
+          "congreso-15-20260916-s198-v12",
+          "congreso-15-20260916-s198-v13"
+        ],
+        "breakdown": {
+          "procedural": 4,
+          "investigation": 2,
+          "nonBinding": 13
+        },
+        "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
+        "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "validatedRun": 47667243780
+      }
     }
   ],
   "reviewPolicy": {
@@ -6929,26 +7070,26 @@
     "prepared": [
       {
         "pr": 50,
-        "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "head": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
         "branch": "audit/lote-18-candidatas",
         "status": "testing",
         "runs": [
           {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47667243781,
+            "name": "Verificar memoria del proyecto",
+            "id": 47668571108,
             "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Auditoría nominal y visual lote 1",
+            "id": 47668571130,
+            "status": "queued",
             "conclusion": null
           },
           {
             "name": "Verificar aplicación",
-            "id": 47667243780,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "name": "Verificar memoria del proyecto",
-            "id": 47667243973,
-            "status": "in_progress",
+            "id": 47668571210,
+            "status": "queued",
             "conclusion": null
           }
         ]
@@ -6999,19 +7140,24 @@
         "identity": "congreso-14-20210128-s70-v5",
         "priority": "new-acquisition-candidate",
         "dossier": "130/000036",
-        "finding": "Artículos 1–4 RDL35/2020: renta 50% o moratoria en supuestos del art.1; solicitud antes 31/01/2021; suspensión o caída 75% y otros requisitos. Art.2 solo solicitud de aplazamiento ante otros arrendadores; art.8 derogado por RDL5/2021. BOE original y convalidación contrastados. Art.1.3: siete días hábiles para elección del arrendador; silencio aplica solicitud. Art.1.1b devolución en dos años dentro del contrato, sin intereses; art.6 excepciones insolvencia; art.7 exoneraciones 85%/75% por plantilla a 29/02/2020, diciembre 2020/enero 2021.",
+        "finding": "Artículos 1–4 RDL35/2020: renta 50% o moratoria en supuestos del art.1; solicitud antes 31/01/2021; suspensión o caída 75% y otros requisitos. Art.2 solo solicitud de aplazamiento ante otros arrendadores; art.8 derogado por RDL5/2021. BOE original y convalidación contrastados. Art.1.3: siete días hábiles para elección del arrendador; silencio aplica solicitud. Art.1.1b devolución en dos años dentro del contrato, sin intereses; art.6 excepciones insolvencia; art.7 exoneraciones 85%/75% por plantilla a 29/02/2020, diciembre 2020/enero 2021. Art.9: reducción módulos IRPF 2020 de 5% previo a 20/35% según epígrafe; IVA simplificado cuota operaciones corrientes 20/35%, listas propias; efectos pagos a cuenta T1 2021. Art.10 retorno a módulos 2021/22 con requisitos; art.11 exclusión días actividad primer estado alarma y suspensión obligatoria segundo semestre 2020; art.13 incentivo arrendadores particulares renta rebajada enero-marzo 2021 con exclusiones. BOE arts.9–13 y Orden HAC/1164/2019 contrastados; no rebajas universales de impuestos.",
         "sources": [
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-1612",
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-16823",
-          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-3946"
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-3946",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a9",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a1-2",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a1-3",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16823#a1-5",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-17252"
         ],
         "remaining": [
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
-          "CI de nuevo head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
+          "CI de nuevo head 5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24"
         ],
         "preparedPR": 50,
-        "pendingHead": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "pendingHead": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -7063,10 +7209,10 @@
         "remaining": [
           "composición externa de los demás grupos",
           "fuente B-138-2 aplazada",
-          "CI de nuevo head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
+          "CI de nuevo head 5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24"
         ],
         "preparedPR": 50,
-        "pendingHead": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "pendingHead": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -7126,10 +7272,10 @@
           "comparación jurídica integral y vigencia aplicable",
           "contraste externo de composición parlamentaria si procede",
           "contrastar restantes bloques y recurso 1863-2024",
-          "CI de nuevo head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
+          "CI de nuevo head 5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24"
         ],
         "preparedPR": 50,
-        "pendingHead": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+        "pendingHead": "5efeae8e2fc9f47cacc91458df3bbfcfa6d7ec24",
         "scopeDecision": "included-prepared-not-published",
         "nominalEvidence": {
           "runId": 47664953828,
@@ -7168,7 +7314,7 @@
         }
       }
     ],
-    "notes": "25 new identities reconciled: three already reviewed, three prepared in PR50 and nineteen excluded by hard scope rules; full exclusion regression pending CI. No other material candidate found in this delta.",
+    "notes": "25 new identities reconciled: 3 previously reviewed, 3 prepared, 19 excluded; all exclusion regressions passed on 9f1c4de5. No new acquisition.",
     "scopeAudit": {
       "dateMadrid": "2026-12-06",
       "rawAdded": 25,
@@ -7202,8 +7348,9 @@
         "nonBinding": 13
       },
       "rule": "nonMaterialAct hard exclusion before manual or legacy selection",
-      "verification": "Matched actual 25 new source URLs between a23d950 and 3597fa2, classified actual heading/subject against source selector; regression for all 19 added, CI pending",
-      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33"
+      "verification": "25 identities classified; all 19 exclusions tested successfully in application run 47667243780 on head 9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+      "head": "9f1c4de5717b4bb46eb6dd97b0edfce3b764df33",
+      "validatedRun": 47667243780
     }
   }
 }
