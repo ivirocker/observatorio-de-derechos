@@ -131,3 +131,54 @@ it('conserva los colectivos del corte normativo y del catálogo reconciliado', a
     expect(citizenVoteSummary(vote, inventory.initiatives).affected, vote.id).not.toMatch(/^Colectivos concretos pendientes/);
   }
 });
+
+
+it('conserva los expedientes, condiciones y límites del lote documental 3', () => {
+  const rows = ['2024','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const byIdentity = (identity: string) => votes.find(vote => vote.identity === identity)!;
+  const family = byIdentity('congreso-15-20260922-s199-v1');
+  expect(family.explanation?.fact?.dossier).toBe('122/000247');
+  expect(family.explanation?.fact?.proposal).toContain('artículo 770');
+  expect(family.explanation?.fact?.consequence).toContain('no modificó por sí sola');
+  expect(family.explanation?.fact?.sources.some(url => url.includes('BOCG-15-B-297-1'))).toBe(true);
+  const retirement = byIdentity('congreso-15-20260922-s199-v2');
+  expect(retirement.explanation?.fact?.sources.some(url => url.includes('BOCG-15-B-117-1'))).toBe(true);
+  expect(retirement.explanation?.fact?.consequence).toContain('no eliminó las penalizaciones');
+  const subsidy = byIdentity('congreso-15-20240620-s49-v19');
+  expect(subsidy.explanation?.fact?.consequence).toContain('1 de noviembre de 2024');
+  expect(subsidy.explanation?.fact?.consequence).toContain('disposición transitoria tercera');
+});
+
+
+it('mantiene los hechos y límites jurídicos del lote 4 asociados al acto exacto', () => {
+  const rows = ['2024','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-15-20260923-s200-v10')?.dossier).toBe('130/000054');
+  expect(fact('congreso-15-20260210-s157-v1')?.consequence).toContain('3 de julio de 2026');
+  expect(fact('congreso-15-20260127-s156-v1')?.consequence).toContain('también fue derogado');
+  expect(fact('congreso-15-20260127-s156-v1')?.outcome).toBe('rejected');
+  expect(fact('congreso-15-20260127-s156-v2')?.proposal).toContain('20 euros');
+  expect(fact('congreso-15-20260127-s156-v2')?.consequence).toContain('no una tarifa universal');
+  expect(fact('congreso-15-20240110-s15-v3')?.consequence).toContain('fecha posterior a la derogación');
+  expect(fact('congreso-15-20240110-s15-v3')?.outcome).toBe('rejected');
+});
+
+
+it('separa la propuesta, el resultado y la caducidad de los actos del lote 5', () => {
+  const rows = ['2023','2026'].flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const fact = (identity: string) => votes.find(vote => vote.identity === identity)?.explanation?.fact;
+  expect(fact('congreso-15-20260929-s201-v1')?.dossier).toBe('122/000287');
+  expect(fact('congreso-15-20260929-s201-v1')?.proposal).toContain('al menos cuatro meses');
+  expect(fact('congreso-15-20260929-s201-v2')?.consequence).toContain('tasa cero para menores');
+  expect(fact('congreso-15-20260930-s202-v10')?.contentPending).toBe(true);
+  expect(fact('congreso-15-20260930-s202-v10')?.outcome).toBe('rejected');
+  for(const n of [1,2,4,7]) {
+    const item = fact('congreso-14-20230518-s262-v'+n);
+    expect(item?.consequence).toContain('caducó');
+    expect(item?.outcome).toBe('rejected');
+  }
+  expect(fact('congreso-14-20230518-s262-v2')?.contentPending).toBe(true);
+});
