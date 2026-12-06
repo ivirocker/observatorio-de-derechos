@@ -44,7 +44,7 @@ export function CongressTally({ tallies, detailed = false }: Pick<CongressVote, 
 export function CongressGroups({ groups, seats }: Pick<CongressVote, 'groups' | 'seats'>) {
   const sorted = groups.map((group) => {
     const documented = seats?.[congressGroupFilterKey(group.label)];
-    const cast = Object.values(group.tallies).reduce<number>((sum, count) => sum + (count ?? 0), 0);
+    const cast = directions.reduce((sum, [key]) => sum + (group.tallies[key] ?? 0), 0);
     return { ...group, seats: documented !== undefined && documented >= cast ? documented : undefined,
       label: congressGroupDisplayLabel(group.label) };
   }).sort((a, b) => (b.seats ?? -1) - (a.seats ?? -1) || a.label.localeCompare(b.label, 'es'));
