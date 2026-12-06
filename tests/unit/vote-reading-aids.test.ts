@@ -9,12 +9,12 @@ import { voteLegalStatus } from '../../src/data/vote-legal-status';
 import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
 import { readableSourceUrl } from '../../src/data/readable-sources';
 
-it('las 45 lecturas del corte tienen un contenido concreto, límites y fuentes legibles; informa del estado documental actual',async()=>{
+it('las 48 lecturas del corte tienen un contenido concreto, límites y fuentes legibles; informa del estado documental actual',async()=>{
  const catalog=await readCatalog(async path=>JSON.parse(readFileSync('public/data/'+path,'utf8')));
  const rows=Array.from({length:7},(_,i)=>String(2020+i)).flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
  const inventory=JSON.parse(readFileSync('public/data/parliamentary/2026-12-04.3.json','utf8')) as ParliamentaryInventory;
  const {votes}=publicCongressVotes(catalog.release.changes,inventory,rows,catalog.release.evidence);
- expect(Object.keys(reviewedReadingAids)).toHaveLength(45);
+ expect(Object.keys(reviewedReadingAids)).toHaveLength(48);
  for(const [id,dossier,fragment] of [
    ['congreso-xv-s148-v006-dependencia','130/000025','9.859'],
    ['congreso-xv-eficiencia-justicia-exp-121-000016','121/000016','reglas transitorias'],
@@ -34,6 +34,23 @@ it('las 45 lecturas del corte tienen un contenido concreto, límites y fuentes l
    const vote=votes.find(v=>v.identity===id||v.id===id);
    expect(vote,id).toBeDefined();
    expect(voteReadingAid(vote!,voteLegalStatus(vote!,inventory,catalog))?.limit,id).toMatch(/no cambió|no concede/);
+ }
+ for(const [id,dossier,outcome,fragment] of [
+   ['congreso-14-20210128-s70-v5','130/000036','approved','31 de enero de 2021'],
+   ['congreso-14-20230207-s231-v2','122/000110','rejected','no amplió el plazo'],
+   ['congreso-15-20240110-s15-v1','130/000001','approved','falta cotejar reformas posteriores'],
+ ] as const){
+   const vote=votes.find(v=>v.identity===id||v.id===id);
+   expect(vote,id).toBeDefined();
+   expect(vote!.dossier,id).toBe(dossier);
+   expect(vote!.outcome,id).toBe(outcome);
+   expect(vote!.explanation?.fact?.consequence,id).toContain(fragment);
+   const aid=voteReadingAid(vote!,voteLegalStatus(vote!,inventory,catalog));
+   expect(aid,id).toBeDefined();
+   expect(aid!.sources.length,id).toBeGreaterThan(0);
+ }
+ for(const id of ['congreso-14-20210128-s70-v6','congreso-15-20240110-s15-v2','congreso-14-20200220-s10-v2']){
+   expect(votes.some(v=>v.identity===id||v.id===id),id).toBe(false);
  }
  for(const [id,aid] of Object.entries(reviewedReadingAids)){
    expect(aid.point.length,id).toBeGreaterThan(35);
