@@ -9,7 +9,7 @@
       "source": {
         "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261203",
         "sha256": "ac78003f7ad540cedf1f4cb1d2e514e58b8d097ad6c6563e2ee5f2a2be9a9a0b",
-        "consultedAt": "2026-12-05T13:52:36.548Z",
+        "consultedAt": "2026-12-06T08:25:07.038Z",
         "mediaType": "application/json"
       },
       "documents": 120,
@@ -29,7 +29,7 @@
       "source": {
         "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261204",
         "sha256": "c6a704297046980cba143136a2197bfb2311473f2b7ba89c45b0026f04c624df",
-        "consultedAt": "2026-12-05T13:52:36.849Z",
+        "consultedAt": "2026-12-06T08:25:07.428Z",
         "mediaType": "application/json"
       },
       "documents": 94,
@@ -60,7 +60,7 @@
       "source": {
         "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-25445",
         "sha256": "e7e2370b124a5f5ede9044c4b22fa7ec93e6a98ae47018eb2bab4f2e7509a43b",
-        "consultedAt": "2026-12-05T13:52:37.703Z",
+        "consultedAt": "2026-12-06T08:25:08.372Z",
         "mediaType": "application/xml"
       }
     },
@@ -70,7 +70,7 @@
       "source": {
         "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-25486",
         "sha256": "df07d926ebac694da1475f5d9bc73eb17abb81672069b7c6472a97d3c0f0d6ad",
-        "consultedAt": "2026-12-05T13:52:38.691Z",
+        "consultedAt": "2026-12-06T08:25:09.365Z",
         "mediaType": "application/xml"
       }
     },
@@ -80,7 +80,7 @@
       "source": {
         "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-25487",
         "sha256": "c5b52924d8303037200f1c19fce1ffbadd831f78266928745897b42eebaf5151",
-        "consultedAt": "2026-12-05T13:52:39.693Z",
+        "consultedAt": "2026-12-06T08:25:10.364Z",
         "mediaType": "application/xml"
       }
     }
@@ -96,6 +96,6 @@
     "entries": 0,
     "sources": []
   },
-  "capturedAt": "2026-12-05T13:52:39.695Z",
+  "capturedAt": "2026-12-06T08:25:10.366Z",
   "pendingBoe": []
 }
