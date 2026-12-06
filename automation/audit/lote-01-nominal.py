@@ -77,7 +77,7 @@ def compare_individual(text, rows):
         elif line.startswith(("Grupo Parlamentario", "Diputados pendientes")):
             raise ValueError("unrecognized PDF group heading")
         else:
-            match = re.fullmatch(r"(?:\\d+|TELEMÁTICO)\\s+-\\s+(.+)", line)
+            match = re.fullmatch(r"(?:\d+|TELEMÁTICO)\s+-\s+(.+)", line)
             if not match:
                 continue
             if direction is None or group is None:
@@ -127,6 +127,7 @@ def audit(record, session, number):
     rows = []
     try:
         raw = fetch(url, 2_000_000)
+        (OUT/(key+".json")).write_bytes(raw)
         data, rows = nominal(json.loads(raw))
         info=data["informacion"]
         if int(info["sesion"])!=session or int(info["numeroVotacion"])!=number:
