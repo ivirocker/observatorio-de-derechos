@@ -127,7 +127,8 @@ export function VoteCard({ vote, href, legalItems, personal, news, initiatives =
 }) {
   const reviewedOn = legalItems.length === 1 ? legalItems[0]?.reviewedOn : undefined;
   const summary = citizenVoteSummary(vote, initiatives);
-  const continues = voteDecision(vote).outcome === 'continues';
+  const decision = voteDecision(vote);
+  const continues = decision.outcome === 'continues';
   const isVoteEvent = !news || news.kind === 'vote';
   const content = news ? newsCitizenSummary(news, summary) : undefined;
   const legal = [...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown;
@@ -149,7 +150,7 @@ export function VoteCard({ vote, href, legalItems, personal, news, initiatives =
     {isVoteEvent ? <>
       <p className="vote-legal-preview">{news ? 'Estado de la medida' : 'Situación jurídica'}: <strong>{legal}</strong>{reviewedOn && <> · revisión <CardDate date={reviewedOn}/></>}</p>
       {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every(count => !count)
-        ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies}/>}
+        ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies} context={decision.formalLabel ? 'Sobre devolver el proyecto' : undefined}/>}
     </> : <p className="vote-card-subject news-related-vote">Votación relacionada: <CardDate date={vote.date}/> · {vote.stage}</p>}
     {news && <span className="news-card-cta" aria-hidden="true">Ver ficha completa <span>›</span></span>}
   </VoteCardSurface>;

@@ -86,7 +86,7 @@ test('el desglose es visible y los detalles se abren con teclado sin cambiar de 
   await page.goto('./#/parlamento/votaciones/congreso-xv-130-10');
   const before = page.url();
   const tally = page.locator('.vote-result');
-  await expect(tally).toContainText('El recuento corresponde a la enmienda de devolución');
+  await expect(tally.locator('.vote-tally-context')).toHaveText('Qué se votó: Devolver el proyecto al Gobierno, no aprobarlo.');
   await expect(tally.getByRole('link', { name: 'Consultar el acta oficial' })).toBeVisible();
   await expect(tally.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
   await expect(page.getByText('Ver votos por grupo', { exact: true })).toHaveCount(0);

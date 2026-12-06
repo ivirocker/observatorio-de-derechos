@@ -803,6 +803,14 @@ summary:hover { text-decoration: underline; }
 .vote-distribution-note { font-size: .82rem; color: var(--muted); line-height: 1.5; margin-block: .4rem; }
 .congress-groups .group-distribution-bar { margin-block-start: .4rem; height: .4rem; }
 
+/* Keep the question beside the chart; the labelled totals double as its key. */
+.vote-tally-context { color: var(--ink); margin: 0 0 .6rem; font-size: .94rem; line-height: 1.45; }
+.vote-card .vote-tally-context { font-size: .79rem; margin-block-end: .4rem; }
+.congress-tally-panel > .vote-distribution-bar { border-radius: 999px; }
+.congress-tally-panel .congress-tally > div { border-block-start: 2px solid var(--sense); }
+.vote-detail .congress-tally-panel dt { color: var(--ink); }
+.vote-detail .congress-tally-panel .vote-distribution-note { margin-block-start: .55rem; }
+
 /* Phase 4: a compact civic comparison, independent of the catalogue list. */
 .comparison-groups-picker { min-inline-size: 0; padding: 0; border: 0; margin: 1rem 0 0; }
 .comparison-groups-picker legend { font-weight: 650; padding: 0; margin-bottom: .45rem; }

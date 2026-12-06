@@ -10,6 +10,8 @@ En Votaciones, los filtros activos se muestran sobre el listado y también cuand
 
 Abrir con el título y una frase sobre el hecho, luego mostrar el resultado parlamentario cuando corresponda. Fecha, tipo y tema tienen menos peso visual. Las novedades de BOE conservan la fecha de su propio hito y no heredan el resultado de una votación relacionada. Se mantienen los recuentos, la situación jurídica, las fuentes y las acciones. Un toque abre la ficha; un gesto de desplazamiento no la abre.
 
+En el detalle de una votación, el recuento empieza con lo que se sometió a voto. Una barra horizontal y tres cifras rotuladas distinguen los sentidos sin depender del color. En las enmiendas de devolución, las tarjetas también indican que el recuento se refiere a devolver el proyecto. Si faltan cifras, no se dibuja una proporción.
+
 ## Logotipo oficial
 
 La identidad es una O inspirada en el hemiciclo del Congreso, sin ojo en ninguna variante. La cabecera, el pie, la página 404 y la carga comparten la misma marca que la PWA, el favicon y la vista previa social. En modo oscuro, un contorno sutil delimita el fondo azul marino. La cabecera conserva el nombre accesible en pantallas estrechas.
