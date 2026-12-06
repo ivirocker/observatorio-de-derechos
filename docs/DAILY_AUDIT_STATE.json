@@ -17,12 +17,12 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-06",
-    "mode": "publish",
-    "status": "published-verified",
-    "publicationStatus": "Deployment completed and exact public HTTPS revision verified by GitHub Actions",
+    "mode": "audit-only",
+    "status": "partial",
+    "publicationStatus": "No new publication authorized or started",
     "reviewedReports": 3,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 0,
+    "correctedInPreparedPR": 3,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
@@ -34,295 +34,27 @@
     },
     "openPullRequests": [
       {
-        "pr": 43,
-        "head": "2d5daa50d04916826ffb09a48e49aea94384af0a",
-        "base": "5e0dad5556962e5e2e97f517faa8184713f30f32",
+        "pr": 50,
+        "head": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
         "runs": [
           {
-            "id": 47647472186,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47647472192,
-            "name": "Auditoría nominal y visual lote 1",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47647472187,
             "name": "Verificar aplicación",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ],
-        "mergeable": false,
-        "status": "included-in-published-pr49; do not merge",
-        "summary": "Cotejo nominal individual y verificación pública posterior"
-      },
-      {
-        "pr": 44,
-        "head": "e00a986817d2f51d7b52d18e89164734c1ac1d68",
-        "base": "c1a924bea0a00a686db341a0ffd208160000ff58",
-        "runs": [
-          {
-            "id": 47647312038,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47664327202,
+            "status": "queued",
+            "conclusion": null
           },
-          {
-            "id": 47647312057,
-            "name": "Verificar aplicación",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ],
-        "mergeable": false,
-        "status": "included-in-published-pr49; do not merge",
-        "summary": "Lote 2: precisión documental de pensiones de 2025"
-      },
-      {
-        "pr": 45,
-        "head": "983559917317c0ee814eaf80a1fb2d844c640c1c",
-        "base": "c4462d7efc91953fc2b75183427b72f9688b63a7",
-        "runs": [
-          {
-            "id": 47649024620,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47649024634,
-            "name": "Verificar aplicación",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ],
-        "mergeable": false,
-        "status": "included-in-published-pr49; do not merge",
-        "summary": "Lote 3: expedientes y condiciones de familia, jubilación y desempleo"
-      },
-      {
-        "pr": 46,
-        "head": "a93e926a14a9cf162d04e4699fcc082965599bcc",
-        "base": "d274f2a4d2fe8aecd7c973846a2e50460c671187",
-        "runs": [
-          {
-            "id": 47651210283,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47651210291,
-            "name": "Verificar aplicación",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ],
-        "mergeable": false,
-        "status": "included-in-published-pr49; do not merge",
-        "summary": "Lote 4: contraste BOE de cinco votaciones"
-      },
-      {
-        "pr": 47,
-        "head": "45a63303af59a2b75bec918744bd264438fcd86f",
-        "base": "c135d639055b09a8631fb2a54ac3c4deeca38821",
-        "runs": [
-          {
-            "id": 47652037765,
-            "name": "Auditoría nominal y visual lote 1",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47652037503,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47652037486,
-            "name": "Verificar aplicación",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ],
-        "mergeable": false,
-        "status": "included-in-published-pr49; do not merge",
-        "summary": "Lote 5: siete fichas y validación conjunta de PR 43–46"
-      },
-      {
-        "pr": 48,
-        "head": "e183da8641c34923b5a0fb1786342b7287967df3",
-        "base": "21af2743516c158ace697a51555a7ec559effa2c",
-        "runs": [
-          {
-            "id": 47654816513,
-            "name": "Auditoría nominal y visual lote 1",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47654816485,
-            "name": "Verificar aplicación",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 47654816467,
-            "name": "Verificar memoria del proyecto",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ],
-        "mergeable": false,
-        "status": "included-in-published-pr49; do not merge",
-        "summary": "Lote 6: seis fichas históricas sobre el lote conjunto validado"
-      },
-      {
-        "pr": 49,
-        "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
-        "base": "3fe5d224ce44e863d822aaeaa4a12ebf9cd3043e",
-        "runs": [
           {
             "name": "Verificar memoria del proyecto",
-            "id": 47661256624,
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Auditoría nominal y visual lote 1",
-            "id": 47661256727,
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Verificar aplicación",
-            "id": 47661256618,
-            "status": "completed",
-            "conclusion": "success"
+            "id": 47664327226,
+            "status": "queued",
+            "conclusion": null
           }
         ],
-        "mergeable": true,
-        "status": "merged-published-verified",
-        "summary": "Correcciones económicas del INE conservadas; tres notas sobre adscripción formal frente a voto registrado, orden por representación formal de dos grupos, recuentos originales intactos; 40 cotejos nominales distintos."
+        "status": "testing"
       }
     ],
-    "validatedPrevious": {
-      "pr": 49,
-      "head": "ce64db7dfdea6c7b5c171941f4b74492b88809f5",
-      "runs": [
-        47660386904,
-        47660386869,
-        47660387045
-      ],
-      "unitIntegrationPassed": 218,
-      "e2ePassed": 105,
-      "readingAids": "45/45",
-      "nominalMatchedCumulative": 13982
-    },
-    "integration": {
-      "pr": 49,
-      "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
-      "baseValidatedHead": "e183da8641c34923b5a0fb1786342b7287967df3",
-      "originalPRs": [
-        43,
-        44,
-        45,
-        46,
-        47,
-        48
-      ],
-      "editorialEntriesChanged": 39
-    },
-    "remainingUnexaminedToday": [],
-    "notes": "Reanudación: contraste de adquisición programada y diferencia 125→150, 25 URL nuevas, sin cambio SHA de registros existentes; tres candidatos documentales en acquisitionCandidateQueue. No recontar 40 cotejos/13982 ni repetir revisión de las 45 fichas ya examinadas hoy. Mantener 13 aplazamientos anteriores. No modificar código mientras CI del head acumulado está en curso. Sin integración ni publicación. Cierre parcial, pruebas y selección editorial pendientes.",
-    "ciRepair": {
-      "failedRun": 47655787899,
-      "failedHead": "1654c03a483fe3e81699accb9eff5603fe8c0175",
-      "reason": "TS2345 en prueba de lecturas",
-      "fix": "b2bab9596493702b834c69430c17d177e96b637d"
-    },
-    "newNominalChecksPending": [],
-    "nominalIndividualVerified": 0,
-    "nominalMatched": 0,
-    "nominalMatchedCumulative": 13982,
-    "independentArtifactCheck": {
-      "artifactId": 15990627530,
-      "matched": 1747,
-      "discrepancies": 0,
-      "previouslyCounted": true,
-      "sha256": "0ef46f3ad24f8ddc854de35f0018a9abd071916ac6c9a6496ad6eaf962c47849"
-    },
-    "lastPriorValidation": {
-      "head": "fb0548e29f927bdf9d1fa23795f96005f515bfc2",
-      "runs": [
-        {
-          "id": 47659868766,
-          "name": "Verificar memoria del proyecto",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 47659868627,
-          "name": "Verificar aplicación",
-          "status": "completed",
-          "conclusion": "failure"
-        },
-        {
-          "id": 47659868723,
-          "name": "Auditoría nominal y visual lote 1",
-          "status": "completed",
-          "conclusion": "success"
-        }
-      ],
-      "unitIntegrationPassed": 217,
-      "failure": "CongressResult.tsx: identity string | undefined en Set.has",
-      "fix": "78988b5f25583718aa02e921ab4b549051f9c64b"
-    },
-    "remainingWithoutNominal": [
-      "congreso-15-20251119-s148-v6",
-      "congreso-xv-eficiencia-justicia-exp-121-000016",
-      "voto-congreso-2024-01-18-articulo-49",
-      "congreso-xiv-rdl-32-2021-convalidacion",
-      "congreso-xiv-imv-convalidacion-2020"
-    ],
-    "publication": {
-      "dateMadrid": "2026-12-06",
-      "mode": "publish",
-      "status": "published-verified",
-      "publicationStatus": "Deployment completed and exact public HTTPS revision verified by GitHub Actions",
-      "pr": 49,
-      "validatedHead": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
-      "validatedRuns": [
-        47661256624,
-        47661256727,
-        47661256618
-      ],
-      "unitIntegrationPassed": 219,
-      "e2ePassed": 106,
-      "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
-      "publicationRun": 47662238106,
-      "previousMain": "4adf6ffa1e26810e3ffe3be8c9f651ef44a3225d",
-      "notes": "Keep remaining legal and parliamentary gaps, three acquisition candidates, previous source deferrals and no-change counters. Published revision includes documentation-only commit after merge. No new acquisition or new auditor publication initiated.",
-      "publishedRevision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-      "verification": {
-        "revision": "91cc7b4e3922a83081f2382b69d4636358e89567",
-        "runId": 47662238106,
-        "httpsVerified": true,
-        "completedAt": "2026-12-06T14:47:36Z",
-        "unitIntegrationPassed": 219,
-        "e2ePassed": 106,
-        "publicCatalogCount": 45,
-        "mergedCommit": "cb8801cca09787ed0809fdf36b4241839289c7d5",
-        "verifiedBy": "GitHub Actions deploy job 146123818071, HTTPS exact revision check succeeded; pre-deploy Playwright job 146122162589 passed with Pages prefix",
-        "independentDirectAccess": "Unavailable via web tool; no independent post-deployment browser run claimed"
-      }
-    }
+    "notes": "Tres candidatas materiales incorporadas en rama de auditoría con hechos, alcance, lecturas y regresiones. No cambiar registros ni imputar votos. Las 45 fichas previas no se repiten; 13 aplazamientos previos y uno de candidata conservados. Mantener último despliegue confirmado y 40/45 cotejos nominales previos, 13982 filas. No contar revisión incompleta. Sin adquisición nueva; los otros actos auxiliares conservan el filtro. CI pendiente."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -5988,6 +5720,47 @@
         "verifiedBy": "GitHub Actions deploy job 146123818071, HTTPS exact revision check succeeded; pre-deploy Playwright job 146122162589 passed with Pages prefix",
         "independentDirectAccess": "Unavailable via web tool; no independent post-deployment browser run claimed"
       }
+    },
+    {
+      "dateMadrid": "2026-12-06",
+      "mode": "audit-only",
+      "status": "partial",
+      "publicationStatus": "No new publication authorized or started",
+      "reviewedReports": 3,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 3,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "scheduledAcquisitionObserved": {
+        "runId": 47613847825,
+        "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+        "conclusion": "success",
+        "latestRunIndependentlyEnumerated": true
+      },
+      "openPullRequests": [
+        {
+          "pr": 50,
+          "head": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+          "base": "d8376a774dbd3efbc75dd9400bc78fd2d3804d49",
+          "runs": [
+            {
+              "name": "Verificar aplicación",
+              "id": 47664327202,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Verificar memoria del proyecto",
+              "id": 47664327226,
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "status": "testing"
+        }
+      ],
+      "notes": "Tres candidatas materiales incorporadas en rama de auditoría con hechos, alcance, lecturas y regresiones. No cambiar registros ni imputar votos. Las 45 fichas previas no se repiten; 13 aplazamientos previos y uno de candidata conservados. Mantener último despliegue confirmado y 40/45 cotejos nominales previos, 13982 filas. No contar revisión incompleta. Sin adquisición nueva; los otros actos auxiliares conservan el filtro. CI pendiente."
     }
   ],
   "reviewPolicy": {
@@ -6498,20 +6271,65 @@
       "lastEvidenceFingerprint": "9bad32883c0e2bfd46e27963f11e3e4435dde693406e778d8ceabbb359e15dce",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
+    },
+    "congreso-14-20210128-s70-v5": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
+    },
+    "congreso-14-20230207-s231-v2": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
+    },
+    "congreso-15-20240110-s15-v1": {
+      "consecutiveNoChangeReviews": 0,
+      "lastCountedOn": null,
+      "lastReviewedOn": "2026-12-06",
+      "lastOutcome": "partial-material-evidence",
+      "reviewState": "pending",
+      "nextEligibleOn": null,
+      "lastEvidenceFingerprint": null,
+      "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
     }
   },
   "publicationGate": {
     "mode": "manual",
     "defaultAction": "audit-only",
-    "status": "published-verified",
-    "prepared": [],
-    "approval": {
-      "dateMadrid": "2026-12-06",
-      "source": "Explicit user authorization after audit report",
-      "pr": 49,
-      "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
-      "consumed": true
-    },
+    "status": "testing",
+    "prepared": [
+      {
+        "pr": 50,
+        "head": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "branch": "audit/lote-18-candidatas",
+        "status": "testing",
+        "runs": [
+          {
+            "name": "Verificar aplicación",
+            "id": 47664327202,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Verificar memoria del proyecto",
+            "id": 47664327226,
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
+      }
+    ],
+    "approval": null,
     "legacyInFlight": {
       "runId": 47645062764,
       "revision": "7206084d7869dc1a9930e900eb8b59a86083c83a",
@@ -6519,7 +6337,7 @@
       "note": "Iniciado bajo autorización anterior; no iniciar nuevos despliegues ni revertir sin autorización.",
       "conclusion": "success"
     },
-    "integration": {
+    "previousIntegration": {
       "pr": 49,
       "head": "0489b4f28cd8c6b3d1d20f41e6805e64a2666607",
       "originalPRs": [
@@ -6556,24 +6374,31 @@
         "identity": "congreso-14-20210128-s70-v5",
         "priority": "new-acquisition-candidate",
         "dossier": "130/000036",
-        "finding": "Convalidación 28/01/2021 acreditada por BOE-A-2021-1612. RDL 35/2020 art. 1 establece reducción temporal de renta del 50% o moratoria para arrendatarios elegibles y determinados arrendadores, con solicitud antes del 31/01/2021; no derecho actual general. Cotejar art. 2-3, límites y vigencia.",
+        "finding": "Artículos 1–4 RDL35/2020: renta 50% o moratoria en supuestos del art.1; solicitud antes 31/01/2021; suspensión o caída 75% y otros requisitos. Art.2 solo solicitud de aplazamiento ante otros arrendadores; art.8 derogado por RDL5/2021. BOE original y convalidación contrastados.",
         "sources": [
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-1612",
-          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-16823"
+          "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-16823",
+          "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-3946"
         ],
         "remaining": [
-          "evaluar alcance material con selector",
-          "cotejar nominal y artículo",
-          "regresión de inclusión"
-        ]
+          "CI del head de PR50",
+          "cotejo nominal independiente",
+          "comparación jurídica integral y vigencia aplicable"
+        ],
+        "preparedPR": 50,
+        "pendingHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "scopeDecision": "included-prepared-not-published"
       },
       {
         "identity": "congreso-14-20230207-s231-v2",
         "priority": "new-acquisition-candidate",
         "dossier": "122/000110",
-        "finding": "BOCG XIV B-138-2 indexado acredita rechazo de la toma en consideración; acceso directo fallido. No atribuir modificación de la Ley 30/2014 ni afirmar inclusión sin revisar alcance ciudadano.",
+        "finding": "BOCG B-138-1 p.2 texto extraído: propuesta de plazo diciembre 2023 y acuerdos con titulares de derechos; Diario de Sesiones indexado y registro coinciden 148/190/4. Captura visual del PDF no accesible. No reintentar B-138-2 aplazado; la proposición fue rechazada y no cambió la ley.",
         "sources": [
-          "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-B-138-2.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_state=normal"
+          "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-B-138-2.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_state=normal",
+          "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-138-1.PDF#page=2",
+          "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-240.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+          "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12588"
         ],
         "blockedSourceRetry": {
           "reason": "Acceso directo a HTML BOCG fallido; resultado localizado en índice oficial",
@@ -6582,26 +6407,32 @@
           "scope": "Solo acceso directo fallido"
         },
         "remaining": [
-          "evaluar alcance material y propuesta",
-          "cotejar nominal",
-          "regresión si procede"
-        ]
+          "CI del head de PR50",
+          "cotejo nominal independiente",
+          "comparación jurídica integral y vigencia aplicable"
+        ],
+        "preparedPR": 50,
+        "pendingHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "scopeDecision": "included-prepared-not-published"
       },
       {
         "identity": "congreso-15-20240110-s15-v1",
         "priority": "new-acquisition-candidate",
         "dossier": "130/000001",
-        "finding": "Convalidación 10/01/2024 acreditada por BOE-A-2024-665. RDL 6/2023 contiene justicia, función pública, régimen local y mecenazgo; modificaciones posteriores y recurso constitucional impiden certificar vigencia global sin revisión.",
+        "finding": "Art.59 RDL6/2023: atención telemática a solicitud y cuando naturaleza del trámite lo permite, con acceso seguro y protección de datos. DF9 fechas diferenciadas. Convalidación en BOE. No certificar vigencia global ni reformas posteriores.",
         "sources": [
           "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-665",
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758",
           "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-8474"
         ],
         "remaining": [
-          "evaluar alcance material y artículos aplicables",
-          "cotejar nominal y reformas posteriores",
-          "regresión de inclusión"
-        ]
+          "CI del head de PR50",
+          "cotejo nominal independiente",
+          "comparación jurídica integral y vigencia aplicable"
+        ],
+        "preparedPR": 50,
+        "pendingHead": "5b8c2e595db9b6baf6842602d922ec28bfffd161",
+        "scopeDecision": "included-prepared-not-published"
       }
     ],
     "notes": "Comparación por URL y SHA; nuevos registros no equivalen a fichas nuevas. Otros 19 actos son trámites urgentes, dictámenes o mociones/PNL identificados por encabezado; falta confirmar decisión efectiva del selector. No modificar catálogo sin regresión."
