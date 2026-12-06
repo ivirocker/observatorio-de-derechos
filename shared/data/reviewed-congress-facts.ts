@@ -859,7 +859,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso aprobó el acto sometido a votación.",
     "proposal": "Reformar el voto de españoles residentes en el extranjero para eliminar la obligación de solicitarlo previamente.",
     "affected": "Electores españoles residentes en el extranjero inscritos en el censo correspondiente.",
-    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. Se describe el cambio histórico de 2022, no las instrucciones de una convocatoria actual.",
+    "consequence": "La aprobación del texto de conjunto en junio no fue la promulgación. La LO 12/2022, publicada el 3 de octubre, reformó posteriormente el artículo 75 de la LOREG: la documentación electoral pasa a remitirse de oficio a quienes están inscritos en el censo de residentes ausentes, y se suprime la solicitud previa. La ley entró en vigor el 4 de octubre de 2022, según su disposición final. Se describe el cambio histórico de 2022, no las instrucciones de una convocatoria actual.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-193.PDF#page=104",
@@ -1362,12 +1362,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
     "proposal": "Establecer desde 2023 un sistema de cotización de autónomos basado en tramos de rendimientos netos, con bases provisionales y regularización posterior (artículo 308 de la Ley General de la Seguridad Social), y reformar la protección por cese de actividad.",
     "affected": "Personas trabajadoras por cuenta propia comprendidas en el régimen y beneficiarios de la protección por cese que cumplan los requisitos.",
-    "consequence": "Se mantuvo la reforma. El texto original introdujo, para calcular los rendimientos computables, una deducción por gastos genéricos del 7 %, o del 3 % en los supuestos societarios previstos. El nuevo artículo 45 del reglamento de cotización permitió modificar la base hasta seis veces al año dentro de los límites aplicables. No son descuentos directos en la cuota ni acreditan las tablas actuales.",
+    "consequence": "Se mantuvo la reforma. El texto original introdujo, para calcular los rendimientos computables, una deducción por gastos genéricos del 7 %, o del 3 % en los supuestos societarios previstos. El nuevo artículo 45 del reglamento de cotización permitió modificar la base hasta seis veces al año dentro de los límites aplicables. No son descuentos directos en la cuota ni acreditan las tablas actuales. La reforma entró en vigor el 1 de enero de 2023. La disposición transitoria tercera conservó las bonificaciones anteriores hasta agotar sus plazos. La quinta, modificada por el RDL 14/2022 con efectos desde esa fecha, fijó la cuota reducida ordinaria en 80 euros mensuales durante 2023–2025; para los supuestos especiales del artículo 38 ter.10, estableció 80 euros los primeros 24 meses completos y 160 a partir del mes 25 dentro del período indicado. No se acredita con ello la cuota aplicable en 2026.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-14220",
-      "https://www.boe.es/eli/es/rdl/2022/07/26/13/con/20220727"
+      "https://www.boe.es/eli/es/rdl/2022/07/26/13/con/20220727",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12925",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482#dt-5"
     ],
     "law": {
       "title": "Real Decreto-ley 13/2022",
