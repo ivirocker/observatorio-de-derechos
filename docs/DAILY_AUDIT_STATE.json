@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "agent": "auditor-del-congreso",
+  "mode": "on-demand",
+  "timezone": "Europe/Madrid",
+  "repository": "ivirocker/observatorio-de-derechos",
+  "publicUrl": "https://ivirocker.github.io/observatorio-de-derechos/",
+  "authorization": {
+    "source": "prompts/032-auditor-del-congreso.md",
+    "routineEditorialApprovalRequired": false,
+    "publication": "solo con controles superados y destino autorizado",
+    "newCostsAllowed": false
+  },
+  "lastAttempt": null,
+  "lastFullyAuditedAcquisition": null,
+  "lastVerifiedPublication": null,
+  "initialResume": {
+    "pr": 42,
+    "head": "68287bbc29ede446feba39af3ec99bffa356ab7e",
+    "reason": "Retomar auditoría previa del lote 1; comprobar de nuevo CI, evidencia documental y estado real de publicación antes de actuar.",
+    "detail": "docs/FICHA_AUDIT_PROGRESS.json"
+  },
+  "pending": [],
+  "history": []
+}

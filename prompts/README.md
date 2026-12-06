@@ -4,6 +4,8 @@ Guarda cada encargo del proyecto en un archivo `NNN-tema.md` con un prefijo num�
 
 [Fuentes](../docs/SOURCES.md) registra su procedencia. Los requisitos vigentes se mantienen en el [registro de requisitos](../docs/REQUIREMENTS.md).
 
-El archivo contiene la registros numerados del 001 al 031. El [registro 025](025-consultas-de-estado.md) incorpora tres consultas breves anteriores. Las reanudaciones con el mismo texto están representadas por los [registros del histórico](009-reanudacion-historico.md), [Workers AI](013-reanudacion-workers-ai.md) y la [actualización semanal](020-reanudacion-actualizacion-semanal.md). La última reanudación aplica ese mismo encargo al cierre de la [entrega](026-entrega-definitiva.md).
+El archivo contiene la registros numerados del 001 al 032. El [registro 025](025-consultas-de-estado.md) incorpora tres consultas breves anteriores. Las reanudaciones con el mismo texto están representadas por los [registros del histórico](009-reanudacion-historico.md), [Workers AI](013-reanudacion-workers-ai.md) y la [actualización semanal](020-reanudacion-actualizacion-semanal.md). La última reanudación aplica ese mismo encargo al cierre de la [entrega](026-entrega-definitiva.md).
 
 El [registro 029](029-ampliacion-integral-observatorio-2020.md) conserva el texto íntegro del encargo F11. Por indicación del encargo F11, el registro de configuración de Cloudflare pasó al número 031.
+
+El [registro 032](032-auditor-del-congreso.md) autoriza la segunda auditoría autónoma bajo demanda y la publicación de correcciones verificadas.

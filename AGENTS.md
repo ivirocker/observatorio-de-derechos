@@ -20,6 +20,10 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 | Costes y servicios | [Política de costes](docs/COST_POLICY.md) |
 | Procedimientos de agente | [Skills](docs/SKILLS.md) |
 
+## Auditoría diaria bajo demanda
+
+Cuando Iván convoque «Auditor del Congreso», activa [auditor-del-congreso](.agents/skills/auditor-del-congreso/SKILL.md). Reanuda desde el [registro diario](docs/DAILY_AUDIT_STATE.json). El encargo autoriza la corrección y publicación dentro del destino existente sin aprobación editorial rutinaria, con todas las puertas de validación vigentes.
+
 ## Durante el trabajo
 
 Haz cambios incrementales que respeten la arquitectura y verifica cada modificación conforme a las [reglas de desarrollo](docs/PROJECT_RULES.md). Activa una skill cuando la tarea coincida con su criterio en el catálogo y abre las referencias necesarias para ese caso. Resuelve de forma autónoma las decisiones menores y reversibles y aplica los [límites de autorización](docs/PROJECT_RULES.md#autonomía-y-autorización).
