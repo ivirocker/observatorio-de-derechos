@@ -414,3 +414,5 @@ PR 51: CI inicial 47672861400 correcta; 47672861413 pasó 222 unitarias/integrac
 Seguimiento PR 51: memoria 47674671902 correcta; 225/227 unitarias/integración en 47674671945, incluidas las excepciones de adquisición de novedades y el caso de complementos opcionales. Se corrigen los dos escenarios semanales incompatibles con fechas de descanso y se prueba la reentrada exacta. Pendiente CI completa del nuevo head. Sin publicación.
 
 PR 51: 227/227 unitarias/integración superadas. Se corrige el tipo del mock semanal (pendingBoe obligatorio), único error TS2322 detectado. Pendiente compilación y navegador en la nueva revisión. Sin publicación.
+
+PR 51: controles completos superados en 822a67ee768a3ca931d95a818303040c65bda30b (227 unitarias/integración, 106 navegador, 48 fichas recorridas; ejecuciones 47675404092 y 47675404047). Código validado, no publicado. El commit documental de cierre requiere comprobar su CI antes de autorización; registrar ese último resultado en la conversación de la PR para evitar recursión de commits de memoria. No se certifica con estas pruebas el contenido jurídico completo ni la ejecución real de futuras actualizaciones programadas.
