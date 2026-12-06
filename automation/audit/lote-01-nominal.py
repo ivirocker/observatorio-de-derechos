@@ -6,13 +6,18 @@ import html
 import json
 import re
 import subprocess
+import sys
 import unicodedata
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 IDS = [(2020,5,3), (2020,5,4), (2020,8,2), (2020,50,16), (2021,85,12)]
-OUT = Path("audit-lote-01")
+if len(sys.argv)>1:
+    if sys.argv[1:] != ["--next-lot"]:
+        raise SystemExit("Unknown audit option")
+    IDS = [(2020,5,6), (2020,6,10), (2020,10,1), (2021,70,1), (2021,85,11)]
+OUT = Path("audit-lote-08" if len(sys.argv)>1 else "audit-lote-01")
 OUT.mkdir(exist_ok=True)
 
 def norm(s):
