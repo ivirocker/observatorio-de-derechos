@@ -21,5 +21,19 @@
     "detail": "docs/FICHA_AUDIT_PROGRESS.json"
   },
   "pending": [],
-  "history": []
+  "history": [],
+  "reviewPolicy": {
+    "source": "prompts/033-descanso-auditoria-fichas.md",
+    "consecutiveNoChangeLimit": 3,
+    "cooldownDays": 90,
+    "maxCountedReviewsPerIdentityPerMadridDay": 1,
+    "materialEvidenceReopens": true,
+    "blockedRetryDays": 7,
+    "consecutiveBlockedLimit": 3,
+    "blockedCooldownDays": 90,
+    "operationalReviewStateIndependentOfDocumentaryVerification": true,
+    "closedVerifiedWithoutChanges": "skip",
+    "clock": "Europe/Madrid calendar dates"
+  },
+  "reviewStateByIdentity": {}
 }

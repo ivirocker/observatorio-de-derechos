@@ -143,3 +143,7 @@ Conservar el resultado formal y los recuentos sin alteración. La clasificación
 ## Autorización permanente del auditor bajo demanda
 
 El [encargo 032](../prompts/032-auditor-del-congreso.md) autoriza al [Auditor del Congreso](../.agents/skills/auditor-del-congreso/SKILL.md), al ser convocado, a revisar las fichas de la actualización automática y sus pendientes, corregirlas y publicar en el repositorio y Pages existentes sin aceptación editorial rutinaria si supera las comprobaciones. No se eliminan los límites anteriores, la revisión documental independiente ni las aprobaciones técnicas obligatorias del proveedor. No se autoriza el gasto adicional ni cambios de credenciales. El 100 % es objetivo de cobertura de campos aplicables, nunca una declaración de certeza sin evidencia.
+
+## Descanso de fichas sin novedades
+
+El [encargo 033](../prompts/033-descanso-auditoria-fichas.md) añade al [Auditor del Congreso](../.agents/skills/auditor-del-congreso/SKILL.md) tres revisiones válidas consecutivas sin novedades (máximo una por día de Madrid) y descanso de 90 días por identidad estable. El descanso no certifica la ficha ni altera datos públicos; las carencias y los contadores quedan en GitHub. Una novedad material acreditada ya adquirida permite reabrir antes del plazo. Los bloqueos de fuentes se registran aparte y se aplazan sin contarlos como revisiones válidas. Las demás fichas elegibles continúan.
