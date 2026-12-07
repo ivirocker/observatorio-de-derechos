@@ -1,51 +1,71 @@
 import { expect,test } from './fixtures';
 
-test('novedades separa actualidad y archivo y conserva periodo, tipo y retorno', async ({page}) => {
+test('prioriza votaciones por fecha, muestra cinco y conserva el periodo al volver', async ({page}) => {
   await page.setViewportSize({width:320,height:780});
-  await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
-  await page.goto('./');
-  const link=page.getByRole('link',{name:'Novedades: noticias y novedades'});
-  await expect(link.locator('.news-entry-count')).toHaveText(/^\d[\d.]*\*?$/);
-  const count=Number((await link.locator('.news-entry-count').textContent())!.replace(/[^\d]/g,''));
-  await link.click();
-  await expect(page.getByRole('heading',{name:'Novedades',exact:true})).toBeVisible();
+  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+  await page.goto('./#/novedades');
   const periods=page.getByRole('group',{name:'Periodo de novedades'});
-  await expect(periods.getByRole('button',{name:'7 días',exact:true})).toHaveAttribute('aria-pressed','true');
-  const summary=page.getByRole('region',{name:'Resumen del periodo'});
-  await expect(summary).toBeVisible();
-  await expect.poll(async()=> (await summary.locator('.news-view-count').allTextContents()).reduce((sum,value)=>sum+Number(value.replace(/[^\d]/g,'')),0)).toBe(count);
-  const views=page.getByRole('group',{name:'Sección de novedades'});
-  await expect(views.getByRole('button',{name:/Actualidad/})).toHaveAttribute('aria-pressed','true');
+  await expect(periods.getByRole('button',{name:'30 días',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('heading',{name:'Últimas votaciones',exact:true})).toBeVisible();
+  const votes=page.getByRole('region',{name:'Últimas votaciones',exact:true});
+  const entries=votes.locator('.news-feed > li');
+  await expect(entries).toHaveCount(5);
+  const dates=await entries.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
+  expect(dates).toEqual([...dates].sort().reverse());
+  expect(dates.every(date=>date!>='2026-09-02'&&date!<='2026-10-01')).toBe(true);
+  await expect(votes.locator('.news-kind').filter({hasNotText:'Votaciones recientes'})).toHaveCount(0);
+  const legal=page.getByRole('region',{name:'Cambios legales recientes'});
+  expect(await votes.evaluate((section, legalId)=>Boolean(section.compareDocumentPosition(document.getElementById(legalId)!) & Node.DOCUMENT_POSITION_FOLLOWING),'news-legal')).toBe(true);
+  await expect(legal).toBeVisible();
+  for (const selector of ['.news-filter-panel','.news-archive','.news-monitoring']) {
+    for (const details of await page.locator(selector).all()) await expect(details).toHaveJSProperty('open',false);
+  }
+  await expect(votes.getByRole('button',{name:'Ver más votaciones recientes'})).toBeVisible();
+  await votes.getByRole('button',{name:'Ver más votaciones recientes'}).click();
+  await expect.poll(()=>entries.count()).toBeGreaterThan(5);
+  expect(await entries.count()).toBeLessThanOrEqual(10);
+  await expect(page).toHaveURL(/page=2/);
   await periods.getByRole('button',{name:'90 días',exact:true}).click();
   await expect(periods.getByRole('button',{name:'90 días',exact:true})).toHaveAttribute('aria-pressed','true');
-  await page.getByLabel('Tipo de novedad',{exact:true}).selectOption('vote');
-  const entries=page.locator('.news-feed > li');
-  await expect(entries.first()).toBeVisible();
-  await expect(entries.first().locator('.news-kind')).toHaveText('Votaciones recientes');
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
-  await entries.first().getByRole('heading').getByRole('link').click();
+  await entries.first().locator('h2 a').click();
   await page.getByRole('navigation',{name:'Navegación principal'}).getByRole('link',{name:'Novedades: noticias y novedades'}).click();
   await expect(periods.getByRole('button',{name:'90 días',exact:true})).toHaveAttribute('aria-pressed','true');
-  await expect(page.getByLabel('Tipo de novedad',{exact:true})).toHaveValue('vote');
-  await views.getByRole('button',{name:/Archivo y mejoras/}).click();
-  await expect(page.getByLabel('Tipo de novedad',{exact:true}).locator('option[value=vote]')).toHaveCount(0);
-  await expect(page.getByLabel('Tipo de novedad',{exact:true}).locator('option[value=historical]')).toHaveCount(1);
-  await page.getByLabel('Tipo de novedad',{exact:true}).selectOption('historical');
-  await expect(page.getByLabel('Tipo de novedad',{exact:true})).toHaveValue('historical');
-  await expect(page).toHaveURL(/view=archive.*type=historical/);
-  await page.reload();
-  await expect(views.getByRole('button',{name:/Archivo y mejoras/})).toHaveAttribute('aria-pressed','true');
-  await expect(page.getByLabel('Tipo de novedad',{exact:true})).toHaveValue('historical');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('en una ventana sin actos se muestran votaciones anteriores, con sus fechas reales',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
+  await page.goto('./#/novedades?days=7');
+  const votes=page.getByRole('region',{name:'Últimas votaciones',exact:true});
+  await expect(votes).toContainText('Mostramos las últimas disponibles.');
+  const dates=await votes.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
+  await expect(votes.locator('.news-kind').filter({hasText:'Votación anterior al periodo'})).toHaveCount(5);
+  expect(dates).toHaveLength(5);
+  expect(dates).toEqual([...dates].sort().reverse());
+  expect(dates.every(date=>date!<'2026-11-29')).toBe(true);
+  const archive=page.locator('.news-archive').first();
+  await archive.locator(':scope > summary').click();
+  const added=archive.locator('[data-news-id^="historical:"]').first();
+  await expect(added.getByText('Nueva ficha',{exact:true})).toBeVisible();
+  const votingDate=await added.locator('.news-related-vote time').getAttribute('datetime');
+  const recordedDate=await added.locator('.card-meta time').getAttribute('datetime');
+  expect(Boolean(votingDate && recordedDate && votingDate < recordedDate)).toBe(true);
+  await added.locator('h2 a').click();
+  await expect(page.locator('.vote-detail h1')).toBeVisible();
+  await page.getByRole('link',{name:'Novedades: noticias y novedades'}).click();
+  await expect(added.getByText('Nueva ficha',{exact:true})).toBeVisible();
+
 });
 
 test('enlaces antiguos abren el archivo y la metodología queda plegada', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades?days=90&type=historical');
-  await expect(page.getByRole('button',{name:/Archivo y mejoras/})).toHaveAttribute('aria-pressed','true');
   await expect(page.getByLabel('Tipo de novedad',{exact:true})).toHaveValue('historical');
+  await expect(page.locator('.news-archive')).toHaveJSProperty('open',true);
+  await expect(page.getByRole('heading',{name:'Últimas votaciones'})).toHaveCount(0);
   const notes=page.locator('.news-data-notes');
   await expect(notes).toHaveJSProperty('open',false);
+  await page.getByText('Actividad, cobertura y calidad de los datos',{exact:true}).click();
   await notes.locator('summary').click();
   await expect(notes).toHaveJSProperty('open',true);
   await expect(notes).toContainText('no noticias de prensa');
@@ -103,7 +123,7 @@ test('las novedades conservan la tarjeta, las acciones y las fechas sin confundi
       await source.locator('summary').click();
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
-    const minTarget=await page.locator('.news-periods button,.news-views button,.news-selects select').evaluateAll(elements=>Math.min(...elements.map(e=>e.getBoundingClientRect().height)));
+    const minTarget=await page.locator('.news-periods button,.news-selects select').evaluateAll(elements=>Math.min(...elements.map(e=>e.getBoundingClientRect().height)));
     expect(minTarget).toBeGreaterThanOrEqual(44);
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:info.outputPath('novedades-'+width+'-'+colorScheme+'.png')});
@@ -133,14 +153,14 @@ for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'ligh
     await page.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'});
     await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
     await page.goto('./#/novedades?days=90');
-    const groups = page.locator('.news-periods,.news-views');
-    await expect(groups).toHaveCount(2);
+    const groups = page.locator('.news-periods');
+    await expect(groups).toHaveCount(1);
+    await page.locator('.news-filter-panel > summary').click();
     await page.evaluate(()=>document.fonts.ready);
-    await expect(page.getByText('Completando el resumen con el historial editorial…',{exact:true})).toBeHidden({timeout:30000});
-    for (const section of ['Actualidad','Archivo y mejoras']) {
-      const tabs=page.getByRole('group',{name:'Sección de novedades'});
-      await tabs.getByRole('button',{name:new RegExp(section)}).click();
-      await expect(tabs.getByRole('button',{name:new RegExp(section)})).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state','loading',{timeout:30000});
+    for (const section of ['vote','historical']) {
+      await page.getByLabel('Tipo de novedad',{exact:true}).selectOption(section);
+      await expect(page.getByLabel('Tipo de novedad',{exact:true})).toHaveValue(section);
       const failures=await groups.evaluateAll(elements=>{
         const issues:string[]=[];
         for(const group of elements){
@@ -218,7 +238,7 @@ test('mantiene consulta y posición de la ficha al regresar',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades?days=90&type=vote&page=2');
-  await expect(page.getByText('Completando el resumen con el historial editorial…',{exact:true})).toBeHidden({timeout:30000});
+  await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state','loading',{timeout:30000});
   const entry=page.locator('.news-feed > li').last();
   await expect(entry).toBeVisible();
   const id=await entry.getAttribute('data-news-id');
@@ -248,6 +268,7 @@ test('trazabilidad y estado de fuentes se muestran bajo demanda sin alterar los 
   expect(page.url()).toBe(initial);
   const status=page.locator('.news-source-status');
   await expect(status).toHaveJSProperty('open',false);
+  await page.getByText('Actividad, cobertura y calidad de los datos',{exact:true}).click();
   await status.locator('summary').click();
   await expect(status).toContainText('Último intento de cribado');
   await expect(status).toContainText('05:41');

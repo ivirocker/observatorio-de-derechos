@@ -69,8 +69,9 @@ export function App() {
     legacy?.release.evidence), [buildVotes, legacy, parliament.data, register.data]);
   const votes = selection?.votes ?? [];
   const today = madridDay();
-  const newsParams = route.page === 'news' ? params : route.page === 'vote' && params.get('volver')?.startsWith(paths.news) ? pageParams(params.get('volver')!) : new URLSearchParams();
-  const news = useDocumentedNews({votes,register:register.data?.votes,catalog:legacy,inventory:parliament.data,today,days:newsPeriod(newsParams),end:newsEventDate(newsParams,today)});
+  const newsReturn = route.page === 'vote' ? params.get('volver') : null;
+  const newsParams = route.page === 'news' ? params : newsReturn?.startsWith(paths.news) ? pageParams(newsReturn) : undefined;
+  const news = useDocumentedNews({votes,register:register.data?.votes,catalog:legacy,inventory:parliament.data,today,days:newsParams ? newsPeriod(newsParams) : 7,end:newsParams && newsEventDate(newsParams,today)});
   const vote = route.page === 'vote' ? votes.find(({ id, aliases }) => id === route.id || aliases.includes(route.id)) : undefined;
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';

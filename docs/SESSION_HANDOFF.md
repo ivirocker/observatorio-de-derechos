@@ -371,3 +371,7 @@ PR 51 integrada y publicada con autorización expresa, head c11bcf3e133e89385be4
 ## Seguimiento de rendimiento productivo (2026-12-07, 00:04 Madrid)
 
 Primer cron posterior a PR 54 aún no observado; consulta anterior a 05:41. [Punto de partida y protocolo de comparación](PERFORMANCE_PHASES_1_2.md#control-previo-al-primer-cron-productivo--2026-12-07-0004-madrid). Repetir consulta después de la ejecución efectiva, no generar un disparo manual ni publicar para comprobarla. Preservar el estado de auditoría jurídica y las autorizaciones anteriores.
+
+## Novedades: relevo 2026-12-07
+
+La revisión prioriza las votaciones recientes sin cambiar fuentes, registros ni automatizaciones. Consultar [criterios de diseño](DESIGN_SYSTEM.md#2026-12-07--votaciones-recientes-primero-en-novedades). Para publicar, obtener autorización, comprobar CI de la revisión exacta y verificar posteriormente el marcador público de Pages.

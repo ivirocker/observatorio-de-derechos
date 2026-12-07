@@ -3,6 +3,8 @@ import type { DocumentedNews } from '../data/use-documented-news';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
 import { newsPeriod, newsEventDate, newsEventPath, newsSearchIndex, filterNews, groupNews } from '../data/news-filters';
+import { defaultNewsPeriod } from '../data/news-links';
+import { citizenVoteTitle } from '../data/citizen-vote-title';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { congressSourceKey } from '../../shared/data/congress-register.ts';
@@ -11,7 +13,7 @@ import type { CongressVote } from '../data/congress-votes';
 import { buildNews, newsStart, newsTypes, weeklyNewsSummary, type NewsKind, type NewsItem } from '../data/news';
 import { madridDay } from '../data/recent-votes';
 import { EmptyState } from '../components/Interface';
-import { formatDate, formatNumber } from '../design-system/format';
+import { formatDate, formatNumber, shortDate } from '../design-system/format';
 import { VoteCard, StandaloneNewsCard } from '../components/VoteCard';
 import { voteLegalStatus } from '../data/vote-legal-status';
 import type { PersonalLibrary } from '../data/personal-library';
@@ -19,15 +21,35 @@ import { paths, replaceParams, votePath, withParams } from '../navigation/routes
 import { NewsSourceStatus } from '../components/NewsSourceStatus';
 import { relatedNews } from '../data/news-trace';
 
-const pageSize = 20;
+const pageSize = 5;
 const periods = [7, 30, 90] as const;
 type Period = typeof periods[number];
-type NewsView = 'actual' | 'archive';
-const viewKinds: Record<NewsView, readonly NewsKind[]> = {
-  actual: ['vote', 'legal'],
-  archive: ['historical', 'correction'],
+const newsKinds = ['vote', 'legal', 'historical', 'correction'] as const;
+const pageKeys = { vote:'page', legal:'legalPage', historical:'archivePage', correction:'correctionPage' } as const;
+const readPage = (value: string | null) => {
+  const page = Number(value ?? '1');
+  return Number.isSafeInteger(page) && page > 0 ? Math.min(page,100) : 1;
 };
-const viewNames = { actual: 'Actualidad', archive: 'Archivo y mejoras' } as const;
+const kindHeadings = {
+  legal: 'Cambios legales recientes',
+  historical: 'Nuevas fichas del archivo histórico',
+  correction: 'Mejoras y correcciones de fichas',
+} as const;
+const loadLabels = {
+  vote: 'Ver más votaciones recientes',
+  legal: 'Ver más cambios legales',
+  historical: 'Ver más fichas del archivo',
+  correction: 'Ver más correcciones',
+} as const;
+const scrollKey = 'observatorio-news-scroll';
+type ReturnPosition = {path?:string;y?:number;id?:string;offset?:number};
+function readReturn(): ReturnPosition | undefined {
+  try {
+    const raw = sessionStorage.getItem(scrollKey);
+    return raw ? JSON.parse(raw) as ReturnPosition : undefined;
+  } catch { return undefined; }
+}
+
 
 export default function NewsPage({ news, votes, register, checkedOn, catalog, inventory, params, personal }: {
   news: DocumentedNews; votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; checkedOn?: string; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams; personal: PersonalLibrary;
@@ -51,47 +73,57 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   const topic=isVoteTopic(requestedTopic)?requestedTopic:'';
   const followed=params.get('followed')==='1';
   const requested = params.get('type') ?? '';
-  const requestedKind = Object.hasOwn(newsTypes, requested) ? requested as NewsKind : '';
-  // Old links with a type but no view keep their meaning.
-  const view: NewsView = params.get('view') === 'archive' || (params.get('view') !== 'actual' &&
-    (requestedKind === 'historical' || requestedKind === 'correction')) ? 'archive' : 'actual';
-  const kinds = viewKinds[view];
-  const kind = requestedKind && kinds.includes(requestedKind) ? requestedKind : '';
+  // Retain the scope of explicitly filtered links from the previous layout.
+  const view = params.get('view') === 'archive' ? 'archive' : params.get('view') === 'actual' ? 'actual' : '';
+  const kinds = view === 'archive' ? newsKinds.slice(2) : view === 'actual' ? newsKinds.slice(0,2) : newsKinds;
+  const kind = kinds.find(value=>value===requested) ?? '';
+  const visibleKinds: readonly NewsKind[] = kind ? [kind] : kinds;
   const start = newsStart(end, days);
   const voteById = useMemo(()=>new Map(votes.map(vote=>[vote.id,vote])),[votes]);
   const index = useMemo(()=>newsSearchIndex(news.items,voteById,inventory?.initiatives??[]),[news.items,voteById,inventory]);
   const matching = useMemo(()=>filterNews(index,q,topic,personal.library.topics,followed,eventId),[index,q,topic,personal.library.topics,followed,eventId]);
-  const summary = weeklyNewsSummary(matching);
-  const countFor = (v: NewsView) => viewKinds[v].reduce((total, key) => total + summary.counts[key], 0);
-  const all = matching.filter(item => kinds.includes(item.kind));
-  const items = kind ? all.filter(item => item.kind === kind) : all;
-  const requestedPage = Number(params.get('page') ?? '1');
-  const pages = Number.isSafeInteger(requestedPage)&&requestedPage>0?Math.min(requestedPage,100):1;
-  const shown = items.slice(0,pages*pageSize);
-  const groups=groupNews(shown);
+  const counts = weeklyNewsSummary(matching).counts;
   const [traceRequested,setTraceRequested]=useState(false);
   const traceEvents=useMemo(()=>traceRequested?[...new Map([...buildNews({votes,register,catalog,inventory,today,days:Math.floor((Date.parse(today)-Date.parse('2020-01-01'))/86_400_000)+1}),...news.items].map(item=>[item.id,item])).values()]:[],[traceRequested,votes,register,catalog,inventory,today,news.items]);
-  const query = (d: Period, v: NewsView, k: NewsKind | '', p = 1) => ({
-    days: d === 7 ? '' : String(d), view: v === 'archive' ? 'archive' : '', type: k, page: p > 1 ? String(p) : '',
+  const query = {
+    days: days === defaultNewsPeriod ? '' : String(days), view, type: kind,
     q,topic,followed:followed?'1':'',on:eventDate??'',event:eventId,
-  });
-  const set = (d: Period, v: NewsView, k: NewsKind | '', p = 1) => replaceParams(query(d, v, k, p));
-  const change=(patch:Record<string,string>)=>replaceParams({...query(days,view,kind),...patch});
-  const back = withParams(paths.news, query(days,view,kind,pages));
+  };
+  const pageQuery = Object.fromEntries(newsKinds.map(value=>{
+    // Old ?page= links paginated the selected feed; preserve that intent when type is explicit.
+    const key = pageKeys[value];
+    const page = readPage(params.get(key) ?? (kind === value ? params.get('page') : null));
+    return [key,page > 1 ? String(page) : ''];
+  }));
+  const change=(patch:Record<string,string>)=>replaceParams({...query,...patch});
+  const back = withParams(paths.news, {...query,...pageQuery});
   const pending = news.state === 'loading';
   const displayCount = (n: number) => pending ? '…' : formatNumber(n);
-  const activeFilters=Boolean(q||topic||followed||kind||eventId||days!==7||view!=='actual');
+  const activeFilters=Boolean(q||topic||followed||kind||view);
+  const [filtersOpen,setFiltersOpen]=useState(activeFilters);
+  const searchInput=useRef<HTMLInputElement>(null);
+  const onlyVoteWindow = !eventId && !q && !topic && !followed && visibleKinds.includes('vote') && !counts.vote;
+  const fallback = useMemo(()=>{
+    if (!onlyVoteWindow || pending) return [];
+    // Only catalogue votes predating the interval. Do not surface future acts or historical additions as recent votes.
+    const recent = votes.filter(vote=>vote.date < start)
+      .sort((a,b)=>b.date.localeCompare(a.date)||citizenVoteTitle(a).localeCompare(citizenVoteTitle(b),'es')||a.id.localeCompare(b.id))
+      .slice(0,pageSize);
+    if (!recent.length) return [];
+    const latest = recent[0]!.date;
+    const earliest = recent.at(-1)!.date;
+    return buildNews({votes:recent,register,today:latest,days:Math.round((Date.parse(latest)-Date.parse(earliest))/86_400_000)+1}).filter(item=>item.kind==='vote');
+  },[onlyVoteWindow,pending,votes,register,start]);
+  const [returnId] = useState(()=>{ const saved = readReturn(); return saved?.path === back ? saved.id : undefined; });
   const restored=useRef(false);
   useEffect(()=>{
     if(pending||restored.current)return;
     try{
-      const raw=sessionStorage.getItem('observatorio-news-scroll');
-      if(!raw){restored.current=true;return;}
-      const saved=JSON.parse(raw) as {path?:string;y?:number;id?:string;offset?:number};
-      if(saved.path!==back){restored.current=true;return;}
+      const saved=readReturn();
+      if(!saved||saved.path!==back){restored.current=true;return;}
       const frame=requestAnimationFrame(()=>{
         restored.current=true;
-        try{sessionStorage.removeItem('observatorio-news-scroll');}catch{/* restricted storage */}
+        try{sessionStorage.removeItem(scrollKey);}catch{/* restricted storage */}
         const card=[...document.querySelectorAll<HTMLElement>('[data-news-id]')].find(el=>el.dataset.newsId===saved.id);
         const y=card&&Number.isFinite(saved.offset)?window.scrollY+card.getBoundingClientRect().top-saved.offset!:saved.y;
         if(typeof y==='number'&&Number.isFinite(y))window.scrollTo({top:Math.max(0,y),behavior:'instant'});
@@ -100,78 +132,115 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     }catch{return;}
   },[back,pending]);
   const remember=(item:NewsItem,el:HTMLElement)=>{
-    try{sessionStorage.setItem('observatorio-news-scroll',JSON.stringify({path:back,y:window.scrollY,id:item.id,offset:el.getBoundingClientRect().top}));}catch{/* restricted storage */}
+    try{sessionStorage.setItem(scrollKey,JSON.stringify({path:back,y:window.scrollY,id:item.id,offset:el.getBoundingClientRect().top}));}catch{/* restricted storage */}
   };
   const dateLabel=(date:string)=>date===today?'Hoy':date===newsStart(today,2)?'Ayer':formatDate(date);
-  return <section className="shell page content-section section-screen news-page">
-    <SectionHero title="Novedades" kicker="Actualidad y archivo" art="news"
+  const renderFeed = (value: NewsKind, previousVotes: readonly NewsItem[] = []) => {
+    const items = matching.filter(item=>item.kind===value);
+    const isFallback = previousVotes.length > 0;
+    const key = pageKeys[value];
+    const page = readPage(pageQuery[key] ?? null);
+    const displayed = isFallback ? previousVotes : items.slice(0,page*pageSize);
+    if (!displayed.length) return null;
+    return <>
+      <div className="news-chronology">{groupNews(displayed).map(([date,entries])=><section className="news-day" key={date} aria-label={'Novedades del '+formatDate(date)}>
+        <h3 className="news-day-heading"><time dateTime={date}>{dateLabel(date)}</time></h3>
+        <ul className="vote-list news-feed">{entries.map(item=>{
+          const vote=item.voteId?voteById.get(item.voteId):undefined;
+          const recentlyAdded=Boolean((item.kind==='vote'||item.kind==='historical') && item.recordedOn && item.recordedOn >= newsStart(today,7) && item.recordedOn <= today);
+          return <li key={item.id} data-news-id={item.id} onClickCapture={event=>{
+            if(event.target instanceof Element&&event.target.closest('h2 a'))remember(item,event.currentTarget);
+          }}>{vote?<VoteCard vote={vote} news={item} newNewsEntry={recentlyAdded} outsideNewsPeriod={isFallback} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}<NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></li>;
+        })}</ul>
+      </section>)}</div>
+      {!isFallback && (page>1 || items.length>displayed.length) && <div className="news-load-more">
+        <p role="status" tabIndex={-1}>Mostrando {formatNumber(displayed.length)} de {formatNumber(items.length)}</p>
+        {items.length>displayed.length && page<100 && <button className="button" type="button" onClick={event=>{
+          const status = event.currentTarget.previousElementSibling;
+          if(items.length<=(page+1)*pageSize && status instanceof HTMLElement) status.focus();
+          replaceParams({...query,...pageQuery,[key]:String(page+1)});
+        }}>{loadLabels[value]}</button>}
+      </div>}
+    </>;
+  };
+  const total = visibleKinds.reduce<number>((sum,value)=>sum+counts[value],0);
+  return <section className="shell page content-section section-screen news-page" data-news-state={news.state}>
+    <SectionHero title="Novedades" kicker="Actualidad del Congreso" art="news"
       lines={['Lo nuevo.', 'Lo que cambia.']}
-      description="Descubre qué se ha votado y qué cambios pueden afectar a tus derechos."
-      coverage={<><span>Registro parcial desde 2020.</span>{checkedOn && <span>Última consulta del Congreso: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</span>}</>} />
-    {register && <section className="news-weekly-summary news-period-summary" aria-label="Actividad de la última fecha de consulta">
-      <h2>Última actividad registrada</h2>
-      <p className="news-meta">{formatDate(lastDay)} · acumulado del día</p>
-      <dl className="news-status-grid">
-        <div><dt>Votaciones incorporadas al registro</dt><dd>{formatNumber(lastUpdates.records)}</dd></div>
-        <div><dt>Votaciones incorporadas con ficha pública</dt><dd>{formatNumber(lastUpdates.additions)}</dd></div>
-        <div><dt>Fichas con mejoras documentales</dt><dd>{formatNumber(lastUpdates.improvements)}</dd></div>
-      </dl>
-      <p className="vote-source-note">La fecha de incorporación corresponde al registro oficial, no necesariamente a la primera publicación de la ficha. Las mejoras no son nuevas leyes. El archivo conserva las novedades documentadas.</p>
-    </section>}
-    <div className="news-controls">
-      {eventId&&<div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
-      <label className="field news-search"><span>Buscar novedades</span><input type="search" value={q} maxLength={180} placeholder="Título, tema o colectivo…" onChange={event=>change({q:event.currentTarget.value,event:'',on:''})}/></label>
-      <p className="news-filter-label" aria-hidden="true">Periodo</p>
-      <div className="news-periods" role="group" aria-label="Periodo de novedades">
-        {periods.map(d => <button key={d} type="button" className="button" aria-pressed={days === d} onClick={() => replaceParams({...query(d,view,kind),event:'',on:''})}>{d} días</button>)}
+      description="Descubre qué se ha votado y cómo puede afectarte."
+      coverage={<><span>Registro parcial desde 2020.</span>{checkedOn && <span>Última consulta al Congreso: <time dateTime={checkedOn}>{formatDate(checkedOn)}</time>.</span>}</>} />
+    {eventId && <div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
+    {visibleKinds.includes('vote') && <div className="news-feed-heading"><h2 id="news-latest-votes">Últimas votaciones</h2></div>}
+    {!eventId && <div className="news-controls">
+      <div className="news-toolbar">
+        <div className="news-periods" role="group" aria-label="Periodo de novedades">
+          {periods.map(d => <button key={d} type="button" className="button" aria-pressed={days === d} onClick={() => change({days:d===defaultNewsPeriod?'':String(d)})}>{d} días</button>)}
+        </div>
+        <details className="right-disclosure news-filter-panel" open={filtersOpen} onToggle={event=>setFiltersOpen(event.currentTarget.open)}>
+          <summary>Buscar y filtrar{activeFilters && ' · activos'}</summary>
+          <div className="news-filter-fields">
+            <label className="field news-search"><span>Buscar novedades</span><input ref={searchInput} type="search" value={q} maxLength={180} placeholder="Título, tema o colectivo…" onChange={event=>change({q:event.currentTarget.value})}/></label>
+            <div className="news-selects">
+              <label className="field"><span>Tema</span><select aria-label="Tema" value={topic} onChange={event=>change({topic:event.currentTarget.value})}><option value="">Todos los temas</option>{voteTopicEntries.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+              <label className="field"><span>Tipo de novedad</span><select aria-label="Tipo de novedad" value={kind} onChange={event=>change({type:event.currentTarget.value,view:''})}><option value="">Todos los tipos</option>{newsKinds.map(id=><option key={id} value={id}>{newsTypes[id]} ({displayCount(counts[id])})</option>)}</select></label>
+            </div>
+            <div className="news-followed-controls">
+              <label><input type="checkbox" checked={followed} onChange={event=>change({followed:event.currentTarget.checked?'1':''})}/> Solo mis temas ({personal.library.topics.length})</label>
+              {topic&&topic!=='pendiente'&&<button type="button" className="button" aria-pressed={personal.library.topics.includes(topic)} onClick={()=>personal.toggleTopic(topic)}>{personal.library.topics.includes(topic)?'Dejar de seguir tema':'Seguir este tema'}</button>}
+              <a href={paths.following}>Gestionar mis temas</a>
+            </div>
+            {followed&&!personal.library.topics.length&&<p className="vote-source-note">Aún no sigues ningún tema. Elige uno o desactiva este filtro.</p>}
+            {activeFilters&&<button type="button" className="button news-reset" onClick={()=>{searchInput.current?.focus();change({q:'',topic:'',type:'',followed:'',view:''});}}>Restablecer filtros</button>}
+          </div>
+        </details>
       </div>
-      <p className="news-meta">Del {formatDate(start)} al {formatDate(end)} · hora de Madrid</p>
-      <section className="news-weekly-summary news-period-summary" aria-label="Resumen del periodo">
-        <div className="news-views" role="group" aria-label="Sección de novedades">
-          {(Object.keys(viewNames) as NewsView[]).map(v => <button key={v} type="button" className="button" aria-pressed={view === v} onClick={() => replaceParams({...query(days,v,''),event:'',on:''})}>
-            <span>{viewNames[v]}</span><strong className="news-view-count">{displayCount(countFor(v))}</strong>
-          </button>)}
-        </div>
-        <p className="news-view-explanation">{view === 'actual' ? 'Votaciones recientes y fechas clave de las normas.' : 'Fichas antiguas incorporadas y correcciones del Observatorio. No son nuevos cambios legales.'}</p>
-        <div className="news-selects">
-          <label className="field"><span>Tema</span><select aria-label="Tema" value={topic} onChange={event=>change({topic:event.currentTarget.value,event:'',on:''})}><option value="">Todos los temas</option>{voteTopicEntries.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
-          <label className="field news-types"><span>Tipo de novedad</span><select aria-label="Tipo de novedad" value={kind} onChange={event=>change({type:event.currentTarget.value,event:'',on:''})}><option value="">Todos los tipos ({displayCount(all.length)})</option>{kinds.map(id=><option key={id} value={id}>{newsTypes[id]} ({displayCount(summary.counts[id])})</option>)}</select></label>
-        </div>
-        <div className="news-followed-controls">
-          <label><input type="checkbox" checked={followed} onChange={event=>change({followed:event.currentTarget.checked?'1':'',event:'',on:''})}/> Solo mis temas ({personal.library.topics.length})</label>
-          {topic&&topic!=='pendiente'&&<button type="button" className="button" aria-pressed={personal.library.topics.includes(topic)} onClick={()=>personal.toggleTopic(topic)}>{personal.library.topics.includes(topic)?'Dejar de seguir tema':'Seguir este tema'}</button>}
-          <a href={paths.following}>Gestionar mis temas</a>
-        </div>
-        {followed&&!personal.library.topics.length&&<p className="vote-source-note">Aún no sigues ningún tema. Elige uno o desactiva este filtro.</p>}
-        {activeFilters&&<button type="button" className="button news-reset" onClick={()=>replaceParams({})}>Restablecer filtros</button>}
-        {pending ? <p role="status" className="vote-source-note">Completando el resumen con el historial editorial…</p> :
-          news.partial && <p role="status" className="vote-source-note">Recuento parcial: falta información de alguna fuente o del historial.</p>}
-      </section>
-    </div>
-    <div className="news-feed-heading">
-      <h2>{view === 'actual' ? 'Lo más reciente' : 'Actualizaciones del archivo'}</h2>
-      <p role="status">{pending ? 'Cargando novedades…' : formatNumber(items.length) + (items.length === 1 ? ' novedad encontrada' : ' novedades encontradas')}</p>
-    </div>
-    {items.length ? <div className="news-chronology">{groups.map(([date,entries])=><section className="news-day" key={date} aria-label={'Novedades del '+formatDate(date)}>
-      <h3 className="news-day-heading"><time dateTime={date}>{dateLabel(date)}</time><span>{formatNumber(entries.length)} {entries.length===1?'novedad mostrada':'novedades mostradas'}</span></h3>
-      <ul className="vote-list news-feed">{entries.map(item=>{
-        const vote=item.voteId?voteById.get(item.voteId):undefined;
-        return <li key={item.id} data-news-id={item.id} onClickCapture={event=>{
-          if(event.target instanceof Element&&event.target.closest('h2 a'))remember(item,event.currentTarget);
-        }}>{vote?<VoteCard vote={vote} news={item} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}<NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></li>;
-      })}</ul>
-    </section>)}</div> : !pending && <EmptyState>
-      <strong>{eventId?'Novedad compartida no disponible':activeFilters?'No hay novedades con estos filtros':news.partial?'No hay resultados con los datos disponibles':'No hay novedades registradas'}</strong>
-      <p>{eventId?'El hecho puede haber sido corregido, retirado o no estar disponible en el corte actual.':news.partial?'El registro está incompleto; pueden faltar novedades.':'No se han registrado novedades que coincidan. Esto no descarta actividad parlamentaria.'}</p>
-      <div className="actions">{days<90&&!eventId&&<button type="button" className="button" onClick={()=>set(days===7?30:90,view,kind)}>Consultar {days===7?30:90} días</button>}{activeFilters&&<button type="button" className="button" onClick={()=>replaceParams({})}>Quitar filtros</button>}<a className="button" href={paths.parliament}>Ver votaciones</a></div>
-    </EmptyState>}
-    {items.length>shown.length&&<div className="news-load-more"><p>Mostrando {formatNumber(shown.length)} de {formatNumber(items.length)}</p><button className="button" type="button" onClick={()=>set(days,view,kind,pages+1)}>Cargar más novedades</button></div>}
-    <NewsSourceStatus checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn} historyState={news.state}/>
-    <details className="right-disclosure news-data-notes">
-      <summary>Cómo obtenemos esta información</summary>
-      <p>Las votaciones se fechan el día en que se celebraron. Las fichas históricas se muestran por su primera incorporación acreditada, al menos siete días después de la votación, no por la fecha de consulta. Si ambas fechas entran en el periodo, son dos hechos distintos. Las incorporaciones sin esa fecha no se contabilizan. Los hitos legales se fechan por hechos acreditados del BOE y las correcciones por su registro documental.</p>
-      <p>Solo incluimos hechos relacionados con las votaciones del Congreso presentes en el catálogo, no noticias de prensa ni toda la actividad legislativa. Una novedad puede tener varios hitos. El resumen cuenta hechos, no leyes distintas ni mejoras de derechos.</p>
-      {pending && <p>Consultando el historial editorial…</p>}{news.state === 'partial' && <p>Historial editorial incompleto o no disponible. Las correcciones antiguas pueden faltar.</p>}{!register && <p>Registro automático no disponible: las incorporaciones históricas pueden faltar.</p>}
+      <p className="news-meta"><time dateTime={start}>{shortDate(start)}</time>–<time dateTime={end}>{shortDate(end)}</time> · hora de Madrid</p>
+    </div>}
+    {news.partial && !pending && <p className="vote-source-note">Cobertura parcial: pueden faltar novedades.</p>}
+    {(!total && !fallback.length) && (pending ? <p role="status" className="vote-source-note">Cargando novedades…</p> : (eventId || activeFilters || !visibleKinds.includes('vote') || !votes.length) && <EmptyState>
+      <strong>{eventId?'Novedad compartida no disponible':activeFilters?'No hay novedades con estos filtros':'No hay novedades registradas'}</strong>
+      <p>{eventId?'El hecho puede haber sido corregido, retirado o no estar disponible en el corte actual.':'No se han registrado novedades que coincidan. Esto no descarta actividad parlamentaria.'}</p>
+      <div className="actions">{activeFilters&&!eventId&&<button type="button" className="button" onClick={()=>change({q:'',topic:'',type:'',followed:'',view:''})}>Quitar filtros</button>}<a className="button" href={paths.parliament}>Ver votaciones</a></div>
+    </EmptyState>)}
+    {visibleKinds.includes('vote') && <section className="news-feature" aria-labelledby="news-latest-votes">
+      {!counts.vote&&!pending&&!eventId&&Boolean(fallback.length || total || (!activeFilters && votes.length))&&<p className="news-fallback-note">
+        No hay votaciones registradas {activeFilters && !fallback.length ? 'con estos filtros' : 'en este periodo'}. {fallback.length>0&&<strong>Mostramos las últimas disponibles.</strong>}
+      </p>}
+      {renderFeed('vote',fallback)}
+      {fallback.length>0&&<a className="button" href={paths.parliament}>Ver todas las votaciones</a>}
+    </section>}
+    {visibleKinds.includes('legal') && (!eventId || total>0) && <section className="news-secondary" aria-labelledby="news-legal">
+      <div className="news-feed-heading"><h2 id="news-legal">{kindHeadings.legal}</h2></div>
+      {!eventId && <p className="news-meta">Publicaciones en el BOE, entradas en vigor y derogaciones documentadas.</p>}
+      {renderFeed('legal')}
+      {!counts.legal&&!pending&&<p className="vote-source-note">No hay cambios legales registrados con estos criterios.</p>}
+    </section>}
+    {(['historical','correction'] as const).filter(value=>visibleKinds.includes(value)&&(!eventId||total>0)).map(value=>
+      <details className="right-disclosure news-secondary news-archive" key={value} open={kind===value||view==='archive'||Boolean(returnId&&matching.some(item=>item.id===returnId&&item.kind===value))||readPage(pageQuery[pageKeys[value]]??null)>1}>
+        <summary><span>{kindHeadings[value]}</span><span className="news-section-count">{displayCount(counts[value])}</span></summary>
+        <p className="vote-source-note">{value==='historical'?'Votaciones antiguas incorporadas recientemente. No son votaciones celebradas ahora.':'Información documental actualizada. No implica cambios legales nuevos.'}</p>
+        {renderFeed(value)}
+        {!counts[value]&&!pending&&<p className="vote-source-note">No hay incorporaciones de este tipo con estos criterios.</p>}
+      </details>)}
+    <details className="right-disclosure news-monitoring">
+      <summary>Actividad, cobertura y calidad de los datos</summary>
+      {register && <section className="news-weekly-summary news-period-summary" aria-label="Actividad de la última fecha de consulta">
+        <h2>Última actividad registrada</h2>
+        <p className="news-meta">{formatDate(lastDay)} · acumulado del día</p>
+        <dl className="news-status-grid">
+          <div><dt>Votaciones incorporadas al registro</dt><dd>{formatNumber(lastUpdates.records)}</dd></div>
+          <div><dt>Votaciones incorporadas con ficha pública</dt><dd>{formatNumber(lastUpdates.additions)}</dd></div>
+          <div><dt>Fichas con mejoras documentales</dt><dd>{formatNumber(lastUpdates.improvements)}</dd></div>
+        </dl>
+        <p className="vote-source-note">La fecha de incorporación corresponde al registro oficial, no necesariamente a la primera publicación de la ficha. Las mejoras no son nuevas leyes.</p>
+      </section>}
+      <NewsSourceStatus checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn} historyState={news.state}/>
+      <details className="right-disclosure news-data-notes">
+        <summary>Cómo obtenemos esta información</summary>
+        <p>Las votaciones se fechan el día en que se celebraron. Las fichas históricas se muestran por su primera incorporación acreditada, al menos siete días después de la votación, no por la fecha de consulta. Si ambas fechas entran en el periodo, son dos hechos distintos. «Nueva ficha» indica una incorporación acreditada al registro en los últimos siete días, no la fecha de la votación ni necesariamente la de publicación en la app. Los hitos legales se fechan por hechos acreditados del BOE y las correcciones por su registro documental.</p>
+        <p>Solo incluimos hechos relacionados con las votaciones del Congreso presentes en el catálogo, no noticias de prensa ni toda la actividad legislativa. Una novedad puede tener varios hitos. El resumen cuenta hechos, no leyes distintas ni mejoras de derechos.</p>
+        {pending && <p>Consultando el historial editorial…</p>}{news.state === 'partial' && <p>Historial editorial incompleto o no disponible. Las correcciones antiguas pueden faltar.</p>}{!register && <p>Registro automático no disponible: las incorporaciones históricas pueden faltar.</p>}
+      </details>
     </details>
   </section>;
 }
