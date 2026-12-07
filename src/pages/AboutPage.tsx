@@ -32,7 +32,9 @@ export default function AboutPage({ section, updateInfo, votes, scopeCounts }: {
       <h2>Cómo se documenta cada ficha</h2>
       <p>Se reconcilian el registro de votaciones, los expedientes parlamentarios y las normas vinculadas. El resultado formal, el objeto del voto, la fase de tramitación y la situación jurídica se mantienen separados. Una aprobación parlamentaria no demuestra por sí sola la entrada en vigor de una ley. Las devoluciones distinguen el resultado de la enmienda y su consecuencia sobre el proyecto.</p>
       <h2>Cómo se explican los efectos</h2>
-      <p>Se distingue lo que se proponía, a quién afectaba y qué consecuencias se han documentado. Las comparaciones citan el texto aplicable y diferencian las propuestas de los cambios efectivos. Si faltan fuentes o no puede acreditarse el efecto, se señala como pendiente. No se asignan valoraciones globales ni rankings políticos.</p>
+      <p>Se distingue lo que se proponía, a quién afectaba y qué consecuencias se han documentado. Las fichas enlazan las fuentes y distinguen las propuestas de los cambios efectivos. Si faltan fuentes o no puede acreditarse el efecto, se señala como pendiente. No se asignan valoraciones globales ni rankings políticos.</p>
+      <h2>Qué compara la aplicación</h2>
+      <p>En Comparar puedes contrastar los votos de los grupos parlamentarios. El resumen usa las votaciones con recuento documentado para todos los grupos elegidos. Para saber qué significaba cada voto o si la medida entró en vigor, consulta su ficha.</p>
       <h2>Cobertura y correcciones</h2>
       <p>La cobertura es parcial. Los recuentos se refieren al catálogo disponible, no a todas las decisiones parlamentarias del periodo. Las fichas enlazan sus documentos oficiales; el usuario puede aportar fuentes o comunicar errores.</p>
       <a className="button" href={paths.feedback}>Comunicar un error o aportar una fuente</a>
@@ -49,7 +51,7 @@ export default function AboutPage({ section, updateInfo, votes, scopeCounts }: {
         <h2>Fiabilidad y límites</h2>
         <p>La revisión de fuentes no significa que todo el histórico esté documentado. Los resultados sin evidencia suficiente se señalan en las fichas y no se rellenan con suposiciones.</p>
       </article>
-      {!updateInfo.loading && <DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={updateInfo.checkedOn} legalReviewedOn={updateInfo.legalReviewedOn} inventoryReviewedOn={updateInfo.inventoryReviewedOn}/>}
+      {!updateInfo.loading && <DocumentaryCoverage votes={updateInfo.unavailable || (updateInfo.partial && !votes.length) ? undefined : votes} partial={updateInfo.partial} scopeCounts={scopeCounts} checkedOn={updateInfo.checkedOn} legalReviewedOn={updateInfo.legalReviewedOn} inventoryReviewedOn={updateInfo.inventoryReviewedOn}/>}
     </>}
   </section>;
 }

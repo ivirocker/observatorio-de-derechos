@@ -1,10 +1,11 @@
 import { SectionHero } from '../components/SectionHero';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { voteTopicEntries, voteTopics, isVoteTopic } from '../../shared/model/vote-topics.ts';
-import { comparisonGroups, compareCongressGroups, comparisonKinds, comparisonLabels, type GroupPosition } from '../data/group-comparison';
+import { comparisonGroups, compareCongressGroups, comparisonKinds, comparisonLabels, unattributedGroupKey, type GroupPosition } from '../data/group-comparison';
 import { voteDirections, type VoteTallies } from '../data/vote-distribution';
 import type { CongressVote } from '../data/congress-votes';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
+import { isProjectReturn, projectReturnQuestion, voteDecision } from '../data/vote-decision';
 import { EmptyState, FilterSelect } from '../components/Interface';
 import { VoteOutcome } from '../components/CongressResult';
 import { formatNumber, shortDate } from '../design-system/format';
@@ -14,6 +15,20 @@ const pageSize = 15;
 const maxGroups = 4;
 const summaryColors = ['for','against','abstentions','split','zero'] as const;
 const positionLabels = { ...comparisonLabels, for:'A favor', against:'En contra', abstentions:'Abstención', missing:'Sin datos completos' } as const;
+
+function ComparisonOutcome({ vote }: { vote: CongressVote }) {
+  // For a rejected return, the outcome already names the formal decision. An approved
+  // return still needs both labels to distinguish the amendment from the project.
+  return <>
+    <VoteOutcome vote={vote} showFormalLabel={voteDecision(vote).outcome !== 'continues'}/>
+    {isProjectReturn(vote) && <p className="vote-source-note"><strong>Qué se votó:</strong> {projectReturnQuestion}</p>}
+  </>;
+}
+
+function focusResults(heading: HTMLHeadingElement | null) {
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: 'center', behavior: 'instant' });
+}
 
 function PositionLabel({ position }: { position: GroupPosition }) {
   return <strong className="comparison-position-label" data-direction={position.kind}>{positionLabels[position.kind]}</strong>;
@@ -36,6 +51,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
   const shareInput = useRef<HTMLInputElement>(null);
   const picker = useRef<HTMLDetailsElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const pendingPageFocus = useRef<number | null>(null);
   const requested = new Set((params.get('groups') ?? '').split(','));
   const selected = options.filter(group => requested.has(group.key)).slice(0,maxGroups);
   const selectedKeys = selected.map(group => group.key);
@@ -44,9 +60,18 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
   const pageCount = Math.max(1, Math.ceil(result.rows.length / pageSize));
   const asked = Number(params.get('page') ?? '1');
   const currentPage = Number.isSafeInteger(asked) && asked > 0 ? Math.min(asked,pageCount) : 1;
+  useEffect(() => {
+    if (pendingPageFocus.current !== currentPage) return;
+    pendingPageFocus.current = null;
+    focusResults(heading.current);
+  }, [currentPage]);
   const pageRows = result.rows.slice((currentPage-1)*pageSize, currentPage*pageSize);
   const criteria = { topic, year, groups: selectedKeys.join(','), discrepancias: onlyDisagreements ? '1' : '' };
   const set = (key: string, value: string) => replaceParams({ ...criteria, [key]: value, page: key === 'page' ? value : '' });
+  const goToPage = (page: number) => {
+    pendingPageFocus.current = page;
+    set('page', String(page));
+  };
   const back = withParams(paths.compare, { ...criteria, page: currentPage > 1 ? String(currentPage) : '' });
   const shareUrl = new URL(back, window.location.href).href;
   async function shareComparison() {
@@ -68,6 +93,8 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
   const summaryText = result.eligibleCount > 0
     ? 'Los grupos discrepan en ' + formatNumber(result.disagreementCount) + ' de ' + formatNumber(result.eligibleCount) + (result.eligibleCount === 1 ? ' votación' : ' votaciones') + ' con recuento completo.'
     : 'No hay votaciones con recuento completo de todos los grupos elegidos.';
+  const missingGroups = new Intl.ListFormat('es', { style: 'long', type: 'conjunction' })
+    .format(result.groupsWithoutCompleteCounts.map(group => group.label));
   const summary = hasSelection ? 'Cambiar grupos' : 'Elegir grupos';
   const groupTitle = 'Grupos parlamentarios seleccionados';
   return <section className="shell page content-section section-screen group-comparison">
@@ -84,6 +111,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
         </ul> : <p className="vote-source-note">Elige entre 2 y 4 grupos parlamentarios.</p>}
         {hasSelection && <button className="button comparison-share-button" type="button" onClick={()=>void shareComparison()}>Compartir</button>}
       </div>
+      {requested.has(unattributedGroupKey) && <p className="vote-source-note">Se ha omitido «Grupo sin identificar» del enlace: son votos sin adscripción documentada, no un grupo parlamentario. Esos votos siguen incluidos en el recuento total.</p>}
       {copyFeedback?.url === shareUrl && <div className="comparison-share-feedback">
         {!copyFeedback.copied && <label className="field"><span>Enlace directo de la comparación</span><input ref={shareInput} type="url" readOnly value={shareUrl} onFocus={event=>event.currentTarget.select()}/></label>}
         <p className="comparison-copy-feedback" aria-live="polite">{copyFeedback.copied ? 'Enlace copiado. Ya puedes compartirlo.' : 'No se pudo copiar automáticamente. Selecciona y copia el enlace.'}</p>
@@ -100,7 +128,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
             <div className="actions comparison-picker-actions">
               {hasSelection && <button type="button" className="button" onClick={()=>{
                 if (picker.current) picker.current.open = false;
-                heading.current?.focus();
+                focusResults(heading.current);
               }}>Ver votaciones</button>}
               {selected.length > 0 && <button type="button" className="button" onClick={()=>{
                 picker.current?.querySelector('summary')?.focus();
@@ -129,6 +157,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
           <label className="comparison-disagreements"><input type="checkbox" checked={onlyDisagreements} onChange={event => set('discrepancias', event.target.checked ? '1' : '')} /> Solo discrepancias</label>
         </div>
         <p className="comparison-result-count" role="status">{summaryText}{onlyDisagreements && ' Se muestran solo las discrepancias.'}</p>
+        {missingGroups && <p className="vote-source-note">Sin recuento completo en ninguna votación de este tema y periodo: {missingGroups}.</p>}
         <details className="right-disclosure comparison-overview">
           <summary>Resumen por grupo y metodología</summary>
           <p className="vote-source-note">{formatNumber(result.commonCount)} de {formatNumber(result.totalCount)} votaciones del tema y periodo entran en este resumen. {onlyDisagreements && 'Se incluyen solo discrepancias. '}Cada acto cuenta una vez por grupo. Se comparan los sentidos de voto, no el tamaño del grupo. Solo cuentan los actos con las tres cifras disponibles en todos los grupos elegidos. Un grupo sin votos en estos sentidos no constituye por sí solo una discrepancia.</p>
@@ -154,7 +183,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
             <table className="comparison-table" aria-label="Votaciones por grupos seleccionados">
               <thead><tr><th scope="col">Votación</th>{selected.map(group => <th scope="col" key={group.key}>{group.label}</th>)}</tr></thead>
               <tbody>{pageRows.map(({ vote, positions }) => <tr key={vote.id}>
-                <th scope="row"><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a><time dateTime={vote.date}>{shortDate(vote.date)}</time><span className="comparison-stage">{vote.stage}</span><VoteOutcome vote={vote}/></th>
+                <th scope="row"><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a><time dateTime={vote.date}>{shortDate(vote.date)}</time><span className="comparison-stage">{vote.stage}</span><ComparisonOutcome vote={vote}/></th>
                 {positions.map((position,index) => <td key={selected[index]!.key}>
                   <PositionLabel position={position}/>
                   {position.tallies && <details className="comparison-tally"><summary>Ver desglose<span className="primary-nav-sr"> · {selected[index]!.label}</span></summary><PositionNumbers tallies={position.tallies}/></details>}
@@ -168,7 +197,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
                 <header>
                   <h3><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a></h3>
                   <p className="comparison-card-meta"><time dateTime={vote.date}>{shortDate(vote.date)}</time><span className="comparison-stage">{vote.stage}</span></p>
-                  <VoteOutcome vote={vote}/>
+                  <ComparisonOutcome vote={vote}/>
                 </header>
                 <ul className="comparison-mobile-groups" role="list" aria-label={groupTitle}>
                   {positions.map((position,index) => <li key={selected[index]!.key}><h4>{selected[index]!.label}</h4><PositionLabel position={position}/></li>)}
@@ -183,9 +212,9 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
             </li>)}
           </ul>
           {pageCount > 1 && <div className="actions vote-pagination" role="group" aria-label="Páginas de comparación">
-            <button type="button" className="button" disabled={currentPage === 1} onClick={() => set('page',String(currentPage-1))}>Anterior</button>
+            <button type="button" className="button" disabled={currentPage === 1} onClick={() => goToPage(currentPage-1)}>Anterior</button>
             <span>Página {formatNumber(currentPage)} de {formatNumber(pageCount)}</span>
-            <button type="button" className="button" disabled={currentPage === pageCount} onClick={() => set('page',String(currentPage+1))}>Siguiente</button>
+            <button type="button" className="button" disabled={currentPage === pageCount} onClick={() => goToPage(currentPage+1)}>Siguiente</button>
           </div>}
         </>}
       </section>}

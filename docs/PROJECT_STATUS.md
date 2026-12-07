@@ -444,3 +444,7 @@ Pruebas: [búsqueda ciudadana](../tests/e2e/vote-search.spec.ts), [recorrido com
 ## Auditoría multidispositivo ampliada — publicada 2026-12-07
 
 [Plan y evidencia](RESPONSIVE_AUDIT.md). PR 64, matriz de tres motores y texto ampliado sobre main reconciliado tras PR 63. Correcciones verificadas: 180/180 escenarios de tres motores, 248 Vitest y 129 Playwright, 48 fichas. Publicación autorizada y verificada por HTTPS en la revisión ca9d95a43a90ecc78983f02df90eeade995e47bb. Evidencias y límites en [el informe](RESPONSIVE_AUDIT.md).
+
+## Correcciones derivadas de la revisión pública — 2026-12-07
+
+Se corrigen etiquetas y textos que podían confundir el efecto de los votos con la vigencia de una norma, el estado de Fuentes cuando no hay datos y la navegación del comparador. No se convierte la falta de datos en ausencia de actividad, una adscripción desconocida en grupo ni la toma en consideración en aprobación definitiva. Se conservan las preferencias y se priorizan las secciones pobladas en Mi espacio. Véase [el relevo](SESSION_HANDOFF.md#correcciones-de-la-revisión-pública--2026-12-07).

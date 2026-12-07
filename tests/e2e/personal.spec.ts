@@ -133,3 +133,39 @@ test('sigue una iniciativa concreta desde su ficha y conserva la selección en M
   await expect(page.getByRole('heading',{name:'Aún no tienes nada guardado'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('Mi espacio muestra primero lo guardado y reúne las categorías vacías debajo', async ({page}) => {
+  await page.setViewportSize({width:320,height:780});
+  await page.addInitScript(()=>{
+    const key='observatorio-library-v1';
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({
+      favorites:[],topics:[],following:[],searches:[{path:'#/parlamento?year=2025',title:'Votaciones de 2025'}],
+    }));
+  });
+  await page.goto('./#/seguimiento');
+  const searches=page.getByRole('region',{name:'Búsquedas guardadas (1)'});
+  const prompts=page.getByRole('region',{name:'Añade más a Mi espacio'});
+  await expect(searches.getByRole('link',{name:'Votaciones de 2025'})).toBeVisible();
+  await expect(prompts).toBeVisible();
+  const savedBox=await searches.boundingBox();
+  const promptsBox=await prompts.boundingBox();
+  expect(savedBox!.y).toBeLessThan(promptsBox!.y);
+  for(const name of ['Votaciones favoritas (0)','Temas que sigo (0)','Iniciativas y votaciones que sigo (0)']) {
+    await expect(page.getByRole('heading',{name,exact:true})).toHaveCount(0);
+  }
+  await expect(prompts.getByRole('listitem')).toHaveCount(3);
+  const chooser=prompts.getByRole('button',{name:'Elegir temas',exact:true});
+  await expect(chooser).toHaveAttribute('aria-controls','personal-topic-picker');
+  await chooser.click();
+  const firstOption=page.getByRole('group',{name:'Temas del Congreso'}).getByRole('checkbox').first();
+  await expect(firstOption).toBeFocused();
+  await page.getByRole('checkbox',{name:'Empleo y derechos laborales',exact:true}).check();
+  await expect(page.getByRole('region',{name:'Temas que sigo (1)'})).toBeVisible();
+  await expect(prompts.getByRole('listitem')).toHaveCount(2);
+  await page.getByRole('button',{name:'Cerrar selector de temas',exact:true}).click();
+  await expect(firstOption).toBeHidden();
+  await page.reload();
+  await expect(searches).toBeVisible();
+  await expect(page.getByRole('region',{name:'Temas que sigo (1)'})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});

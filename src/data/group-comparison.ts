@@ -2,6 +2,9 @@ import type { CongressVote } from './congress-votes';
 import { congressGroupDisplayLabel, congressGroupFilterKey } from './congress-groups';
 import { voteDirections, type VoteTallies } from './vote-distribution';
 
+// The official tally keeps these votes, but they cannot be attributed to a political group.
+export const unattributedGroupKey = congressGroupFilterKey('Grupo sin identificar');
+
 export const comparisonKinds = ['for', 'against', 'abstentions', 'split', 'zero'] as const;
 export type ComparisonKind = typeof comparisonKinds[number];
 export type GroupPosition = { kind: ComparisonKind | 'missing'; tallies?: VoteTallies };
@@ -15,12 +18,13 @@ export function comparisonGroups(votes: readonly CongressVote[]): ComparisonGrou
   const groups = new Map<string, string>();
   for (const vote of votes) for (const group of vote.groups) {
     const key = congressGroupFilterKey(group.label);
-    if (!groups.has(key)) groups.set(key, congressGroupDisplayLabel(group.label));
+    if (key !== unattributedGroupKey && !groups.has(key)) groups.set(key, congressGroupDisplayLabel(group.label));
   }
   return [...groups].map(([key, label]) => ({ key, label })).sort((a,b) => a.label.localeCompare(b.label, 'es'));
 }
 
 export function groupPosition(vote: CongressVote, key: string): GroupPosition {
+  if (key === unattributedGroupKey) return { kind: 'missing' };
   const matches = vote.groups.filter(group => congressGroupFilterKey(group.label) === key);
   // Ambiguous or absent group data do not establish non-participation or abstention.
   if (matches.length !== 1) return { kind: 'missing' };
@@ -41,7 +45,8 @@ export function groupsDisagree(positions: readonly GroupPosition[]): boolean {
   return new Set(signatures).size > 1;
 }
 
-export function compareCongressGroups(votes: readonly CongressVote[], groups: readonly ComparisonGroup[], onlyDisagreements = false) {
+export function compareCongressGroups(votes: readonly CongressVote[], requestedGroups: readonly ComparisonGroup[], onlyDisagreements = false) {
+  const groups = requestedGroups.filter(group => group.key !== unattributedGroupKey);
   const allRows = votes.map(vote => ({ vote, positions: groups.map(group => groupPosition(vote, group.key)) }));
   const eligible = groups.length >= 2 ? allRows.filter(row => row.positions.every(position => position.kind !== 'missing')) : [];
   const disagreements = eligible.filter(row => groupsDisagree(row.positions));
@@ -55,5 +60,7 @@ export function compareCongressGroups(votes: readonly CongressVote[], groups: re
     }
     return { ...group, counts, complete: rows.filter(row => row.positions[index]!.kind !== 'missing').length };
   });
-  return { rows, totalCount: allRows.length, eligibleCount: eligible.length, disagreementCount: disagreements.length, commonCount: common.length, summaries };
+  const groupsWithoutCompleteCounts = groups.filter((_, index) =>
+    allRows.length > 0 && allRows.every(row => row.positions[index]!.kind === 'missing'));
+  return { rows, groupsWithoutCompleteCounts, totalCount: allRows.length, eligibleCount: eligible.length, disagreementCount: disagreements.length, commonCount: common.length, summaries };
 }

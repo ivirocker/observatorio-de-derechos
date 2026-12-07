@@ -1,5 +1,5 @@
 import type { LegalStatusItem } from '../data/vote-legal-status';
-import { legalStatusLabels } from '../data/vote-legal-status';
+import { legalStatusDisplayLabel } from '../data/vote-legal-status';
 import { formatDate } from '../design-system/format';
 import { sourceLabel } from '../data/readable-sources';
 
@@ -8,7 +8,7 @@ export function LegalStatusOverview({ items }: { items: readonly LegalStatusItem
     <h2 id="vote-legal-heading">Situación jurídica de la medida</h2>
     <p className="vote-source-note">Distinta del resultado de la votación. Estado según la última revisión documental disponible.</p>
     {items.map((item,index) => <article className="vote-legal-item" key={item.title + index}>
-      <div className="vote-legal-head"><span className="vote-legal-label" data-legal={item.status}>{legalStatusLabels[item.status]}</span><span className="vote-legal-scope">{item.scope}</span></div>
+      <div className="vote-legal-head"><span className="vote-legal-label" data-legal={item.status}>{legalStatusDisplayLabel(item)}</span><span className="vote-legal-scope">{item.scope}</span></div>
       {item.reviewedOn && <p className="vote-source-note">Revisión jurídica: <time dateTime={item.reviewedOn}>{formatDate(item.reviewedOn)}</time></p>}
       <p className="vote-legal-title">{item.title}</p>
       {item.status !== 'unknown' && <p>{item.note}</p>}

@@ -4,7 +4,7 @@ import { CongressTally, VoteOutcome } from './CongressResult';
 import { DetailSourceLink } from './VoteDetailVisual';
 import { voteTopics } from '../../shared/model/vote-topics.ts';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
-import { legalStatusLabels, type LegalStatusItem } from '../data/vote-legal-status';
+import { legalStatusDisplayLabel, legalStatusLabels, type LegalStatusItem } from '../data/vote-legal-status';
 import type { CongressVote } from '../data/congress-votes';
 import type { PersonalLibrary } from '../data/personal-library';
 import { newsTypes, type NewsItem } from '../data/news';
@@ -92,8 +92,8 @@ function NewsDescription({ item, content }: { item: NewsItem; content: NewsSumma
   return <p className="news-card-description"><strong>{item.kind === 'vote' ? 'Qué se proponía' : 'Qué ha ocurrido'}:</strong> {content.what}</p>;
 }
 
-export function NewsCardContent({item, vote, initiatives = [], summary, showDescription = true}: {
-  item: NewsItem; vote?: CongressVote; initiatives?: readonly ParliamentaryInitiative[]; summary?: NewsSummary; showDescription?: boolean;
+export function NewsCardContent({item, vote, initiatives = [], summary, showDescription = true, showConsequence = true}: {
+  item: NewsItem; vote?: CongressVote; initiatives?: readonly ParliamentaryInitiative[]; summary?: NewsSummary; showDescription?: boolean; showConsequence?: boolean;
 }) {
   const content = summary ?? newsCitizenSummary(item, vote ? citizenVoteSummary(vote, initiatives) : undefined);
   const contextSources = [...content.sources, ...(item.kind === 'vote' ? vote?.sourceUrls ?? [] : [])];
@@ -102,7 +102,7 @@ export function NewsCardContent({item, vote, initiatives = [], summary, showDesc
       {showDescription && <NewsDescription item={item} content={content}/>}
       {content.contextTitle && content.contextTitle !== item.title && <p className="news-context-title">Medida de referencia: {content.contextTitle}</p>}
       {content.affected && <p className="news-affected"><strong>{content.affected.label}:</strong> {content.affected.text}</p>}
-      {content.consequence && <p className="news-consequence"><strong>{content.consequence.label}:</strong> {content.consequence.text}</p>}
+      {showConsequence && content.consequence && <p className="news-consequence"><strong>{content.consequence.label}:</strong> {content.consequence.text}</p>}
       {content.reviewedOn && <p className="vote-source-note">Contexto revisado el <time dateTime={content.reviewedOn}>{shortDate(content.reviewedOn)}</time>.</p>}
       {content.notes.length > 0 && <div className="news-context-notes">{content.notes.map(note => <p key={note}>{note}</p>)}</div>}
       {content.verification && <p className="news-verification" data-level={content.verification}><strong>{content.verification==='documented'?'Explicación documentada':content.verification==='partial'?'Explicación parcialmente documentada':'Explicación pendiente de revisión'}</strong>{content.verification!=='documented'&&' · Puede faltar información sobre el alcance o los efectos.'}</p>}
@@ -132,13 +132,14 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
   const continues = decision.outcome === 'continues';
   const isVoteEvent = !news || news.kind === 'vote';
   const content = news ? newsCitizenSummary(news, summary) : undefined;
-  const legal = [...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ') || legalStatusLabels.unknown;
+  const legal = [...new Set(legalItems.map(legalStatusDisplayLabel))].join(' · ') || legalStatusLabels.unknown;
+  const effect = isVoteEvent ? voteEffectPreview(vote,legalItems) : undefined;
   return <VoteCardSurface>
     <CardTitle title={news?.title ?? citizenVoteTitle(vote)} href={href} action={<FavoriteButton vote={vote} personal={personal} compact/>}/>
     <div className="card-lead">
       {isVoteEvent ? <p>{summary.outcome}</p> : news && content && <NewsDescription item={news} content={content}/>}
     </div>
-    {isVoteEvent && <p className="vote-source-note vote-effect-preview" data-vote-effect><strong>Efecto documentado:</strong> {voteEffectPreview(vote, legalItems)}</p>}
+    {effect && <p className="vote-source-note vote-effect-preview" data-vote-effect><strong>Efecto documentado:</strong> {effect}</p>}
     {isVoteEvent && <div className="card-facts"><VoteOutcome vote={vote} showFormalLabel={!continues}/>
       {!news && vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
     </div>}
@@ -148,7 +149,8 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
       {newNewsEntry && <span className="news-new-entry" title="Incorporación reciente acreditada en el registro; no es la fecha de la votación.">Nueva ficha</span>}
     </div>
     <CardTopic vote={vote}/>
-    {news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}/>
+    {news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}
+      showConsequence={!isVoteEvent || (effect !== content.consequence?.text && !legalItems.some(item => item.effectSummary === effect))}/>
       : 'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
     {isVoteEvent ? <>
       <p className="vote-legal-preview">{news ? 'Estado de la medida' : 'Situación jurídica'}: <strong>{legal}</strong>{reviewedOn && <> · revisión <CardDate date={reviewedOn}/></>}</p>

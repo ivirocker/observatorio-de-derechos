@@ -1,11 +1,11 @@
 import { voteEffectPreview } from '../data/vote-effect-preview';
-import { voteDecision, returnRuleSource } from '../data/vote-decision';
+import { projectReturnQuestion, voteDecision, returnRuleSource } from '../data/vote-decision';
 import { VoteTopicMark, LegalMilestoneTimeline, DetailSourceLink } from '../components/VoteDetailVisual';
 import { VoteActions } from '../components/PersonalActions';
 import { FollowInitiativeButton } from '../components/FollowInitiativeButton';
 import type { PersonalLibrary } from '../data/personal-library';
 import { LegalStatusOverview } from '../components/LegalStatusOverview';
-import { legalStatusLabels, voteLegalStatus } from '../data/vote-legal-status';
+import { legalStatusDisplayLabel, voteLegalStatus } from '../data/vote-legal-status';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { CitizenVoteOverview, VoteExplanationDetails, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
 import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
@@ -132,7 +132,9 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl && !groupSources.includes(url));
   const legalItems=voteLegalStatus(vote,inventory,catalog);
   const hasDocuments=Boolean(sessionUrl||officialUrl||documents.length);
-  const legalStatus = [...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ');
+  const legalStatus = [...new Set(legalItems.map(legalStatusDisplayLabel))].join(' · ');
+  const effect = voteEffectPreview(vote,legalItems);
+  const summarizedEffect = legalItems.length === 1 && legalItems[0]?.effectSummary === effect;
   const aid = voteReadingAid(vote, legalItems);
   const related = relatedCitizenVotes(vote, votes);
   const sourceMetadata = explanation?.fact?.outcome === vote.outcome ? explanation?.fact : undefined;
@@ -147,14 +149,14 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <h1>{citizenTitle}</h1>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
     </header>
-    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={voteEffectPreview(vote,legalItems)}
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} effectIncludesConsequence={summarizedEffect}
       detailWarning={explanation?.detailPending ? 'Falta completar el contenido de la propuesta. ' + (explanation.detailReason ?? '') : undefined} />
     <FollowInitiativeButton vote={vote} initiatives={initiatives} personal={personal} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed
-          context={decision.formalLabel ? 'Devolver el proyecto al Gobierno, no aprobarlo.' : citizenSummary.act} />}
+          context={decision.formalLabel ? projectReturnQuestion : citizenSummary.act} />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
       <CongressGroups groups={vote.groups} seats={vote.seats} identity={vote.identity} />
       <div className="vote-brief-sources">

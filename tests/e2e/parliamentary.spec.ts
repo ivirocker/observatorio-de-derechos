@@ -44,6 +44,21 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058$/);
 });
 
+test('distingue tramitación, continuidad de la prestación y dos fechas del subsidio', async ({ page }) => {
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260929-s201-v2');
+  await expect(page.locator('.vote-hero .vote-outcome')).toHaveText('Tramitación iniciada');
+  await expect(page.locator('[data-vote-effect]')).toContainText('este voto no cambió la ley');
+  await page.goto('./#/parlamento/votaciones/congreso-xiv-imv-convalidacion-2020');
+  await expect(page.locator('.vote-brief-status')).toContainText('Derogada (solo la norma original)');
+  await expect(page.locator('[data-vote-effect]')).toHaveText(/Ley 19\/2021.*regula el ingreso mínimo vital/);
+  await expect(page.locator('.vote-brief-sources a[href*="BOE-A-2021-21007"]')).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/congreso-xv-49-19');
+  const effect = page.locator('[data-vote-effect]');
+  await expect(effect).toContainText('Desde el 1 de noviembre de 2024, el nuevo régimen del subsidio');
+  await expect(effect).toContainText('El decreto entró en vigor con carácter general el 23 de mayo de 2024');
+  await expect(page.locator('.citizen-summary').getByText(/Desde el 1 de noviembre de 2024/)).toHaveCount(1);
+});
+
 test('los enlaces antiguos de grupo conservan la identidad entre legislaturas y permiten limpiar el criterio', async ({ page }) => {
   await page.goto('./#/parlamento?group=grupo%3Apopular');
   const year = page.getByRole('combobox', { name: 'Año de votación', exact: true });
