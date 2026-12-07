@@ -6,6 +6,22 @@ export const scopeReviewedOn='2026-12-05';
 // Explicit editorial decisions refer to an official act, not to the party, vote result or general topic.
 // See the official records and documentary notes associated with each identity.
 export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
+  "congreso-15-20240130-s18-v1": {
+    "state": "included",
+    "reason": "Rechazo de dos enmiendas sustantivas sobre el alcance personal y la aplicación procesal de un proyecto, distinto de su votación de conjunto."
+  },
+  "congreso-14-20210128-s70-v9": {
+    "state": "included",
+    "reason": "Reforma fiscal con efecto directo para personas perceptoras del IMV y de determinadas ayudas de inclusión y emergencia."
+  },
+  "congreso-14-20230214-s234-v2": {
+    "state": "included",
+    "reason": "Primer pronunciamiento del Pleno sobre una vía de acceso a la nacionalidad para un colectivo definido. El expediente no se convirtió en ley."
+  },
+  "congreso-14-20210128-s70-v7": {
+    "state": "included",
+    "reason": "Protección temporal frente a desahucios y cortes de suministros para personas vulnerables; compensación en determinados supuestos para propietarios y arrendadores."
+  },
   "congreso-14-20210128-s70-v5": {
     "state": "included",
     "reason": "Reducción o aplazamiento de rentas de negocio y protección del empleo en actividades afectadas."

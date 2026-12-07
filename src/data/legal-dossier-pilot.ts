@@ -246,13 +246,59 @@ const followup: readonly PilotEntry[] = [
   },
 ];
 
+const historicalEvidence: readonly PilotEntry[] = [
+  {
+    legislature:'XV', dossier:'122/000019', acts:['congreso-15-20240130-s18-v1'],
+    status:'rejected', displayLabel:'Enmiendas rechazadas', title:'Enmiendas 26 y 34 de la propuesta de amnistía',
+    scope:'Solo las enmiendas votadas conjuntamente, no la ley posterior',
+    effectSummary:'Estas dos enmiendas no se incorporaron mediante esta votación.',
+    detail:'Es distinto del voto de conjunto y no resuelve la situación jurídica de personas o procedimientos concretos.',
+    dates:[{label:'Rechazo de las dos enmiendas',date:'2024-01-30'}],
+    sources:['https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-20.PDF#page=21','https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-32-5.PDF#page=30','https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-32-5.PDF#page=41'],
+    uncertainties:['No se deduce vigencia ni aplicación individual de este acto.'],
+  },
+  {
+    legislature:'XIV', dossier:'130/000037', acts:['congreso-14-20210128-s70-v7'],
+    status:'scope-documented', displayLabel:'Medidas temporales documentadas', title:'Real Decreto-ley 37/2020: vivienda y suministros',
+    scope:'Solo las medidas originales de protección temporal',
+    effectSummary:'La norma original previó protecciones temporales de vivienda y suministros para personas vulnerables en los supuestos regulados.',
+    detail:'La votación mantuvo el decreto. Las suspensiones previstas se solicitaban ante el juzgado y no eran automáticas ni generales.',
+    dates:[{label:'Publicación en el BOE',date:'2020-12-23'},{label:'Convalidación',date:'2021-01-28'}],
+    sources:[boe('BOE-A-2020-16824'),boe('BOE-A-2021-1614')],
+    uncertainties:['No acredita si puede solicitarse hoy una medida parecida ni el estado de todos los artículos o de sus prórrogas.'],
+  },
+  {
+    legislature:'XIV', dossier:'130/000039', acts:['congreso-14-20210128-s70-v9'],
+    status:'scope-documented', displayLabel:'Cambio fiscal histórico documentado', title:'Real Decreto-ley 39/2020: exención de IRPF',
+    scope:'Reforma histórica del artículo 7.y de la Ley del IRPF',
+    effectSummary:'La reforma original declaró exentos el IMV y determinadas ayudas, con un límite anual conjunto de 1,5 veces el IPREM.',
+    detail:'El decreto entró en vigor el 30 de diciembre de 2020; el Congreso lo convalidó después. La exención no equivale a no tener que declarar.',
+    dates:[{label:'Publicación en el BOE',date:'2020-12-30'},{label:'Convalidación',date:'2021-01-28'}],
+    sources:['https://www.boe.es/eli/es/rdl/2020/12/29/39',boe('BOE-A-2021-1616')],
+    uncertainties:['El límite se refiere a la redacción histórica; esta ficha no determina el IRPF aplicable en otro ejercicio.'],
+  },
+  {
+    legislature:'XIV', dossier:'122/000215', acts:['congreso-14-20230214-s234-v2'],
+    status:'lapsed', title:'Propuesta sobre nacionalidad española para personas saharauis',
+    effectSummary:'Esta proposición caducó sin convertirse en ley. La toma en consideración no concedió la nacionalidad.',
+    detail:'El Congreso abrió la tramitación de la propuesta el 14 de febrero de 2023. El expediente registra la caducidad tras la disolución de las Cortes.',
+    dates:[{label:'Toma en consideración',date:'2023-02-14'},{label:'Caducidad por disolución',date:'2023-05-30'}],
+    sources:[congressDossier('XIV','122/000215'),'https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-637.PDF#page=57','https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-243.PDF#page=58'],
+    uncertainties:['No se atribuye a este expediente el efecto de otras propuestas u otras vías de acceso a la nacionalidad.'],
+  },
+];
+
 /** Exact act AND legislature/dossier: numbers may recur across legislatures. */
-export function reviewedDossierPilotStatus(vote: CongressVote): LegalStatusItem | undefined {
+function dossierStatus(vote: CongressVote,entries: readonly PilotEntry[]): LegalStatusItem | undefined {
   const identity = vote.identity ?? vote.id;
-  const entry = [...pilot,...followup].find(item=>item.legislature===vote.legislature && item.dossier===vote.dossier && item.acts.includes(identity));
+  const entry = entries.find(item=>item.legislature===vote.legislature && item.dossier===vote.dossier && item.acts.includes(identity));
   if (!entry) return undefined;
   const sources = readableSourceUrls(entry.sources);
   if (!sources.length) return undefined;
   return { status:entry.status, title:entry.title, scope:(entry.scope ? entry.scope+' · ' : '')+'Expediente '+entry.dossier+' · '+entry.legislature,
     reviewedOn, dates:entry.dates, sources, note:entry.detail, uncertainties:entry.uncertainties, displayLabel:entry.displayLabel, effectSummary:entry.effectSummary };
 }
+
+
+export const reviewedDossierPilotStatus = (vote: CongressVote) => dossierStatus(vote,[...pilot,...followup]);
+export const reviewedHistoricalDossierStatus = (vote: CongressVote) => dossierStatus(vote,historicalEvidence);
