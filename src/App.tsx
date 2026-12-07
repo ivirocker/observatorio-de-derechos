@@ -17,13 +17,28 @@ import { useRouteHash } from './navigation/use-route';
 import { followVoteListNavigation } from './navigation/vote-list-position';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ParliamentPage = lazy(() => import('./pages/ParliamentPage').then(module => ({ default: module.ParliamentPage })));
-const PersonalPage = lazy(() => import('./pages/PersonalPage'));
-const VoteFeedbackPage = lazy(() => import('./pages/VoteFeedbackPage'));
-const NewsPage = lazy(() => import('./pages/NewsPage'));
-const GroupComparisonPage = lazy(() => import('./pages/GroupComparisonPage'));
-const VoteDetailPage = lazy(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.VoteDetailPage })));
+function memoImport<T>(load: () => Promise<T>) {
+  let pending: Promise<T> | undefined;
+  return () => (pending ??= load().catch(error => {
+    pending = undefined;
+    throw error;
+  }));
+}
+
+const loadAboutPage = memoImport(() => import('./pages/AboutPage'));
+const AboutPage = lazy(loadAboutPage);
+const loadParliamentPage = memoImport(() => import('./pages/ParliamentPage').then(module => ({ default: module.ParliamentPage })));
+const ParliamentPage = lazy(loadParliamentPage);
+const loadPersonalPage = memoImport(() => import('./pages/PersonalPage'));
+const PersonalPage = lazy(loadPersonalPage);
+const loadVoteFeedbackPage = memoImport(() => import('./pages/VoteFeedbackPage'));
+const VoteFeedbackPage = lazy(loadVoteFeedbackPage);
+const loadNewsPage = memoImport(() => import('./pages/NewsPage'));
+const NewsPage = lazy(loadNewsPage);
+const loadGroupComparisonPage = memoImport(() => import('./pages/GroupComparisonPage'));
+const GroupComparisonPage = lazy(loadGroupComparisonPage);
+const loadVoteDetailPage = memoImport(() => import('./pages/ParliamentaryDetailPage').then((module) => ({ default: module.VoteDetailPage })));
+const VoteDetailPage = lazy(loadVoteDetailPage);
 const syncTime = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 type CatalogState = { status: 'loading' } | CatalogResult;
 type VoteBuilder = typeof import('./data/congress-votes').publicCongressVotes;
@@ -77,6 +92,14 @@ export function App() {
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
   const showList = atIndex || Boolean(related);
   const informationPage = route.page === 'about' || route.page === 'methodology' || route.page === 'sources';
+  useEffect(() => {
+    // Prepare only the active view while its validated data are still loading.
+    const prepare = showList ? loadParliamentPage : informationPage ? loadAboutPage
+      : route.page === 'vote' ? loadVoteDetailPage : route.page === 'compare' ? loadGroupComparisonPage
+      : route.page === 'news' ? loadNewsPage : route.page === 'following' ? loadPersonalPage
+      : route.page === 'feedback' ? loadVoteFeedbackPage : undefined;
+    if (prepare) void prepare().catch(() => undefined);
+  }, [showList, informationPage, route.page]);
   const loading = !buildVotes || catalog.status === 'loading' || parliament.state === 'loading' || (register.loading && !vote);
   const available = Boolean(legacy || parliament.data || register.data?.votes.length);
   const registerUnavailable = !register.loading && !register.data;
