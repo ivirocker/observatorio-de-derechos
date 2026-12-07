@@ -130,6 +130,13 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     set('page', String(next));
     resultCount.current?.focus();
   };
+  const showResults = () => {
+    const target = resultCount.current;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
+  };
 
   return <section className="shell page content-section section-screen vote-index">
     {related ? <header className="vote-index-header">
@@ -146,6 +153,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       metrics={{label:'Alcance del catálogo',values:[{label:'Votaciones en el catálogo',value:formatNumber(votes.length)},{label:'Desde el año',value:'2020'}]}}
       coverage={<><span>Cobertura parcial desde 2020 · Fuentes oficiales</span>
         {checkedOn && <span>Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></span>}</>} />}
+    {!related&&<Suspense fallback={<div className="vote-coverage-placeholder" aria-hidden="true" />}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <div className="vote-search-fields">
       <TopicDropdown selected={topic} counts={counts} recent={recent} total={matching.length} onSelect={id => set('topic', id)} />
@@ -177,11 +185,18 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         </div>
       </details>
     </div>
-    {!related&&<Suspense fallback={null}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
+    {visible.length > 0 && <button className="vote-results-jump" type="button" aria-controls="vote-results-count" onClick={showResults}>
+      <span>Ver fichas de votación</span>
+      <span className="vote-results-jump-arrow" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+          <path d="M12 4v15m-6-6 6 6 6-6" />
+        </svg>
+      </span>
+    </button>}
     {filtered && !related && <div className="personal-save-search"><button type="button" className="button" disabled={saved||personal.library.searches.length>=40} onClick={()=>personal.saveSearch(searchPath,searchTitle)}>{saved?'Búsqueda guardada':'Guardar búsqueda'}</button>{saved&&<a className="text-link" href={paths.following}>Ver búsquedas guardadas</a>}{!saved&&personal.library.searches.length>=40&&<p className="vote-source-note">Límite de 40 búsquedas. Elimina una desde Mi espacio.</p>}</div>}
     {!personal.persistent&&<p className="vote-source-note">Almacenamiento restringido: las selecciones solo duran esta sesión.</p>}
     <div className="vote-list-heading">
-      <p ref={resultCount} className="result-count" role="status" tabIndex={-1}>{formatNumber(visible.length)} {visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'}</p>
+      <p ref={resultCount} id="vote-results-count" className="result-count" role="status" tabIndex={-1}>{formatNumber(visible.length)} {visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'}</p>
       {filtered && <a className="text-link" href={resetPath} onClick={() => setFiltersExpanded(undefined)}>Borrar filtros</a>}
     </div>
     {filtered && <section className="vote-active-filters" aria-labelledby="vote-active-filters-heading">

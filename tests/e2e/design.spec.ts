@@ -237,7 +237,7 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
 });
 
 
-test('cobertura documental queda fuera y debajo del cuadro completo de temas y filtros', async ({ page }) => {
+test('cobertura documental queda entre el encabezado y los filtros', async ({ page }) => {
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('./');
@@ -248,11 +248,11 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     await expect(coverage).toHaveJSProperty('open', false);
     await expect(coverage).toHaveCount(1);
     const order = await coverage.evaluate(element => {
-      const explorer = document.querySelector('.vote-search')!;
-      return explorer.nextElementSibling === element && !explorer.contains(element);
+      return element.previousElementSibling?.matches('header[data-section-hero="votes"]') &&
+        element.nextElementSibling?.matches('.vote-search');
     });
     expect(order).toBe(true);
-    expect((await coverage.boundingBox())!.y).toBeGreaterThanOrEqual((await explorer.boundingBox())!.y + (await explorer.boundingBox())!.height - 1);
+    expect((await explorer.boundingBox())!.y).toBeGreaterThanOrEqual((await coverage.boundingBox())!.y + (await coverage.boundingBox())!.height - 1);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
     await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toBeVisible();
@@ -264,6 +264,38 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
   }
 });
 
+
+test('el botón bajo los filtros lleva a las fichas sin cambiar la búsqueda', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const [theme, reducedMotion] of [['light', 'reduce'], ['dark', 'no-preference']] as const) {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion });
+    await page.goto('./?test-theme=' + theme + '#/parlamento?q=121%2F000058&year=2025');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    const jump = page.getByRole('button', { name: 'Ver fichas de votación' });
+    const results = page.locator('#vote-results-count');
+    await expect(jump).toBeVisible();
+    await expect(jump).toHaveAttribute('aria-controls', 'vote-results-count');
+    await expect(jump.locator('svg')).toHaveCount(1);
+    expect(await jump.evaluate(element => element.previousElementSibling?.matches('.vote-search'))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const before = page.url();
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(results).toBeFocused();
+    await expect(results).toHaveText('1 votación documentada');
+    await expect.poll(() => results.evaluate(element => {
+      const header = document.querySelector('.site-header')!.getBoundingClientRect();
+      const bottom = document.querySelector('.primary-nav')!.getBoundingClientRect().top;
+      const target = element.getBoundingClientRect();
+      return target.top >= header.bottom - 1 && target.bottom <= bottom + 1;
+    })).toBe(true);
+    await expect(page).toHaveURL(before);
+    await page.getByRole('searchbox').fill('sin coincidencias comprobables');
+    await expect(results).toHaveText('0 votaciones documentadas');
+    await expect(jump).toHaveCount(0);
+  }
+});
 
 test('títulos y accesos documentales tienen estilo editorial sin perder navegación ni foco', async ({ page }) => {
   for (const [width, colorScheme] of [[320, 'light'], [390, 'dark'], [1440, 'light']] as const) {
