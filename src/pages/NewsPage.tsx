@@ -176,7 +176,7 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
   return <section className="shell page content-section section-screen news-page" data-news-state={news.state}>
     <SectionHero title="Novedades" kicker="Actualidad del Congreso" art="news"
       lines={['Lo nuevo.', 'Lo que cambia.']}
-      description="Descubre qué se ha votado y cómo puede afectarte." />
+      description="Descubre las últimas votaciones y novedades y cómo pueden afectarte." />
     {eventId && <div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
     {!eventId && <div className="news-controls">
       {activeFilters && <a className="button" href={withParams(paths.news,{days:query.days})}>Ver todas las novedades</a>}
