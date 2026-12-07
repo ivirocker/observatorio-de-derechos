@@ -257,7 +257,7 @@ test('cobertura documental queda entre el encabezado y los filtros', async ({ pa
     await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
     await expect(coverage).toHaveCSS('border-top-width', '0px');
     await expect(coverage).toHaveCSS('padding-top', '0px');
-    await expect(coverage.locator('summary')).toHaveCSS('border-top-width', '1px');
+    await expect(coverage.locator(':scope > summary')).toHaveCSS('border-top-width', '1px');
     const layout = await coverage.evaluate(element => {
       const blocks = [
         element.previousElementSibling!, element, element.nextElementSibling!,
@@ -273,12 +273,13 @@ test('cobertura documental queda entre el encabezado y los filtros', async ({ pa
     for (const gap of layout.gaps.slice(0, 4)) expect(gap).toBeCloseTo(layout.gaps[0]!, 0);
     expect(layout.gaps[4]).toBeGreaterThan(0);
     expect(layout.gaps[4]).toBeLessThan(layout.gaps[0]!);
-    await coverage.locator('summary').click();
+    await coverage.locator(':scope > summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
     await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toBeVisible();
-    await expect(coverage.getByText('Última consulta automática del Congreso registrada', { exact: true })).toBeVisible();
+    await expect(coverage.getByText('Última votación incluida', { exact: true })).toBeVisible();
+    await expect(coverage.getByText('Última consulta automática del Congreso', { exact: true })).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    await coverage.locator('summary').click();
+    await coverage.locator(':scope > summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
     await expect(explorer.getByRole('group', { name: 'Accesos rápidos', exact: true })).toBeHidden();
     await expect(explorer.locator('.topic-picker > summary')).toBeVisible();

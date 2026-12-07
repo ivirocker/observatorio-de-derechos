@@ -217,16 +217,28 @@ test('el trámite auxiliar de autónomos no reaparece mediante su ruta editorial
 test('muestra la cobertura diferenciando adquisición y revisión jurídica',async({page})=>{
   await page.goto('./#/parlamento');
   const summary=page.getByText('Cobertura y calidad de los datos',{exact:true});
+  const calls: string[] = [];
+  page.on('request', request=>{if (/\/(?:parliamentary-coverage|boe-review-coverage)\.json$/.test(request.url())) calls.push(request.url());});
   await summary.click();
   const coverage=page.locator('.documentary-coverage');
+  await expect(coverage.getByText('Última votación incluida',{exact:true}).locator('+ dd time')).toHaveAttribute('datetime',/^20\d\d-\d\d-\d\d$/);
+  await expect(coverage.locator('.coverage-detail')).toHaveJSProperty('open',false);
+  expect(calls).toEqual([]);
+  const detail=coverage.getByText('Ver detalle de cobertura y revisión',{exact:true});
+  await detail.focus();
+  await page.keyboard.press('Enter');
   await expect(coverage).toContainText('Con resultado confirmado');
   await expect(coverage).toContainText('Revisión de la información jurídica del catálogo');
   await expect(coverage).toContainText('Sesiones con información recuperada');
   await expect(coverage).toContainText('Consultas pendientes o con errores por resolver');
   await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toBeVisible();
-  await expect(coverage).toContainText('Fecha más reciente del BOE consultada correctamente:');
-  await expect(coverage).toContainText('no que se hayan revisado todas las normas anteriores');
-  await expect(coverage).toContainText('no equivalen a votaciones que falten en la web');
+  await expect(coverage).toContainText('Último día del BOE cuya consulta se completó');
+  await expect(coverage).toContainText('no significa que se hayan revisado todas las normas anteriores');
+  await expect(coverage).toContainText('No equivalen a votaciones que falten en la web');
+  await detail.click();
+  await detail.click();
+  await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toBeVisible();
+  expect(calls).toHaveLength(2);
   await expect(coverage.getByText('Cribado del BOE',{exact:true})).toHaveCount(0);
   for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:800});
@@ -289,17 +301,22 @@ test('clasifica devolución aprobada como proyecto rechazado y separa la devoluc
 
 test('la cobertura explica la falta de informes y permite repetir la consulta',async({page})=>{
   let failed=true;
+  let congressRequests=0;
+  await page.route('**/data/parliamentary-coverage.json',route=>{congressRequests++;return route.continue();});
   await page.route('**/data/boe-review-coverage.json',route=>failed?route.fulfill({status:503}):route.continue());
   await page.goto('./#/parlamento');
   const coverage=page.locator('.documentary-coverage');
-  await coverage.locator('summary').click();
+  await coverage.locator(':scope > summary').click();
+  await coverage.getByText('Ver detalle de cobertura y revisión',{exact:true}).click();
   await expect(coverage.getByRole('button',{name:'Volver a consultar'})).toBeVisible();
+  await expect(coverage.getByText('No se pudo cargar el informe del BOE.',{exact:false})).toBeVisible();
   await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toHaveCount(0);
-  await expect(coverage.getByRole('heading',{name:'Búsqueda de información en el Congreso',exact:true})).toBeVisible();
+  await expect(coverage.getByRole('heading',{name:'Seguimiento de las fuentes del Congreso',exact:true})).toBeVisible();
   failed=false;
   await coverage.getByRole('button',{name:'Volver a consultar'}).click();
   await expect(coverage.getByRole('heading',{name:'Revisión del BOE',exact:true})).toBeVisible();
   await expect(coverage.getByRole('button',{name:'Volver a consultar'})).toHaveCount(0);
+  expect(congressRequests).toBe(1);
 });
 
 test('ordena por escaños en el momento de la votación, no por votos emitidos', async ({page}) => {
