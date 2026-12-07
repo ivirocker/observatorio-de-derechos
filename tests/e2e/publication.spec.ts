@@ -65,6 +65,10 @@ test('recarga un enlace directo en escritorio y móvil con datos, fuentes y tipo
       const title = page.getByRole('heading', { name: 'Reforma del artículo 49 de la Constitución', exact: true });
       await expect(title).toBeVisible();
       await page.evaluate(async () => { await document.fonts.ready; });
+      // Finish the first document's background history read before intentionally discarding it.
+      // Keep asserting that every local asset and data request completes without failure.
+      const news = page.locator('#primary-news-description');
+      await expect(news).toHaveText(/^\d+ novedades documentadas en los últimos 7 días$/);
       await page.reload();
       await expect(title).toBeVisible();
       await page.getByText('Ver detalles', { exact: true }).click();
@@ -76,6 +80,7 @@ test('recarga un enlace directo en escritorio y móvil con datos, fuentes y tipo
       });
       expect(localFonts).toEqual(expect.arrayContaining(['Newsreader', 'Instrument Sans']));
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+      await expect(news).toHaveText(/^\d+ novedades documentadas en los últimos 7 días$/);
       expect(failed).toEqual([]);
     } finally {
       await page.close();
