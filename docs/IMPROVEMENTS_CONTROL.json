@@ -377,14 +377,15 @@
       "descripcion": "Cotejo del texto exacto de iniciativas, enmiendas y decisiones con su evidencia oficial.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
-      "resultado": "parcial; fuera del candidato de publicación PR 69",
+      "resultado": "En ejecución. Existe un avance parcial en la PR 71, no autorizado para publicar.",
       "preexistente": "El registro ya distingue resultado, documentos y alcance de la ficha; hay una cola de textos exactos pendientes.",
       "cambios": "Contextualiza las tres enmiendas de devolución de jornada y añade el ejemplo cotejado de la enmienda 245 de eutanasia, manteniendo explícito el resto del bloque pendiente. En el seguimiento se cotejó la redacción exacta y el umbral de la enmienda 86 del expediente XIV 121/000134.",
       "evidencias": [
         "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-2.PDF#page=1",
         "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-135.PDF#page=158",
         "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
-        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62"
+        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d509230f97557619975dc6193a47276cfd838d4b/docs/MEJ_002_DOCUMENTARY.md"
       ],
       "pruebas": [
         "tests/unit/congress-explanations.test.ts",
@@ -392,8 +393,8 @@
         "tests/unit/citizen-vote-summary.test.ts",
         "tests/unit/congress-ai-review.test.ts"
       ],
-      "pr": 68,
-      "shaExacto": "f870a26b50843ed84e087ef930e5746786d5e472",
+      "pr": 71,
+      "shaExacto": "d509230f97557619975dc6193a47276cfd838d4b",
       "bloqueos": [
         "KI-012: quedan actos/documentos y enmiendas sin evidencia material suficiente; no se recertifica el corte histórico ni se reintentan fuentes aplazadas."
       ],
@@ -402,6 +403,21 @@
         "resultado": "Confirmada la enmienda 86: proponía 2.000 euros en lugar de 20.000; rechazada. Pendientes los restantes cotejos de actos y enmiendas.",
         "base": "9a8847649edc599e973b38562276042acd7b37e3",
         "pr": 68
+      },
+      "antecedente": {
+        "pr": 68,
+        "shaExacto": "f870a26b50843ed84e087ef930e5746786d5e472"
+      },
+      "seguimientoMEJ002": {
+        "fecha": "2026-12-07",
+        "hallazgo": "Se acotaron instrucciones previas y plazo de denegación en eutanasia, Comisión/Pleno de clínicas y la votación de conjunto del RDL 7/2023.",
+        "pendiente": "Faltan las enmiendas individuales mantenidas en clínicas y el cotejo completo de otros bloques.",
+        "evidencia": "https://github.com/ivirocker/observatorio-de-derechos/blob/d509230f97557619975dc6193a47276cfd838d4b/docs/MEJ_002_DOCUMENTARY.md",
+        "controlesPrevios": [
+          "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507413",
+          "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507343"
+        ],
+        "publicacion": "no autorizada"
       }
     },
     {
@@ -890,7 +906,7 @@
       "descripcion": "Revisa la pertinencia y legibilidad de fuentes oficiales, sin agotar cuotas ni repetir controles acreditados.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
-      "resultado": "parcial; fuera del candidato de publicación PR 69",
+      "resultado": "En ejecución. Existe un avance parcial en la PR 71, no autorizado para publicar.",
       "preexistente": "Ya existían control de enlaces legibles, cotejos de red anteriores y distinción entre bloqueo, falta y fallo temporal.",
       "cambios": "Añade localizadores oficiales precisos de las enmiendas de jornada y una versión oficial legible alternativa del mismo BOCG 46-8, sin retirar el PDF. Verifica los enlaces renderizados sin peticiones al Congreso ni al BOE desde la app. Se ancló el PDF original a la página 62 de las enmiendas del expediente de Cliente Financiero y se añadió el texto íntegro oficial equivalente.",
       "evidencias": [
@@ -898,15 +914,16 @@
         "shared/data/congress-explanation-notes.ts",
         "shared/data/reviewed-congress-facts.ts",
         "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62",
-        "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-A-134-5.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_template=PUWTZDTT.fmt&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+        "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-A-134-5.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_template=PUWTZDTT.fmt&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d509230f97557619975dc6193a47276cfd838d4b/docs/MEJ_002_DOCUMENTARY.md"
       ],
       "pruebas": [
         "tests/unit/readable-sources.test.ts",
         "tests/unit/congress-link-audit.test.ts",
         "tests/e2e/readable-sources.spec.ts"
       ],
-      "pr": 68,
-      "shaExacto": "f870a26b50843ed84e087ef930e5746786d5e472",
+      "pr": 71,
+      "shaExacto": "d509230f97557619975dc6193a47276cfd838d4b",
       "bloqueos": [
         "Cuatro accesos HTTP directos al Congreso devolvieron 403; se cotejó el contenido indexado oficial, no la disponibilidad de red. Sin recotejo HTTP general de otras páginas o enlaces aplazados."
       ],
@@ -915,6 +932,21 @@
         "resultado": "Localizador preciso corroborado en el texto oficial indexado. Las dos representaciones respondieron HTTP 403 en este entorno; no se clasifican como rotas. Sin reintentos adicionales ni recotejo general.",
         "base": "9a8847649edc599e973b38562276042acd7b37e3",
         "pr": 68
+      },
+      "antecedente": {
+        "pr": 68,
+        "shaExacto": "f870a26b50843ed84e087ef930e5746786d5e472"
+      },
+      "seguimientoMEJ002": {
+        "fecha": "2026-12-07",
+        "hallazgo": "Se conservaron localizadores y alternativas acreditadas; tres nuevas comprobaciones directas devolvieron 403, no 404.",
+        "pendiente": "Disponibilidad directa no confirmada. Mantener el aplazamiento del PDF de Cliente Financiero hasta el 13/12/2026, no volver a consultar antes.",
+        "evidencia": "https://github.com/ivirocker/observatorio-de-derechos/blob/d509230f97557619975dc6193a47276cfd838d4b/docs/MEJ_002_DOCUMENTARY.md",
+        "controlesPrevios": [
+          "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507413",
+          "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507343"
+        ],
+        "publicacion": "no autorizada"
       }
     },
     {
@@ -937,7 +969,13 @@
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "Revisión previa; separar esenciales, no aplicables y complementos",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "sin cambios en esta intervención",
+      "revisionDocumental": {
+        "fecha": "2026-12-07",
+        "resultado": "Equivalencia con los IDs 10 y 28 ya publicados en la PR 69. Se propone no añadir un indicador redundante. No es una certificación de vigencia.",
+        "evidencia": "docs/MEJ_002_DOCUMENTARY_INDICATOR.md",
+        "decision": "Propuesta, no cierra el ID ni cambia la app."
+      }
     },
     {
       "id": 38,
