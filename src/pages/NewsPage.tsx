@@ -234,7 +234,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
         </dl>
         <p className="vote-source-note">La fecha de incorporación corresponde al registro oficial, no necesariamente a la primera publicación de la ficha. Las mejoras no son nuevas leyes.</p>
       </section>}
-      <NewsSourceStatus checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn} historyState={news.state}/>
+      <NewsSourceStatus votes={votes} partial={!register||!catalog||!inventory} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn} historyState={news.state}/>
       <details className="right-disclosure news-data-notes">
         <summary>Cómo obtenemos esta información</summary>
         <p>Las votaciones se fechan el día en que se celebraron. Las fichas históricas se muestran por su primera incorporación acreditada, al menos siete días después de la votación, no por la fecha de consulta. Si ambas fechas entran en el periodo, son dos hechos distintos. «Nueva ficha» indica una incorporación acreditada al registro en los últimos siete días, no la fecha de la votación ni necesariamente la de publicación en la app. Los hitos legales se fechan por hechos acreditados del BOE y las correcciones por su registro documental.</p>

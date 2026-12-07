@@ -1,9 +1,11 @@
+import { CongressCoverageBreakdown } from './CongressCoverageBreakdown';
+import type { CongressVote } from '../data/congress-votes';
 import { useEffect,useState } from 'react';
 import { parseParliamentaryCoverage,parseBoeReviewCoverage,parliamentaryCoveragePath,boeReviewCoveragePath,type ParliamentaryCoverage,type BoeReviewCoverage } from '../../shared/data/parliamentary.ts';
 import { parseWeeklyIndex,parseWeeklyStatus,weeklyIndexPath,weeklyStatusPath,type WeeklyStatus } from '../../shared/model/weekly.ts';
 import { readPublicSupplement } from '../data/public-supplement';
 import { formatDate,formatNumber } from '../design-system/format';
-type Props={checkedOn?:string;legalReviewedOn?:string;inventoryReviewedOn?:string;historyState:'loading'|'ready'|'partial'};
+type Props={votes:readonly CongressVote[];partial?:boolean;checkedOn?:string;legalReviewedOn?:string;inventoryReviewedOn?:string;historyState:'loading'|'ready'|'partial'};
 type Weekly={latest?:string;status?:WeeklyStatus};
 export function NewsSourceStatus(props:Props){
   const [open,setOpen]=useState(false);
@@ -13,7 +15,7 @@ export function NewsSourceStatus(props:Props){
   </details>;
 }
 const day=(date?:string|null)=>date?<time dateTime={date}>{formatDate(date)}</time>:'No disponible';
-function SourceReport({checkedOn,legalReviewedOn,inventoryReviewedOn,historyState}:Props){
+function SourceReport({votes,partial,checkedOn,legalReviewedOn,inventoryReviewedOn,historyState}:Props){
   const [congress,setCongress]=useState<ParliamentaryCoverage|null>();
   const [boe,setBoe]=useState<BoeReviewCoverage|null>();
   const [weekly,setWeekly]=useState<Weekly|null>();
@@ -39,7 +41,26 @@ function SourceReport({checkedOn,legalReviewedOn,inventoryReviewedOn,historyStat
       <div><dt>Inventario e historial</dt><dd>Revisión parlamentaria: {day(inventoryReviewedOn)}</dd><dd>{historyState==='ready'?'Historial del intervalo consultado':historyState==='partial'?'Historial parcial o no disponible':'Consultando historial…'}</dd></div>
       <div><dt>Automatización</dt><dd>Programada diariamente a las 05:41, hora de Madrid. Comparaciones semanales: lunes a las 07:23.</dd>{weekly?<><dd>Último intervalo semanal registrado: {day(weekly.latest)}</dd><dd>Último registro operativo: {day(weekly.status?.recordedAt.slice(0,10))}</dd><dd>{weekly.status?formatNumber(weekly.status.ai.filter(row=>row.status==='pending-editorial-review').length)+' borradores de IA en revisión editorial; no son cambios jurídicos verificados.':'Estado editorial de IA no disponible.'}</dd></>:<dd>{pending(weekly)}</dd>}</div>
     </dl>
-    {daily?<section aria-label="Distribución de búsqueda diaria"><h3>Búsqueda del {formatDate(daily.day)}</h3><div className="table-scroll" tabIndex={0} role="region" aria-label="Distribución del último día registrado"><table className="data-table"><thead><tr><th scope="col">Bloque</th><th scope="col">Trabajos intentados</th><th scope="col">Con éxito</th><th scope="col">Errores</th><th scope="col">Pendientes localizados</th></tr></thead><tbody>{daily.lanes.map(row=><tr key={row.lane}><th scope="row">{row.lane==='current'?daily.currentYear:row.lane==='historical'?'2020–'+(Number(daily.currentYear)-1):'Catálogos y documentos'}</th><td>{formatNumber(row.attempted)}</td><td>{formatNumber(row.success)}</td><td>{formatNumber(row.errors)}</td><td>{formatNumber(row.pending)}</td></tr>)}</tbody></table></div><p className="vote-source-note">Son trabajos del registro, no necesariamente votaciones nuevas. Los reintentos del mismo día no duplican el recuento de trabajos.</p></section>:<p className="vote-source-note">La distribución diaria por bloques estará disponible cuando se guarde un nuevo lote con esta información.</p>}
+    {daily?<section aria-label="Cola de adquisición del Congreso">
+      <h3>Cola de adquisición · {formatDate(daily.day)}</h3>
+      {daily.recent&&<p><strong>Sesiones y votaciones recientes:</strong> {formatNumber(daily.recent.attempted)} trabajos intentados, {formatNumber(daily.recent.success)} con éxito, {formatNumber(daily.recent.errors)} con error y {formatNumber(daily.recent.pending)} pendientes. Incluye la fecha de corte y los 14 días anteriores; estos trabajos ya figuran en la tabla. Cero registros no significa que no haya habido actividad parlamentaria.</p>}
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Distribución del último día registrado">
+        <table className="data-table">
+          <thead><tr><th scope="col">Bloque</th><th scope="col">Intentados ese día</th><th scope="col">Con éxito</th><th scope="col">Errores ese día</th><th scope="col">Cola al cierre registrado</th></tr></thead>
+          <tbody>{daily.lanes.map(row=><tr key={row.lane}>
+            <th scope="row">{row.lane==='current'?'Año en curso · '+daily.currentYear:row.lane==='historical'?'Histórico · años anteriores':'Catálogos y documentos'}</th>
+            <td>{formatNumber(row.attempted)}</td><td>{formatNumber(row.success)}</td><td>{formatNumber(row.errors)}</td>
+            <td>{formatNumber(row.pending)} pendientes{row.queue&&<>
+              <br/>{formatNumber(row.queue.notAttempted)} sin intentar
+              <br/>{formatNumber(row.queue.withError)} con error (de ellos, {formatNumber(row.queue.deferred)} aplazados)
+            </>}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <p className="vote-source-note">Son trabajos del registro, no necesariamente votaciones nuevas. Los aplazamientos se muestran según el último registro, no en tiempo real. Los reintentos del mismo día no duplican el recuento.</p>
+      {!daily.lanes.every(row=>row.queue)&&<p>El corte no detalla los errores pendientes ni los aplazamientos por bloque.</p>}
+    </section>:<p className="vote-source-note">El corte disponible no indica cómo se distribuye la cola de adquisición.</p>}
+    {congress&&<CongressCoverageBreakdown votes={votes} report={congress} partial={partial}/>}
     <p className="vote-source-note">La hora programada no garantiza la ejecución ni que todas las fuentes respondan. Los análisis de IA requieren revisión documental.</p>
   </div>;
 }

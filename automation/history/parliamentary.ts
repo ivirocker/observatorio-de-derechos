@@ -75,6 +75,17 @@ function enqueue(state: State, job: Job) {
   }
 }
 
+function activeCongressLegislature(jobs: readonly Checkpoint[]) {
+  return roman.filter(label => jobs.some(job => job.kind === 'congress-catalog' && job.legislature === label)).at(-1);
+}
+function refreshCongressCatalogue(job: Job, activeLegislature?: string) {
+  return job.kind === 'congress-catalog' && (!job.legislature || job.legislature === activeLegislature);
+}
+function isDiscovery(job: Checkpoint, today: string, activeLegislature?: string) {
+  return refreshCongressCatalogue(job,activeLegislature) || job.kind === 'congress-initiative-catalog' ||
+    ((job.kind === 'congress-session' || job.kind === 'congress-vote') && recentAcquisitionDay(today,job.day));
+}
+
 export async function acquireParliament(client: SourceClient, state: State, today: string, limit: number, documentsOnly = false) {
   const congress = createCongressConnector(client);
   enqueue(state, { kind: 'congress-catalog', url: congressPage, legislature: '' });
@@ -112,9 +123,8 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     }
   };
   queueDetails();
-  const activeLegislature = roman.filter((label) => Object.values(state.jobs)
-    .some((job) => job.kind === 'congress-catalog' && job.legislature === label)).at(-1);
-  const refreshDaily = (job: Job) => job.kind === 'congress-catalog' && (!job.legislature || job.legislature === activeLegislature);
+  const activeLegislature = activeCongressLegislature(Object.values(state.jobs));
+  const refreshDaily = (job: Job) => refreshCongressCatalogue(job,activeLegislature);
   // Revisitamos sesiones antiguas si falta el enlace humano al acta, sin superar el presupuesto del lote.
   const missingDetailDays = new Set(Object.values(state.jobs)
     .filter((job) => job.kind === 'congress-vote' && job.vote && registerScope(job.vote).state!=='excluded' && !job.detailUrl && !job.vote.detailUrl)
@@ -127,8 +137,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     const next = Object.values(state.jobs).filter((job) => {
       if (!job.kind.startsWith('congress') || attempted.has(identity(job)) || (job.day && (job.day < SCOPE_START || job.day > today))) return false;
       if (job.attemptedOn === today) return false;
-      const discovery = refreshDaily(job) || job.kind === 'congress-initiative-catalog' ||
-        ((job.kind === 'congress-session' || job.kind === 'congress-vote') && recentAcquisitionDay(today,job.day));
+      const discovery = isDiscovery(job,today,activeLegislature);
       if (job.error && !acquisitionRetryEligible(today,job.attemptedOn,job.consecutiveFailures ?? 1,discovery)) return false;
       if (documentsOnly) return (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && (!job.hash || Boolean(job.error));
       if (!job.hash || job.error || !job.attemptedOn) return true;
@@ -298,9 +307,10 @@ export function parliamentaryCoverage(state: State, today: string) {
   const dossiers = jobs.filter(({ kind }) => kind === 'congress-initiative-detail');
   const attempts = jobs.flatMap(({ attemptedOn }) => attemptedOn ?? []);
   const lastAttempt=attempts.sort().at(-1);
+  const activeLegislature=activeCongressLegislature(jobs);
   return {
     schemaVersion: 1, scopeStart: SCOPE_START, lastAttempt: lastAttempt ?? today,
-    ...(lastAttempt?{dailySearch:dailyJobReport(jobs,lastAttempt)}:{}),
+    ...(lastAttempt?{dailySearch:dailyJobReport(jobs,lastAttempt,job=>isDiscovery(job,lastAttempt,activeLegislature))}:{}),
     status: 'partial',
     congressInitiativesLocated: congressInitiatives.size,
     lastSuccess: jobs.filter(({ hash, error }) => hash && !error).flatMap(({ attemptedOn }) => attemptedOn ?? []).sort().at(-1) ?? null,
