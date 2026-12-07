@@ -9,3 +9,9 @@ Workflow de solo lectura y sin despliegue, por cambios de esta batería o despac
 Limitaciones: WebKit de Linux no equivale a Safari real de iOS/macOS; no hay dispositivo físico, zoom OS, segmentos de bisagra ni lector de pantalla. El clon local no pudo resolverse por DNS; las pruebas se ejecutan en GitHub. Las pruebas no certifican contenido jurídico ni todas las combinaciones posibles de datos. Registrar resultados y fallos reales antes de corregir, repetir matriz y CI integral tras cualquier cambio de CSS. No fusionar hasta autorización expresa.
 
 Durante la preparación se integró de forma independiente PR 63 (9b59665e9709737369354444fd994c6bb2787731). Se reconcilia la rama con ese main, conservando la búsqueda, los efectos y el seguimiento recién incorporados. No se integra PR 64. La batería debe comprobar también los componentes nuevos de ficha, búsqueda y seguimiento.
+
+## Corrección inicial por análisis geométrico
+
+A 320 px y raíz 32 px (200 %), el ancho de shell es 256 px, pero tres botones con min-width 2.75rem requieren 264 px sin logo ni gaps: incompatibilidad geométrica demostrable en CSS. Acotar iconos a 44–52 px manteniendo mínimo táctil, acotar marca y márgenes en pantallas estrechas, poner el contador de noticias en flujo para no tapar el icono al aumentar letra, permitir salto de controles y encabezados largos. Sin reducir font-size de lectura ni ocultar información nueva. Añadidas aserciones de solapamiento y recorrido de seguimiento de PR 63. No se declaran resueltos los fallos hasta obtener nueva ejecución de los tres motores.
+
+Primer CI integral 47804119990: 248 Vitest y 129 Playwright, 48/48 fichas. Memoria 47804120010 correcta. Primera matriz 47804120088 en ejecución cuando se identificó la geometría; la política de cancelar ejecuciones PR obsoletas puede interrumpirla al actualizar el head. No inventar resultados de esa ejecución. Volver a medir sobre la corrección. NO PUBLICAR.

@@ -425,3 +425,5 @@ Tres cambios coordinados de interfaz para el catálogo público, incluidas las f
 ## Auditoría multidispositivo ampliada — 2026-12-07
 
 PR 64 audit/responsive-matrix. [Plan](RESPONSIVE_AUDIT.md). Main avanzó por PR 63 durante la preparación, reconciliado sin eliminar cambios ajenos. Verificar los tres motores y CI integral, corregir incidencias reales. NO PUBLICAR.
+
+PR 64: primer CI integral 47804119990 aprobado (248 Vitest, 129 Playwright); primer diagnóstico multidispositivo 47804120088 en curso. Corrección geométrica de cabecera a 200 %, contador en flujo y reflujo de controles; seguimiento PR 63 y solapamientos añadidos a la matriz. Comprobar head nuevo, tres motores y CI integral. No integrar ni publicar.

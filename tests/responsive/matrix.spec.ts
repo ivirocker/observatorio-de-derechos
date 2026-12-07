@@ -50,6 +50,12 @@ async function inspect(page: Page, info: TestInfo, label: string, theme: Theme, 
     if(document.documentElement.scrollWidth>width+1) issues.push('desbordamiento documento '+document.documentElement.scrollWidth+'/'+width);
     if(Math.abs(navBox.bottom-innerHeight)>1) issues.push('navegación fuera del viewport');
     if(navBox.top-headBox.bottom<96) issues.push('espacio de lectura inferior a 96px: '+Math.round(navBox.top-headBox.bottom));
+    const brand=head.querySelector('.brand')?.getBoundingClientRect();
+    const controls=head.querySelector('.header-controls')?.getBoundingClientRect();
+    if(brand&&controls&&(brand.right>controls.left+1||brand.left< -1||controls.right>width+1))issues.push('marca y controles de cabecera solapados o fuera de pantalla');
+    const newsIcon=nav.querySelector('.primary-nav-icon:has(.primary-nav-news) > svg')?.getBoundingClientRect();
+    const newsCount=nav.querySelector('.primary-nav-news')?.getBoundingClientRect();
+    if(newsIcon&&newsCount&&newsCount.width&&newsCount.height&&Math.min(newsIcon.right,newsCount.right)-Math.max(newsIcon.left,newsCount.left)>1&&Math.min(newsIcon.bottom,newsCount.bottom)-Math.max(newsIcon.top,newsCount.top)>1)issues.push('contador de novedades sobre el icono');
     const visible=(el:Element)=>{
       const rect=el.getBoundingClientRect();
       const style=getComputedStyle(el);
@@ -131,7 +137,10 @@ async function exercise(page: Page, info: TestInfo, profile: Profile, theme: The
   await expect(card.locator('.favorite-button')).toHaveAttribute('aria-pressed','true');
 
   await go(page,href,'.vote-detail',scale);
-  await check('ficha');
+  const follow=page.getByRole('button',{name:/^Seguir esta (iniciativa|votación)$/});
+  await follow.click();
+  await expect(page.getByRole('button',{name:/^Dejar de seguir esta (iniciativa|votación)$/})).toHaveAttribute('aria-pressed','true');
+  await check('ficha y seguimiento');
   await page.locator('.vote-more > summary').click();
   await page.locator('.vote-detail details').evaluateAll(nodes=>{for(const node of nodes)(node as HTMLDetailsElement).open=true;});
   await check('ficha desplegada');
@@ -156,6 +165,7 @@ async function exercise(page: Page, info: TestInfo, profile: Profile, theme: The
 
   await go(page,'#/seguimiento','.personal-page',scale);
   await expect(page.locator('.personal-saved-vote').first()).toBeVisible();
+  await expect(page.locator('[aria-labelledby=initiative-follow-heading] .personal-saved-vote').first()).toBeVisible();
   await page.locator('.personal-data > summary').click();
   await check('mi espacio');
   await go(page,'#/avisos','.feedback-page',scale);
