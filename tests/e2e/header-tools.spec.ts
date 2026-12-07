@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 test('la búsqueda global abre el catálogo desde cualquier sección y conserva el criterio en la URL', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('./#/comparador');
-  await expect(page.getByRole('heading',{name:'Cómo vota cada partido'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Cómo votan los grupos'})).toBeVisible();
   const search = page.getByRole('button',{name:'Buscar en el Observatorio'});
   await search.click();
   const dialog = page.getByRole('dialog',{name:'Buscar votaciones'});

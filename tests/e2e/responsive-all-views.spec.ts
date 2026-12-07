@@ -103,9 +103,12 @@ for (const profile of profiles) {
     await check('ficha-desplegada');
 
     await page.goto('./#/comparador');
+    await page.getByText('Elegir grupos',{exact:true}).click();
     await expect(page.locator('.comparison-options input').first()).toBeVisible();
     await page.locator('.comparison-options input').nth(0).check();
     await page.locator('.comparison-options input').nth(1).check();
+    await page.getByRole('button',{name:'Ver votaciones',exact:true}).click();
+    await page.evaluate(()=>window.scrollTo(0,0));
     await expect(page.locator(profile.width <= 600 ? '.comparison-mobile-list' : '.comparison-table-scroll')).toBeVisible();
     await check('comparador');
     for (const [path, name] of [

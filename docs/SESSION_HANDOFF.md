@@ -375,3 +375,7 @@ Primer cron posterior a PR 54 aún no observado; consulta anterior a 05:41. [Pun
 ## Novedades: relevo 2026-12-07
 
 La revisión prioriza las votaciones recientes sin cambiar fuentes, registros ni automatizaciones. Consultar [criterios de diseño](DESIGN_SYSTEM.md#2026-12-07--votaciones-recientes-primero-en-novedades). Para publicar, obtener autorización, comprobar CI de la revisión exacta y verificar posteriormente el marcador público de Pages.
+
+## Comparar: relevo 2026-12-07
+
+El rediseño no cambia las rutas ni la procedencia del dato. Verificar los casos del [recorrido de Comparar](../tests/e2e/group-comparison.spec.ts), incluida la copia del enlace y los datos incompletos. Para cerrar la entrega autorizada, comprobar CI y la revisión pública por HTTPS.

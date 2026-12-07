@@ -43,9 +43,10 @@ export function groupsDisagree(positions: readonly GroupPosition[]): boolean {
 
 export function compareCongressGroups(votes: readonly CongressVote[], groups: readonly ComparisonGroup[], onlyDisagreements = false) {
   const allRows = votes.map(vote => ({ vote, positions: groups.map(group => groupPosition(vote, group.key)) }));
-  const disagreements = allRows.filter(row => groupsDisagree(row.positions));
+  const eligible = groups.length >= 2 ? allRows.filter(row => row.positions.every(position => position.kind !== 'missing')) : [];
+  const disagreements = eligible.filter(row => groupsDisagree(row.positions));
   const rows = onlyDisagreements ? disagreements : allRows;
-  const common = groups.length >= 2 ? rows.filter(row => row.positions.every(position => position.kind !== 'missing')) : [];
+  const common = onlyDisagreements ? disagreements : eligible;
   const summaries = groups.map((group, index) => {
     const counts: Record<ComparisonKind, number> = { for: 0, against: 0, abstentions: 0, split: 0, zero: 0 };
     for (const row of common) {
@@ -54,5 +55,5 @@ export function compareCongressGroups(votes: readonly CongressVote[], groups: re
     }
     return { ...group, counts, complete: rows.filter(row => row.positions[index]!.kind !== 'missing').length };
   });
-  return { rows, totalCount: allRows.length, disagreementCount: disagreements.length, commonCount: common.length, summaries };
+  return { rows, totalCount: allRows.length, eligibleCount: eligible.length, disagreementCount: disagreements.length, commonCount: common.length, summaries };
 }

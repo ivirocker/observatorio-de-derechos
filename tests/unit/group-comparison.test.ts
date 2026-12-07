@@ -16,6 +16,7 @@ describe('comparación de grupos sobre actos idénticos', () => {
     const result = compareCongressGroups(votes,comparisonGroups(votes));
     expect(result.rows).toHaveLength(5);
     expect(result.commonCount).toBe(3);
+    expect(result.eligibleCount).toBe(3);
     expect(result.summaries[0]!.counts).toEqual({for:1,against:0,abstentions:0,split:1,zero:1});
     expect(result.summaries[1]!.counts).toEqual({for:0,against:1,abstentions:2,split:0,zero:0});
     expect(result.rows[2]!.positions[1]!.kind).toBe('missing');
@@ -50,6 +51,8 @@ describe('discrepancias documentadas', () => {
     expect(result.disagreementCount).toBe(1);
     expect(result.rows).toHaveLength(1);
     expect(result.commonCount).toBe(1);
+    expect(result.eligibleCount).toBe(2);
+    expect(result.eligibleCount).toBe(compareCongressGroups(votes,comparisonGroups(votes)).eligibleCount);
     expect(result.summaries[0]!.counts.for).toBe(1);
     expect(result.summaries[1]!.counts.against).toBe(1);
   });
