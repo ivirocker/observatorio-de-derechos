@@ -451,3 +451,7 @@ La revisión de las 48 fichas publicadas en la versión 9b59665 comprobó que no
 ## Cierre de pendientes genéricos de situación jurídica — 2026-12-07
 
 [Últimas seis fichas](LEGAL_DOSSIER_LOT_3_2026-12-07.md) en el borrador acumulado #66: 31 fichas enriquecidas y las 48 con situación concreta o evidencia de alcance acotado. Mantener advertencias y pendientes específicos: no es una certificación jurídica integral. Las PR 44–46 no se integran ni cierran. Publicación solo con autorización expresa del head final validado.
+
+### Publicación de los tres lotes jurídicos — 2026-12-07
+
+Se publicó exclusivamente la PR 66 tras la orden expresa del propietario sobre el head `b6fdae3c6fd3c7cb0969f87c7a815226fbfb20f3`. Revisión pública exacta: `1b25958155d0517542ab5bd380e97569a6c1adc2`; [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47817133481) correcto a las 2026-12-07T12:12:40Z (UTC). CI del head validado: aplicación 47816044760 y memoria 47816044612. Pasaron 253 pruebas unitarias/integración y 142 recorridos de navegador; 48 fichas comprobadas. La verificación pública HTTPS confirmó el marcador exacto, cuatro fichas y el filtro jurídico a 390 px. Resultado: 31 fichas enriquecidas en 26 expedientes y ninguna con «Pendiente de verificar» genérico. Se mantienen los límites por artículo, los pendientes operativos y la prohibición de publicación automática del Auditor. No se integraron las PR 44–46, ni se cambió la adquisición, los recuentos, las cuotas o las reglas. Autorización consumida.

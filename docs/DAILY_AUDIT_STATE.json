@@ -17,77 +17,110 @@
   },
   "lastAttempt": {
     "dateMadrid": "2026-12-07",
-    "mode": "audit",
-    "status": "prepared-not-published",
-    "publicationStatus": "Borrador; requiere autorización posterior",
-    "reviewedReports": 6,
+    "mode": "publication-verification",
+    "status": "published-verified",
+    "publicationStatus": "PR 66 publicada y revisión exacta HTTPS comprobada",
+    "reviewedReports": 0,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 6,
+    "correctedInPreparedPR": 0,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
-    "dossiersReviewed": 6,
-    "reviewedIdentities": [
-      "congreso-15-20260923-s200-v10",
-      "congreso-15-20260922-s199-v2",
-      "congreso-15-20260922-s199-v1",
-      "congreso-15-20260210-s157-v1",
-      "congreso-15-20260127-s156-v2",
-      "congreso-15-20250212-s91-v12"
-    ],
-    "publishedBaseline": "75d5940ecc65653888527c0f4557cd1fa98be54c",
-    "evidence": "docs/LEGAL_DOSSIER_LOT_3_2026-12-07.md",
-    "notes": "Tercer lote jurídico: seis fichas adicionales en PR 66. Los tres lotes documentan 31 fichas en 26 expedientes; sin pendientes genéricos de situación jurídica en el corte de 48. Quedan intactos los pendientes específicos, los demás borradores y las reglas de descanso. No se cuenta una revisión sin cambios ni se ejecuta adquisición.",
-    "resume": "Validar CI del borrador acumulado; no fusionar PR 44–46 por arrastre ni publicar sin autorización expresa separada."
+    "publication": {
+      "pr": 66,
+      "head": "b6fdae3c6fd3c7cb0969f87c7a815226fbfb20f3",
+      "mergedCommit": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+      "publishedRevision": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+      "publicationRun": 47817133481,
+      "completedAt": "2026-12-07T12:12:40Z",
+      "httpsVerified": true,
+      "approvedScope": "Solo la PR 66: situación jurídica de 31 fichas en 26 expedientes.",
+      "checks": [
+        {
+          "id": 47816044760,
+          "name": "Verificar aplicación",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47816044612,
+          "name": "Verificar memoria del proyecto",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "prepareJob": 146622049243,
+      "deployJob": 146623794703,
+      "httpsVerificationJob": 146623794703
+    },
+    "notes": "Publicación de tres lotes ya preparados: 31 fichas enriquecidas, 48 en el catálogo, cero pendientes genéricos de situación jurídica. No hay certificación de vigencia integral. No se repitió la adquisición ni el cotejo nominal; sin cambios en aplazamientos, reglas ni cuotas.",
+    "resume": "La autorización queda consumida. Las PR 44–46 no se integraron; conservar los pendientes específicos."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
-    "revision": "ca9d95a43a90ecc78983f02df90eeade995e47bb",
-    "runId": 47807253311,
+    "revision": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+    "runId": 47817133481,
     "httpsVerified": true,
-    "completedAt": "2026-12-07T11:13:08Z",
-    "unitIntegrationPassed": 248,
-    "e2ePassed": 129,
-    "responsivePassed": 180,
+    "completedAt": "2026-12-07T12:12:40Z",
+    "unitIntegrationPassed": 253,
+    "e2ePassed": 142,
     "publicCatalogCount": 48,
     "nominalActs": 43,
     "nominalMatchedCumulative": 15031,
     "nominalEvidenceInherited": true,
-    "mergedCommit": "ca9d95a43a90ecc78983f02df90eeade995e47bb",
-    "verifiedBy": "PR 64: matriz ampliada 180/180; CI habitual y Pages con marcador HTTPS exacto. Cotejos nominales anteriores heredados, no recertificados en esta publicación de interfaz.",
-    "scope": "Exclusivamente PR 64 de accesibilidad y adaptación; sin modificación de datos ni política del Auditor",
-    "pr": 64,
-    "head": "61700270fe57c254ffd4fc3e9a95433bfe0ac35f",
+    "mergedCommit": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+    "verifiedBy": "Controles del head autorizado, Pages y marcador HTTPS exacto; comprobación independiente de fichas y filtro jurídico en Chromium móvil.",
+    "scope": "Solo la PR 66: situación jurídica de 31 fichas en 26 expedientes.",
+    "pr": 66,
+    "head": "b6fdae3c6fd3c7cb0969f87c7a815226fbfb20f3",
     "previousVerifiedPublication": {
-      "revision": "97d7d7c83eac49e38d17933dd0c0080a2a178393",
-      "runId": 47713072474,
+      "revision": "ca9d95a43a90ecc78983f02df90eeade995e47bb",
+      "runId": 47807253311,
       "httpsVerified": true,
-      "completedAt": "2026-12-06T22:58:37Z",
-      "unitIntegrationPassed": 235,
-      "e2ePassed": 110,
+      "completedAt": "2026-12-07T11:13:08Z",
+      "unitIntegrationPassed": 248,
+      "e2ePassed": 129,
+      "responsivePassed": 180,
       "publicCatalogCount": 48,
       "nominalActs": 43,
       "nominalMatchedCumulative": 15031,
       "nominalEvidenceInherited": true,
-      "mergedCommit": "97d7d7c83eac49e38d17933dd0c0080a2a178393",
-      "verifiedBy": "PR 54: CI completo sobre head autorizado y despliegue Pages con marcador HTTPS exacto. 40 actos/13.982 registros cotejados en la PR; evidencia acumulada de 43 actos/15.031 registros de auditorías anteriores preservada, no recertificada íntegramente. Cron productivo no ejecutado.",
-      "scope": "Solo fases 1 y 2 de rendimiento; sin cambios de datos ni de política del Auditor",
-      "pr": 54,
-      "head": "fa784b8159643cb5a67e413757b9e8d5bb6d9b87",
-      "productionAcquisitionPending": true,
+      "mergedCommit": "ca9d95a43a90ecc78983f02df90eeade995e47bb",
+      "verifiedBy": "PR 64: matriz ampliada 180/180; CI habitual y Pages con marcador HTTPS exacto. Cotejos nominales anteriores heredados, no recertificados en esta publicación de interfaz.",
+      "scope": "Exclusivamente PR 64 de accesibilidad y adaptación; sin modificación de datos ni política del Auditor",
+      "pr": 64,
+      "head": "61700270fe57c254ffd4fc3e9a95433bfe0ac35f",
       "previousVerifiedPublication": {
-        "revision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
-        "runId": 47711764031,
+        "revision": "97d7d7c83eac49e38d17933dd0c0080a2a178393",
+        "runId": 47713072474,
         "httpsVerified": true,
-        "completedAt": "2026-12-06T22:45:25Z",
-        "unitIntegrationPassed": 233,
-        "e2ePassed": 107,
+        "completedAt": "2026-12-06T22:58:37Z",
+        "unitIntegrationPassed": 235,
+        "e2ePassed": 110,
         "publicCatalogCount": 48,
         "nominalActs": 43,
         "nominalMatchedCumulative": 15031,
         "nominalEvidenceInherited": true,
-        "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
-        "verifiedBy": "Checks de la PR 52, despliegue de Pages y marcador HTTPS exacto de la revisión. Comprobación adicional de las dos fichas intervenidas en navegador móvil emulado."
+        "mergedCommit": "97d7d7c83eac49e38d17933dd0c0080a2a178393",
+        "verifiedBy": "PR 54: CI completo sobre head autorizado y despliegue Pages con marcador HTTPS exacto. 40 actos/13.982 registros cotejados en la PR; evidencia acumulada de 43 actos/15.031 registros de auditorías anteriores preservada, no recertificada íntegramente. Cron productivo no ejecutado.",
+        "scope": "Solo fases 1 y 2 de rendimiento; sin cambios de datos ni de política del Auditor",
+        "pr": 54,
+        "head": "fa784b8159643cb5a67e413757b9e8d5bb6d9b87",
+        "productionAcquisitionPending": true,
+        "previousVerifiedPublication": {
+          "revision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+          "runId": 47711764031,
+          "httpsVerified": true,
+          "completedAt": "2026-12-06T22:45:25Z",
+          "unitIntegrationPassed": 233,
+          "e2ePassed": 107,
+          "publicCatalogCount": 48,
+          "nominalActs": 43,
+          "nominalMatchedCumulative": 15031,
+          "nominalEvidenceInherited": true,
+          "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+          "verifiedBy": "Checks de la PR 52, despliegue de Pages y marcador HTTPS exacto de la revisión. Comprobación adicional de las dos fichas intervenidas en navegador móvil emulado."
+        }
       }
     }
   },
@@ -7898,6 +7931,47 @@
       "evidence": "docs/LEGAL_DOSSIER_LOT_3_2026-12-07.md",
       "notes": "Tercer lote jurídico: seis fichas adicionales en PR 66. Los tres lotes documentan 31 fichas en 26 expedientes; sin pendientes genéricos de situación jurídica en el corte de 48. Quedan intactos los pendientes específicos, los demás borradores y las reglas de descanso. No se cuenta una revisión sin cambios ni se ejecuta adquisición.",
       "resume": "Validar CI del borrador acumulado; no fusionar PR 44–46 por arrastre ni publicar sin autorización expresa separada."
+    },
+    {
+      "dateMadrid": "2026-12-07",
+      "mode": "publication-verification",
+      "status": "published-verified",
+      "publicationStatus": "PR 66 publicada y revisión exacta HTTPS comprobada",
+      "reviewedReports": 0,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 0,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "publication": {
+        "pr": 66,
+        "head": "b6fdae3c6fd3c7cb0969f87c7a815226fbfb20f3",
+        "mergedCommit": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+        "publishedRevision": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+        "publicationRun": 47817133481,
+        "completedAt": "2026-12-07T12:12:40Z",
+        "httpsVerified": true,
+        "approvedScope": "Solo la PR 66: situación jurídica de 31 fichas en 26 expedientes.",
+        "checks": [
+          {
+            "id": 47816044760,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47816044612,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "prepareJob": 146622049243,
+        "deployJob": 146623794703,
+        "httpsVerificationJob": 146623794703
+      },
+      "notes": "Publicación de tres lotes ya preparados: 31 fichas enriquecidas, 48 en el catálogo, cero pendientes genéricos de situación jurídica. No hay certificación de vigencia integral. No se repitió la adquisición ni el cotejo nominal; sin cambios en aplazamientos, reglas ni cuotas.",
+      "resume": "La autorización queda consumida. Las PR 44–46 no se integraron; conservar los pendientes específicos."
     }
   ],
   "reviewPolicy": {
@@ -8509,6 +8583,28 @@
         ],
         "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
         "publicationRun": 47711764031
+      },
+      {
+        "pr": 66,
+        "head": "b6fdae3c6fd3c7cb0969f87c7a815226fbfb20f3",
+        "branch": "audit/piloto-situaciones-juridicas-diciembre",
+        "status": "published",
+        "runs": [
+          {
+            "id": 47816044760,
+            "name": "Verificar aplicación",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47816044612,
+            "name": "Verificar memoria del proyecto",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "publishedRevision": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+        "publicationRun": 47817133481
       }
     ],
     "approval": null,
@@ -8533,26 +8629,31 @@
       "completedAt": "2026-12-06T16:04:08Z"
     },
     "integration": {
-      "pr": 52,
-      "head": "39feed340a7ed1ef85f01bfe7be93ef029fa9a8e",
-      "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
-      "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
-      "publicationRun": 47711764031,
-      "completedAt": "2026-12-06T22:45:25Z",
+      "pr": 66,
+      "head": "b6fdae3c6fd3c7cb0969f87c7a815226fbfb20f3",
+      "mergedCommit": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+      "publishedRevision": "1b25958155d0517542ab5bd380e97569a6c1adc2",
+      "publicationRun": 47817133481,
+      "completedAt": "2026-12-07T12:12:40Z",
       "httpsVerified": true,
-      "approvedScope": "Solo las correcciones del Auditor (#52); no incluye optimizaciones de rendimiento.",
+      "approvedScope": "Solo la PR 66: situación jurídica de 31 fichas en 26 expedientes.",
       "checks": [
         {
-          "id": 47709664051,
+          "id": 47816044760,
           "name": "Verificar aplicación",
+          "status": "completed",
           "conclusion": "success"
         },
         {
-          "id": 47709664031,
+          "id": 47816044612,
           "name": "Verificar memoria del proyecto",
+          "status": "completed",
           "conclusion": "success"
         }
-      ]
+      ],
+      "prepareJob": 146622049243,
+      "deployJob": 146623794703,
+      "httpsVerificationJob": 146623794703
     },
     "integrationHistory": [
       {
@@ -8571,6 +8672,28 @@
         "nominalMatchedCumulative": 15031,
         "nominalActs": 43,
         "nominalEvidenceInherited": true
+      },
+      {
+        "pr": 52,
+        "head": "39feed340a7ed1ef85f01bfe7be93ef029fa9a8e",
+        "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+        "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
+        "publicationRun": 47711764031,
+        "completedAt": "2026-12-06T22:45:25Z",
+        "httpsVerified": true,
+        "approvedScope": "Solo las correcciones del Auditor (#52); no incluye optimizaciones de rendimiento.",
+        "checks": [
+          {
+            "id": 47709664051,
+            "name": "Verificar aplicación",
+            "conclusion": "success"
+          },
+          {
+            "id": 47709664031,
+            "name": "Verificar memoria del proyecto",
+            "conclusion": "success"
+          }
+        ]
       }
     ]
   },
