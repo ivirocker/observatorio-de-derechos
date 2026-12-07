@@ -12,7 +12,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
   await page.getByText('Más filtros', { exact: true }).click();
   const search = page.getByRole('searchbox', { name: 'Asunto o expediente' });
   await search.fill('sin coincidencia');
-  await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
+  await expect(page.getByText('El catálogo aún no tiene fichas que coincidan con esta búsqueda.', { exact: false })).toBeVisible();
   await search.fill('BOE-A-2024-3099');
   await page.getByLabel('Año de votación').selectOption('2024');
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');

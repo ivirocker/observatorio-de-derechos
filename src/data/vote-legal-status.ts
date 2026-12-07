@@ -14,13 +14,14 @@ export const legalStatusLabels = {
   'not-enacted': 'Sin promulgación', 'non-binding': 'Iniciativa no vinculante', 'unknown': 'Pendiente de verificar',
 } as const;
 export type VoteLegalStatus = keyof typeof legalStatusLabels;
-type DateItem = { label: string; date: string };
+type DateItem = { label: string; date: string; verifiedInBoe?: boolean };
 export type LegalStatusItem = { status: VoteLegalStatus; title: string; scope: string; reviewedOn?: string; dates: DateItem[]; sources: string[]; note: string; uncertainties?: string[] };
 const pending = (title: string, note: string): LegalStatusItem => ({
   status: 'unknown', title, scope: 'Vigencia de la medida', dates: [], sources: [], note,
 });
 const isKnown = (fact: ParliamentaryInitiative['publication']): fact is ParliamentaryInitiative['publication'] & { date: string } =>
   fact.state === 'known' && typeof fact.date === 'string' && fact.evidenceIds.length > 0;
+const officialBoe = (url: string) => new URL(url).hostname.replace(/^www\./,'') === 'boe.es';
 const officialLegal = (url: string) => ['boe.es','eur-lex.europa.eu','publications.europa.eu','euskadi.eus'].includes(new URL(url).hostname.replace(/^www\./,''));
 const officialCongress = (url: string) => new URL(url).hostname.replace(/^www\./,'') === 'congreso.es';
 
@@ -31,7 +32,7 @@ function initiativeStatus(row: ParliamentaryInitiative, inventory: Parliamentary
   const review = row.verification.reviewedOn;
   const dates: DateItem[] = [];
   for (const [label, fact] of [['Publicación en el BOE',row.publication], ['Entrada en vigor',row.entryIntoForce], ['Derogación',row.repeal], ['Fin de vigencia',row.expiry]] as const) {
-    if (isKnown(fact) && dateSources(fact)) dates.push({label,date:fact.date});
+    if (isKnown(fact) && dateSources(fact)) dates.push({label,date:fact.date,...(label === 'Entrada en vigor' && sourcesFor(fact.evidenceIds).some(officialBoe) ? {verifiedInBoe:true} : {})});
   }
   let status: VoteLegalStatus = 'unknown';
   if (row.verification.status === 'verified') {
@@ -58,7 +59,7 @@ function linkedLawStatus(change: Change, catalog: Catalog): LegalStatusItem {
   const sourceIds = [...change.references, ...change.after.references, ...(change.milestones ?? []).flatMap(m => m.references)];
   const sources = sourcesFor(sourceIds);
   const dates = (change.milestones ?? []).filter(m => m.kind !== 'approval' && sourcesFor(m.references).length > 0).map(m => ({
-    label: m.kind === 'publication' ? 'Publicación' : m.kind === 'entryIntoForce' ? 'Entrada en vigor' : 'Derogación', date:m.date,
+    label: m.kind === 'publication' ? 'Publicación' : m.kind === 'entryIntoForce' ? 'Entrada en vigor' : 'Derogación', date:m.date, ...(m.kind === 'entryIntoForce' && sourcesFor(m.references).some(officialBoe) ? {verifiedInBoe:true} : {}),
   }));
   const has = (kind: 'publication' | 'entryIntoForce' | 'repeal', date: string) =>
     (change.milestones ?? []).some(m => m.kind === kind && m.date === date && sourcesFor(m.references).length > 0);

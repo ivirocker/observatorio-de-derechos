@@ -1,6 +1,8 @@
+import { voteEffectPreview } from '../data/vote-effect-preview';
 import { voteDecision, returnRuleSource } from '../data/vote-decision';
 import { VoteTopicMark, LegalMilestoneTimeline, DetailSourceLink } from '../components/VoteDetailVisual';
 import { VoteActions } from '../components/PersonalActions';
+import { FollowInitiativeButton } from '../components/FollowInitiativeButton';
 import type { PersonalLibrary } from '../data/personal-library';
 import { LegalStatusOverview } from '../components/LegalStatusOverview';
 import { legalStatusLabels, voteLegalStatus } from '../data/vote-legal-status';
@@ -145,8 +147,9 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <h1>{citizenTitle}</h1>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
     </header>
-    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus}
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={voteEffectPreview(vote,legalItems)}
       detailWarning={explanation?.detailPending ? 'Falta completar el contenido de la propuesta. ' + (explanation.detailReason ?? '') : undefined} />
+    <FollowInitiativeButton vote={vote} initiatives={initiatives} personal={personal} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)

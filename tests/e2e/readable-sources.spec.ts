@@ -7,14 +7,17 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   await expect(page.locator('.vote-card').first()).toBeVisible();
   const declared=Number((await page.getByRole('status').textContent())?.match(/\d[\d.]*/)?.[0].replaceAll('.',''));
   expect(declared).toBeGreaterThan(0);
-  const links = new Map<string, { title: string; legal: string }>();
+  const links = new Map<string, { title: string; legal: string; effect: string }>();
   for (;;) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     expect(await page.locator('.vote-card h2').evaluateAll(nodes => nodes.every(node => parseFloat(getComputedStyle(node).fontSize) <= 23))).toBe(true);
-    for (const { link, title, legal } of await page.locator('.vote-card').evaluateAll(nodes => nodes.map(node => {
+    for (const { link, title, legal, effect } of await page.locator('.vote-card').evaluateAll(nodes => nodes.map(node => {
       const anchor = node.querySelector('h2 a')!;
-      return { link: anchor.getAttribute('href')!, title: anchor.textContent!.trim(), legal: node.querySelector('.vote-legal-preview strong')!.textContent!.trim() };
-    }))) links.set(link, { title, legal });
+      return { link: anchor.getAttribute('href')!, title: anchor.textContent!.trim(), legal: node.querySelector('.vote-legal-preview strong')!.textContent!.trim(), effect: node.querySelector('[data-vote-effect]')!.textContent!.trim() };
+    }))) {
+      expect(effect, title).toMatch(/^Efecto documentado: .+/);
+      links.set(link, { title, legal, effect });
+    }
     const next = page.getByRole('button', { name: 'Siguiente', exact: true });
     if (!(await next.count()) || await next.isDisabled()) break;
     const first = await page.locator('.vote-card h2 a').first().getAttribute('href');
@@ -24,7 +27,7 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   expect(links.size).toBe(declared);
   console.log('Fichas auditadas: ' + links.size);
   let individual=0;
-  for (const [link, { title, legal: expectedLegal }] of links) {
+  for (const [link, { title, legal: expectedLegal, effect }] of links) {
     await page.goto('./' + link);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
     const citizen = page.locator('.citizen-summary');
@@ -32,6 +35,9 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     await expect(citizen.getByText('¿A quién afecta?', { exact: true })).toBeVisible();
     await expect(citizen.locator('dd')).not.toBeEmpty();
     await expect(citizen.locator('.vote-brief-status')).toHaveText('Situación jurídica: ' + expectedLegal);
+    await expect(citizen.locator('[data-vote-effect]')).toBeVisible();
+    await expect(citizen.locator('[data-vote-effect]')).toHaveText(effect);
+    await expect(page.locator('.vote-follow button')).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Contenido de la ficha' })).toHaveCount(0);
     const more = page.locator('.vote-more');
     await expect(more).not.toHaveAttribute('open', '');

@@ -151,5 +151,8 @@ export function reviewedVoteMeasure(vote: CongressVote): ReviewedMeasure | undef
 }
 export function reviewedMeasureLegalStatus(vote: CongressVote): LegalStatusItem | undefined {
   const measure = reviewedVoteMeasure(vote);
-  return measure && { ...measure.legal, sources: measure.sources, reviewedOn: '2026-12-06' };
+  return measure && { ...measure.legal,
+    // These hand-reviewed milestones are documented by the BOE provisions cited alongside each measure.
+    dates: measure.legal.dates.map(date => date.label.startsWith('Entrada en vigor') ? { ...date, verifiedInBoe: true } : date),
+    sources: measure.sources, reviewedOn: '2026-12-06' };
 }

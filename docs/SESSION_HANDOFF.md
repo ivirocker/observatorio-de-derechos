@@ -417,3 +417,7 @@ Ejecución 47794203917, head 859a0082c3d6f5352caa95836a9735307b97fc52, job 14654
 ### Cierre e integración PR 61
 
 Autorización expresa del head 3d0c9ecae8dab5c572100483485fd54b6116a3d0. Controles finales 47798601376 (6/6 sin red, medición real y Poppler omitidos), 47798601334 (179 Markdown), 47798601333 (237 Vitest y 125 Playwright) correctos; mergeable clean. Integrada exclusivamente PR 61 mediante merge 2fe4c211e5ca7f0e826dc33e6a6654b9c46868c1. Disparador real exclusivamente workflow_dispatch; no iniciar auditorías ni mediciones adicionales. Sin cambios de datos públicos, cuotas ni reglas del Auditor. Push de integración puede activar despliegue ordinario sin adquisición histórica; estado de despliegue pendiente de comprobar.
+
+## Búsqueda, efecto y seguimiento de fichas — 2026-12-07
+
+Tres cambios coordinados de interfaz para el catálogo público, incluidas las fichas ya publicadas y futuras. La búsqueda admite términos comunes y conserva los filtros y sus enlaces. El efecto documentado se distingue del resultado y no atribuye vigencia sin respaldo. Mi espacio conserva el seguimiento en el navegador, vincula hechos por identidad parlamentaria y muestra cuando no hay vínculo o novedad acreditados. No se modifican los cortes, documentos originales, resultados parlamentarios, cuotas, automatización ni el Auditor. Las PR ajenas quedan fuera.
