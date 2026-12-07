@@ -448,3 +448,7 @@ Pruebas: [búsqueda ciudadana](../tests/e2e/vote-search.spec.ts), [recorrido com
 ## Correcciones derivadas de la revisión pública — 2026-12-07
 
 Se corrigen etiquetas y textos que podían confundir el efecto de los votos con la vigencia de una norma, el estado de Fuentes cuando no hay datos y la navegación del comparador. No se convierte la falta de datos en ausencia de actividad, una adscripción desconocida en grupo ni la toma en consideración en aprobación definitiva. Se conservan las preferencias y se priorizan las secciones pobladas en Mi espacio. Véase [el relevo](SESSION_HANDOFF.md#correcciones-de-la-revisión-pública--2026-12-07).
+
+## MEJ-002 — 2026-12-07
+
+La [entrega no publicada](MEJ_002_REPORT.md) reúne tres candidatos independientes sin integración y una comprobación documental sin código adicional. El corte y la actualización pública mantienen su estado. Las comprobaciones documentales parciales y el alcance de las mediciones de laboratorio se registran por separado.

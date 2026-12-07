@@ -469,3 +469,7 @@ Publicada exclusivamente la [PR 67](https://github.com/ivirocker/observatorio-de
 ### Publicación exclusiva de la PR 69 — 2026-12-07
 
 Autorizada e integrada exclusivamente la PR 69, head `3061018c597ff2e95e09563f95efeefc7fcf6404`. La web sirve la revisión exacta `c7499094a51ceaf930c3cb0e6ed1958be1c13e73`; [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47844398285) completado a 2026-12-07T14:42:08Z (UTC). CI del head 47843450418 y memoria 47843450479 correctas; 257 pruebas unitarias/integración y 148 recorridos de navegador. La verificación pública independiente en Chromium a 390 px comprobó las fechas y los faltantes de ficha, los denominadores de Comparar, la cobertura por año/tema y el orden en Mi espacio con preferencias locales preservadas. PR 68 excluida, incluidos 11/35. Nada nuevo en datos, recuentos, adquisición ni Auditor. Autorización consumida.
+
+## MEJ-002 — 2026-12-07
+
+Consultar la [entrega con PR y SHA](MEJ_002_REPORT.md) y el [registro de mejoras](IMPROVEMENTS_CONTROL.json). PR 71 parcial documental, PR 72 histórico incremental y cola, PR 73 candidato de rendimiento móvil. Se recomienda no duplicar el indicador documental existente. No fusionar, publicar ni desplegar; no retomar la PR 68 por arrastre. No se alteró el control de adquisición del 8 de diciembre.
