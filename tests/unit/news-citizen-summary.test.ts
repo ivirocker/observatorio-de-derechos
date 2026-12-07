@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { newsCitizenSummary } from '../../src/data/news-citizen-summary';
+import { compactNewsCopy, newsCitizenSummary } from '../../src/data/news-citizen-summary';
 import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
 import { congressVotes } from '../../src/data/congress-votes';
 import { buildNews, type NewsItem } from '../../src/data/news';
@@ -12,6 +12,17 @@ const summary = citizenVoteSummary(vote,inventory.initiatives);
 const item = (kind: NewsItem['kind']): NewsItem => ({id:'test:'+kind,kind,date:'2026-12-05',title:'Ejemplo de prueba',description:'Hecho documentado.',voteId:vote.id,sources:[]});
 
 describe('síntesis ciudadana de novedades',()=>{
+  it('abrevia el cotejo documentado sin sustituir el título de un hito jurídico ni inventar otra corrección',()=>{
+    const keys=['congreso-14-20230214-s234-v2'];
+    const review={...item('correction'),id:'correction:review:congreso-14-20230214-s234-v2:2026-12-07'};
+    expect(compactNewsCopy(review,keys,'Votación original','Resultado')).toEqual({
+      title:'Nacionalidad española para personas saharauis',
+      description:'Se aclaró que el Congreso inició la tramitación de la propuesta y que el expediente caducó.',
+    });
+    const official={...item('legal'),title:'Título oficial del instrumento'};
+    expect(compactNewsCopy(official,keys,'Votación original','Resultado').title).toBe(official.title);
+    expect(compactNewsCopy(item('correction'),keys,'Votación original','Resultado').description).toBe('Hecho documentado.');
+  });
   it('conserva el rechazo de la jornada propuesta y no lo convierte en ley',()=>{
     const result = newsCitizenSummary(item('vote'),summary);
     expect(result.affected?.text).toContain('por cuenta ajena');

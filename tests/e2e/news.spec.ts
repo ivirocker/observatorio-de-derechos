@@ -9,7 +9,7 @@ test('una cronología descendente conserva el rango y la página al volver', asy
   await expect(range.nth(1)).toHaveAttribute('datetime','2026-10-01');
   await expect(page.getByText('hora de Madrid',{exact:false})).toHaveCount(0);
   await expect(page.locator('header[data-section-hero="news"]')).not.toContainText(/Registro parcial|Última consulta al Congreso/);
-  const feed=page.getByRole('region',{name:'Últimas votaciones',exact:true});
+  const feed=page.getByRole('region',{name:'Últimas novedades',exact:true});
   const entries=feed.locator('.news-feed > li');
   await expect(entries).toHaveCount(5);
   await expect(page.locator('.news-monitoring')).toHaveJSProperty('open',false);
@@ -27,7 +27,7 @@ test('una cronología descendente conserva el rango y la página al volver', asy
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
 
-test('Últimas votaciones empieza abierto y se puede plegar con toque o teclado', async ({page}) => {
+test('Últimas novedades empieza abierto y se puede plegar con toque o teclado', async ({page}) => {
   await page.setViewportSize({width:320,height:780});
   await page.emulateMedia({colorScheme:'dark'});
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
@@ -36,7 +36,7 @@ test('Últimas votaciones empieza abierto y se puede plegar con toque o teclado'
   const panel=page.locator('details.news-feature');
   const toggle=panel.locator(':scope > summary');
   const first=panel.locator('.news-feed > li').first();
-  await expect(toggle).toHaveText('Últimas votaciones');
+  await expect(toggle).toHaveText('Últimas novedades');
   await expect(toggle).toBeVisible();
   expect(await toggle.evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await expect(panel).toHaveJSProperty('open',true);
@@ -58,7 +58,7 @@ test('Últimas votaciones empieza abierto y se puede plegar con toque o teclado'
 test('la cronología no agrupa por tipo por encima de la fecha', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
   await page.goto('./#/novedades?days=90&page=4');
-  const entries=page.getByRole('region',{name:'Últimas votaciones'}).locator('.news-feed > li');
+  const entries=page.getByRole('region',{name:'Últimas novedades'}).locator('.news-feed > li');
   await expect(entries.first()).toBeVisible();
   await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state','loading');
   const dates=await entries.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
@@ -66,6 +66,23 @@ test('la cronología no agrupa por tipo por encima de la fecha', async ({page}) 
   const kinds=await entries.locator('.news-kind').allTextContents();
   expect(new Set(kinds).size).toBeGreaterThan(1);
   await expect(page.locator('.news-archive')).toHaveCount(0);
+});
+
+test('la cronología muestra un titular breve y una sola explicación sin perder la fuente ni la ficha', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.clock.setFixedTime(new Date('2026-12-07T21:59:00Z'));
+  await page.goto('./#/novedades');
+  const summary=page.locator('details.news-feature > summary');
+  await expect(summary).toHaveText('Últimas novedades');
+  const card=page.locator('.news-feed .vote-card').filter({has:page.getByRole('link',{name:'Nacionalidad española para personas saharauis',exact:true})}).first();
+  await expect(card).toBeVisible();
+  await expect(card.locator('.news-kind')).toHaveText('Correcciones');
+  await expect(card.locator('.news-card-description')).toHaveText('Se aclaró que el Congreso inició la tramitación de la propuesta y que el expediente caducó.');
+  await expect(card.locator('.news-affected, .news-context-notes')).toHaveCount(0);
+  await card.locator('.news-card-sources > summary').click();
+  await expect(card.locator('.news-card-sources a').first()).toHaveAttribute('href',/^https:\/\//);
+  await card.getByRole('link',{name:'Nacionalidad española para personas saharauis',exact:true}).click();
+  await expect(page.locator('.vote-detail h1')).toContainText(/saharaui/i);
 });
 
 test('en una ventana sin actos se muestran votaciones anteriores, con sus fechas reales',async({page})=>{
@@ -100,7 +117,7 @@ test('enlaces antiguos abren el archivo y la metodología queda plegada', async 
   await expect(page.getByRole('heading',{name:'Últimas votaciones'})).toHaveCount(0);
   const notes=page.locator('.news-data-notes');
   await expect(notes).toHaveJSProperty('open',false);
-  await page.getByText('Actividad, cobertura y calidad de los datos',{exact:true}).click();
+  await page.getByText('Actividad de Novedades',{exact:true}).click();
   await notes.locator('summary').click();
   await expect(notes).toHaveJSProperty('open',true);
   await expect(notes).toContainText('no noticias de prensa');
@@ -158,8 +175,7 @@ for (const [width,colorScheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,
       await source.locator('summary').click();
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
-    const minTarget=await page.locator('.news-unread-controls button').evaluateAll(elements=>Math.min(...elements.map(e=>e.getBoundingClientRect().height)));
-    expect(minTarget).toBeGreaterThanOrEqual(44);
+    await expect(page.getByRole('button',{name:'Marcar todas como consultadas',exact:true})).toHaveCount(0);
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:info.outputPath('novedades-'+width+'-'+colorScheme+'.png')});
     await newsCard.locator('.news-card-description').click();
@@ -259,10 +275,9 @@ test('trazabilidad y estado de fuentes se muestran bajo demanda sin alterar los 
   expect(page.url()).toBe(initial);
   const status=page.locator('.news-source-status');
   await expect(status).toHaveJSProperty('open',false);
-  await page.getByText('Actividad, cobertura y calidad de los datos',{exact:true}).click();
+  await page.getByText('Actividad de Novedades',{exact:true}).click();
   await status.locator('summary').click();
-  await expect(status).toContainText('Último intento de cribado');
   await expect(status).toContainText('05:41');
-  await expect(status).toContainText('La cobertura desde 2020 sigue siendo parcial');
+  await expect(status).not.toContainText(/Último intento de cribado|Revisión jurídica|La cobertura desde 2020 sigue siendo parcial/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });

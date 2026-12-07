@@ -137,6 +137,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   },[onlyVoteWindow,pending,votes,register,start]);
   const [returnId] = useState(()=>{ const saved = readReturn(); return saved?.path === back ? saved.id : undefined; });
   const restored=useRef(false);
+  const rangeRef=useRef<HTMLParagraphElement>(null);
   useEffect(()=>{
     if(pending||restored.current)return;
     try{
@@ -172,7 +173,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
           const isNew = Boolean(!seen && vote && (item.kind === 'vote' || item.kind === 'historical') && unread.unread.has(vote.id));
           return <li key={item.id} data-news-id={item.id} onClickCapture={event=>{
             if(event.target instanceof Element&&event.target.closest('h2 a'))remember(item,event.currentTarget);
-          }}>{vote?<VoteCard vote={vote} news={item} newNewsEntry={isNew} seenNewsEntry={seen} outsideNewsPeriod={isFallback} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}{!item.id.startsWith('unread:') && <><NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></>}</li>;
+          }}>{vote?<VoteCard vote={vote} news={item} newNewsEntry={isNew} seenNewsEntry={seen} compactNews={chronological} outsideNewsPeriod={isFallback} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}{!item.id.startsWith('unread:') && <><NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></>}</li>;
         })}</ul>
       </section>)}</div>
       {!isFallback && (page>1 || items.length>displayed.length) && <div className="news-load-more">
@@ -192,15 +193,15 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
       description="Descubre qué se ha votado y cómo puede afectarte." />
     {eventId && <div className="news-shared-banner"><strong>Novedad compartida</strong><button className="button" type="button" onClick={()=>replaceParams({})}>Ver todas las novedades</button></div>}
     {!eventId && <div className="news-controls">
-      <p className="news-meta news-date-range">{onlyUnread ? 'Todas las fichas pendientes de consultar, sin límite de fechas.' : <><time dateTime={start}>{shortDate(start)}</time>–<time dateTime={end}>{shortDate(end)}</time></>}</p>
       {activeFilters && <a className="button" href={withParams(paths.news,{days:query.days})}>Ver todas las novedades</a>}
-      <div className="news-unread-controls">
-        <button type="button" className="button" aria-disabled={!unread.unread.size} onClick={()=>{if(unread.unread.size)unread.markAll();}}>Marcar todas como consultadas</button>
-      </div>
-      <p className="news-meta" role="status">{!unread.initialized ? 'La referencia inicial se establece al cargar el catálogo completo en línea.' :
+      {unread.unread.size>0 && <div className="news-unread-controls">
+        <button type="button" className="button" onClick={()=>{rangeRef.current?.focus();unread.markAll();}}>Marcar todas como consultadas</button>
+      </div>}
+      <p className={unread.unread.size>0||unread.partial?'news-meta':'visually-hidden'} role="status">{!unread.initialized ? 'La referencia inicial se establece al cargar el catálogo completo en línea.' :
         unread.unread.size === 0 && !unread.partial ? 'No tienes fichas nuevas sin consultar.' :
           (unread.partial ? 'Recuento parcial · ' : '') + formatNumber(unread.unread.size) + (unread.unread.size === 1 ? ' ficha nueva sin consultar.' : ' fichas nuevas sin consultar.')}</p>
       {!unread.persistent && <p className="vote-source-note">El navegador impide guardar este estado. Los cambios se mantienen solo en esta visita.</p>}
+      <p ref={rangeRef} tabIndex={-1} className="news-meta news-date-range">{onlyUnread ? 'Todas las fichas pendientes de consultar, sin límite de fechas.' : <><time dateTime={start}>{shortDate(start)}</time>–<time dateTime={end}>{shortDate(end)}</time></>}</p>
     </div>}
     {news.partial && !pending && <p className="vote-source-note">Cobertura parcial: pueden faltar novedades.</p>}
     {(!total && !fallback.length) && (pending ? <p role="status" className="vote-source-note">Cargando novedades…</p> : (eventId || activeFilters || !visibleKinds.includes('vote') || !votes.length) && <EmptyState>
@@ -210,7 +211,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     </EmptyState>)}
     {(chronological || visibleKinds.includes('vote')) && <section aria-labelledby="news-latest-votes">
       <details className="right-disclosure news-feature" open>
-        <summary><h2 id="news-latest-votes">Últimas votaciones</h2></summary>
+        <summary><h2 id="news-latest-votes">{chronological?'Últimas novedades':'Últimas votaciones'}</h2></summary>
         {chronological
           ? fallback.length>0&&<p className="news-fallback-note">No hay novedades registradas en este periodo. <strong>Mostramos las últimas votaciones disponibles.</strong></p>
           : !onlyUnread&&!counts.vote&&!pending&&!eventId&&Boolean(fallback.length || total || (!activeFilters && votes.length))&&<p className="news-fallback-note">
@@ -234,7 +235,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
         {!counts[value]&&!pending&&<p className="vote-source-note">No hay incorporaciones de este tipo con estos criterios.</p>}
       </details>)}
     <details className="right-disclosure news-monitoring">
-      <summary>Actividad, cobertura y calidad de los datos</summary>
+      <summary>Actividad de Novedades</summary>
       {register && <section className="news-weekly-summary news-period-summary" aria-label="Actividad de la última fecha de consulta">
         <h2>Última actividad registrada</h2>
         <p className="news-meta">{formatDate(lastDay)} · acumulado del día</p>
@@ -245,13 +246,14 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
         </dl>
         <p className="vote-source-note">La fecha de incorporación corresponde al registro oficial, no necesariamente a la primera publicación de la ficha. Las mejoras no son nuevas leyes.</p>
       </section>}
-      <NewsSourceStatus votes={votes} partial={!register||!catalog||!inventory} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn} historyState={news.state}/>
+      <NewsSourceStatus/>
       <details className="right-disclosure news-data-notes">
         <summary>Cómo obtenemos esta información</summary>
         <p>Las votaciones se fechan el día en que se celebraron. Las fichas históricas se muestran por su primera incorporación acreditada, al menos siete días después de la votación, no por la fecha de consulta. Si ambas fechas entran en el periodo, son dos hechos distintos. «Nueva» indica una identidad de ficha que no estaba en tu referencia local y que todavía no has abierto. Una incorporación al registro no prueba cuándo se publicó por primera vez la ficha en la app. «Ya vista» identifica una ficha abierta o marcada como consultada en este navegador. El catálogo inicial no se marca como visto. Las correcciones de una ficha ya conocida no reactivan «Nueva». Los hitos legales se fechan por hechos acreditados del BOE y las correcciones por su registro documental.</p>
         <p>Solo incluimos hechos relacionados con las votaciones del Congreso presentes en el catálogo, no noticias de prensa ni toda la actividad legislativa. Una novedad puede tener varios hitos. El resumen cuenta hechos, no leyes distintas ni mejoras de derechos.</p>
         {pending && <p>Consultando el historial editorial…</p>}{news.state === 'partial' && <p>Historial editorial incompleto o no disponible. Las correcciones antiguas pueden faltar.</p>}{!register && <p>Registro automático no disponible: las incorporaciones históricas pueden faltar.</p>}
       </details>
+      <a className="button" href={paths.sources}>Ver fuentes y cobertura</a>
     </details>
   </section>;
 }

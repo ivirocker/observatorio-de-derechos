@@ -188,8 +188,10 @@ Votaciones, Novedades, Comparar y Mi espacio comparten `SectionHero`: fondo edit
 
 ## 2026-12-07 · Cronología de Novedades
 
-- «Últimas votaciones» es un desplegable abierto inicialmente, que se puede plegar sin ocultar el rango. Contiene una lista en orden descendente por la fecha acreditada de cada novedad, con cinco hechos inicialmente y carga progresiva. Cada tarjeta distingue si es votación, hito legal, incorporación histórica o corrección. Si no hay novedades se pueden mostrar votaciones anteriores, señaladas expresamente.
+- «Últimas novedades» es un desplegable abierto inicialmente, que se puede plegar sin ocultar el rango. Contiene una lista en orden descendente por la fecha acreditada de cada novedad, con cinco hechos inicialmente y carga progresiva. Cada tarjeta distingue si es votación, hito legal, incorporación histórica o corrección. Si no hay novedades se pueden mostrar votaciones anteriores, señaladas expresamente.
 - La vista general no muestra filtros ni selectores de periodo. Mantiene el rango (30 días por defecto) sin texto de zona horaria. Los enlaces antiguos, personalizados y compartidos siguen respetando sus parámetros, incluida la página al volver de una ficha. El registro y la última consulta se explican solo en el panel de actividad, no en la cabecera.
+- Las tarjetas de la cronología muestran el tipo y fecha del hecho, un titular breve cuando está cotejado y una sola explicación, con acceso a la ficha y las fuentes del hecho. Los enlaces a vistas especializadas conservan la presentación contextual.
+- «Marcar todas como consultadas» solo aparece si hay fichas pendientes de consulta. Cuando no las hay, el estado no ocupa espacio visual y conserva su anuncio accesible. Las fechas y la cobertura documental se consultan en Fuentes; Novedades mantiene su actividad y cola de trabajo, sin duplicar el desglose.
 - «Nueva» conserva su significado y el recuento local. «Ya vista» identifica una ficha abierta o marcada como consultada en ese navegador; no se deduce de la referencia inicial ni de las visitas sin detalle de versiones anteriores.
 
 ## 2026-12-07 · Cómo votan los grupos
