@@ -133,6 +133,36 @@
       ],
       "decision72": "No autorizada por condición incumplida: 40 verificado en borrador, 38 sigue en ejecución. 805 votaciones localizadas sin resultado; ningún cambio de la PR 72 se integró.",
       "report": "https://github.com/ivirocker/observatorio-de-derechos/blob/7e11894397b4a0b6050ca63fd0aa933556b730ae/docs/MEJ_002_REPORT.md"
+    },
+    {
+      "id": "MEJ-002/publicacion-74",
+      "selectedIds": [
+        40
+      ],
+      "authorizationDate": "2026-12-07",
+      "publication": "Autorización expresa consumida exclusivamente para la PR 74.",
+      "pr": 74,
+      "headAutorizado": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+      "revisionPublica": "fbd9a333fe4954fdc7cfc5cd0b16271e03f7d9c9",
+      "run": 47860595644,
+      "completedAt": "2026-12-07T16:02:17Z",
+      "httpsVerified": true,
+      "checks": [
+        47858646164,
+        47858646167
+      ],
+      "unitIntegrationPassed": 258,
+      "e2ePassed": 150,
+      "publicCatalogCount": 48,
+      "excludedPRs": [
+        68,
+        70,
+        71,
+        72,
+        75,
+        76
+      ],
+      "report": "https://github.com/ivirocker/observatorio-de-derechos/blob/e8adbce0844ca3c8399cf7a0f4fdcb9ca5e41b0e/docs/MEJ_002_RESUME.md"
     }
   ],
   "items": [
@@ -842,12 +872,58 @@
       "id": 40,
       "seccion": "Automatización y cobertura",
       "titulo": "Visibilidad de cola y progreso de adquisición",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "pendiente",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "Comprobar métricas existentes; sin cambiar cuotas ni reglas",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": {
+        "pr": 74,
+        "headAutorizado": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+        "revisionPublica": "fbd9a333fe4954fdc7cfc5cd0b16271e03f7d9c9",
+        "run": 47860595644,
+        "completedAt": "2026-12-07T16:02:17Z",
+        "httpsVerified": true,
+        "checks": [
+          47858646164,
+          47858646167
+        ],
+        "unitIntegrationPassed": 258,
+        "e2ePassed": 150,
+        "publicCatalogCount": 48
+      },
+      "fechaSeleccion": "2026-12-07",
+      "descripcion": "Visibilidad de cola y progreso de adquisición",
+      "alcanceAutorizado": "Publicación exclusiva de la PR 74 en el head autorizado; no incluye otras mejoras ni PR.",
+      "cambios": "Cola extraída desde main tras #73, independiente del histórico. 48 fichas intactas, sin peticiones nuevas.",
+      "resultado": "Cola de adquisición y etapas verificadas en la web pública. No se modificó el registro de votaciones.",
+      "pr": 74,
+      "shaExacto": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+      "bloqueos": [
+        "Corte registrado, no seguimiento en directo. La comprobación de restauración conserva su tolerancia y comprueba la posición en el clic real."
+      ],
+      "evidencias": [
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/e0e90ed16a283e30bf89ae455ae4a058c96757ca/docs/MEJ_002_QUEUE_VERIFIED.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d5616821f8d24172c3582c5a424fff937252f832/docs/MEJ_002_COVERAGE.md"
+      ],
+      "pruebas": {
+        "vitestLocal": 258,
+        "playwrightDirigidoLocal": 26,
+        "lintTiposDatosPages": "correctos",
+        "aplicacionGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47858646164",
+        "resultadoAplicacionGitHub": "success",
+        "memoriaGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47858646167",
+        "incidencia": "Dos intentos del head anterior fallaron al medir la posición de retorno. En el nuevo head se estabilizan las fuentes y se mide en el clic real, manteniendo el foco y la tolerancia; cuatro repeticiones locales correctas."
+      },
+      "corteCola": {
+        "fecha": "2026-12-07",
+        "trabajosConExitoEseDia": 40,
+        "fallosEseDia": 0,
+        "erroresAnteriores": 3,
+        "aplazados": 3,
+        "deltaBytesInformeSinComprimir": 280
+      },
+      "fechaIntervencion": "2026-12-07"
     }
   ],
   "candidate": {
@@ -875,18 +951,18 @@
     "publicationRun": 47844398285
   },
   "publication": {
-    "pr": 73,
-    "headAutorizado": "606f4535338d4e87aa5ee58b46e4d453ac2addc2",
-    "revisionPublica": "b2b1689a7565c54347fb37d0e768385eda400cfa",
-    "run": 47850405908,
-    "completedAt": "2026-12-07T15:12:32Z",
+    "pr": 74,
+    "headAutorizado": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+    "revisionPublica": "fbd9a333fe4954fdc7cfc5cd0b16271e03f7d9c9",
+    "run": 47860595644,
+    "completedAt": "2026-12-07T16:02:17Z",
     "httpsVerified": true,
     "checks": [
-      47848700282,
-      47848700231
+      47858646164,
+      47858646167
     ],
-    "unitIntegrationPassed": 257,
-    "e2ePassed": 149,
+    "unitIntegrationPassed": 258,
+    "e2ePassed": 150,
     "publicCatalogCount": 48
   }
 }
