@@ -243,7 +243,6 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     await page.goto('./');
     const explorer = page.locator('.vote-search');
     const coverage = page.locator('.documentary-coverage');
-    const filters = page.locator('.vote-search-fields');
     await expect(explorer).toBeVisible();
     await expect(coverage).toBeVisible();
     await expect(coverage).toHaveJSProperty('open', false);
@@ -260,7 +259,7 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
-    await expect(filters.getByRole('group', { name: 'Filtrar por tema', exact: true })).toBeVisible();
+    await expect(explorer.getByRole('group', { name: 'Filtrar por tema', exact: true })).toBeVisible();
   }
 });
 
