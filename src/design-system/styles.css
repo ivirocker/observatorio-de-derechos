@@ -777,22 +777,17 @@ summary:hover { text-decoration: underline; }
 
 .vote-topic-help { color: var(--muted); font-size: .82rem; line-height: 1.4; margin: -.25rem 0 0; }
 
-/* Phase 2: compact editorial shortcuts, same filter state and facet counts as the select. */
+/* Full topic picker: cards reflow with the space and text size available. */
 .topic-shortcuts { margin-block-end: 1.15rem; min-inline-size: 0; }
-.topic-shortcuts-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-block-end: .6rem; }
-.topic-shortcuts-heading h2 { font-family: var(--sans); font-weight: 680; font-size: 1rem; line-height: 1.35; letter-spacing: 0; margin: 0; }
-.topic-clear { font: inherit; font-size: .85rem; color: var(--accent); background: transparent; border: 0; text-decoration: underline; padding: .5rem 0; min-block-size: 2.75rem; cursor: pointer; }
-.topic-shortcuts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
-.topic-shortcut { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem; text-align: start; color: var(--ink); background: var(--canvas); border: 1px solid var(--control-line); border-radius: .4rem; padding: .65rem; min-inline-size: 0; min-block-size: 5rem; font: inherit; cursor: pointer; }
+.topic-shortcuts h2 { font-family: var(--sans); font-weight: 680; font-size: 1rem; line-height: 1.35; letter-spacing: 0; margin: 0 0 .6rem; }
+.topic-shortcuts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(6.15rem, 13.5%)), 1fr)); gap: .45rem; }
+.topic-shortcut { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: start; gap: .3rem; text-align: start; color: var(--ink); background: var(--canvas); border: 1px solid var(--control-line); border-radius: .4rem; padding: .5rem; min-inline-size: 0; min-block-size: 2.75rem; font: inherit; cursor: pointer; }
 .topic-shortcut svg { color: var(--vote-indigo); grid-column: 1; }
 .topic-shortcut-label { font-weight: 650; font-size: .82rem; line-height: 1.25; grid-row: 2; grid-column: 1 / -1; overflow-wrap: anywhere; }
-.topic-shortcut-count { grid-row: 1; grid-column: 2; justify-self: end; font-size: .85rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.topic-shortcut-count { grid-row: 1; grid-column: 2; justify-self: end; font-size: .82rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .topic-shortcut[aria-pressed="true"] { background: var(--vote-panel); color: var(--vote-indigo); border-color: var(--vote-indigo); box-shadow: inset 0 0 0 1px var(--vote-indigo); }
 .topic-shortcut[aria-pressed="true"] .topic-shortcut-count { color: var(--vote-indigo); }
 .topic-shortcut:hover { border-color: var(--vote-indigo); }
-@media (min-width: 700px) { .topic-shortcuts-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; } .topic-shortcut-label { font-size: .9rem; } }
-@media (min-width: 1100px) { .topic-shortcuts-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
-@media (max-width: 350px) { .topic-shortcut { padding: .45rem; gap: .25rem; } .topic-shortcut-label { font-size: .75rem; } }
 
 .topic-recent { grid-column: 1 / -1; color: var(--vote-indigo); background: var(--vote-panel); border-radius: .2rem; padding: .12rem .25rem; font-size: .73rem; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; justify-self: start; }
 .topic-recent-guide { margin: .55rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
