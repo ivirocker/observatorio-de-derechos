@@ -13,7 +13,7 @@ import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-su
 import { voteReadingAid } from '../data/vote-reading-aids';
 import { voteTopics } from '../../shared/model/vote-topics.ts';
 import { readableSourceUrl, readableSourceUrls, voteDocumentLabel } from '../data/readable-sources';
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
 import { CongressGroups, CongressTally, VoteOutcome } from '../components/CongressResult';
@@ -118,9 +118,10 @@ function LinkedInitiative({ row, inventory }: { row: ParliamentaryInitiative; in
   </details>;
 }
 
-export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal }: {
-  vote: CongressVote; votes: readonly CongressVote[]; catalog?: Catalog; inventory?: ParliamentaryInventory; back: string; personal: PersonalLibrary;
+export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal, onConsult }: {
+  vote: CongressVote; votes: readonly CongressVote[]; catalog?: Catalog; inventory?: ParliamentaryInventory; back: string; personal: PersonalLibrary; onConsult?: (vote: CongressVote) => void;
 }) {
+  useEffect(() => { onConsult?.(vote); }, [onConsult, vote]);
   const decision = voteDecision(vote);
   const registration = 'register' in vote.record ? vote.record.register : undefined;
   const initiatives = inventory?.initiatives.filter(({ id }) => vote.initiativeIds.includes(id)) ?? [];

@@ -103,13 +103,14 @@ test('reutiliza por huella los fragmentos validados con una sola consulta del ma
     if (path.endsWith('/data/manifest.json') || path.includes('/data/releases/')) parts.push(path);
   });
   await openReady(page);
-  const count=page.locator('.news-entry-count');
-  await expect(count).toHaveText(/^\d[\d.]*\*?$/,{timeout:30000});
+  await expect.poll(() => page.evaluate(() => Boolean(localStorage.getItem('observatorio-unread-news-v1')))).toBe(true);
+  const count=page.locator('.primary-nav-news .news-entry-count');
+  await expect(count).toHaveCount(0);
   expect(parts.filter((path) => path.includes('/data/releases/'))).not.toHaveLength(0);
   parts.length = 0;
   await page.reload();
   await expect(page.getByRole('heading', { name: record })).toBeVisible();
-  await expect(count).toHaveText(/^\d[\d.]*\*?$/,{timeout:30000});
+  await expect(count).toHaveCount(0);
   expect(parts).toEqual([projectBase + 'data/manifest.json']);
 });
 

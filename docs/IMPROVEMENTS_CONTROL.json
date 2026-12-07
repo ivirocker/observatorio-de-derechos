@@ -133,6 +133,71 @@
       ],
       "decision72": "No autorizada por condición incumplida: 40 verificado en borrador, 38 sigue en ejecución. 805 votaciones localizadas sin resultado; ningún cambio de la PR 72 se integró.",
       "report": "https://github.com/ivirocker/observatorio-de-derechos/blob/7e11894397b4a0b6050ca63fd0aa933556b730ae/docs/MEJ_002_REPORT.md"
+    },
+    {
+      "id": "MEJ-002/publicacion-74",
+      "selectedIds": [
+        40
+      ],
+      "authorizationDate": "2026-12-07",
+      "publication": "Autorización expresa consumida exclusivamente para la PR 74.",
+      "pr": 74,
+      "headAutorizado": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+      "revisionPublica": "fbd9a333fe4954fdc7cfc5cd0b16271e03f7d9c9",
+      "run": 47860595644,
+      "completedAt": "2026-12-07T16:02:17Z",
+      "httpsVerified": true,
+      "checks": [
+        47858646164,
+        47858646167
+      ],
+      "unitIntegrationPassed": 258,
+      "e2ePassed": 150,
+      "publicCatalogCount": 48,
+      "excludedPRs": [
+        68,
+        70,
+        71,
+        72,
+        75,
+        76
+      ],
+      "report": "https://github.com/ivirocker/observatorio-de-derechos/blob/e8adbce0844ca3c8399cf7a0f4fdcb9ca5e41b0e/docs/MEJ_002_RESUME.md"
+    },
+    {
+      "id": "ID-15",
+      "selectedOn": "2026-12-07",
+      "selectedIds": [
+        15
+      ],
+      "baseSha": "f2d4f5e654a6b3e5cd60d22fb696ded9bee57616",
+      "pr": 77,
+      "prUrl": "https://github.com/ivirocker/observatorio-de-derechos/pull/77",
+      "implementationSha": "c3e1e7ee9c219299a29e2b1871cb7cbd516ec808",
+      "note": "El head de entrega se consulta en la PR; el SHA de implementación no cambia al agregar el propio registro.",
+      "publication": "No autorizada."
+    },
+    {
+      "id": "ID-15/publicacion-77",
+      "selectedIds": [
+        15
+      ],
+      "authorizationDate": "2026-12-07",
+      "publication": "Autorización expresa consumida exclusivamente para la PR 77.",
+      "pr": 77,
+      "headAutorizado": "f7abe21177221d99b8dedfb3b872b61385bb85f6",
+      "revisionPublica": "98d6212a9b59b331e33b5e438e21ae4c24e8cb25",
+      "run": 47881234446,
+      "completedAt": "2026-12-07T17:41:59Z",
+      "httpsVerified": true,
+      "checks": [
+        47878316093,
+        47878316288,
+        47878316335
+      ],
+      "unitIntegrationPassed": 262,
+      "e2ePassed": 156,
+      "publicCatalogCount": 48
     }
   ],
   "items": [
@@ -354,12 +419,48 @@
       "id": 15,
       "seccion": "Novedades",
       "titulo": "Señalar novedades desde la última visita",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "pendiente",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Media",
       "dificultad": "Media",
       "evidenciaAnterior": "Comprobar comportamiento existente",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "Autorizada y publicada exclusivamente la PR 77. Autorización consumida.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Solo ID 15: novedades sin consultar y su contador en la barra inferior. Implementación y pruebas.",
+      "cambios": [
+        "Referencia inicial por identidades; etiqueta Nueva, filtro y marcado individual y masivo.",
+        "Estado local; recuento en tiempo real, sin duplicados, con 99+ y señal de parcialidad.",
+        "Identidad distinta del hito y de su fecha; correcciones sin aviso de ficha nueva."
+      ],
+      "evidencia": [
+        "docs/ID15_NOVEDADES.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/pull/77",
+        "https://github.com/ivirocker/observatorio-de-derechos/pull/77/checks"
+      ],
+      "pruebas": [
+        "Lint, TypeScript, validación de datos y build Pages",
+        "262 Vitest y 156 Playwright Chromium locales; 6 Firefox y 6 WebKit específicos",
+        "6 unittest de CI",
+        "Matriz ampliada de GitHub: consultar controles del head de entrega"
+      ],
+      "pr": 77,
+      "implementationSha": "c3e1e7ee9c219299a29e2b1871cb7cbd516ec808",
+      "pendientes": [],
+      "limitaciones": [
+        "Estado por navegador; no se puede conservar si el almacenamiento está bloqueado o se borra.",
+        "No se infiere la primera publicación. No verificado en dispositivos físicos."
+      ],
+      "controlesPublicacion": "Autorización expresa y tres controles del head exacto; comprobación pública HTTPS independiente.",
+      "headAutorizado": "f7abe21177221d99b8dedfb3b872b61385bb85f6",
+      "revisionPublica": "98d6212a9b59b331e33b5e438e21ae4c24e8cb25",
+      "deployRun": 47881234446,
+      "publicadaEn": "2026-12-07T17:41:59Z",
+      "httpsVerified": true,
+      "checks": [
+        47878316093,
+        47878316288,
+        47878316335
+      ]
     },
     {
       "id": 16,
@@ -821,11 +922,23 @@
       "seccion": "Automatización y cobertura",
       "titulo": "Completar cobertura histórica relevante",
       "estadoAnterior": "pendiente",
-      "estadoActual": "pendiente",
+      "estadoActual": "en ejecución",
       "prioridad": "Alta",
       "dificultad": "Alta",
       "evidenciaAnterior": "KNOWN_ISSUES.md KI-011; Congreso desde 2020",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "No autorizada. Candidato en borrador, sin integrar ni desplegar.",
+      "pr": 75,
+      "implementationSha": "38f2555acadb9fdf9b1a619c5b24f346bc1cf97f",
+      "basePreparacion": "4b47e2e9fa32fb8cd28a4d0a854b90d03e420f89",
+      "evidencia": [
+        "docs/MEJ_002_HISTORICAL_NEXT.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/pull/75/checks"
+      ],
+      "avance": "Cuatro nuevas fichas editoriales a partir del registro ya adquirido. Comparación de catálogo sobre main: 48 fichas previas idénticas, 52 en el candidato y 234 registros en ambos.",
+      "pendientes": [
+        "Completar la cobertura histórica general en otros lotes; no declarar cobertura total.",
+        "Valorar y autorizar únicamente el head exacto después de confirmar sus controles."
+      ]
     },
     {
       "id": 39,
@@ -842,12 +955,58 @@
       "id": 40,
       "seccion": "Automatización y cobertura",
       "titulo": "Visibilidad de cola y progreso de adquisición",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "pendiente",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "Comprobar métricas existentes; sin cambiar cuotas ni reglas",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": {
+        "pr": 74,
+        "headAutorizado": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+        "revisionPublica": "fbd9a333fe4954fdc7cfc5cd0b16271e03f7d9c9",
+        "run": 47860595644,
+        "completedAt": "2026-12-07T16:02:17Z",
+        "httpsVerified": true,
+        "checks": [
+          47858646164,
+          47858646167
+        ],
+        "unitIntegrationPassed": 258,
+        "e2ePassed": 150,
+        "publicCatalogCount": 48
+      },
+      "fechaSeleccion": "2026-12-07",
+      "descripcion": "Visibilidad de cola y progreso de adquisición",
+      "alcanceAutorizado": "Publicación exclusiva de la PR 74 en el head autorizado; no incluye otras mejoras ni PR.",
+      "cambios": "Cola extraída desde main tras #73, independiente del histórico. 48 fichas intactas, sin peticiones nuevas.",
+      "resultado": "Cola de adquisición y etapas verificadas en la web pública. No se modificó el registro de votaciones.",
+      "pr": 74,
+      "shaExacto": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+      "bloqueos": [
+        "Corte registrado, no seguimiento en directo. La comprobación de restauración conserva su tolerancia y comprueba la posición en el clic real."
+      ],
+      "evidencias": [
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/e0e90ed16a283e30bf89ae455ae4a058c96757ca/docs/MEJ_002_QUEUE_VERIFIED.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d5616821f8d24172c3582c5a424fff937252f832/docs/MEJ_002_COVERAGE.md"
+      ],
+      "pruebas": {
+        "vitestLocal": 258,
+        "playwrightDirigidoLocal": 26,
+        "lintTiposDatosPages": "correctos",
+        "aplicacionGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47858646164",
+        "resultadoAplicacionGitHub": "success",
+        "memoriaGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47858646167",
+        "incidencia": "Dos intentos del head anterior fallaron al medir la posición de retorno. En el nuevo head se estabilizan las fuentes y se mide en el clic real, manteniendo el foco y la tolerancia; cuatro repeticiones locales correctas."
+      },
+      "corteCola": {
+        "fecha": "2026-12-07",
+        "trabajosConExitoEseDia": 40,
+        "fallosEseDia": 0,
+        "erroresAnteriores": 3,
+        "aplazados": 3,
+        "deltaBytesInformeSinComprimir": 280
+      },
+      "fechaIntervencion": "2026-12-07"
     }
   ],
   "candidate": {
@@ -875,18 +1034,18 @@
     "publicationRun": 47844398285
   },
   "publication": {
-    "pr": 73,
-    "headAutorizado": "606f4535338d4e87aa5ee58b46e4d453ac2addc2",
-    "revisionPublica": "b2b1689a7565c54347fb37d0e768385eda400cfa",
-    "run": 47850405908,
-    "completedAt": "2026-12-07T15:12:32Z",
+    "pr": 74,
+    "headAutorizado": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+    "revisionPublica": "fbd9a333fe4954fdc7cfc5cd0b16271e03f7d9c9",
+    "run": 47860595644,
+    "completedAt": "2026-12-07T16:02:17Z",
     "httpsVerified": true,
     "checks": [
-      47848700282,
-      47848700231
+      47858646164,
+      47858646167
     ],
-    "unitIntegrationPassed": 257,
-    "e2ePassed": 149,
+    "unitIntegrationPassed": 258,
+    "e2ePassed": 150,
     "publicCatalogCount": 48
   }
 }

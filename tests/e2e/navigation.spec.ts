@@ -79,13 +79,23 @@ test('al volver de una ficha recupera su posición, la página y el criterio de 
   await page.goto('./#/parlamento?group=grupo%3Apopular&page=2');
   const matched = page.locator('.vote-list > li').nth(3);
   const title = matched.locator('h2 a');
+  await title.waitFor({state:'visible'});
+  await page.evaluate(async () => { await document.fonts.ready; });
   await title.evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  await expect(title).toBeInViewport({ ratio:1 });
   const id = await matched.getAttribute('data-vote-list-id');
   expect(id).toBeTruthy();
-  const y = (await matched.boundingBox())!.y;
+  // The card remembers its position at the click, not before Playwright's actionability scroll.
+  await title.evaluate(element=>element.addEventListener('click',()=>{
+    const card=element.closest('.vote-list > li');
+    if(card) document.documentElement.dataset.returnTestOffset=String(card.getBoundingClientRect().top);
+  },{once:true}));
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(500);
   await title.click();
+  const offset = await page.locator('html').getAttribute('data-return-test-offset');
+  expect(offset).not.toBeNull();
+  const y = Number(offset);
   await expect(page.locator('.vote-detail h1')).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(150);
   const back = page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true });

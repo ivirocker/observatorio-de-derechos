@@ -1,3 +1,4 @@
+import { useUnreadNews } from './data/unread-news';
 import { siteName } from '../config/site-identity';
 import { usePersonalLibrary } from './data/personal-library';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -86,7 +87,7 @@ export function App() {
   const today = madridDay();
   const newsReturn = route.page === 'vote' ? params.get('volver') : null;
   const newsParams = route.page === 'news' ? params : newsReturn?.startsWith(paths.news) ? pageParams(newsReturn) : undefined;
-  const news = useDocumentedNews({votes,register:register.data?.votes,catalog:legacy,inventory:parliament.data,today,days:newsParams ? newsPeriod(newsParams) : 7,end:newsParams && newsEventDate(newsParams,today)});
+  const news = useDocumentedNews({enabled:Boolean(newsParams),votes,register:register.data?.votes,catalog:legacy,inventory:parliament.data,today,days:newsParams ? newsPeriod(newsParams) : 7,end:newsParams && newsEventDate(newsParams,today)});
   const vote = route.page === 'vote' ? votes.find(({ id, aliases }) => id === route.id || aliases.includes(route.id)) : undefined;
   const related = route.page === 'detail' || route.page === 'initiative' ? { id: route.id, kind: route.page } : undefined;
   const atIndex = route.page === 'home' || route.page === 'parliament' || route.page === 'catalog';
@@ -107,6 +108,8 @@ export function App() {
   const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed' || registerUnavailable);
   const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
   const parliamentCopy = parliament.state === 'ready' && parliament.copy;
+  const unread = useUnreadNews(votes, Boolean(selection && !builderFailed && !loading && !register.loading && !partial &&
+    available && online && !registerCopy && !parliamentCopy && catalog.status === 'ready' && catalog.source !== 'copy'));
   const updateInfo = {
     online, partial, loading: !builderFailed && loading,
     unavailable: builderFailed || (!loading && !available),
@@ -193,14 +196,14 @@ export function App() {
       <p role="alert">{unavailable}</p>
       <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
     </section>;
-    if (route.page === 'news') return <NewsPage news={news} votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} personal={personal} />;
+    if (route.page === 'news') return <NewsPage news={news} votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} personal={personal} unread={unread} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
     if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} personal={personal} scopeCounts={selection?.counts} />;
     if (vote) {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');
       const local = back.startsWith('#/') && ['home', 'parliament', 'catalog', 'detail', 'initiative', 'compare', 'news', 'following'].includes(target.page);
-      return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} personal={personal} />;
+      return <VoteDetailPage vote={vote} votes={votes} catalog={legacy} inventory={parliament.data} back={local ? back : paths.parliament} personal={personal} onConsult={unread.mark} />;
     }
     const omitted=route.page==='vote'?selection?.excluded.get(route.id):undefined;
     if(omitted)return <section className="shell content-section page"><h1>{omitted.state==='pending'?'Votación pendiente de revisión de alcance':'Votación fuera del alcance del Observatorio'}</h1><p>{omitted.reason}</p><p>El registro original se conserva para comprobación documental. El catálogo público se centra en decisiones legislativas que afectan directamente a derechos, obligaciones, prestaciones o garantías de la ciudadanía.</p></section>;
@@ -213,7 +216,7 @@ export function App() {
   return (
     <>
       <SiteHeader atIndex={atIndex} readingKey={route.page === 'vote' && vote ? pathname : undefined} updateInfo={updateInfo} pwa={pwa} />
-      <PrimaryNavigation route={route} hash={hash} params={params} newsInput={available && !loading && !builderFailed ? news : undefined} />
+      <PrimaryNavigation route={route} hash={hash} params={params} newsCount={unread.initialized && available && !loading && !builderFailed ? unread.unread.size : 0} newsPartial={unread.partial} />
       <main id="contenido" tabIndex={-1}>
         {(catalogNotice || (partial && !loading) || parliamentCopy || registerCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
           <div className="shell pwa-bar-inner">
