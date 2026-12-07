@@ -435,6 +435,12 @@ Verificado localmente: 237 pruebas unitarias/de integración, compilación y val
 
 Se da prioridad a cómo votó cada grupo en cada acto. Filtros, recuentos y resumen se pliegan; el filtro de discrepancias conserva la misma base de comparación antes y después de activarse. Véanse [el diseño](DESIGN_SYSTEM.md) y [las pruebas de navegador](../tests/e2e/group-comparison.spec.ts). Publicación autorizada tras verificar la aplicación y la memoria.
 
+## Buscar, entender y seguir votaciones — 2026-12-07
+
+El buscador y el listado entienden expresiones habituales como «alquiler», «paro» y «37,5 horas» y distinguen la ausencia de coincidencias del efecto de los filtros. Todas las tarjetas y fichas del catálogo ofrecen «Efecto documentado» sin confundir la decisión del Congreso con la entrada en vigor. El seguimiento local usa expedientes acreditados o la votación exacta; las novedades solo enlazan hechos documentados posteriores, sin agrupar por tema ni inferir el orden de actos celebrados el mismo día. No se altera la adquisición ni los datos originales.
+
+Pruebas: [búsqueda ciudadana](../tests/e2e/vote-search.spec.ts), [recorrido completo del catálogo](../tests/e2e/readable-sources.spec.ts) y [seguimiento local](../tests/e2e/personal.spec.ts). Verificar la revisión pública por HTTPS después de integrar estas tres mejoras.
+
 ## Auditoría multidispositivo ampliada — preparación 2026-12-07
 
-[Plan y evidencia](RESPONSIVE_AUDIT.md). Matriz aislada de tres motores, tamaños intermedios, reflujo de texto ampliado y transición de plegable. Pendiente ejecución y corrección de incidencias reproducibles; no publicar.
+[Plan y evidencia](RESPONSIVE_AUDIT.md). PR 64, matriz de tres motores y texto ampliado sobre main reconciliado tras PR 63. Pendiente ejecución, correcciones y autorización; no publicar.

@@ -153,7 +153,7 @@ export function SiteHeader({ atIndex, readingKey, updateInfo, pwa }: { atIndex: 
         <div className="header-dialog-heading"><h2 id="header-search-title">Buscar votaciones</h2><button className="header-icon-button" type="button" aria-label="Cerrar buscador" onClick={() => searchDialog.current?.close()}><HeaderIcon name="close"/></button></div>
         <form className="header-search-form" onSubmit={search}>
           <label htmlFor="header-search-input">Asunto, ley o expediente</label>
-          <input ref={searchInput} id="header-search-input" type="search" name="q" maxLength={180} required autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…"/>
+          <input ref={searchInput} id="header-search-input" type="search" name="q" maxLength={180} required autoComplete="off" placeholder="Alquiler, paro, 37,5 horas…"/>
           <p>Busca en todas las votaciones del catálogo, sin los filtros de la sección actual.</p>
           <button type="submit" className="button header-search-submit"><HeaderIcon name="search"/>Buscar</button>
         </form>

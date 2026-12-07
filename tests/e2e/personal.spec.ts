@@ -115,3 +115,21 @@ test('Mi espacio muestra una bienvenida compacta y permite elegir un primer tema
   await expect(page.getByRole('link',{name:'Ver novedades de mis temas'})).toHaveAttribute('href','#/novedades?followed=1');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });
+
+test('sigue una iniciativa concreta desde su ficha y conserva la selección en Mi espacio',async({page})=>{
+  await page.setViewportSize({width:320,height:780});
+  await page.goto('./#/parlamento/votaciones/congreso-xv-130-10');
+  const follow=page.getByRole('button',{name:'Seguir esta iniciativa',exact:true});
+  await expect(follow).toHaveAttribute('aria-pressed','false');
+  await follow.click();
+  await expect(page.getByRole('button',{name:'Dejar de seguir esta iniciativa',exact:true})).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('link',{name:'Mi espacio',exact:true}).click();
+  const region=page.getByRole('region',{name:'Iniciativas y votaciones que sigo (1)'});
+  await expect(region.getByText('Expediente 121/000058 · Legislatura XV')).toBeVisible();
+  await expect(region.getByRole('link',{name:'Reducción de la jornada laboral a 37,5 horas'})).toBeVisible();
+  await page.reload();
+  await expect(region).toBeVisible();
+  await region.getByRole('button',{name:'Dejar de seguir: Reducción de la jornada laboral a 37,5 horas'}).click();
+  await expect(page.getByRole('heading',{name:'Aún no tienes nada guardado'})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});

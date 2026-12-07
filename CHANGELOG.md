@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-07 · Encontrar, entender y seguir una votación
+
+- Búsqueda con expresiones cotidianas y aviso diferenciado cuando los filtros ocultan coincidencias del catálogo.
+- Una frase visible separa el efecto documentado de la decisión parlamentaria. Si falta evidencia, se indica sin deducir vigencia.
+- Mi espacio permite seguir una iniciativa o, a falta de una vinculación acreditada, la votación concreta. El seguimiento está en el navegador y muestra solo hechos documentados asociados.
+
 ## 2026-12-07 · Cómo votan los grupos
 
 - Comparar presenta los grupos elegidos y las posturas por acto antes del detalle. Filtros, cifras y metodología bajo demanda. «Solo discrepancias» conserva el denominador de votaciones con recuento completo.

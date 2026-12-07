@@ -17,7 +17,8 @@ import { voteTopics, voteTopicEntries, isVoteTopic } from '../../shared/model/vo
 import { EmptyState, FilterSelect } from '../components/Interface';
 import { congressGroupDisplayLabel, congressGroupFilterKey } from '../data/congress-groups';
 import type { CongressVote } from '../data/congress-votes';
-import { normalized, options } from '../data/views';
+import { options } from '../data/views';
+import { matchesVoteSearch, normalizeVoteSearch, voteSearchHints, voteSearchTerms } from '../data/vote-search';
 import { voteDecision, voteDecisionLabels } from '../data/vote-decision';
 import { formatDate, formatNumber } from '../design-system/format';
 import { detailPath, initiativePath, paths, replaceParams, votePath, withParams } from '../navigation/routes';
@@ -58,7 +59,8 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         if (!groups.has(key)) groups.set(key, congressGroupDisplayLabel(label));
         return key;
       });
-      return { vote, groupEntries, searchable: normalized([citizenVoteTitle(vote), vote.title, vote.subject, vote.dossier,
+      return { vote, groupEntries, searchable: normalizeVoteSearch([citizenVoteTitle(vote), vote.title, vote.subject, vote.dossier,
+        vote.explanation?.summary, voteSearchHints(vote),
         ...vote.initiativeIds, ...vote.topics.map(topic => voteTopics[topic]),
         ...vote.changes.flatMap(({ title, lawTitle, legalReference, affectedArticles }) => [title, lawTitle, legalReference, ...affectedArticles])].join(' ')) };
     });
@@ -68,10 +70,10 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     q: query, year, topic, legislature, group, outcome, legal, explained: explained ? 'yes' : '',
     [key]: value, page: key === 'page' ? value : '',
   });
-  const terms = normalized(query).split(' ').filter(Boolean);
+  const terms = voteSearchTerms(query);
+  const textMatches = documents.filter(({ searchable }) => matchesVoteSearch(searchable, terms));
   // Facets reflect every active filter except the topic itself.
-  const matching = documents.filter(({ vote, groupEntries, searchable }) => {
-    if (!terms.every((term) => searchable.includes(term))) return false;
+  const matching = textMatches.filter(({ vote, groupEntries }) => {
     if (explained && citizenExplanationLevel(vote,inventory?.initiatives??[]) === 'pending') return false;
     if ((year && !vote.date.startsWith(year + '-')) || (legislature && vote.legislature !== legislature) || (outcome && outcome !== voteDecision(vote).outcome)) return false;
     if (legal && !legalByVote.get(vote.id)?.some(item => item.status === legal)) return false;
@@ -160,7 +162,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         {groupKey && <div className="vote-legacy-filter"><p>Esta búsqueda antigua limita las votaciones al grupo {groups.get(groupKey) ?? groupKey}, con recuento registrado. Puedes consultar los grupos en <a href={paths.compare}>Comparar</a>.</p><button className="button" type="button" onClick={() => set('group', '')}>Quitar criterio de grupo</button></div>}
         {explained && <div className="vote-legacy-filter"><p>Esta búsqueda antigua excluye las votaciones cuya explicación está pendiente de completar.</p><button className="button" type="button" onClick={() => set('explained', '')}>Mostrar todas las fichas</button></div>}
         <div className="filter-grid vote-refine-grid">
-          <label className="field vote-filter-query"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Jornada laboral, pensiones, vivienda…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
+          <label className="field vote-filter-query"><span>Asunto o expediente</span><input type="search" name="q" autoComplete="off" placeholder="Alquiler, paro, 37,5 horas…" maxLength={180} value={query} onChange={(event) => set('q', event.target.value)} /></label>
           <FilterSelect name="year" label="Año de votación" empty="Todos" value={year}
             options={options(available.map(({ date }) => date.slice(0, 4))).reverse()} onChange={(value) => set('year', value)} />
           <div className="vote-filter-with-help">
@@ -201,7 +203,14 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       </li>)}
     </ul> : <EmptyState>{related && !available.length
       ? 'Este expediente no tiene votaciones del Congreso documentadas en el corte.'
-      : 'No hay votaciones documentadas con estos filtros.'}</EmptyState>}
+      : terms.length > 0 && !textMatches.length
+        ? related ? 'No hay fichas de este expediente que coincidan con la búsqueda.'
+          : 'El catálogo aún no tiene fichas que coincidan con esta búsqueda. Prueba otras palabras.'
+        : terms.length > 0 && textMatches.length > 0
+          ? <>No hay votaciones documentadas con estos filtros. Hay coincidencias si quitas los demás filtros.
+            <div className="actions"><a className="button" href={withParams(resetPath, { q: query })}>Quitar filtros y mantener la búsqueda</a></div>
+          </>
+          : 'No hay votaciones documentadas con estos filtros.'}</EmptyState>}
     {pageCount > 1 && <div className="actions vote-pagination" role="group" aria-label="Páginas de votaciones">
       <button type="button" className="button" disabled={page === 1} onClick={() => goToPage(page - 1)}>Anterior</button>
       <span>Página {formatNumber(page)} de {formatNumber(pageCount)}</span>

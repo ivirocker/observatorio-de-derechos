@@ -10,17 +10,21 @@ import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { formatDate } from '../design-system/format';
 import { paths,votePath,withParams } from '../navigation/routes';
 import { VoteOutcome } from '../components/CongressResult';
+import { FollowedInitiatives } from '../components/FollowedInitiatives';
+import type { Catalog } from '../../shared/model/catalog.ts';
+import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 
-export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly CongressVote[];personal:PersonalLibrary;outOfScope?:ReadonlyMap<string,ScopeDecision>}) {
+export default function PersonalPage({votes,personal,outOfScope,catalog,inventory}:{votes:readonly CongressVote[];personal:PersonalLibrary;outOfScope?:ReadonlyMap<string,ScopeDecision>;catalog?:Catalog;inventory?:ParliamentaryInventory}) {
   const [confirmClear,setConfirmClear]=useState(false);
   const [choosingTopics,setChoosingTopics]=useState(false);
-  const {favorites,searches,topics}=personal.library;
+  const {favorites,searches,topics,following}=personal.library;
   const [backup,setBackup]=useState<Library>();
   const [backupMessage,setBackupMessage]=useState('');
   const [backupError,setBackupError]=useState('');
   const counts=new Map<string,number>();
   for(const vote of votes)for(const topic of new Set(vote.topics))counts.set(topic,(counts.get(topic)??0)+1);
-  const recent=recentVoteCounts(votes,madridDay());
+  const today=madridDay();
+  const recent=recentVoteCounts(votes,today);
   async function loadBackup(file:File|undefined) {
     setBackup(undefined);setBackupError('');setBackupMessage('');
     if(!file)return;
@@ -50,19 +54,19 @@ export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly
     if(seen.has(key))return [];
     seen.add(key);return [{item,vote}];
   });
-  const hasSaved = Boolean(entries.length || topics.length || searches.length);
+  const hasSaved = Boolean(entries.length || topics.length || searches.length || following.length);
   const topicChooser = <button type="button" className="button" aria-expanded={choosingTopics} aria-controls="personal-topic-picker"
     onClick={() => setChoosingTopics(!choosingTopics)}>{choosingTopics ? 'Cerrar selector de temas' : 'Elegir temas'}</button>;
 
   return <section className="shell content-section page section-screen personal-page">
     <SectionHero title="Mi espacio" kicker="Tu selección personal" art="personal"
       lines={['Lo que sigues.', 'Lo que guardas.']}
-      description="Tus votaciones favoritas, temas y búsquedas."
+      description="Tus iniciativas, votaciones favoritas, temas y búsquedas."
       coverage={<span>{personal.persistent ? 'Guardado en este dispositivo' : 'Almacenamiento restringido: las selecciones solo duran esta sesión.'}</span>} />
 
     {!hasSaved && <section className="personal-section personal-panel personal-welcome" aria-labelledby="personal-empty-heading">
       <h2 id="personal-empty-heading">Aún no tienes nada guardado</h2>
-      <p>Guarda una votación con el marcador o sigue un tema para encontrarlo aquí.</p>
+      <p>Guarda una votación o sigue una iniciativa o un tema para encontrarlo aquí.</p>
       <div className="personal-action-row">
         <a className="button personal-primary" href={paths.parliament}>Explorar votaciones</a>
         {topicChooser}
@@ -89,6 +93,8 @@ export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly
         </li>;
       })}</ul> : <p className="vote-source-note">Guarda una votación con el marcador de su ficha o tarjeta.</p>}
     </section>}
+
+    {hasSaved && <FollowedInitiatives votes={votes} personal={personal} today={today} catalog={catalog} inventory={inventory} />}
 
     <section className="personal-section" aria-labelledby="topics-heading" hidden={!hasSaved && !choosingTopics}>
       <div className="personal-section-head">
@@ -128,7 +134,7 @@ export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly
         <label className="field personal-import"><span>Importar copia de preferencias</span><input type="file" accept=".json,application/json" onChange={event => {
           const file=event.currentTarget.files?.[0];event.currentTarget.value='';void loadBackup(file);
         }}/></label>
-        {backup && <div className="personal-clear"><p>Copia válida: {backup.topics.length} temas, {backup.favorites.length} favoritos y {backup.searches.length} búsquedas. Al confirmar, se reemplazarán las preferencias actuales de este navegador.</p>
+        {backup && <div className="personal-clear"><p>Copia válida: {backup.topics.length} temas, {backup.favorites.length} favoritos, {backup.searches.length} búsquedas y {backup.following.length} seguimientos. Al confirmar, se reemplazarán las preferencias actuales de este navegador.</p>
           <div className="personal-action-row"><button type="button" className="button" onClick={() => {
             personal.restore(backup);setBackup(undefined);setBackupMessage('Preferencias importadas.');
           }}>Confirmar importación</button><button type="button" className="button" onClick={() => setBackup(undefined)}>Cancelar importación</button></div>
@@ -136,7 +142,7 @@ export default function PersonalPage({votes,personal,outOfScope}:{votes:readonly
         {backupError && <p role="alert">{backupError}</p>}{backupMessage && <p aria-live="polite">{backupMessage}</p>}
         <div className="personal-delete">
           <button type="button" className="button" disabled={!hasSaved} onClick={() => setConfirmClear(true)}>Borrar mis datos guardados</button>
-          {confirmClear && <div className="personal-clear"><p>Se eliminarán todos tus temas, favoritos y búsquedas de este navegador.</p>
+          {confirmClear && <div className="personal-clear"><p>Se eliminarán todos tus seguimientos, temas, favoritos y búsquedas de este navegador.</p>
             <div className="personal-action-row"><button type="button" className="button" onClick={() => {
               personal.clear();setConfirmClear(false);
             }}>Confirmar borrado</button><button type="button" className="button" onClick={() => setConfirmClear(false)}>Cancelar</button></div>
