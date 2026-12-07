@@ -457,7 +457,7 @@ test('los paneles de filtros e información comparten indicador y señal de aper
   await page.setViewportSize({ width: 390, height: 844 });
   const panels = [
     ['#/fuentes', '.documentary-coverage'],
-    ['#/novedades', '.news-monitoring'],
+    ['#/novedades', '.news-other'],
     ['#/comparador', '.comparison-control'],
     ['#/seguimiento', '.personal-data'],
     [detail, '.vote-more'],

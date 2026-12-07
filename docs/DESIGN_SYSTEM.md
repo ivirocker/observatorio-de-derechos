@@ -194,6 +194,10 @@ Votaciones, Novedades, Comparar y Mi espacio comparten `SectionHero`: fondo edit
 - «Marcar todas como consultadas» solo aparece si hay fichas pendientes de consulta. Cuando no las hay, el estado no ocupa espacio visual y conserva su anuncio accesible. Las fechas y la cobertura documental se consultan en Fuentes; Novedades mantiene su actividad y cola de trabajo, sin duplicar el desglose.
 - «Nueva» conserva su significado y el recuento local. «Ya vista» identifica una ficha abierta o marcada como consultada en ese navegador; no se deduce de la referencia inicial ni de las visitas sin detalle de versiones anteriores.
 
+## 2026-12-07 · Otros cambios, sin mezclar con las votaciones
+
+Las opciones de periodo son filas en móvil (duración, rango y marca seleccionada) y pasan a tres columnas en escritorio. El botón seleccionado usa marca visible y estado accesible; cada rango se puede leer con letra ampliada. Debajo de las votaciones, «Otros cambios» empieza cerrado y respeta el mismo intervalo. Prioriza hitos legales documentados, luego fichas históricas con fecha del acto y de incorporación, y al final correcciones con evidencia del asunto, enmienda o recuento. El historial íntegro sigue disponible. El estado operativo y la cola se consultan en Fuentes; Metodología explica cómo se fechan e identifican las novedades.
+
 ## 2026-12-07 · Cómo votan los grupos
 
 - Comparar muestra las siglas elegidas junto a «Compartir». Los selectores completos de grupos, tema y periodo se abren bajo demanda. «Solo discrepancias» y el alcance seleccionado quedan visibles.

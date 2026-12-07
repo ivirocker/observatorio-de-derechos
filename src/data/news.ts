@@ -16,7 +16,7 @@ export type NewsKind = keyof typeof newsTypes;
 export const historicalDelayDays = 7;
 export type NewsMilestone = 'Publicación en el BOE' | 'Entrada en vigor' | 'Derogación' | 'Fin de vigencia';
 export type NewsMeasure = { title: string; affected?: string; detail: string; reviewedOn: string; sources: string[] };
-export type NewsItem = { id: string; kind: NewsKind; date: string; title: string; description: string; voteId?: string; relatedVoteIds?: string[]; recordedOn?: string; retrievedOn?: string; reviewedOn?: string; sources: string[]; milestone?: NewsMilestone; measure?: NewsMeasure };
+export type NewsItem = { id: string; kind: NewsKind; date: string; title: string; description: string; voteId?: string; relatedVoteIds?: string[]; recordedOn?: string; retrievedOn?: string; reviewedOn?: string; substantiveCorrection?: boolean; sources: string[]; milestone?: NewsMilestone; measure?: NewsMeasure };
 
 export { newsStart } from './news-links';
 
@@ -62,6 +62,7 @@ export function buildNews({ votes, register = [], catalog, inventory, editions =
         groups:'desglose por grupos', representation:'representación parlamentaria', tallies:'recuento completado', 'ai-excerpt':'cita literal seleccionada y cotejada' } as const;
       add({id:'correction:register:'+vote.id+':'+update.on,kind:'correction',date:update.on,title,
         description:'Mejora documental del Observatorio: '+update.kinds.map(kind=>labels[kind]).join(', ')+'. No implica un cambio legal nuevo.',
+        substantiveCorrection:update.kinds.some(kind=>kind==='object'||kind==='amendment'||kind==='tallies'),
         voteId:vote.id,sources});
     }
     const row = documentedInitiative(vote, inventory?.initiatives ?? []);

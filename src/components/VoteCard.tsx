@@ -153,6 +153,7 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
         newNewsEntry && <span className="news-new-entry" title="Ficha incorporada al catálogo disponible desde tu referencia local, aún sin consultar.">Nueva</span>}
     </div>
     {!brief && <CardTopic vote={vote}/>}
+    {brief && news?.kind==='historical' && <p className="vote-card-subject news-related-vote">Votación original: <CardDate date={vote.date}/></p>}
     {brief && news ? <NewsCardSources item={news}/> : news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}
       showConsequence={!isVoteEvent || (effect !== content.consequence?.text && !legalItems.some(item => item.effectSummary === effect))}/>
       : 'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
