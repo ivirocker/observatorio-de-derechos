@@ -518,4 +518,8 @@ El desplegable compartido en Votaciones y Fuentes muestra primero alcance parcia
 
 ## Cobertura esencial en Votaciones — 2026-12-07
 
-Se elimina el desplegable anidado y el total repetido. Votaciones presenta directamente el alcance, las lagunas y la fecha de la última votación incluida. El enlace a Fuentes conserva las fechas, el desglose por año y tema y los informes; al abrir allí se muestra directamente el detalle. El resumen de Votaciones no descarga esos informes. Sin cambios en los datos ni automatizaciones. Candidato sin publicar; requiere autorización sobre el head probado.
+Se elimina el desplegable anidado y el total repetido. Votaciones presenta directamente el alcance, las lagunas y la fecha de la última votación incluida. El enlace a Fuentes conserva las fechas, el desglose por año y tema y los informes; al abrir allí se muestra directamente el detalle. El resumen de Votaciones no descarga esos informes. Sin cambios en los datos ni automatizaciones. Publicado mediante la [PR 83](https://github.com/ivirocker/observatorio-de-derechos/pull/83), revisión pública `bdb9882b9449ca65720be76bb15602d51d721f1a`, verificada a 390 px en el [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47925207403).
+
+## MEJ-002: cotejo acotado retomado de la PR 71 — 2026-12-07
+
+[Informe y límites de la entrega](MEJ_002_DOCUMENTARY_VERIFIED.md). Tres fichas reciben precisiones sobre el texto u objeto que se votó. El registro compartido conserva los IDs 11 y 35 en ejecución; no se integran la PR 71 ni sus pendientes. El reintento directo del Cliente Financiero sigue aplazado hasta el 13/12/2026. Candidato sin publicar; requiere autorización sobre el head probado.

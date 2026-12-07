@@ -191,12 +191,12 @@ export const reviewedReadingAids:Readonly<Record<string,ReadingAid>>={
   },
   "congreso-15-20240110-s15-v3": {
     "headline": "Primer decreto de desempleo",
-    "point": "La convalidación fue rechazada y hubo una reforma posterior distinta.",
+    "point": "El Congreso rechazó mantener el decreto entero. La medida sobre el permiso de lactancia no se votó por separado.",
     "limit": "No confundir el decreto derogado con la reforma posterior que sí se aprobó."
   },
   "congreso-15-20250910-s130-v10": {
     "headline": "40 → 37,5 horas · propuesta",
-    "point": "La devolución aprobada impidió que el proyecto continuara en esos términos.",
+    "point": "Se votaron juntas las tres enmiendas de devolución, de Junts per Catalunya, VOX y el Grupo Popular.",
     "limit": "No se aprobó la reducción mediante esta votación; tampoco se votó por separado cada artículo.",
     "metric": {
       "value": "40 → 37,5 h",

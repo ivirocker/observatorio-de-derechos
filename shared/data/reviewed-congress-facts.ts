@@ -1611,7 +1611,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "rejected",
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
-    "proposal": "Reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
+    "proposal": "El Congreso votó si mantener el decreto-ley en su conjunto. El texto incluía medidas sobre subsidios por desempleo y conciliación; la acumulación del permiso de lactancia era una de ellas y no se votó por separado.",
     "affected": "Personas desempleadas y trabajadoras con derechos de conciliación, en los supuestos previstos.",
     "consequence": "El decreto entró en vigor con carácter general el 21 de diciembre de 2023 y fue derogado el 12 de enero de 2024. Según su disposición final novena, la mayor parte del artículo segundo (reforma del subsidio) debía aplicarse desde el 1 de junio de 2024, fecha posterior a la derogación. El RDL 2/2024 recuperó parte de las medidas. Desde el 23 de mayo de 2024, su artículo primero.Uno restableció la posibilidad de acumular el permiso de cuidado del lactante en jornadas completas por decisión de la persona trabajadora, sin depender de un acuerdo previo. Se mantiene en el artículo 37.4 del Estatuto de los Trabajadores: una hora de ausencia hasta los nueve meses, con las alternativas y condiciones legales; no fija un número universal de días acumulados. Es un derecho individual, y la limitación del disfrute simultáneo en la misma empresa requiere razones objetivas motivadas por escrito y un plan alternativo. La recuperación corresponde a la norma posterior, no al decreto derogado.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
@@ -2033,7 +2033,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Congreso rechazó el bloque de enmiendas del Grupo Popular.",
-    "proposal": "Entre las enmiendas publicadas del Grupo Popular, la número 9 proponía suprimir el artículo único que introducía el nuevo delito de acoso. Las números 8, 10 y 11 planteaban suprimir la exposición de motivos y las disposiciones finales.",
+    "proposal": "El Congreso votó un bloque de enmiendas. En el boletín, la número 9 proponía suprimir el artículo único sobre el nuevo delito de acoso y las números 8, 10 y 11, otras partes del texto. El boletín acredita que se presentaron, no que todas se incluyeran en el bloque votado.",
     "affected": "Mujeres que acuden a centros de interrupción voluntaria del embarazo, profesionales sanitarios y personas sujetas a la regulación penal propuesta.",
     "consequence": "El bloque fue rechazado; no se suprimió el artículo mediante esta votación. Posteriormente la LO 4/2022 incorporó el artículo 172 quater al Código Penal, con penas para los supuestos de acoso que define. El voto del bloque no equivale a la aprobación final de la ley; sigue pendiente identificar todas las enmiendas vivas en ese momento.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
@@ -2045,7 +2045,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "dossier": "122/000143",
     "contentPending": true,
-    "detailReason": "El Diario acredita el rechazo del bloque y el boletín acredita las enmiendas presentadas. Falta confirmar individualmente todas las enmiendas que seguían vivas en el momento de la votación.",
+    "detailReason": "El Diario acredita el rechazo del bloque en el Pleno. La lista publicada de enmiendas presentadas no confirma cuáles se mantuvieron para esa votación; la composición exacta del bloque sigue pendiente.",
     "reviewedOn": "2026-12-06"
   },
   "congreso-15-20260923-s200-v10": {
