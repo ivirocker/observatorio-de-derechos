@@ -46,14 +46,14 @@ test('en una ventana sin actos se muestran votaciones anteriores, con sus fechas
   const archive=page.locator('.news-archive').first();
   await archive.locator(':scope > summary').click();
   const added=archive.locator('[data-news-id^="historical:"]').first();
-  await expect(added.getByText('Nueva ficha',{exact:true})).toBeVisible();
+  await expect(added.locator('.news-new-entry')).toHaveCount(0);
   const votingDate=await added.locator('.news-related-vote time').getAttribute('datetime');
   const recordedDate=await added.locator('.card-meta time').getAttribute('datetime');
   expect(Boolean(votingDate && recordedDate && votingDate < recordedDate)).toBe(true);
   await added.locator('h2 a').click();
   await expect(page.locator('.vote-detail h1')).toBeVisible();
   await page.getByRole('link',{name:'Novedades: noticias y novedades'}).click();
-  await expect(added.getByText('Nueva ficha',{exact:true})).toBeVisible();
+  await expect(added.locator('.news-new-entry')).toHaveCount(0);
 
 });
 

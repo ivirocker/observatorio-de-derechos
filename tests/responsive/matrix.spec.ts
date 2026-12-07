@@ -53,7 +53,7 @@ async function inspect(page: Page, info: TestInfo, label: string, theme: Theme, 
     const brand=head.querySelector('.brand')?.getBoundingClientRect();
     const controls=head.querySelector('.header-controls')?.getBoundingClientRect();
     if(brand&&controls&&(brand.right>controls.left+1||brand.left< -1||controls.right>width+1))issues.push('marca y controles de cabecera solapados o fuera de pantalla');
-    const newsIcon=nav.querySelector('.primary-nav-icon:has(.primary-nav-news) > svg')?.getBoundingClientRect();
+    const newsIcon=nav.querySelector('.primary-nav-link:has(.primary-nav-news) .primary-nav-icon > svg')?.getBoundingClientRect();
     const newsCount=nav.querySelector('.primary-nav-news')?.getBoundingClientRect();
     if(newsIcon&&newsCount&&newsCount.width&&newsCount.height&&Math.min(newsIcon.right,newsCount.right)-Math.max(newsIcon.left,newsCount.left)>1&&Math.min(newsIcon.bottom,newsCount.bottom)-Math.max(newsIcon.top,newsCount.top)>1)issues.push('contador de novedades sobre el icono');
     const visible=(el:Element)=>{
