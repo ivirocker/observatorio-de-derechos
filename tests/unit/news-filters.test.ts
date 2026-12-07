@@ -18,6 +18,8 @@ describe('filtros y enlaces de novedades',()=>{
     expect(newsEventDate(params,'2026-12-05')).toBe('2026-12-03');
     expect(newsEventDate(new URLSearchParams('event=x&on=2026-02-31'),'2026-12-05')).toBeUndefined();
     expect(newsEventDate(new URLSearchParams('event=x&on=2027-01-01'),'2026-12-05')).toBeUndefined();
+    expect(newsPeriod(new URLSearchParams())).toBe(30);
+    expect(newsPeriod(new URLSearchParams("days=7"))).toBe(7);
     expect(newsPeriod(new URLSearchParams('days=90'))).toBe(90);
     expect(filterNews(rows,'','',[],false,'legal:two')).toHaveLength(1);
   });

@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-07 · Votaciones recientes primero en Novedades (revisión)
+
+- Periodo inicial de 30 días, primeras cinco votaciones en orden cronológico inverso y fechas anteriores bien identificadas cuando no hay resultados. Cambios del BOE separados de archivo, correcciones y cobertura.
+
 ## 2026-12-06 · Una cabecera para las cuatro secciones
 
 - Novedades, Comparar y Mi espacio adoptan el estilo de Votaciones con un componente común, sin cambiar sus funciones ni las métricas del catálogo.

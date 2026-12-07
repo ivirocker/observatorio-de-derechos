@@ -19,7 +19,7 @@ for (const profile of profiles) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', profile.color);
       if (name === 'novedades') {
         // El historial editorial añade contenido de forma asíncrona; medir el estado final.
-        await expect(page.getByText('Completando el resumen con el historial editorial…', { exact: true })).toBeHidden({ timeout: 30_000 });
+        await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state', 'loading', { timeout: 30_000 });
       }
       await page.evaluate(() => document.fonts.ready);
       await expect.poll(() => page.evaluate(() => {

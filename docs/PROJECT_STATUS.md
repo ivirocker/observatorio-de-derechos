@@ -424,3 +424,9 @@ Head autorizado c11bcf3e133e89385be4d874f4de46328f2b92f4, integrado y servido po
 ## Optimización de rendimiento 1–2 — publicada y verificada (2026-12-06, 23:58 Madrid)
 
 [Informe de cambios, mediciones y publicación](PERFORMANCE_PHASES_1_2.md). PR 54 integrada con autorización expresa, revisión pública `97d7d7c83eac49e38d17933dd0c0080a2a178393`, [despliegue 47713072474](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47713072474) correcto: 235 Vitest, 110 Playwright, 48/48 fichas y HTTPS exacto. Cotejo nominal previo 40 actos, 13.982 registros; 120→40 peticiones y -21,4% de tiempo con caché caliente. Próximo control: cron productivo real, no ejecutado aquí. Fases 3–7 sin implementar. Autorización consumida.
+
+## Novedades prioriza las últimas votaciones — preparación 2026-12-07
+
+Cambios de interfaz únicamente: [orden de secciones y compatibilidad](DESIGN_SYSTEM.md#2026-12-07--votaciones-recientes-primero-en-novedades). Verificar fechas reales, ventana vacía y enlaces existentes con [los recorridos de Novedades](../tests/e2e/news.spec.ts). No altera las fichas ni la adquisición de Congreso y BOE. Sin integrar ni desplegar hasta autorización.
+
+Verificado localmente: 237 pruebas unitarias/de integración, compilación y validación de Pages, y memoria del repositorio. La vista móvil de 390 px verifica que las fichas anteriores al intervalo llevan fecha real y no se etiquetan como votaciones recientes.

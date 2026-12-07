@@ -1,8 +1,10 @@
 import type { NewsItem } from './news';
 import { paths, withParams } from '../navigation/routes';
 
+export const defaultNewsPeriod = 30;
+
 export function newsPeriod(params:URLSearchParams):7|30|90 {
-  return params.get('days')==='90'?90:params.get('days')==='30'?30:7;
+  return params.get('days')==='90'?90:params.get('days')==='7'?7:defaultNewsPeriod;
 }
 export function newsEventDate(params:URLSearchParams,today:string) {
   const on=params.get('on')??'';
