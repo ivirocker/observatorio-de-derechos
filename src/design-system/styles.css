@@ -1483,3 +1483,15 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
   .header-layout { min-block-size: min(3.25rem, 64px); }
   .primary-nav-link:has(.primary-nav-news) { padding-inline: min(.25rem, 6px); }
 }
+
+/* Keep long group names and the native file chooser inside their panels.
+   The minimum track follows text size, not only the viewport breakpoint. */
+.comparison-options label > span { min-inline-size: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 600px) {
+  .comparison-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+}
+.personal-import.field { grid-template-columns: minmax(0, 1fr); }
+.personal-import input[type="file"] { inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; }
+.personal-import input[type="file"]::file-selector-button {
+  max-inline-size: 100%; font: inherit; white-space: normal; padding: .2em .35em;
+}

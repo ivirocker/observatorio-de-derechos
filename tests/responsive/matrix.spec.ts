@@ -59,7 +59,12 @@ async function inspect(page: Page, info: TestInfo, label: string, theme: Theme, 
     const visible=(el:Element)=>{
       const rect=el.getBoundingClientRect();
       const style=getComputedStyle(el);
-      return rect.width>0&&rect.height>0&&style.visibility!=='hidden'&&!el.closest('[hidden],.visually-hidden,.primary-nav-sr');
+      if(!(rect.width>0&&rect.height>0&&style.visibility!=='hidden')||el.closest('[hidden],.visually-hidden,.primary-nav-sr'))return false;
+      // Closed native details may still expose descendant rectangles in Firefox.
+      for(let d=el.closest('details:not([open])');d;d=d.parentElement?.closest('details:not([open])')??null){
+        if(el!==d&&!d.querySelector(':scope > summary')?.contains(el))return false;
+      }
+      return true;
     };
     const identify=(el:Element)=>(el.tagName+' '+el.className.toString()+' '+(el.textContent??'').trim().slice(0,55)).trim();
     // Horizontal table scrolling is permitted only in its own region.
@@ -155,6 +160,7 @@ async function exercise(page: Page, info: TestInfo, profile: Profile, theme: The
 
   await go(page,'#/comparador','.group-comparison',scale);
   await page.getByText('Elegir grupos',{exact:true}).click();
+  await check('comparar selector');
   await page.locator('.comparison-options input').nth(0).check();
   await page.locator('.comparison-options input').nth(1).check();
   await page.getByRole('button',{name:'Ver votaciones',exact:true}).click();
