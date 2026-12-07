@@ -259,7 +259,7 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
-    await expect(explorer.getByRole('group', { name: 'Accesos rápidos por tema', exact: true })).toBeVisible();
+    await expect(explorer.getByRole('group', { name: 'Accesos rápidos', exact: true })).toBeHidden();
     await expect(explorer.locator('.topic-picker > summary')).toBeVisible();
   }
 });
@@ -373,25 +373,26 @@ test('los accesos rápidos y todos los temas caben con letra al 200 % en ambos t
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     await page.goto('./?tema=' + colorScheme + '#/parlamento?year=2026&topic=instituciones');
-    const picker = page.getByRole('group', { name: 'Accesos rápidos por tema' });
+    const picker = page.getByRole('group', { name: 'Accesos rápidos', exact: true });
     const topic = page.locator('.topic-picker');
     const current = topic.locator('[data-topic-current]');
-    await expect(topic.locator('summary')).toContainText('Más temas');
+    await expect(topic.locator('summary > .topic-picker-kicker')).toHaveText('Temas');
     await expect(current).toHaveAttribute('data-topic-current', 'instituciones');
-    await expect(picker.getByRole('button')).toHaveCount(9);
-    await expect(picker.locator('button svg')).toHaveCount(9);
+    await expect(picker).toBeHidden();
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await topic.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(topic).toHaveJSProperty('open', true);
+    await expect(picker.getByRole('button')).toHaveCount(9);
+    await expect(picker.locator('button svg')).toHaveCount(9);
+    await expect(topic.getByRole('group', {name:'Resto de temas', exact:true}).getByRole('button')).toHaveCount(19);
     const dimensions = await picker.getByRole('button').evaluateAll(buttons => buttons.map(button => ({
       width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height,
       clipped: button.scrollWidth > button.clientWidth + 1,
     })));
     expect(dimensions.every(box => box.width >= 44 && box.height >= 44 && !box.clipped)).toBe(true);
-    await topic.locator('summary').focus();
-    await page.keyboard.press('Enter');
-    await expect(topic).toHaveJSProperty('open', true);
-    await expect(topic.getByRole('group', {name:'Todos los temas del Congreso'}).getByRole('button')).toHaveCount(28);
     await expect(topic.locator('button[data-topic="instituciones"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(topic.locator('button[data-topic] svg')).toHaveCount(28);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -399,9 +400,11 @@ test('los accesos rápidos y todos los temas caben con letra al 200 % en ambos t
     await page.keyboard.press('Enter');
     await expect(topic).toHaveJSProperty('open', false);
     await expect(topic.locator('summary')).toBeFocused();
-    await expect(picker.locator('[data-topic="vivienda"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(picker).toBeHidden();
     await expect(current).toHaveAttribute('data-topic-current', 'vivienda');
     await expect(page).toHaveURL(/year=2026/);
+    await page.keyboard.press('Enter');
+    await expect(picker.locator('[data-topic="vivienda"]')).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Quitar tema', exact: true }).click();
     await expect(current).toHaveAttribute('data-topic-current', '');
     await expect(page).toHaveURL(/year=2026/);

@@ -777,7 +777,7 @@ summary:hover { text-decoration: underline; }
 
 .vote-topic-help { color: var(--muted); font-size: .82rem; line-height: 1.4; margin: -.25rem 0 0; }
 
-/* Phase 2: compact editorial shortcuts, same filter state and facet counts as the select. */
+/* Compact editorial shortcuts and the remaining topic choices share one filter. */
 .topic-shortcuts { margin-block-end: 1.15rem; min-inline-size: 0; }
 .topic-shortcuts-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-block-end: .6rem; }
 .topic-shortcuts-heading h2 { font-family: var(--sans); font-weight: 680; font-size: 1rem; line-height: 1.35; letter-spacing: 0; margin: 0; }
@@ -1553,11 +1553,13 @@ details.right-disclosure > summary, details.topic-picker > summary, details.vote
 .vote-detail details.right-disclosure > summary { padding-inline: .8rem 2.35rem; }
 .header-menu-disclosure[open] > summary { background: var(--vote-panel); color: var(--vote-indigo); border-radius: .55rem; }
 .topic-picker { min-inline-size: 0; inline-size: 100%; }
+.topic-picker-content { padding-block-start: .7rem; }
+.topic-picker-heading { margin-block-end: .6rem; }
 .topic-picker-kicker { display:block; font-size:.72rem; color:var(--muted); line-height:1.2; margin-block-end:.3rem; }
 .topic-picker-current { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .55rem; line-height:1.35; }
 .topic-picker-current svg { flex:none; color:var(--vote-indigo); }
 .topic-picker-count { color:var(--muted); font-variant-numeric:tabular-nums; }
-.topic-picker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%, max(7.5rem, 17%)),1fr)); gap:.45rem; padding-block-start:.6rem; }
+.topic-picker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%, max(7.5rem, 17%)),1fr)); gap:.45rem; }
 .topic-picker-grid .topic-shortcut { align-content:start; }
 main .field select { border-radius: .6rem; }
 main .field select:hover { border-color: var(--vote-indigo); }

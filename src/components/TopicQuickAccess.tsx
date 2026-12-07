@@ -39,7 +39,7 @@ const quick = [
   ['vivienda','Vivienda'], ['sanitarios','Sanidad'], ['educativos','Educación'],
   ['familia-y-conciliacion','Familia'], ['justicia','Justicia'], ['internacional','Internacional'],
 ] as const satisfies readonly (readonly [VoteTopic,string])[];
-const all = [['', 'Todos los temas'],...voteTopicEntries] as const;
+const otherTopics = [['', 'Todos los temas'], ...voteTopicEntries.filter(([id]) => !quick.some(([shortcut]) => shortcut === id))] as const;
 
 type TopicChoice = VoteTopic | '';
 type TopicOptions = {
@@ -66,20 +66,6 @@ function TopicButton({ id, label, selected, counts, recent, total, onSelect }: T
   </button>;
 }
 
-export function TopicQuickAccess(props: TopicOptions) {
-  const { selected, onSelect } = props;
-  return <section className="topic-shortcuts" aria-labelledby="topic-shortcuts-heading">
-    <div className="topic-shortcuts-heading">
-      <h2 id="topic-shortcuts-heading">Explora por temas</h2>
-      {selected && <button className="topic-clear" type="button" onClick={() => onSelect('')}>Quitar tema</button>}
-    </div>
-    <div className="topic-shortcuts-grid" role="group" aria-label="Accesos rápidos por tema">
-      {quick.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={() => onSelect(selected === id ? '' : id)}/>)}
-    </div>
-    <p className="topic-recent-guide">Recientes: votaciones celebradas en los últimos 7 días (incluido hoy). No incluye actos antiguos incorporados ahora al catálogo.</p>
-  </section>;
-}
-
 export function TopicDropdown(props: TopicOptions) {
   const { selected, counts, total, onSelect } = props;
   const panel = useRef<HTMLDetailsElement>(null);
@@ -90,15 +76,30 @@ export function TopicDropdown(props: TopicOptions) {
     trigger.current?.focus({ preventScroll: true });
   }
   return <details className="topic-picker" ref={panel}>
-    <summary ref={trigger}><span className="topic-picker-kicker">Más temas</span>
+    <summary ref={trigger}><span className="topic-picker-kicker">Temas</span>
       <span className="topic-picker-current" data-topic-current={selected}>
         <TopicIcon id={selected}/>
         <span>{selected ? voteTopics[selected] : 'Todos los temas'}</span>
         <span className="topic-picker-count">({formatNumber(selected ? counts.get(selected) ?? 0 : total)})</span>
       </span>
     </summary>
-    <div className="topic-picker-grid" role="group" aria-label="Todos los temas del Congreso">
-      {all.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={choose}/>)}
+    <div className="topic-picker-content">
+      <section className="topic-shortcuts" aria-labelledby="topic-shortcuts-heading">
+        <div className="topic-shortcuts-heading">
+          <h2 id="topic-shortcuts-heading">Accesos rápidos</h2>
+          {selected && <button className="topic-clear" type="button" onClick={() => choose('')}>Quitar tema</button>}
+        </div>
+        <div className="topic-shortcuts-grid" role="group" aria-labelledby="topic-shortcuts-heading">
+          {quick.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={() => choose(selected === id ? '' : id)}/>)}
+        </div>
+      </section>
+      <section aria-labelledby="topic-picker-heading">
+        <h2 className="topic-picker-heading" id="topic-picker-heading">Resto de temas</h2>
+        <div className="topic-picker-grid" role="group" aria-labelledby="topic-picker-heading">
+          {otherTopics.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={choose}/>)}
+        </div>
+      </section>
+      <p className="topic-recent-guide">Recientes: votaciones celebradas en los últimos 7 días (incluido hoy). No incluye actos antiguos incorporados ahora al catálogo.</p>
     </div>
   </details>;
 }

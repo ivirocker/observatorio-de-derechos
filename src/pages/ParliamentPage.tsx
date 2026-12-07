@@ -10,7 +10,7 @@ import { legalStatusLabels, voteLegalStatus, type VoteLegalStatus } from '../dat
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { madridDay, recentVoteCounts } from '../data/recent-votes';
-import { TopicQuickAccess, TopicDropdown } from '../components/TopicQuickAccess';
+import { TopicDropdown } from '../components/TopicQuickAccess';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { voteTopics, isVoteTopic } from '../../shared/model/vote-topics.ts';
@@ -147,7 +147,6 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       coverage={<><span>Cobertura parcial desde 2020 · Fuentes oficiales</span>
         {checkedOn && <span>Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></span>}</>} />}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
-      <TopicQuickAccess selected={topic} counts={counts} recent={recent} total={matching.length} onSelect={id => set('topic', id)} />
       <div className="vote-search-fields">
       <TopicDropdown selected={topic} counts={counts} recent={recent} total={matching.length} onSelect={id => set('topic', id)} />
       {topic && topic!=='pendiente' && <button type="button" className="button follow-topic" aria-pressed={personal.library.topics.includes(topic)} onClick={()=>personal.toggleTopic(topic)}>{personal.library.topics.includes(topic)?'Dejar de seguir este tema':'Seguir este tema'}</button>}
