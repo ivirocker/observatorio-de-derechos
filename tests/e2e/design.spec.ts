@@ -359,7 +359,7 @@ test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escri
       await expect(hero).toHaveAttribute('data-section-hero',variant);
       await expect(hero.getByRole('heading',{name,level:1,exact:true})).toBeVisible();
       await expect(hero.locator('.vote-home-art')).toHaveAttribute('aria-hidden','true');
-      if (variant === 'votes') await expect(hero.locator('.vote-home-coverage')).toHaveCount(0);
+      if (variant === 'votes' || variant === 'news') await expect(hero.locator('.vote-home-coverage')).toHaveCount(0);
       else await expect(hero.locator('.vote-home-coverage')).not.toBeEmpty();
       const visual=await hero.evaluate(el=>{
         const styles=getComputedStyle(el), title=getComputedStyle(el.querySelector('h1')!);
@@ -457,7 +457,7 @@ test('los paneles de filtros e información comparten indicador y señal de aper
   await page.setViewportSize({ width: 390, height: 844 });
   const panels = [
     ['#/fuentes', '.documentary-coverage'],
-    ['#/novedades', '.news-filter-panel'],
+    ['#/novedades', '.news-monitoring'],
     ['#/comparador', '.comparison-control'],
     ['#/seguimiento', '.personal-data'],
     [detail, '.vote-more'],
