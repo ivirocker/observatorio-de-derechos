@@ -4,6 +4,7 @@ import { VoteTopicMark, LegalMilestoneTimeline, DetailSourceLink } from '../comp
 import { VoteActions } from '../components/PersonalActions';
 import { FollowInitiativeButton } from '../components/FollowInitiativeButton';
 import type { PersonalLibrary } from '../data/personal-library';
+import { VoteDocumentationStatus } from '../components/VoteDocumentationStatus';
 import { LegalStatusOverview } from '../components/LegalStatusOverview';
 import { legalStatusDisplayLabel, voteLegalStatus } from '../data/vote-legal-status';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
@@ -149,15 +150,13 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <h1>{citizenTitle}</h1>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
     </header>
-    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} effectIncludesConsequence={summarizedEffect}
-      detailWarning={explanation?.detailPending ? 'Falta completar el contenido de la propuesta. ' + (explanation.detailReason ?? '') : undefined} />
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} effectIncludesConsequence={summarizedEffect} />
     <FollowInitiativeButton vote={vote} initiatives={initiatives} personal={personal} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed
           context={decision.formalLabel ? projectReturnQuestion : citizenSummary.act} />}
-      {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
       <CongressGroups groups={vote.groups} seats={vote.seats} identity={vote.identity} />
       <div className="vote-brief-sources">
         {resultSource && <DetailSourceLink url={resultSource}>Consultar fuente del resultado formal</DetailSourceLink>}
@@ -171,7 +170,6 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
         <section className="vote-explainer" aria-labelledby="vote-scope-heading">
           <h2 id="vote-scope-heading">Alcance de la votación</h2>
           <VoteExplanationDetails summary={citizenSummary} />
-          {explanation?.detailPending && citizenSummary.verification.level === 'documented' && <p className="vote-source-note">Alcance del registro original: {explanation.detailReason}</p>}
           {explanation && !citizenSummary.scope && <p className="vote-source-note">{explanation.scope}</p>}
           {decision.formalLabel && <p><a href={returnRuleSource}>Reglamento del Congreso · artículo 112</a></p>}
           {(citizenTitle !== vote.title || vote.subject !== citizenTitle) && <details className="right-disclosure vote-technical">
@@ -185,6 +183,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
             {aid.sources.length > 0 && <ul>{aid.sources.map((url) => <li key={url}><a href={url}>{labelDocument(url)}</a></li>)}</ul>}
           </div>}
         </section>
+        <VoteDocumentationStatus vote={vote} summary={citizenSummary} legal={legalItems} />
         <LegalStatusOverview items={legalItems} />
         {(legalItems.some(item => item.dates.length > 0) || aid?.milestones?.length || related.length || initiatives.length || vote.changes.length) ? <section className="document-section vote-legislation" aria-labelledby="vote-context-heading">
           <h2 id="vote-context-heading">Cronología y contexto</h2>

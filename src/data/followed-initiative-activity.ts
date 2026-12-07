@@ -26,3 +26,9 @@ export function followedActivity(follow: FollowedInitiative, votes: readonly Con
   });
   return {anchor,events};
 }
+
+/** A newer documented event changes display order, never stored preferences. */
+export function rankedFollowedActivities(follows: readonly FollowedInitiative[], votes: readonly CongressVote[], today: string, catalog?: Catalog, inventory?: ParliamentaryInventory) {
+  return follows.map(item=>({item,...followedActivity(item,votes,today,catalog,inventory)}))
+    .sort((a,b)=>(b.events[0]?.date??'').localeCompare(a.events[0]?.date??''));
+}

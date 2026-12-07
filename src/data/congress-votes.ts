@@ -22,6 +22,7 @@ type UnclassifiedCongressVote = {
   sourceUrls: string[];
   sessionUrl?: string;
   explanation?: VoteExplanation;
+  documentaryUpdatedOn?: string;
   title: string;
   subject: string;
   date: string;
@@ -85,6 +86,7 @@ function mergeVotes(prior: UnclassifiedCongressVote, next: UnclassifiedCongressV
     initiativeIds: unique([...prior.initiativeIds, ...next.initiativeIds]),
     dossier: preferred.dossier ?? secondary.dossier, officialUrl: preferred.officialUrl ?? secondary.officialUrl,
     sessionUrl: preferred.sessionUrl ?? secondary.sessionUrl, explanation: preferred.explanation ?? (compatible ? secondary.explanation : undefined),
+    documentaryUpdatedOn: compatible ? [preferred.documentaryUpdatedOn, secondary.documentaryUpdatedOn].filter((date): date is string=>Boolean(date)).sort().at(-1) : preferred.documentaryUpdatedOn,
     outcome: preferred.outcome === 'unknown' && compatible ? secondary.outcome : preferred.outcome };
 }
 
@@ -205,7 +207,7 @@ export function congressVotes(changes: readonly Change[], data?: ParliamentaryIn
     const sessionUrl = congressSessionUrl(record.date, legislature);
     const explanation = explainCongressRecord(record);
     add({ id, identity: id, aliases: [id], sourceUrls: unique([record.url, ...(record.detailUrl ? [record.detailUrl] : []), ...explanation.sources]),
-      sessionUrl, explanation, title: record.title, subject: [record.subject, ...record.subsection]
+      sessionUrl, explanation, documentaryUpdatedOn: record.documentaryUpdates?.map(update=>update.on).sort().at(-1), title: record.title, subject: [record.subject, ...record.subsection]
       .filter((entry) => entry && entry !== record.title).join(' · '), date: record.date, stage: 'Votación del Pleno',
       legislature: ['XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'][legislature - 14] ?? String(legislature),
       groups, seats, tallies: record.tallies, outcome: explanation.fact?.outcome ?? (record.byAssent === 'yes' ? 'approved' : 'unknown'),
