@@ -20,7 +20,7 @@ import type { CongressVote } from '../data/congress-votes';
 import { options } from '../data/views';
 import { matchesVoteSearch, normalizeVoteSearch, voteSearchHints, voteSearchTerms } from '../data/vote-search';
 import { voteDecision, voteDecisionLabels } from '../data/vote-decision';
-import { formatDate, formatNumber } from '../design-system/format';
+import { formatNumber } from '../design-system/format';
 import { detailPath, initiativePath, paths, replaceParams, votePath, withParams } from '../navigation/routes';
 import { rememberVoteListPosition, takeVoteListPosition } from '../navigation/vote-list-position';
 
@@ -143,16 +143,11 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       <h1>Votaciones del Congreso</h1>
       <p className="lead vote-tagline">Lo que votan. Lo que te afecta.</p>
       <p className="vote-index-description">Decisiones legislativas relevantes para tus derechos, obligaciones y prestaciones.</p>
-      <p className="vote-coverage">Cobertura parcial desde 2020
-        {checkedOn && <> · Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></>}
-      </p>
       <a href={paths.parliament}>Ver todas las votaciones</a>
     </header> : <SectionHero title="Votaciones del Congreso" kicker="Democracia y transparencia" art="votes"
       lines={['Lo que votan.', 'Lo que te afecta.']}
       description="Consulta las decisiones sobre tus derechos, obligaciones y prestaciones y cómo vota cada grupo."
-      metrics={{label:'Alcance del catálogo',values:[{label:'Votaciones en el catálogo',value:formatNumber(votes.length)},{label:'Desde el año',value:'2020'}]}}
-      coverage={<><span>Cobertura parcial desde 2020 · Fuentes oficiales</span>
-        {checkedOn && <span>Última consulta automática <time dateTime={checkedOn}>{formatDate(checkedOn)}</time></span>}</>} />}
+      metrics={{label:'Alcance del catálogo',values:[{label:'Votaciones en el catálogo',value:formatNumber(votes.length)},{label:'Desde el año',value:'2020'}]}} />}
     {!related&&<Suspense fallback={<div className="vote-coverage-placeholder" aria-hidden="true" />}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <div className="vote-search-fields">

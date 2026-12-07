@@ -198,7 +198,8 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
   await expect(heading).toBeVisible();
   await expect(hero.getByText('Lo que votan. Lo que te afecta.', {exact:true})).toBeVisible();
   await expect(hero.locator('svg')).toHaveAttribute('aria-hidden','true');
-  await expect(hero.locator('.vote-home-coverage')).toContainText('Cobertura parcial desde 2020');
+  await expect(hero.locator('.vote-home-coverage')).toHaveCount(0);
+  await expect(hero.getByText('Última consulta automática', { exact: false })).toHaveCount(0);
   await expect(hero.locator('.vote-home-metrics dd').nth(1)).toHaveText('2020');
   const count = hero.locator('.vote-home-metrics dd').first();
   const actualCount = page.locator('.documentary-coverage dt').filter({hasText:'Votaciones disponibles en la web'}).locator('..').locator('dd');
@@ -275,6 +276,7 @@ test('cobertura documental queda entre el encabezado y los filtros', async ({ pa
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
     await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toBeVisible();
+    await expect(coverage.getByText('Última consulta automática del Congreso registrada', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
@@ -369,7 +371,8 @@ test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escri
       await expect(hero).toHaveAttribute('data-section-hero',variant);
       await expect(hero.getByRole('heading',{name,level:1,exact:true})).toBeVisible();
       await expect(hero.locator('.vote-home-art')).toHaveAttribute('aria-hidden','true');
-      await expect(hero.locator('.vote-home-coverage')).not.toBeEmpty();
+      if (variant === 'votes') await expect(hero.locator('.vote-home-coverage')).toHaveCount(0);
+      else await expect(hero.locator('.vote-home-coverage')).not.toBeEmpty();
       const visual=await hero.evaluate(el=>{
         const styles=getComputedStyle(el), title=getComputedStyle(el.querySelector('h1')!);
         return { appearance:{background:styles.backgroundImage, padding:styles.padding, radius:styles.borderRadius,
