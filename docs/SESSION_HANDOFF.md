@@ -421,3 +421,11 @@ Autorización expresa del head 3d0c9ecae8dab5c572100483485fd54b6116a3d0. Control
 ## Búsqueda, efecto y seguimiento de fichas — 2026-12-07
 
 Tres cambios coordinados de interfaz para el catálogo público, incluidas las fichas ya publicadas y futuras. La búsqueda admite términos comunes y conserva los filtros y sus enlaces. El efecto documentado se distingue del resultado y no atribuye vigencia sin respaldo. Mi espacio conserva el seguimiento en el navegador, vincula hechos por identidad parlamentaria y muestra cuando no hay vínculo o novedad acreditados. No se modifican los cortes, documentos originales, resultados parlamentarios, cuotas, automatización ni el Auditor. Las PR ajenas quedan fuera.
+
+## Auditoría multidispositivo ampliada — 2026-12-07
+
+PR 64 audit/responsive-matrix. [Plan](RESPONSIVE_AUDIT.md). Main avanzó por PR 63 durante la preparación, reconciliado sin eliminar cambios ajenos. Verificar los tres motores y CI integral, corregir incidencias reales. NO PUBLICAR.
+
+PR 64: primer CI integral 47804119990 aprobado (248 Vitest, 129 Playwright); primer diagnóstico multidispositivo 47804120088 en curso. Corrección geométrica de cabecera a 200 %, contador en flujo y reflujo de controles; seguimiento PR 63 y solapamientos añadidos a la matriz. Comprobar head nuevo, tres motores y CI integral. No integrar ni publicar.
+
+Diagnóstico parcial 47804120088 recuperado tras cancelación: títulos desbordados en Avisos e información, lectura bloqueada por cabecera en 344/390 px a 200 %, etiquetas de grupos en Firefox y archivo de preferencias en WebKit. Correcciones de CSS y comprobación con selector abierto en PR 64. Repetir matriz, revisar logs por motor y no certificar hasta éxito. Sin publicación.

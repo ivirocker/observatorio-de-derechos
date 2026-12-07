@@ -1440,3 +1440,58 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 /* Cobertura: bloques de lectura y cifras con etiquetas que pueden ocupar varias líneas. */
 .documentary-coverage h3 { font-family: var(--sans); font-size: 1.05rem; line-height: 1.4; margin-block: 1.1rem .5rem; }
 .documentary-coverage .vote-documentary-facts > div { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* Reflujo con letra ampliada: los iconos táctiles no necesitan duplicar su
+   caja al duplicar el texto. Mantener el blanco de 44px y la marca legible. */
+@media screen {
+  .header-layout .header-icon-button {
+    inline-size: clamp(44px, 2.75rem, 52px);
+    min-inline-size: clamp(44px, 2.75rem, 52px);
+    block-size: clamp(44px, 2.75rem, 52px);
+    min-block-size: 44px;
+  }
+  .header-layout .brand-mark { max-inline-size: 48px; }
+  .header-layout .brand-name { overflow-wrap: anywhere; }
+  .primary-nav-link { flex-wrap: wrap; }
+  .primary-nav-icon {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: .15rem; min-inline-size: 0; max-inline-size: 100%;
+  }
+  /* A count must not cover an icon or a text label at larger font sizes. */
+  .primary-nav-news { position: static; max-inline-size: 100%; }
+  .primary-nav-partial { overflow-wrap: anywhere; text-align: center; }
+  .primary-nav-link:has(.primary-nav-news) { padding-inline-end: min(.65rem, 10px); }
+  main :is(h1,h2,h3,h4,label,summary,.button) { min-inline-size: 0; overflow-wrap: anywhere; }
+  main :is(.button,select,input:not([type=checkbox]):not([type=radio]),textarea) { max-inline-size: 100%; }
+  .header-dialog :is(h2,button,summary,label) { min-inline-size: 0; overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 430px) {
+  .header-layout.shell {
+    width: calc(100% - 2 * min(1rem, 16px));
+    max-inline-size: calc(100% - 2 * max(8px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+    gap: min(.35rem, 6px);
+  }
+  .header-layout .header-controls { gap: min(.15rem, 4px); }
+  .header-layout .header-icon-button { inline-size: 44px; min-inline-size: 44px; block-size: 44px; }
+  .header-layout .brand-mark { max-inline-size: 44px; }
+  .header-layout .brand { gap: min(.35rem, 6px); }
+  .primary-nav { padding-inline: max(8px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+  .primary-nav-grid { gap: min(.3rem, 5px); }
+  .primary-nav-link:has(.primary-nav-news) { padding-inline: min(.1rem, 4px); }
+}
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .header-layout { min-block-size: min(3.25rem, 64px); }
+  .primary-nav-link:has(.primary-nav-news) { padding-inline: min(.25rem, 6px); }
+}
+
+/* Keep long group names and the native file chooser inside their panels.
+   The minimum track follows text size, not only the viewport breakpoint. */
+.comparison-options label > span { min-inline-size: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 600px) {
+  .comparison-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+}
+.personal-import.field { grid-template-columns: minmax(0, 1fr); }
+.personal-import input[type="file"] { inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; }
+.personal-import input[type="file"]::file-selector-button {
+  max-inline-size: 100%; font: inherit; white-space: normal; padding: .2em .35em;
+}
