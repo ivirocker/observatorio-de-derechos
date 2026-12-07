@@ -688,20 +688,22 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó el acto sometido a votación.",
-    "proposal": "Modificar la iniciativa de eutanasia mediante las enmiendas llegadas al Congreso, entre ellas la precisión del acceso a las instrucciones previas del paciente.",
+    "proposal": "Se votó el bloque de enmiendas a la proposición de eutanasia. La enmienda 245 añadió al artículo 6.4 que, si el médico que atiende al paciente presenta la solicitud en su nombre, puede pedir acceso a sus instrucciones previas o voluntades anticipadas en los términos del artículo. También se precisaron los plazos del médico consultor: diez días naturales desde la segunda solicitud y comunicación de las conclusiones al paciente en un máximo de 24 horas (artículo 8.3).",
     "affected": "Pacientes y profesionales sanitarios.",
     "consequence": "Se aprobó el bloque de cambios, pero la aprobación final de conjunto fue otra votación de la sesión. La posterior LO 3/2021 entró en vigor con carácter general el 25 de junio de 2021, salvo el artículo 17. Sigue pendiente el cotejo individual de las enmiendas: no atribuir a este bloque por sí solo todos los efectos de la ley.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-46-8.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=2",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
     ],
     "part": "Votación en bloque de las enmiendas",
     "dossier": "122/000020",
     "contentPending": true,
-    "detailReason": "Falta cotejar por separado la redacción y el alcance de todas las enmiendas.",
-    "reviewedOn": "2026-12-06"
+    "detailReason": "Se han cotejado las instrucciones previas y los plazos del médico consultor (artículos 6.4 y 8.3). Falta cotejar los demás cambios del bloque.",
+    "reviewedOn": "2026-12-07"
   },
   "congreso-14-20210318-s85-v3": {
     "subject": "sobre el cumplimiento del artículo 27.1 y 27.2",
@@ -1295,13 +1297,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
-    "proposal": "Enmienda 86: modificar el artículo 42 sobre las reclamaciones que darían lugar a resolución vinculante de la Autoridad, incluido el umbral económico.",
+    "proposal": "La enmienda 86 proponía reducir de 20.000 a 2.000 euros el umbral para que fueran vinculantes las resoluciones por incumplimientos de normas de conducta o cláusulas abusivas. Se refería a importes inferiores al umbral y también contemplaba reclamaciones de cuantía indeterminada.",
     "affected": "Clientes con reclamaciones y entidades financieras.",
-    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente. Como contexto posterior, la disposición transitoria séptima del RDL 44/2026 prevé que el Banco de España atienda determinadas reclamaciones de crédito hasta que funcione la autoridad independiente. El decreto se publicó el 25 de noviembre de 2026 y su entrada en vigor general está prevista para el 25 de enero de 2027; esta medida no está aún en vigor a 6 de diciembre de 2026 ni acredita el umbral de la enmienda rechazada.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente. Como contexto posterior, la disposición transitoria séptima del RDL 44/2026 prevé que el Banco de España atienda determinadas reclamaciones de crédito hasta que funcione la autoridad independiente. El decreto se publicó el 25 de noviembre de 2026 y su entrada en vigor general está prevista para el 25 de enero de 2027; esta medida no está aún en vigor a 6 de diciembre de 2026 y no acredita ni hace aplicable el umbral propuesto en esta enmienda.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-A-134-5.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_template=PUWTZDTT.fmt&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
       "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
@@ -1309,9 +1312,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "part": "Enmienda 86.",
     "dossier": "121/000134",
-    "contentPending": true,
-    "detailReason": "El extracto mezcla las cifras de la redacción y de la propuesta; falta verificar el umbral exacto.",
-    "reviewedOn": "2026-12-06"
+    "reviewedOn": "2026-12-07"
   },
   "congreso-14-20230518-s262-v3": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1940,6 +1941,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-156.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=15",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
@@ -1964,6 +1966,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-156.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
