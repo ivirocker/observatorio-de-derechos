@@ -780,7 +780,7 @@ summary:hover { text-decoration: underline; }
 /* Compact editorial shortcuts and the remaining topic choices share one filter. */
 .topic-shortcuts { margin-block-end: 1.15rem; min-inline-size: 0; }
 .topic-shortcuts-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-block-end: .6rem; }
-.topic-shortcuts-heading h2 { font-family: var(--sans); font-weight: 680; font-size: 1rem; line-height: 1.35; letter-spacing: 0; margin: 0; }
+.topic-shortcuts-heading h2, .topic-picker-heading { font-family: var(--sans); font-weight: 680; font-size: 1rem; line-height: 1.35; letter-spacing: 0; margin: 0; }
 .topic-clear { font: inherit; font-size: .85rem; color: var(--accent); background: transparent; border: 0; text-decoration: underline; padding: .5rem 0; min-block-size: 2.75rem; cursor: pointer; }
 .topic-shortcuts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
 .topic-shortcut { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem; text-align: start; color: var(--ink); background: var(--canvas); border: 1px solid var(--control-line); border-radius: .4rem; padding: .65rem; min-inline-size: 0; min-block-size: 5rem; font: inherit; cursor: pointer; }

@@ -99,6 +99,7 @@ export function TopicDropdown(props: TopicOptions) {
           {otherTopics.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={choose}/>)}
         </div>
       </section>
+      <p className="topic-recent-guide">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       <p className="topic-recent-guide">Recientes: votaciones celebradas en los últimos 7 días (incluido hoy). No incluye actos antiguos incorporados ahora al catálogo.</p>
     </div>
   </details>;
