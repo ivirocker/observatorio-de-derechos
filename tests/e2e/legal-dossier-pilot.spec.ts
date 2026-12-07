@@ -54,5 +54,6 @@ test('Formentera enlaza la convocatoria que aplicó la reforma', async ({page})=
   await expect(page.locator('[data-vote-effect]')).toContainText('29 de noviembre de 2026');
   await page.getByText('Ver detalles',{exact:true}).click();
   const area=page.getByRole('region',{name:'Situación jurídica de la medida'});
+  await area.getByText("Fuentes de la situación jurídica",{exact:true}).click();
   await expect(area.locator('a[href*="BOE-A-2026-20742"]')).toBeVisible();
 });
