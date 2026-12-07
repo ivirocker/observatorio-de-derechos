@@ -198,6 +198,28 @@
       "unitIntegrationPassed": 262,
       "e2ePassed": 156,
       "publicCatalogCount": 48
+    },
+    {
+      "id": "MEJ-002/publicacion-75",
+      "selectedIds": [
+        38
+      ],
+      "authorizationDate": "2026-12-07",
+      "publication": "Publicación autorizada exclusivamente para este lote; el ID 38 general no se cierra.",
+      "pr": 75,
+      "headAutorizado": "b0b6285d0b74c50b191014b802bcca6cb5249fcf",
+      "revisionPublica": "d9ca358f90ad7646ecf67f87ccfd60b6cc7b7835",
+      "run": 47884934017,
+      "completedAt": "2026-12-07T18:00:55Z",
+      "httpsVerified": true,
+      "checks": [
+        47882948746,
+        47882948663
+      ],
+      "unitIntegrationPassed": 263,
+      "e2ePassed": 157,
+      "publicCatalogCount": 52,
+      "acquiredRegisterCount": 234
     }
   ],
   "items": [
@@ -926,7 +948,7 @@
       "prioridad": "Alta",
       "dificultad": "Alta",
       "evidenciaAnterior": "KNOWN_ISSUES.md KI-011; Congreso desde 2020",
-      "publicacion": "No autorizada. Candidato en borrador, sin integrar ni desplegar.",
+      "publicacion": "Publicado solo este lote de cuatro fichas. El ID 38 general continúa en ejecución; cobertura parcial.",
       "pr": 75,
       "implementationSha": "38f2555acadb9fdf9b1a619c5b24f346bc1cf97f",
       "basePreparacion": "4b47e2e9fa32fb8cd28a4d0a854b90d03e420f89",
@@ -934,10 +956,18 @@
         "docs/MEJ_002_HISTORICAL_NEXT.md",
         "https://github.com/ivirocker/observatorio-de-derechos/pull/75/checks"
       ],
-      "avance": "Cuatro nuevas fichas editoriales a partir del registro ya adquirido. Comparación de catálogo sobre main: 48 fichas previas idénticas, 52 en el candidato y 234 registros en ambos.",
+      "avance": "52 fichas públicas: 48 anteriores idénticas y cuatro identidades históricas verificadas, a partir de los mismos 234 registros recuperados.",
       "pendientes": [
-        "Completar la cobertura histórica general en otros lotes; no declarar cobertura total.",
-        "Valorar y autorizar únicamente el head exacto después de confirmar sus controles."
+        "Completar la cobertura histórica en próximos lotes. La autorización se consumió exclusivamente para la PR 75."
+      ],
+      "headAutorizado": "b0b6285d0b74c50b191014b802bcca6cb5249fcf",
+      "revisionPublica": "d9ca358f90ad7646ecf67f87ccfd60b6cc7b7835",
+      "deployRun": 47884934017,
+      "publicadaEn": "2026-12-07T18:00:55Z",
+      "httpsVerified": true,
+      "checks": [
+        47882948746,
+        47882948663
       ]
     },
     {

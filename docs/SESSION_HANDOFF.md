@@ -489,3 +489,7 @@ Iván autorizó solo la [PR 77](https://github.com/ivirocker/observatorio-de-der
 ## Preparación del lote histórico de la PR 75 — 2026-12-07
 
 [Informe](MEJ_002_HISTORICAL_NEXT.md) y [PR 75](https://github.com/ivirocker/observatorio-de-derechos/pull/75): el candidato actualizado no modifica las 48 fichas anteriores ni los 234 registros. Solamente añade cuatro actos ya recuperados. ID 38 sigue en ejecución. No publicar sin autorización expresa de la revisión probada.
+
+## Publicación exclusiva de la PR 75 — 2026-12-07
+
+Iván autorizó solo la [PR 75](https://github.com/ivirocker/observatorio-de-derechos/pull/75), head `b0b6285d0b74c50b191014b802bcca6cb5249fcf`. El [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47884934017) sirvió la revisión exacta `d9ca358f90ad7646ecf67f87ccfd60b6cc7b7835` a las `2026-12-07T18:00:55Z`. CI del head: aplicación y memoria correctas (263 Vitest, 157 Playwright). Validación pública independiente por HTTPS a 390 px en Chromium oscuro: 52 fichas y cuatro nuevas con resultado, una fuente oficial pertinente y alcance comprobado, sin desbordamientos. Las 48 previas permanecen iguales; 234 registros adquiridos, sin nueva adquisición. Sin cambios en el Auditor, sus reglas, horarios o cuotas, ni integración de otras PR. El ID 38 permanece en ejecución y no se cambia el control del 8 de diciembre.
