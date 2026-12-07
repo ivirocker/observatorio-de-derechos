@@ -85,7 +85,8 @@ test('cada botón muestra su rango, reinicia la página y no mezcla correcciones
   const dates=await entries.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
   expect(dates).toEqual([...dates].sort().reverse());
   expect(dates.every(date=>date!>='2026-09-09'&&date!<='2026-12-07')).toBe(true);
-  await expect(page.locator('.news-feed > li:not([data-news-id^="vote:"])')).toHaveCount(0);
+  await expect(page.locator('.news-feature .news-feed > li:not([data-news-id^="vote:"])')).toHaveCount(0);
+  await expect(page.locator('.news-other')).toHaveJSProperty('open',false);
   await expect(page.locator('.news-archive')).toHaveCount(0);
   await page.reload();
   await expect(ninety).toHaveAttribute('aria-pressed','true');
