@@ -1493,7 +1493,8 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 .documentary-coverage .coverage-key-facts dt { font-size: .86rem; }
 .documentary-coverage .coverage-key-facts dd { font-size: 1.15rem; color: var(--vote-indigo); }
 .documentary-coverage .coverage-note { color: var(--muted); font-size: .88rem; line-height: 1.45; }
-.documentary-coverage > .coverage-detail { margin-block-start: .85rem; border-block-start: 0; padding-block: 0; }
+.documentary-coverage > .coverage-detail { margin-block-start: 1rem; }
+.documentary-coverage .coverage-sources-link { margin-block: .45rem .7rem; font-size: .88rem; }
 .documentary-coverage .coverage-retry { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; }
 .documentary-coverage .coverage-retry p { margin-block-start: 0; }
 

@@ -51,7 +51,7 @@ export default function AboutPage({ section, updateInfo, votes, scopeCounts }: {
         <h2>Fiabilidad y límites</h2>
         <p>La revisión de fuentes no significa que todo el histórico esté documentado. Los resultados sin evidencia suficiente se señalan en las fichas y no se rellenan con suposiciones.</p>
       </article>
-      {!updateInfo.loading && <DocumentaryCoverage votes={updateInfo.unavailable || (updateInfo.partial && !votes.length) ? undefined : votes} partial={updateInfo.partial} scopeCounts={scopeCounts} checkedOn={updateInfo.checkedOn} legalReviewedOn={updateInfo.legalReviewedOn} inventoryReviewedOn={updateInfo.inventoryReviewedOn}/>}
+      {!updateInfo.loading && <DocumentaryCoverage detailed votes={updateInfo.unavailable || (updateInfo.partial && !votes.length) ? undefined : votes} partial={updateInfo.partial} scopeCounts={scopeCounts} checkedOn={updateInfo.checkedOn} legalReviewedOn={updateInfo.legalReviewedOn} inventoryReviewedOn={updateInfo.inventoryReviewedOn}/>}
     </>}
   </section>;
 }
