@@ -11,13 +11,12 @@ test('Fuentes distingue conexión de fallo del catálogo y no muestra falsos cer
   await expect(main.getByText('No se pueden confirmar los recuentos sin los datos del catálogo.', { exact: true })).toBeVisible();
   await expect(main.getByText('Votaciones disponibles en la web', { exact: true })).toHaveCount(0);
   await expect(main.getByText('Votaciones registradas para valorar su inclusión', { exact: true })).toHaveCount(0);
-  await main.getByText('Ver detalle de cobertura y revisión', { exact: true }).click();
+  await expect(main.locator('.documentary-coverage details')).toHaveCount(0);
   await expect(main.getByText('Iniciativas localizadas', { exact: true })).toBeVisible();
   for (const source of sources) await page.unroute(source);
   await page.reload();
   await main.getByText('Cobertura y calidad de los datos', { exact: true }).click();
   await expect(main.getByText('Votaciones disponibles en la web', { exact: true }).locator('+ dd')).toHaveText(/^[1-9][\d.]*$/);
-  await main.getByText('Ver detalle de cobertura y revisión', { exact: true }).click();
   await expect(main.getByText('Iniciativas localizadas', { exact: true }).locator('+ dd')).toHaveText(/^[1-9][\d.]*$/);
   await expect(main.getByText('Expedientes con detalle recuperado', { exact: true }).locator('+ dd'))
     .toContainText('seleccionados');
@@ -45,7 +44,6 @@ for (const colorScheme of ['light', 'dark'] as const) test('Cobertura anual y te
   } }));
   await page.goto('./#/fuentes');
   await page.getByText('Cobertura y calidad de los datos', { exact: true }).click();
-  await page.getByText('Ver detalle de cobertura y revisión', { exact: true }).click();
   const annual = page.getByRole('region', { name: 'Cobertura por año y materia', exact: true });
   const year = annual.getByRole('combobox', { name: 'Año de cobertura' });
   await year.selectOption('2025');

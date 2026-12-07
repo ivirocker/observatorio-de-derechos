@@ -4,8 +4,9 @@ import type { ScopeCounts } from '../../shared/data/congress-scope.ts';
 import { parseParliamentaryCoverage,parseBoeReviewCoverage,parliamentaryCoveragePath,boeReviewCoveragePath,type ParliamentaryCoverage,type BoeReviewCoverage } from '../../shared/data/parliamentary.ts';
 import type { CongressVote } from '../data/congress-votes';
 import { formatDate,formatNumber } from '../design-system/format';
+import { paths } from '../navigation/routes';
 type Snapshot={parliament?:ParliamentaryCoverage;boe?:BoeReviewCoverage};
-export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalReviewedOn,inventoryReviewedOn,partial}:{votes:readonly CongressVote[]|undefined;scopeCounts?:ScopeCounts;checkedOn?:string;legalReviewedOn?:string;inventoryReviewedOn?:string;partial?:boolean}) {
+export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalReviewedOn,inventoryReviewedOn,partial,detailed=false}:{detailed?:boolean;votes:readonly CongressVote[]|undefined;scopeCounts?:ScopeCounts;checkedOn?:string;legalReviewedOn?:string;inventoryReviewedOn?:string;partial?:boolean}) {
   const [snapshot,setSnapshot]=useState<Snapshot>();
   const [loading,setLoading]=useState(false);
   async function load(){
@@ -32,21 +33,24 @@ export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalRe
       : !snapshot.parliament ? 'el informe del Congreso' : 'el informe del BOE'
     : null;
   const formattedDate = (date: string | null | undefined) => date ? <time dateTime={date}>{formatDate(date)}</time> : 'No disponible';
-  return <details className="right-disclosure documentary-coverage">
+  return <details className="right-disclosure documentary-coverage" onToggle={event=>{
+    if(detailed&&event.target===event.currentTarget&&event.currentTarget.open&&!snapshot&&!loading)void load();
+  }}>
     <summary>Cobertura y calidad de los datos</summary>
     <div className="coverage-overview">
-      <p className="coverage-intro">Recogemos votaciones del Congreso desde 2020 que pueden afectar a tus derechos, obligaciones o prestaciones. <strong>La cobertura es parcial.</strong></p>
-      {votes ? <>
-        <dl className="vote-documentary-facts coverage-key-facts">
-          <div><dt>Última votación incluida</dt><dd>{formattedDate(lastVote)}</dd></div>
-          <div><dt>Votaciones disponibles en la web</dt><dd>{formatNumber(votes.length)}</dd></div>
-        </dl>
-        {partial && <p className="coverage-note">Solo se ha cargado una parte de las fichas. Las cifras corresponden a las que puedes consultar ahora.</p>}
-      </> : <p className="coverage-note">No se pueden confirmar los recuentos sin los datos del catálogo.</p>}
-      <p className="coverage-note">Una votación no basta para saber si una medida está en vigor. Consulta la situación jurídica en su ficha.</p>
+      <p className="coverage-intro">Votaciones del Congreso desde 2020 que pueden afectar a tus derechos, obligaciones o prestaciones. No incluye el Senado ni los trámites internos.</p>
+      <dl className="vote-documentary-facts coverage-key-facts">
+        <div><dt>Última votación incluida</dt><dd>{formattedDate(lastVote)}</dd></div>
+        {detailed && votes && <div><dt>Votaciones disponibles en la web</dt><dd>{formatNumber(votes.length)}</dd></div>}
+      </dl>
+      <p className="coverage-note"><strong>Qué falta:</strong> todavía no están todas las votaciones relevantes{votes?.some(vote=>!vote.groups.length) ? ' y algunas fichas no incluyen el voto por grupo' : ''}.</p>
+      {detailed
+        ? <>{!votes ? <p className="coverage-note">No se pueden confirmar los recuentos sin los datos del catálogo.</p>
+          : partial && <p className="coverage-note">Solo se ha cargado una parte de las fichas. Las cifras corresponden a las que puedes consultar ahora.</p>}
+          <p className="coverage-note">Una votación no basta para saber si una medida está en vigor. Consulta la situación jurídica en su ficha.</p></>
+        : <p className="coverage-sources-link"><a href={paths.sources}>Ver fuentes y criterios</a></p>}
     </div>
-    <details className="right-disclosure coverage-detail" onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open&&!snapshot&&!loading)void load();}}>
-      <summary>Ver detalle de cobertura y revisión</summary>
+    {detailed && <div className="coverage-detail">
       <h3>Fechas de consulta y revisión</h3>
       <dl className="vote-documentary-facts">
         <div><dt>Última consulta automática del Congreso</dt><dd>{formattedDate(checkedOn)}</dd></div>
@@ -94,6 +98,6 @@ export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalRe
         <p>No se pudo cargar {missingReport}. Lo que no está disponible no se puede confirmar.</p>
         <button className="button" type="button" disabled={loading} onClick={()=>void load()}>Volver a consultar</button>
       </div>}
-    </details>
+    </div>}
   </details>;
 }

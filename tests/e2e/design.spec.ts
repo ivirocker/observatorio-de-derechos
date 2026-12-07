@@ -202,9 +202,7 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
   await expect(hero.getByText('Última consulta automática', { exact: false })).toHaveCount(0);
   await expect(hero.locator('.vote-home-metrics dd').nth(1)).toHaveText('2020');
   const count = hero.locator('.vote-home-metrics dd').first();
-  const actualCount = page.locator('.documentary-coverage dt').filter({hasText:'Votaciones disponibles en la web'}).locator('..').locator('dd');
-  await expect(actualCount).toHaveText(/^[0-9.,]+$/);
-  await expect(count).toHaveText((await actualCount.textContent())!);
+  await expect(count).toHaveText(/^[1-9][0-9.]*$/);
   const pairs = ['ink','accent','muted'].flatMap(foreground => ['bg','end'].map(background => [foreground,background] as const));
   for (const width of [320,390,800,1440]) {
     await page.setViewportSize({width,height:844});
@@ -275,9 +273,11 @@ test('cobertura documental queda entre el encabezado y los filtros', async ({ pa
     expect(layout.gaps[4]).toBeLessThan(layout.gaps[0]!);
     await coverage.locator(':scope > summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
-    await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toBeVisible();
+    await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toHaveCount(0);
+    await expect(coverage.locator('details')).toHaveCount(0);
+    await expect(coverage.getByRole('link', { name: 'Ver fuentes y criterios' })).toHaveAttribute('href', '#/fuentes');
     await expect(coverage.getByText('Última votación incluida', { exact: true })).toBeVisible();
-    await expect(coverage.getByText('Última consulta automática del Congreso', { exact: true })).toBeHidden();
+    await expect(coverage.getByText('Última consulta automática del Congreso', { exact: true })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator(':scope > summary').click();
     await expect(coverage).toHaveJSProperty('open', false);

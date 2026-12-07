@@ -514,4 +514,8 @@ El panel de cobertura pasa entre la cabecera y los filtros de Votaciones y manti
 
 ## Cobertura más fácil de consultar — 2026-12-07
 
-El desplegable compartido en Votaciones y Fuentes muestra primero alcance parcial, última votación incluida y fichas disponibles. El detalle conserva las fechas de revisión, los desgloses y los informes, sin contar como cero lo que no se pudo cargar. Consultar el resumen no descarga los dos informes. En el detalle solo se reintenta la fuente que falló. Sin cambios en los datos ni automatizaciones. Candidato sin publicar; requiere autorización sobre el head probado.
+El desplegable compartido en Votaciones y Fuentes muestra primero alcance parcial, última votación incluida y fichas disponibles. El detalle conserva las fechas de revisión, los desgloses y los informes, sin contar como cero lo que no se pudo cargar. Consultar el resumen no descarga los dos informes. En el detalle solo se reintenta la fuente que falló. Sin cambios en los datos ni automatizaciones. Publicado mediante la [PR 82](https://github.com/ivirocker/observatorio-de-derechos/pull/82), revisión pública `7a2021aaf298490d32e3e99aa17e204701ecd114`, verificada a 390 px en el [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47921881077).
+
+## Cobertura esencial en Votaciones — 2026-12-07
+
+Se elimina el desplegable anidado y el total repetido. Votaciones presenta directamente el alcance, las lagunas y la fecha de la última votación incluida. El enlace a Fuentes conserva las fechas, el desglose por año y tema y los informes; al abrir allí se muestra directamente el detalle. El resumen de Votaciones no descarga esos informes. Sin cambios en los datos ni automatizaciones. Candidato sin publicar; requiere autorización sobre el head probado.
