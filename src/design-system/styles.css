@@ -1558,7 +1558,6 @@ details.right-disclosure > summary, details.topic-picker > summary, details.vote
 .topic-picker-kicker { display:block; font-size:.72rem; color:var(--muted); line-height:1.2; margin-block-end:.3rem; }
 .topic-picker-current { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .55rem; line-height:1.35; }
 .topic-picker-current svg { flex:none; color:var(--vote-indigo); }
-.topic-count-guide { margin: 0 0 .65rem; color: var(--muted); font-size: .82rem; line-height: 1.4; }
 .topic-picker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%, max(7.5rem, 17%)),1fr)); gap:.45rem; }
 .topic-picker-grid .topic-shortcut { align-content:start; }
 main .field select { border-radius: .6rem; }

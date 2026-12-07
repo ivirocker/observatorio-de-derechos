@@ -83,7 +83,6 @@ export function TopicDropdown(props: TopicOptions) {
       </span>
     </summary>
     <div className="topic-picker-content">
-      <p className="topic-count-guide">Cada número indica cuántas votaciones coinciden con ese tema y los demás filtros. Una votación puede aparecer en varios temas.</p>
       <section className="topic-shortcuts" aria-labelledby="topic-shortcuts-heading">
         <div className="topic-shortcuts-heading">
           <h2 id="topic-shortcuts-heading">Accesos rápidos</h2>

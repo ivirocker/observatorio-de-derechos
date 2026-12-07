@@ -136,7 +136,7 @@ test('los accesos rápidos por temas sincronizan selección, recuento y filtros 
   await expect(selectedTopic(page)).toHaveText('Todos los temas');
   await expect(topic.locator('summary')).not.toContainText(/\(\d+\)/);
   await openTopicPanel(page);
-  await expect(topic.getByText('Cada número indica cuántas votaciones', { exact: false })).toBeVisible();
+  await expect(topic.getByText('Cada número indica cuántas votaciones', { exact: false })).toHaveCount(0);
   await expect(shortcuts.getByRole('button')).toHaveCount(9);
   await expect(topic.getByRole('group', { name: 'Resto de temas', exact: true }).getByRole('button')).toHaveCount(19);
   const ids = await topic.locator('button[data-topic]').evaluateAll(buttons => buttons.map(button => button.getAttribute('data-topic')));
