@@ -64,7 +64,9 @@ def measure(label, cache, out, budget):
             raise RuntimeError("benchmark request budget exhausted")
         budget[0] += 1
         counts["networkRequests"] += 1
-        return original_open(*args, **kwargs)
+        response = original_open(*args, **kwargs)
+        response.read = timed("networkRead", response.read)
+        return response
     original_read = source_cache.read_cached
     def read(*args, **kwargs):
         value = original_read(*args, **kwargs, directory=cache)
@@ -85,6 +87,7 @@ def measure(label, cache, out, budget):
     report = json.loads((ROOT / "audit-lote-18/nominal-report.json").read_text())
     integrity(report)
     (out / (label + ".json")).write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    timings["otherProcessing"] = max(0.0, total - sum(timings.values()))
     return report, {"totalSeconds": total, "stagesSeconds": timings, **counts}
 
 
@@ -125,6 +128,16 @@ class Tests(unittest.TestCase):
     def test_wrong_count(self):
         warm = self.fixture(True)
         warm[0]["individualComparison"]["matched"] -= 1
+        with self.assertRaises(ValueError):
+            compare(self.fixture(False), warm)
+    def test_group_mismatch(self):
+        warm = self.fixture(True)
+        warm[0]["groupCountsMatch"] = False
+        with self.assertRaises(ValueError):
+            compare(self.fixture(False), warm)
+    def test_duplicate_act(self):
+        warm = self.fixture(True)
+        warm[0] = warm[1]
         with self.assertRaises(ValueError):
             compare(self.fixture(False), warm)
     def test_wrong_cache(self):
