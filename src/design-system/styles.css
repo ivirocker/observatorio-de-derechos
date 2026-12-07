@@ -1508,3 +1508,56 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 :root:not([data-theme='dark']) :is(.news-filter-panel, .news-periods .button, .comparison-options, .personal-data, .vote-more) {
   border-color: var(--control-line);
 }
+
+/* Controles de filtro e información: misma jerarquía, detalle nativo y señal de apertura. */
+:where(details.right-disclosure, details.topic-picker, details.vote-more-filters, details.record-disclosure, details.table-disclosure, details.comparison-tally) > summary {
+  list-style: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-block-size: 2.75rem;
+  padding: .65rem 2.35rem .65rem .8rem;
+  border: 1px solid var(--control-line);
+  border-radius: .6rem;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+:where(details.right-disclosure, details.topic-picker, details.vote-more-filters, details.record-disclosure, details.table-disclosure, details.comparison-tally) > summary::-webkit-details-marker { display: none; }
+:where(details.right-disclosure, details.topic-picker, details.vote-more-filters, details.record-disclosure, details.table-disclosure, details.comparison-tally) > summary::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: .9rem;
+  inset-block-start: 50%;
+  inline-size: .45rem;
+  block-size: .45rem;
+  border-inline-end: .12rem solid currentColor;
+  border-block-end: .12rem solid currentColor;
+  color: var(--vote-indigo);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+:where(details.right-disclosure, details.topic-picker, details.vote-more-filters, details.record-disclosure, details.table-disclosure, details.comparison-tally) > summary:hover,
+:where(details.right-disclosure, details.topic-picker, details.vote-more-filters, details.record-disclosure, details.table-disclosure, details.comparison-tally)[open] > summary {
+  background: var(--vote-panel);
+  border-color: var(--vote-indigo);
+  color: var(--vote-indigo);
+  text-decoration: none;
+}
+:where(details.right-disclosure, details.topic-picker, details.vote-more-filters, details.record-disclosure, details.table-disclosure, details.comparison-tally)[open] > summary::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+details.right-disclosure > summary, details.topic-picker > summary, details.vote-more-filters > summary {
+  padding-inline: .8rem 2.35rem;
+}
+.vote-detail details.right-disclosure > summary { padding-inline: .8rem 2.35rem; }
+.header-menu-disclosure[open] > summary { background: var(--vote-panel); color: var(--vote-indigo); border-radius: .55rem; }
+.topic-picker { min-inline-size: 0; inline-size: 100%; }
+.topic-picker-kicker { display:block; font-size:.72rem; color:var(--muted); line-height:1.2; margin-block-end:.3rem; }
+.topic-picker-current { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .55rem; line-height:1.35; }
+.topic-picker-current svg { flex:none; color:var(--vote-indigo); }
+.topic-picker-count { color:var(--muted); font-variant-numeric:tabular-nums; }
+.topic-picker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%, max(7.5rem, 17%)),1fr)); gap:.45rem; padding-block-start:.6rem; }
+.topic-picker-grid .topic-shortcut { align-content:start; }
+main .field select { border-radius: .6rem; }
+main .field select:hover { border-color: var(--vote-indigo); }

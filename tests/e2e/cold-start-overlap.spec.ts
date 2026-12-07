@@ -14,5 +14,5 @@ test('prepara solo la vista activa sin esperar al manifiesto de datos', async ({
     expect(unrelated).toEqual([]);
   } finally { release(); }
   await expect(page.getByRole('heading',{name:'Votaciones del Congreso'})).toBeVisible();
-  await expect(page.getByRole('combobox',{name:'Tema',exact:true})).toBeVisible();
+  await expect(page.locator('.topic-picker > summary')).toBeVisible();
 });
