@@ -481,3 +481,7 @@ Se publicó únicamente [#74](https://github.com/ivirocker/observatorio-de-derec
 ## ID 15 · Novedades sin consultar — 2026-12-07
 
 [PR 77](https://github.com/ivirocker/observatorio-de-derechos/pull/77) separada de otras mejoras, implementación `c3e1e7ee9c219299a29e2b1871cb7cbd516ec808`. [Alcance, decisión local y pruebas](ID15_NOVEDADES.md); [registro de 40 IDs](IMPROVEMENTS_CONTROL.json). Mantiene las 48 fichas de partida, el diseño de Novedades, enlaces y adquisición. Sin cuentas ni cambios del Auditor. Consulta el head de entrega y sus comprobaciones en la PR. No integrar, publicar ni desplegar sin autorización expresa posterior del head exacto.
+
+## Publicación exclusiva de la PR 77 · 2026-12-07
+
+Iván autorizó solo la [PR 77](https://github.com/ivirocker/observatorio-de-derechos/pull/77), head `f7abe21177221d99b8dedfb3b872b61385bb85f6`. El [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47881234446) sirvió la revisión exacta `98d6212a9b59b331e33b5e438e21ae4c24e8cb25` a las `2026-12-07T17:41:59Z`. La aplicación, la memoria y la matriz Chromium/Firefox/WebKit pasaron sobre el head autorizado (runs 47878316093, 47878316288, 47878316335). Verificación HTTPS independiente en Chromium emulado a 320 px, tema oscuro y texto al 200 %: primera visita sin contador; en un perfil de prueba, 48 pendientes, 47 tras abrir la primera ficha, cero tras marcar todas, y estado persistente tras recargar. El catálogo conserva 48 fichas. Sin nueva adquisición, cambios en datos, cuotas ni Auditor; no se integraron otras PR.

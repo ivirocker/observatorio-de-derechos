@@ -176,6 +176,28 @@
       "implementationSha": "c3e1e7ee9c219299a29e2b1871cb7cbd516ec808",
       "note": "El head de entrega se consulta en la PR; el SHA de implementación no cambia al agregar el propio registro.",
       "publication": "No autorizada."
+    },
+    {
+      "id": "ID-15/publicacion-77",
+      "selectedIds": [
+        15
+      ],
+      "authorizationDate": "2026-12-07",
+      "publication": "Autorización expresa consumida exclusivamente para la PR 77.",
+      "pr": 77,
+      "headAutorizado": "f7abe21177221d99b8dedfb3b872b61385bb85f6",
+      "revisionPublica": "98d6212a9b59b331e33b5e438e21ae4c24e8cb25",
+      "run": 47881234446,
+      "completedAt": "2026-12-07T17:41:59Z",
+      "httpsVerified": true,
+      "checks": [
+        47878316093,
+        47878316288,
+        47878316335
+      ],
+      "unitIntegrationPassed": 262,
+      "e2ePassed": 156,
+      "publicCatalogCount": 48
     }
   ],
   "items": [
@@ -397,12 +419,12 @@
       "id": 15,
       "seccion": "Novedades",
       "titulo": "Señalar novedades desde la última visita",
-      "estadoAnterior": "pendiente",
-      "estadoActual": "verificada",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Media",
       "dificultad": "Media",
       "evidenciaAnterior": "Comprobar comportamiento existente",
-      "publicacion": "No autorizada. No integrada ni desplegada.",
+      "publicacion": "Autorizada y publicada exclusivamente la PR 77. Autorización consumida.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Solo ID 15: novedades sin consultar y su contador en la barra inferior. Implementación y pruebas.",
       "cambios": [
@@ -428,7 +450,17 @@
         "Estado por navegador; no se puede conservar si el almacenamiento está bloqueado o se borra.",
         "No se infiere la primera publicación. No verificado en dispositivos físicos."
       ],
-      "controlesPublicacion": "Consultar CI del head exacto y obtener autorización expresa; la verificación funcional no es una autorización."
+      "controlesPublicacion": "Autorización expresa y tres controles del head exacto; comprobación pública HTTPS independiente.",
+      "headAutorizado": "f7abe21177221d99b8dedfb3b872b61385bb85f6",
+      "revisionPublica": "98d6212a9b59b331e33b5e438e21ae4c24e8cb25",
+      "deployRun": 47881234446,
+      "publicadaEn": "2026-12-07T17:41:59Z",
+      "httpsVerified": true,
+      "checks": [
+        47878316093,
+        47878316288,
+        47878316335
+      ]
     },
     {
       "id": 16,

@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## 2026-12-07 · Novedades sin consultar (ID 15, en revisión)
+## 2026-12-07 · Novedades sin consultar (ID 15, publicado en la PR 77)
 
 - Etiqueta «Nueva», filtro y marcado masivo. La barra inferior cuenta fichas nuevas por identidad en este navegador, no eventos de los últimos siete días. El primer catálogo completo sirve de referencia y las correcciones no reabren fichas conocidas.
 
