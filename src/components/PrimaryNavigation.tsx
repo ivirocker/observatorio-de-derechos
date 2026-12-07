@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isVoteTopic } from '../../shared/model/vote-topics.ts';
-import type { NewsInput } from './NavigationNewsCount';
+import NavigationNewsCount from './NavigationNewsCount';
 import { readSearchValue } from '../data/search-criteria';
 import { pageParams, parseRoute, paths, withParams, type Route } from '../navigation/routes';
 
 type Section = 'votes' | 'compare' | 'news' | 'following';
-const NavigationNewsCount = lazy(() => import('./NavigationNewsCount'));
 
 const sections = [
   { id: 'votes', label: 'Votaciones', name: 'Votaciones' },
@@ -35,8 +34,8 @@ function NavigationIcon({ section }: { section: Section }) {
 }
 
 
-export function PrimaryNavigation({ route, hash, params, newsInput }: {
-  route: Route; hash: string; params: URLSearchParams; newsInput?: NewsInput;
+export function PrimaryNavigation({ route, hash, params, newsCount, newsPartial }: {
+  route: Route; hash: string; params: URLSearchParams; newsCount: number; newsPartial: boolean;
 }) {
   const navigation = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -84,9 +83,10 @@ export function PrimaryNavigation({ route, hash, params, newsInput }: {
       {sections.map(({ id, label, name }) => <a key={id} href={targets[id]} className="primary-nav-link"
         aria-label={name}
         aria-current={active === id ? (listPage || route.page === id ? 'page' : 'location') : undefined}
-        aria-describedby={id === 'news' && newsInput ? 'primary-news-description' : undefined}>
-        <span className="primary-nav-icon"><NavigationIcon section={id}/>{id === 'news' && newsInput && <Suspense fallback={<span id="primary-news-description" className="primary-nav-sr">Consultando novedades de los últimos 7 días</span>}><NavigationNewsCount input={newsInput}/></Suspense>}</span>
+        aria-describedby={id === 'news' && newsCount > 0 ? 'primary-news-description' : undefined}>
+        <span className="primary-nav-icon"><NavigationIcon section={id}/></span>
         <span className="primary-nav-label">{label}</span>
+        {id === 'news' && newsCount > 0 && <NavigationNewsCount count={newsCount} partial={newsPartial}/>}
       </a>)}
     </div>
   </nav>;

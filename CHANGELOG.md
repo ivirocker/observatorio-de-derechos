@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-07 · Novedades sin consultar (ID 15, en revisión)
+
+- Etiqueta «Nueva», filtro y marcado masivo. La barra inferior cuenta fichas nuevas por identidad en este navegador, no eventos de los últimos siete días. El primer catálogo completo sirve de referencia y las correcciones no reabren fichas conocidas.
+
 ## 2026-12-07 · Correcciones de la revisión de fichas y secciones
 
 - Distingue la continuidad del ingreso mínimo vital de la derogación de su decreto inicial, las fechas de la reforma del subsidio y el inicio de un trámite frente a la aprobación de una ley.

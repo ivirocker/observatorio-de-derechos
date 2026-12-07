@@ -2,7 +2,8 @@ import { defineConfig } from '@playwright/test';
 
 // Keep the extended matrix separate from the daily acquisition/deployment suite.
 export default defineConfig({
-  testDir: './tests/responsive',
+  testDir: './tests',
+  testMatch: ['**/responsive/*.spec.ts', '**/e2e/unread-news.spec.ts'],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   workers: 2,

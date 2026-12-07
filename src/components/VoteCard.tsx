@@ -144,9 +144,9 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
       {!news && vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
     </div>}
     <div className="card-meta">
-      {news ? <span className="news-kind">{outsideNewsPeriod ? 'Votación anterior al periodo' : news.milestone ?? newsTypes[news.kind]}</span> : <span>{vote.stage}</span>}
+      {news ? <span className="news-kind">{outsideNewsPeriod ? 'Votación anterior al periodo' : news.id.startsWith('unread:') ? 'Ficha del archivo · fecha de votación' : news.milestone ?? newsTypes[news.kind]}</span> : <span>{vote.stage}</span>}
       <CardDate date={news?.date ?? vote.date}/>
-      {newNewsEntry && <span className="news-new-entry" title="Incorporación reciente acreditada en el registro; no es la fecha de la votación.">Nueva ficha</span>}
+      {newNewsEntry && <span className="news-new-entry" title="Ficha incorporada al catálogo disponible desde tu referencia local, aún sin consultar.">Nueva</span>}
     </div>
     <CardTopic vote={vote}/>
     {news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}

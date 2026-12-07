@@ -163,6 +163,19 @@
         76
       ],
       "report": "https://github.com/ivirocker/observatorio-de-derechos/blob/e8adbce0844ca3c8399cf7a0f4fdcb9ca5e41b0e/docs/MEJ_002_RESUME.md"
+    },
+    {
+      "id": "ID-15",
+      "selectedOn": "2026-12-07",
+      "selectedIds": [
+        15
+      ],
+      "baseSha": "f2d4f5e654a6b3e5cd60d22fb696ded9bee57616",
+      "pr": 77,
+      "prUrl": "https://github.com/ivirocker/observatorio-de-derechos/pull/77",
+      "implementationSha": "c3e1e7ee9c219299a29e2b1871cb7cbd516ec808",
+      "note": "El head de entrega se consulta en la PR; el SHA de implementación no cambia al agregar el propio registro.",
+      "publication": "No autorizada."
     }
   ],
   "items": [
@@ -384,12 +397,38 @@
       "id": 15,
       "seccion": "Novedades",
       "titulo": "Señalar novedades desde la última visita",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "pendiente",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "verificada",
       "prioridad": "Media",
       "dificultad": "Media",
       "evidenciaAnterior": "Comprobar comportamiento existente",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "No autorizada. No integrada ni desplegada.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Solo ID 15: novedades sin consultar y su contador en la barra inferior. Implementación y pruebas.",
+      "cambios": [
+        "Referencia inicial por identidades; etiqueta Nueva, filtro y marcado individual y masivo.",
+        "Estado local; recuento en tiempo real, sin duplicados, con 99+ y señal de parcialidad.",
+        "Identidad distinta del hito y de su fecha; correcciones sin aviso de ficha nueva."
+      ],
+      "evidencia": [
+        "docs/ID15_NOVEDADES.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/pull/77",
+        "https://github.com/ivirocker/observatorio-de-derechos/pull/77/checks"
+      ],
+      "pruebas": [
+        "Lint, TypeScript, validación de datos y build Pages",
+        "262 Vitest y 156 Playwright Chromium locales; 6 Firefox y 6 WebKit específicos",
+        "6 unittest de CI",
+        "Matriz ampliada de GitHub: consultar controles del head de entrega"
+      ],
+      "pr": 77,
+      "implementationSha": "c3e1e7ee9c219299a29e2b1871cb7cbd516ec808",
+      "pendientes": [],
+      "limitaciones": [
+        "Estado por navegador; no se puede conservar si el almacenamiento está bloqueado o se borra.",
+        "No se infiere la primera publicación. No verificado en dispositivos físicos."
+      ],
+      "controlesPublicacion": "Consultar CI del head exacto y obtener autorización expresa; la verificación funcional no es una autorización."
     },
     {
       "id": 16,

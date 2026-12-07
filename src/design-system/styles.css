@@ -1083,15 +1083,15 @@ summary:hover { text-decoration: underline; }
 .primary-nav-icon { display: grid; place-items: center; min-height: 1.5rem; }
 .primary-nav-icon > svg { flex: none; }
 .primary-nav-label { max-width: 100%; overflow-wrap: anywhere; }
-.primary-nav-news { position: absolute; top: .2rem; right: .2rem; display: flex; flex-direction: column; align-items: center; line-height: 1; pointer-events: none; }
-.primary-nav-news .news-entry-count { min-inline-size: 1.15rem; min-block-size: 1.15rem; padding: 0 .23rem; font-size: .63rem; background: var(--vote-indigo); color: var(--paper); }
-.primary-nav-partial { font-size: .52rem; color: var(--ink); margin-top: .12rem; }
+.primary-nav-news { display: inline-flex; align-items: center; justify-content: center; max-inline-size: 100%; }
+.primary-nav-news .news-entry-count { min-inline-size: 1.15rem; min-block-size: 1.15rem; padding: 0 .23rem; font-size: .68rem; background: var(--vote-indigo); color: var(--paper); }
+.primary-nav-grid:has(.primary-nav-news) .primary-nav-link { display: grid; grid-template-rows: auto auto 1fr; align-items: start; justify-items: center; align-content: start; }
 .primary-nav-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 760px) {
   .primary-nav { padding-block-start: .55rem; }
   .primary-nav-grid { gap: .5rem; }
   .primary-nav-link { flex-direction: row; gap: .5rem; min-height: 3.1rem; padding: .55rem .65rem; }
-  .primary-nav-link:has(.primary-nav-news) { padding-inline-end: 1.65rem; }
+  .primary-nav-grid:has(.primary-nav-news) .primary-nav-link { display: flex; flex-wrap: wrap; align-items: center; align-content: center; }
 }
 @media print {
   .site-header { position: static; }
@@ -1490,3 +1490,8 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 .personal-import input[type="file"]::file-selector-button {
   max-inline-size: 100%; font: inherit; white-space: normal; padding: .2em .35em;
 }
+
+.news-unread-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; }
+.news-unread-controls label { display: flex; align-items: flex-start; gap: .45rem; }
+.news-unread-controls input { flex: none; }
+.news-unread-controls button[aria-disabled=true] { opacity: .7; cursor: default; }
