@@ -106,6 +106,49 @@
       "publicCatalogCount": 48
     },
     {
+      "id": "MEJ-002",
+      "selectedOn": "2026-12-07",
+      "selectedIds": [
+        11,
+        35,
+        38,
+        40,
+        32,
+        37
+      ],
+      "baseSha": "392cf9f47919bb86dff0e6b8ce372e6af0ac5f52",
+      "liveRevisionAtStart": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+      "prRegistro": 70,
+      "prCandidatas": [
+        {
+          "pr": 71,
+          "shaExacto": "47bcd8b956ef3f54f19e1c6376189c1fb673491c",
+          "ids": [
+            11,
+            35
+          ]
+        },
+        {
+          "pr": 72,
+          "shaExacto": "d5616821f8d24172c3582c5a424fff937252f832",
+          "ids": [
+            38,
+            40
+          ]
+        },
+        {
+          "pr": 73,
+          "shaExacto": "606f4535338d4e87aa5ee58b46e4d453ac2addc2",
+          "ids": [
+            32
+          ]
+        }
+      ],
+      "additionalCostEUR": 0,
+      "publication": "NO AUTORIZADA. No integrar, publicar ni desplegar. La PR 68 queda solo como evidencia histórica.",
+      "informe": "docs/MEJ_002_REPORT.md"
+    },
+    {
       "id": "MEJ-002/publicacion-73",
       "selectedIds": [
         32
@@ -133,6 +176,49 @@
       ],
       "decision72": "No autorizada por condición incumplida: 40 verificado en borrador, 38 sigue en ejecución. 805 votaciones localizadas sin resultado; ningún cambio de la PR 72 se integró.",
       "report": "https://github.com/ivirocker/observatorio-de-derechos/blob/7e11894397b4a0b6050ca63fd0aa933556b730ae/docs/MEJ_002_REPORT.md"
+    },
+    {
+      "id": "MEJ-002/reanudacion-2026-12-07",
+      "selectedOn": "2026-12-07",
+      "selectedIds": [
+        11,
+        35,
+        38,
+        40,
+        32,
+        37
+      ],
+      "baseSha": "232f7d6d0c152d8386beac87bd5b5b38749463ed",
+      "revisionPublica": "b2b1689a7565c54347fb37d0e768385eda400cfa",
+      "ramaRegistro": "docs/mej-002-reanudacion",
+      "prCandidatas": [
+        {
+          "pr": 71,
+          "shaExacto": "d509230f97557619975dc6193a47276cfd838d4b",
+          "ids": [
+            11,
+            35
+          ]
+        },
+        {
+          "pr": 74,
+          "shaExacto": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+          "ids": [
+            40
+          ]
+        },
+        {
+          "pr": 75,
+          "shaExacto": "38f2555acadb9fdf9b1a619c5b24f346bc1cf97f",
+          "ids": [
+            38
+          ]
+        }
+      ],
+      "prCombinadaSoloReferencia": 72,
+      "additionalCostEUR": 0,
+      "publication": "No autorizada en esta intervención. No integrar, publicar ni desplegar. #73 ya había sido publicada por autorización previa.",
+      "informe": "docs/MEJ_002_RESUME.md"
     }
   ],
   "items": [
@@ -281,7 +367,7 @@
       "id": 11,
       "seccion": "Fichas individuales",
       "titulo": "Cotejar el texto exacto del acto",
-      "estadoAnterior": "pendiente",
+      "estadoAnterior": "en ejecución",
       "estadoActual": "en ejecución",
       "prioridad": "Alta",
       "dificultad": "Alta",
@@ -289,33 +375,38 @@
       "publicacion": "no autorizada",
       "descripcion": "Cotejo del texto exacto de iniciativas, enmiendas y decisiones con su evidencia oficial.",
       "fechaSeleccion": "2026-12-07",
-      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
-      "resultado": "parcial; fuera del candidato de publicación PR 69",
+      "alcanceAutorizado": "Continuación MEJ-002, implementación y pruebas; no integrar, publicar ni desplegar.",
+      "resultado": "Avance comprobado; cierre global pendiente",
       "preexistente": "El registro ya distingue resultado, documentos y alcance de la ficha; hay una cola de textos exactos pendientes.",
-      "cambios": "Contextualiza las tres enmiendas de devolución de jornada y añade el ejemplo cotejado de la enmienda 245 de eutanasia, manteniendo explícito el resto del bloque pendiente. En el seguimiento se cotejó la redacción exacta y el umbral de la enmienda 86 del expediente XIV 121/000134.",
+      "cambios": "Aclaradas las condiciones de instrucciones previas y el plazo de denegación, la fase Comisión/Pleno de clínicas y la votación de conjunto del RDL 7/2023.",
       "evidencias": [
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d509230f97557619975dc6193a47276cfd838d4b/docs/MEJ_002_DOCUMENTARY.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/47bcd8b956ef3f54f19e1c6376189c1fb673491c/docs/MEJ_002_DOCUMENTARY.md",
         "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-2.PDF#page=1",
         "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-135.PDF#page=158",
         "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
         "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62"
       ],
-      "pruebas": [
-        "tests/unit/congress-explanations.test.ts",
-        "tests/e2e/parliamentary.spec.ts",
-        "tests/unit/citizen-vote-summary.test.ts",
-        "tests/unit/congress-ai-review.test.ts"
-      ],
-      "pr": 68,
-      "shaExacto": "f870a26b50843ed84e087ef930e5746786d5e472",
+      "pruebas": {
+        "vitestLocal": 259,
+        "playwrightDirigidoLocal": 28,
+        "lintTiposDatosPages": "correctos",
+        "aplicacionGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507413",
+        "resultadoAplicacionGitHub": "success",
+        "memoriaGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507343"
+      },
+      "pr": 71,
+      "shaExacto": "d509230f97557619975dc6193a47276cfd838d4b",
       "bloqueos": [
-        "KI-012: quedan actos/documentos y enmiendas sin evidencia material suficiente; no se recertifica el corte histórico ni se reintentan fuentes aplazadas."
+        "Faltan las enmiendas individuales que se mantuvieron en clínicas y el cotejo completo de otros bloques."
       ],
       "ultimaComprobacion": {
         "fecha": "2026-12-07",
         "resultado": "Confirmada la enmienda 86: proponía 2.000 euros en lugar de 20.000; rechazada. Pendientes los restantes cotejos de actos y enmiendas.",
         "base": "9a8847649edc599e973b38562276042acd7b37e3",
         "pr": 68
-      }
+      },
+      "fechaIntervencion": "2026-12-07"
     },
     {
       "id": 12,
@@ -758,7 +849,7 @@
       "id": 35,
       "seccion": "Correcciones técnicas",
       "titulo": "Comprobar enlaces oficiales",
-      "estadoAnterior": "por comprobar",
+      "estadoAnterior": "en ejecución",
       "estadoActual": "en ejecución",
       "prioridad": "Alta",
       "dificultad": "Media",
@@ -766,33 +857,39 @@
       "publicacion": "no autorizada",
       "descripcion": "Revisa la pertinencia y legibilidad de fuentes oficiales, sin agotar cuotas ni repetir controles acreditados.",
       "fechaSeleccion": "2026-12-07",
-      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
-      "resultado": "parcial; fuera del candidato de publicación PR 69",
+      "alcanceAutorizado": "Continuación MEJ-002, implementación y pruebas; no integrar, publicar ni desplegar.",
+      "resultado": "Avance comprobado; cierre global pendiente",
       "preexistente": "Ya existían control de enlaces legibles, cotejos de red anteriores y distinción entre bloqueo, falta y fallo temporal.",
-      "cambios": "Añade localizadores oficiales precisos de las enmiendas de jornada y una versión oficial legible alternativa del mismo BOCG 46-8, sin retirar el PDF. Verifica los enlaces renderizados sin peticiones al Congreso ni al BOE desde la app. Se ancló el PDF original a la página 62 de las enmiendas del expediente de Cliente Financiero y se añadió el texto íntegro oficial equivalente.",
+      "cambios": "Nuevos localizadores oficiales y alternativa HTML. Tres nuevos accesos HEAD dieron 403, sin repeticiones.",
       "evidencias": [
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d509230f97557619975dc6193a47276cfd838d4b/docs/MEJ_002_DOCUMENTARY.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/47bcd8b956ef3f54f19e1c6376189c1fb673491c/docs/MEJ_002_DOCUMENTARY.md",
         "automation/history/audit-congress-links.ts",
         "shared/data/congress-explanation-notes.ts",
         "shared/data/reviewed-congress-facts.ts",
         "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62",
         "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-A-134-5.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_template=PUWTZDTT.fmt&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
       ],
-      "pruebas": [
-        "tests/unit/readable-sources.test.ts",
-        "tests/unit/congress-link-audit.test.ts",
-        "tests/e2e/readable-sources.spec.ts"
-      ],
-      "pr": 68,
-      "shaExacto": "f870a26b50843ed84e087ef930e5746786d5e472",
+      "pruebas": {
+        "vitestLocal": 259,
+        "playwrightDirigidoLocal": 28,
+        "lintTiposDatosPages": "correctos",
+        "aplicacionGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507413",
+        "resultadoAplicacionGitHub": "success",
+        "memoriaGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507343"
+      },
+      "pr": 71,
+      "shaExacto": "d509230f97557619975dc6193a47276cfd838d4b",
       "bloqueos": [
-        "Cuatro accesos HTTP directos al Congreso devolvieron 403; se cotejó el contenido indexado oficial, no la disponibilidad de red. Sin recotejo HTTP general de otras páginas o enlaces aplazados."
+        "Un 403 no acredita enlace roto. La disponibilidad directa sigue sin verificar; se respetó el aplazamiento del 13/12/2026."
       ],
       "ultimaComprobacion": {
         "fecha": "2026-12-07",
         "resultado": "Localizador preciso corroborado en el texto oficial indexado. Las dos representaciones respondieron HTTP 403 en este entorno; no se clasifican como rotas. Sin reintentos adicionales ni recotejo general.",
         "base": "9a8847649edc599e973b38562276042acd7b37e3",
         "pr": 68
-      }
+      },
+      "fechaIntervencion": "2026-12-07"
     },
     {
       "id": 36,
@@ -810,22 +907,83 @@
       "seccion": "Automatización y cobertura",
       "titulo": "Indicador documental por ficha",
       "estadoAnterior": "pendiente",
-      "estadoActual": "pendiente",
+      "estadoActual": "verificada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "Revisión previa; separar esenciales, no aplicables y complementos",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "Equivalente ya visible por PR 69; sin publicación propia.",
+      "descripcion": "Distinguir por ficha la información esencial verificada, pendiente o no aplicable y los complementos que no constan.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "MEJ-002: comprobar utilidad no cubierta por 10/28; no añadir un indicador redundante.",
+      "resultado": "Equivalencia verificada con 10/28. No se duplica código ni se cambia su publicación.",
+      "cambios": "Memoria de la comprobación; sin código ni datos.",
+      "evidencias": [
+        "docs/MEJ_002_DOCUMENTARY_INDICATOR.md",
+        "src/components/VoteDocumentationStatus.tsx",
+        "docs/FICHA_POLICY.md"
+      ],
+      "pruebas": [
+        "tests/unit/vote-documentation-status.test.ts",
+        "tests/e2e/vote-documentation-status.spec.ts",
+        "tests/e2e/parliamentary.spec.ts"
+      ],
+      "pr": 69,
+      "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+      "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+      "bloqueos": [],
+      "prRegistro": 70,
+      "comprobacionesLocales": {
+        "vitest": 2,
+        "playwright": 2,
+        "sinCambiosDeCodigo": true
+      }
     },
     {
       "id": 38,
       "seccion": "Automatización y cobertura",
       "titulo": "Completar cobertura histórica relevante",
-      "estadoAnterior": "pendiente",
-      "estadoActual": "pendiente",
+      "estadoAnterior": "en ejecución",
+      "estadoActual": "en ejecución",
       "prioridad": "Alta",
       "dificultad": "Alta",
       "evidenciaAnterior": "KNOWN_ISSUES.md KI-011; Congreso desde 2020",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "no autorizada",
+      "fechaSeleccion": "2026-12-07",
+      "descripcion": "Completar cobertura histórica relevante",
+      "alcanceAutorizado": "Continuación MEJ-002, implementación y pruebas; no integrar, publicar ni desplegar.",
+      "cambios": "Cuatro fichas candidatas, tres nuevas respecto al borrador combinado: vivienda, fiscalidad de ayudas, nacionalidad y enmiendas de 2024. Candidato de 52 fichas.",
+      "resultado": "Avance comprobado; cierre global pendiente",
+      "pr": 75,
+      "shaExacto": "38f2555acadb9fdf9b1a619c5b24f346bc1cf97f",
+      "bloqueos": [
+        "805 identidades localizadas sin resultado; universo total por materia desconocido. No se cierra la ampliación progresiva."
+      ],
+      "evidencias": [
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/38f2555acadb9fdf9b1a619c5b24f346bc1cf97f/docs/MEJ_002_HISTORICAL_NEXT.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d5616821f8d24172c3582c5a424fff937252f832/docs/MEJ_002_COVERAGE.md",
+        "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16824",
+        "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1614"
+      ],
+      "pruebas": {
+        "vitestLocal": 258,
+        "playwrightDirigidoLocal": 1,
+        "lintTiposDatosPages": "correctos",
+        "aplicacionGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857849408",
+        "resultadoAplicacionGitHub": "success",
+        "memoriaGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857849406"
+      },
+      "cobertura": {
+        "candidatasNuevas": 4,
+        "catalogo": [
+          48,
+          52
+        ],
+        "resultadosRecuperados": 234,
+        "identidadesLocalizadas": 1039,
+        "identidadesSinResultado": 805,
+        "adquisicionesNuevas": 0
+      },
+      "fechaIntervencion": "2026-12-07"
     },
     {
       "id": 39,
@@ -842,12 +1000,44 @@
       "id": 40,
       "seccion": "Automatización y cobertura",
       "titulo": "Visibilidad de cola y progreso de adquisición",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "pendiente",
+      "estadoAnterior": "verificada",
+      "estadoActual": "verificada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "Comprobar métricas existentes; sin cambiar cuotas ni reglas",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "no autorizada",
+      "fechaSeleccion": "2026-12-07",
+      "descripcion": "Visibilidad de cola y progreso de adquisición",
+      "alcanceAutorizado": "Continuación MEJ-002, implementación y pruebas; no integrar, publicar ni desplegar.",
+      "cambios": "Cola extraída desde main tras #73, independiente del histórico. 48 fichas intactas, sin peticiones nuevas.",
+      "resultado": "Candidato independiente verificado",
+      "pr": 74,
+      "shaExacto": "e0e90ed16a283e30bf89ae455ae4a058c96757ca",
+      "bloqueos": [
+        "Corte registrado, no seguimiento en directo. La comprobación de restauración conserva su tolerancia y comprueba la posición en el clic real."
+      ],
+      "evidencias": [
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/e0e90ed16a283e30bf89ae455ae4a058c96757ca/docs/MEJ_002_QUEUE_VERIFIED.md",
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/d5616821f8d24172c3582c5a424fff937252f832/docs/MEJ_002_COVERAGE.md"
+      ],
+      "pruebas": {
+        "vitestLocal": 258,
+        "playwrightDirigidoLocal": 26,
+        "lintTiposDatosPages": "correctos",
+        "aplicacionGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47858646164",
+        "resultadoAplicacionGitHub": "success",
+        "memoriaGitHub": "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47858646167",
+        "incidencia": "Dos intentos del head anterior fallaron al medir la posición de retorno. En el nuevo head se estabilizan las fuentes y se mide en el clic real, manteniendo el foco y la tolerancia; cuatro repeticiones locales correctas."
+      },
+      "corteCola": {
+        "fecha": "2026-12-07",
+        "trabajosConExitoEseDia": 40,
+        "fallosEseDia": 0,
+        "erroresAnteriores": 3,
+        "aplazados": 3,
+        "deltaBytesInformeSinComprimir": 280
+      },
+      "fechaIntervencion": "2026-12-07"
     }
   ],
   "candidate": {
