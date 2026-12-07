@@ -289,6 +289,52 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-filter-query { grid-column: 1 / -1; }
 .vote-filter-with-help { min-inline-size: 0; }
 .vote-filter-with-help .vote-topic-help { margin: .35rem 0 0; }
+/* Portada de Votaciones: mismo ritmo desde el encabezado hasta el acceso al listado. */
+.vote-index { --vote-intro-gap: clamp(.85rem, 2vw, 1.15rem); }
+.vote-index > :is(.documentary-coverage, .vote-coverage-placeholder, .vote-search, .vote-results-jump) {
+  margin-block: var(--vote-intro-gap) 0;
+}
+.vote-index > .documentary-coverage { border-block-start: 0; padding-block: 0; }
+.vote-index > .vote-search { border-radius: .6rem; }
+.vote-coverage-placeholder { min-block-size: 2.9rem; }
+.vote-index > .vote-list-heading { margin-block: var(--vote-intro-gap) .55rem; }
+.vote-index .vote-list-heading > .result-count { margin-block: 0; }
+.vote-index .vote-results-title { color: var(--ink); font: 680 1rem/1.35 var(--sans); }
+.vote-index > .vote-list { margin-block-start: 0; }
+@media (min-width: 64rem) {
+  .vote-index { --vote-intro-gap: .85rem; }
+  .vote-index > .vote-search { padding-block: 1rem; }
+}
+.vote-results-jump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: .65rem .8rem .65rem 1rem;
+  border: 1px solid var(--vote-indigo);
+  border-inline-start-width: .28rem;
+  border-radius: .6rem;
+  background: linear-gradient(110deg, var(--vote-panel), var(--paper));
+  color: var(--vote-indigo);
+  font: 680 1rem/1.35 var(--sans);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.vote-results-jump:hover { background: var(--vote-panel); }
+.vote-results-jump-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--vote-indigo);
+  color: var(--vote-panel);
+}
+@media print { .vote-results-jump { display: none; } }
 .vote-list-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
 
 .vote-active-filters { display: grid; gap: .35rem; margin-block: 0 .85rem; min-inline-size: 0; }

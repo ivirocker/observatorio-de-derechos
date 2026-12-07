@@ -25,7 +25,7 @@ const illustrations = {
 
 export function SectionHero({ title, kicker, lines, description, art, coverage, metrics }: {
   title: string; kicker: string; lines: readonly [string, string]; description: string;
-  art: keyof typeof illustrations; coverage: ReactNode;
+  art: keyof typeof illustrations; coverage?: ReactNode;
   metrics?: { label: string; values: readonly { label: string; value: ReactNode }[] };
 }) {
   return <header className="vote-index-header vote-home-hero section-hero" data-section-hero={art}>
@@ -49,6 +49,6 @@ export function SectionHero({ title, kicker, lines, description, art, coverage, 
     {metrics && <dl className="vote-home-metrics" aria-label={metrics.label}>
       {metrics.values.map(({label,value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>}
-    <p className="vote-coverage vote-home-coverage">{coverage}</p>
+    {coverage && <p className="vote-coverage vote-home-coverage">{coverage}</p>}
   </header>;
 }

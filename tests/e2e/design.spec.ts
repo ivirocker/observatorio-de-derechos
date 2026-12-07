@@ -198,7 +198,8 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
   await expect(heading).toBeVisible();
   await expect(hero.getByText('Lo que votan. Lo que te afecta.', {exact:true})).toBeVisible();
   await expect(hero.locator('svg')).toHaveAttribute('aria-hidden','true');
-  await expect(hero.locator('.vote-home-coverage')).toContainText('Cobertura parcial desde 2020');
+  await expect(hero.locator('.vote-home-coverage')).toHaveCount(0);
+  await expect(hero.getByText('Última consulta automática', { exact: false })).toHaveCount(0);
   await expect(hero.locator('.vote-home-metrics dd').nth(1)).toHaveText('2020');
   const count = hero.locator('.vote-home-metrics dd').first();
   const actualCount = page.locator('.documentary-coverage dt').filter({hasText:'Votaciones disponibles en la web'}).locator('..').locator('dd');
@@ -237,10 +238,11 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
 });
 
 
-test('cobertura documental queda fuera y debajo del cuadro completo de temas y filtros', async ({ page }) => {
-  for (const width of [320, 390, 1440]) {
+test('cobertura documental queda entre el encabezado y los filtros', async ({ page }) => {
+  for (const [width, colorScheme] of [[320, 'dark'], [390, 'light'], [1440, 'light'], [1440, 'dark']] as const) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('./');
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('./?layout=' + colorScheme);
     const explorer = page.locator('.vote-search');
     const coverage = page.locator('.documentary-coverage');
     await expect(explorer).toBeVisible();
@@ -248,14 +250,33 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     await expect(coverage).toHaveJSProperty('open', false);
     await expect(coverage).toHaveCount(1);
     const order = await coverage.evaluate(element => {
-      const explorer = document.querySelector('.vote-search')!;
-      return explorer.nextElementSibling === element && !explorer.contains(element);
+      return element.previousElementSibling?.matches('header[data-section-hero="votes"]') &&
+        element.nextElementSibling?.matches('.vote-search');
     });
     expect(order).toBe(true);
-    expect((await coverage.boundingBox())!.y).toBeGreaterThanOrEqual((await explorer.boundingBox())!.y + (await explorer.boundingBox())!.height - 1);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+    await expect(coverage).toHaveCSS('border-top-width', '0px');
+    await expect(coverage).toHaveCSS('padding-top', '0px');
+    await expect(coverage.locator('summary')).toHaveCSS('border-top-width', '1px');
+    const layout = await coverage.evaluate(element => {
+      const blocks = [
+        element.previousElementSibling!, element, element.nextElementSibling!,
+        document.querySelector('.vote-results-jump')!, document.querySelector('.vote-list-heading')!,
+        document.querySelector('.vote-list')!,
+      ].map(node => node.getBoundingClientRect());
+      return {
+        aligned: blocks.every(box => Math.abs(box.left - blocks[0]!.left) <= 1 && Math.abs(box.right - blocks[0]!.right) <= 1),
+        gaps: blocks.slice(1).map((box, index) => box.top - blocks[index]!.bottom),
+      };
+    });
+    expect(layout.aligned).toBe(true);
+    for (const gap of layout.gaps.slice(0, 4)) expect(gap).toBeCloseTo(layout.gaps[0]!, 0);
+    expect(layout.gaps[4]).toBeGreaterThan(0);
+    expect(layout.gaps[4]).toBeLessThan(layout.gaps[0]!);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
     await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toBeVisible();
+    await expect(coverage.getByText('Última consulta automática del Congreso registrada', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
@@ -264,6 +285,45 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
   }
 });
 
+
+test('el botón bajo los filtros lleva a las fichas sin cambiar la búsqueda', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const [theme, reducedMotion] of [['light', 'reduce'], ['dark', 'no-preference']] as const) {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion });
+    await page.goto('./?test-theme=' + theme + '#/parlamento?q=121%2F000058&year=2025');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    const jump = page.getByRole('button', { name: 'Ver fichas de votación' });
+    const results = page.locator('#vote-results-count');
+    await expect(jump).toBeVisible();
+    await expect(jump).toHaveAttribute('aria-controls', 'vote-results-count');
+    await expect(jump.locator('svg')).toHaveCount(1);
+    expect(await jump.evaluate(element => element.previousElementSibling?.matches('.vote-search'))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const before = page.url();
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(results).toBeFocused();
+    await expect(results).toHaveText('1 resultado');
+    await expect.poll(() => results.evaluate(element => {
+      const header = document.querySelector('.site-header')!.getBoundingClientRect();
+      const bottom = document.querySelector('.primary-nav')!.getBoundingClientRect().top;
+      const target = element.getBoundingClientRect();
+      return target.top >= header.bottom - 1 && target.bottom <= bottom + 1;
+    })).toBe(true);
+    await expect(page).toHaveURL(before);
+    await page.getByRole('searchbox').fill('sin coincidencias comprobables');
+    await expect(results).toHaveText('0 resultados');
+    await expect(jump).toHaveCount(0);
+    await page.getByRole('link', { name: 'Borrar filtros', exact: true }).click();
+    await expect(results).toHaveText('Votaciones');
+    await expect(jump).toBeVisible();
+    await expect(page.locator('.vote-home-metrics dd').first()).toHaveText(/^[1-9][0-9.]*$/);
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(results).toBeFocused();
+  }
+});
 
 test('títulos y accesos documentales tienen estilo editorial sin perder navegación ni foco', async ({ page }) => {
   for (const [width, colorScheme] of [[320, 'light'], [390, 'dark'], [1440, 'light']] as const) {
@@ -318,7 +378,8 @@ test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escri
       await expect(hero).toHaveAttribute('data-section-hero',variant);
       await expect(hero.getByRole('heading',{name,level:1,exact:true})).toBeVisible();
       await expect(hero.locator('.vote-home-art')).toHaveAttribute('aria-hidden','true');
-      await expect(hero.locator('.vote-home-coverage')).not.toBeEmpty();
+      if (variant === 'votes') await expect(hero.locator('.vote-home-coverage')).toHaveCount(0);
+      else await expect(hero.locator('.vote-home-coverage')).not.toBeEmpty();
       const visual=await hero.evaluate(el=>{
         const styles=getComputedStyle(el), title=getComputedStyle(el.querySelector('h1')!);
         return { appearance:{background:styles.backgroundImage, padding:styles.padding, radius:styles.borderRadius,

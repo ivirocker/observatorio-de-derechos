@@ -7,7 +7,7 @@ const path = './#/parlamento/votaciones/congreso-xv-130-10';
 
 test('abre el resultado de la devolución, su desglose y sus consecuencias legislativas', async ({ page }) => {
   await page.goto('./#/parlamento?q=121%2F000058&group=congreso-xv-popular&direction=for');
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('status')).toHaveText('1 resultado');
   await page.getByRole('link', { name: title }).click();
   await expect(page).toHaveURL(/parlamento\/votaciones\/congreso-xv-130-10\?volver=/);
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
@@ -76,7 +76,7 @@ test('los enlaces antiguos de grupo conservan la identidad entre legislaturas y 
   // Los enlaces antiguos no aplican un filtro de sentido invisible.
   await page.goto('./#/parlamento?q=121%2F000058&group=congreso-xv-popular&direction=against');
   await expect(page.getByRole('link', { name: title })).toBeVisible();
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('status')).toHaveText('1 resultado');
   await page.goto('./#/parlamento?q=121%2F000058&group=grupo%3Arepublicano');
   await expect(page.locator('.vote-legacy-filter')).toContainText('Republicano (ERC)');
   await expect(page.getByRole('link', { name: title })).toBeVisible();
@@ -87,7 +87,7 @@ test('los enlaces antiguos de grupo conservan la identidad entre legislaturas y 
 
 test('excluye mociones no vinculantes incluso si están verificadas y permite volver al catálogo',async({page})=>{
   await page.goto('./#/parlamento?q=173%2F000073&year=2025');
-  await expect(page.getByRole('status')).toHaveText('0 votaciones documentadas');
+  await expect(page.getByRole('status')).toHaveText('0 resultados');
   await page.goto('./#/parlamento/votaciones/congreso-xv-91-3');
   await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
   await expect(page.locator('.vote-detail')).toHaveCount(0);
@@ -116,7 +116,7 @@ test('excluye las votaciones del Senado y los desgloses por partido y representa
   await page.route('**/data/parliamentary/' + index.dataVersion + '.json', (route) =>
     route.fulfill({ contentType: 'application/json', body }));
   await page.goto('./#/parlamento?q=excluida');
-  await expect(page.getByRole('status')).toHaveText('0 votaciones documentadas');
+  await expect(page.getByRole('status')).toHaveText('0 resultados');
   await expect(page.getByLabel('Cámara', { exact: true })).toHaveCount(0);
   await expect(page.getByLabel('Representante', { exact: true })).toHaveCount(0);
   await page.goto('./#/parlamento/votaciones/senado-votacion-de-prueba');
@@ -250,7 +250,7 @@ test('la selección material es común a listados, enlaces antiguos, favoritos y
   const id='congreso-14-20200211-s6-v1';
   await page.addInitScript(id=>localStorage.setItem('observatorio-library-v1',JSON.stringify({favorites:[{id,title:'Comisión de seguimiento del Pacto de Toledo'}],searches:[],topics:[]})),id);
   await page.goto('./#/parlamento?q=Pacto+de+Toledo&year=2020');
-  await expect(page.getByRole('status')).toHaveText('0 votaciones documentadas');
+  await expect(page.getByRole('status')).toHaveText('0 resultados');
   await page.goto('./#/parlamento/votaciones/'+id);
   await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
   await page.goto('./#/seguimiento');

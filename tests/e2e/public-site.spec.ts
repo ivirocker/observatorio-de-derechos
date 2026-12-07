@@ -30,7 +30,7 @@ test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ 
   await expect(page.getByText('El catálogo aún no tiene fichas que coincidan con esta búsqueda.', { exact: false })).toBeVisible();
   await search.fill('BOE-A-2024-3099');
   await page.getByLabel('Año de votación').selectOption('2024');
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('status')).toHaveText('1 resultado');
   await page.reload();
   await expect(search).toHaveValue('BOE-A-2024-3099');
   await expect(page.getByLabel('Año de votación')).toHaveValue('2024');
@@ -106,7 +106,7 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await expect(topicOption(page, 'igualdad-y-no-discriminacion')).toHaveAccessibleName('Igualdad y discapacidad, 1 votación');
   await expect(topicOption(page, 'vivienda')).toHaveAccessibleName('Vivienda, 0 votaciones');
   await chooseTopic(page, 'igualdad-y-no-discriminacion');
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('status')).toHaveText('1 resultado');
   await expect(page.getByRole('link', { name: record })).toBeVisible();
   await chooseTopic(page, 'vivienda');
   await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
@@ -151,7 +151,7 @@ test('los accesos rápidos por temas sincronizan selección, recuento y filtros 
   await openTopicPanel(page);
   await expect(labor).toHaveAttribute('aria-pressed', 'true');
   await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', 'laboral');
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('status')).toHaveText('1 resultado');
   await expect(page.getByLabel('Año de votación')).toHaveValue('2025');
   await chooseTopic(page, 'vivienda');
   await openTopicPanel(page);
@@ -159,7 +159,7 @@ test('los accesos rápidos por temas sincronizan selección, recuento y filtros 
   await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
   await housing.click();
   await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', '');
-  await expect(page.getByRole('status')).toHaveText('1 votación documentada');
+  await expect(page.getByRole('status')).toHaveText('1 resultado');
   await chooseTopic(page, 'laboral');
   await page.getByRole('link', { name: 'Reducción de la jornada laboral a 37,5 horas' }).click();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
@@ -189,7 +189,7 @@ test('la situación jurídica se filtra de forma independiente y conserva los cr
   await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', 'pensiones');
   await legal.selectOption('non-binding');
   await expect(cards).toHaveCount(0);
-  await expect(page.getByRole('status')).toContainText('0 votaciones');
+  await expect(page.getByRole('status')).toHaveText('0 resultados');
   await legal.selectOption('repealed');
   await expect(cards.first()).toBeVisible();
   await page.reload();
@@ -244,7 +244,7 @@ test('quita cada filtro activo desde el listado sin abrir Más filtros', async (
   await page.goto('./#/parlamento?topic=pensiones&outcome=rejected&page=2&q=' + 'x'.repeat(180));
   const active = page.getByRole('region', { name: 'Filtros activos' });
   const result = page.locator('.result-count');
-  await expect(result).toHaveText('0 votaciones documentadas');
+  await expect(result).toHaveText('0 resultados');
   await expect(active.getByRole('button')).toHaveCount(3);
   const more = page.locator('.vote-more-filters');
   await more.locator('summary').click();
