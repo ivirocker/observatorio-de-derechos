@@ -260,7 +260,7 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
-    await expect(filters.getByRole('combobox', { name: 'Tema', exact: true })).toBeVisible();
+    await expect(filters.getByRole('group', { name: 'Filtrar por tema', exact: true })).toBeVisible();
   }
 });
 
@@ -331,5 +331,22 @@ test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escri
       expect(visual.clipped).toBe(false);
       if (width <= 390) expect(visual.height).toBeLessThan(400);
     }
+  }
+});
+
+test('los botones de tema mantienen texto e icono legibles con letra al 200 %', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('./#/parlamento?topic=instituciones');
+    const picker = page.getByRole('group', { name: 'Filtrar por tema' });
+    await expect(picker.locator('[data-topic="instituciones"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    const dimensions = await picker.getByRole('button').evaluateAll(buttons => buttons.map(button => ({
+      width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height,
+      overflow: button.scrollWidth - button.clientWidth,
+    })));
+    expect(dimensions.every(button => button.width >= 44 && button.height >= 44 && button.overflow <= 1)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }
 });
