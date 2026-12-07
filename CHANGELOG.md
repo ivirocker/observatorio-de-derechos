@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-07 · Cómo votan los grupos
+
+- Comparar presenta los grupos elegidos y las posturas por acto antes del detalle. Filtros, cifras y metodología bajo demanda. «Solo discrepancias» conserva el denominador de votaciones con recuento completo.
+
 ## 2026-12-07 · Votaciones recientes primero en Novedades (revisión)
 
 - Periodo inicial de 30 días, primeras cinco votaciones en orden cronológico inverso y fechas anteriores bien identificadas cuando no hay resultados. Cambios del BOE separados de archivo, correcciones y cobertura.

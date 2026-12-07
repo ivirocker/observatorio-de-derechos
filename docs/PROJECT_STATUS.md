@@ -430,3 +430,7 @@ Head autorizado c11bcf3e133e89385be4d874f4de46328f2b92f4, integrado y servido po
 Cambios de interfaz únicamente: [orden de secciones y compatibilidad](DESIGN_SYSTEM.md#2026-12-07--votaciones-recientes-primero-en-novedades). Verificar fechas reales, ventana vacía y enlaces existentes con [los recorridos de Novedades](../tests/e2e/news.spec.ts). No altera las fichas ni la adquisición de Congreso y BOE. Sin integrar ni desplegar hasta autorización.
 
 Verificado localmente: 237 pruebas unitarias/de integración, compilación y validación de Pages, y memoria del repositorio. La vista móvil de 390 px verifica que las fichas anteriores al intervalo llevan fecha real y no se etiquetan como votaciones recientes.
+
+## Comparar: lectura directa de las votaciones — 2026-12-07
+
+Se da prioridad a cómo votó cada grupo en cada acto. Filtros, recuentos y resumen se pliegan; el filtro de discrepancias conserva la misma base de comparación antes y después de activarse. Véanse [el diseño](DESIGN_SYSTEM.md) y [las pruebas de navegador](../tests/e2e/group-comparison.spec.ts). Publicación autorizada tras verificar la aplicación y la memoria.

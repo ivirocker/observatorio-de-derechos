@@ -7,7 +7,7 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso', exact: true })).toBeVisible();
   const nav = page.getByRole('navigation', { name: 'Navegación principal' });
   const votes = nav.getByRole('link', { name: 'Votaciones', exact: true });
-  const compare = nav.getByRole('link', { name: 'Comparar: cómo vota cada partido' });
+  const compare = nav.getByRole('link', { name: 'Comparar: cómo votan los grupos' });
   const news = nav.getByRole('link', { name: 'Novedades: noticias y novedades' });
   const personal = nav.getByRole('link', { name: 'Mi espacio' });
   await expect(nav.getByRole('link')).toHaveCount(4);
@@ -34,7 +34,7 @@ test('la navegación principal permanece accesible y conserva el listado filtrad
   const bar = await nav.boundingBox();
   expect(footer!.y + footer!.height).toBeLessThanOrEqual(bar!.y + 1);
   await compare.click();
-  await expect(page.getByRole('heading', { name: 'Cómo vota cada partido', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Cómo votan los grupos', exact: true })).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: /^Volver a / })).toHaveCount(0);
   await expect(compare).toHaveAttribute('aria-current', 'page');
   await news.click();

@@ -304,7 +304,7 @@ test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escri
   const routes = [
     ['parlamento','Votaciones del Congreso','votes'],
     ['novedades','Novedades','news'],
-    ['comparador','Cómo vota cada partido','compare'],
+    ['comparador','Cómo votan los grupos','compare'],
     ['seguimiento','Mi espacio','personal'],
   ] as const;
   for (const [width,colorScheme] of [[320,'light'],[390,'dark'],[1280,'light']] as const) {

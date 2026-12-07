@@ -181,3 +181,10 @@ Votaciones, Novedades, Comparar y Mi espacio comparten `SectionHero`: fondo edit
 - «Últimas votaciones» abre la pantalla: 30 días por defecto, con 7 y 90 como alternativas. Se muestran cinco actos por fecha de celebración, con carga progresiva. Si no hay actos en ese periodo sin filtros temáticos, se muestran las últimas fichas disponibles con un aviso explícito y sus fechas reales.
 - «Cambios legales recientes» aparece después, separado de los actos del Congreso. Las altas históricas, correcciones y actividad se consultan en desplegables. Los filtros se abren bajo demanda y conservan búsqueda, tipo y seguimiento.
 - «Nueva ficha» indica una incorporación al registro acreditada en los últimos siete días, no una votación reciente ni necesariamente la fecha en que apareció la ficha en la app. Se mantienen los enlaces a hechos fechados, las fuentes y el retorno a la ficha y posición del listado.
+
+## 2026-12-07 · Cómo votan los grupos
+
+- Comparar muestra las siglas elegidas junto a «Compartir». Los selectores completos de grupos, tema y periodo se abren bajo demanda. «Solo discrepancias» y el alcance seleccionado quedan visibles.
+- La cifra de discrepancias usa todas las votaciones con recuento completo de los grupos elegidos en el tema y periodo, incluso cuando se filtra la lista. Es la misma muestra de actos para los grupos; las cifras ausentes no equivalen a abstenerse ni a no votar.
+- En móvil, cada ficha muestra primero el acto y una línea por grupo con texto y el mismo código cromático que Votaciones. «Ver desglose» abre las tres cifras disponibles; el escritorio conserva una tabla semántica. Las barras y la metodología se consultan en un desplegable.
+- Se preservan las rutas y criterios compartidos, y se añade la opción de compartir del dispositivo con copia del enlace como alternativa. No hay cambios en fuentes, recuentos, datos ni automatizaciones.

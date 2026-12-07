@@ -10,7 +10,7 @@ const NavigationNewsCount = lazy(() => import('./NavigationNewsCount'));
 const sections = [
   { id: 'votes', label: 'Votaciones', name: 'Votaciones' },
   { id: 'news', label: 'Novedades', name: 'Novedades: noticias y novedades' },
-  { id: 'compare', label: 'Comparar', name: 'Comparar: cómo vota cada partido' },
+  { id: 'compare', label: 'Comparar', name: 'Comparar: cómo votan los grupos' },
   { id: 'following', label: 'Mi espacio', name: 'Mi espacio' },
 ] as const;
 
