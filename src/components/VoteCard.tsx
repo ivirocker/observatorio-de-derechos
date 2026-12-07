@@ -10,7 +10,7 @@ import type { PersonalLibrary } from '../data/personal-library';
 import { newsTypes, type NewsItem } from '../data/news';
 import { formatNumber, shortDate } from '../design-system/format';
 import { readableSourceUrls, sourceLabel } from '../data/readable-sources';
-import { newsCitizenSummary } from '../data/news-citizen-summary';
+import { compactNewsCopy, newsCitizenSummary } from '../data/news-citizen-summary';
 import { citizenVoteSummary } from '../data/citizen-vote-summary';
 import { voteDecision } from '../data/vote-decision';
 import { voteEffectPreview } from '../data/vote-effect-preview';
@@ -125,8 +125,8 @@ export function StandaloneNewsCard({ item }: { item: NewsItem }) {
 }
 
 // News events keep their own title/date; outcome and tally describe the linked vote, not the event.
-export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry, seenNewsEntry, outsideNewsPeriod, initiatives = [] }: {
-  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; newNewsEntry?: boolean; seenNewsEntry?: boolean; outsideNewsPeriod?: boolean; initiatives?: readonly ParliamentaryInitiative[];
+export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry, seenNewsEntry, outsideNewsPeriod, compactNews, initiatives = [] }: {
+  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; newNewsEntry?: boolean; seenNewsEntry?: boolean; outsideNewsPeriod?: boolean; compactNews?: boolean; initiatives?: readonly ParliamentaryInitiative[];
 }) {
   const reviewedOn = legalItems.length === 1 ? legalItems[0]?.reviewedOn : undefined;
   const summary = citizenVoteSummary(vote, initiatives);
@@ -134,14 +134,15 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
   const continues = decision.outcome === 'continues';
   const isVoteEvent = !news || news.kind === 'vote';
   const content = news ? newsCitizenSummary(news, summary) : undefined;
+  const brief = compactNews && news ? compactNewsCopy(news,[vote.identity??vote.id,vote.id,...vote.aliases],citizenVoteTitle(vote),summary.outcome) : undefined;
   const legal = [...new Set(legalItems.map(legalStatusDisplayLabel))].join(' · ') || legalStatusLabels.unknown;
   const effect = isVoteEvent ? voteEffectPreview(vote,legalItems) : undefined;
   return <VoteCardSurface>
-    <CardTitle title={news?.title ?? citizenVoteTitle(vote)} href={href} action={<FavoriteButton vote={vote} personal={personal} compact/>}/>
+    <CardTitle title={brief?.title ?? news?.title ?? citizenVoteTitle(vote)} href={href} action={<FavoriteButton vote={vote} personal={personal} compact/>}/>
     <div className="card-lead">
-      {isVoteEvent ? <p>{summary.outcome}</p> : news && content && <NewsDescription item={news} content={content}/>}
+      {brief ? <p className="news-card-description">{brief.description}</p> : isVoteEvent ? <p>{summary.outcome}</p> : news && content && <NewsDescription item={news} content={content}/>}
     </div>
-    {effect && <p className="vote-source-note vote-effect-preview" data-vote-effect><strong>Efecto documentado:</strong> {effect}</p>}
+    {effect && !brief && <p className="vote-source-note vote-effect-preview" data-vote-effect><strong>Efecto documentado:</strong> {effect}</p>}
     {isVoteEvent && <div className="card-facts"><VoteOutcome vote={vote} showFormalLabel={!continues}/>
       {!news && vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
     </div>}
@@ -151,15 +152,15 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
       {seenNewsEntry ? <span className="news-seen-entry" title="Ficha abierta o marcada como consultada en este navegador.">Ya vista</span> :
         newNewsEntry && <span className="news-new-entry" title="Ficha incorporada al catálogo disponible desde tu referencia local, aún sin consultar.">Nueva</span>}
     </div>
-    <CardTopic vote={vote}/>
-    {news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}
+    {!brief && <CardTopic vote={vote}/>}
+    {brief && news ? <NewsCardSources item={news}/> : news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}
       showConsequence={!isVoteEvent || (effect !== content.consequence?.text && !legalItems.some(item => item.effectSummary === effect))}/>
       : 'register' in vote.record && vote.record.register.subsection.length > 0 && <p className="vote-card-subject">{vote.record.register.subsection.join(' · ')}</p>}
-    {isVoteEvent ? <>
+    {!brief && (isVoteEvent ? <>
       <p className="vote-legal-preview">{news ? 'Estado de la medida' : 'Situación jurídica'}: <strong>{legal}</strong>{reviewedOn && <> · revisión <CardDate date={reviewedOn}/></>}</p>
       {'register' in vote.record && vote.record.register.byAssent === 'yes' && Object.values(vote.tallies).every(count => !count)
         ? <p className="vote-source-note">Por asentimiento</p> : <CongressTally tallies={vote.tallies} context={decision.formalLabel ? 'Sobre devolver el proyecto' : undefined}/>}
-    </> : <p className="vote-card-subject news-related-vote">Votación relacionada: <CardDate date={vote.date}/> · {vote.stage}</p>}
+    </> : <p className="vote-card-subject news-related-vote">Votación relacionada: <CardDate date={vote.date}/> · {vote.stage}</p>)}
     {news && <span className="news-card-cta" aria-hidden="true">Ver ficha completa <span>›</span></span>}
   </VoteCardSurface>;
 }

@@ -531,3 +531,7 @@ Votaciones no monta el panel de cobertura ni reserva espacio para él. Todo el c
 ## Novedades por fecha y estado de lectura (2026-12-07)
 
 Se retiran controles de filtros, el literal de la zona y los dos avisos de la cabecera de Novedades. «Últimas votaciones» abre por defecto y se puede plegar sin ocultar el rango. La vista general ordena los hechos por su fecha acreditada y conserva los tipos, el rango, la paginación y el retorno. Los enlaces antiguos se mantienen. El estado local amplía el mismo registro con las visitas acreditadas para «Ya vista»; no presenta la referencia inicial como leída. Mantener [pruebas de cronología](../tests/e2e/news.spec.ts) y [lectura](../tests/e2e/unread-news.spec.ts). Sin cambios de adquisición, auditoría o datos.
+
+## Cronología breve y cobertura en Fuentes (2026-12-07)
+
+«Últimas novedades» sigue abierto por defecto. La vista general usa titulares editoriales precisos para los cuatro actos cotejados con títulos largos, sin sustituir el título del instrumento en hitos legales. Solo se muestra la acción de marcar todas cuando hay pendientes. Novedades conserva la actividad del día, el calendario y la cola; remite a Fuentes para fechas, informes y desglose de cobertura. El último intento registrado del BOE se conserva allí. No se toca la adquisición, el Auditor ni los datos.

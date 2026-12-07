@@ -63,3 +63,33 @@ export function newsCitizenSummary(item: NewsItem, vote?: CitizenVoteSummary): N
   };
   return {eventLabel:'Votación en el Congreso',what:item.description,notes:['Falta completar la explicación de la votación y sus efectos.'],verification:'pending',sources:[]};
 }
+
+// Brief editorial copy for documented acts, only in the general chronology.
+// The act, its official title and its sources are not changed.
+const briefNews: Readonly<Record<string, {title:string; review:string}>> = {
+  'congreso-14-20230214-s234-v2': {
+    title: 'Nacionalidad española para personas saharauis',
+    review: 'Se aclaró que el Congreso inició la tramitación de la propuesta y que el expediente caducó.',
+  },
+  'congreso-15-20240130-s18-v1': {
+    title: 'Amnistía: votación de las enmiendas 26 y 34',
+    review: 'Se precisó qué proponían las dos enmiendas rechazadas, sin confundirlas con la votación de la ley.',
+  },
+  'congreso-14-20210128-s70-v7': {
+    title: 'Vivienda: decreto sobre desahucios y suministros',
+    review: 'Se aclaró que la suspensión de desahucios no era automática y dependía de la decisión judicial.',
+  },
+  'congreso-14-20210128-s70-v9': {
+    title: 'IRPF: exención del ingreso mínimo vital y otras ayudas',
+    review: 'Se precisó el límite conjunto de la exención que estableció el decreto.',
+  },
+};
+export function compactNewsCopy(item: NewsItem, keys: readonly string[], voteTitle: string, outcome: string) {
+  const brief = keys.map(key=>briefNews[key]).find(Boolean);
+  return {
+    // A legal milestone describes the linked instrument, not necessarily the same act as the vote.
+    title: item.kind === 'legal' ? item.title : brief?.title ?? voteTitle,
+    description: item.kind === 'vote' ? outcome :
+      item.kind === 'correction' && item.id.startsWith('correction:review:') && brief ? brief.review : item.description,
+  };
+}

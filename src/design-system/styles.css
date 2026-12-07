@@ -1526,7 +1526,6 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 }
 
 .news-unread-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; }
-.news-unread-controls button[aria-disabled=true] { opacity: .7; cursor: default; }
 
 /* Refuerzo visual de los controles solo en el tema claro. */
 :root:not([data-theme='dark']) .primary-nav-link[aria-current] {

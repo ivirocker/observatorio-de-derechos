@@ -91,7 +91,7 @@ export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalRe
       </>}
       {snapshot?.boe && <>
         <h3>Revisión del BOE</h3>
-        <dl className="vote-documentary-facts"><div><dt>Último día del BOE cuya consulta se completó</dt><dd>{formattedDate(snapshot.boe.latestResolved)}</dd></div></dl>
+        <dl className="vote-documentary-facts"><div><dt>Último intento de consulta del BOE</dt><dd>{formattedDate(snapshot.boe.lastAttempt)}</dd></div><div><dt>Último día del BOE cuya consulta se completó</dt><dd>{formattedDate(snapshot.boe.latestResolved)}</dd></div></dl>
         <p className="coverage-note">Se cuentan también los días sin edición. La fecha no significa que se hayan revisado todas las normas anteriores.</p>
       </>}
       {missingReport && <div className="coverage-retry">

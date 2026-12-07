@@ -23,6 +23,7 @@ test('la primera visita no cuenta fichas; abrimos una, conservamos el filtro y m
   await nav(page).click();
   await expect(page.getByRole('status').filter({ hasText:'No tienes fichas nuevas sin consultar.' })).toBeVisible();
   expect(await page.locator('.news-new-entry').count()).toBe(0);
+  await expect(page.getByRole('button',{name:'Marcar todas como consultadas'})).toHaveCount(0);
   await seedPastCatalog(page);
   const number=Number(await badge(page).textContent());
   expect(number).toBeGreaterThan(1);
@@ -44,7 +45,13 @@ test('la primera visita no cuenta fichas; abrimos una, conservamos el filtro y m
   expect(await page.locator('.news-feed h2 a').evaluateAll(elements=>elements.map(e=>e.getAttribute('href')))).not.toContain(firstHref);
   await page.reload();
   await expect(badge(page)).toHaveText(String(number-1));
-  await page.getByRole('button',{name:'Marcar todas como consultadas'}).click();
+  const markAll=page.getByRole('button',{name:'Marcar todas como consultadas'});
+  await expect(markAll).toBeVisible();
+  expect(await markAll.evaluate(b=>b.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  await markAll.focus();
+  await page.keyboard.press('Enter');
+  await expect(markAll).toHaveCount(0);
+  await expect(page.locator('.news-date-range')).toBeFocused();
   await expect(badge(page)).toHaveCount(0);
   await expect(page.getByText('Estás al día',{exact:true})).toBeVisible();
   await page.reload();
