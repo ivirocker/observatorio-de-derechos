@@ -104,6 +104,35 @@
       "unitIntegrationPassed": 257,
       "e2ePassed": 148,
       "publicCatalogCount": 48
+    },
+    {
+      "id": "MEJ-002/publicacion-73",
+      "selectedIds": [
+        32
+      ],
+      "authorizationDate": "2026-12-07",
+      "publication": "Autorización condicionada, consumida exclusivamente para la PR 73.",
+      "pr": 73,
+      "headAutorizado": "606f4535338d4e87aa5ee58b46e4d453ac2addc2",
+      "revisionPublica": "b2b1689a7565c54347fb37d0e768385eda400cfa",
+      "run": 47850405908,
+      "completedAt": "2026-12-07T15:12:32Z",
+      "httpsVerified": true,
+      "checks": [
+        47848700282,
+        47848700231
+      ],
+      "unitIntegrationPassed": 257,
+      "e2ePassed": 149,
+      "publicCatalogCount": 48,
+      "excludedPRs": [
+        68,
+        70,
+        71,
+        72
+      ],
+      "decision72": "No autorizada por condición incumplida: 40 verificado en borrador, 38 sigue en ejecución. 805 votaciones localizadas sin resultado; ningún cambio de la PR 72 se integró.",
+      "report": "https://github.com/ivirocker/observatorio-de-derechos/blob/7e11894397b4a0b6050ca63fd0aa933556b730ae/docs/MEJ_002_REPORT.md"
     }
   ],
   "items": [
@@ -637,12 +666,71 @@
       "id": 32,
       "seccion": "Correcciones técnicas",
       "titulo": "Rendimiento móvil en frío",
-      "estadoAnterior": "pendiente",
-      "estadoActual": "pendiente",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Alta",
       "evidenciaAnterior": "KNOWN_ISSUES.md KI-010",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": {
+        "pr": 73,
+        "headAutorizado": "606f4535338d4e87aa5ee58b46e4d453ac2addc2",
+        "revisionPublica": "b2b1689a7565c54347fb37d0e768385eda400cfa",
+        "run": 47850405908,
+        "completedAt": "2026-12-07T15:12:32Z",
+        "httpsVerified": true,
+        "checks": [
+          47848700282,
+          47848700231
+        ],
+        "unitIntegrationPassed": 257,
+        "e2ePassed": 149,
+        "publicCatalogCount": 48
+      },
+      "fechaSeleccion": "2026-12-07",
+      "descripcion": "Rendimiento móvil en frío",
+      "alcanceAutorizado": "MEJ-002: implementación y pruebas. Sin integración, publicación ni despliegue.",
+      "cambios": "Carga de la vista activa en paralelo a los tres cortes validados, sin precargar las demás.",
+      "resultado": "Despliegue público verificado de la mejora de arranque. Las metas se acreditan solo en el perfil de laboratorio medido.",
+      "pr": 73,
+      "shaExacto": "606f4535338d4e87aa5ee58b46e4d453ac2addc2",
+      "bloqueos": [
+        "Se cumplieron las medianas de laboratorio, no se acredita el rendimiento de campo. KI-010 queda abierto."
+      ],
+      "evidencias": [
+        "https://github.com/ivirocker/observatorio-de-derechos/blob/606f4535338d4e87aa5ee58b46e4d453ac2addc2/docs/MEJ_002_MOBILE_PERFORMANCE.md"
+      ],
+      "pruebas": {
+        "vitestUnitariasIntegracion": 257,
+        "preparacionPages": "correcta",
+        "lintTiposValidacion": "correctos",
+        "comprobacionesGitHub": [
+          "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47848700282",
+          "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47848700231"
+        ],
+        "pruebasPythonAmbitoCache": 6,
+        "playwrightLocal": "149/149 en head final",
+        "playwrightRecargaEstabilizada": "4/4"
+      },
+      "mediciones": {
+        "muestrasPareadas": 30,
+        "lcpMedianaMilisegundos": {
+          "inicio": [
+            2432,
+            2364
+          ],
+          "votaciones": [
+            2380,
+            2316
+          ],
+          "ficha": [
+            2356,
+            2228
+          ]
+        },
+        "maxClsCandidato": 0.010764890210056808,
+        "cargasCandidatasSobre2500ms": 2,
+        "alcance": "Chromium emulado; no medición de campo."
+      }
     },
     {
       "id": 33,
@@ -787,18 +875,18 @@
     "publicationRun": 47844398285
   },
   "publication": {
-    "pr": 69,
-    "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
-    "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
-    "run": 47844398285,
-    "completedAt": "2026-12-07T14:42:08Z",
+    "pr": 73,
+    "headAutorizado": "606f4535338d4e87aa5ee58b46e4d453ac2addc2",
+    "revisionPublica": "b2b1689a7565c54347fb37d0e768385eda400cfa",
+    "run": 47850405908,
+    "completedAt": "2026-12-07T15:12:32Z",
     "httpsVerified": true,
     "checks": [
-      47843450418,
-      47843450479
+      47848700282,
+      47848700231
     ],
     "unitIntegrationPassed": 257,
-    "e2ePassed": 148,
+    "e2ePassed": 149,
     "publicCatalogCount": 48
   }
 }

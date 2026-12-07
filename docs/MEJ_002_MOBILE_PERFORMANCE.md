@@ -25,3 +25,7 @@ node scripts/benchmark-mobile.mjs http://127.0.0.1:4182/observatorio-de-derechos
 ```
 
 El control Playwright del cambio bloquea el manifiesto y exige que se solicite la vista activa antes de liberarlo; verifica que no se soliciten Novedades ni Comparar. Sin cambios de horarios, cuotas, servicios, resultados o despliegue. **No integrar, publicar ni desplegar.**
+
+## Publicación posterior autorizada
+
+La prohibición de publicación anterior correspondía a la preparación del borrador. El propietario autorizó de forma condicionada la revisión `606f4535338d4e87aa5ee58b46e4d453ac2addc2`; se integró solo la PR 73 y quedó disponible `b2b1689a7565c54347fb37d0e768385eda400cfa` en [el despliegue 47850405908](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47850405908). El alcance de la medición no cambia: sigue siendo de laboratorio. La PR 72 permaneció en borrador.
