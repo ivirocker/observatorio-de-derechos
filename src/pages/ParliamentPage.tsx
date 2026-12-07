@@ -1,7 +1,4 @@
 import { SectionHero } from '../components/SectionHero';
-import { lazy,Suspense } from 'react';
-import type { ScopeCounts } from '../../shared/data/congress-scope.ts';
-const DocumentaryCoverage=lazy(()=>import('../components/DocumentaryCoverage'));
 import { readSearchValue } from '../data/search-criteria';
 import { citizenExplanationLevel } from '../data/citizen-vote-summary';
 import { VoteCard } from '../components/VoteCard';
@@ -27,8 +24,8 @@ import { rememberVoteListPosition, takeVoteListPosition } from '../navigation/vo
 const pageSize = 20;
 
 
-export function ParliamentPage({ votes, params, related, checkedOn, inventory, catalog, personal, scopeCounts }: {
-  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; checkedOn?: string; inventory?: ParliamentaryInventory; catalog?: Catalog; personal: PersonalLibrary; scopeCounts?: ScopeCounts;
+export function ParliamentPage({ votes, params, related, inventory, catalog, personal }: {
+  votes: readonly CongressVote[]; params: URLSearchParams; related?: { id: string; kind: 'detail' | 'initiative' }; inventory?: ParliamentaryInventory; catalog?: Catalog; personal: PersonalLibrary;
 }) {
   const relatedKind = related?.kind;
   const relatedId = related?.id;
@@ -153,7 +150,6 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
       lines={['Lo que votan.', 'Lo que te afecta.']}
       description="Consulta las decisiones sobre tus derechos, obligaciones y prestaciones y cómo vota cada grupo."
       metrics={{label:'Alcance del catálogo',values:[{label:'Votaciones en el catálogo',value:formatNumber(votes.length)},{label:'Desde el año',value:'2020'}]}} />}
-    {!related&&<Suspense fallback={<div className="vote-coverage-placeholder" aria-hidden="true" />}><DocumentaryCoverage votes={votes} scopeCounts={scopeCounts} checkedOn={checkedOn} legalReviewedOn={catalog?.manifest.reviewedOn} inventoryReviewedOn={inventory?.reviewedOn}/></Suspense>}
     <div className="vote-search" role="search" aria-label="Filtrar votaciones">
       <div className="vote-search-fields">
       <TopicDropdown selected={topic} counts={counts} recent={recent} total={matching.length} onSelect={id => set('topic', id)} />

@@ -198,7 +198,7 @@ export function App() {
     </section>;
     if (route.page === 'news') return <NewsPage news={news} votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} personal={personal} unread={unread} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
-    if (showList) return <ParliamentPage votes={votes} params={params} related={related} checkedOn={register.data?.index.checkedOn} inventory={parliament.data} catalog={legacy} personal={personal} scopeCounts={selection?.counts} />;
+    if (showList) return <ParliamentPage votes={votes} params={params} related={related} inventory={parliament.data} catalog={legacy} personal={personal} />;
     if (vote) {
       const back = params.get('volver') ?? '';
       const target = parseRoute(back.split('?')[0] ?? '');

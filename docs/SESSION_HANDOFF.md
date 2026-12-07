@@ -523,3 +523,7 @@ Se elimina el desplegable anidado y el total repetido. Votaciones presenta direc
 ## MEJ-002: cotejo acotado retomado de la PR 71 — 2026-12-07
 
 [Informe y límites de la entrega](MEJ_002_DOCUMENTARY_VERIFIED.md). Tres fichas reciben precisiones sobre el texto u objeto que se votó. El registro compartido conserva los IDs 11 y 35 en ejecución; no se integran la PR 71 ni sus pendientes. El reintento directo del Cliente Financiero sigue aplazado hasta el 13/12/2026. Candidato sin publicar; requiere autorización sobre el head probado.
+
+## Cobertura en Fuentes, sin duplicado en portada (2026-12-07)
+
+Votaciones no monta el panel de cobertura ni reserva espacio para él. Todo el contenido sigue en [Acerca del Observatorio → Fuentes](https://ivirocker.github.io/observatorio-de-derechos/#/fuentes). Mantener la navegación desde el menú, el acceso por teclado y la carga de informes solo al abrir el panel. Sin cambios en fichas, datos ni Auditor.

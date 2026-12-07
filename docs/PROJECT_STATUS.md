@@ -103,6 +103,8 @@ La [PR 5](https://github.com/ivirocker/observatorio-de-derechos/pull/5) integró
 
 ## Votaciones del Congreso
 
+La portada pasa directamente del encabezado a los filtros. La cobertura se conserva íntegra en Acerca del Observatorio → Fuentes, sin repetir el panel en Votaciones. La [prueba de navegación](../tests/e2e/parliamentary.spec.ts) comprueba el acceso, la fecha de la última votación y la carga bajo demanda de los informes.
+
 La lectura de ficha parte de un único resumen ciudadano y del recuento con acceso directo a la fuente oficial. «Ver votos por grupo» y «Ver detalles» conservan el desglose, situación jurídica, cronología, contexto y evidencia. El examen de la ficha no implica ningún cambio en las fuentes o en la cobertura.
 
 Sobre `44f17cb`, el encargo de simplificación dejó preparados la portada unificada, la selección por cámara y el detalle con contexto integrado. La interrupción se produjo antes de validar los recorridos y actualizar el relevo. Se corrigió la importación sin uso detectada por TypeScript y ESLint, y se adaptaron la PWA, las pruebas y la documentación al alcance [APP-016](REQUIREMENTS.md#alcance-del-producto).

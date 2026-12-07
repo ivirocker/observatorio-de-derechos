@@ -291,12 +291,10 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-filter-with-help .vote-topic-help { margin: .35rem 0 0; }
 /* Portada de Votaciones: mismo ritmo desde el encabezado hasta el acceso al listado. */
 .vote-index { --vote-intro-gap: clamp(.85rem, 2vw, 1.15rem); }
-.vote-index > :is(.documentary-coverage, .vote-coverage-placeholder, .vote-search, .vote-results-jump) {
+.vote-index > :is(.vote-search, .vote-results-jump) {
   margin-block: var(--vote-intro-gap) 0;
 }
-.vote-index > .documentary-coverage { border-block-start: 0; padding-block: 0; }
 .vote-index > .vote-search { border-radius: .6rem; }
-.vote-coverage-placeholder { min-block-size: 2.9rem; }
 .vote-index > .vote-list-heading { margin-block: var(--vote-intro-gap) .55rem; }
 .vote-index .vote-list-heading > .result-count { margin-block: 0; }
 .vote-index .vote-results-title { color: var(--ink); font: 680 1rem/1.35 var(--sans); }
