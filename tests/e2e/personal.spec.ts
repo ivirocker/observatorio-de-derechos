@@ -169,3 +169,23 @@ test('Mi espacio muestra primero lo guardado y reúne las categorías vacías de
   await expect(page.getByRole('region',{name:'Temas que sigo (1)'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('prioriza expedientes por actividad oficial sin reescribir sus preferencias', async ({page}) => {
+  await page.setViewportSize({width:320,height:780});
+  await page.addInitScript(()=>{
+    const key='observatorio-library-v1';
+    if(localStorage.getItem(key))return;
+    localStorage.setItem(key,JSON.stringify({favorites:[],topics:[],searches:[],following:[
+      {kind:'dossier',legislature:'XV',dossier:'121/000058',voteId:'congreso-xv-130-10',date:'2025-09-10',title:'Jornada'},
+      {kind:'dossier',legislature:'XV',dossier:'100/000001',voteId:'voto-congreso-2024-01-18-articulo-49',date:'2024-01-18',title:'Artículo 49'},
+      {kind:'dossier',legislature:'XV',dossier:'121/000016',voteId:'congreso-xv-eficiencia-justicia-exp-121-000016',date:'2024-12-19',title:'Eficiencia de la justicia'},
+    ]}));
+  });
+  await page.goto('./#/seguimiento');
+  const region=page.getByRole('region',{name:'Iniciativas y votaciones que sigo (3)'});
+  await expect(region.getByRole('heading',{level:3})).toHaveText(['Eficiencia de la justicia','Artículo 49','Jornada']);
+  await expect(region.locator('time[datetime="2025-01-03"]')).toBeVisible();
+  await expect(region.getByText('Publicación en el BOE',{exact:false}).first()).toBeVisible();
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('observatorio-library-v1')!).following.map((item:{title:string})=>item.title))).toEqual(['Jornada','Artículo 49','Eficiencia de la justicia']);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});

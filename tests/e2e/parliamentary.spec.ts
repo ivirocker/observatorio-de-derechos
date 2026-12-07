@@ -237,8 +237,10 @@ test('muestra la cobertura diferenciando adquisición y revisión jurídica',asy
 test('la ampliación documental separa el resultado formal del texto de enmienda pendiente',async({page})=>{
   await page.goto('./#/parlamento/votaciones/congreso-14-20230518-s262-v2');
   await expect(page.locator('.vote-hero')).toContainText('Rechazada');
-  await expect(page.locator('.vote-review')).toContainText(/falta completar el contenido/i);
-  await expect(page.locator('.vote-review')).toContainText('umbral exacto');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  const status=page.getByRole('region',{name:'Comprobación de la ficha'});
+  await expect(status).toContainText('Texto exacto y explicación del acto: Pendiente');
+  await expect(status).toContainText('umbral exacto');
   await expect(page.getByRole('link',{name:'Consultar fuente del resultado formal'})).toHaveAttribute('href',/DSCD-14-PL-271\.PDF#page=16$/);
   await page.goto('./#/parlamento/votaciones/congreso-14-20210318-s85-v2');
   await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();

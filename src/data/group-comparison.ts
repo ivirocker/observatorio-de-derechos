@@ -48,7 +48,17 @@ export function groupsDisagree(positions: readonly GroupPosition[]): boolean {
 export function compareCongressGroups(votes: readonly CongressVote[], requestedGroups: readonly ComparisonGroup[], onlyDisagreements = false) {
   const groups = requestedGroups.filter(group => group.key !== unattributedGroupKey);
   const allRows = votes.map(vote => ({ vote, positions: groups.map(group => groupPosition(vote, group.key)) }));
-  const eligible = groups.length >= 2 ? allRows.filter(row => row.positions.every(position => position.kind !== 'missing')) : [];
+  const hasCompleteCounts = (row: typeof allRows[number]) => groups.length >= 2 && row.positions.every(position => position.kind !== 'missing');
+  const eligible = allRows.filter(hasCompleteCounts);
+  const yearCounts = new Map<string, { year: string; total: number; comparable: number }>();
+  for (const row of allRows) {
+    const year = row.vote.date.slice(0, 4);
+    const count = yearCounts.get(year) ?? { year, total: 0, comparable: 0 };
+    count.total++;
+    if (hasCompleteCounts(row)) count.comparable++;
+    yearCounts.set(year, count);
+  }
+  const coverageByYear = [...yearCounts.values()].sort((a, b) => b.year.localeCompare(a.year));
   const disagreements = eligible.filter(row => groupsDisagree(row.positions));
   const rows = onlyDisagreements ? disagreements : allRows;
   const common = onlyDisagreements ? disagreements : eligible;
@@ -58,9 +68,9 @@ export function compareCongressGroups(votes: readonly CongressVote[], requestedG
       const kind = row.positions[index]!.kind;
       if (kind !== 'missing') counts[kind]++;
     }
-    return { ...group, counts, complete: rows.filter(row => row.positions[index]!.kind !== 'missing').length };
+    return { ...group, counts, complete: allRows.filter(row => row.positions[index]!.kind !== 'missing').length };
   });
   const groupsWithoutCompleteCounts = groups.filter((_, index) =>
     allRows.length > 0 && allRows.every(row => row.positions[index]!.kind === 'missing'));
-  return { rows, groupsWithoutCompleteCounts, totalCount: allRows.length, eligibleCount: eligible.length, disagreementCount: disagreements.length, commonCount: common.length, summaries };
+  return { rows, coverageByYear, groupsWithoutCompleteCounts, totalCount: allRows.length, eligibleCount: eligible.length, disagreementCount: disagreements.length, commonCount: common.length, summaries };
 }
