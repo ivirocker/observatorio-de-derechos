@@ -157,7 +157,7 @@ export function App() {
     </section>;
     if (builderFailed) return <section className="shell content-section page"><h1>No se pudieron cargar las votaciones</h1><p role="alert">No se pudo cargar el módulo de documentación. No se mostrarán resultados incompletos por este fallo.</p><button className="button" type="button" onClick={() => window.location.reload()}>Reintentar</button></section>;
     if (loading) return <BrandedLoading>Cargando las votaciones…</BrandedLoading>;
-    if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} outOfScope={selection?.excluded} />;
+    if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} outOfScope={selection?.excluded} catalog={legacy} inventory={parliament.data} />;
     if (route.page === 'feedback') { const requested = params.get('vote'); const reported = votes.find(vote=>vote.id===requested||vote.aliases.includes(requested??'')); return <VoteFeedbackPage vote={reported} version={legacy?.manifest.dataVersion??parliament.data?.dataVersion??'No disponible'} />; }
     if (!available) return <section className="shell content-section page">
       <h1>No se pudieron cargar las votaciones</h1>

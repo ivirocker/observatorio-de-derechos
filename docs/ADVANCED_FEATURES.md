@@ -20,6 +20,8 @@ El asistente solicita una ficha y un colectivo del catálogo. Selecciona únicam
 
 El seguimiento temático guarda los temas elegidos en el navegador cuando está disponible el almacenamiento. Si se bloquea, la selección sigue disponible durante la navegación en la sesión. Las preferencias se mantienen en el dispositivo y se pueden quitar desde la misma vista.
 
+Cada ficha permite seguir su iniciativa si hay un expediente identificado con certeza. Si no, permite seguir la votación, sin deducir relaciones por tema ni por título. Mi espacio enlaza las votaciones posteriores y publicaciones del BOE atribuidas documentalmente. Si no constan novedades, lo indica. No se envían notificaciones ni se usa otra fuente: el seguimiento es local y usa el mismo corte público.
+
 ## Avisos de errores
 
 Accede desde una ficha, la metodología o el pie de página. El formulario prepara un borrador con la versión, la ficha, el tipo de error, la descripción y una fuente opcional. Se puede copiar o revisar localmente. Con un buzón editorial institucional autorizado, el botón de correo abre un borrador en la aplicación del usuario. La persona decide si lo envía. El sitio no recoge direcciones, no transmite el formulario y no confirma la recepción.
