@@ -688,20 +688,24 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó el acto sometido a votación.",
-    "proposal": "Modificar la iniciativa de eutanasia mediante las enmiendas llegadas al Congreso, entre ellas la precisión del acceso a las instrucciones previas del paciente.",
+    "proposal": "Se votó el bloque de enmiendas a la proposición de eutanasia. La enmienda 245 añadió al artículo 6.4 que, si ninguna otra persona puede presentar la solicitud en nombre del paciente, el médico que lo atiende puede presentarla y pedir acceso a las instrucciones previas por los cauces previstos. El artículo 7.2 fijó un máximo de diez días naturales desde la primera solicitud para denegarla; el artículo 8.3 precisó los plazos del médico consultor: diez días naturales desde la segunda solicitud y comunicación de las conclusiones al paciente en un máximo de 24 horas (artículo 8.3).",
     "affected": "Pacientes y profesionales sanitarios.",
     "consequence": "Se aprobó el bloque de cambios, pero la aprobación final de conjunto fue otra votación de la sesión. La posterior LO 3/2021 entró en vigor con carácter general el 25 de junio de 2021, salvo el artículo 17. Sigue pendiente el cotejo individual de las enmiendas: no atribuir a este bloque por sí solo todos los efectos de la ley.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-46-8.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=2",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-9.PDF#page=7",
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-46-9.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
     ],
     "part": "Votación en bloque de las enmiendas",
     "dossier": "122/000020",
     "contentPending": true,
-    "detailReason": "Falta cotejar por separado la redacción y el alcance de todas las enmiendas.",
-    "reviewedOn": "2026-12-06"
+    "detailReason": "Se han cotejado las instrucciones previas, el plazo de denegación y los plazos del médico consultor (artículos 6.4, 7.2 y 8.3). Falta cotejar los demás cambios del bloque.",
+    "reviewedOn": "2026-12-07"
   },
   "congreso-14-20210318-s85-v3": {
     "subject": "sobre el cumplimiento del artículo 27.1 y 27.2",
@@ -1295,13 +1299,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Congreso rechazó la enmienda o el bloque votado.",
-    "proposal": "Enmienda 86: modificar el artículo 42 sobre las reclamaciones que darían lugar a resolución vinculante de la Autoridad, incluido el umbral económico.",
+    "proposal": "La enmienda 86 proponía reducir de 20.000 a 2.000 euros el umbral para que fueran vinculantes las resoluciones por incumplimientos de normas de conducta o cláusulas abusivas. Se refería a importes inferiores al umbral y también contemplaba reclamaciones de cuantía indeterminada.",
     "affected": "Clientes con reclamaciones y entidades financieras.",
-    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente. Como contexto posterior, la disposición transitoria séptima del RDL 44/2026 prevé que el Banco de España atienda determinadas reclamaciones de crédito hasta que funcione la autoridad independiente. El decreto se publicó el 25 de noviembre de 2026 y su entrada en vigor general está prevista para el 25 de enero de 2027; esta medida no está aún en vigor a 6 de diciembre de 2026 ni acredita el umbral de la enmienda rechazada.",
+    "consequence": "La enmienda fue rechazada y no se incorporó mediante este acto. El expediente 121/000134 de la XIV Legislatura caducó posteriormente, según el Congreso: este proyecto no llegó a convertirse en ley. En la XV Legislatura se publicó otro proyecto con el mismo objeto (expediente 121/000018, BOCG A-18-1, de 5 de abril de 2024). Es un expediente distinto: este voto de 2023 no determina su resultado ni la normativa vigente. Como contexto posterior, la disposición transitoria séptima del RDL 44/2026 prevé que el Banco de España atienda determinadas reclamaciones de crédito hasta que funcione la autoridad independiente. El decreto se publicó el 25 de noviembre de 2026 y su entrada en vigor general está prevista para el 25 de enero de 2027; esta medida no está aún en vigor a 6 de diciembre de 2026 y no acredita ni hace aplicable el umbral propuesto en esta enmienda.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-271.PDF#page=16",
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-A-134-5.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_template=PUWTZDTT.fmt&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-7.PDF",
       "https://www.congreso.es/es/proyectos-de-ley?_iniciativas_id=121%2F000134&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-18-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
@@ -1309,9 +1314,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "part": "Enmienda 86.",
     "dossier": "121/000134",
-    "contentPending": true,
-    "detailReason": "El extracto mezcla las cifras de la redacción y de la propuesta; falta verificar el umbral exacto.",
-    "reviewedOn": "2026-12-06"
+    "reviewedOn": "2026-12-07"
   },
   "congreso-14-20230518-s262-v3": {
     "subject": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero",
@@ -1536,11 +1539,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "rejected",
     "resultText": "El Congreso acordó derogar el real decreto-ley.",
-    "proposal": "Reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
+    "proposal": "Se votó mantener el conjunto del decreto, no cada medida por separado. El texto buscaba reformar la protección asistencial por desempleo y la conciliación; entre otras medidas, eliminar la dependencia del acuerdo colectivo o empresarial para acumular el permiso de lactancia (art. 37.4 ET).",
     "affected": "Personas desempleadas y trabajadoras con derechos de conciliación, en los supuestos previstos.",
     "consequence": "El decreto entró en vigor con carácter general el 21 de diciembre de 2023 y fue derogado el 12 de enero de 2024. Según su disposición final novena, la mayor parte del artículo segundo (reforma del subsidio) debía aplicarse desde el 1 de junio de 2024, fecha posterior a la derogación. El RDL 2/2024 recuperó parte de las medidas. Desde el 23 de mayo de 2024, su artículo primero.Uno restableció la posibilidad de acumular el permiso de cuidado del lactante en jornadas completas por decisión de la persona trabajadora, sin depender de un acuerdo previo. Se mantiene en el artículo 37.4 del Estatuto de los Trabajadores: una hora de ausencia hasta los nueve meses, con las alternativas y condiciones legales; no fija un número universal de días acumulados. Es un derecho individual, y la limitación del disfrute simultáneo en la misma empresa requiere razones objetivas motivadas por escrito y un plan alternativo. La recuperación corresponde a la norma posterior, no al decreto derogado.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
     "sources": [
+      "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-16.PDF#page=111",
       "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#df-14",
       "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10235#ap",
       "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37",
@@ -1556,7 +1560,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "repealedOn": "2024-01-12"
     },
     "contentPending": true,
-    "detailReason": "Se han cotejado las medidas descritas y el acuerdo parlamentario; queda por revisar el resto de artículos, sus regímenes transitorios y modificaciones posteriores."
+    "detailReason": "Se han cotejado las medidas descritas y el voto de conjunto; queda por revisar el resto de artículos y sus disposiciones transitorias.",
+    "reviewedOn": "2026-12-07"
   },
   "congreso-15-20250212-s91-v12": {
     "subject": "Real Decreto-ley 1/2025,",
@@ -1940,6 +1945,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-156.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=15",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
@@ -1964,14 +1970,17 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-156.PDF#page=89",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=DSCD-14-PL-156.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=16",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-4.PDF#page=17",
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/CO/DSCD-14-CO-577.PDF#page=19",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-167-7.PDF#page=1",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-6044"
     ],
     "dossier": "122/000143",
     "contentPending": true,
-    "detailReason": "El Diario acredita el rechazo del bloque y el boletín acredita las enmiendas presentadas. Falta confirmar individualmente todas las enmiendas que seguían vivas en el momento de la votación.",
-    "reviewedOn": "2026-12-06"
+    "detailReason": "La Comisión ya había rechazado las enmiendas y abrió un plazo para comunicar cuáles se mantenían para el Pleno. El Diario acredita el rechazo del bloque en el Pleno, pero falta confirmar individualmente todas las enmiendas que seguían vivas en esa última votación.",
+    "reviewedOn": "2026-12-07"
   },
   "congreso-15-20260923-s200-v10": {
     "subject": "Real Decreto-ley 23/2026",

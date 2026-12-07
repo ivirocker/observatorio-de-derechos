@@ -93,7 +93,7 @@ it('el filtro de explicaciones comparte el nivel real de la ficha incluso para r
   expect(citizenExplanationLevel({...documented!,explanation:{...documented!.explanation!,detailPending:false}},[])).toBe('partial');
 });
 
-it('diferencia la certeza del resultado y el contenido parcial de una enmienda',()=>{
+it('diferencia el umbral de la enmienda 86 del resultado y del resto del expediente',()=>{
   const rows=parseCongressYear(JSON.parse(readFileSync('public/data/congress/2023.json','utf8')),'2023');
   const votes=congressVotes([],undefined,rows);
   const a=votes.find(v=>v.identity==='congreso-14-20230518-s262-v1')!;
@@ -101,10 +101,9 @@ it('diferencia la certeza del resultado y el contenido parcial de una enmienda',
   expect(a.outcome).toBe('rejected');
   expect(citizenVoteSummary(a,[]).proposal).toContain('seis años');
   expect(b.outcome).toBe('rejected');
-  expect(b.explanation?.detailPending).toBe(true);
-  expect(b.explanation?.detailReason).toContain('umbral exacto');
+  expect(b.explanation?.detailPending).toBe(false);
+  expect(citizenVoteSummary(b,[]).proposal).toContain('de 20.000 a 2.000 euros');
   expect(citizenVoteSummary(b,[]).verification.level).toBe('partial');
-  expect(citizenVoteSummary(b,[]).verification.detail).toContain('falta completar');
 });
 
 it('distingue el colectivo de una enmienda del de todo el proyecto', () => {
@@ -182,7 +181,7 @@ it('separa la propuesta, el resultado y la caducidad de los actos del lote 5', (
     expect(item?.consequence).toContain('caducó');
     expect(item?.outcome).toBe('rejected');
   }
-  expect(fact('congreso-14-20230518-s262-v2')?.contentPending).toBe(true);
+  expect(fact('congreso-14-20230518-s262-v2')?.contentPending ?? false).toBe(false);
 });
 
 
@@ -259,7 +258,7 @@ it('no confunde las cuatro enmiendas del expediente de 2023 con el proyecto post
     expect(fact?.consequence).toContain('expediente distinto');
   }
   const fact=votes.find(v=>v.identity==='congreso-14-20230518-s262-v2')?.explanation?.fact;
-  expect(fact?.contentPending).toBe(true);
+  expect(fact?.contentPending ?? false).toBe(false);
   expect(fact?.consequence).toContain('25 de enero de 2027');
   expect(fact?.consequence).toContain('no está aún en vigor');
   expect(fact?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24702');

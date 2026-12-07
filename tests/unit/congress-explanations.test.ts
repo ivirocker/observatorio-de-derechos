@@ -79,3 +79,31 @@ it('conserva una divergencia documentada sin alterar recuentos',()=>{
   expect(exp.detailReason).toContain('150 abstenciones');
   expect(exp.fact).toBeUndefined();
 });
+
+it('enlaza el texto de las devoluciones y acota la enmienda cotejada de eutanasia', () => {
+  const rows = ['2021','2025'].flatMap(y => parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+y+'.json','utf8')), y));
+  const votes = congressVotes([],undefined,rows);
+  const jornada = votes.find(v=>v.identity==='congreso-15-20250910-s130-v10')!;
+  const bloque = votes.find(v=>v.identity==='congreso-14-20210318-s85-v1')!;
+  expect(jornada.explanation?.sources.some(url=>url.includes('BOCG-15-A-58-2'))).toBe(true);
+  expect(jornada.explanation?.summary).toContain('tres enmiendas de devolución');
+  expect(bloque.explanation?.fact?.proposal).toContain('artículo 6.4');
+  expect(bloque.explanation?.fact?.proposal).toContain('24 horas');
+  expect(bloque.explanation?.fact?.proposal).toContain('desde la primera solicitud');
+  expect(bloque.explanation?.sources.some(url=>url.includes('46-9.PDF#page=7'))).toBe(true);
+  expect(bloque.explanation?.sources.some(url=>url.includes('46-8.PDF#page=2'))).toBe(true);
+  expect(bloque.explanation?.detailPending).toBe(true);
+});
+
+
+it('separa el trámite de Comisión del Pleno y el voto al decreto completo de sus medidas',()=>{
+  const rows=['2022','2024'].flatMap(y=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+y+'.json','utf8')),y));
+  const votes=congressVotes([],undefined,rows);
+  const clinic=votes.find(v=>v.identity==='congreso-14-20220203-s149-v2');
+  const rdl=votes.find(v=>v.identity==='congreso-15-20240110-s15-v3');
+  expect(clinic?.explanation?.detailPending).toBe(true);
+  expect(clinic?.explanation?.detailReason).toContain('cuáles se mantenían para el Pleno');
+  expect(clinic?.explanation?.sources.some(url=>url.includes('DSCD-14-CO-577.PDF#page=19'))).toBe(true);
+  expect(rdl?.explanation?.fact?.proposal).toContain('el conjunto del decreto');
+  expect(rdl?.explanation?.sources.some(url=>url.includes('DSCD-15-PL-16.PDF#page=111'))).toBe(true);
+});
