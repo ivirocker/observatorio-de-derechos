@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CongressCoverageBreakdown } from './CongressCoverageBreakdown';
 import type { ScopeCounts } from '../../shared/data/congress-scope.ts';
 import { parseParliamentaryCoverage,parseBoeReviewCoverage,parliamentaryCoveragePath,boeReviewCoveragePath,type ParliamentaryCoverage,type BoeReviewCoverage } from '../../shared/data/parliamentary.ts';
 import type { CongressVote } from '../data/congress-votes';
@@ -40,6 +41,7 @@ export default function DocumentaryCoverage({votes,scopeCounts,checkedOn,legalRe
       <div><dt>Descartadas por no cumplir los criterios de inclusión</dt><dd>{formatNumber(scopeCounts.excluded)}</dd></div>
       <div><dt>Pendientes de decidir si afectan a la ciudadanía</dt><dd>{formatNumber(scopeCounts.pending)}</dd></div>
     </dl><p className="vote-source-note">No se publican trámites internos, mociones ni propuestas sin efecto normativo vinculante. Si todavía no hay información suficiente sobre el alcance de una votación, queda pendiente de revisión.</p></>}
+    {snapshot && <CongressCoverageBreakdown votes={votes} report={p} partial={partial} />}
     <h3>Cuándo se revisó la información</h3>
     <dl className="vote-documentary-facts">
       <div><dt>Última consulta automática del Congreso registrada</dt><dd>{checkedOn?formatDate(checkedOn):'No disponible'}</dd></div>

@@ -28,7 +28,8 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "dossier": "122/000020",
     "locator": "BOCG 46-8, enmiendas del Senado; Diario de Sesiones 89, votación en bloque.",
     "sources": [
-      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-46-8.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF"
     ],
     "detailReason": "Se acredita la aprobación del bloque; no se ha cotejado individualmente toda la redacción de las enmiendas."
@@ -302,7 +303,12 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "summary": "Se votó si mantener el decreto anterior de reforma de la protección asistencial por desempleo y de medidas de conciliación."
   },
   "congreso-15-20250910-s130-v10": {
-    "summary": "Se votó si devolver al Gobierno el proyecto de reducción de la jornada máxima, registro horario y desconexión digital. El voto a favor de la devolución no era un voto a favor de reducir la jornada."
+    "summary": "Se votaron conjuntamente tres enmiendas de devolución de Junts per Catalunya, VOX y el Grupo Popular, no el articulado del proyecto de jornada laboral. Votar a favor de la devolución no era votar a favor de reducir la jornada.",
+    "locator": "BOCG 58-2: texto de las enmiendas. BOCG 58-3: aprobación de la devolución.",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-2.PDF#page=1",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-A-58-3.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
   },
   "congreso-15-20250212-s91-v3": {
     "summary": "Se votó una petición al Gobierno sobre la asistencia sanitaria a las personas migrantes que llegaban a Canarias. No equivalía a aprobar una ley sanitaria."

@@ -79,3 +79,14 @@ it('conserva una divergencia documentada sin alterar recuentos',()=>{
   expect(exp.detailReason).toContain('150 abstenciones');
   expect(exp.fact).toBeUndefined();
 });
+
+it('enlaza el texto de las devoluciones y acota la enmienda cotejada de eutanasia', () => {
+  const rows = ['2021','2025'].flatMap(y => parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+y+'.json','utf8')), y));
+  const votes = congressVotes([],undefined,rows);
+  const jornada = votes.find(v=>v.identity==='congreso-15-20250910-s130-v10')!;
+  const bloque = votes.find(v=>v.identity==='congreso-14-20210318-s85-v1')!;
+  expect(jornada.explanation?.sources.some(url=>url.includes('BOCG-15-A-58-2'))).toBe(true);
+  expect(jornada.explanation?.summary).toContain('tres enmiendas de devolución');
+  expect(bloque.explanation?.fact?.proposal).toContain('artículo 6.4');
+  expect(bloque.explanation?.detailPending).toBe(true);
+});

@@ -3,7 +3,7 @@ import type { CongressVote } from '../../src/data/congress-votes';
 import { compareCongressGroups, comparisonGroups, groupPosition, groupsDisagree } from '../../src/data/group-comparison';
 
 const group = (label: string, a: number | null, b: number | null, c: number | null) => ({ id: label, label, tallies: { for: a, against: b, abstentions: c } });
-const vote = (id: string, groups: CongressVote['groups']) => ({ id, groups } as CongressVote);
+const vote = (id: string, groups: CongressVote['groups']) => ({ id, groups, date: '2025-01-01' } as CongressVote);
 describe('comparación de grupos sobre actos idénticos', () => {
   const votes = [
     vote('1',[group('Popular',10,0,0),group('Socialista',0,8,0)]),
@@ -39,6 +39,17 @@ describe('comparación de grupos sobre actos idénticos', () => {
     expect(result.rows).toHaveLength(0);
     expect(result.groupsWithoutCompleteCounts.map(({label})=>label)).toEqual(['Ciudadanos (Cs)']);
     expect(compareCongressGroups([],allOptions).groupsWithoutCompleteCounts).toEqual([]);
+  });
+  it('mantiene los denominadores por año y por grupo aunque se muestren solo discrepancias', () => {
+    const dated = votes.map((vote, index) => ({...vote, date: index < 3 ? '2024-01-01' : '2025-01-01'}));
+    const groups = comparisonGroups(dated);
+    const result = compareCongressGroups(dated, groups, true);
+    expect(result.coverageByYear).toEqual([
+      {year:'2025', total:2, comparable:1}, {year:'2024', total:3, comparable:2},
+    ]);
+    expect(result.summaries.map(group => group.complete)).toEqual([4,4]);
+    expect(result.commonCount).toBe(2);
+    expect(result.coverageByYear).toEqual(compareCongressGroups(dated, groups).coverageByYear);
   });
   it('no fusiona recuentos ambiguos ni infiere abstención de la inexistencia del grupo', () => {
     const duplicate = vote('6',[group('Popular',1,0,0),group('Popular',0,1,0)]);

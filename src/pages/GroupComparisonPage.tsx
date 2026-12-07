@@ -157,10 +157,18 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
           <label className="comparison-disagreements"><input type="checkbox" checked={onlyDisagreements} onChange={event => set('discrepancias', event.target.checked ? '1' : '')} /> Solo discrepancias</label>
         </div>
         <p className="comparison-result-count" role="status">{summaryText}{onlyDisagreements && ' Se muestran solo las discrepancias.'}</p>
+        {result.totalCount > result.eligibleCount && <p className="vote-source-note">Se pueden comparar {formatNumber(result.eligibleCount)} de {formatNumber(result.totalCount)} votaciones del catálogo para esta selección. Las demás no tienen recuento completo para todos los grupos elegidos.</p>}
         {missingGroups && <p className="vote-source-note">Sin recuento completo en ninguna votación de este tema y periodo: {missingGroups}.</p>}
         <details className="right-disclosure comparison-overview">
           <summary>Resumen por grupo y metodología</summary>
-          <p className="vote-source-note">{formatNumber(result.commonCount)} de {formatNumber(result.totalCount)} votaciones del tema y periodo entran en este resumen. {onlyDisagreements && 'Se incluyen solo discrepancias. '}Cada acto cuenta una vez por grupo. Se comparan los sentidos de voto, no el tamaño del grupo. Solo cuentan los actos con las tres cifras disponibles en todos los grupos elegidos. Un grupo sin votos en estos sentidos no constituye por sí solo una discrepancia.</p>
+          <p className="vote-source-note">Las barras usan {formatNumber(result.commonCount)} de {formatNumber(result.eligibleCount)} votaciones comparables. {onlyDisagreements && 'Se incluyen solo discrepancias. '}Cada acto cuenta una vez por grupo. Se comparan los sentidos de voto, no el tamaño del grupo. Solo cuentan los actos con las tres cifras disponibles en todos los grupos elegidos. Un grupo sin votos en estos sentidos no constituye por sí solo una discrepancia.</p>
+          {result.coverageByYear.length > 1 && <>
+            <h3>Recuentos completos por año</h3>
+            <p className="vote-source-note">Años con votaciones en el catálogo, antes de aplicar «Solo discrepancias». Cada año tiene una base distinta: no extrapoles estos resultados al conjunto de la actividad parlamentaria ni uses las cifras para ordenar periodos.</p>
+            <dl>{result.coverageByYear.map(period => <div key={period.year}>
+              <dt>{period.year}</dt><dd>{formatNumber(period.comparable)} de {formatNumber(period.total)} votaciones del catálogo con recuento completo en todos los grupos.</dd>
+            </div>)}</dl>
+          </>}
           <p className="vote-source-note">«Sin datos completos» no significa abstención ni ausencia: puede faltar información o el grupo puede no haber existido. «Voto dividido» significa que hubo votos en más de un sentido. Los datos no atribuyen votos a partidos de una coalición. Consulta la ficha para saber qué significaba cada sentido.</p>
           {result.commonCount > 0 && <div className="comparison-summaries">
             {result.summaries.map(summary => <article className="comparison-summary" key={summary.key}>
@@ -174,11 +182,11 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
               <dl className="comparison-summary-counts">
                 {comparisonKinds.map(kind => <div key={kind} data-direction={kind}><dt>{comparisonLabels[kind]}</dt><dd>{formatNumber(summary.counts[kind])}</dd></div>)}
               </dl>
-              <p className="vote-source-note">Recuento completo propio: {formatNumber(summary.complete)} de {formatNumber(result.rows.length)} actos mostrados por el filtro.</p>
+              <p className="vote-source-note">Recuento completo propio: {formatNumber(summary.complete)} de {formatNumber(result.totalCount)} actos del tema y periodo, antes de «Solo discrepancias».</p>
             </article>)}
           </div>}
         </details>
-        {result.rows.length === 0 ? <EmptyState>{onlyDisagreements && result.totalCount > 0 ? 'No hay discrepancias documentadas con recuento completo para esta selección. Desactiva el filtro para ver todos los actos.' : 'No hay votaciones documentadas para el tema y periodo seleccionados.'}</EmptyState> : <>
+        {result.rows.length === 0 ? <EmptyState>{onlyDisagreements && result.totalCount > 0 ? (result.eligibleCount === 0 ? 'No se puede determinar si hay discrepancias con los datos disponibles. Desactiva el filtro para ver todos los actos.' : 'No hay discrepancias documentadas con recuento completo para esta selección. Desactiva el filtro para ver todos los actos.') : 'No hay votaciones documentadas para el tema y periodo seleccionados.'}</EmptyState> : <>
           <div className="comparison-table-scroll" role="region" aria-label="Tabla comparativa desplazable" tabIndex={0}>
             <table className="comparison-table" aria-label="Votaciones por grupos seleccionados">
               <thead><tr><th scope="col">Votación</th>{selected.map(group => <th scope="col" key={group.key}>{group.label}</th>)}</tr></thead>

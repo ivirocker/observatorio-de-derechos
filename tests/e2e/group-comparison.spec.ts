@@ -165,3 +165,18 @@ for (const width of [390,1280]) {
     await expect.poll(measurement).toBe(true);
   });
 }
+
+test('distingue cobertura anual, muestra común y filtro de discrepancias', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('./#/comparador?groups=grupo%3Apopular%2Cgrupo%3Asocialista%2Cgrupo%3Aciudadanos');
+  await expect(page.getByText(/^Se pueden comparar \d+ de \d+ votaciones del catálogo/)).toBeVisible();
+  const overview=page.locator('.comparison-overview');
+  await overview.locator('summary').click();
+  await expect(overview.getByRole('heading',{name:'Recuentos completos por año'})).toBeVisible();
+  const coverage=overview.locator('dd').filter({hasText:'votaciones del catálogo con recuento completo en todos los grupos'});
+  expect(await coverage.count()).toBeGreaterThan(1);
+  const before=await coverage.allTextContents();
+  await page.getByRole('checkbox',{name:'Solo discrepancias'}).check();
+  await expect(coverage).toHaveText(before);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+});
