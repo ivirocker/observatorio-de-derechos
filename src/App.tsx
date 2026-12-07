@@ -84,7 +84,13 @@ export function App() {
   const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed' || registerUnavailable);
   const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
   const parliamentCopy = parliament.state === 'ready' && parliament.copy;
-  const updateInfo = { online, partial, loading, checkedOn: register.data?.index.checkedOn, inventoryReviewedOn: parliament.data?.reviewedOn, legalReviewedOn: legacy?.manifest.reviewedOn, cached: Boolean(registerCopy || parliamentCopy || (catalog.status === 'ready' && catalog.source === 'copy')) };
+  const updateInfo = {
+    online, partial, loading: !builderFailed && loading,
+    unavailable: builderFailed || (!loading && !available),
+    checkedOn: register.data?.index.checkedOn, inventoryReviewedOn: parliament.data?.reviewedOn,
+    legalReviewedOn: legacy?.manifest.reviewedOn,
+    cached: Boolean(registerCopy || parliamentCopy || (catalog.status === 'ready' && catalog.source === 'copy')),
+  };
   const title = route.page === 'about' ? 'Acerca del Observatorio' : route.page === 'methodology' ? 'Metodología y criterios' : route.page === 'sources' ? 'Fuentes y fiabilidad' : showList ? 'Votaciones del Congreso' : route.page === 'compare' ? 'Cómo votan los grupos' : route.page === 'news' ? 'Novedades' : route.page === 'following' ? 'Mi espacio' : route.page === 'feedback' ? 'Comunicar un error o aportar una fuente' : vote?.title ?? 'Ficha no encontrada';
   const unavailable = catalog.status === 'expired' ? 'La copia sin conexión ha caducado. Conéctate para sincronizar un corte válido.' :
     online ? 'Las fuentes de datos no están disponibles o no superan la validación.' :

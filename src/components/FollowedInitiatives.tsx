@@ -12,9 +12,10 @@ export function FollowedInitiatives({ votes, personal, today, catalog, inventory
   catalog?: Catalog; inventory?: ParliamentaryInventory;
 }) {
   const { following } = personal.library;
+  if(!following.length)return null;
   return <section className="personal-section" aria-labelledby="initiative-follow-heading">
     <h2 id="initiative-follow-heading">Iniciativas y votaciones que sigo ({following.length})</h2>
-    {following.length ? <ul className="personal-saved-grid">{following.map(item=>{
+    <ul className="personal-saved-grid">{following.map(item=>{
       const key=followKey(item);
       const {anchor,events}=followedActivity(item,votes,today,catalog,inventory);
       return <li key={key} className="personal-saved-vote personal-panel">
@@ -34,6 +35,6 @@ export function FollowedInitiatives({ votes, personal, today, catalog, inventory
           <button type="button" className="personal-secondary" aria-label={'Dejar de seguir: '+item.title} onClick={()=>personal.removeFollow(key)}>Dejar de seguir</button>
         </div>
       </li>;
-    })}</ul> : <p className="vote-source-note">Pulsa «Seguir esta iniciativa» o «Seguir esta votación» al abrir una ficha.</p>}
+    })}</ul>
   </section>;
 }

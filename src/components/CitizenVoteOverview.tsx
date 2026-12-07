@@ -10,14 +10,14 @@ function HighlightedText({ value }: { value: string }) {
     ? <strong className="citizen-quantity" key={index}>{part}</strong> : part)}</>;
 }
 
-export function CitizenVoteOverview({ summary, legalStatus, effect, detailWarning }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; detailWarning?: string }) {
+export function CitizenVoteOverview({ summary, legalStatus, effect, effectIncludesConsequence, detailWarning }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; effectIncludesConsequence?: boolean; detailWarning?: string }) {
   return <section className="citizen-summary vote-brief" aria-labelledby="vote-explanation-heading">
     <h2 id="vote-explanation-heading">Qué pasó y qué cambia</h2>
     <p className="citizen-summary-act"><HighlightedText value={summary.outcome} /></p>
     <p className="vote-effect-preview" data-vote-effect><strong>Efecto documentado:</strong> <HighlightedText value={effect}/></p>
     {summary.act !== summary.proposal && summary.act !== summary.outcome && <p><HighlightedText value={summary.act} /></p>}
     {summary.proposal && summary.proposal !== summary.outcome && <p><HighlightedText value={summary.proposal} /></p>}
-    {effect !== summary.consequence && <p><HighlightedText value={summary.consequence} /></p>}
+    {!effectIncludesConsequence && effect !== summary.consequence && <p><HighlightedText value={summary.consequence} /></p>}
     <p className="vote-brief-status"><strong>Situación jurídica:</strong> {legalStatus}</p>
     {summary.scope && <p className="vote-source-note vote-scope">{summary.scope}</p>}
     {summary.verification.level !== 'documented' &&

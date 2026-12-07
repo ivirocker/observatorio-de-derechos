@@ -24,6 +24,9 @@ test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comp
   const table = page.getByRole('table', { name: 'Votaciones por grupos seleccionados' });
   const row = table.getByRole('row').filter({ hasText:title });
   await expect(table).toBeVisible();
+  await expect(row.getByText('Qué se votó:',{exact:true})).toBeVisible();
+  await expect(row).toContainText('Devolver el proyecto al Gobierno, no aprobarlo.');
+  await expect(row.getByText('Devolución aprobada',{exact:true})).toBeVisible();
   await expect(page.getByRole('list', { name:'Comparación de votaciones' })).toHaveCount(0);
   const pp = row.getByRole('cell').nth(0);
   const psoe = row.getByRole('cell').nth(1);
@@ -110,6 +113,8 @@ for (const [width,scheme] of [[320,'dark'],[390,'light'],[600,'dark']] as const)
     const card = cards.getByRole('article').filter({hasText:title});
     const groups = card.getByRole('list',{name:'Grupos parlamentarios seleccionados'}).getByRole('listitem');
     await expect(groups).toHaveCount(4);
+    await expect(card).toContainText('Devolver el proyecto al Gobierno, no aprobarlo.');
+    await expect(page.getByText('Sin recuento completo en ninguna votación de este tema y periodo: Ciudadanos (Cs).',{exact:true})).toBeVisible();
     await expect(groups.filter({hasText:'Popular (PP)'}).getByText('A favor',{exact:true})).toBeVisible();
     await expect(groups.filter({hasText:'Ciudadanos (Cs)'}).getByText('Sin datos completos',{exact:true})).toBeVisible();
     const counts = card.locator('.comparison-tally-groups');
@@ -123,5 +128,40 @@ for (const [width,scheme] of [[320,'dark'],[390,'light'],[600,'dark']] as const)
     await expect(counts.getByRole('listitem').filter({hasText:'Ciudadanos (Cs)'}).getByRole('definition')).toHaveCount(0);
     expect(await card.evaluate(element=>element.scrollWidth-element.clientWidth)).toBeLessThanOrEqual(1);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
+test('un enlace antiguo no convierte votos sin adscripción en un grupo ni en una discrepancia', async ({page})=>{
+  await page.goto('./#/comparador?groups=grupo%3Apopular%2Cgrupo%3Agrupo+sin+identificar&discrepancias=1');
+  await expect(page.getByText('Selecciona al menos dos grupos para comparar sus votos.')).toBeVisible();
+  await expect(page.getByText(/Se ha omitido «Grupo sin identificar» del enlace/)).toBeVisible();
+  await page.getByText('Elegir grupos',{exact:true}).click();
+  await expect(page.getByRole('checkbox',{name:'Grupo sin identificar',exact:true})).toHaveCount(0);
+  await page.getByRole('checkbox',{name:'Socialista (PSOE)',exact:true}).check();
+  await expect(page.locator('.comparison-selected li')).toHaveCount(2);
+  expect(new URLSearchParams(new URL(page.url()).hash.split('?')[1]).get('groups')).toBe('grupo:popular,grupo:socialista');
+});
+
+for (const width of [390,1280]) {
+  test('la paginación vuelve al título visible de resultados a '+width+' px', async ({page})=>{
+    await page.setViewportSize({width,height:844});
+    await page.goto('./#/comparador?groups=grupo%3Apopular%2Cgrupo%3Asocialista');
+    const heading=page.getByRole('heading',{name:'Votaciones, una a una'});
+    const next=page.getByRole('button',{name:'Siguiente',exact:true});
+    const measurement=()=>heading.evaluate(el=>{
+      const bounds=el.getBoundingClientRect();
+      return bounds.top>=document.querySelector('.site-header')!.getBoundingClientRect().bottom&&bounds.bottom<=innerHeight;
+    });
+    const first=page.getByRole(width<600?'article':'row').filter({hasText:'Violencia vicaria: enmienda de devolución del proyecto'}).last();
+    await expect(first).toContainText('Devolución rechazada (tramitación)');
+    await expect(first.getByText('Devolución rechazada',{exact:true})).toHaveCount(0);
+    await next.click();
+    await expect(page.getByRole('group',{name:'Páginas de comparación'})).toContainText('Página 2');
+    await expect(heading).toBeFocused();
+    await expect.poll(measurement).toBe(true);
+    await page.getByRole('button',{name:'Anterior',exact:true}).click();
+    await expect(page.getByRole('group',{name:'Páginas de comparación'})).toContainText('Página 1');
+    await expect(heading).toBeFocused();
+    await expect.poll(measurement).toBe(true);
   });
 }

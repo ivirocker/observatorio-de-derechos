@@ -22,6 +22,24 @@ describe('comparación de grupos sobre actos idénticos', () => {
     expect(result.rows[2]!.positions[1]!.kind).toBe('missing');
     expect(result.rows[4]!.positions[0]!.tallies?.against).toBeNull();
   });
+  it('excluye los votos sin grupo identificado sin modificar los recuentos de origen', () => {
+    const unidentified = group('Grupo sin identificar',0,2,0);
+    const v = vote('with-unattributed',[group('Popular',10,0,0),unidentified]);
+    const options = comparisonGroups([v]);
+    expect(options.map(({label})=>label)).toEqual(['Popular (PP)']);
+    const result = compareCongressGroups([v],[options[0]!,{key:'grupo:grupo sin identificar',label:unidentified.label}]);
+    expect(result.eligibleCount).toBe(0);
+    expect(result.disagreementCount).toBe(0);
+    expect(result.rows[0]!.positions).toHaveLength(1);
+    expect(result.rows[0]!.vote.groups[1]).toEqual(unidentified);
+  });
+  it('avisa de los grupos sin recuento completo en los actos filtrados, aunque se oculten las coincidencias', () => {
+    const allOptions = comparisonGroups([...votes,vote('extra',[group('Ciudadanos',1,0,0)])]);
+    const result = compareCongressGroups(votes,allOptions,true);
+    expect(result.rows).toHaveLength(0);
+    expect(result.groupsWithoutCompleteCounts.map(({label})=>label)).toEqual(['Ciudadanos (Cs)']);
+    expect(compareCongressGroups([],allOptions).groupsWithoutCompleteCounts).toEqual([]);
+  });
   it('no fusiona recuentos ambiguos ni infiere abstención de la inexistencia del grupo', () => {
     const duplicate = vote('6',[group('Popular',1,0,0),group('Popular',0,1,0)]);
     expect(groupPosition(duplicate,'grupo:popular').kind).toBe('missing');

@@ -2,7 +2,7 @@ import { SectionHero } from '../components/SectionHero';
 import { voteTopicEntries,voteTopics } from '../../shared/model/vote-topics.ts';
 import { backupMaxBytes,exportLibrary,importLibrary,type Library } from '../data/personal-library';
 import { madridDay,recentVoteCounts } from '../data/recent-votes';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ScopeDecision } from '../../shared/data/congress-scope.ts';
 import type { CongressVote } from '../data/congress-votes';
 import { voteKeys,type PersonalLibrary } from '../data/personal-library';
@@ -55,6 +55,11 @@ export default function PersonalPage({votes,personal,outOfScope,catalog,inventor
     seen.add(key);return [{item,vote}];
   });
   const hasSaved = Boolean(entries.length || topics.length || searches.length || following.length);
+  const hasEmptyCategory = !entries.length || !following.length || !topics.length || !searches.length;
+  const topicPicker = useRef<HTMLFieldSetElement>(null);
+  useEffect(()=>{
+    if(choosingTopics)topicPicker.current?.querySelector('input')?.focus();
+  },[choosingTopics]);
   const topicChooser = <button type="button" className="button" aria-expanded={choosingTopics} aria-controls="personal-topic-picker"
     onClick={() => setChoosingTopics(!choosingTopics)}>{choosingTopics ? 'Cerrar selector de temas' : 'Elegir temas'}</button>;
 
@@ -73,9 +78,9 @@ export default function PersonalPage({votes,personal,outOfScope,catalog,inventor
       </div>
     </section>}
 
-    {hasSaved && <section className="personal-section" aria-labelledby="favorite-heading">
+    {entries.length > 0 && <section className="personal-section" aria-labelledby="favorite-heading">
       <h2 id="favorite-heading">Votaciones favoritas ({entries.length})</h2>
-      {entries.length ? <ul className="personal-saved-grid">{entries.map(({item,vote}) => {
+      <ul className="personal-saved-grid">{entries.map(({item,vote}) => {
         const title = vote ? citizenVoteTitle(vote) : item.title;
         return <li key={item.id} className="personal-saved-vote personal-panel">
           {vote ? <>
@@ -91,39 +96,49 @@ export default function PersonalPage({votes,personal,outOfScope,catalog,inventor
               onClick={() => vote ? personal.toggleFavorite(vote,title) : personal.removeFavorite(item.id)}>Quitar</button>
           </div>
         </li>;
-      })}</ul> : <p className="vote-source-note">Guarda una votación con el marcador de su ficha o tarjeta.</p>}
+      })}</ul>
     </section>}
 
-    {hasSaved && <FollowedInitiatives votes={votes} personal={personal} today={today} catalog={catalog} inventory={inventory} />}
+    {following.length > 0 && <FollowedInitiatives votes={votes} personal={personal} today={today} catalog={catalog} inventory={inventory} />}
 
-    <section className="personal-section" aria-labelledby="topics-heading" hidden={!hasSaved && !choosingTopics}>
+    {topics.length > 0 && <section className="personal-section" aria-labelledby="topics-heading">
       <div className="personal-section-head">
         <h2 id="topics-heading">Temas que sigo ({topics.length})</h2>
-        {hasSaved && topicChooser}
+        {topicChooser}
       </div>
-      {topics.length > 0 && <>
-        <ul className="personal-list personal-topics">{topics.map(id => <li key={id}>
-          <div><a href={withParams(paths.parliament,{topic:id})}>{voteTopics[id]}</a><p className="vote-source-note">{counts.get(id)??0} votaciones · {recent.get(id)??0} recientes</p></div>
-          <button type="button" className="personal-secondary" aria-label={'Dejar de seguir '+voteTopics[id]} onClick={() => personal.toggleTopic(id)}>Quitar</button>
-        </li>)}</ul>
-        <a className="button" href={withParams(paths.news,{followed:'1'})}>Ver novedades de mis temas</a>
-        <p className="vote-source-note personal-topic-note">«Recientes» cuenta votaciones celebradas en los últimos siete días.</p>
-      </>}
-      <fieldset id="personal-topic-picker" className="personal-topic-options personal-panel" hidden={!choosingTopics}>
-        <legend>Temas del Congreso</legend>
-        {voteTopicEntries.filter(([id]) => id !== 'pendiente').map(([id,label]) => <label key={id}>
-          <input type="checkbox" checked={topics.includes(id)} onChange={() => personal.toggleTopic(id)} /><span>{label}</span>
-        </label>)}
-      </fieldset>
-    </section>
+      <ul className="personal-list personal-topics">{topics.map(id => <li key={id}>
+        <div><a href={withParams(paths.parliament,{topic:id})}>{voteTopics[id]}</a><p className="vote-source-note">{counts.get(id)??0} votaciones · {recent.get(id)??0} recientes</p></div>
+        <button type="button" className="personal-secondary" aria-label={'Dejar de seguir '+voteTopics[id]} onClick={() => personal.toggleTopic(id)}>Quitar</button>
+      </li>)}</ul>
+      <a className="button" href={withParams(paths.news,{followed:'1'})}>Ver novedades de mis temas</a>
+      <p className="vote-source-note personal-topic-note">«Recientes» cuenta votaciones celebradas en los últimos siete días.</p>
+    </section>}
 
-    {hasSaved && <section className="personal-section" aria-labelledby="search-heading">
+    {searches.length > 0 && <section className="personal-section" aria-labelledby="search-heading">
       <h2 id="search-heading">Búsquedas guardadas ({searches.length})</h2>
-      {searches.length ? <ul className="personal-list">{searches.map(item => <li key={item.path}>
+      <ul className="personal-list">{searches.map(item => <li key={item.path}>
         <a href={item.path}>{item.title}</a><button type="button" className="personal-secondary" aria-label={'Quitar búsqueda: '+item.title}
           onClick={() => personal.removeSearch(item.path)}>Quitar</button>
-      </li>)}</ul> : <p className="vote-source-note">Aplica filtros en Votaciones y pulsa «Guardar búsqueda» para volver a usarlos.</p>}
+      </li>)}</ul>
     </section>}
+
+    {hasSaved && hasEmptyCategory && <section className="personal-section personal-panel" aria-labelledby="personal-more-heading">
+      <h2 id="personal-more-heading">Añade más a Mi espacio</h2>
+      <ul className="vote-source-note">
+        {!entries.length && <li><strong>Favoritos:</strong> usa el marcador de una votación.</li>}
+        {!following.length && <li><strong>Iniciativas:</strong> pulsa «Seguir esta iniciativa» o «Seguir esta votación» en una ficha.</li>}
+        {!topics.length && <li><strong>Temas:</strong> elige los que te interesan.</li>}
+        {!searches.length && <li><strong>Búsquedas:</strong> aplica filtros en Votaciones y pulsa «Guardar búsqueda».</li>}
+      </ul>
+      {!topics.length && <div className="personal-action-row">{topicChooser}</div>}
+    </section>}
+
+    <fieldset ref={topicPicker} id="personal-topic-picker" className="personal-topic-options personal-panel" hidden={!choosingTopics}>
+      <legend>Temas del Congreso</legend>
+      {voteTopicEntries.filter(([id]) => id !== 'pendiente').map(([id,label]) => <label key={id}>
+        <input type="checkbox" checked={topics.includes(id)} onChange={() => personal.toggleTopic(id)} /><span>{label}</span>
+      </label>)}
+    </fieldset>
 
     <details className="personal-section personal-panel right-disclosure personal-data">
       <summary>Gestionar mis datos</summary>

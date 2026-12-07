@@ -15,7 +15,8 @@ export const legalStatusLabels = {
 } as const;
 export type VoteLegalStatus = keyof typeof legalStatusLabels;
 type DateItem = { label: string; date: string; verifiedInBoe?: boolean };
-export type LegalStatusItem = { status: VoteLegalStatus; title: string; scope: string; reviewedOn?: string; dates: DateItem[]; sources: string[]; note: string; uncertainties?: string[] };
+export type LegalStatusItem = { status: VoteLegalStatus; title: string; scope: string; reviewedOn?: string; dates: DateItem[]; sources: string[]; note: string; uncertainties?: string[]; displayLabel?: string; effectSummary?: string };
+export const legalStatusDisplayLabel = (item: LegalStatusItem) => item.displayLabel ?? legalStatusLabels[item.status];
 const pending = (title: string, note: string): LegalStatusItem => ({
   status: 'unknown', title, scope: 'Vigencia de la medida', dates: [], sources: [], note,
 });
@@ -73,11 +74,27 @@ function linkedLawStatus(change: Change, catalog: Catalog): LegalStatusItem {
     note:'Estado documentado de la norma vinculada y del alcance revisado, no una confirmación de que este acto parlamentario por sí solo produjera ese efecto.' };
 }
 
+const imvReplacement = 'El RDL 20/2020 creó la prestación. La Ley 19/2021 sustituyó el decreto original y regula el ingreso mínimo vital.';
+const imvDecreeSource = 'https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5493';
+const imvLawSource = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-21007';
+const subsidySource = 'BOE-A-2024-10235';
+const subsidyEffect = 'Desde el 1 de noviembre de 2024, el nuevo régimen del subsidio suprimió el mes de espera tras agotar la prestación contributiva. El decreto entró en vigor con carácter general el 23 de mayo de 2024.';
+
 export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
   const reviewedMeasure = reviewedMeasureLegalStatus(vote);
   if (reviewedMeasure) return [reviewedMeasure];
   const row = documentedInitiative(vote, inventory?.initiatives ?? []);
-  if (row && inventory) return [initiativeStatus(row, inventory)];
+  if (row && inventory) {
+    const item = initiativeStatus(row, inventory);
+    if (vote.id === 'congreso-xv-49-19' && item.status === 'in-force'
+      && item.dates.some(date => date.label === 'Entrada en vigor' && date.date === '2024-05-23' && date.verifiedInBoe)
+      && item.sources.some(url => url.includes(subsidySource))) {
+      return [{ ...item, effectSummary: subsidyEffect, note: subsidyEffect,
+        dates: item.dates.map(date => date.label === 'Entrada en vigor' ? { ...date, label: 'Entrada en vigor general del decreto' } : date)
+          .concat({ label: 'Aplicación del nuevo régimen del subsidio', date: '2024-11-01' }) }];
+    }
+    return [item];
+  }
   const decision = voteDecision(vote);
   const returnFact = vote.explanation?.fact;
   if (decision.formalLabel === 'Devolución aprobada') {
@@ -89,7 +106,17 @@ export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInv
     if (evidence.length) return [{ status: 'rejected', title: vote.title, scope: 'Proyecto rechazado en este acto · artículo 112.4', dates: [],
       sources: [...evidence, returnRuleSource], note: decision.consequence ?? '', uncertainties: ['No acredita el estado de otros proyectos ni de las normas anteriores o posteriores.'] }];
   }
-  if (catalog && vote.changes.length) return vote.changes.map(change => linkedLawStatus(change, catalog));
+  if (catalog && vote.changes.length) return vote.changes.map(change => {
+    const item = linkedLawStatus(change, catalog);
+    if ((vote.id === 'congreso-xiv-imv-convalidacion-2020' || vote.aliases.includes('congreso-xiv-imv-convalidacion-2020'))
+      && item.status === 'repealed' && change.id === 'creacion-ingreso-minimo-vital-2020') {
+      return { ...item, title: 'Real Decreto-ley 20/2020, norma original del ingreso mínimo vital',
+        displayLabel: 'Derogada (solo la norma original)', effectSummary: imvReplacement,
+        note: imvReplacement + ' El BOE indica que la derogación del decreto es implícita.',
+        sources: readableSourceUrls([imvLawSource, ...item.sources, imvDecreeSource]) };
+    }
+    return item;
+  });
   const fact=vote.explanation?.fact;
   if(fact?.law && fact.outcome===vote.outcome) {
     const law=fact.law;

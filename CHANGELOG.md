@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-07 · Correcciones de la revisión de fichas y secciones
+
+- Distingue la continuidad del ingreso mínimo vital de la derogación de su decreto inicial, las fechas de la reforma del subsidio y el inicio de un trámite frente a la aprobación de una ley.
+- Comparar no trata los votos de grupo desconocido como un grupo, recupera el inicio de resultados al paginar y evita etiquetas de devolución redundantes.
+- Fuentes distingue una carga fallida de un catálogo con cero resultados. Metodología explica qué compara la sección y Mi espacio pone primero lo guardado.
+
 ## 2026-12-07 · Encontrar, entender y seguir una votación
 
 - Búsqueda con expresiones cotidianas y aviso diferenciado cuando los filtros ocultan coincidencias del catálogo.
