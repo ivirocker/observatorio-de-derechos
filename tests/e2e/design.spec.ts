@@ -236,31 +236,20 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
 });
 
 
-test('cobertura documental queda entre el encabezado y los filtros', async ({ page }) => {
+test('la portada alinea encabezado, filtros y fichas sin duplicar la cobertura', async ({ page }) => {
   for (const [width, colorScheme] of [[320, 'dark'], [390, 'light'], [1440, 'light'], [1440, 'dark']] as const) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     await page.goto('./?layout=' + colorScheme);
     const explorer = page.locator('.vote-search');
-    const coverage = page.locator('.documentary-coverage');
     await expect(explorer).toBeVisible();
-    await expect(coverage).toBeVisible();
-    await expect(coverage).toHaveJSProperty('open', false);
-    await expect(coverage).toHaveCount(1);
-    const order = await coverage.evaluate(element => {
-      return element.previousElementSibling?.matches('header[data-section-hero="votes"]') &&
-        element.nextElementSibling?.matches('.vote-search');
-    });
-    expect(order).toBe(true);
+    await expect(page.locator('.documentary-coverage, .vote-coverage-placeholder')).toHaveCount(0);
+    await expect(page.locator('header[data-section-hero="votes"] + .vote-search')).toHaveCount(1);
     await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
-    await expect(coverage).toHaveCSS('border-top-width', '0px');
-    await expect(coverage).toHaveCSS('padding-top', '0px');
-    await expect(coverage.locator(':scope > summary')).toHaveCSS('border-top-width', '1px');
-    const layout = await coverage.evaluate(element => {
+    const layout = await explorer.evaluate(element => {
       const blocks = [
-        element.previousElementSibling!, element, element.nextElementSibling!,
-        document.querySelector('.vote-results-jump')!, document.querySelector('.vote-list-heading')!,
-        document.querySelector('.vote-list')!,
+        element.previousElementSibling!, element, document.querySelector('.vote-results-jump')!,
+        document.querySelector('.vote-list-heading')!, document.querySelector('.vote-list')!,
       ].map(node => node.getBoundingClientRect());
       return {
         aligned: blocks.every(box => Math.abs(box.left - blocks[0]!.left) <= 1 && Math.abs(box.right - blocks[0]!.right) <= 1),
@@ -268,19 +257,10 @@ test('cobertura documental queda entre el encabezado y los filtros', async ({ pa
       };
     });
     expect(layout.aligned).toBe(true);
-    for (const gap of layout.gaps.slice(0, 4)) expect(gap).toBeCloseTo(layout.gaps[0]!, 0);
-    expect(layout.gaps[4]).toBeGreaterThan(0);
-    expect(layout.gaps[4]).toBeLessThan(layout.gaps[0]!);
-    await coverage.locator(':scope > summary').click();
-    await expect(coverage).toHaveJSProperty('open', true);
-    await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toHaveCount(0);
-    await expect(coverage.locator('details')).toHaveCount(0);
-    await expect(coverage.getByRole('link', { name: 'Ver fuentes y criterios' })).toHaveAttribute('href', '#/fuentes');
-    await expect(coverage.getByText('Última votación incluida', { exact: true })).toBeVisible();
-    await expect(coverage.getByText('Última consulta automática del Congreso', { exact: true })).toHaveCount(0);
+    for (const gap of layout.gaps.slice(0, 3)) expect(gap).toBeCloseTo(layout.gaps[0]!, 0);
+    expect(layout.gaps[3]).toBeGreaterThan(0);
+    expect(layout.gaps[3]).toBeLessThan(layout.gaps[0]!);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    await coverage.locator(':scope > summary').click();
-    await expect(coverage).toHaveJSProperty('open', false);
     await expect(explorer.getByRole('group', { name: 'Accesos rápidos', exact: true })).toBeHidden();
     await expect(explorer.locator('.topic-picker > summary')).toBeVisible();
   }
@@ -476,7 +456,7 @@ test('los accesos rápidos y todos los temas caben con letra al 200 % en ambos t
 test('los paneles de filtros e información comparten indicador y señal de apertura', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const panels = [
-    ['#/parlamento', '.documentary-coverage'],
+    ['#/fuentes', '.documentary-coverage'],
     ['#/novedades', '.news-filter-panel'],
     ['#/comparador', '.comparison-control'],
     ['#/seguimiento', '.personal-data'],

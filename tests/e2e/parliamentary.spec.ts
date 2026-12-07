@@ -214,22 +214,29 @@ test('el trámite auxiliar de autónomos no reaparece mediante su ruta editorial
   if (await page.locator('.citizen-timeline').count()) await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
 });
 
-test('muestra la cobertura diferenciando adquisición y revisión jurídica',async({page})=>{
-  await page.goto('./#/parlamento');
-  const summary=page.getByText('Cobertura y calidad de los datos',{exact:true});
+test('la cobertura se consulta desde Acerca del Observatorio, no en la portada',async({page})=>{
   const calls: string[] = [];
   page.on('request', request=>{if (/\/(?:parliamentary-coverage|boe-review-coverage)\.json$/.test(request.url())) calls.push(request.url());});
-  await summary.click();
-  const coverage=page.locator('.documentary-coverage');
-  await expect(coverage.getByText('Última votación incluida',{exact:true}).locator('+ dd time')).toHaveAttribute('datetime',/^20\d\d-\d\d-\d\d$/);
-  await expect(coverage.locator('.coverage-detail, details')).toHaveCount(0);
-  await expect(coverage.getByText('Votaciones disponibles en la web',{exact:true})).toHaveCount(0);
-  await expect(coverage.getByText('Qué falta:',{exact:true})).toBeVisible();
+  await page.goto('./#/parlamento');
+  const summary=page.getByText('Cobertura y calidad de los datos',{exact:true});
+  await expect(page.locator('.vote-search')).toBeVisible();
+  await expect(summary).toHaveCount(0);
   expect(calls).toEqual([]);
-  await coverage.getByRole('link',{name:'Ver fuentes y criterios'}).click();
+
+  await page.getByRole('button',{name:'Más opciones'}).click();
+  await page.getByRole('dialog',{name:'Observatorio del Congreso'}).getByRole('link',{name:'Acerca del Observatorio'}).click();
+  await expect(page.getByRole('heading',{name:'Acerca del Observatorio',exact:true})).toBeVisible();
+  await page.getByRole('navigation',{name:'Información del proyecto'}).getByRole('link',{name:'Fuentes',exact:true}).click();
   await expect(page).toHaveURL(/#\/fuentes$/);
+  const coverage=page.locator('.documentary-coverage');
+  await expect(coverage).toHaveCount(1);
+  await expect(coverage).toHaveJSProperty('open',false);
+  expect(calls).toEqual([]);
   await summary.focus();
   await page.keyboard.press('Enter');
+  await expect(coverage.getByText('Última votación incluida',{exact:true}).locator('+ dd time')).toHaveAttribute('datetime',/^20\d\d-\d\d-\d\d$/);
+  await expect(coverage.getByText('Qué falta:',{exact:true})).toBeVisible();
+  await expect(coverage.locator('details')).toHaveCount(0);
   await expect(coverage).toContainText('Con resultado confirmado');
   await expect(coverage).toContainText('Revisión de la información jurídica del catálogo');
   await expect(coverage).toContainText('Sesiones con información recuperada');
