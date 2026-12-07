@@ -376,7 +376,7 @@ test('los accesos rápidos y todos los temas caben con letra al 200 % en ambos t
     const picker = page.getByRole('group', { name: 'Accesos rápidos', exact: true });
     const topic = page.locator('.topic-picker');
     const current = topic.locator('[data-topic-current]');
-    await expect(topic.locator('summary > .topic-picker-kicker')).toHaveText('Temas');
+    await expect(topic.locator('summary > .topic-picker-kicker')).toHaveText('Explora por temas');
     await expect(current).toHaveAttribute('data-topic-current', 'instituciones');
     await expect(picker).toBeHidden();
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });

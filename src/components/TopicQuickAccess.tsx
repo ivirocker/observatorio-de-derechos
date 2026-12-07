@@ -76,7 +76,7 @@ export function TopicDropdown(props: TopicOptions) {
     trigger.current?.focus({ preventScroll: true });
   }
   return <details className="topic-picker" ref={panel}>
-    <summary ref={trigger}><span className="topic-picker-kicker">Temas</span>
+    <summary ref={trigger}><span className="topic-picker-kicker">Explora por temas</span>
       <span className="topic-picker-current" data-topic-current={selected}>
         <TopicIcon id={selected}/>
         <span>{selected ? voteTopics[selected] : 'Todos los temas'}</span>
