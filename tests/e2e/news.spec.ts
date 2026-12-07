@@ -81,9 +81,9 @@ test('las novedades no incluyen mociones ni trámites retirados del catálogo',a
   await expect(feed).not.toContainText('Comisión del Estatuto');
 });
 
-test('las novedades conservan la tarjeta, las acciones y las fechas sin confundir los hitos', async ({page},info) => {
-  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
-  for (const [width,colorScheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'light'],[768,'light'],[1024,'dark'],[1440,'light']] as const) {
+for (const [width,colorScheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'light'],[768,'light'],[1024,'dark'],[1440,'light']] as const) {
+  test('tarjetas, acciones y fechas de novedades a '+width+' px en '+colorScheme, async ({page},info) => {
+    await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
     await page.setViewportSize({width,height:844});
     await page.emulateMedia({colorScheme,reducedMotion:'reduce'});
     await page.goto('./');
@@ -142,8 +142,8 @@ test('las novedades conservan la tarjeta, las acciones y las fechas sin confundi
       await expect(event.locator('.news-affected')).toBeVisible();
       await expect(event.locator('.news-context-notes')).toBeVisible();
     }
-  }
-});
+  });
+}
 
 // Check content geometry, not only overall page width: a button can clip a label
 // while the document itself still has no horizontal scrollbar.
