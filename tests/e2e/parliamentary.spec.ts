@@ -239,9 +239,14 @@ test('la ampliación documental separa el resultado formal del texto de enmienda
   await expect(page.locator('.vote-hero')).toContainText('Rechazada');
   await page.getByText('Ver detalles',{exact:true}).click();
   const status=page.getByRole('region',{name:'Comprobación de la ficha'});
-  await expect(status).toContainText('Texto exacto y explicación del acto: Pendiente');
-  await expect(status).toContainText('umbral exacto');
+  await expect(status.getByText('Fechas y demás comprobaciones',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Qué pasó y qué cambia'})).toContainText('de 20.000 a 2.000 euros');
   await expect(page.getByRole('link',{name:'Consultar fuente del resultado formal'})).toHaveAttribute('href',/DSCD-14-PL-271\.PDF#page=16$/);
+  await expect(page.locator('a[href$="BOCG-14-A-134-5.PDF#page=62"]').first()).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/congreso-14-20220203-s149-v2');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  await expect(status).toContainText('Texto exacto y explicación del acto: Pendiente');
+  await expect(status).toContainText('enmiendas que seguían vivas');
   await page.goto('./#/parlamento/votaciones/congreso-14-20210318-s85-v2');
   await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
 });

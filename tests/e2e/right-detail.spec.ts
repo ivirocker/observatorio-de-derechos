@@ -43,7 +43,8 @@ test('la ficha móvil muestra el colectivo de la enmienda y su fuente, sin hered
   await expect(scope).toContainText('Mujeres que acuden a centros acreditados para interrumpir un embarazo');
   await expect(scope.getByRole('link', { name: 'Fuente sobre los colectivos' })).toHaveAttribute('href', /BOCG-14-B-167-4/);
   await page.goto('./#/parlamento/votaciones/congreso-14-20230518-s262-v2');
-  await expect(scope).toContainText('Falta confirmar los colectivos de las enmiendas exactas');
+  await expect(scope).toContainText('Clientes que reclaman por incumplimientos de normas de conducta o cláusulas abusivas');
+  await expect(scope.getByRole('link', {name:'Fuente sobre los colectivos'})).toHaveAttribute('href', /BOCG-14-A-134-5\.PDF#page=62$/);
   await page.goto('./#/parlamento/votaciones/congreso-15-20260212-s159-v1');
   await expect(page.getByRole('heading',{name:'Votación fuera del alcance del Observatorio'})).toBeVisible();
 });

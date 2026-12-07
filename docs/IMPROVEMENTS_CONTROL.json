@@ -52,6 +52,18 @@
       "implementationSha": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
       "note": "El SHA de implementación no cambia al agregar el propio registro. El head de entrega exacto se comunica junto con la PR y los controles finales. No publicar sin autorización separada sobre ese head.",
       "publication": "no autorizada"
+    },
+    {
+      "id": "MEJ-001/11-35-seguimiento",
+      "selectedOn": "2026-12-07",
+      "selectedIds": [
+        11,
+        35
+      ],
+      "pr": 68,
+      "publication": "no autorizada",
+      "baseSha": "9a8847649edc599e973b38562276042acd7b37e3",
+      "result": "Cotejado un acto adicional; enlace de página y alternativa HTML. Ver head vigente en PR 68."
     }
   ],
   "items": [
@@ -197,21 +209,30 @@
       "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
       "resultado": "parcial",
       "preexistente": "El registro ya distingue resultado, documentos y alcance de la ficha; hay una cola de textos exactos pendientes.",
-      "cambios": "Contextualiza las tres enmiendas de devolución de jornada y añade el ejemplo cotejado de la enmienda 245 de eutanasia, manteniendo explícito el resto del bloque pendiente.",
+      "cambios": "Contextualiza las tres enmiendas de devolución de jornada y añade el ejemplo cotejado de la enmienda 245 de eutanasia, manteniendo explícito el resto del bloque pendiente. En el seguimiento se cotejó la redacción exacta y el umbral de la enmienda 86 del expediente XIV 121/000134.",
       "evidencias": [
         "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-2.PDF#page=1",
         "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-135.PDF#page=158",
-        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1"
+        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
+        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62"
       ],
       "pruebas": [
         "tests/unit/congress-explanations.test.ts",
-        "tests/e2e/parliamentary.spec.ts"
+        "tests/e2e/parliamentary.spec.ts",
+        "tests/unit/citizen-vote-summary.test.ts",
+        "tests/unit/congress-ai-review.test.ts"
       ],
       "pr": 68,
       "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
       "bloqueos": [
         "KI-012: quedan actos/documentos y enmiendas sin evidencia material suficiente; no se recertifica el corte histórico ni se reintentan fuentes aplazadas."
-      ]
+      ],
+      "ultimaComprobacion": {
+        "fecha": "2026-12-07",
+        "resultado": "Confirmada la enmienda 86: proponía 2.000 euros en lugar de 20.000; rechazada. Pendientes los restantes cotejos de actos y enmiendas.",
+        "base": "9a8847649edc599e973b38562276042acd7b37e3",
+        "pr": 68
+      }
     },
     {
       "id": 12,
@@ -550,11 +571,13 @@
       "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
       "resultado": "parcial",
       "preexistente": "Ya existían control de enlaces legibles, cotejos de red anteriores y distinción entre bloqueo, falta y fallo temporal.",
-      "cambios": "Añade localizadores oficiales precisos de las enmiendas de jornada y una versión oficial legible alternativa del mismo BOCG 46-8, sin retirar el PDF. Verifica los enlaces renderizados sin peticiones al Congreso ni al BOE desde la app.",
+      "cambios": "Añade localizadores oficiales precisos de las enmiendas de jornada y una versión oficial legible alternativa del mismo BOCG 46-8, sin retirar el PDF. Verifica los enlaces renderizados sin peticiones al Congreso ni al BOE desde la app. Se ancló el PDF original a la página 62 de las enmiendas del expediente de Cliente Financiero y se añadió el texto íntegro oficial equivalente.",
       "evidencias": [
         "automation/history/audit-congress-links.ts",
         "shared/data/congress-explanation-notes.ts",
-        "shared/data/reviewed-congress-facts.ts"
+        "shared/data/reviewed-congress-facts.ts",
+        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/A/BOCG-14-A-134-5.PDF#page=62",
+        "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-14-A-134-5.CODI.&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_template=PUWTZDTT.fmt&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
       ],
       "pruebas": [
         "tests/unit/readable-sources.test.ts",
@@ -565,7 +588,13 @@
       "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
       "bloqueos": [
         "Cuatro accesos HTTP directos al Congreso devolvieron 403; se cotejó el contenido indexado oficial, no la disponibilidad de red. Sin recotejo HTTP general de otras páginas o enlaces aplazados."
-      ]
+      ],
+      "ultimaComprobacion": {
+        "fecha": "2026-12-07",
+        "resultado": "Localizador preciso corroborado en el texto oficial indexado. Las dos representaciones respondieron HTTP 403 en este entorno; no se clasifican como rotas. Sin reintentos adicionales ni recotejo general.",
+        "base": "9a8847649edc599e973b38562276042acd7b37e3",
+        "pr": 68
+      }
     },
     {
       "id": 36,
