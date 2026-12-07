@@ -1,4 +1,5 @@
-import { voteTopicEntries, type VoteTopic } from '../../shared/model/vote-topics.ts';
+import { useRef } from 'react';
+import { voteTopics, voteTopicEntries, type VoteTopic } from '../../shared/model/vote-topics.ts';
 import { formatNumber } from '../design-system/format';
 
 const icons = {
@@ -32,28 +33,72 @@ const icons = {
   pendiente: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3 M12 17h.1',
 } satisfies Record<VoteTopic | '', string>;
 
-const options: readonly (readonly [VoteTopic | '', string])[] = [['', 'Todos los temas'], ...voteTopicEntries];
 
-export function TopicQuickAccess({ selected, counts, recent, total, onSelect }: {
-  selected: VoteTopic | ''; counts: ReadonlyMap<string, number>; recent: ReadonlyMap<VoteTopic, number>;
-  total: number; onSelect: (id: VoteTopic | '') => void;
-}) {
-  return <section className="topic-shortcuts" aria-labelledby="topic-shortcuts-heading">
-    <h2 id="topic-shortcuts-heading">Explora por temas</h2>
-    <div className="topic-shortcuts-grid" role="group" aria-label="Filtrar por tema">
-      {options.map(([id, label]) => {
-        const count = id ? counts.get(id) ?? 0 : total;
-        const newCount = id ? recent.get(id) ?? 0 : 0;
-        return <button key={id} type="button" className="topic-shortcut" aria-pressed={selected === id}
-          aria-label={label + ' (' + formatNumber(count) + ')' + (newCount ? ', ' + formatNumber(newCount) + ' recientes' : '')} data-topic={id}
-          onClick={() => onSelect(selected === id ? '' : id)}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={icons[id]} /></svg>
-          <span className="topic-shortcut-label">{label}</span>
-          <span className="topic-shortcut-count" aria-hidden="true">{formatNumber(count)}</span>
-          {newCount > 0 && <span className="topic-recent" aria-hidden="true">{formatNumber(newCount)} recientes</span>}
-        </button>;
-      })}
+const quick = [
+  ['laboral','Empleo'], ['pensiones','Pensiones'], ['autonomos','Autónomos'],
+  ['vivienda','Vivienda'], ['sanitarios','Sanidad'], ['educativos','Educación'],
+  ['familia-y-conciliacion','Familia'], ['justicia','Justicia'], ['internacional','Internacional'],
+] as const satisfies readonly (readonly [VoteTopic,string])[];
+const otherTopics = [['', 'Todos los temas'], ...voteTopicEntries.filter(([id]) => !quick.some(([shortcut]) => shortcut === id))] as const;
+
+type TopicChoice = VoteTopic | '';
+type TopicOptions = {
+  selected: TopicChoice; counts: ReadonlyMap<string, number>; recent: ReadonlyMap<VoteTopic, number>;
+  total: number; onSelect: (id: TopicChoice) => void;
+};
+
+function TopicIcon({ id }: { id: TopicChoice }) {
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={icons[id]}/></svg>;
+}
+
+function TopicButton({ id, label, selected, counts, recent, total, onSelect }: TopicOptions & { id: TopicChoice; label: string }) {
+  const count = id ? counts.get(id) ?? 0 : total;
+  const newCount = id ? recent.get(id) ?? 0 : 0;
+  const description = (id ? voteTopics[id] : label) + ', ' + formatNumber(count) + (count === 1 ? ' votación' : ' votaciones') +
+    (newCount ? ', ' + formatNumber(newCount) + ' recientes' : '');
+  return <button type="button" className="topic-shortcut" aria-pressed={selected === id}
+    aria-label={description} data-topic={id} onClick={() => onSelect(id)}>
+    <TopicIcon id={id}/>
+    <span className="topic-shortcut-label">{label}</span>
+    <span className="topic-shortcut-count" aria-hidden="true">{formatNumber(count)}</span>
+    {newCount > 0 && <span className="topic-recent" aria-hidden="true">{formatNumber(newCount)} recientes</span>}
+  </button>;
+}
+
+export function TopicDropdown(props: TopicOptions) {
+  const { selected, onSelect } = props;
+  const panel = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
+  function choose(id: TopicChoice) {
+    onSelect(id);
+    if (panel.current) panel.current.open = false;
+    trigger.current?.focus({ preventScroll: true });
+  }
+  return <details className="topic-picker" ref={panel}>
+    <summary ref={trigger}><span className="topic-picker-kicker">Explora por temas</span>
+      <span className="topic-picker-current" data-topic-current={selected}>
+        <TopicIcon id={selected}/>
+        <span>{selected ? voteTopics[selected] : 'Todos los temas'}</span>
+      </span>
+    </summary>
+    <div className="topic-picker-content">
+      <section className="topic-shortcuts" aria-labelledby="topic-shortcuts-heading">
+        <div className="topic-shortcuts-heading">
+          <h2 id="topic-shortcuts-heading">Accesos rápidos</h2>
+          {selected && <button className="topic-clear" type="button" onClick={() => choose('')}>Quitar tema</button>}
+        </div>
+        <div className="topic-shortcuts-grid" role="group" aria-labelledby="topic-shortcuts-heading">
+          {quick.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={() => choose(selected === id ? '' : id)}/>)}
+        </div>
+      </section>
+      <section aria-labelledby="topic-picker-heading">
+        <h2 className="topic-picker-heading" id="topic-picker-heading">Resto de temas</h2>
+        <div className="topic-picker-grid" role="group" aria-labelledby="topic-picker-heading">
+          {otherTopics.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={choose}/>)}
+        </div>
+      </section>
+      <p className="topic-recent-guide">Recientes: votaciones celebradas en los últimos 7 días (incluido hoy). No incluye actos antiguos incorporados ahora al catálogo.</p>
     </div>
-    <p className="topic-recent-guide">Recientes: votaciones celebradas en los últimos 7 días (incluido hoy). No incluye actos antiguos incorporados ahora al catálogo.</p>
-  </section>;
+  </details>;
 }

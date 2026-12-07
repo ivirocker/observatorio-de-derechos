@@ -259,7 +259,8 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
-    await expect(explorer.getByRole('group', { name: 'Filtrar por tema', exact: true })).toBeVisible();
+    await expect(explorer.getByRole('group', { name: 'Accesos rápidos', exact: true })).toBeHidden();
+    await expect(explorer.locator('.topic-picker > summary')).toBeVisible();
   }
 });
 
@@ -333,23 +334,6 @@ test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escri
   }
 });
 
-test('los botones de tema mantienen texto e icono legibles con letra al 200 %', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto('./#/parlamento?topic=instituciones');
-    const picker = page.getByRole('group', { name: 'Filtrar por tema' });
-    await expect(picker.locator('[data-topic="instituciones"]')).toHaveAttribute('aria-pressed', 'true');
-    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    const dimensions = await picker.getByRole('button').evaluateAll(buttons => buttons.map(button => ({
-      width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height,
-      overflow: button.scrollWidth - button.clientWidth,
-    })));
-    expect(dimensions.every(button => button.width >= 44 && button.height >= 44 && button.overflow <= 1)).toBe(true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  }
-});
-
 test('la paleta clara refuerza texto secundario, controles y barras sin cambiar la paleta oscura', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
@@ -382,4 +366,79 @@ test('la paleta clara refuerza texto secundario, controles y barras sin cambiar 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await tokens()).toEqual(dark);
   await expect(selected).toHaveCSS('box-shadow', 'none');
+});
+
+test('los accesos rápidos y todos los temas caben con letra al 200 % en ambos temas', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('./?tema=' + colorScheme + '#/parlamento?year=2026&topic=instituciones');
+    const picker = page.getByRole('group', { name: 'Accesos rápidos', exact: true });
+    const topic = page.locator('.topic-picker');
+    const current = topic.locator('[data-topic-current]');
+    await expect(topic.locator('summary > .topic-picker-kicker')).toHaveText('Explora por temas');
+    await expect(current).toHaveAttribute('data-topic-current', 'instituciones');
+    await expect(picker).toBeHidden();
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await topic.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(topic).toHaveJSProperty('open', true);
+    await expect(picker.getByRole('button')).toHaveCount(9);
+    await expect(picker.locator('button svg')).toHaveCount(9);
+    await expect(topic.getByRole('group', {name:'Resto de temas', exact:true}).getByRole('button')).toHaveCount(19);
+    const dimensions = await picker.getByRole('button').evaluateAll(buttons => buttons.map(button => ({
+      width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height,
+      clipped: button.scrollWidth > button.clientWidth + 1,
+    })));
+    expect(dimensions.every(box => box.width >= 44 && box.height >= 44 && !box.clipped)).toBe(true);
+    await expect(topic.locator('button[data-topic="instituciones"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(topic.locator('button[data-topic] svg')).toHaveCount(28);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await topic.locator('button[data-topic="vivienda"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(topic).toHaveJSProperty('open', false);
+    await expect(topic.locator('summary')).toBeFocused();
+    await expect(picker).toBeHidden();
+    await expect(current).toHaveAttribute('data-topic-current', 'vivienda');
+    await expect(page).toHaveURL(/year=2026/);
+    await page.keyboard.press('Enter');
+    await expect(picker.locator('[data-topic="vivienda"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Quitar tema', exact: true }).click();
+    await expect(current).toHaveAttribute('data-topic-current', '');
+    await expect(page).toHaveURL(/year=2026/);
+  }
+});
+
+test('los paneles de filtros e información comparten indicador y señal de apertura', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const panels = [
+    ['#/parlamento', '.documentary-coverage'],
+    ['#/novedades', '.news-filter-panel'],
+    ['#/comparador', '.comparison-control'],
+    ['#/seguimiento', '.personal-data'],
+    [detail, '.vote-more'],
+  ] as const;
+  for (const [path, selector] of panels) {
+    await page.goto('./' + path);
+    const panel = page.locator(selector).first();
+    const summary = panel.locator(':scope > summary');
+    await expect(summary).toBeVisible();
+    await expect(panel).toHaveJSProperty('open', false);
+    const closed = await summary.evaluate(element => ({
+      arrow: getComputedStyle(element,'::after').transform,
+      bg: getComputedStyle(element).backgroundColor,
+    }));
+    expect(closed.arrow).not.toBe('none');
+    await summary.click();
+    await expect(panel).toHaveJSProperty('open', true);
+    const open = await summary.evaluate(element => ({
+      arrow: getComputedStyle(element,'::after').transform,
+      bg: getComputedStyle(element).backgroundColor,
+    }));
+    expect(open.arrow).not.toBe(closed.arrow);
+    expect(open.bg).not.toBe(closed.bg);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  }
 });

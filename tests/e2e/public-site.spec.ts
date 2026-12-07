@@ -1,9 +1,23 @@
+import type { Page } from '@playwright/test';
 import type { ChangeShard } from '../../shared/model/dataset.ts';
 import { voteTopicEntries } from '../../shared/model/vote-topics.ts';
 import { expect, test } from './fixtures';
 
 const record = 'Reforma del artículo 49 de la Constitución';
 const votePath = './#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49';
+
+const topicPanel = (page: Page) => page.locator('.topic-picker');
+const selectedTopic = (page: Page) => topicPanel(page).locator('[data-topic-current]');
+const topicOption = (page: Page, id: string) => topicPanel(page).locator('button[data-topic="' + id + '"]');
+async function openTopicPanel(page: Page) {
+  const panel = topicPanel(page);
+  if (!await panel.evaluate((node: HTMLDetailsElement) => node.open)) await panel.locator('summary').click();
+}
+async function chooseTopic(page: Page, id: string) {
+  await openTopicPanel(page);
+  await topicOption(page, id).click();
+  await expect(topicPanel(page)).toHaveJSProperty('open', false);
+}
 
 test('abre, filtra y recarga una ficha oficial bajo la ruta de Pages', async ({ page }) => {
   const response = await page.goto('./');
@@ -75,13 +89,10 @@ test('los enlaces históricos abren las votaciones vinculadas y excluyen las vot
 
 test('el filtro temático combina año y búsqueda, se conserva al volver y muestra el tema en la ficha', async ({ page }) => {
   await page.goto('./');
-  const topics = page.getByRole('group', { name: 'Filtrar por tema' });
-  const all = topics.locator('[data-topic=""]');
-  const equality = topics.locator('[data-topic="igualdad-y-no-discriminacion"]');
-  const housing = topics.locator('[data-topic="vivienda"]');
+  const topic = topicPanel(page);
   const year = page.getByLabel('Año de votación');
   const search = page.getByRole('searchbox', { name: 'Asunto o expediente' });
-  await expect(topics).toBeVisible();
+  await expect(topic).toBeVisible();
   await expect(year).toBeHidden();
   await expect(search).toBeHidden();
   await page.getByText('Más filtros', { exact: true }).click();
@@ -89,61 +100,73 @@ test('el filtro temático combina año y búsqueda, se conserva al volver y mues
   await expect(search).toBeVisible();
   await year.selectOption('2024');
   await search.fill('BOE-A-2024-3099');
-  await expect(all).toHaveAccessibleName('Todos los temas (1)');
-  await expect(equality).toHaveAccessibleName('Igualdad y discapacidad (1)');
-  await expect(housing).toHaveAccessibleName('Vivienda (0)');
-  await equality.click();
+  await openTopicPanel(page);
+  await expect(topicOption(page, '')).toHaveAccessibleName('Todos los temas, 1 votación');
+  await openTopicPanel(page);
+  await expect(topicOption(page, 'igualdad-y-no-discriminacion')).toHaveAccessibleName('Igualdad y discapacidad, 1 votación');
+  await expect(topicOption(page, 'vivienda')).toHaveAccessibleName('Vivienda, 0 votaciones');
+  await chooseTopic(page, 'igualdad-y-no-discriminacion');
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
   await expect(page.getByRole('link', { name: record })).toBeVisible();
-  await housing.click();
+  await chooseTopic(page, 'vivienda');
   await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
-  await expect(equality).toHaveAccessibleName('Igualdad y discapacidad (1)');
-  await equality.click();
+  await openTopicPanel(page);
+  await expect(topicOption(page, 'igualdad-y-no-discriminacion')).toHaveAccessibleName('Igualdad y discapacidad, 1 votación');
+  await chooseTopic(page, 'igualdad-y-no-discriminacion');
   await page.getByRole('link', { name: record }).click();
   await expect(page.locator('.vote-topic-mark').getByText('Igualdad y discapacidad', { exact: true })).toBeVisible();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
-  await expect(equality).toHaveAttribute('aria-pressed', 'true');
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', 'igualdad-y-no-discriminacion');
   await expect(year).toHaveValue('2024');
   await expect(search).toHaveValue('BOE-A-2024-3099');
   await page.getByRole('link', { name: 'Borrar filtros' }).click();
-  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', '');
   await expect(year).toHaveValue('');
   await expect(year).toBeHidden();
 });
 
-test('todos los temas tienen botón, icono, recuento y selección accesible', async ({ page }) => {
+test('los accesos rápidos por temas sincronizan selección, recuento y filtros adicionales', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('./#/parlamento?q=121%2F000058&year=2025');
-  const shortcuts = page.getByRole('group', { name: 'Filtrar por tema' });
-  const all = shortcuts.locator('[data-topic=""]');
+  const shortcuts = page.getByRole('group', { name: 'Accesos rápidos', exact: true });
+  const topic = topicPanel(page);
   const labor = shortcuts.locator('[data-topic="laboral"]');
   const housing = shortcuts.locator('[data-topic="vivienda"]');
-  await expect(shortcuts.getByRole('button')).toHaveCount(voteTopicEntries.length + 1);
-  await expect(shortcuts.locator('button svg[aria-hidden="true"]')).toHaveCount(voteTopicEntries.length + 1);
-  await expect(page.getByRole('combobox', { name: 'Tema', exact: true })).toHaveCount(0);
-  expect(await shortcuts.locator('button').evaluateAll(elements => elements.map(el => el.getAttribute('data-topic')))).toEqual(['', ...voteTopicEntries.map(([id]) => id)]);
+  await expect(shortcuts).toBeHidden();
+  await expect(selectedTopic(page)).toHaveText('Todos los temas');
+  await expect(topic.locator('summary')).not.toContainText(/\(\d+\)/);
+  await openTopicPanel(page);
+  await expect(topic.getByText('Cada número indica cuántas votaciones', { exact: false })).toHaveCount(0);
+  await expect(shortcuts.getByRole('button')).toHaveCount(9);
+  await expect(topic.getByRole('group', { name: 'Resto de temas', exact: true }).getByRole('button')).toHaveCount(19);
+  const ids = await topic.locator('button[data-topic]').evaluateAll(buttons => buttons.map(button => button.getAttribute('data-topic')));
+  expect(ids.sort()).toEqual(['', ...voteTopicEntries.map(([id]) => id)].sort());
+  await expect(topic.locator('button[data-topic] svg')).toHaveCount(28);
   await expect(page.getByText('Recientes: votaciones celebradas en los últimos 7 días', { exact: false })).toBeVisible();
-  await expect(labor).toHaveAccessibleName('Empleo y derechos laborales (1)');
-  await expect(housing).toHaveAccessibleName('Vivienda (0)');
-  await labor.focus();
-  await page.keyboard.press('Space');
+  await expect(labor).toHaveAccessibleName('Empleo y derechos laborales, 1 votación');
+  await expect(housing).toHaveAccessibleName('Vivienda, 0 votaciones');
+  await chooseTopic(page, 'laboral');
+  await expect(selectedTopic(page)).toHaveText('Empleo y derechos laborales');
+  await expect(topic.locator('summary')).not.toContainText(/\(\d+\)/);
+  await openTopicPanel(page);
   await expect(labor).toHaveAttribute('aria-pressed', 'true');
-  await expect(labor).toBeFocused();
-  await expect(page).toHaveURL(/[?&]topic=laboral/);
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', 'laboral');
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
   await expect(page.getByLabel('Año de votación')).toHaveValue('2025');
-  await housing.click();
+  await chooseTopic(page, 'vivienda');
+  await openTopicPanel(page);
   await expect(housing).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('No hay votaciones documentadas con estos filtros.')).toBeVisible();
   await housing.click();
-  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', '');
   await expect(page.getByRole('status')).toHaveText('1 votación documentada');
-  await labor.click();
+  await chooseTopic(page, 'laboral');
   await page.getByRole('link', { name: 'Reducción de la jornada laboral a 37,5 horas' }).click();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
+  await openTopicPanel(page);
   await expect(labor).toHaveAttribute('aria-pressed', 'true');
-  await all.click();
-  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Quitar tema' }).click();
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', '');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await expect(page.locator('select[name="direction"]')).toHaveCount(0);
 });
@@ -163,7 +186,7 @@ test('la situación jurídica se filtra de forma independiente y conserva los cr
   await expect(back).toHaveAttribute('href', /legal=repealed/);
   await back.click();
   await expect(legal).toHaveValue('repealed');
-  await expect(page.locator('[data-topic="pensiones"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', 'pensiones');
   await legal.selectOption('non-binding');
   await expect(cards).toHaveCount(0);
   await expect(page.getByRole('status')).toContainText('0 votaciones');
@@ -236,10 +259,10 @@ test('quita cada filtro activo desde el listado sin abrir Más filtros', async (
   await expect(active.getByRole('button', { name: 'Quitar filtro: Pensiones', exact: true })).toBeVisible();
   await active.getByRole('button', { name: 'Quitar filtro: Resultado: Rechazada', exact: true }).click();
   await expect(page).not.toHaveURL(/[?&]outcome=/);
-  await expect(page.locator('[data-topic="pensiones"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', 'pensiones');
   await expect(page.locator('.vote-card').first()).toBeVisible();
   await expect(more).toHaveJSProperty('open', false);
   await active.getByRole('button', { name: 'Quitar filtro: Pensiones', exact: true }).click();
   await expect(active).toHaveCount(0);
-  await expect(page.locator('[data-topic=""]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(selectedTopic(page)).toHaveAttribute('data-topic-current', '');
 });
