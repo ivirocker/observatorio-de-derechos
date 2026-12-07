@@ -6,7 +6,7 @@ import { documentedInitiative } from './documented-initiative';
 import { voteDecision, returnRuleSource } from './vote-decision';
 import { readableSourceUrls } from './readable-sources';
 import { reviewedMeasureLegalStatus } from './reviewed-vote-measures';
-import { reviewedDossierPilotStatus } from './legal-dossier-pilot';
+import { reviewedDossierPilotStatus, reviewedHistoricalDossierStatus } from './legal-dossier-pilot';
 
 export const legalStatusLabels = {
   'in-force': 'En vigor', 'partly-in-force': 'En vigor parcialmente',
@@ -133,7 +133,7 @@ export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInv
   const items = existingVoteLegalStatus(vote,inventory,catalog);
   // A scoped pilot result must not displace a better documented status in later cuts.
   if (items.every(item=>item.status==='unknown')) {
-    const reviewed = reviewedDossierPilotStatus(vote);
+    const reviewed = reviewedDossierPilotStatus(vote) ?? reviewedHistoricalDossierStatus(vote);
     if (reviewed) return [reviewed];
   }
   return items;

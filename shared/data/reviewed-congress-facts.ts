@@ -14,6 +14,81 @@ export type ReviewedCongressFact = {
 };
 export const congressFactsReviewedOn='2026-12-05';
 export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>> = {
+  "congreso-15-20240130-s18-v1": {
+    "subject": "Proposición de Ley Orgánica de amnistía para la normalización institucional, política y social en Cataluña",
+    "heading": "Dictámenes de Comisiones sobre iniciativas legislativas",
+    "part": "Enmiendas 26 y 34.",
+    "tallies": [7, 305, 38],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó conjuntamente las enmiendas 26 y 34.",
+    "proposal": "La enmienda 26 proponía cambiar qué actos y personas quedarían comprendidos por el artículo 1.1.a. La 34 proponía mantener efectos de la ley cuando un procedimiento se suspendiera por una cuestión prejudicial ante el Tribunal de Justicia de la UE, con reglas para determinadas medidas restrictivas.",
+    "affected": "Personas en procedimientos que pudieran quedar cubiertos por el ámbito de la propuesta de amnistía.",
+    "consequence": "Las dos enmiendas no se incorporaron por este voto. Otra votación resolvió el texto de conjunto. Este acto no aprobó la ley ni determina si se aplica a una persona concreta.",
+    "dossier": "122/000019",
+    "resultSource": "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-20.PDF#page=21",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-20.PDF#page=21",
+      "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-32-5.PDF#page=30",
+      "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-32-5.PDF#page=41"
+    ],
+    "reviewedOn": "2026-12-07"
+  },
+  "congreso-14-20210128-s70-v9": {
+    "subject": "Real Decreto-ley 39/2020,",
+    "heading": "Convalidación o derogación",
+    "tallies": [314, 17, 16],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 39/2020.",
+    "proposal": "Entre las medidas del decreto, el artículo 1 declaró exentos de IRPF el ingreso mínimo vital y determinadas ayudas de inclusión y emergencia hasta un máximo anual conjunto de 1,5 veces el IPREM.",
+    "affected": "Personas que percibían el ingreso mínimo vital, rentas mínimas autonómicas o las ayudas de inclusión y emergencia definidas por la ley.",
+    "consequence": "Se mantuvo el decreto, ya publicado. La exención tenía un límite común para las ayudas comprendidas; no equivalía a quedar dispensado de presentar la declaración. La ficha explica esa reforma histórica, no calcula el IRPF aplicable hoy.",
+    "dossier": "130/000039",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1616",
+    "sources": [
+      "https://www.boe.es/eli/es/rdl/2020/12/29/39",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1616"
+    ],
+    "law": {"title":"Real Decreto-ley 39/2020","publishedOn":"2020-12-30","source":"https://www.boe.es/eli/es/rdl/2020/12/29/39"},
+    "reviewedOn": "2026-12-07"
+  },
+  "congreso-14-20230214-s234-v2": {
+    "subject": "sobre concesión de nacionalidad española a los saharauis",
+    "heading": "Toma en consideración de Proposiciones de Ley",
+    "tallies": [168, 118, 53],
+    "outcome": "approved",
+    "resultText": "El Congreso acordó iniciar la tramitación de la proposición.",
+    "proposal": "La proposición planteó una vía de nacionalidad española por carta de naturaleza para personas saharauis nacidas en el Sáhara Occidental antes del 26 de febrero de 1976, aunque no residieran legalmente en España, con requisitos de acreditación. También preveía una opción para los hijos en primer grado y, para una vía distinta, un plazo de dos años de residencia legal.",
+    "affected": "Personas saharauis que hubieran nacido en el Sáhara Occidental antes de esa fecha y que reunieran las condiciones de la proposición.",
+    "consequence": "Se abrió la tramitación; el voto no concedió la nacionalidad ni cambió sus requisitos. El expediente caducó al disolverse las Cortes. Esta ficha solo acredita el resultado de ese expediente, no el estado de iniciativas posteriores.",
+    "dossier": "122/000215",
+    "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-243.PDF#page=58",
+    "sources": [
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-243.PDF#page=58",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-637.PDF#page=57",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-237-1.PDF#page=3",
+      "https://www.congreso.es/es/web/guest/proposiciones-de-ley?_iniciativas_id=122%2F000215&_iniciativas_legislatura=XIV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "reviewedOn": "2026-12-07"
+  },
+  "congreso-14-20210128-s70-v7": {
+    "subject": "Real Decreto-ley 37/2020,",
+    "heading": "Convalidación o derogación",
+    "tallies": [198, 146, 4],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 37/2020.",
+    "proposal": "El decreto permitía solicitar la suspensión temporal de determinados desahucios ante el juzgado por vulnerabilidad económica y falta de alternativa habitacional. También contemplaba medidas sobre suministros básicos, compensaciones y contratos de transporte regular por carretera.",
+    "affected": "Personas vulnerables sin alternativa habitacional en los procedimientos previstos, consumidores vulnerables de suministros, propietarios y arrendadores que reunieran requisitos de compensación, y operadores de los contratos de transporte afectados.",
+    "consequence": "Se mantuvo el decreto, que ya se había publicado el 23 de diciembre de 2020. La suspensión no era automática ni general: dependía del procedimiento, las circunstancias y la decisión judicial. El texto original preveía medidas temporales vinculadas al estado de alarma; esta ficha no determina si se pueden solicitar hoy. El trámite posterior como proyecto de ley fue otra votación.",
+    "dossier": "130/000037",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1614",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16824",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1614",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-74.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "law": {"title":"Real Decreto-ley 37/2020","publishedOn":"2020-12-23","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16824"},
+    "reviewedOn": "2026-12-07"
+  },
   "congreso-14-20210128-s70-v5": {
     "subject": "Real Decreto-ley 35/2020,",
     "heading": "Convalidación o derogación",

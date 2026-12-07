@@ -3,6 +3,10 @@ import type { VoteTopic } from './vote-topics.ts';
 // Revisión temática por identidad oficial de los 105 registros del corte de diciembre de 2026.
 // No altera los resultados ni acredita el contenido de una enmienda no documentada.
 export const reviewedVoteTopics: Readonly<Record<string, readonly VoteTopic[]>> = {
+  "congreso-15-20240130-s18-v1": ["justicia", "derechos-ciudadanos"],
+  "congreso-14-20210128-s70-v9": ["fiscales-y-economicos", "proteccion-social"],
+  "congreso-14-20230214-s234-v2": ["inmigracion", "derechos-ciudadanos"],
+  "congreso-14-20210128-s70-v7": ["vivienda", "transporte", "proteccion-social"],
   "congreso-14-20201015-s50-v16": [
     "igualdad-y-no-discriminacion",
     "justicia"

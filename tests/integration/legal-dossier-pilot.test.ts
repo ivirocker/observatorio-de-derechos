@@ -36,7 +36,7 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   expect(earlier.vote.outcome).toBe('approved');
   expect(earlier.checked.status).toBe('lapsed');
   expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06'});
-  expect(votes).toHaveLength(48);
+  expect(votes).toHaveLength(52);
   expect(votes.filter(vote=>voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown'))).toHaveLength(0);
   const family = candidates.find(({vote})=>vote.dossier==='122/000247')!;
   expect(family.checked.status).toBe('lapsed');

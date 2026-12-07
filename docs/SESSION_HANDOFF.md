@@ -485,3 +485,7 @@ Se publicó únicamente [#74](https://github.com/ivirocker/observatorio-de-derec
 ## Publicación exclusiva de la PR 77 · 2026-12-07
 
 Iván autorizó solo la [PR 77](https://github.com/ivirocker/observatorio-de-derechos/pull/77), head `f7abe21177221d99b8dedfb3b872b61385bb85f6`. El [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47881234446) sirvió la revisión exacta `98d6212a9b59b331e33b5e438e21ae4c24e8cb25` a las `2026-12-07T17:41:59Z`. La aplicación, la memoria y la matriz Chromium/Firefox/WebKit pasaron sobre el head autorizado (runs 47878316093, 47878316288, 47878316335). Verificación HTTPS independiente en Chromium emulado a 320 px, tema oscuro y texto al 200 %: primera visita sin contador; en un perfil de prueba, 48 pendientes, 47 tras abrir la primera ficha, cero tras marcar todas, y estado persistente tras recargar. El catálogo conserva 48 fichas. Sin nueva adquisición, cambios en datos, cuotas ni Auditor; no se integraron otras PR.
+
+## Preparación del lote histórico de la PR 75 — 2026-12-07
+
+[Informe](MEJ_002_HISTORICAL_NEXT.md) y [PR 75](https://github.com/ivirocker/observatorio-de-derechos/pull/75): el candidato actualizado no modifica las 48 fichas anteriores ni los 234 registros. Solamente añade cuatro actos ya recuperados. ID 38 sigue en ejecución. No publicar sin autorización expresa de la revisión probada.
