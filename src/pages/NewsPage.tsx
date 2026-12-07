@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { isVoteTopic } from '../../shared/model/vote-topics.ts';
 import { newsPeriod, newsEventDate, newsEventPath, newsSearchIndex, filterNews, groupNews } from '../data/news-filters';
 import { defaultNewsPeriod } from '../data/news-links';
-import { citizenVoteTitle } from '../data/citizen-vote-title';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { congressSourceKey } from '../../shared/data/congress-register.ts';
@@ -23,6 +22,7 @@ import { NewsSourceStatus } from '../components/NewsSourceStatus';
 import { relatedNews } from '../data/news-trace';
 
 const pageSize = 5;
+const votingPeriods = [7, 30, 90] as const;
 const newsKinds = ['vote', 'legal', 'historical', 'correction'] as const;
 const pageKeys = { vote:'page', legal:'legalPage', historical:'archivePage', correction:'correctionPage' } as const;
 const readPage = (value: string | null) => {
@@ -78,6 +78,8 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   const kinds = view === 'archive' ? newsKinds.slice(2) : view === 'actual' ? newsKinds.slice(0,2) : newsKinds;
   const kind = kinds.find(value=>value===requested) ?? '';
   const visibleKinds: readonly NewsKind[] = kind ? [kind] : kinds;
+  const chronological = !kind && !view && !eventId;
+  const showPeriods = !eventId && !onlyUnread && (chronological || kind==='vote');
   const start = newsStart(end, days);
   const voteById = useMemo(()=>new Map(votes.map(vote=>[vote.id,vote])),[votes]);
   const unreadItems = useMemo(() => {
@@ -101,8 +103,9 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     const items = q||topic||followed||eventId
       ? filterNews(newsSearchIndex(feedItems,voteById,inventory?.initiatives??[]),q,topic,personal.library.topics,followed,eventId)
       : feedItems;
-    return [...items].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'es')||a.id.localeCompare(b.id));
-  },[feedItems,voteById,inventory,q,topic,personal.library.topics,followed,eventId]);
+    const displayed = chronological && !onlyUnread ? items.filter(item=>item.kind==='vote'&&item.date>=start&&item.date<=end) : items;
+    return [...displayed].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'es')||a.id.localeCompare(b.id));
+  },[feedItems,voteById,inventory,q,topic,personal.library.topics,followed,eventId,chronological,onlyUnread,start,end]);
   const counts = weeklyNewsSummary(matching).counts;
   const [traceRequested,setTraceRequested]=useState(false);
   const traceEvents=useMemo(()=>traceRequested?[...new Map([...buildNews({votes,register,catalog,inventory,today,days:Math.floor((Date.parse(today)-Date.parse('2020-01-01'))/86_400_000)+1}),...news.items].map(item=>[item.id,item])).values()]:[],[traceRequested,votes,register,catalog,inventory,today,news.items]);
@@ -110,7 +113,6 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     days: days === defaultNewsPeriod ? '' : String(days), view, type: kind,
     q,topic,followed:followed?'1':'',on:eventDate??'',event:eventId,sinConsultar:onlyUnread?'1':'',
   };
-  const chronological = !kind && !view && !eventId;
   const pageQuery: Record<string,string> = chronological
     ? {page: readPage(params.get('page')) > 1 ? String(readPage(params.get('page'))) : ''}
     : Object.fromEntries(newsKinds.map(value=>{
@@ -123,21 +125,10 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
   const pending = !onlyUnread && news.state === 'loading';
   const displayCount = (n: number) => pending ? '…' : formatNumber(n);
   const activeFilters=Boolean(q||topic||followed||kind||view||onlyUnread);
-  const onlyVoteWindow = !onlyUnread && !eventId && !q && !topic && !followed && visibleKinds.includes('vote') && (chronological ? !matching.length : !counts.vote);
-  const fallback = useMemo(()=>{
-    if (!onlyVoteWindow || pending) return [];
-    // Only catalogue votes predating the interval. Do not surface future acts or historical additions as recent votes.
-    const recent = votes.filter(vote=>vote.date < start)
-      .sort((a,b)=>b.date.localeCompare(a.date)||citizenVoteTitle(a).localeCompare(citizenVoteTitle(b),'es')||a.id.localeCompare(b.id))
-      .slice(0,pageSize);
-    if (!recent.length) return [];
-    const latest = recent[0]!.date;
-    const earliest = recent.at(-1)!.date;
-    return buildNews({votes:recent,register,today:latest,days:Math.round((Date.parse(latest)-Date.parse(earliest))/86_400_000)+1}).filter(item=>item.kind==='vote');
-  },[onlyVoteWindow,pending,votes,register,start]);
   const [returnId] = useState(()=>{ const saved = readReturn(); return saved?.path === back ? saved.id : undefined; });
   const restored=useRef(false);
   const rangeRef=useRef<HTMLParagraphElement>(null);
+  const voteSummaryRef=useRef<HTMLElement>(null);
   useEffect(()=>{
     if(pending||restored.current)return;
     try{
@@ -157,12 +148,11 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     try{sessionStorage.setItem(scrollKey,JSON.stringify({path:back,y:window.scrollY,id:item.id,offset:el.getBoundingClientRect().top}));}catch{/* restricted storage */}
   };
   const dateLabel=(date:string)=>date===today?'Hoy':date===newsStart(today,2)?'Ayer':formatDate(date);
-  const renderFeed = (value: NewsKind | 'all', previousVotes: readonly NewsItem[] = []) => {
+  const renderFeed = (value: NewsKind | 'all') => {
     const items = value === 'all' ? matching : matching.filter(item=>item.kind===value);
-    const isFallback = previousVotes.length > 0;
     const key = value === 'all' ? 'page' : pageKeys[value];
     const page = readPage(pageQuery[key] ?? null);
-    const displayed = isFallback ? previousVotes : items.slice(0,page*pageSize);
+    const displayed = items.slice(0,page*pageSize);
     if (!displayed.length) return null;
     return <>
       <div className="news-chronology">{groupNews(displayed).map(([date,entries])=><section className="news-day" key={date} aria-label={'Novedades del '+formatDate(date)}>
@@ -173,16 +163,16 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
           const isNew = Boolean(!seen && vote && (item.kind === 'vote' || item.kind === 'historical') && unread.unread.has(vote.id));
           return <li key={item.id} data-news-id={item.id} onClickCapture={event=>{
             if(event.target instanceof Element&&event.target.closest('h2 a'))remember(item,event.currentTarget);
-          }}>{vote?<VoteCard vote={vote} news={item} newNewsEntry={isNew} seenNewsEntry={seen} compactNews={chronological} outsideNewsPeriod={isFallback} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}{!item.id.startsWith('unread:') && <><NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></>}</li>;
+          }}>{vote?<VoteCard vote={vote} news={item} newNewsEntry={isNew} seenNewsEntry={seen} compactNews={chronological} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}{!item.id.startsWith('unread:') && <><NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></>}</li>;
         })}</ul>
       </section>)}</div>
-      {!isFallback && (page>1 || items.length>displayed.length) && <div className="news-load-more">
+      {(page>1 || items.length>displayed.length) && <div className="news-load-more">
         <p role="status" tabIndex={-1}>Mostrando {formatNumber(displayed.length)} de {formatNumber(items.length)}</p>
         {items.length>displayed.length && page<100 && <button className="button" type="button" onClick={event=>{
           const status = event.currentTarget.previousElementSibling;
           if(items.length<=(page+1)*pageSize && status instanceof HTMLElement) status.focus();
           replaceParams({...query,...pageQuery,[key]:String(page+1)});
-        }}>{value === 'all' ? 'Ver más novedades' : loadLabels[value]}</button>}
+        }}>{value === 'all' ? onlyUnread?'Ver más fichas':'Ver más votaciones' : loadLabels[value]}</button>}
       </div>}
     </>;
   };
@@ -195,30 +185,42 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     {!eventId && <div className="news-controls">
       {activeFilters && <a className="button" href={withParams(paths.news,{days:query.days})}>Ver todas las novedades</a>}
       {unread.unread.size>0 && <div className="news-unread-controls">
-        <button type="button" className="button" onClick={()=>{rangeRef.current?.focus();unread.markAll();}}>Marcar todas como consultadas</button>
+        <button type="button" className="button" onClick={()=>{(rangeRef.current??voteSummaryRef.current)?.focus();unread.markAll();}}>Marcar todas como consultadas</button>
       </div>}
       <p className={unread.unread.size>0||unread.partial?'news-meta':'visually-hidden'} role="status">{!unread.initialized ? 'La referencia inicial se establece al cargar el catálogo completo en línea.' :
         unread.unread.size === 0 && !unread.partial ? 'No tienes fichas nuevas sin consultar.' :
           (unread.partial ? 'Recuento parcial · ' : '') + formatNumber(unread.unread.size) + (unread.unread.size === 1 ? ' ficha nueva sin consultar.' : ' fichas nuevas sin consultar.')}</p>
       {!unread.persistent && <p className="vote-source-note">El navegador impide guardar este estado. Los cambios se mantienen solo en esta visita.</p>}
-      <p ref={rangeRef} tabIndex={-1} className="news-meta news-date-range">{onlyUnread ? 'Todas las fichas pendientes de consultar, sin límite de fechas.' : <><time dateTime={start}>{shortDate(start)}</time>–<time dateTime={end}>{shortDate(end)}</time></>}</p>
+      {!showPeriods && <p ref={rangeRef} tabIndex={-1} className="news-meta news-date-range">{onlyUnread ? 'Todas las fichas pendientes de consultar, sin límite de fechas.' : <><time dateTime={start}>{shortDate(start)}</time>–<time dateTime={end}>{shortDate(end)}</time></>}</p>}
     </div>}
     {news.partial && !pending && <p className="vote-source-note">Cobertura parcial: pueden faltar novedades.</p>}
-    {(!total && !fallback.length) && (pending ? <p role="status" className="vote-source-note">Cargando novedades…</p> : (eventId || activeFilters || !visibleKinds.includes('vote') || !votes.length) && <EmptyState>
+    {!total && !showPeriods && (pending ? <p role="status" className="vote-source-note">Cargando novedades…</p> : <EmptyState>
       <strong>{eventId?'Novedad compartida no disponible':onlyUnread && !unread.unread.size ? (unread.partial ? 'No hay fichas sin consultar en los datos disponibles' : 'Estás al día') : activeFilters?'No hay novedades con estos filtros':'No hay novedades registradas'}</strong>
       <p>{eventId?'El hecho puede haber sido corregido, retirado o no estar disponible en el corte actual.':'No se han registrado novedades que coincidan. Esto no descarta actividad parlamentaria.'}</p>
       <a className="button" href={paths.parliament}>Ver votaciones</a>
     </EmptyState>)}
     {(chronological || visibleKinds.includes('vote')) && <section aria-labelledby="news-latest-votes">
       <details className="right-disclosure news-feature" open>
-        <summary><h2 id="news-latest-votes">{chronological?'Últimas novedades':'Últimas votaciones'}</h2></summary>
-        {chronological
-          ? fallback.length>0&&<p className="news-fallback-note">No hay novedades registradas en este periodo. <strong>Mostramos las últimas votaciones disponibles.</strong></p>
-          : !onlyUnread&&!counts.vote&&!pending&&!eventId&&Boolean(fallback.length || total || (!activeFilters && votes.length))&&<p className="news-fallback-note">
-            No hay votaciones registradas {activeFilters && !fallback.length ? 'con estos filtros' : 'en este periodo'}. {fallback.length>0&&<strong>Mostramos las últimas disponibles.</strong>}
-          </p>}
-        {renderFeed(chronological?'all':'vote',fallback)}
-        {fallback.length>0&&<a className="button" href={paths.parliament}>Ver todas las votaciones</a>}
+        <summary ref={voteSummaryRef}><h2 id="news-latest-votes">{onlyUnread?'Fichas sin consultar':'Últimas votaciones'}</h2></summary>
+        {showPeriods && <>
+          <div className="news-periods" role="group" aria-label="Periodo de votación">
+            {votingPeriods.map(period=>{
+              const from = newsStart(today,period);
+              return <button key={period} className="button news-period-button" type="button" aria-pressed={days===period}
+                aria-label={'Últimos '+period+' días, del '+formatDate(from)+' al '+formatDate(today)}
+                onClick={()=>{if(days!==period)replaceParams({...query,days:period===defaultNewsPeriod?'':String(period)});}}>
+                <strong>{period} días</strong>
+                <span className="news-period-range"><time dateTime={from}>{shortDate(from)}</time><span aria-hidden="true">–</span><time dateTime={today}>{shortDate(today)}</time></span>
+              </button>;
+            })}
+          </div>
+          {pending ? <p className="vote-source-note" role="status">Cargando votaciones…</p> :
+            !counts.vote && <div className="news-period-empty">
+              <p><strong>No hay votaciones publicadas {q||topic||followed?'con estos criterios':'en este periodo'}.</strong> Esto no significa que el Congreso no haya votado.</p>
+              <a className="button" href={paths.parliament}>Ver todas las votaciones</a>
+            </div>}
+        </>}
+        {renderFeed(chronological?'all':'vote')}
       </details>
     </section>}
     {!chronological && visibleKinds.includes('legal') && (!eventId || total>0) && <section className="news-secondary" aria-labelledby="news-legal">

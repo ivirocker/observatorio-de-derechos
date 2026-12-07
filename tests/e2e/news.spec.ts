@@ -1,24 +1,25 @@
 import { expect,test } from './fixtures';
 
-test('una cronología descendente conserva el rango y la página al volver', async ({page}) => {
+test('solo aparecen votaciones dentro del periodo y se conserva la página al volver', async ({page}) => {
   await page.setViewportSize({width:320,height:780});
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades');
-  const range=page.locator('.news-date-range time');
+  const range=page.locator('.news-period-button[aria-pressed="true"] time');
   await expect(range.nth(0)).toHaveAttribute('datetime','2026-09-02');
   await expect(range.nth(1)).toHaveAttribute('datetime','2026-10-01');
   await expect(page.getByText('hora de Madrid',{exact:false})).toHaveCount(0);
   await expect(page.locator('header[data-section-hero="news"]')).not.toContainText(/Registro parcial|Última consulta al Congreso/);
-  const feed=page.getByRole('region',{name:'Últimas novedades',exact:true});
+  const feed=page.getByRole('region',{name:'Últimas votaciones',exact:true});
   const entries=feed.locator('.news-feed > li');
   await expect(entries).toHaveCount(5);
   await expect(page.locator('.news-monitoring')).toHaveJSProperty('open',false);
-  await feed.getByRole('button',{name:'Ver más novedades',exact:true}).click();
+  await feed.getByRole('button',{name:'Ver más votaciones',exact:true}).click();
   await expect.poll(()=>entries.count()).toBeGreaterThan(5);
   expect(await entries.count()).toBeLessThanOrEqual(10);
   const dates=await entries.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
   expect(dates).toEqual([...dates].sort().reverse());
   expect(dates.every(date=>date!>='2026-09-02'&&date!<='2026-10-01')).toBe(true);
+  await expect(feed.locator('.news-feed > li:not([data-news-id^="vote:"])')).toHaveCount(0);
   await expect(page).toHaveURL(/page=2/);
   await entries.filter({has:page.locator('h2 a')}).first().locator('h2 a').click();
   await page.getByRole('navigation',{name:'Navegación principal'}).getByRole('link',{name:'Novedades: noticias y novedades'}).click();
@@ -27,74 +28,86 @@ test('una cronología descendente conserva el rango y la página al volver', asy
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
 
-test('Últimas novedades empieza abierto y se puede plegar con toque o teclado', async ({page}) => {
+test('Últimas votaciones empieza abierto y oculta los botones de fecha al plegar', async ({page}) => {
   await page.setViewportSize({width:320,height:780});
   await page.emulateMedia({colorScheme:'dark'});
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades');
-  const range=page.locator('.news-date-range');
+  const group=page.getByRole('group',{name:'Periodo de votación'});
   const panel=page.locator('details.news-feature');
   const toggle=panel.locator(':scope > summary');
   const first=panel.locator('.news-feed > li').first();
-  await expect(toggle).toHaveText('Últimas novedades');
+  await expect(toggle).toHaveText('Últimas votaciones');
   await expect(toggle).toBeVisible();
   expect(await toggle.evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await expect(panel).toHaveJSProperty('open',true);
   await expect(first).toBeVisible();
+  await expect(group.getByRole('button')).toHaveCount(3);
   const url=page.url();
   await toggle.click();
   await expect(panel).toHaveJSProperty('open',false);
   await expect(first).toBeHidden();
-  await expect(range).toBeVisible();
+  await expect(group).toBeHidden();
   await expect(toggle).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(panel).toHaveJSProperty('open',true);
   await expect(first).toBeVisible();
+  await expect(group).toBeVisible();
   await expect(page).toHaveURL(url);
   await page.reload();
   await expect(panel).toHaveJSProperty('open',true);
 });
 
-test('la cronología no agrupa por tipo por encima de la fecha', async ({page}) => {
-  await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
-  await page.goto('./#/novedades?days=90&page=4');
-  const entries=page.getByRole('region',{name:'Últimas novedades'}).locator('.news-feed > li');
+test('cada botón muestra su rango, reinicia la página y no mezcla correcciones ni archivo', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-07T21:59:00Z'));
+  await page.goto('./#/novedades?page=4');
+  const group=page.getByRole('group',{name:'Periodo de votación'});
+  const entries=page.getByRole('region',{name:'Últimas votaciones'}).locator('.news-feed > li');
+  for(const [days,start] of [[7,'2026-12-01'],[30,'2026-11-08'],[90,'2026-09-09']] as const){
+    const button=group.getByRole('button',{name:new RegExp('^Últimos '+days+' días,')});
+    await expect(button.locator('time').nth(0)).toHaveAttribute('datetime',start);
+    await expect(button.locator('time').nth(1)).toHaveAttribute('datetime','2026-12-07');
+  }
+  await expect(group.getByRole('button',{name:/^Últimos 30 días,/})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByText('No hay votaciones publicadas en este periodo.',{exact:true})).toBeVisible();
+  const seven=group.getByRole('button',{name:/^Últimos 7 días,/});
+  await seven.focus();
+  await page.keyboard.press('Enter');
+  await expect(seven).toHaveAttribute('aria-pressed','true');
+  await expect(page).toHaveURL(/#\/novedades\?days=7$/);
+  await expect(entries).toHaveCount(0);
+  await expect(page.getByText('No hay votaciones publicadas en este periodo.',{exact:true})).toBeVisible();
+  const ninety=group.getByRole('button',{name:/^Últimos 90 días,/});
+  await ninety.click();
+  await expect(ninety).toBeFocused();
+  await expect(ninety).toHaveAttribute('aria-pressed','true');
   await expect(entries.first()).toBeVisible();
-  await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state','loading');
   const dates=await entries.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
   expect(dates).toEqual([...dates].sort().reverse());
-  const kinds=await entries.locator('.news-kind').allTextContents();
-  expect(new Set(kinds).size).toBeGreaterThan(1);
+  expect(dates.every(date=>date!>='2026-09-09'&&date!<='2026-12-07')).toBe(true);
+  await expect(page.locator('.news-feed > li:not([data-news-id^="vote:"])')).toHaveCount(0);
   await expect(page.locator('.news-archive')).toHaveCount(0);
+  await page.reload();
+  await expect(ninety).toHaveAttribute('aria-pressed','true');
 });
 
-test('la cronología muestra un titular breve y una sola explicación sin perder la fuente ni la ficha', async ({page}) => {
+test('la cronología conserva la tarjeta breve, su fuente oficial y acceso a la ficha', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
-  await page.clock.setFixedTime(new Date('2026-12-07T21:59:00Z'));
+  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades');
-  const summary=page.locator('details.news-feature > summary');
-  await expect(summary).toHaveText('Últimas novedades');
-  const card=page.locator('.news-feed .vote-card').filter({has:page.getByRole('link',{name:'Nacionalidad española para personas saharauis',exact:true})}).first();
+  const card=page.locator('.news-feed .vote-card').filter({has:page.getByRole('link',{name:/Violencia vicaria/})}).first();
   await expect(card).toBeVisible();
-  await expect(card.locator('.news-kind')).toHaveText('Correcciones');
-  await expect(card.locator('.news-card-description')).toHaveText('Se aclaró que el Congreso inició la tramitación de la propuesta y que el expediente caducó.');
+  await expect(card.locator('.news-kind')).toHaveText('Votaciones recientes');
+  await expect(card.locator('.news-card-description')).not.toBeEmpty();
   await expect(card.locator('.news-affected, .news-context-notes')).toHaveCount(0);
   await card.locator('.news-card-sources > summary').click();
   await expect(card.locator('.news-card-sources a').first()).toHaveAttribute('href',/^https:\/\//);
-  await card.getByRole('link',{name:'Nacionalidad española para personas saharauis',exact:true}).click();
-  await expect(page.locator('.vote-detail h1')).toContainText(/saharaui/i);
+  await card.getByRole('link',{name:/Violencia vicaria/}).click();
+  await expect(page.locator('.vote-detail h1')).toContainText(/Violencia vicaria/i);
 });
 
-test('en una ventana sin actos se muestran votaciones anteriores, con sus fechas reales',async({page})=>{
+test('el enlace antiguo conserva las fichas del archivo y las fechas reales',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
-  await page.goto('./#/novedades?days=7&type=vote');
-  const votes=page.getByRole('region',{name:'Últimas votaciones',exact:true});
-  await expect(votes).toContainText('Mostramos las últimas disponibles.');
-  const dates=await votes.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
-  await expect(votes.locator('.news-kind').filter({hasText:'Votación anterior al periodo'})).toHaveCount(5);
-  expect(dates).toHaveLength(5);
-  expect(dates).toEqual([...dates].sort().reverse());
-  expect(dates.every(date=>date!<'2026-11-29')).toBe(true);
   await page.goto('./#/novedades?days=7&type=historical');
   const archive=page.locator('.news-archive').first();
   const added=archive.locator('[data-news-id^="historical:"]').first();
@@ -197,18 +210,22 @@ for (const [width,colorScheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,
 }
 
 for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'light'],[768,'dark'],[1024,'light'],[1440,'dark']] as const) {
-  test('rango de novedades legible y sin filtros a '+width+' px en '+scheme, async ({page},info) => {
+  test('rangos de votación legibles y sin otros filtros a '+width+' px en '+scheme, async ({page},info) => {
     await page.setViewportSize({width,height:844});
     await page.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'});
     await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
     await page.goto('./#/novedades?days=90');
-    const range=page.locator('.news-date-range');
+    const range=page.locator('.news-period-button[aria-pressed="true"]');
     await expect(range.locator('time').nth(0)).toHaveAttribute('datetime','2026-07-04');
     await expect(range.locator('time').nth(1)).toHaveAttribute('datetime','2026-10-01');
-    await expect(page.locator('.news-filter-panel, .news-periods, .news-controls input, .news-controls select')).toHaveCount(0);
-    const fits=await range.evaluate(el=>[...el.querySelectorAll('time')].every(time=>{
-      const r=time.getBoundingClientRect();
-      return r.width>0&&r.left>=0&&r.right<=window.innerWidth;
+    await expect(page.locator('.news-filter-panel, .news-controls input, .news-controls select')).toHaveCount(0);
+    await expect(page.getByRole('group',{name:'Periodo de votación'}).getByRole('button')).toHaveCount(3);
+    const fits=await page.locator('.news-period-button').evaluateAll(buttons=>buttons.every(button=>{
+      const bounds=button.getBoundingClientRect();
+      return bounds.height>=44&&[...button.querySelectorAll('time')].every(time=>{
+        const r=time.getBoundingClientRect();
+        return r.width>0&&r.left>=bounds.left&&r.right<=bounds.right&&r.top>=bounds.top&&r.bottom<=bounds.bottom;
+      });
     }));
     expect(fits).toBe(true);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
@@ -216,12 +233,28 @@ for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'ligh
   });
 }
 
+test('los rangos no se desbordan con texto duplicado al 200 %', async ({page}) => {
+  await page.setViewportSize({width:320,height:780});
+  await page.clock.setFixedTime(new Date('2027-01-03T12:00:00Z'));
+  await page.goto('./#/novedades');
+  await page.evaluate(()=>{ document.documentElement.style.fontSize='200%'; });
+  const dates=page.locator('.news-period-button time');
+  await expect(dates).toHaveCount(6);
+  await expect(dates.first()).toHaveAttribute('datetime','2026-12-28');
+  await expect(dates.last()).toHaveAttribute('datetime','2027-01-03');
+  expect(await dates.evaluateAll(values=>values.every(el=>{
+    const button=el.closest('button')!.getBoundingClientRect(), range=el.getBoundingClientRect();
+    return range.left>=button.left && range.right<=button.right;
+  }))).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
 test('los enlaces filtrados antiguos y los enlaces compartidos siguen funcionando',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades?days=90&type=vote&q=violencia+vicaria');
   await expect(page.locator('.news-chronology')).toContainText('Violencia vicaria');
   await page.goto('./#/novedades?days=90&type=vote&q=xyzsinresultados123');
-  await expect(page.getByText('No hay novedades con estos filtros',{exact:true})).toBeVisible();
+  await expect(page.getByText('No hay votaciones publicadas con estos criterios.',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Ver todas las novedades',exact:true}).click();
   await expect(page).toHaveURL(/#\/novedades\?days=90$/);
   await page.goto('./#/novedades?days=90&type=vote');
