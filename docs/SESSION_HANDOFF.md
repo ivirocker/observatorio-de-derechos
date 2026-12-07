@@ -459,3 +459,5 @@ Se publicó exclusivamente la PR 66 tras la orden expresa del propietario sobre 
 ## Botones de tema en Votaciones — 2026-12-07
 
 Cambio preparado en borrador, sin publicar. Una sola cuadrícula de botones sustituye los nueve accesos y el desplegable redundante: ofrece icono y nombre para todas las categorías del catálogo y «Todos los temas». Sigue siendo un filtro de selección única, conserva las URL, el resto de criterios, las fichas y los seguimientos. Mantiene recuentos ajustados a los filtros, valores cero e indicadores recientes. Comparar y Novedades no cambian.
+
+Publicada exclusivamente la [PR 67](https://github.com/ivirocker/observatorio-de-derechos/pull/67) bajo autorización expresa. [Despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47834129749) correcto, revisión pública `fcd65d81bb118ce1b87c3e8dc17397f0244b3533`. Superadas 253 pruebas unitarias/integración y 143 recorridos. Comprobados por HTTPS en Chromium móvil los 28 botones con icono, la selección y el retorno a «Todos los temas» sin perder la búsqueda ni el año. Sin cambios en datos ni otras PR integradas.
