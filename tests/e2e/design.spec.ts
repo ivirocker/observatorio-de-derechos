@@ -66,6 +66,7 @@ test('contrasta los pares de texto, botones y foco de ambos temas', async ({ pag
     ['register-muted', 'register', 4.5], ['register-ink', 'register', 4.5],
     ['register-bar', 'register-track', 3], ['control-line', 'paper', 3], ['focus', 'paper', 3],
     ['vote-indigo', 'vote-panel', 4.5], ['vote-for', 'vote-for-bg', 4.5],
+    ['vote-for-chart', 'paper', 3], ['vote-against-chart', 'paper', 3], ['vote-abstain-chart', 'paper', 3],
     ['vote-against', 'vote-against-bg', 4.5], ['vote-abstain', 'vote-abstain-bg', 4.5],
   ] as const;
   for (const mode of ['light', 'dark']) {

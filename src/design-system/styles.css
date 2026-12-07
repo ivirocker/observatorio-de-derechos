@@ -238,26 +238,32 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 :root {
   --vote-indigo: #223b78;
   --vote-panel: #e7edff;
-  --vote-for: #244884;
-  --vote-for-bg: #e0eaff;
-  --vote-against: #6c317c;
-  --vote-against-bg: #f2e4fa;
-  --vote-abstain: #72500b;
-  --vote-abstain-bg: #ffedc5;
+  --vote-for: #164d83;
+  --vote-for-bg: #e7f1fb;
+  --vote-for-chart: #2878c8;
+  --vote-against: #8d3a25;
+  --vote-against-bg: #faebe6;
+  --vote-against-chart: #a44931;
+  --vote-abstain: #485663;
+  --vote-abstain-bg: #eef1f4;
+  --vote-abstain-chart: #7b8795;
 }
 :root[data-theme='dark'] {
   --vote-indigo: #d4dfff;
   --vote-panel: #253557;
-  --vote-for: #c3d6ff;
-  --vote-for-bg: #25395c;
-  --vote-against: #edc3fa;
-  --vote-against-bg: #492e56;
-  --vote-abstain: #ffdb91;
-  --vote-abstain-bg: #4b3b20;
+  --vote-for: #a4d0ff;
+  --vote-for-bg: #213a56;
+  --vote-for-chart: #86bff8;
+  --vote-against: #ffbaa3;
+  --vote-against-bg: #513228;
+  --vote-against-chart: #e48361;
+  --vote-abstain: #d2d8df;
+  --vote-abstain-bg: #333e49;
+  --vote-abstain-chart: #b1bcc9;
 }
-[data-direction='for'] { --sense: var(--vote-for); --sense-bg: var(--vote-for-bg); }
-[data-direction='against'] { --sense: var(--vote-against); --sense-bg: var(--vote-against-bg); }
-[data-direction='abstentions'] { --sense: var(--vote-abstain); --sense-bg: var(--vote-abstain-bg); }
+[data-direction='for'] { --sense: var(--vote-for); --sense-bg: var(--vote-for-bg); --sense-chart: var(--vote-for-chart); }
+[data-direction='against'] { --sense: var(--vote-against); --sense-bg: var(--vote-against-bg); --sense-chart: var(--vote-against-chart); }
+[data-direction='abstentions'] { --sense: var(--vote-abstain); --sense-bg: var(--vote-abstain-bg); --sense-chart: var(--vote-abstain-chart); }
 
 .vote-index-header, .vote-hero {
   padding: clamp(1.25rem, 3.75vw, 3.25rem);
@@ -795,7 +801,8 @@ summary:hover { text-decoration: underline; }
 .congress-tally-panel { min-inline-size: 0; margin-block-start: .65rem; }
 .vote-card .congress-tally-panel { margin-top: auto; padding-block-start: .45rem; }
 .vote-distribution-bar { display: block; width: 100%; height: .7rem; border-radius: .2rem; overflow: hidden; background: var(--line); }
-.vote-distribution-bar rect { fill: var(--sense); }
+.vote-distribution-bar rect { fill: var(--sense-chart); }
+.vote-distribution-bar .vote-segment-divider { stroke: var(--paper); stroke-width: 1.5px; }
 .vote-card .vote-distribution-bar { height: .45rem; }
 .vote-detail .vote-distribution-bar { height: .8rem; }
 .congress-tally-panel .congress-tally { margin-block-start: .45rem; }

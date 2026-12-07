@@ -29,8 +29,12 @@ const documentedVacancyVotes = new Set([
 function VoteDistributionBar({ tallies, compact = false }: { tallies: VoteTallies; compact?: boolean }) {
   const distribution = voteDistribution(tallies);
   if (!distribution) return null;
+  const segments = distribution.segments.filter(segment => segment.count > 0);
   return <svg className={compact ? 'vote-distribution-bar group-distribution-bar' : 'vote-distribution-bar'} viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    {distribution.segments.filter(segment => segment.count > 0).map(segment => <rect key={segment.key} data-direction={segment.key} x={segment.start} y="0" width={segment.width} height="8" />)}
+    {segments.map(segment => <rect key={segment.key} data-direction={segment.key} x={segment.start} y="0" width={segment.width} height="8" />)}
+    {!compact && segments.slice(1).map((segment, index) => segment.width >= 2.5 && segments[index]!.width >= 2.5
+      ? <line key={segment.key} className="vote-segment-divider" x1={segment.start} x2={segment.start} y1="0" y2="8" vectorEffect="non-scaling-stroke" />
+      : null)}
   </svg>;
 }
 
