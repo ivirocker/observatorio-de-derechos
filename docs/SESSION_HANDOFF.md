@@ -402,3 +402,8 @@ Auditoría completa [47788723892](https://github.com/ivirocker/observatorio-de-d
 ## Banco rápido aislado (propuesta sin publicar)
 
 Rama perf/rapid-cache-benchmark: workflow rapid-cache-benchmark.yml, pruebas unitarias sin red en PR, medición real exclusivamente manual. Mismo runner, Poppler una vez (si existe no instalar), caché temporal independiente con TTL y validación originales, lote 18 fijo, límite de 12 llamadas urlopen instrumentadas por prueba doble (no cuenta redirecciones HTTP internas), sin IA ni cambios en datos o reglas. Mide preparación, apertura de red (no lectura completa), lectura/escritura de caché, extracción PDF y total; coteja informes completos salvo procedencia y exige 1049 filas, seis aciertos y 9→3 peticiones. Alternativas: imagen preinstalada o contenedor fijado por digest requieren medir descarga y mantenimiento; caché de paquetes puede no compensar; runner propio añade coste y seguridad. No se adoptan sin evidencia. Pendiente CI y ejecución manual real; no fusionar ni desplegar sin autorización.
+
+
+### Revisión PR 61
+
+Head inicial b60de2fe19495562332d9bf26599b364a7c32108: 47792177305 correcto (4 pruebas unitarias sin red), 47792177007 memoria correcta, 47792176977 aplicación en curso al consultar; GitHub mergeable=true. Solo cuatro archivos de infraestructura y memoria. Revisión d2c7cd71e03348ccb033474d1878a24551c0480f añade tiempo de lectura de cuerpo HTTP separado de apertura y procesamiento residual, dos controles negativos (grupos y actos duplicados). Pendiente CI del nuevo head y prueba real manual; no afirmar ahorro medido. El límite de 12 llamadas de alto nivel no contabiliza redirecciones internas; no cambia políticas productivas. NO PUBLICAR.
