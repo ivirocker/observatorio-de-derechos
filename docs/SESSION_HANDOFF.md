@@ -383,3 +383,8 @@ El rediseño no cambia las rutas ni la procedencia del dato. Verificar los casos
 ## Seguimiento productivo PR 54 — 2026-12-07
 
 Primer run schedule 47759393414 success; 261 s, 63 peticiones instrumentadas, caché fría guardada (34 archivos), 28 registros nuevos y 48 fichas sin incremento. Segundo run no localizado a las 07:58 Madrid. [Informe](PERFORMANCE_PHASES_1_2.md#primer-cron-productivo-observado--2026-12-07-0758-madrid). No atribuir mejora causal a PR54 sin comparar ejecuciones equivalentes calientes; conservar política jurídica y autorización manual. No publicar desde el control.
+
+
+## Segundo seguimiento productivo PR 54 — 2026-12-07
+
+Schedule #122 [47775983716](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47775983716) success, ~195 s por logs; restauración exacta de caché del primer cron, 34 archivos, 3 consultas reales y 0 aciertos documentales; histórico diario omitido. 234 registros y 48 fichas sin cambio. HTTPS dd494a9... verificado. Véase [informe detallado](PERFORMANCE_PHASES_1_2.md#segundo-cron-productivo--2026-12-07-0945-madrid). Pendiente medición caliente con adquisición histórica comparable; no publicar ni modificar Auditor o fases 3–7.
