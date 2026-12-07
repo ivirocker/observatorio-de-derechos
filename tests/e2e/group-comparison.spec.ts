@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 
 test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comparación', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 780 });
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('./#/parlamento?topic=laboral&year=2025');
   await page.getByRole('link', { name: 'Comparar: cómo vota cada partido' }).click();
   await expect(page.getByRole('heading', { name: 'Cómo vota cada partido', exact: true })).toBeVisible();
@@ -12,12 +12,14 @@ test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comp
   await page.getByRole('checkbox', { name: 'Socialista (PSOE)', exact: true }).check();
   const table = page.getByRole('table', { name: 'Votaciones por grupos seleccionados' });
   const row = table.getByRole('row').filter({ hasText: 'Reducción de la jornada laboral a 37,5 horas' });
+  await expect(table).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Comparación de votaciones' })).toHaveCount(0);
   await expect(row.getByRole('cell').nth(0)).toContainText('Solo a favor');
   await expect(row.getByRole('cell').nth(0)).toContainText('137');
   await expect(row.getByRole('cell').nth(1)).toContainText('Solo en contra');
   await expect(row.getByRole('cell').nth(1)).toContainText('119');
   await expect(page.getByRole('heading', { name: 'Resumen sobre las mismas votaciones' })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
   await page.reload();
   await expect(page.getByRole('checkbox', { name: 'Popular (PP)', exact: true })).toBeChecked();
   await row.getByRole('link').click();
@@ -37,8 +39,8 @@ test('filtra discrepancias y comparte un enlace reproducible con todos los crite
   await page.goto('./#/comparador?topic=laboral&year=2025&groups=grupo%3Apopular%2Cgrupo%3Asocialista');
   const filter = page.getByRole('checkbox', { name: 'Solo votaciones en las que los grupos discrepan' });
   await filter.check();
-  const table = page.getByRole('table', { name: 'Votaciones por grupos seleccionados' });
-  await expect(table.getByRole('row').filter({ hasText: 'Reducción de la jornada laboral a 37,5 horas' })).toBeVisible();
+  const cards = page.getByRole('list', { name: 'Comparación de votaciones' });
+  await expect(cards.getByRole('article').filter({ hasText: 'Reducción de la jornada laboral a 37,5 horas' })).toBeVisible();
   await expect(page.getByRole('status')).toContainText('actos con discrepancias documentadas');
   const link = await page.getByLabel('Enlace directo de la comparación').inputValue();
   const criteria = new URLSearchParams(new URL(link).hash.split('?')[1]);
@@ -52,10 +54,30 @@ test('filtra discrepancias y comparte un enlace reproducible con todos los crite
   await page.goto(link);
   await expect(filter).toBeChecked();
   await expect(page.getByRole('checkbox',{name:'Popular (PP)',exact:true})).toBeChecked();
-  await table.getByRole('link',{name:'Reducción de la jornada laboral a 37,5 horas'}).click();
+  await cards.getByRole('link',{name:'Reducción de la jornada laboral a 37,5 horas'}).click();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Comparar: cómo vota cada partido' }).click();
   await expect(filter).toBeChecked();
   await filter.uncheck();
   await expect(page.getByRole('status')).toContainText('actos del catálogo');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('apila una fila por grupo en el móvil sin confundir abstenciones y datos ausentes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/comparador?topic=laboral&year=2025&groups=grupo%3Apopular%2Cgrupo%3Asocialista%2Cgrupo%3Avox%2Cgrupo%3Aciudadanos');
+  const cards = page.getByRole('list', { name: 'Comparación de votaciones' });
+  await expect(cards).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Votaciones por grupos seleccionados' })).toHaveCount(0);
+  const card = cards.getByRole('article').filter({ hasText: 'Reducción de la jornada laboral a 37,5 horas' });
+  const groups = card.getByRole('list', { name: 'Grupos parlamentarios seleccionados' }).getByRole('listitem');
+  await expect(groups).toHaveCount(4);
+  const popular = groups.filter({ has: page.getByRole('heading', { name: 'Popular (PP)', exact: true }) });
+  await expect(popular).toContainText('Solo a favor');
+  await expect(popular.getByRole('definition')).toHaveText(['137', '0', '0']);
+  await expect(popular.getByText('Abstenciones', { exact: true })).toBeVisible();
+  const missing = groups.filter({ has: page.getByRole('heading', { name: 'Ciudadanos (Cs)', exact: true }) });
+  await expect(missing).toContainText('Sin recuento completo');
+  await expect(missing.getByText('Abstenciones', { exact: true })).toHaveCount(0);
+  expect(await card.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

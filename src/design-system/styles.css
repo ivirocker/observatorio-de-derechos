@@ -856,10 +856,20 @@ summary:hover { text-decoration: underline; }
 .comparison-numbers { display: grid; gap: .18rem; margin-block: .45rem 0; }
 .comparison-numbers > div { display: flex; justify-content: space-between; gap: .35rem; color: var(--sense,var(--ink)); }
 .comparison-numbers dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.comparison-mobile-list { display: none; }
 @media (max-width: 600px) {
-  .comparison-table th:first-child { min-inline-size: 10rem; }
-  .comparison-table :is(th,td) { min-inline-size: 7.5rem; padding: .5rem; }
-  .comparison-table-scroll { overscroll-behavior-inline: contain; }
+  .comparison-table-scroll { display: none; }
+  .comparison-mobile-list, .comparison-mobile-groups { display: grid; list-style: none; margin: 0; padding: 0; }
+  .comparison-mobile-list { gap: .75rem; }
+  .comparison-mobile-card { min-inline-size: 0; border: 1px solid var(--line); border-radius: .4rem; overflow-wrap: anywhere; background: var(--paper); }
+  .comparison-mobile-card > header { display: grid; justify-items: start; gap: .3rem; padding: .8rem; }
+  .comparison-mobile-card time { color: var(--muted); font-size: .78rem; }
+  .comparison-mobile-card h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
+  .comparison-mobile-card .vote-outcome { font-size: .75rem; }
+  .comparison-mobile-groups > li { padding: .65rem .8rem; border-block-start: 1px solid var(--line); min-inline-size: 0; }
+  .comparison-mobile-groups h4 { margin: 0 0 .2rem; font-size: .9rem; }
+  .comparison-mobile-groups .comparison-numbers { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; font-size: .78rem; }
+  .comparison-mobile-groups .comparison-numbers > div { display: block; }
   .comparison-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .comparison-options label { font-size: .8rem; }
 }

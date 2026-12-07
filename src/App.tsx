@@ -14,6 +14,7 @@ import { formatDate } from './design-system/format';
 import { BrandMark, BrandedLoading } from './design-system/BrandMark';
 import { pageParams, parseRoute, paths } from './navigation/routes';
 import { useRouteHash } from './navigation/use-route';
+import { followVoteListNavigation } from './navigation/vote-list-position';
 import { useConnectivity, usePwa } from './pwa/use-pwa';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -138,6 +139,7 @@ export function App() {
 
   useEffect(() => {
     if (previousPath.current === pathname) return;
+    followVoteListNavigation(previousPath.current, pathname);
     previousPath.current = pathname;
     window.scrollTo(0, 0);
     document.getElementById('contenido')?.focus({ preventScroll: true });

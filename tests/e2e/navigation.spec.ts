@@ -72,3 +72,40 @@ test('la cabecera fija no tapa el recuento ni duplica los enlaces de regreso', a
   await nav.getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Votaciones del Congreso', exact: true })).toBeVisible();
 });
+
+test('al volver de una ficha recupera su posición, la página y el criterio de búsqueda', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#/parlamento?group=grupo%3Apopular&page=2');
+  const matched = page.locator('.vote-list > li').nth(3);
+  const title = matched.locator('h2 a');
+  await title.evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  const id = await matched.getAttribute('data-vote-list-id');
+  expect(id).toBeTruthy();
+  const y = (await matched.boundingBox())!.y;
+  const before = await page.evaluate(() => window.scrollY);
+  expect(before).toBeGreaterThan(500);
+  await title.click();
+  await expect(page.locator('.vote-detail h1')).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(150);
+  const back = page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true });
+  await back.click();
+  await expect(page).toHaveURL(/[?&]group=grupo%3Apopular&page=2/);
+  const restored = page.locator('[data-vote-list-id="' + id + '"]');
+  await expect.poll(async () => Math.abs((await restored.boundingBox())!.y - y)).toBeLessThan(8);
+  await expect(restored.locator('h2 a')).toBeFocused();
+});
+
+test('la recuperación también funciona con Atrás del navegador desde la portada', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  const matched = page.locator('.vote-list > li').nth(6);
+  await matched.locator('h2 a').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  const id = await matched.getAttribute('data-vote-list-id');
+  const y = (await matched.boundingBox())!.y;
+  await matched.locator('h2 a').click();
+  await expect(page.locator('.vote-detail h1')).toBeVisible();
+  await page.goBack();
+  expect(new URL(page.url()).hash).toBe('');
+  await expect.poll(async () => Math.abs((await page.locator('[data-vote-list-id="' + id + '"]').boundingBox())!.y - y)).toBeLessThan(8);
+});

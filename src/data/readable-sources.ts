@@ -72,3 +72,32 @@ export function sourceLabel(address: string): string {
   if (url.hostname.replace(/^www\./, '') === 'ine.es') return 'Publicación estadística oficial del INE';
   return 'Documento oficial';
 }
+
+type VoteSourceMetadata = {
+  law?: { title: string; source: string };
+  boeDocumentLabels?: Readonly<Record<string, string>>;
+};
+
+function boeDocumentId(url: URL): string | undefined {
+  if (url.hostname.replace(/^www\./, '') !== 'boe.es') return;
+  if (/^\/(?:buscar\/(?:act|doc)|diario_boe\/txt)\.php$/.test(url.pathname)) {
+    const id = url.searchParams.get('id');
+    return id && /^BOE-[A-Z]-\d{4}-\d+$/.test(id) ? id : undefined;
+  }
+  return /\/(BOE-[A-Z]-\d{4}-\d+)\.pdf$/.exec(url.pathname)?.[1];
+}
+
+/** No se deduce el tipo o el efecto jurídico de un documento desconocido. */
+export function voteDocumentLabel(address: string, metadata?: VoteSourceMetadata): string {
+  const url = new URL(address);
+  if (url.hostname.replace(/^www\./, '') !== 'boe.es') return sourceLabel(address);
+  const id = boeDocumentId(url);
+  const lawSource = readableSourceUrl(metadata?.law?.source);
+  const title = (id ? metadata?.boeDocumentLabels?.[id] : undefined)
+    ?? (lawSource && (lawSource === address || (id && boeDocumentId(new URL(lawSource)) === id))
+      ? metadata?.law?.title : undefined);
+  const consolidated = url.pathname === '/buscar/act.php';
+  if (title) return consolidated ? title + ' (texto consolidado)' : title;
+  if (/^\/boe\/dias\/\d{4}\/\d{2}\/\d{2}\/?$/.test(url.pathname)) return 'Sumario del BOE';
+  return (consolidated ? 'Texto consolidado del BOE' : 'Documento del BOE') + (id ? ' · ' + id : '');
+}

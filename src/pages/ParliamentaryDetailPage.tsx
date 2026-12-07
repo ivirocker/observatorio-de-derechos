@@ -9,7 +9,7 @@ import { CitizenVoteOverview, VoteExplanationDetails, RelatedCitizenVotes } from
 import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
 import { voteReadingAid } from '../data/vote-reading-aids';
 import { voteTopics } from '../../shared/model/vote-topics.ts';
-import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../data/readable-sources';
+import { readableSourceUrl, readableSourceUrls, voteDocumentLabel } from '../data/readable-sources';
 import { useId } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
@@ -133,7 +133,9 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const legalStatus = [...new Set(legalItems.map(item => legalStatusLabels[item.status]))].join(' · ');
   const aid = voteReadingAid(vote, legalItems);
   const related = relatedCitizenVotes(vote, votes);
-  const resultSource = explanation?.fact?.outcome === vote.outcome ? readableSourceUrl(explanation?.fact?.resultSource) : undefined;
+  const sourceMetadata = explanation?.fact?.outcome === vote.outcome ? explanation?.fact : undefined;
+  const resultSource = readableSourceUrl(sourceMetadata?.resultSource);
+  const labelDocument = (url: string) => voteDocumentLabel(url, sourceMetadata);
   const boe = readableSourceUrls([...legalItems.flatMap(item => item.sources), ...documents])
     .find(url => ['www.boe.es', 'boe.es'].includes(new URL(url).hostname));
   return <article key={vote.id} className="shell page content-section parliamentary-detail vote-detail">
@@ -175,7 +177,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
             <h3>{aid.headline}</h3>
             {aid.metric && <p><strong>{aid.metric.value}</strong> · {aid.metric.label}</p>}
             <p>{aid.point}</p><p>{aid.limit}</p>
-            {aid.sources.length > 0 && <ul>{aid.sources.map((url, i) => <li key={url}><a href={url}>{sourceLabel(url)} · {i + 1}</a></li>)}</ul>}
+            {aid.sources.length > 0 && <ul>{aid.sources.map((url) => <li key={url}><a href={url}>{labelDocument(url)}</a></li>)}</ul>}
           </div>}
         </section>
         <LegalStatusOverview items={legalItems} />
@@ -193,7 +195,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
 
         {documents.length > 0 && <>
           <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El recuento y las referencias documentales se conservan en el Observatorio.</p>
-          <ul>{documents.map((url, index) => <li key={url}><DetailSourceLink url={url}>{sourceLabel(url)}{documents.filter(other => sourceLabel(other) === sourceLabel(url)).length > 1 ? ' · ' + (index + 1) : ''}</DetailSourceLink></li>)}</ul>
+          <ul>{documents.map((url) => <li key={url}><DetailSourceLink url={url}>{labelDocument(url)}</DetailSourceLink></li>)}</ul>
         </>}
           {vote.topics.length > 1 && <p className="vote-source-note">Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</p>}
         </section>}

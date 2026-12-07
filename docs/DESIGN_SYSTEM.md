@@ -12,6 +12,10 @@ Abrir con el título y una frase sobre el hecho, luego mostrar el resultado parl
 
 En el detalle de una votación, el recuento empieza con lo que se sometió a voto. Una barra horizontal y tres cifras rotuladas distinguen los sentidos sin depender del color. El azul identifica «A favor», el terracota «En contra» y el gris «Abstenciones», con variantes contrastadas para ambos temas. Una línea separa los tramos anchos sin tapar segmentos pequeños. En las enmiendas de devolución, las tarjetas también indican que el recuento se refiere a devolver el proyecto. Si faltan cifras, no se dibuja una proporción.
 
+## Navegación, comparación y fuentes
+
+Al volver desde una ficha al mismo listado de Votaciones se recupera la tarjeta desde la que se abrió, con sus filtros y página. En Comparar, las pantallas estrechas muestran una tarjeta por votación con una fila por grupo; en escritorio se mantiene la tabla. Los enlaces oficiales se nombran según el documento cuando hay una identificación contrastada; si no, se conserva su tipo o referencia oficial.
+
 ## Logotipo oficial
 
 La identidad es una O inspirada en el hemiciclo del Congreso, sin ojo en ninguna variante. La cabecera, el pie, la página 404 y la carga comparten la misma marca que la PWA, el favicon y la vista previa social. En modo oscuro, un contorno sutil delimita el fondo azul marino. La cabecera conserva el nombre accesible en pantallas estrechas.

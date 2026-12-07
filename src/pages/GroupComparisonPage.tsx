@@ -14,11 +14,11 @@ const pageSize = 15;
 const maxGroups = 4;
 const summaryColors = ['for','against','abstentions','split','zero'] as const;
 
-function PositionCell({ position }: { position: GroupPosition }) {
+function PositionCell({ position, fullLabels = false }: { position: GroupPosition; fullLabels?: boolean }) {
   return <div className="comparison-position">
     <strong className="comparison-position-label" data-direction={position.kind}>{comparisonLabels[position.kind]}</strong>
     {position.tallies && <dl className="comparison-numbers">
-      {voteDirections.map(([key,label]) => <div key={key} data-direction={key}><dt>{key === 'abstentions' ? 'Abst.' : label}</dt><dd>{position.tallies![key] === null ? 'Sin dato' : formatNumber(position.tallies![key]!)}</dd></div>)}
+      {voteDirections.map(([key,label]) => <div key={key} data-direction={key}><dt>{key === 'abstentions' && !fullLabels ? 'Abst.' : label}</dt><dd>{position.tallies![key] === null ? 'Sin dato' : formatNumber(position.tallies![key]!)}</dd></div>)}
     </dl>}
   </div>;
 }
@@ -40,6 +40,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
   const pageCount = Math.max(1, Math.ceil(result.rows.length / pageSize));
   const asked = Number(params.get('page') ?? '1');
   const currentPage = Number.isSafeInteger(asked) && asked > 0 ? Math.min(asked,pageCount) : 1;
+  const pageRows = result.rows.slice((currentPage-1)*pageSize, currentPage*pageSize);
   const criteria = { topic, year, groups: selectedKeys.join(','), discrepancias: onlyDisagreements ? '1' : '' };
   const set = (key: string, value: string) => replaceParams({ ...criteria, [key]: value, page: key === 'page' ? value : '' });
   const back = withParams(paths.compare, { ...criteria, page: currentPage > 1 ? String(currentPage) : '' });
@@ -118,12 +119,30 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
         <div className="comparison-table-scroll" role="region" aria-label="Tabla comparativa desplazable" tabIndex={0}>
           <table className="comparison-table" aria-label="Votaciones por grupos seleccionados">
             <thead><tr><th scope="col">Votación</th>{selected.map(group => <th scope="col" key={group.key}>{group.label}</th>)}</tr></thead>
-            <tbody>{result.rows.slice((currentPage-1)*pageSize,currentPage*pageSize).map(({ vote, positions }) => <tr key={vote.id}>
+            <tbody>{pageRows.map(({ vote, positions }) => <tr key={vote.id}>
               <th scope="row"><time dateTime={vote.date}>{shortDate(vote.date)}</time><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a><span className="comparison-stage">{vote.stage}</span><VoteOutcome vote={vote}/></th>
               {positions.map((position,index) => <td key={selected[index]!.key}><PositionCell position={position}/></td>)}
             </tr>)}</tbody>
           </table>
         </div>
+        <ul className="comparison-mobile-list" role="list" aria-label="Comparación de votaciones">
+          {pageRows.map(({ vote, positions }) => <li key={vote.id}>
+            <article className="comparison-mobile-card">
+              <header>
+                <time dateTime={vote.date}>{shortDate(vote.date)}</time>
+                <h3><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a></h3>
+                <span className="comparison-stage">{vote.stage}</span>
+                <VoteOutcome vote={vote}/>
+              </header>
+              <ul className="comparison-mobile-groups" role="list" aria-label="Grupos parlamentarios seleccionados">
+                {positions.map((position,index) => <li key={selected[index]!.key}>
+                  <h4>{selected[index]!.label}</h4>
+                  <PositionCell position={position} fullLabels/>
+                </li>)}
+              </ul>
+            </article>
+          </li>)}
+        </ul>
         {pageCount > 1 && <div className="actions vote-pagination" role="group" aria-label="Páginas de comparación">
           <button type="button" className="button" disabled={currentPage === 1} onClick={() => set('page',String(currentPage-1))}>Anterior</button>
           <span>Página {formatNumber(currentPage)} de {formatNumber(pageCount)}</span>

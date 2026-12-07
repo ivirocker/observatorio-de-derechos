@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readableSourceUrl, readableSourceUrls, sourceLabel } from '../../src/data/readable-sources';
+import { readableSourceUrl, readableSourceUrls, sourceLabel, voteDocumentLabel } from '../../src/data/readable-sources';
 describe('fuentes legibles para ciudadanía', () => {
   const session = 'https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV';
   const base = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion202/20260930/Votacion010/VOT_20260930153547';
@@ -35,5 +35,30 @@ describe('fuentes legibles para ciudadanía', () => {
       'https://www.senado.es/web/relacionesciudadanos/datosabiertos/catalogodatos/votaciones/index.html',
       'https://example.com/doc.pdf', 'https://www.boe.es/buscar/doc.php?id=BOE-A-2020-123&format=file.json',
       'javascript:alert(1)']) expect(readableSourceUrl(address)).toBeUndefined();
+  });
+});
+
+describe('etiquetas de documentos de una votación', () => {
+  const original = 'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26458';
+  const metadata = {
+    law: { title: 'Real Decreto-ley 16/2025', source: original },
+    boeDocumentLabels: { 'BOE-A-2026-2024': 'Resolución de derogación del Real Decreto-ley 16/2025' },
+  };
+
+  it('solo usa los títulos documentados para la misma referencia del BOE', () => {
+    expect(voteDocumentLabel(original, metadata)).toBe('Real Decreto-ley 16/2025');
+    expect(voteDocumentLabel('https://boe.es/diario_boe/txt.php?id=BOE-A-2026-2024', metadata))
+      .toBe('Resolución de derogación del Real Decreto-ley 16/2025');
+    expect(voteDocumentLabel('https://www.boe.es/buscar/act.php?id=BOE-A-2025-26458#art1', metadata))
+      .toBe('Real Decreto-ley 16/2025 (texto consolidado)');
+  });
+
+  it('identifica las referencias sin atribuirles un tipo de disposición no acreditado', () => {
+    expect(voteDocumentLabel('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-1234', metadata))
+      .toBe('Documento del BOE · BOE-A-2026-1234');
+    expect(voteDocumentLabel('https://www.boe.es/boe/dias/2026/02/28/pdfs/BOE-A-2026-1234.pdf#page=1'))
+      .toBe('Documento del BOE · BOE-A-2026-1234');
+    expect(voteDocumentLabel('https://www.boe.es/buscar/act.php?id=BOE-A-2026-1234'))
+      .toBe('Texto consolidado del BOE · BOE-A-2026-1234');
   });
 });
