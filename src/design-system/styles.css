@@ -301,9 +301,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-index .vote-list-heading > .result-count { margin-block: 0; }
 .vote-index > .vote-list { margin-block-start: 0; }
 @media (min-width: 64rem) {
-  .vote-index > .vote-home-hero { padding-block: 1.35rem; row-gap: .55rem; }
-  .vote-index > .vote-home-hero .vote-tagline { font-size: clamp(2.55rem, 3.65vw, 3.35rem); }
-  .vote-index > .vote-home-hero .vote-home-art { inline-size: min(100%, 16rem); }
+  .vote-index { --vote-intro-gap: .85rem; }
   .vote-index > .vote-search { padding-block: 1rem; }
 }
 .vote-results-jump {
