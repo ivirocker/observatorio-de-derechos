@@ -439,3 +439,7 @@ No repetir la publicación. Para futuras modificaciones de interfaz, conservar C
 ## Correcciones de la revisión pública — 2026-12-07
 
 La revisión de las 48 fichas publicadas en la versión 9b59665 comprobó que no había rutas de ficha duplicadas y que su efecto coincidía con la tarjeta. Se corrige el alcance del IMV, las fechas del subsidio y las etiquetas de inicio de tramitación con evidencia ya disponible, sin afirmar efectos actuales no acreditados. Comparar conserva los totales oficiales y excluye las adscripciones desconocidas de la comparación, vuelve al inicio de los resultados al paginar y explica las devoluciones. Fuentes diferencia conectividad y disponibilidad; Metodología describe la comparación de grupos. Mi espacio destaca las secciones con datos y conserva las preferencias locales. El ajuste de la PR 62 queda incluido en el cambio, sin integrar ese borrador por separado. Sin cambios en adquisición, Auditor, cuotas ni recuentos.
+
+## Piloto de situaciones jurídicas — 2026-12-07
+
+[Diez expedientes y catorce fichas](LEGAL_DOSSIER_PILOT_2026-12-07.md), con alcance y fuentes por caso. Correcciones propuestas en borrador, sin adquisición ni publicación. Conservar evidencia parcial, recuentos y aplazamientos; no integrar sin autorización posterior.

@@ -16,52 +16,37 @@
     "automaticAcquisitionUnchanged": true
   },
   "lastAttempt": {
-    "dateMadrid": "2026-12-06",
-    "mode": "publication-verification",
-    "status": "published-verified",
-    "publicationStatus": "PR 52 publicada y revisión exacta HTTPS comprobada",
-    "reviewedReports": 0,
+    "dateMadrid": "2026-12-07",
+    "mode": "audit",
+    "status": "prepared-not-published",
+    "publicationStatus": "Borrador; requiere autorización posterior",
+    "reviewedReports": 14,
     "fullyReviewed": 0,
-    "correctedInPreparedPR": 0,
+    "correctedInPreparedPR": 14,
     "noChangeCounted": 0,
     "resting": 0,
     "reactivated": 0,
-    "scheduledAcquisitionObserved": {
-      "runId": 47613847825,
-      "revision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
-      "conclusion": "success",
-      "latestRunIndependentlyEnumerated": true
-    },
-    "openPullRequests": [
-      43,
-      44,
-      45,
-      46
+    "dossiersReviewed": 10,
+    "reviewedIdentities": [
+      "congreso-15-20260930-s202-v10",
+      "congreso-15-20260929-s201-v2",
+      "congreso-15-20260929-s201-v1",
+      "congreso-14-20230518-s262-v1",
+      "congreso-14-20230518-s262-v2",
+      "congreso-14-20230518-s262-v4",
+      "congreso-14-20230518-s262-v7",
+      "congreso-14-20230207-s231-v2",
+      "congreso-14-20230214-s234-v1",
+      "congreso-14-20230124-s230-v3",
+      "congreso-14-20210128-s70-v5",
+      "congreso-14-20220203-s149-v1",
+      "congreso-14-20220203-s149-v2",
+      "congreso-14-20230124-s230-v1"
     ],
-    "publication": {
-      "pr": 52,
-      "head": "39feed340a7ed1ef85f01bfe7be93ef029fa9a8e",
-      "mergedCommit": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
-      "publishedRevision": "c7a239119c682b3b7caa7a984d05f2b4d1d0648f",
-      "publicationRun": 47711764031,
-      "completedAt": "2026-12-06T22:45:25Z",
-      "httpsVerified": true,
-      "approvedScope": "Solo las correcciones del Auditor (#52); no incluye optimizaciones de rendimiento.",
-      "checks": [
-        {
-          "id": 47709664051,
-          "name": "Verificar aplicación",
-          "conclusion": "success"
-        },
-        {
-          "id": 47709664031,
-          "name": "Verificar memoria del proyecto",
-          "conclusion": "success"
-        }
-      ]
-    },
-    "notes": "La autorización se consume en esta revisión de la PR 52 y no se extiende a otros cambios. Se conservan las comprobaciones documentales pendientes, los aplazamientos y los contadores. Sin cambios en la adquisición ni en la política de publicación manual.",
-    "resume": "En la siguiente convocatoria, consultar main y las PR abiertas y retomar la cola de comprobaciones esenciales. NO PUBLICAR sin autorización expresa."
+    "publishedBaseline": "75d5940ecc65653888527c0f4557cd1fa98be54c",
+    "evidence": "docs/LEGAL_DOSSIER_PILOT_2026-12-07.md",
+    "notes": "Lote jurídico de alcance limitado; conserva los demás pendientes y no vuelve a contar revisiones del mismo día. No se despachó adquisición ni se autorizó publicación.",
+    "resume": "Comprobar el borrador y solicitar autorización expresa antes de integrar. Conservar toda incertidumbre sin respaldo y la regla de descanso."
   },
   "lastFullyAuditedAcquisition": null,
   "lastVerifiedPublication": {
@@ -7833,6 +7818,39 @@
       },
       "notes": "La autorización se consume en esta revisión de la PR 52 y no se extiende a otros cambios. Se conservan las comprobaciones documentales pendientes, los aplazamientos y los contadores. Sin cambios en la adquisición ni en la política de publicación manual.",
       "resume": "En la siguiente convocatoria, consultar main y las PR abiertas y retomar la cola de comprobaciones esenciales. NO PUBLICAR sin autorización expresa."
+    },
+    {
+      "dateMadrid": "2026-12-07",
+      "mode": "audit",
+      "status": "prepared-not-published",
+      "publicationStatus": "Borrador; requiere autorización posterior",
+      "reviewedReports": 14,
+      "fullyReviewed": 0,
+      "correctedInPreparedPR": 14,
+      "noChangeCounted": 0,
+      "resting": 0,
+      "reactivated": 0,
+      "dossiersReviewed": 10,
+      "reviewedIdentities": [
+        "congreso-15-20260930-s202-v10",
+        "congreso-15-20260929-s201-v2",
+        "congreso-15-20260929-s201-v1",
+        "congreso-14-20230518-s262-v1",
+        "congreso-14-20230518-s262-v2",
+        "congreso-14-20230518-s262-v4",
+        "congreso-14-20230518-s262-v7",
+        "congreso-14-20230207-s231-v2",
+        "congreso-14-20230214-s234-v1",
+        "congreso-14-20230124-s230-v3",
+        "congreso-14-20210128-s70-v5",
+        "congreso-14-20220203-s149-v1",
+        "congreso-14-20220203-s149-v2",
+        "congreso-14-20230124-s230-v1"
+      ],
+      "publishedBaseline": "75d5940ecc65653888527c0f4557cd1fa98be54c",
+      "evidence": "docs/LEGAL_DOSSIER_PILOT_2026-12-07.md",
+      "notes": "Lote jurídico de alcance limitado; conserva los demás pendientes y no vuelve a contar revisiones del mismo día. No se despachó adquisición ni se autorizó publicación.",
+      "resume": "Comprobar el borrador y solicitar autorización expresa antes de integrar. Conservar toda incertidumbre sin respaldo y la regla de descanso."
     }
   ],
   "reviewPolicy": {
@@ -8028,99 +8046,99 @@
     "congreso-15-20260929-s201-v1": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "eb288b2373696ec7ea92ac1597910ae3ab009812b68abedc5a9c69ff56d5cad7",
+      "lastEvidenceFingerprint": "d3a7fc5a5cf7f20c4b6a3fcb7b2ee236c9c15bf5af4cf4783ffde0762890f24a",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-15-20260929-s201-v2": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "bc823e079b66c9c9b87d6c795730f3010d9d416c01830b51ed4a25c9acfa7902",
+      "lastEvidenceFingerprint": "c40f7812ff1172a9caed1bee8b120f926bf2cfa65ec2e12f82945ea98d34e60d",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-15-20260930-s202-v10": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "8eb54aa2a790431154d3ce8673065349c4a3a6b6176493ad8111f115ae1daa49",
+      "lastEvidenceFingerprint": "f71e4665856264a391e8aa230efe42032ff397c4faf25c3909b02ffe1abbe09a",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20230518-s262-v1": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "f03037dffa57d27edc997ff2b4e30bd928436848c8135c46c33e33994e89e005",
+      "lastEvidenceFingerprint": "67b4c117f9fe83631102f63671100d628d77e3826ab870e23269ef7a7085ff4d",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20230518-s262-v2": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "9878defcf28e5834e9c63dc928dbce8f52e3289f1a3f5384a5a6eaa5d831328c",
+      "lastEvidenceFingerprint": "793e7725d080c0d0cf3a8b92398b948df61f82e418cfed44ea8ef5dcf98d46ca",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20230518-s262-v4": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "d6702deee48fd92b6c8aa6d48461f69ffd7e132ba3a57fdb7590fe8bf59be574",
+      "lastEvidenceFingerprint": "a880494b352021e928d00bd5d9e05aa8c43674d0c4f69be463a0ab51b3ef3233",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20230518-s262-v7": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "109c0dff3d960978e3763b24402e61ab550c5a5d829372cb0b3c8dc0ac85cb35",
+      "lastEvidenceFingerprint": "1b79613488ee20cc725eb2bbca338ead0eb963f94e67aad5ff9d136d36ee2f9e",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20230124-s230-v3": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "ba5aeb0c32d9b206bdcd2acabb0a3ef80a0766ec879722aca7ff72f032d7c18b",
+      "lastEvidenceFingerprint": "398483971823606fa0aef1d83ee6d0698508b6042e90da26439205fe6d2be9a6",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20230124-s230-v1": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "5ca55d0c1b1aef86ee7ac4ea1e8bfd69272f02a1e681763c3d62f585411446c9",
+      "lastEvidenceFingerprint": "8b5fe03bd52ecb5f6617340dcbe72ccefbe0b028d888d2f023c1e185ddfc050c",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
@@ -8149,22 +8167,22 @@
     "congreso-14-20220203-s149-v1": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "2f6e9042dbb9a361fca5c09ecab73cc0514db37d29a1e50657bc76b1abd7b08e",
+      "lastEvidenceFingerprint": "5e6458ab390f6bd66bd457466d53ba2fa3bf93858012730e72dcbb11f908a68c",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20220203-s149-v2": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "41d2d29f5ae5d0f7b0b75da996eeb410ae241c8fddd70f991bf4b39bdfc9c146",
+      "lastEvidenceFingerprint": "30c660a81e2fd22754c3887d41c5a5693345f527d48e7119457bf669b8b2caa8",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
@@ -8204,11 +8222,11 @@
     "congreso-14-20230214-s234-v1": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "ea3cfd35084940274091ac275ebd7fbdd7a0af9eea935d427089f3d07639b601",
+      "lastEvidenceFingerprint": "7900dc5003c18784b749b269684dcbec70a857f0eca1772172498966ef55f822",
       "lastAcquisitionRevision": null,
       "consecutiveBlockedAttempts": 0
     },
@@ -8347,22 +8365,24 @@
     "congreso-14-20210128-s70-v5": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "f9f5b4e8aed9e2ccdf930e753f817f5a01f5ab433399f2ef363163ad0bd91af0",
-      "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
+      "lastEvidenceFingerprint": "06899970ba3e27de18f174f92b87a418243fb1ccaa8cf608968cbf088f1846f6",
+      "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+      "consecutiveBlockedAttempts": 0
     },
     "congreso-14-20230207-s231-v2": {
       "consecutiveNoChangeReviews": 0,
       "lastCountedOn": null,
-      "lastReviewedOn": "2026-12-06",
+      "lastReviewedOn": "2026-12-07",
       "lastOutcome": "partial-material-evidence",
       "reviewState": "pending",
       "nextEligibleOn": null,
-      "lastEvidenceFingerprint": "89b602275eb95f414a257e17f375ed0fd3fa800d144d3fb7f6dbc6b352354028",
-      "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1"
+      "lastEvidenceFingerprint": "212a4c34fe405bfb42e5b60a03297c8f87509219ecd930318bc2e3a7afdbbd31",
+      "lastAcquisitionRevision": "3597fa2548a46b84786f8a0376f09abc69c3f8d1",
+      "consecutiveBlockedAttempts": 0
     },
     "congreso-15-20240110-s15-v1": {
       "consecutiveNoChangeReviews": 0,

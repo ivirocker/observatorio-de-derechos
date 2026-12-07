@@ -47,7 +47,7 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
 test('distingue tramitación, continuidad de la prestación y dos fechas del subsidio', async ({ page }) => {
   await page.goto('./#/parlamento/votaciones/congreso-15-20260929-s201-v2');
   await expect(page.locator('.vote-hero .vote-outcome')).toHaveText('Tramitación iniciada');
-  await expect(page.locator('[data-vote-effect]')).toContainText('este voto no cambió la ley');
+  await expect(page.locator('[data-vote-effect]')).toContainText('caducó al disolverse las Cortes');
   await page.goto('./#/parlamento/votaciones/congreso-xiv-imv-convalidacion-2020');
   await expect(page.locator('.vote-brief-status')).toContainText('Derogada (solo la norma original)');
   await expect(page.locator('[data-vote-effect]')).toHaveText(/Ley 19\/2021.*regula el ingreso mínimo vital/);

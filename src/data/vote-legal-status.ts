@@ -6,12 +6,13 @@ import { documentedInitiative } from './documented-initiative';
 import { voteDecision, returnRuleSource } from './vote-decision';
 import { readableSourceUrls } from './readable-sources';
 import { reviewedMeasureLegalStatus } from './reviewed-vote-measures';
+import { reviewedDossierPilotStatus } from './legal-dossier-pilot';
 
 export const legalStatusLabels = {
   'in-force': 'En vigor', 'partly-in-force': 'En vigor parcialmente',
   'not-yet-effective': 'Pendiente de entrada en vigor', 'repealed': 'Derogada', 'expired': 'Vigencia finalizada',
   'rejected': 'Propuesta rechazada', 'lapsed': 'Propuesta caducada', 'withdrawn': 'Propuesta retirada',
-  'not-enacted': 'Sin promulgación', 'non-binding': 'Iniciativa no vinculante', 'unknown': 'Pendiente de verificar',
+  'not-enacted': 'Sin promulgación', 'non-binding': 'Iniciativa no vinculante', 'scope-documented': 'Hito o medida documentados', 'unknown': 'Pendiente de verificar',
 } as const;
 export type VoteLegalStatus = keyof typeof legalStatusLabels;
 type DateItem = { label: string; date: string; verifiedInBoe?: boolean };
@@ -80,7 +81,7 @@ const imvLawSource = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-21007';
 const subsidySource = 'BOE-A-2024-10235';
 const subsidyEffect = 'Desde el 1 de noviembre de 2024, el nuevo régimen del subsidio suprimió el mes de espera tras agotar la prestación contributiva. El decreto entró en vigor con carácter general el 23 de mayo de 2024.';
 
-export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
+function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
   const reviewedMeasure = reviewedMeasureLegalStatus(vote);
   if (reviewedMeasure) return [reviewedMeasure];
   const row = documentedInitiative(vote, inventory?.initiatives ?? []);
@@ -126,4 +127,14 @@ export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInv
       uncertainties:law.repealedOn?['El estado posterior de las medidas individualmente requiere revisar las normas que pudieron sustituirlas.']:['La decisión parlamentaria y la publicación no acreditan por sí solas la vigencia actual de cada artículo.']}];
   }
   return [pending('Medida sometida a votación', 'El recuento o el resultado parlamentario no acredita por sí solo la entrada en vigor, derogación ni el estado actual. Falta vincular evidencia jurídica suficiente.')];
+}
+
+export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
+  const items = existingVoteLegalStatus(vote,inventory,catalog);
+  // A scoped pilot result must not displace a better documented status in later cuts.
+  if (items.every(item=>item.status==='unknown')) {
+    const reviewed = reviewedDossierPilotStatus(vote);
+    if (reviewed) return [reviewed];
+  }
+  return items;
 }
