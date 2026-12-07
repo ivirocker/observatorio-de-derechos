@@ -465,3 +465,7 @@ Publicada exclusivamente la [PR 67](https://github.com/ivirocker/observatorio-de
 ## MEJ-001: candidato independiente de los cinco IDs verificados — 2026-12-07
 
 [Borrador #69](https://github.com/ivirocker/observatorio-de-derechos/pull/69), [alcance y pruebas](MEJ_001_VERIFIED.md), [registro de los 40 IDs](IMPROVEMENTS_CONTROL.json). Solo 10, 20, 21, 26 y 28. No integrar ni publicar sin autorización separada sobre su revisión exacta. La PR 68 conserva como referencia los cotejos parciales 11/35, pero también contiene los cambios extraídos: no integrarla por arrastre ni duplicar el trabajo. No reconsultar fuentes aplazadas durante esta separación.
+
+### Publicación exclusiva de la PR 69 — 2026-12-07
+
+Autorizada e integrada exclusivamente la PR 69, head `3061018c597ff2e95e09563f95efeefc7fcf6404`. La web sirve la revisión exacta `c7499094a51ceaf930c3cb0e6ed1958be1c13e73`; [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47844398285) completado a 2026-12-07T14:42:08Z (UTC). CI del head 47843450418 y memoria 47843450479 correctas; 257 pruebas unitarias/integración y 148 recorridos de navegador. La verificación pública independiente en Chromium a 390 px comprobó las fechas y los faltantes de ficha, los denominadores de Comparar, la cobertura por año/tema y el orden en Mi espacio con preferencias locales preservadas. PR 68 excluida, incluidos 11/35. Nada nuevo en datos, recuentos, adquisición ni Auditor. Autorización consumida.

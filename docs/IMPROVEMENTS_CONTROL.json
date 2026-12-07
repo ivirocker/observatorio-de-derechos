@@ -79,6 +79,31 @@
       "implementationSha": "d0de048209a1012225d6b35a2ad0278bb914a4bb",
       "publication": "no autorizada",
       "note": "Solo estas cinco mejoras. El head de entrega incluye los documentos de control y consta en la PR. No publicar la PR 68 por arrastre."
+    },
+    {
+      "id": "MEJ-001/publicacion-69",
+      "selectedIds": [
+        10,
+        20,
+        21,
+        26,
+        28
+      ],
+      "authorizationDate": "2026-12-07",
+      "publication": "autorización consumida; no se extiende a la PR 68",
+      "pr": 69,
+      "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+      "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+      "run": 47844398285,
+      "completedAt": "2026-12-07T14:42:08Z",
+      "httpsVerified": true,
+      "checks": [
+        47843450418,
+        47843450479
+      ],
+      "unitIntegrationPassed": 257,
+      "e2ePassed": 148,
+      "publicCatalogCount": 48
     }
   ],
   "items": [
@@ -185,16 +210,30 @@
       "id": 10,
       "seccion": "Fichas individuales",
       "titulo": "Identificar campos esenciales pendientes",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "verificada",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "FICHA_POLICY.md",
-      "publicacion": "no autorizada",
+      "publicacion": {
+        "pr": 69,
+        "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+        "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+        "run": 47844398285,
+        "completedAt": "2026-12-07T14:42:08Z",
+        "httpsVerified": true,
+        "checks": [
+          47843450418,
+          47843450479
+        ],
+        "unitIntegrationPassed": 257,
+        "e2ePassed": 148,
+        "publicCatalogCount": 48
+      },
       "descripcion": "Muestra las carencias esenciales y su motivo, y distingue los cuatro estados de la política común.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Separar, implementar y comprobar este conjunto. Sin integración, despliegue o publicación autorizados.",
-      "resultado": "verificada en encargo; separada para validar sobre el head de esta PR",
+      "resultado": "despliegue público comprobado",
       "preexistente": "Ya existían la política común y avisos generales en distintos apartados.",
       "cambios": "Unificación en «Comprobación de la ficha»: faltantes específicos arriba y estados no pendientes en un desplegable.",
       "evidencias": [
@@ -206,7 +245,7 @@
         "tests/e2e/parliamentary.spec.ts"
       ],
       "pr": 69,
-      "shaExacto": "d0de048209a1012225d6b35a2ad0278bb914a4bb",
+      "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
       "bloqueos": []
     },
     {
@@ -341,16 +380,30 @@
       "id": 20,
       "seccion": "Comparar",
       "titulo": "Explicar límites de comparabilidad",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "verificada",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "PR 60 y 65; comprobar casos sin evidencia",
-      "publicacion": "no autorizada",
+      "publicacion": {
+        "pr": 69,
+        "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+        "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+        "run": 47844398285,
+        "completedAt": "2026-12-07T14:42:08Z",
+        "httpsVerified": true,
+        "checks": [
+          47843450418,
+          47843450479
+        ],
+        "unitIntegrationPassed": 257,
+        "e2ePassed": 148,
+        "publicCatalogCount": 48
+      },
       "descripcion": "Presenta los límites, la muestra comparable y las diferencias de cobertura entre periodos.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Separar, implementar y comprobar este conjunto. Sin integración, despliegue o publicación autorizados.",
-      "resultado": "verificada en encargo; separada para validar sobre el head de esta PR",
+      "resultado": "despliegue público comprobado",
       "preexistente": "Comparar ya usaba actos comunes y separaba votos desconocidos, ceros y votos divididos.",
       "cambios": "Muestra exclusiones en el resultado, separa voto documentado de voto comparable y discrepancia; denominadores por grupo y año estables frente al filtro de discrepancias.",
       "evidencias": [
@@ -362,23 +415,37 @@
         "tests/e2e/group-comparison.spec.ts"
       ],
       "pr": 69,
-      "shaExacto": "d0de048209a1012225d6b35a2ad0278bb914a4bb",
+      "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
       "bloqueos": []
     },
     {
       "id": 21,
       "seccion": "Mi espacio",
       "titulo": "Priorizar expedientes seguidos",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "verificada",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "PR 63 y 65 parcialmente relacionadas",
-      "publicacion": "no autorizada",
+      "publicacion": {
+        "pr": 69,
+        "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+        "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+        "run": 47844398285,
+        "completedAt": "2026-12-07T14:42:08Z",
+        "httpsVerified": true,
+        "checks": [
+          47843450418,
+          47843450479
+        ],
+        "unitIntegrationPassed": 257,
+        "e2ePassed": 148,
+        "publicCatalogCount": 48
+      },
       "descripcion": "Prioriza en Mi espacio los expedientes con hechos oficiales posteriores recientes.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Separar, implementar y comprobar este conjunto. Sin integración, despliegue o publicación autorizados.",
-      "resultado": "verificada en encargo; separada para validar sobre el head de esta PR",
+      "resultado": "despliegue público comprobado",
       "preexistente": "El seguimiento local ya funcionaba y mostraba hechos vinculados, pero no los priorizaba.",
       "cambios": "Ordena las tarjetas por fecha del último hecho acreditado, conserva el orden guardado en empates y destaca la fecha y tipo del último hecho.",
       "evidencias": [
@@ -390,7 +457,7 @@
         "tests/e2e/personal.spec.ts"
       ],
       "pr": 69,
-      "shaExacto": "d0de048209a1012225d6b35a2ad0278bb914a4bb",
+      "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
       "bloqueos": []
     },
     {
@@ -441,16 +508,30 @@
       "id": 26,
       "seccion": "Fuentes y transparencia",
       "titulo": "Cobertura por año y materia",
-      "estadoAnterior": "pendiente",
-      "estadoActual": "verificada",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Alta",
       "evidenciaAnterior": "KNOWN_ISSUES.md KI-006 y KI-011",
-      "publicacion": "no autorizada",
+      "publicacion": {
+        "pr": 69,
+        "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+        "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+        "run": 47844398285,
+        "completedAt": "2026-12-07T14:42:08Z",
+        "httpsVerified": true,
+        "checks": [
+          47843450418,
+          47843450479
+        ],
+        "unitIntegrationPassed": 257,
+        "e2ePassed": 148,
+        "publicCatalogCount": 48
+      },
       "descripcion": "Presenta cobertura por año y tema principal, sin estimar un total desconocido.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Separar, implementar y comprobar este conjunto. Sin integración, despliegue o publicación autorizados.",
-      "resultado": "verificada en encargo; separada para validar sobre el head de esta PR",
+      "resultado": "despliegue público comprobado",
       "preexistente": "Ya se mostraban recuentos generales y fechas de consulta diferentes.",
       "cambios": "Separa localizadas, recuperadas, fichas visibles, clasificación y cotejo del resultado formal; incluye faltantes y errores del informe anual. Desglosa las fichas del catálogo por su tema principal.",
       "evidencias": [
@@ -461,7 +542,7 @@
         "tests/e2e/coverage-info.spec.ts"
       ],
       "pr": 69,
-      "shaExacto": "d0de048209a1012225d6b35a2ad0278bb914a4bb",
+      "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
       "bloqueos": [
         "La fuente no da universo total ni adquisición por materia; no es una ampliación de la cobertura histórica."
       ]
@@ -481,16 +562,30 @@
       "id": 28,
       "seccion": "Fuentes y transparencia",
       "titulo": "Fechas y faltantes documentales explícitos",
-      "estadoAnterior": "por comprobar",
-      "estadoActual": "verificada",
+      "estadoAnterior": "verificada",
+      "estadoActual": "publicada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "FICHA_POLICY.md; revisar representación pública",
-      "publicacion": "no autorizada",
+      "publicacion": {
+        "pr": 69,
+        "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+        "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+        "run": 47844398285,
+        "completedAt": "2026-12-07T14:42:08Z",
+        "httpsVerified": true,
+        "checks": [
+          47843450418,
+          47843450479
+        ],
+        "unitIntegrationPassed": 257,
+        "e2ePassed": 148,
+        "publicCatalogCount": 48
+      },
       "descripcion": "Distingue fechas del voto, publicación del documento, revisión y actualización individual y señala documentos pendientes.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Separar, implementar y comprobar este conjunto. Sin integración, despliegue o publicación autorizados.",
-      "resultado": "verificada en encargo; separada para validar sobre el head de esta PR",
+      "resultado": "despliegue público comprobado",
       "preexistente": "Ya existían hitos y fechas aislados; no había una lectura conjunta con sus límites.",
       "cambios": "Agrupa fechas y faltantes con ID 10; usa solo fecha explícita de actualización documental y no la fecha de descarga.",
       "evidencias": [
@@ -502,7 +597,7 @@
         "tests/e2e/vote-documentation-status.spec.ts"
       ],
       "pr": 69,
-      "shaExacto": "d0de048209a1012225d6b35a2ad0278bb914a4bb",
+      "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
       "bloqueos": []
     },
     {
@@ -677,7 +772,7 @@
       26,
       28
     ],
-    "publication": "no autorizada",
+    "publication": "publicada y comprobada",
     "excluded": {
       "ids": [
         11,
@@ -686,6 +781,24 @@
       "pr": 68,
       "head": "f870a26b50843ed84e087ef930e5746786d5e472",
       "status": "parcial; fuera de este candidato"
-    }
+    },
+    "validatedHead": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+    "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+    "publicationRun": 47844398285
+  },
+  "publication": {
+    "pr": 69,
+    "headAutorizado": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+    "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+    "run": 47844398285,
+    "completedAt": "2026-12-07T14:42:08Z",
+    "httpsVerified": true,
+    "checks": [
+      47843450418,
+      47843450479
+    ],
+    "unitIntegrationPassed": 257,
+    "e2ePassed": 148,
+    "publicCatalogCount": 48
   }
 }
