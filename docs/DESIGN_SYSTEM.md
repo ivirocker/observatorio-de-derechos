@@ -188,7 +188,7 @@ Votaciones, Novedades, Comparar y Mi espacio comparten `SectionHero`: fondo edit
 
 ## 2026-12-07 · Cronología de Novedades
 
-- Una lista en orden descendente por la fecha acreditada de cada novedad, con cinco hechos inicialmente y carga progresiva. Cada tarjeta distingue si es votación, hito legal, incorporación histórica o corrección. Si no hay novedades se pueden mostrar votaciones anteriores, señaladas expresamente.
+- «Últimas votaciones» es un desplegable abierto inicialmente, que se puede plegar sin ocultar el rango. Contiene una lista en orden descendente por la fecha acreditada de cada novedad, con cinco hechos inicialmente y carga progresiva. Cada tarjeta distingue si es votación, hito legal, incorporación histórica o corrección. Si no hay novedades se pueden mostrar votaciones anteriores, señaladas expresamente.
 - La vista general no muestra filtros ni selectores de periodo. Mantiene el rango (30 días por defecto) sin texto de zona horaria. Los enlaces antiguos, personalizados y compartidos siguen respetando sus parámetros, incluida la página al volver de una ficha. El registro y la última consulta se explican solo en el panel de actividad, no en la cabecera.
 - «Nueva» conserva su significado y el recuento local. «Ya vista» identifica una ficha abierta o marcada como consultada en ese navegador; no se deduce de la referencia inicial ni de las visitas sin detalle de versiones anteriores.
 

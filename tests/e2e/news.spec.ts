@@ -9,7 +9,7 @@ test('una cronología descendente conserva el rango y la página al volver', asy
   await expect(range.nth(1)).toHaveAttribute('datetime','2026-10-01');
   await expect(page.getByText('hora de Madrid',{exact:false})).toHaveCount(0);
   await expect(page.locator('header[data-section-hero="news"]')).not.toContainText(/Registro parcial|Última consulta al Congreso/);
-  const feed=page.getByRole('region',{name:'Novedades por fecha',exact:true});
+  const feed=page.getByRole('region',{name:'Últimas votaciones',exact:true});
   const entries=feed.locator('.news-feed > li');
   await expect(entries).toHaveCount(5);
   await expect(page.locator('.news-monitoring')).toHaveJSProperty('open',false);
@@ -27,10 +27,38 @@ test('una cronología descendente conserva el rango y la página al volver', asy
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('Últimas votaciones empieza abierto y se puede plegar con toque o teclado', async ({page}) => {
+  await page.setViewportSize({width:320,height:780});
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+  await page.goto('./#/novedades');
+  const range=page.locator('.news-date-range');
+  const panel=page.locator('details.news-feature');
+  const toggle=panel.locator(':scope > summary');
+  const first=panel.locator('.news-feed > li').first();
+  await expect(toggle).toHaveText('Últimas votaciones');
+  await expect(toggle).toBeVisible();
+  expect(await toggle.evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  await expect(panel).toHaveJSProperty('open',true);
+  await expect(first).toBeVisible();
+  const url=page.url();
+  await toggle.click();
+  await expect(panel).toHaveJSProperty('open',false);
+  await expect(first).toBeHidden();
+  await expect(range).toBeVisible();
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(panel).toHaveJSProperty('open',true);
+  await expect(first).toBeVisible();
+  await expect(page).toHaveURL(url);
+  await page.reload();
+  await expect(panel).toHaveJSProperty('open',true);
+});
+
 test('la cronología no agrupa por tipo por encima de la fecha', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
   await page.goto('./#/novedades?days=90&page=4');
-  const entries=page.getByRole('region',{name:'Novedades por fecha'}).locator('.news-feed > li');
+  const entries=page.getByRole('region',{name:'Últimas votaciones'}).locator('.news-feed > li');
   await expect(entries.first()).toBeVisible();
   await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state','loading');
   const dates=await entries.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));

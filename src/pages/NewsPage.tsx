@@ -208,19 +208,17 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
       <p>{eventId?'El hecho puede haber sido corregido, retirado o no estar disponible en el corte actual.':'No se han registrado novedades que coincidan. Esto no descarta actividad parlamentaria.'}</p>
       <a className="button" href={paths.parliament}>Ver votaciones</a>
     </EmptyState>)}
-    {chronological && <section className="news-feature" aria-labelledby="news-by-date">
-      <div className="news-feed-heading"><h2 id="news-by-date">Novedades por fecha</h2></div>
-      {fallback.length>0&&<p className="news-fallback-note">No hay novedades registradas en este periodo. <strong>Mostramos las últimas votaciones disponibles.</strong></p>}
-      {renderFeed('all',fallback)}
-      {fallback.length>0&&<a className="button" href={paths.parliament}>Ver todas las votaciones</a>}
-    </section>}
-    {!chronological && visibleKinds.includes('vote') && <section className="news-feature" aria-labelledby="news-latest-votes">
-      <div className="news-feed-heading"><h2 id="news-latest-votes">Últimas votaciones</h2></div>
-      {!onlyUnread&&!counts.vote&&!pending&&!eventId&&Boolean(fallback.length || total || (!activeFilters && votes.length))&&<p className="news-fallback-note">
-        No hay votaciones registradas {activeFilters && !fallback.length ? 'con estos filtros' : 'en este periodo'}. {fallback.length>0&&<strong>Mostramos las últimas disponibles.</strong>}
-      </p>}
-      {renderFeed('vote',fallback)}
-      {fallback.length>0&&<a className="button" href={paths.parliament}>Ver todas las votaciones</a>}
+    {(chronological || visibleKinds.includes('vote')) && <section aria-labelledby="news-latest-votes">
+      <details className="right-disclosure news-feature" open>
+        <summary><h2 id="news-latest-votes">Últimas votaciones</h2></summary>
+        {chronological
+          ? fallback.length>0&&<p className="news-fallback-note">No hay novedades registradas en este periodo. <strong>Mostramos las últimas votaciones disponibles.</strong></p>
+          : !onlyUnread&&!counts.vote&&!pending&&!eventId&&Boolean(fallback.length || total || (!activeFilters && votes.length))&&<p className="news-fallback-note">
+            No hay votaciones registradas {activeFilters && !fallback.length ? 'con estos filtros' : 'en este periodo'}. {fallback.length>0&&<strong>Mostramos las últimas disponibles.</strong>}
+          </p>}
+        {renderFeed(chronological?'all':'vote',fallback)}
+        {fallback.length>0&&<a className="button" href={paths.parliament}>Ver todas las votaciones</a>}
+      </details>
     </section>}
     {!chronological && visibleKinds.includes('legal') && (!eventId || total>0) && <section className="news-secondary" aria-labelledby="news-legal">
       <div className="news-feed-heading"><h2 id="news-legal">{kindHeadings.legal}</h2></div>
