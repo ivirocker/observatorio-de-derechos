@@ -16,17 +16,17 @@
 
 :root {
   color-scheme: light;
-  --canvas: #f5f6f1;
-  --paper: #fdfefa;
-  --ink: #1c2829;
-  --muted: #4c5a58;
-  --line: #cbd4cc;
-  --control-line: #74847c;
+  --canvas: #edf1f5;
+  --paper: #fbfcfe;
+  --ink: #172b42;
+  --muted: #374b60;
+  --line: #b8c5d3;
+  --control-line: #586e86;
   --accent: #14594e;
-  --accent-wash: #e2ece4;
+  --accent-wash: #e6eee9;
   --action: #18453d;
   --action-ink: #f4fbf6;
-  --focus: #136956;
+  --focus: #22578c;
   --register: #173c36;
   --register-ink: #f1f8ed;
   --register-muted: #c0d5c8;
@@ -237,16 +237,16 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 /* El color identifica el sentido del voto en la lista, el total y cada grupo. */
 :root {
   --vote-indigo: #223b78;
-  --vote-panel: #e7edff;
+  --vote-panel: #e2ebf8;
   --vote-for: #164d83;
   --vote-for-bg: #e7f1fb;
-  --vote-for-chart: #2878c8;
+  --vote-for-chart: #24669e;
   --vote-against: #8d3a25;
   --vote-against-bg: #faebe6;
-  --vote-against-chart: #a44931;
+  --vote-against-chart: #93472d;
   --vote-abstain: #485663;
   --vote-abstain-bg: #eef1f4;
-  --vote-abstain-chart: #7b8795;
+  --vote-abstain-chart: #566675;
 }
 :root[data-theme='dark'] {
   --vote-indigo: #d4dfff;
@@ -1107,9 +1107,9 @@ summary:hover { text-decoration: underline; }
 
 /* Portada editorial: el lema ciudadano es protagonista sin sustituir el h1 funcional. */
 :root {
-  --home-hero-bg: #e9f0ff; --home-hero-end: #dce8f8;
-  --home-hero-ink: #172d50; --home-hero-accent: #254a85; --home-hero-muted: #405778;
-  --home-hero-line: #9aafce; --home-hero-art: #5478ab;
+  --home-hero-bg: #f0f4f9; --home-hero-end: #e1eaf4;
+  --home-hero-ink: #172d50; --home-hero-accent: #254a85; --home-hero-muted: #344c68;
+  --home-hero-line: #95aac4; --home-hero-art: #5478ab;
 }
 :root[data-theme='dark'] {
   --home-hero-bg: #202e4c; --home-hero-end: #283c61;
@@ -1495,3 +1495,11 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 .news-unread-controls label { display: flex; align-items: flex-start; gap: .45rem; }
 .news-unread-controls input { flex: none; }
 .news-unread-controls button[aria-disabled=true] { opacity: .7; cursor: default; }
+
+/* Refuerzo visual de los controles solo en el tema claro. */
+:root:not([data-theme='dark']) .primary-nav-link[aria-current] {
+  box-shadow: inset 0 -2px 0 var(--vote-indigo);
+}
+:root:not([data-theme='dark']) :is(.news-filter-panel, .news-periods .button, .comparison-options, .personal-data, .vote-more) {
+  border-color: var(--control-line);
+}

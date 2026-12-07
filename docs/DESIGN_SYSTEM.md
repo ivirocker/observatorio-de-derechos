@@ -6,6 +6,12 @@ Los controles de «Más filtros» conservan sus ayudas adyacentes y vinculadas a
 
 En Votaciones, los filtros activos se muestran sobre el listado y también cuando no hay coincidencias. Cada etiqueta es un botón que quita solo ese filtro, vuelve al primer resultado y conserva el resto de criterios. Los filtros de enlaces antiguos también se pueden retirar, sin reintroducir sus selectores.
 
+## Tema claro: papel neutro y contraste de apoyo
+
+El fondo es gris azulado suave y las tarjetas son casi blancas; la tinta y el texto secundario son azul pizarra. Se refuerzan el borde de campo, el foco, los filtros y la pestaña activa sin modificar geometría, tipografía, logotipo ni el significado de los colores. Las barras mantienen azul, terracota y gris, con más contraste frente al papel; el resultado sigue rotulado y acompañado de cifras. El verde de las acciones y enlaces se conserva. El tema oscuro no cambia.
+
+Pruebas: pares de texto, estados y gráficos del sistema con WCAG 2.2 como referencia, sin declarar certificación integral. Comparación de Votaciones, Novedades, Comparar, Mi espacio y una ficha en Chromium; reflujo probado a 320, 390, 768 y 1440 px. La captura de la ficha en tema oscuro permaneció idéntica en la comparativa anterior a la preparación. El cambio no altera datos, preferencias o formato de la PWA.
+
 ## Tarjetas de Votaciones y Novedades
 
 Abrir con el título y una frase sobre el hecho, luego mostrar el resultado parlamentario cuando corresponda. Fecha, tipo y tema tienen menos peso visual. Las novedades de BOE conservan la fecha de su propio hito y no heredan el resultado de una votación relacionada. Se mantienen los recuentos, la situación jurídica, las fuentes y las acciones. Un toque abre la ficha; un gesto de desplazamiento no la abre.

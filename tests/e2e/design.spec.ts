@@ -349,3 +349,37 @@ test('los botones de tema mantienen texto e icono legibles con letra al 200 %', 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }
 });
+
+test('la paleta clara refuerza texto secundario, controles y barras sin cambiar la paleta oscura', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const dark = {
+    canvas: '#171f22', paper: '#222c2d', ink: '#eef4ed', muted: '#b6c4bd',
+    line: '#435550', 'control-line': '#82988c', accent: '#a9dbc4',
+    'accent-wash': '#2b413a', focus: '#c1eaa8', 'vote-panel': '#253557',
+    'home-hero-bg': '#202e4c', 'home-hero-end': '#283c61', 'home-hero-muted': '#d2ddf4',
+    'home-hero-line': '#6179a7', 'vote-for-chart': '#86bff8',
+    'vote-against-chart': '#e48361', 'vote-abstain-chart': '#b1bcc9',
+  } as const;
+  const tokens = () => page.evaluate((names) => {
+    const style = getComputedStyle(document.documentElement);
+    return Object.fromEntries(names.map(name => {
+      const color = style.getPropertyValue('--' + name).trim();
+      return [name, /^#[\da-f]{3}$/i.test(color) ? '#' + [...color.slice(1)].map(part => part.repeat(2)).join('') : color];
+    }));
+  }, Object.keys(dark));
+  const light = await tokens();
+  expect(light.canvas).toBe('#edf1f5');
+  expect(light.paper).toBe('#fbfcfe');
+  expect(contrast(light.muted!, light.canvas!)).toBeGreaterThan(7.5);
+  expect(contrast(light['control-line']!, light.paper!)).toBeGreaterThan(5);
+  expect(contrast(light['vote-abstain-chart']!, light.paper!)).toBeGreaterThan(5.5);
+  const selected = page.locator('.primary-nav-link[aria-current]');
+  await expect(selected).not.toHaveCSS('box-shadow', 'none');
+  await page.getByRole('button', { name: 'Modo oscuro' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await tokens()).toEqual(dark);
+  await expect(selected).toHaveCSS('box-shadow', 'none');
+});
