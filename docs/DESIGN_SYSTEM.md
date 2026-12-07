@@ -14,6 +14,8 @@ Pruebas: pares de texto, estados y gráficos del sistema con WCAG 2.2 como refer
 
 Publicación exclusiva: [PR 79](https://github.com/ivirocker/observatorio-de-derechos/pull/79), head autorizado `9842fc6d1e52c4178882d760512c81d516602f99`. Revisada la aplicación y la memoria (263 Vitest, 158 recorridos Playwright). El [despliegue de Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47891684537) sirvió la revisión exacta `f546fe0678d6fd601ab86a0630e4c2cb1c95ad9b` a las `2026-12-07T18:35:08Z`. Comprobación HTTPS independiente en móvil emulado a 390 px: cuatro secciones y una ficha en claro y oscuro, sin desbordamientos ni cambios en el catálogo de 52 fichas. Sin adquisición nueva, cambios en el Auditor, ni otras PR integradas.
 
+En Votaciones, el explorador combina nueve atajos con icono y un desplegable nativo con todos los temas. Un mismo filtro sincroniza ambos controles, se conserva en las URL y se combina con los filtros de año, búsqueda, resultado y situación jurídica. Las cifras de cada tema respetan los demás criterios.
+
 ## Tarjetas de Votaciones y Novedades
 
 Abrir con el título y una frase sobre el hecho, luego mostrar el resultado parlamentario cuando corresponda. Fecha, tipo y tema tienen menos peso visual. Las novedades de BOE conservan la fecha de su propio hito y no heredan el resultado de una votación relacionada. Se mantienen los recuentos, la situación jurídica, las fuentes y las acciones. Un toque abre la ficha; un gesto de desplazamiento no la abre.

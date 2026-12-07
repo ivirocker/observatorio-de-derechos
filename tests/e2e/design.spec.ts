@@ -259,7 +259,8 @@ test('cobertura documental queda fuera y debajo del cuadro completo de temas y f
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', false);
-    await expect(explorer.getByRole('group', { name: 'Filtrar por tema', exact: true })).toBeVisible();
+    await expect(explorer.getByRole('group', { name: 'Accesos rápidos por tema', exact: true })).toBeVisible();
+    await expect(explorer.getByRole('combobox', { name: 'Tema', exact: true })).toBeVisible();
   }
 });
 
@@ -333,23 +334,6 @@ test('las cuatro secciones comparten la cabecera de Votaciones en móvil y escri
   }
 });
 
-test('los botones de tema mantienen texto e icono legibles con letra al 200 %', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto('./#/parlamento?topic=instituciones');
-    const picker = page.getByRole('group', { name: 'Filtrar por tema' });
-    await expect(picker.locator('[data-topic="instituciones"]')).toHaveAttribute('aria-pressed', 'true');
-    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    const dimensions = await picker.getByRole('button').evaluateAll(buttons => buttons.map(button => ({
-      width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height,
-      overflow: button.scrollWidth - button.clientWidth,
-    })));
-    expect(dimensions.every(button => button.width >= 44 && button.height >= 44 && button.overflow <= 1)).toBe(true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  }
-});
-
 test('la paleta clara refuerza texto secundario, controles y barras sin cambiar la paleta oscura', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
@@ -382,4 +366,31 @@ test('la paleta clara refuerza texto secundario, controles y barras sin cambiar 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await tokens()).toEqual(dark);
   await expect(selected).toHaveCSS('box-shadow', 'none');
+});
+
+test('los accesos rápidos y todos los temas caben con letra al 200 % en ambos temas', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('./?tema=' + colorScheme + '#/parlamento?year=2026&topic=instituciones');
+    const picker = page.getByRole('group', { name: 'Accesos rápidos por tema' });
+    const topic = page.getByRole('combobox', { name: 'Tema', exact: true });
+    await expect(topic).toHaveValue('instituciones');
+    await expect(picker.getByRole('button')).toHaveCount(9);
+    await expect(picker.locator('button svg')).toHaveCount(9);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const dimensions = await picker.getByRole('button').evaluateAll(buttons => buttons.map(button => ({
+      width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height,
+      clipped: button.scrollWidth > button.clientWidth + 1,
+    })));
+    expect(dimensions.every(box => box.width >= 44 && box.height >= 44 && !box.clipped)).toBe(true);
+    await picker.locator('[data-topic="vivienda"]').click();
+    await expect(topic).toHaveValue('vivienda');
+    await expect(page).toHaveURL(/year=2026/);
+    await page.getByRole('button', { name: 'Quitar tema', exact: true }).click();
+    await expect(topic).toHaveValue('');
+    await expect(page).toHaveURL(/year=2026/);
+  }
 });

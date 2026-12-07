@@ -503,3 +503,7 @@ Las PR [43](https://github.com/ivirocker/observatorio-de-derechos/pull/43), [44]
 ## Publicación exclusiva de la PR 79: tema claro — 2026-12-07
 
 La paleta clara se publicó separadamente y se verificó por HTTPS en la revisión `f546fe0678d6fd601ab86a0630e4c2cb1c95ad9b`. Véanse [el sistema de diseño](DESIGN_SYSTEM.md#tema-claro-papel-neutro-y-contraste-de-apoyo) y [Pages](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47891684537). El tema oscuro conserva su paleta y las versiones probadas se veían idénticas antes y después. No se modificaron reglas, cuotas ni datos; sigue pendiente el control de rendimiento del 8 de diciembre y no se tocó la PR 71.
+
+## Explorador de temas de Votaciones: formato compacto restaurado — 2026-12-07
+
+Se recuperan los nueve accesos rápidos con icono y el desplegable completo que precedían a la PR 67, por elección explícita de Iván. La selección única sincroniza ambos controles y conserva los filtros, enlaces compartidos y recuentos actuales. No se revierte la paleta de la PR 79 ni se modifican las 52 fichas, sus temas, los datos de origen, la PWA ni el Auditor. Pruebas de accesibilidad y reflujo en [diseño](../tests/e2e/design.spec.ts), de sincronización de filtros en [sitio](../tests/e2e/public-site.spec.ts) y de carga en frío. Candidato sin publicar; requiere autorización sobre el head probado.
