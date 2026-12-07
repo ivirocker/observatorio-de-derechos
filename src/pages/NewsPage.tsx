@@ -7,7 +7,6 @@ import { newsPeriod, newsEventDate, newsEventPath, newsSearchIndex, filterNews, 
 import { defaultNewsPeriod } from '../data/news-links';
 import type { Catalog } from '../../shared/model/catalog.ts';
 import type { ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
-import { congressSourceKey } from '../../shared/data/congress-register.ts';
 import type { CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import type { CongressVote } from '../data/congress-votes';
 import { buildNews, newsStart, weeklyNewsSummary, type NewsKind, type NewsItem } from '../data/news';
@@ -18,12 +17,12 @@ import { VoteCard, StandaloneNewsCard } from '../components/VoteCard';
 import { voteLegalStatus } from '../data/vote-legal-status';
 import type { PersonalLibrary } from '../data/personal-library';
 import { paths, replaceParams, votePath, withParams } from '../navigation/routes';
-import { NewsSourceStatus } from '../components/NewsSourceStatus';
 import { relatedNews } from '../data/news-trace';
 
 const pageSize = 5;
 const votingPeriods = [7, 30, 90] as const;
 const newsKinds = ['vote', 'legal', 'historical', 'correction'] as const;
+const otherKinds = ['legal','historical','correction'] as const;
 const pageKeys = { vote:'page', legal:'legalPage', historical:'archivePage', correction:'correctionPage' } as const;
 const readPage = (value: string | null) => {
   const page = Number(value ?? '1');
@@ -50,19 +49,10 @@ function readReturn(): ReturnPosition | undefined {
 }
 
 
-export default function NewsPage({ news, votes, register, checkedOn, catalog, inventory, params, personal, unread }: {
-  news: DocumentedNews; votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; checkedOn?: string; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams; personal: PersonalLibrary; unread: UnreadNews;
+export default function NewsPage({ news, votes, register, catalog, inventory, params, personal, unread }: {
+  news: DocumentedNews; votes: readonly CongressVote[]; register?: readonly CongressRegisterVote[]; catalog?: Catalog; inventory?: ParliamentaryInventory; params: URLSearchParams; personal: PersonalLibrary; unread: UnreadNews;
 }) {
   const today = madridDay();
-  const lastDay = checkedOn ?? today;
-  const lastUpdates = useMemo(() => {
-    const ids = new Set(votes.flatMap(vote => [vote.id, vote.identity ?? vote.id, ...vote.aliases]));
-    const relevant = (register ?? []).filter(row => ids.has(congressSourceKey(row.url)?.id ?? ''));
-    const additions = relevant.filter(row => row.firstRecordedOn === lastDay).length;
-    const documentary = new Set(relevant.filter(row => row.documentaryUpdates?.some(update => update.on === lastDay)).map(row => congressSourceKey(row.url)?.id));
-    for (const vote of votes) if (vote.explanation?.fact?.reviewedOn === lastDay) documentary.add(vote.identity ?? vote.id);
-    return { additions, improvements:documentary.size, records:(register ?? []).filter(row => row.firstRecordedOn === lastDay).length };
-  },[register,votes,lastDay]);
   const days = newsPeriod(params);
   const eventDate = newsEventDate(params,today);
   const eventId = eventDate ? (params.get('event')??'').slice(0,600) : '';
@@ -103,29 +93,35 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     const items = q||topic||followed||eventId
       ? filterNews(newsSearchIndex(feedItems,voteById,inventory?.initiatives??[]),q,topic,personal.library.topics,followed,eventId)
       : feedItems;
-    const displayed = chronological && !onlyUnread ? items.filter(item=>item.kind==='vote'&&item.date>=start&&item.date<=end) : items;
+    const displayed = chronological && !onlyUnread ? items.filter(item=>item.date>=start&&item.date<=end) : items;
     return [...displayed].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'es')||a.id.localeCompare(b.id));
   },[feedItems,voteById,inventory,q,topic,personal.library.topics,followed,eventId,chronological,onlyUnread,start,end]);
-  const counts = weeklyNewsSummary(matching).counts;
+  const showOther = chronological && !onlyUnread;
+  const mainItems = showOther ? matching.filter(item=>item.kind==='vote') : matching;
+  const otherItems = showOther ? matching.filter(item=>item.kind==='legal'||item.kind==='historical'||
+    (item.kind==='correction'&&item.substantiveCorrection&&item.sources.length>0)) : [];
+  const counts = weeklyNewsSummary(mainItems).counts;
   const [traceRequested,setTraceRequested]=useState(false);
   const traceEvents=useMemo(()=>traceRequested?[...new Map([...buildNews({votes,register,catalog,inventory,today,days:Math.floor((Date.parse(today)-Date.parse('2020-01-01'))/86_400_000)+1}),...news.items].map(item=>[item.id,item])).values()]:[],[traceRequested,votes,register,catalog,inventory,today,news.items]);
   const query = {
     days: days === defaultNewsPeriod ? '' : String(days), view, type: kind,
     q,topic,followed:followed?'1':'',on:eventDate??'',event:eventId,sinConsultar:onlyUnread?'1':'',
   };
-  const pageQuery: Record<string,string> = chronological
-    ? {page: readPage(params.get('page')) > 1 ? String(readPage(params.get('page'))) : ''}
-    : Object.fromEntries(newsKinds.map(value=>{
-      // Old ?page= links paginated the selected feed; preserve that intent when type is explicit.
-      const key = pageKeys[value];
-      const page = readPage(params.get(key) ?? (kind === value ? params.get('page') : null));
-      return [key,page > 1 ? String(page) : ''];
-    }));
+  const pageQuery: Record<string,string> = Object.fromEntries((chronological
+    ? showOther ? ['page',...otherKinds.map(value=>pageKeys[value])] : ['page']
+    : newsKinds.map(value=>pageKeys[value])).map(key=>{
+    // Old ?page= links paginated the selected feed; preserve that intent when type is explicit.
+    const page = readPage(params.get(key) ?? (!chronological && kind && pageKeys[kind]===key ? params.get('page') : null));
+    return [key,page > 1 ? String(page) : ''];
+  }));
   const back = withParams(paths.news, {...query,...pageQuery});
   const pending = !onlyUnread && news.state === 'loading';
   const displayCount = (n: number) => pending ? '…' : formatNumber(n);
   const activeFilters=Boolean(q||topic||followed||kind||view||onlyUnread);
   const [returnId] = useState(()=>{ const saved = readReturn(); return saved?.path === back ? saved.id : undefined; });
+  const [otherOpen,setOtherOpen]=useState(()=>Boolean(
+    (returnId && !returnId.startsWith('vote:')) || otherKinds.some(value=>readPage(params.get(pageKeys[value]))>1),
+  ));
   const restored=useRef(false);
   const rangeRef=useRef<HTMLParagraphElement>(null);
   const voteSummaryRef=useRef<HTMLElement>(null);
@@ -148,8 +144,8 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
     try{sessionStorage.setItem(scrollKey,JSON.stringify({path:back,y:window.scrollY,id:item.id,offset:el.getBoundingClientRect().top}));}catch{/* restricted storage */}
   };
   const dateLabel=(date:string)=>date===today?'Hoy':date===newsStart(today,2)?'Ayer':formatDate(date);
-  const renderFeed = (value: NewsKind | 'all') => {
-    const items = value === 'all' ? matching : matching.filter(item=>item.kind===value);
+  const renderFeed = (value: NewsKind | 'all', fromOther = false) => {
+    const items = value === 'all' ? mainItems : (fromOther?otherItems:matching).filter(item=>item.kind===value);
     const key = value === 'all' ? 'page' : pageKeys[value];
     const page = readPage(pageQuery[key] ?? null);
     const displayed = items.slice(0,page*pageSize);
@@ -211,6 +207,7 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
                 onClick={()=>{if(days!==period)replaceParams({...query,days:period===defaultNewsPeriod?'':String(period)});}}>
                 <strong>{period} días</strong>
                 <span className="news-period-range"><time dateTime={from}>{shortDate(from)}</time><span aria-hidden="true">–</span><time dateTime={today}>{shortDate(today)}</time></span>
+                <svg className="news-period-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>
               </button>;
             })}
           </div>
@@ -236,27 +233,22 @@ export default function NewsPage({ news, votes, register, checkedOn, catalog, in
         {renderFeed(value)}
         {!counts[value]&&!pending&&<p className="vote-source-note">No hay incorporaciones de este tipo con estos criterios.</p>}
       </details>)}
-    <details className="right-disclosure news-monitoring">
-      <summary>Actividad de Novedades</summary>
-      {register && <section className="news-weekly-summary news-period-summary" aria-label="Actividad de la última fecha de consulta">
-        <h2>Última actividad registrada</h2>
-        <p className="news-meta">{formatDate(lastDay)} · acumulado del día</p>
-        <dl className="news-status-grid">
-          <div><dt>Votaciones incorporadas al registro</dt><dd>{formatNumber(lastUpdates.records)}</dd></div>
-          <div><dt>Votaciones incorporadas con ficha pública</dt><dd>{formatNumber(lastUpdates.additions)}</dd></div>
-          <div><dt>Fichas con mejoras documentales</dt><dd>{formatNumber(lastUpdates.improvements)}</dd></div>
-        </dl>
-        <p className="vote-source-note">La fecha de incorporación corresponde al registro oficial, no necesariamente a la primera publicación de la ficha. Las mejoras no son nuevas leyes.</p>
-      </section>}
-      <NewsSourceStatus/>
-      <details className="right-disclosure news-data-notes">
-        <summary>Cómo obtenemos esta información</summary>
-        <p>Las votaciones se fechan el día en que se celebraron. Las fichas históricas se muestran por su primera incorporación acreditada, al menos siete días después de la votación, no por la fecha de consulta. Si ambas fechas entran en el periodo, son dos hechos distintos. «Nueva» indica una identidad de ficha que no estaba en tu referencia local y que todavía no has abierto. Una incorporación al registro no prueba cuándo se publicó por primera vez la ficha en la app. «Ya vista» identifica una ficha abierta o marcada como consultada en este navegador. El catálogo inicial no se marca como visto. Las correcciones de una ficha ya conocida no reactivan «Nueva». Los hitos legales se fechan por hechos acreditados del BOE y las correcciones por su registro documental.</p>
-        <p>Solo incluimos hechos relacionados con las votaciones del Congreso presentes en el catálogo, no noticias de prensa ni toda la actividad legislativa. Una novedad puede tener varios hitos. El resumen cuenta hechos, no leyes distintas ni mejoras de derechos.</p>
-        {pending && <p>Consultando el historial editorial…</p>}{news.state === 'partial' && <p>Historial editorial incompleto o no disponible. Las correcciones antiguas pueden faltar.</p>}{!register && <p>Registro automático no disponible: las incorporaciones históricas pueden faltar.</p>}
-      </details>
-      <a className="button" href={paths.sources}>Ver fuentes y cobertura</a>
-    </details>
+    {showOther && <details className="right-disclosure news-other" open={otherOpen} onToggle={event=>{
+      if(event.target===event.currentTarget)setOtherOpen(event.currentTarget.open);
+    }}>
+      <summary><h2>Otros cambios</h2></summary>
+      {pending ? <p className="vote-source-note" role="status">Cargando otros cambios…</p> : otherItems.length===0 &&
+        <p>No hay otros cambios destacados publicados en este periodo.</p>}
+      {otherKinds.map(value=>otherItems.some(item=>item.kind===value) && <section key={value} aria-labelledby={'news-other-'+value}>
+        <h3 id={'news-other-'+value}>{value==='legal'?'Cambios legales documentados':value==='historical'?'Fichas incorporadas del archivo':'Correcciones relevantes'}</h3>
+        {value==='historical'&&<p className="news-meta">Se incorporaron en este periodo. No son votaciones recientes.</p>}
+        {value==='correction'&&<p className="news-meta">Aclaraciones del asunto, del texto votado o del recuento. No son cambios de ley.</p>}
+        {renderFeed(value,true)}
+      </section>)}
+      {news.partial && !pending && <p className="vote-source-note">Pueden faltar incorporaciones o correcciones del historial.</p>}
+      {matching.some(item=>item.kind==='correction') && <a className="button" href={withParams(paths.news,{days:query.days,type:'correction'})}>Ver todas las correcciones</a>}
+    </details>}
+    <a className="news-sources-link" href={paths.sources}>Ver fuentes y cobertura</a>
   </section>;
 }
 

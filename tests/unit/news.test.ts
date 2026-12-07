@@ -25,6 +25,16 @@ describe('novedades documentales',()=>{
     const items=buildNews({votes:congressVotes([],undefined,[recent]),register:[recent],today:'2026-12-05',days:7});
     expect(items.map(item=>item.kind)).toEqual(['vote']);
   });
+  it('marca como relevantes solo las correcciones estructuradas del asunto, enmienda o recuento',()=>{
+    const register: CongressRegisterVote[]=[{...row,detailUrl:row.url.replace('.json','.pdf'),documentaryUpdates:[
+      {on:'2026-12-01',kinds:['links']},{on:'2026-12-02',kinds:['amendment']},{on:'2026-12-03',kinds:['tallies']},
+      {on:'2026-12-04',kinds:['object']},
+    ]}];
+    const votes=congressVotes([],undefined,register);
+    const corrections=buildNews({votes,register,today:'2026-12-05',days:7}).filter(item=>item.kind==='correction');
+    expect(corrections.map(item=>[item.date,item.substantiveCorrection]))
+      .toEqual([['2026-12-04',true],['2026-12-03',true],['2026-12-02',true],['2026-12-01',false]]);
+  });
   it('preserva fecha real de incorporación entre publicaciones y deja desconocidos los registros previos',async()=>{
     const dir=await mkdtemp(join(tmpdir(),'observatorio-news-'));
     try {

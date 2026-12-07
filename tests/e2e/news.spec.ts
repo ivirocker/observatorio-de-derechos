@@ -12,7 +12,7 @@ test('solo aparecen votaciones dentro del periodo y se conserva la página al vo
   const feed=page.getByRole('region',{name:'Últimas votaciones',exact:true});
   const entries=feed.locator('.news-feed > li');
   await expect(entries).toHaveCount(5);
-  await expect(page.locator('.news-monitoring')).toHaveJSProperty('open',false);
+  await expect(page.locator('.news-other')).toHaveJSProperty('open',false);
   await feed.getByRole('button',{name:'Ver más votaciones',exact:true}).click();
   await expect.poll(()=>entries.count()).toBeGreaterThan(5);
   expect(await entries.count()).toBeLessThanOrEqual(10);
@@ -128,12 +128,10 @@ test('enlaces antiguos abren el archivo y la metodología queda plegada', async 
   await expect(page.getByLabel('Tipo de novedad',{exact:true})).toHaveCount(0);
   await expect(page.locator('.news-archive')).toHaveJSProperty('open',true);
   await expect(page.getByRole('heading',{name:'Últimas votaciones'})).toHaveCount(0);
-  const notes=page.locator('.news-data-notes');
-  await expect(notes).toHaveJSProperty('open',false);
-  await page.getByText('Actividad de Novedades',{exact:true}).click();
-  await notes.locator('summary').click();
-  await expect(notes).toHaveJSProperty('open',true);
-  await expect(notes).toContainText('no noticias de prensa');
+  await expect(page.locator('.news-other')).toHaveCount(0);
+  await page.getByRole('link',{name:'Ver fuentes y cobertura',exact:true}).click();
+  await page.getByRole('link',{name:'Metodología',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Cómo leer Novedades',exact:true})).toBeVisible();
 });
 
 test('las novedades no incluyen mociones ni trámites retirados del catálogo',async({page})=>{
@@ -228,10 +226,45 @@ for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'ligh
       });
     }));
     expect(fits).toBe(true);
+    await expect(range.locator('.news-period-check')).toBeVisible();
+    await expect(page.locator('.news-period-button[aria-pressed="false"] .news-period-check').first()).toBeHidden();
+    const positions=await page.locator('.news-period-button').evaluateAll(buttons=>buttons.map(button=>Math.round(button.getBoundingClientRect().top)));
+    expect(new Set(positions).size).toBe(width<760?3:1);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     await page.screenshot({path:info.outputPath('novedades-'+width+'-'+scheme+'.png')});
   });
 }
+
+test('Otros cambios está cerrado, usa el mismo periodo y conserva el regreso a la ficha', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
+  await page.goto('./#/novedades');
+  const panel=page.locator('.news-other');
+  const title=panel.locator(':scope > summary');
+  await expect(title).toHaveText('Otros cambios');
+  await expect(panel).toHaveJSProperty('open',false);
+  await expect(page.locator('.news-source-status')).toHaveCount(0);
+  await title.click();
+  const archive=panel.getByRole('region',{name:'Fichas incorporadas del archivo'});
+  const card=archive.locator('.news-feed > li[data-news-id^="historical:"]').first();
+  await expect(card).toBeVisible();
+  const incorporated=await card.locator('.card-meta time').getAttribute('datetime');
+  const original=await card.locator('.news-related-vote time').getAttribute('datetime');
+  expect(Boolean(original&&incorporated&&original<incorporated)).toBe(true);
+  await expect(panel.locator('.news-feed > li[data-news-id^="vote:"]')).toHaveCount(0);
+  await expect(panel.locator('.news-feed > li[data-news-id^="correction:review:"]')).toHaveCount(0);
+  await page.getByRole('button',{name:/^Últimos 7 días,/}).click();
+  await expect(panel.getByText('No hay otros cambios destacados publicados en este periodo.')).toBeVisible();
+  await expect(panel.locator('.news-feed > li')).toHaveCount(0);
+  await page.getByRole('button',{name:/^Últimos 30 días,/}).click();
+  await expect(card).toBeVisible();
+  const id=await card.getAttribute('data-news-id');
+  await card.locator('h2 a').click();
+  await expect(page.locator('.vote-detail h1')).toBeVisible();
+  await page.getByRole('link',{name:'Novedades: noticias y novedades'}).click();
+  await expect(panel).toHaveJSProperty('open',true);
+  await expect(panel.locator(`[data-news-id="${id}"]`).getByText('Ya vista',{exact:true})).toBeVisible();
+});
 
 test('los rangos no se desbordan con texto duplicado al 200 %', async ({page}) => {
   await page.setViewportSize({width:320,height:780});
@@ -306,9 +339,10 @@ test('trazabilidad y estado de fuentes se muestran bajo demanda sin alterar los 
   await expect(trace).toContainText('Fecha del acontecimiento');
   await expect(trace).toContainText('Esta novedad');
   expect(page.url()).toBe(initial);
+  await expect(page.locator('.news-source-status')).toHaveCount(0);
+  await page.getByRole('link',{name:'Ver fuentes y cobertura',exact:true}).click();
   const status=page.locator('.news-source-status');
   await expect(status).toHaveJSProperty('open',false);
-  await page.getByText('Actividad de Novedades',{exact:true}).click();
   await status.locator('summary').click();
   await expect(status).toContainText('05:41');
   await expect(status).not.toContainText(/Último intento de cribado|Revisión jurídica|La cobertura desde 2020 sigue siendo parcial/);

@@ -183,7 +183,7 @@ export function App() {
   }, [title]);
 
   function renderPage() {
-    if (informationPage) return <AboutPage section={route.page === 'sources' ? 'sources' : route.page === 'methodology' ? 'methodology' : 'about'} updateInfo={updateInfo} votes={votes} scopeCounts={selection?.counts} />;
+    if (informationPage) return <AboutPage section={route.page === 'sources' ? 'sources' : route.page === 'methodology' ? 'methodology' : 'about'} updateInfo={updateInfo} votes={votes} scopeCounts={selection?.counts} register={route.page==='sources'?register.data?.votes:undefined} />;
     if (!showList && route.page !== 'vote' && route.page !== 'compare' && route.page !== 'news' && route.page !== 'following' && route.page !== 'feedback') return <section className="shell content-section page">
       <h1>Página no encontrada</h1>
     </section>;
@@ -196,7 +196,7 @@ export function App() {
       <p role="alert">{unavailable}</p>
       <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
     </section>;
-    if (route.page === 'news') return <NewsPage news={news} votes={votes} register={register.data?.votes} checkedOn={register.data?.index.checkedOn} catalog={legacy} inventory={parliament.data} params={params} personal={personal} unread={unread} />;
+    if (route.page === 'news') return <NewsPage news={news} votes={votes} register={register.data?.votes} catalog={legacy} inventory={parliament.data} params={params} personal={personal} unread={unread} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
     if (showList) return <ParliamentPage votes={votes} params={params} related={related} inventory={parliament.data} catalog={legacy} personal={personal} />;
     if (vote) {
