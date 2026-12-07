@@ -79,3 +79,25 @@ it('conserva una divergencia documentada sin alterar recuentos',()=>{
   expect(exp.detailReason).toContain('150 abstenciones');
   expect(exp.fact).toBeUndefined();
 });
+
+it('distingue la devolución conjunta, el decreto completo y las enmiendas presentadas del bloque votado', () => {
+  const years = ['2022', '2023', '2024', '2025'];
+  const rows = years.flatMap(year => parseCongressYear(JSON.parse(readFileSync('public/data/congress/' + year + '.json', 'utf8')), year));
+  const votes = congressVotes([], undefined, rows);
+  const jornada = votes.find(vote => vote.identity === 'congreso-15-20250910-s130-v10')!;
+  expect(jornada.explanation?.summary).toContain('votó juntas tres enmiendas');
+  expect(jornada.explanation?.summary).toContain('No se votó el articulado');
+  expect(jornada.explanation?.sources.some(url => url.includes('BOCG-15-A-58-2.CODI.'))).toBe(true);
+  expect(jornada.tallies).toMatchObject({ for: 178, against: 170, abstentions: 0 });
+  const decreto = votes.find(vote => vote.identity === 'congreso-15-20240110-s15-v3')!;
+  expect(decreto.explanation?.fact?.proposal).toContain('en su conjunto');
+  expect(decreto.explanation?.fact?.proposal).toContain('no se votó por separado');
+  expect(decreto.explanation?.detailPending).toBe(true);
+  expect(decreto.explanation?.fact?.resultSource).toContain('BOE-A-2024-664');
+  const clinicas = votes.find(vote => vote.identity === 'congreso-14-20220203-s149-v2')!;
+  expect(clinicas.explanation?.fact?.proposal).toContain('no que todas se incluyeran en el bloque votado');
+  expect(clinicas.explanation?.detailPending).toBe(true);
+  expect(clinicas.tallies).toMatchObject({ for: 144, against: 205, abstentions: 0 });
+  const financiero = votes.find(vote => vote.identity === 'congreso-14-20230518-s262-v2')!;
+  expect(financiero.explanation?.detailPending).toBe(true);
+});

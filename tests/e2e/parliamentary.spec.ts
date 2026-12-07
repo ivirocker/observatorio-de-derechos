@@ -249,6 +249,25 @@ test('muestra la cobertura diferenciando adquisición y revisión jurídica',asy
   }
 });
 
+test('muestra la precisión comprobada sin dar por cerrado el cotejo pendiente', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('./#/parlamento/votaciones/congreso-xv-130-10');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  await expect(page.locator('.vote-audit-reading')).toContainText('Se votaron juntas las tres enmiendas de devolución');
+  await expect(page.locator('.vote-documentation a[href*="BOCG-15-A-58-2.CODI."]').first()).toBeVisible();
+
+  await page.goto('./#/parlamento/votaciones/congreso-15-20240110-s15-v3');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  await expect(page.locator('.vote-audit-reading')).toContainText('no se votó por separado');
+
+  await page.goto('./#/parlamento/votaciones/congreso-14-20220203-s149-v2');
+  await expect(page.getByRole('region',{name:'Qué pasó y qué cambia'})).toContainText('no que todas se incluyeran en el bloque votado');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  const status=page.getByRole('region',{name:'Comprobación de la ficha'});
+  await expect(status).toContainText('Texto exacto y explicación del acto: Pendiente');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+});
+
 test('la ampliación documental separa el resultado formal del texto de enmienda pendiente',async({page})=>{
   await page.goto('./#/parlamento/votaciones/congreso-14-20230518-s262-v2');
   await expect(page.locator('.vote-hero')).toContainText('Rechazada');

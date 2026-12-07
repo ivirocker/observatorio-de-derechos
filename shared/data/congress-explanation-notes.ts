@@ -302,7 +302,11 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     "summary": "Se votó si mantener el decreto anterior de reforma de la protección asistencial por desempleo y de medidas de conciliación."
   },
   "congreso-15-20250910-s130-v10": {
-    "summary": "Se votó si devolver al Gobierno el proyecto de reducción de la jornada máxima, registro horario y desconexión digital. El voto a favor de la devolución no era un voto a favor de reducir la jornada."
+    "summary": "El Congreso votó juntas tres enmiendas para devolver al Gobierno el proyecto de jornada laboral, registro horario y desconexión digital. Las presentaron Junts per Catalunya, VOX y el Grupo Popular. No se votó el articulado: votar a favor de devolver el proyecto no era votar a favor de reducir la jornada.",
+    "locator": "BOCG A-58-2: texto de las tres enmiendas. Expediente 121/000058, sesión 130, voto 10: votación conjunta.",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-58-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
   },
   "congreso-15-20250212-s91-v3": {
     "summary": "Se votó una petición al Gobierno sobre la asistencia sanitaria a las personas migrantes que llegaban a Canarias. No equivalía a aprobar una ley sanitaria."
