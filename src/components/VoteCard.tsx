@@ -51,8 +51,10 @@ export function VoteCardSurface({ children }: { children: ReactNode }) {
     onClick={event => {
       if (event.defaultPrevented || event.detail === 0 || event.button !== 0 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (!(event.target instanceof Element) ||
-          event.target.closest('a,button,input,select,textarea,summary,details,label,[role="button"],[contenteditable]')) return;
+      if (!(event.target instanceof Element)) return;
+      const control = event.target.closest('a,button,input,select,textarea,summary,details,label,[role="button"],[contenteditable]');
+      // Only controls inside the card take precedence, not an outer disclosure that groups cards.
+      if (control && event.currentTarget.contains(control)) return;
       const selection = window.getSelection();
       // A previous drag may leave a selection until the next click finishes.
       // Only a new selection made by this gesture prevents opening.
