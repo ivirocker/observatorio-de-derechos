@@ -238,9 +238,10 @@ test('la portada editorial conserva el título semántico, los recuentos reales 
 
 
 test('cobertura documental queda entre el encabezado y los filtros', async ({ page }) => {
-  for (const width of [320, 390, 1440]) {
+  for (const [width, colorScheme] of [[320, 'dark'], [390, 'light'], [1440, 'light'], [1440, 'dark']] as const) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('./');
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('./?layout=' + colorScheme);
     const explorer = page.locator('.vote-search');
     const coverage = page.locator('.documentary-coverage');
     await expect(explorer).toBeVisible();
@@ -252,7 +253,25 @@ test('cobertura documental queda entre el encabezado y los filtros', async ({ pa
         element.nextElementSibling?.matches('.vote-search');
     });
     expect(order).toBe(true);
-    expect((await explorer.boundingBox())!.y).toBeGreaterThanOrEqual((await coverage.boundingBox())!.y + (await coverage.boundingBox())!.height - 1);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+    await expect(coverage).toHaveCSS('border-top-width', '0px');
+    await expect(coverage).toHaveCSS('padding-top', '0px');
+    await expect(coverage.locator('summary')).toHaveCSS('border-top-width', '1px');
+    const layout = await coverage.evaluate(element => {
+      const blocks = [
+        element.previousElementSibling!, element, element.nextElementSibling!,
+        document.querySelector('.vote-results-jump')!, document.querySelector('.vote-list-heading')!,
+        document.querySelector('.vote-list')!,
+      ].map(node => node.getBoundingClientRect());
+      return {
+        aligned: blocks.every(box => Math.abs(box.left - blocks[0]!.left) <= 1 && Math.abs(box.right - blocks[0]!.right) <= 1),
+        gaps: blocks.slice(1).map((box, index) => box.top - blocks[index]!.bottom),
+      };
+    });
+    expect(layout.aligned).toBe(true);
+    for (const gap of layout.gaps.slice(0, 4)) expect(gap).toBeCloseTo(layout.gaps[0]!, 0);
+    expect(layout.gaps[4]).toBeGreaterThan(0);
+    expect(layout.gaps[4]).toBeLessThan(layout.gaps[0]!);
     await coverage.locator('summary').click();
     await expect(coverage).toHaveJSProperty('open', true);
     await expect(coverage.getByText('Votaciones disponibles en la web', { exact: true })).toBeVisible();
