@@ -448,3 +448,7 @@ Pruebas: [búsqueda ciudadana](../tests/e2e/vote-search.spec.ts), [recorrido com
 ## Correcciones derivadas de la revisión pública — 2026-12-07
 
 Se corrigen etiquetas y textos que podían confundir el efecto de los votos con la vigencia de una norma, el estado de Fuentes cuando no hay datos y la navegación del comparador. No se convierte la falta de datos en ausencia de actividad, una adscripción desconocida en grupo ni la toma en consideración en aprobación definitiva. Se conservan las preferencias y se priorizan las secciones pobladas en Mi espacio. Véase [el relevo](SESSION_HANDOFF.md#correcciones-de-la-revisión-pública--2026-12-07).
+
+## MEJ-001 — Borrador, 2026-12-07
+
+[MEJ-001](MEJ_001_REPORT.md) y [registro de control](IMPROVEMENTS_CONTROL.json): carencias esenciales y fechas unificadas, denominadores de Comparar, prioridad de expedientes seguidos y cobertura por año/tema. Los cotejos de actos y enlaces adicionales son parciales; se mantienen pendientes y aplazamientos. Sin integración, adquisición ni publicación.

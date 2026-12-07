@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "repository": "ivirocker/observatorio-de-derechos",
+  "dateMadrid": "2026-12-07",
+  "source": "Archivo inicial del Centro de control recuperado íntegramente (40 identificadores); títulos y numeración conservados.",
+  "states": [
+    "pendiente",
+    "seleccionada",
+    "en ejecución",
+    "verificada",
+    "publicada"
+  ],
+  "additionalCostEUR": 0,
+  "authorization": {
+    "selected": [
+      10,
+      11,
+      20,
+      21,
+      26,
+      28,
+      35
+    ],
+    "implement": true,
+    "test": true,
+    "merge": false,
+    "publication": false,
+    "deploy": false
+  },
+  "baseline": {
+    "pr": 67,
+    "revisionPublica": "fcd65d81bb118ce1b87c3e8dc17397f0244b3533",
+    "main": "6f5f83db0d81c569351e17fad93685f43f6f4fed",
+    "deployRun": 47834129749,
+    "httpsVerified": true
+  },
+  "interventions": [
+    {
+      "id": "MEJ-001",
+      "selectedOn": "2026-12-07",
+      "selectedIds": [
+        10,
+        11,
+        20,
+        21,
+        26,
+        28,
+        35
+      ],
+      "pr": 68,
+      "prUrl": "https://github.com/ivirocker/observatorio-de-derechos/pull/68",
+      "implementationSha": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "note": "El SHA de implementación no cambia al agregar el propio registro. El head de entrega exacto se comunica junto con la PR y los controles finales. No publicar sin autorización separada sobre ese head.",
+      "publication": "no autorizada"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "seccion": "Votaciones",
+      "titulo": "Búsqueda en lenguaje cotidiano",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 63",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 2,
+      "seccion": "Votaciones",
+      "titulo": "Filtros activos eliminables",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Baja",
+      "evidenciaAnterior": "PR 56",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 3,
+      "seccion": "Votaciones",
+      "titulo": "Recuperar posición y filtros al volver",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 58",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 4,
+      "seccion": "Votaciones",
+      "titulo": "Jerarquía visual de tarjetas",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Media",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 55",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 5,
+      "seccion": "Fichas individuales",
+      "titulo": "Separar resultado y efecto documentado",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 63",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 6,
+      "seccion": "Fichas individuales",
+      "titulo": "Resolver estados jurídicos genéricos",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Alta",
+      "evidenciaAnterior": "PR 66; no certifica vigencia integral",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 7,
+      "seccion": "Fichas individuales",
+      "titulo": "Precisiones jurídicas y de tramitación",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 65",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 8,
+      "seccion": "Fichas individuales",
+      "titulo": "Recuento con contexto y cifras",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Baja",
+      "evidenciaAnterior": "PR 56",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 9,
+      "seccion": "Fichas individuales",
+      "titulo": "Colores accesibles y neutrales",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Media",
+      "dificultad": "Baja",
+      "evidenciaAnterior": "PR 57",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 10,
+      "seccion": "Fichas individuales",
+      "titulo": "Identificar campos esenciales pendientes",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "verificada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "FICHA_POLICY.md",
+      "publicacion": "no autorizada",
+      "descripcion": "Muestra las carencias esenciales y su motivo, y distingue los cuatro estados de la política común.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
+      "resultado": "comprobación local superada",
+      "preexistente": "Ya existían la política común y avisos generales en distintos apartados.",
+      "cambios": "Unificación en «Comprobación de la ficha»: faltantes específicos arriba y estados no pendientes en un desplegable.",
+      "evidencias": [
+        "docs/FICHA_POLICY.md",
+        "src/components/VoteDocumentationStatus.tsx"
+      ],
+      "pruebas": [
+        "tests/unit/vote-documentation-status.test.ts",
+        "tests/e2e/parliamentary.spec.ts"
+      ],
+      "pr": 68,
+      "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "bloqueos": []
+    },
+    {
+      "id": 11,
+      "seccion": "Fichas individuales",
+      "titulo": "Cotejar el texto exacto del acto",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "en ejecución",
+      "prioridad": "Alta",
+      "dificultad": "Alta",
+      "evidenciaAnterior": "KNOWN_ISSUES.md KI-012",
+      "publicacion": "no autorizada",
+      "descripcion": "Cotejo del texto exacto de iniciativas, enmiendas y decisiones con su evidencia oficial.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
+      "resultado": "parcial",
+      "preexistente": "El registro ya distingue resultado, documentos y alcance de la ficha; hay una cola de textos exactos pendientes.",
+      "cambios": "Contextualiza las tres enmiendas de devolución de jornada y añade el ejemplo cotejado de la enmienda 245 de eutanasia, manteniendo explícito el resto del bloque pendiente.",
+      "evidencias": [
+        "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-58-2.PDF#page=1",
+        "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-135.PDF#page=158",
+        "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1"
+      ],
+      "pruebas": [
+        "tests/unit/congress-explanations.test.ts",
+        "tests/e2e/parliamentary.spec.ts"
+      ],
+      "pr": 68,
+      "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "bloqueos": [
+        "KI-012: quedan actos/documentos y enmiendas sin evidencia material suficiente; no se recertifica el corte histórico ni se reintentan fuentes aplazadas."
+      ]
+    },
+    {
+      "id": 12,
+      "seccion": "Novedades",
+      "titulo": "Priorizar votaciones recientes",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 59",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 13,
+      "seccion": "Novedades",
+      "titulo": "Diferenciar fechas de hechos y ediciones",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 59; comprobar cobertura de etiquetas; el Centro de control posterior confirmó la distinción de fechas.",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 14,
+      "seccion": "Novedades",
+      "titulo": "Separar archivo y correcciones",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 59",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 15,
+      "seccion": "Novedades",
+      "titulo": "Señalar novedades desde la última visita",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "pendiente",
+      "prioridad": "Media",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Comprobar comportamiento existente",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 16,
+      "seccion": "Comparar",
+      "titulo": "Posturas de grupos seleccionados primero",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 60",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 17,
+      "seccion": "Comparar",
+      "titulo": "Comparación adaptada al móvil",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 58",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 18,
+      "seccion": "Comparar",
+      "titulo": "Aclarar devoluciones y objeto de votación",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Baja",
+      "evidenciaAnterior": "PR 65 incluye PR 62",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 19,
+      "seccion": "Comparar",
+      "titulo": "Denominadores y adscripciones correctos",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 60 y 65",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 20,
+      "seccion": "Comparar",
+      "titulo": "Explicar límites de comparabilidad",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "verificada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 60 y 65; comprobar casos sin evidencia",
+      "publicacion": "no autorizada",
+      "descripcion": "Presenta los límites, la muestra comparable y las diferencias de cobertura entre periodos.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
+      "resultado": "comprobación local superada",
+      "preexistente": "Comparar ya usaba actos comunes y separaba votos desconocidos, ceros y votos divididos.",
+      "cambios": "Muestra exclusiones en el resultado, separa voto documentado de voto comparable y discrepancia; denominadores por grupo y año estables frente al filtro de discrepancias.",
+      "evidencias": [
+        "src/data/group-comparison.ts",
+        "src/pages/GroupComparisonPage.tsx"
+      ],
+      "pruebas": [
+        "tests/unit/group-comparison.test.ts",
+        "tests/e2e/group-comparison.spec.ts"
+      ],
+      "pr": 68,
+      "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "bloqueos": []
+    },
+    {
+      "id": 21,
+      "seccion": "Mi espacio",
+      "titulo": "Priorizar expedientes seguidos",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "verificada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 63 y 65 parcialmente relacionadas",
+      "publicacion": "no autorizada",
+      "descripcion": "Prioriza en Mi espacio los expedientes con hechos oficiales posteriores recientes.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
+      "resultado": "comprobación local superada",
+      "preexistente": "El seguimiento local ya funcionaba y mostraba hechos vinculados, pero no los priorizaba.",
+      "cambios": "Ordena las tarjetas por fecha del último hecho acreditado, conserva el orden guardado en empates y destaca la fecha y tipo del último hecho.",
+      "evidencias": [
+        "src/components/FollowedInitiatives.tsx",
+        "src/data/followed-initiative-activity.ts"
+      ],
+      "pruebas": [
+        "tests/unit/initiative-following.test.ts",
+        "tests/e2e/personal.spec.ts"
+      ],
+      "pr": 68,
+      "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "bloqueos": []
+    },
+    {
+      "id": 22,
+      "seccion": "Mi espacio",
+      "titulo": "Ordenar favoritos",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "pendiente",
+      "prioridad": "Media",
+      "dificultad": "Baja",
+      "evidenciaAnterior": "Revisión previa recuperada",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 23,
+      "seccion": "Mi espacio",
+      "titulo": "Historial local de consultas",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "pendiente",
+      "prioridad": "Media",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Revisión previa recuperada",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 24,
+      "seccion": "Mi espacio",
+      "titulo": "Acceso sin catálogo disponible",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Revisión previa recuperada",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 25,
+      "seccion": "Fuentes y transparencia",
+      "titulo": "Nombres legibles de fuentes oficiales",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Baja",
+      "evidenciaAnterior": "PR 58; mejora acotada a casos y fallback",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 26,
+      "seccion": "Fuentes y transparencia",
+      "titulo": "Cobertura por año y materia",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "verificada",
+      "prioridad": "Alta",
+      "dificultad": "Alta",
+      "evidenciaAnterior": "KNOWN_ISSUES.md KI-006 y KI-011",
+      "publicacion": "no autorizada",
+      "descripcion": "Presenta cobertura por año y tema principal, sin estimar un total desconocido.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
+      "resultado": "comprobación local superada",
+      "preexistente": "Ya se mostraban recuentos generales y fechas de consulta diferentes.",
+      "cambios": "Separa localizadas, recuperadas, fichas visibles, clasificación y cotejo del resultado formal; incluye faltantes y errores del informe anual. Desglosa las fichas del catálogo por su tema principal.",
+      "evidencias": [
+        "public/data/parliamentary-coverage.json",
+        "src/components/CongressCoverageBreakdown.tsx"
+      ],
+      "pruebas": [
+        "tests/e2e/coverage-info.spec.ts"
+      ],
+      "pr": 68,
+      "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "bloqueos": [
+        "La fuente no da universo total ni adquisición por materia; no es una ampliación de la cobertura histórica."
+      ]
+    },
+    {
+      "id": 27,
+      "seccion": "Fuentes y transparencia",
+      "titulo": "Historial ciudadano de rectificaciones",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "pendiente",
+      "prioridad": "Media",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Conservar trazabilidad interna; verificar vista existente",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 28,
+      "seccion": "Fuentes y transparencia",
+      "titulo": "Fechas y faltantes documentales explícitos",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "verificada",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "FICHA_POLICY.md; revisar representación pública",
+      "publicacion": "no autorizada",
+      "descripcion": "Distingue fechas del voto, publicación del documento, revisión y actualización individual y señala documentos pendientes.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
+      "resultado": "comprobación local superada",
+      "preexistente": "Ya existían hitos y fechas aislados; no había una lectura conjunta con sus límites.",
+      "cambios": "Agrupa fechas y faltantes con ID 10; usa solo fecha explícita de actualización documental y no la fecha de descarga.",
+      "evidencias": [
+        "src/components/VoteDocumentationStatus.tsx",
+        "src/data/congress-votes.ts"
+      ],
+      "pruebas": [
+        "tests/unit/vote-documentation-status.test.ts",
+        "tests/e2e/vote-documentation-status.spec.ts"
+      ],
+      "pr": 68,
+      "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "bloqueos": []
+    },
+    {
+      "id": 29,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Auditoría multidispositivo ampliada",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Alta",
+      "evidenciaAnterior": "PR 64",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 30,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Instalación y uso en Android físico",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "KNOWN_ISSUES.md KI-008; requiere dispositivo físico",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 31,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Pruebas con lector de pantalla",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "KNOWN_ISSUES.md KI-009; evidencia real",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 32,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Rendimiento móvil en frío",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Alta",
+      "evidenciaAnterior": "KNOWN_ISSUES.md KI-010",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 33,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Avisos independientes del catálogo",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Media",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Revisión previa; no activar buzón",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 34,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Actualizar manual y documentación",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Media",
+      "dificultad": "Baja",
+      "evidenciaAnterior": "PROJECT_STATUS.md y SESSION_HANDOFF.md rezagados en cabecera",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 35,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Comprobar enlaces oficiales",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "en ejecución",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Respetar aplazamientos; no reconsultar indiscriminadamente",
+      "publicacion": "no autorizada",
+      "descripcion": "Revisa la pertinencia y legibilidad de fuentes oficiales, sin agotar cuotas ni repetir controles acreditados.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
+      "resultado": "parcial",
+      "preexistente": "Ya existían control de enlaces legibles, cotejos de red anteriores y distinción entre bloqueo, falta y fallo temporal.",
+      "cambios": "Añade localizadores oficiales precisos de las enmiendas de jornada y una versión oficial legible alternativa del mismo BOCG 46-8, sin retirar el PDF. Verifica los enlaces renderizados sin peticiones al Congreso ni al BOE desde la app.",
+      "evidencias": [
+        "automation/history/audit-congress-links.ts",
+        "shared/data/congress-explanation-notes.ts",
+        "shared/data/reviewed-congress-facts.ts"
+      ],
+      "pruebas": [
+        "tests/unit/readable-sources.test.ts",
+        "tests/unit/congress-link-audit.test.ts",
+        "tests/e2e/readable-sources.spec.ts"
+      ],
+      "pr": 68,
+      "shaExacto": "df08fea9cf809ea3092fb06b1106d584b6b7ae55",
+      "bloqueos": [
+        "Cuatro accesos HTTP directos al Congreso devolvieron 403; se cotejó el contenido indexado oficial, no la disponibilidad de red. Sin recotejo HTTP general de otras páginas o enlaces aplazados."
+      ]
+    },
+    {
+      "id": 36,
+      "seccion": "Correcciones técnicas",
+      "titulo": "Recuperación ante errores de carga",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "PR 65 mejora Fuentes; comprobar resto",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 37,
+      "seccion": "Automatización y cobertura",
+      "titulo": "Indicador documental por ficha",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Revisión previa; separar esenciales, no aplicables y complementos",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 38,
+      "seccion": "Automatización y cobertura",
+      "titulo": "Completar cobertura histórica relevante",
+      "estadoAnterior": "pendiente",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Alta",
+      "evidenciaAnterior": "KNOWN_ISSUES.md KI-011; Congreso desde 2020",
+      "publicacion": "sin cambios en esta intervención"
+    },
+    {
+      "id": 39,
+      "seccion": "Automatización y cobertura",
+      "titulo": "Caché y banco de rendimiento",
+      "estadoAnterior": "integrada",
+      "estadoActual": "publicada",
+      "prioridad": "Alta",
+      "dificultad": "Alta",
+      "evidenciaAnterior": "PR 54 y 61",
+      "publicacion": "publicada según registro de partida"
+    },
+    {
+      "id": 40,
+      "seccion": "Automatización y cobertura",
+      "titulo": "Visibilidad de cola y progreso de adquisición",
+      "estadoAnterior": "por comprobar",
+      "estadoActual": "pendiente",
+      "prioridad": "Alta",
+      "dificultad": "Media",
+      "evidenciaAnterior": "Comprobar métricas existentes; sin cambiar cuotas ni reglas",
+      "publicacion": "sin cambios en esta intervención"
+    }
+  ]
+}
