@@ -106,7 +106,7 @@ for (const profile of profiles) {
     await expect(page.locator('.comparison-options input').first()).toBeVisible();
     await page.locator('.comparison-options input').nth(0).check();
     await page.locator('.comparison-options input').nth(1).check();
-    await expect(page.locator('.comparison-table-scroll')).toBeVisible();
+    await expect(page.locator(profile.width <= 600 ? '.comparison-mobile-list' : '.comparison-table-scroll')).toBeVisible();
     await check('comparador');
     for (const [path, name] of [
       ['novedades', 'novedades'], ['seguimiento', 'mi-observatorio'], ['avisos', 'avisos'],

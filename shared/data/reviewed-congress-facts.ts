@@ -9,6 +9,7 @@ export type ReviewedCongressFact = {
   outcome:'approved'|'rejected'; resultText:string; proposal:string; affected:string; consequence:string;
   reviewedOn?:string; contentPending?:boolean; detailReason?:string; dossier?:string;
   resultSource:string; sources:readonly string[];
+  boeDocumentLabels?:Readonly<Record<string,string>>;
   law?:{title:string;publishedOn:string;source:string;repealedOn?:string};
 };
 export const congressFactsReviewedOn='2026-12-05';
@@ -436,6 +437,14 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "affected": "Hogares y demás personas comprendidas en las medidas de protección y contribuyentes afectados.",
     "consequence": "El Congreso acordó derogar el decreto el 27 de enero de 2026; el BOE indica derogación desde el 28 de enero. El RDL 2/2026 recuperó la suspensión de desahucios para los supuestos previstos desde el 5 de febrero de 2026, pero también fue derogado: el Congreso lo acordó el 26 de febrero y el BOE fecha la derogación el 28 de febrero de 2026. La prórroga hasta final de año dejó de estar amparada por ese decreto. Por separado, el RDL 3/2026 recuperó la revalorización general de las pensiones contributivas y de Clases Pasivas del 2,7 % para 2026, con las excepciones legales y efectos desde el 1 de enero de 2026. El Congreso convalidó ese decreto el 26 de febrero de 2026. Por tanto, la derogación del decreto de diciembre no eliminó definitivamente esa revalorización. La convalidación del RDL 3/2026 no restablece por sí misma todas las medidas de vivienda del decreto derogado. Sigue pendiente el contraste de la situación jurídica posterior de cada protección de vivienda.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2024",
+    "boeDocumentLabels": {
+      "BOE-A-2025-26458": "Real Decreto-ley 16/2025 · Medidas de protección",
+      "BOE-A-2026-2024": "Resolución de derogación del Real Decreto-ley 16/2025",
+      "BOE-A-2026-2547": "Real Decreto-ley 2/2026 · Protección frente a desahucios y otras medidas",
+      "BOE-A-2026-4667": "Resolución de derogación del Real Decreto-ley 2/2026",
+      "BOE-A-2026-2548": "Real Decreto-ley 3/2026 · Revalorización de las pensiones",
+      "BOE-A-2026-4668": "Resolución de convalidación del Real Decreto-ley 3/2026"
+    },
     "sources": [
       "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-4668",
       "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",

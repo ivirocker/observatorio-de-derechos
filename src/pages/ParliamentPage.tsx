@@ -12,7 +12,7 @@ import type { ParliamentaryInventory } from '../../shared/model/parliamentary-in
 import { madridDay, recentVoteCounts } from '../data/recent-votes';
 import { TopicQuickAccess } from '../components/TopicQuickAccess';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { voteTopics, voteTopicEntries, isVoteTopic } from '../../shared/model/vote-topics.ts';
 import { EmptyState, FilterSelect } from '../components/Interface';
 import { congressGroupDisplayLabel, congressGroupFilterKey } from '../data/congress-groups';
@@ -21,6 +21,7 @@ import { normalized, options } from '../data/views';
 import { voteDecision, voteDecisionLabels } from '../data/vote-decision';
 import { formatDate, formatNumber } from '../design-system/format';
 import { detailPath, initiativePath, paths, replaceParams, votePath, withParams } from '../navigation/routes';
+import { rememberVoteListPosition, takeVoteListPosition } from '../navigation/vote-list-position';
 
 const pageSize = 20;
 
@@ -31,6 +32,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const relatedKind = related?.kind;
   const relatedId = related?.id;
   const resultCount = useRef<HTMLParagraphElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const legalByVote = useMemo(() => new Map(votes.map(vote => [vote.id, voteLegalStatus(vote, inventory, catalog)])), [votes, inventory, catalog]);
   const [filtersExpanded, setFiltersExpanded] = useState<boolean | undefined>(undefined);
   const available = useMemo(() => relatedId ? votes.filter((vote) => relatedKind === 'initiative'
@@ -85,6 +87,25 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
   const resetPath = related ? (related.kind === 'initiative' ? initiativePath(related.id) : detailPath(related.id)) : paths.parliament;
   const back = withParams(resetPath, { q: query, year, topic, legislature, group, outcome, legal, explained: explained ? 'yes' : '',
     page: page > 1 ? String(page) : '' });
+  useEffect(() => {
+    // Let App finish setting the new route’s default scroll before restoring this card.
+    const frame = requestAnimationFrame(() => {
+      const position = takeVoteListPosition(back);
+      if (!position || !list.current) return;
+      const card = Array.from(list.current.children).find((element) => element.getAttribute('data-vote-list-id') === position.id);
+      card?.querySelector<HTMLAnchorElement>('h2 a')?.focus({ preventScroll: true });
+      const y = card ? window.scrollY + card.getBoundingClientRect().top - position.offset : position.y;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [back]);
+
+  const remember = (event: MouseEvent<HTMLLIElement>, id: string) => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !(event.target instanceof Element) || !event.target.closest('h2 a')) return;
+    rememberVoteListPosition({ path: back, origin: window.location.hash.split('?')[0] ?? '',
+      destination: votePath(id), id, y: window.scrollY, offset: event.currentTarget.getBoundingClientRect().top });
+  };
   const activeFilters = [
     { key: 'topic', label: topic ? voteTopics[topic] : '' },
     { key: 'outcome', label: outcome ? 'Resultado: ' + (voteDecisionLabels[outcome as keyof typeof voteDecisionLabels] ?? outcome) : '' },
@@ -174,8 +195,8 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
         </button>
       </li>)}</ul>
     </section>}
-    {visible.length ? <ul className="vote-list">
-      {visible.slice((page - 1) * pageSize, page * pageSize).map((vote) => <li key={vote.id}>
+    {visible.length ? <ul className="vote-list" ref={list}>
+      {visible.slice((page - 1) * pageSize, page * pageSize).map((vote) => <li key={vote.id} data-vote-list-id={vote.id} onClick={(event) => remember(event, vote.id)}>
         <VoteCard vote={vote} href={withParams(votePath(vote.id), { volver: back === paths.parliament ? '' : back })} legalItems={legalByVote.get(vote.id) ?? []} personal={personal}/>
       </li>)}
     </ul> : <EmptyState>{related && !available.length
