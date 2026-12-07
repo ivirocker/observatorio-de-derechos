@@ -379,3 +379,7 @@ La revisión prioriza las votaciones recientes sin cambiar fuentes, registros ni
 ## Comparar: relevo 2026-12-07
 
 El rediseño no cambia las rutas ni la procedencia del dato. Verificar los casos del [recorrido de Comparar](../tests/e2e/group-comparison.spec.ts), incluida la copia del enlace y los datos incompletos. Para cerrar la entrega autorizada, comprobar CI y la revisión pública por HTTPS.
+
+## Seguimiento productivo PR 54 — 2026-12-07
+
+Primer run schedule 47759393414 success; 261 s, 63 peticiones instrumentadas, caché fría guardada (34 archivos), 28 registros nuevos y 48 fichas sin incremento. Segundo run no localizado a las 07:58 Madrid. [Informe](PERFORMANCE_PHASES_1_2.md#primer-cron-productivo-observado--2026-12-07-0758-madrid). No atribuir mejora causal a PR54 sin comparar ejecuciones equivalentes calientes; conservar política jurídica y autorización manual. No publicar desde el control.
