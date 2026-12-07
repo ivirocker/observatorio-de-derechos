@@ -448,3 +448,7 @@ Pruebas: [búsqueda ciudadana](../tests/e2e/vote-search.spec.ts), [recorrido com
 ## Correcciones derivadas de la revisión pública — 2026-12-07
 
 Se corrigen etiquetas y textos que podían confundir el efecto de los votos con la vigencia de una norma, el estado de Fuentes cuando no hay datos y la navegación del comparador. No se convierte la falta de datos en ausencia de actividad, una adscripción desconocida en grupo ni la toma en consideración en aprobación definitiva. Se conservan las preferencias y se priorizan las secciones pobladas en Mi espacio. Véase [el relevo](SESSION_HANDOFF.md#correcciones-de-la-revisión-pública--2026-12-07).
+
+## ID 15 · Novedades sin consultar — 2026-12-07
+
+[PR 77](https://github.com/ivirocker/observatorio-de-derechos/pull/77) separada de otras mejoras, implementación `c3e1e7ee9c219299a29e2b1871cb7cbd516ec808`. [Alcance, decisión local y pruebas](ID15_NOVEDADES.md); [registro de 40 IDs](IMPROVEMENTS_CONTROL.json). Mantiene las 48 fichas de partida, el diseño de Novedades, enlaces y adquisición. Sin cuentas ni cambios del Auditor. Consulta el head de entrega y sus comprobaciones en la PR. No integrar, publicar ni desplegar sin autorización expresa posterior del head exacto.
