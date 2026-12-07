@@ -535,3 +535,7 @@ Se retiran controles de filtros, el literal de la zona y los dos avisos de la ca
 ## Cronología breve y cobertura en Fuentes (2026-12-07)
 
 «Últimas novedades» sigue abierto por defecto. La vista general usa titulares editoriales precisos para los cuatro actos cotejados con títulos largos, sin sustituir el título del instrumento en hitos legales. Solo se muestra la acción de marcar todas cuando hay pendientes. Novedades conserva la actividad del día, el calendario y la cola; remite a Fuentes para fechas, informes y desglose de cobertura. El último intento registrado del BOE se conserva allí. No se toca la adquisición, el Auditor ni los datos.
+
+## Solo votaciones en Novedades (2026-12-07)
+
+«Últimas votaciones» queda abierto inicialmente y muestra solo votaciones celebradas en los últimos 7, 30 o 90 días, con su rango inclusivo visible en cada opción. En un periodo vacío no mezcla correcciones, incorporaciones antiguas ni votaciones fuera de fecha. La fecha de referencia sigue siendo la de Madrid sin texto de zona en el filtro. Se conservan los enlaces previamente compartidos a acontecimientos concretos, las vistas explícitas y las fichas sin consultar. Sin cambios en la adquisición y sin devolver a Novedades la información de Fuentes.

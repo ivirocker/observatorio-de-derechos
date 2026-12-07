@@ -125,8 +125,8 @@ export function StandaloneNewsCard({ item }: { item: NewsItem }) {
 }
 
 // News events keep their own title/date; outcome and tally describe the linked vote, not the event.
-export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry, seenNewsEntry, outsideNewsPeriod, compactNews, initiatives = [] }: {
-  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; newNewsEntry?: boolean; seenNewsEntry?: boolean; outsideNewsPeriod?: boolean; compactNews?: boolean; initiatives?: readonly ParliamentaryInitiative[];
+export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry, seenNewsEntry, compactNews, initiatives = [] }: {
+  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; newNewsEntry?: boolean; seenNewsEntry?: boolean; compactNews?: boolean; initiatives?: readonly ParliamentaryInitiative[];
 }) {
   const reviewedOn = legalItems.length === 1 ? legalItems[0]?.reviewedOn : undefined;
   const summary = citizenVoteSummary(vote, initiatives);
@@ -147,7 +147,7 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
       {!news && vote.groups.length > 0 && <span>{formatNumber(vote.groups.length)} grupos con recuento</span>}
     </div>}
     <div className="card-meta">
-      {news ? <span className="news-kind">{outsideNewsPeriod ? 'Votación anterior al periodo' : news.id.startsWith('unread:') ? 'Ficha del archivo · fecha de votación' : news.milestone ?? newsTypes[news.kind]}</span> : <span>{vote.stage}</span>}
+      {news ? <span className="news-kind">{news.id.startsWith('unread:') ? 'Ficha del archivo · fecha de votación' : news.milestone ?? newsTypes[news.kind]}</span> : <span>{vote.stage}</span>}
       <CardDate date={news?.date ?? vote.date}/>
       {seenNewsEntry ? <span className="news-seen-entry" title="Ficha abierta o marcada como consultada en este navegador.">Ya vista</span> :
         newNewsEntry && <span className="news-new-entry" title="Ficha incorporada al catálogo disponible desde tu referencia local, aún sin consultar.">Nueva</span>}
