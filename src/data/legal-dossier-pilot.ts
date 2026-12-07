@@ -90,10 +90,112 @@ const pilot: readonly PilotEntry[] = [
   },
 ];
 
+const followup: readonly PilotEntry[] = [
+  {
+    legislature:"XV", dossier:"130/000001", acts:["congreso-15-20240110-s15-v1"], status:"scope-documented", title:"Mecenazgo: deducción por donativos",
+    scope:"RDL 6/2023 · libro cuarto, art. 129",
+    effectSummary:"La reforma de las deducciones por donativos empezó a aplicarse el 1 de enero de 2024, antes de la convalidación.",
+    detail:"El artículo 129 cambió la deducción del IRPF por donativos que dan derecho a ella: 80 % hasta 250 euros y 40 % sobre el exceso, que puede ser 45 % si se cumplen los requisitos de recurrencia. La disposición final novena.3 fija la fecha de este libro, distinta de la entrada en vigor general del decreto.",
+    dates:[{label:"Entrada en vigor del libro cuarto",date:"2024-01-01",verifiedInBoe:true},{label:"Convalidación",date:"2024-01-10"}],
+    sources:[boe("BOE-A-2023-25758"),boe("BOE-A-2024-665")],
+    uncertainties:["No acredita la vigencia actual ni la aplicación de los demás libros."],
+  },
+  {
+    legislature:"XIV", dossier:"130/000070", acts:["congreso-14-20220201-s147-v3"], status:"expired", title:"Mascarillas: obligación extraordinaria por COVID-19",
+    scope:"RDL 30/2021 · obligación extraordinaria", displayLabel:"Obligación extraordinaria finalizada",
+    effectSummary:"La obligación extraordinaria de usar mascarilla por COVID-19 se fue reduciendo y dejó de aplicarse el 5 de julio de 2023.",
+    detail:"El decreto amplió el uso obligatorio desde el 24 de diciembre de 2021. Otras disposiciones modificaron después su alcance. El acuerdo publicado por la Orden SND/726/2023 puso fin a las obligaciones que aún quedaban por ese régimen.",
+    dates:[{label:"Entrada en vigor del decreto",date:"2021-12-24",verifiedInBoe:true},{label:"Convalidación",date:"2022-02-01"},{label:"Cese de las obligaciones extraordinarias restantes",date:"2023-07-05"}],
+    sources:[boe("BOE-A-2021-21307"),boe("BOE-A-2022-2062"),boe("BOE-A-2023-15552")],
+    uncertainties:["No describe obligaciones bajo otros regímenes ni todas las medidas del decreto."],
+  },
+  {
+    legislature:"XIV", dossier:"130/000068", acts:["congreso-14-20220125-s146-v3"], status:"scope-documented", title:"La Palma: ayudas por daños en la vivienda habitual",
+    scope:"RDL 28/2021 · art. 1.uno y transitoria única",
+    effectSummary:"El decreto elevó a 60.480 euros el máximo de ayuda por destrucción total de la vivienda habitual, también para ayudas anteriores en los supuestos previstos.",
+    detail:"La cuantía era un máximo, no un pago automático. Los nuevos límites se aplicaban a las solicitudes en tramitación y a las ayudas ya concedidas antes de que el decreto entrara en vigor el 18 de diciembre de 2021.",
+    dates:[{label:"Entrada en vigor",date:"2021-12-18",verifiedInBoe:true},{label:"Convalidación",date:"2022-01-25"}],
+    sources:[boe("BOE-A-2021-20877"),boe("BOE-A-2022-1419")],
+    uncertainties:["No acredita convocatorias abiertas hoy ni otras líneas de ayudas."],
+  },
+  {
+    legislature:"XIV", dossier:"130/000069", acts:["congreso-14-20220125-s146-v5"], status:"scope-documented", title:"Puntos de recarga en determinados aparcamientos",
+    scope:"RDL 29/2021 · art. 4",
+    effectSummary:"El decreto fijó dotaciones mínimas de recarga para determinados aparcamientos de más de 20 plazas, exigibles antes del 1 de enero de 2023.",
+    detail:"El artículo 4 contempló aparcamientos de edificios de uso distinto al residencial privado y aparcamientos no adscritos a edificios, con condiciones particulares y excepciones de protección del patrimonio.",
+    dates:[{label:"Entrada en vigor del decreto",date:"2021-12-23",verifiedInBoe:true},{label:"Convalidación",date:"2022-01-25"},{label:"Fecha antes de la cual debían instalarse",date:"2023-01-01"}],
+    sources:[boe("BOE-A-2021-21096"),boe("BOE-A-2022-1420")],
+    uncertainties:["La fecha es la fijada para instalar la dotación, no la fecha en que dejó de exigirse. No acredita la regulación actual de cada aparcamiento."],
+  },
+  {
+    legislature:"XIV", dossier:"130/000071", acts:["congreso-14-20220125-s146-v1"], status:"expired", title:"Plazo extraordinario para renunciar a módulos y regímenes de IVA",
+    scope:"RDL 31/2021 · disposición adicional segunda", displayLabel:"Plazo extraordinario finalizado",
+    effectSummary:"El plazo extraordinario para renunciar a determinados regímenes tributarios para 2022, o revocar la renuncia, cerró el 31 de enero de 2022.",
+    detail:"Se refería a la estimación objetiva del IRPF y a los regímenes de IVA simplificado y de agricultura, ganadería y pesca. Las opciones presentadas antes en diciembre de 2021 también se consideraban en plazo, y podían modificarse.",
+    dates:[{label:"Inicio del plazo extraordinario",date:"2021-12-30"},{label:"Convalidación",date:"2022-01-25"},{label:"Último día del plazo extraordinario",date:"2022-01-31"}],
+    sources:[boe("BOE-A-2021-21654"),boe("BOE-A-2022-1421")],
+    uncertainties:["No acredita los plazos actuales ni la vigencia del Régimen Económico y Fiscal canario."],
+  },
+  {
+    legislature:"XIV", dossier:"122/000131", acts:["congreso-14-20210318-s85-v11"], status:"scope-documented", title:"Registro Civil: reforma orgánica de su organización",
+    scope:"LO 6/2021 · art. primero y disposición final",
+    effectSummary:"La Ley Orgánica 6/2021 reorganizó las oficinas del Registro Civil y entró en vigor el 30 de abril de 2021.",
+    detail:"La votación de conjunto del Congreso fue un hito parlamentario. La ley orgánica publicada añadió el artículo 439 bis de la Ley Orgánica del Poder Judicial, que distingue la oficina del Registro Civil de la oficina judicial. La Ley 6/2021 es una norma distinta.",
+    dates:[{label:"Votación de conjunto en el Congreso",date:"2021-03-18"},{label:"Publicación de la ley orgánica",date:"2021-04-29"},{label:"Entrada en vigor",date:"2021-04-30",verifiedInBoe:true}],
+    sources:[boe("BOE-A-2021-6944"),boe("BOE-A-2021-6945"),"https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=32"],
+    uncertainties:["No se equipara la fecha de entrada en vigor con el despliegue de las oficinas ni se certifican las reformas posteriores."],
+  },
+  {
+    legislature:"XIV", dossier:"122/000020", acts:["congreso-14-20210318-s85-v1"], status:"scope-documented", title:"Eutanasia: votación en bloque de enmiendas",
+    scope:"LO 3/2021 · publicación y disposición final cuarta",
+    effectSummary:"El Congreso aprobó el bloque de enmiendas. La ley se votó por separado y entró en vigor con carácter general el 25 de junio de 2021.",
+    detail:"Este voto no fue la votación de conjunto. La Ley Orgánica 3/2021 se publicó el 25 de marzo de 2021; su artículo 17, sobre las comisiones de garantía y evaluación, entró en vigor al día siguiente.",
+    dates:[{label:"Votación del bloque de enmiendas",date:"2021-03-18"},{label:"Publicación de la ley",date:"2021-03-25"},{label:"Entrada en vigor general",date:"2021-06-25",verifiedInBoe:true}],
+    sources:[boe("BOE-A-2021-4628"),"https://www.congreso.es/es/opendata/votaciones?p_p_id=votaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal&targetDate=18%2F03%2F2021&targetLegislatura=XIV"],
+    uncertainties:["No es una comparación completa de las enmiendas ni una certificación de la redacción actual de cada artículo."],
+  },
+  {
+    legislature:"XIV", dossier:"130/000038", acts:["congreso-14-20210128-s70-v1"], status:"scope-documented", title:"Desempleo de trabajadores fronterizos de Gibraltar",
+    scope:"RDL 38/2020 · art. 10.3, medida concreta",
+    effectSummary:"El BOE publicó una prórroga hasta el 31 de diciembre de 2026 del régimen especial de desempleo para determinados trabajadores fronterizos de Gibraltar.",
+    detail:"El artículo 10.3 se refiere a ciudadanos de la UE que trabajan en Gibraltar, se desplazan a diario, residen en España y quedan fuera del Acuerdo de Retirada. En ese supuesto se pueden computar periodos asegurados en Gibraltar sin exigir que la última cotización fuera en España.",
+    dates:[{label:"Convalidación",date:"2021-01-28"},{label:"Publicación de la prórroga en el BOE",date:"2024-12-27"},{label:"Último día según la prórroga publicada",date:"2026-12-31"}],
+    sources:[boe("BOE-A-2020-17266"),boe("BOE-A-2021-1615"),boe("BOE-A-2024-27146")],
+    uncertainties:["Fecha de la prórroga identificada; no certifica que no haya reglas posteriores ni se extiende a la asistencia sanitaria."],
+  },
+  {
+    legislature:"XIV", dossier:"130/000004", acts:["congreso-14-20200220-s10-v1"], status:"scope-documented", title:"Información a clientes antes de contratar un seguro",
+    scope:"RDL 3/2020 · arts. 175 a 177",
+    effectSummary:"El decreto reguló la información previa al contratar seguros. El documento normalizado del artículo 176 se refiere a los seguros distintos de los de vida.",
+    detail:"La entrada en vigor general fue el 6 de febrero de 2020, antes de la convalidación. El artículo 175 regula las exigencias y necesidades del cliente; el 177 recoge excepciones al deber de información previa.",
+    dates:[{label:"Entrada en vigor general",date:"2020-02-06",verifiedInBoe:true},{label:"Convalidación",date:"2020-02-20"}],
+    sources:[boe("BOE-A-2020-1651"),boe("BOE-A-2020-2897")],
+    uncertainties:["No acredita la regulación actual de todos los seguros ni la vigencia de los demás libros del decreto."],
+  },
+  {
+    legislature:"XIV", dossier:"122/000020", acts:["congreso-14-20200211-s6-v10"], status:"scope-documented", title:"Eutanasia: inicio de la tramitación",
+    scope:"LO 3/2021 · tramitación y publicación",
+    effectSummary:"El voto de febrero de 2020 solo abrió la tramitación. La ley se publicó en marzo de 2021 y entró en vigor con carácter general el 25 de junio de 2021.",
+    detail:"La toma en consideración no creó el derecho en ese momento. La ley posterior reguló la prestación de ayuda para morir y sus requisitos. El artículo 17, sobre las comisiones, tuvo una fecha de entrada en vigor anterior.",
+    dates:[{label:"Toma en consideración",date:"2020-02-11"},{label:"Publicación de la ley",date:"2021-03-25"},{label:"Entrada en vigor general",date:"2021-06-25",verifiedInBoe:true}],
+    sources:["https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-2.PDF#page=1",boe("BOE-A-2021-4628")],
+    uncertainties:["No se atribuye al voto inicial el efecto de la ley posterior. No se certifica aquí la redacción actual de cada artículo."],
+  },
+  {
+    legislature:"XIV", dossier:"130/000001", acts:["congreso-14-20200204-s5-v6"], status:"scope-documented", title:"Salario mínimo: prórroga provisional para 2020",
+    scope:"RDL 18/2019 · disposición adicional quinta",
+    effectSummary:"El decreto prorrogó provisionalmente el salario mínimo de 2019. Otro real decreto fijó la nueva cuantía con efectos desde el 1 de enero de 2020.",
+    detail:"La convalidación del RDL 18/2019 no fijó la nueva cuantía. Esta llegó por el RD 231/2020, publicado el 5 de febrero, con efectos para todo el año 2020.",
+    dates:[{label:"Convalidación del decreto de prórroga",date:"2020-02-04"},{label:"Publicación del salario mínimo de 2020",date:"2020-02-05"},{label:"Inicio de efectos del nuevo salario mínimo",date:"2020-01-01"}],
+    sources:[boe("BOE-A-2019-18611"),boe("BOE-A-2020-1934"),boe("BOE-A-2020-1652")],
+    uncertainties:["No se refiere al salario mínimo actual ni acredita el estado de las medidas sobre pensiones, cotizaciones o tributos del mismo decreto."],
+  },
+];
+
 /** Exact act AND legislature/dossier: numbers may recur across legislatures. */
 export function reviewedDossierPilotStatus(vote: CongressVote): LegalStatusItem | undefined {
   const identity = vote.identity ?? vote.id;
-  const entry = pilot.find(item=>item.legislature===vote.legislature && item.dossier===vote.dossier && item.acts.includes(identity));
+  const entry = [...pilot,...followup].find(item=>item.legislature===vote.legislature && item.dossier===vote.dossier && item.acts.includes(identity));
   if (!entry) return undefined;
   const sources = readableSourceUrls(entry.sources);
   if (!sources.length) return undefined;

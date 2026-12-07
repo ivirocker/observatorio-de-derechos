@@ -10,7 +10,7 @@ import { validSearchValue } from '../../src/data/search-criteria';
 import { voteLegalStatus } from '../../src/data/vote-legal-status';
 
 const read = (path: string) => readFile(new URL('../../public/data/'+path,import.meta.url), 'utf8');
-it('vincula el lote de 10 expedientes a 14 actos distintos sin alterar su resultado', async () => {
+it('vincula el los dos lotes de 20 expedientes a 25 actos distintos sin alterar su resultado', async () => {
   const [catalog, register, inventory] = await Promise.all([readCatalog(async path=>JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read)]);
   const {votes} = publicCongressVotes(catalog.release.changes,inventory,register.votes,catalog.release.evidence);
   const candidates = votes.flatMap(vote=>{
@@ -26,15 +26,22 @@ it('vincula el lote de 10 expedientes a 14 actos distintos sin alterar su result
     expect(reviewedDossierPilotStatus({...vote,dossier:'999/999999'})).toBeUndefined();
     return [{vote,checked}];
   });
-  expect(candidates).toHaveLength(14);
-  expect(new Set(candidates.map(({vote})=>vote.legislature+':'+vote.dossier)).size).toBe(10);
+  expect(candidates).toHaveLength(25);
+  expect(new Set(candidates.map(({vote})=>vote.legislature+':'+vote.dossier)).size).toBe(20);
   expect(candidates.filter(({checked})=>checked.status==='lapsed')).toHaveLength(7);
-  expect(candidates.filter(({checked})=>checked.status==='scope-documented')).toHaveLength(4);
+  expect(candidates.filter(({checked})=>checked.status==='scope-documented')).toHaveLength(13);
   expect(candidates.filter(({checked})=>checked.status==='rejected')).toHaveLength(2);
-  expect(candidates.filter(({checked})=>checked.status==='expired')).toHaveLength(1);
+  expect(candidates.filter(({checked})=>checked.status==='expired')).toHaveLength(3);
   const earlier = candidates.find(({vote})=>vote.identity==='congreso-15-20260929-s201-v2')!;
   expect(earlier.vote.outcome).toBe('approved');
   expect(earlier.checked.status).toBe('lapsed');
   expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06'});
+  expect(votes.filter(vote=>voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown')).map(vote=>vote.identity)).toEqual([
+    'congreso-15-20260923-s200-v10','congreso-15-20260922-s199-v2','congreso-15-20260922-s199-v1',
+    'congreso-15-20260210-s157-v1','congreso-15-20260127-s156-v2','congreso-15-20250212-s91-v12',
+  ]);
+  const euthanasia = candidates.filter(({vote})=>vote.dossier==='122/000020');
+  expect(euthanasia.map(({checked})=>checked.dates[0]?.label)).toEqual(['Votación del bloque de enmiendas','Toma en consideración']);
+  expect(euthanasia.every(({checked})=>checked.status==='scope-documented')).toBe(true);
   expect(validSearchValue('legal','scope-documented')).toBe(true);
 });

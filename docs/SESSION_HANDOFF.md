@@ -443,3 +443,7 @@ La revisión de las 48 fichas publicadas en la versión 9b59665 comprobó que no
 ## Piloto de situaciones jurídicas — 2026-12-07
 
 [Diez expedientes y catorce fichas](LEGAL_DOSSIER_PILOT_2026-12-07.md), con alcance y fuentes por caso. Correcciones propuestas en borrador, sin adquisición ni publicación. Conservar evidencia parcial, recuentos y aplazamientos; no integrar sin autorización posterior.
+
+## Segundo lote de situaciones jurídicas — 2026-12-07
+
+[Diez expedientes adicionales, once fichas](LEGAL_DOSSIER_LOT_2_2026-12-07.md), acumulados con el piloto en la PR 66. Quedan seis pendientes genéricos con trabajo en PR 44–46; conservar su trazabilidad y no integrar por arrastre. No se declaran fichas completamente verificadas y el despliegue requiere autorización expresa del head final.

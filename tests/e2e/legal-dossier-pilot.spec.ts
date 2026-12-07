@@ -19,3 +19,24 @@ test('la situación jurídica filtrable no confunde una medida con el decreto co
   await expect(card.locator('[data-vote-effect]')).toContainText('31 de enero de 2021');
   await expect(card).not.toContainText('Derogada');
 });
+
+test('distingue la toma en consideración de la entrada en vigor posterior', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('./#/parlamento/votaciones/congreso-14-20200211-s6-v10');
+  await expect(page.locator('.vote-hero .vote-outcome')).toHaveText('Tramitación iniciada');
+  await expect(page.locator('[data-vote-effect]')).toContainText('25 de junio de 2021');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  const area=page.getByRole('region',{name:'Situación jurídica de la medida'});
+  await expect(area.getByText('Hito o medida documentados',{exact:true})).toBeVisible();
+  await expect(area.getByText('Toma en consideración',{exact:false}).first()).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('el cese de la obligación de mascarilla no aparece como derogación del decreto', async ({page})=>{
+  await page.goto('./#/parlamento/votaciones/congreso-14-20220201-s147-v3');
+  await expect(page.locator('[data-vote-effect]')).toContainText('5 de julio de 2023');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  const area=page.getByRole('region',{name:'Situación jurídica de la medida'});
+  await expect(area.getByText('Obligación extraordinaria finalizada',{exact:true})).toBeVisible();
+  await expect(area.getByText('Derogada',{exact:true})).toHaveCount(0);
+});
