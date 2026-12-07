@@ -388,3 +388,8 @@ Primer run schedule 47759393414 success; 261 s, 63 peticiones instrumentadas, ca
 ## Segundo seguimiento productivo PR 54 — 2026-12-07
 
 Schedule #122 [47775983716](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47775983716) success, ~195 s por logs; restauración exacta de caché del primer cron, 34 archivos, 3 consultas reales y 0 aciertos documentales; histórico diario omitido. 234 registros y 48 fichas sin cambio. HTTPS dd494a9... verificado. Véase [informe detallado](PERFORMANCE_PHASES_1_2.md#segundo-cron-productivo--2026-12-07-0945-madrid). Pendiente medición caliente con adquisición histórica comparable; no publicar ni modificar Auditor o fases 3–7.
+
+
+## Prueba nominal anticipada — 2026-12-07
+
+Run 47787842379, job 146522417689, scope lot-18, OBSERVATORIO_FRESH_SOURCES=0. Inicio 09:13:56 UTC; job 09:14:00–09:14:24 UTC (24 s), cotejo 18 s incluyendo instalación Poppler. Restaurada clave de producción observatorio-source-docs-v1-Linux-47775983716-1-prepare (100551 bytes comprimidos). SOURCE CACHE nominal: networkRequests=9, diskHits=0. Tres actos, 1049/1049 filas PDF/JSON coincidentes, totales globales y grupos correctos, sin diferencias. Guardada clave observatorio-source-docs-v1-Linux-47787842379-1-audit-new, 40 archivos/1804753 bytes frente a 34/1282687 previos. Evidencia: https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47787842379. Sin publicación ni modificación de datos. Repetir mismo lote con fresh_sources=false permitiría comparación homogénea; no afirmar ahorro hasta medirlo. La ejecución diaria completa sigue pendiente de comparación.
