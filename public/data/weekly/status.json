@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-07T05:51:46.938Z",
-  "runId": "47759393414",
+  "recordedAt": "2026-12-07T07:57:12.383Z",
+  "runId": "47775983716",
   "rechecks": [
     {
       "end": "2026-12-02",
@@ -20,6 +20,13 @@
       "attemptedAt": "2026-12-06T09:09:50.875Z",
       "result": "partial",
       "snapshotAt": "2026-12-06T09:09:50.875Z"
+    },
+    {
+      "end": "2026-12-06",
+      "attemptedAt": "2026-12-07T07:57:12.382Z",
+      "result": "partial",
+      "snapshotAt": "2026-12-07T07:57:12.382Z",
+      "consecutiveUnresolved": 1
     }
   ],
   "ai": []
