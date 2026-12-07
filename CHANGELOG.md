@@ -259,3 +259,7 @@
 ## 2026-12-06 — rendimiento 1–2 (publicado)
 
 - CI documental acotada, cancelación de auditorías de PR obsoletas y caché compartida de originales oficiales, con pruebas y telemetría. PR 54 publicada y verificada por HTTPS. [Informe](docs/PERFORMANCE_PHASES_1_2.md). Fases 3–7 intactas; pendiente medir cron productivo.
+
+## 2026-12-07 — auditoría multidispositivo ampliada (publicada)
+
+- PR 64: reflujo de cabecera y contador, títulos largos, selector de grupos Firefox e importación WebKit; 180/180 escenarios ampliados y 377 pruebas habituales, 48 fichas. Publicada y verificada mediante Actions 47807253311. [Evidencia](docs/RESPONSIVE_AUDIT.md). Sin datos ni cron modificados.

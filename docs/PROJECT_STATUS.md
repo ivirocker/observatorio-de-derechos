@@ -441,6 +441,6 @@ El buscador y el listado entienden expresiones habituales como «alquiler», «p
 
 Pruebas: [búsqueda ciudadana](../tests/e2e/vote-search.spec.ts), [recorrido completo del catálogo](../tests/e2e/readable-sources.spec.ts) y [seguimiento local](../tests/e2e/personal.spec.ts). Verificar la revisión pública por HTTPS después de integrar estas tres mejoras.
 
-## Auditoría multidispositivo ampliada — preparación 2026-12-07
+## Auditoría multidispositivo ampliada — publicada 2026-12-07
 
-[Plan y evidencia](RESPONSIVE_AUDIT.md). PR 64, matriz de tres motores y texto ampliado sobre main reconciliado tras PR 63. Pendiente ejecución, correcciones y autorización; no publicar.
+[Plan y evidencia](RESPONSIVE_AUDIT.md). PR 64, matriz de tres motores y texto ampliado sobre main reconciliado tras PR 63. Correcciones verificadas: 180/180 escenarios de tres motores, 248 Vitest y 129 Playwright, 48 fichas. Publicación autorizada y verificada por HTTPS en la revisión ca9d95a43a90ecc78983f02df90eeade995e47bb. Evidencias y límites en [el informe](RESPONSIVE_AUDIT.md).

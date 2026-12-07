@@ -189,6 +189,6 @@ Votaciones, Novedades, Comparar y Mi espacio comparten `SectionHero`: fondo edit
 - En móvil, cada ficha muestra primero el acto y una línea por grupo con texto y el mismo código cromático que Votaciones. «Ver desglose» abre las tres cifras disponibles; el escritorio conserva una tabla semántica. Las barras y la metodología se consultan en un desplegable.
 - Se preservan las rutas y criterios compartidos, y se añade la opción de compartir del dispositivo con copia del enlace como alternativa. No hay cambios en fuentes, recuentos, datos ni automatizaciones.
 
-## Reflujo con letra ampliada (propuesta 2026-12-07)
+## Reflujo con letra ampliada (publicado 2026-12-07)
 
-Los controles iconográficos de cabecera conservan blancos táctiles mínimos de 44 px y no duplican su caja al duplicar la letra. La marca y los márgenes estrechos se acotan, y el contador de novedades participa en el flujo de navegación para no cubrir el icono. La lectura puede replegarse sin recortar contenido. [Auditoría y límites](RESPONSIVE_AUDIT.md). Pendiente matriz de verificación, no publicar.
+Los controles iconográficos de cabecera conservan blancos táctiles mínimos de 44 px y no duplican su caja al duplicar la letra. La marca y los márgenes estrechos se acotan, y el contador de novedades participa en el flujo de navegación para no cubrir el icono. La lectura puede replegarse sin recortar contenido. [Auditoría y límites](RESPONSIVE_AUDIT.md). Matriz de tres motores validada 180/180 y publicación HTTPS verificada mediante PR 64.
