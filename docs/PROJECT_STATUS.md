@@ -434,3 +434,7 @@ Verificado localmente: 237 pruebas unitarias/de integración, compilación y val
 ## Comparar: lectura directa de las votaciones — 2026-12-07
 
 Se da prioridad a cómo votó cada grupo en cada acto. Filtros, recuentos y resumen se pliegan; el filtro de discrepancias conserva la misma base de comparación antes y después de activarse. Véanse [el diseño](DESIGN_SYSTEM.md) y [las pruebas de navegador](../tests/e2e/group-comparison.spec.ts). Publicación autorizada tras verificar la aplicación y la memoria.
+
+## Auditoría multidispositivo ampliada — preparación 2026-12-07
+
+[Plan y evidencia](RESPONSIVE_AUDIT.md). Matriz aislada de tres motores, tamaños intermedios, reflujo de texto ampliado y transición de plegable. Pendiente ejecución y corrección de incidencias reproducibles; no publicar.
