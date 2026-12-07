@@ -14,6 +14,25 @@ export type ReviewedCongressFact = {
 };
 export const congressFactsReviewedOn='2026-12-05';
 export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>> = {
+  "congreso-14-20210128-s70-v7": {
+    "subject": "Real Decreto-ley 37/2020,",
+    "heading": "Convalidación o derogación",
+    "tallies": [198, 146, 4],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 37/2020.",
+    "proposal": "El decreto permitía solicitar la suspensión temporal de determinados desahucios ante el juzgado por vulnerabilidad económica y falta de alternativa habitacional. También contemplaba medidas sobre suministros básicos, compensaciones y contratos de transporte regular por carretera.",
+    "affected": "Personas vulnerables sin alternativa habitacional en los procedimientos previstos, consumidores vulnerables de suministros, propietarios y arrendadores que reunieran requisitos de compensación, y operadores de los contratos de transporte afectados.",
+    "consequence": "Se mantuvo el decreto, que ya se había publicado el 23 de diciembre de 2020. La suspensión no era automática ni general: dependía del procedimiento, las circunstancias y la decisión judicial. El texto original preveía medidas temporales vinculadas al estado de alarma; esta ficha no determina si se pueden solicitar hoy. El trámite posterior como proyecto de ley fue otra votación.",
+    "dossier": "130/000037",
+    "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1614",
+    "sources": [
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16824",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1614",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-74.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ],
+    "law": {"title":"Real Decreto-ley 37/2020","publishedOn":"2020-12-23","source":"https://www.boe.es/buscar/doc.php?id=BOE-A-2020-16824"},
+    "reviewedOn": "2026-12-07"
+  },
   "congreso-14-20210128-s70-v5": {
     "subject": "Real Decreto-ley 35/2020,",
     "heading": "Convalidación o derogación",

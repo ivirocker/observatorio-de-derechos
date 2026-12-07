@@ -36,8 +36,8 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   expect(earlier.vote.outcome).toBe('approved');
   expect(earlier.checked.status).toBe('lapsed');
   expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06'});
-  expect(votes).toHaveLength(48);
-  expect(votes.filter(vote=>voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown'))).toHaveLength(0);
+  expect(votes).toHaveLength(49);
+  expect(votes.filter(vote=>voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown')).map(vote=>vote.id)).toEqual(['congreso-14-20210128-s70-v7']);
   const family = candidates.find(({vote})=>vote.dossier==='122/000247')!;
   expect(family.checked.status).toBe('lapsed');
   const formentera = candidates.find(({vote})=>vote.dossier==='101/000002')!;

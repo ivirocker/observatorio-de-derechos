@@ -6,6 +6,10 @@ export const scopeReviewedOn='2026-12-05';
 // Explicit editorial decisions refer to an official act, not to the party, vote result or general topic.
 // See the official records and documentary notes associated with each identity.
 export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
+  "congreso-14-20210128-s70-v7": {
+    "state": "included",
+    "reason": "Protección temporal frente a desahucios y cortes de suministros para personas vulnerables; compensación en determinados supuestos para propietarios y arrendadores."
+  },
   "congreso-14-20210128-s70-v5": {
     "state": "included",
     "reason": "Reducción o aplazamiento de rentas de negocio y protección del empleo en actividades afectadas."
