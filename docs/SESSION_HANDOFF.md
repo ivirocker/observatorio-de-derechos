@@ -447,3 +447,7 @@ La revisión de las 48 fichas publicadas en la versión 9b59665 comprobó que no
 ## Segundo lote de situaciones jurídicas — 2026-12-07
 
 [Diez expedientes adicionales, once fichas](LEGAL_DOSSIER_LOT_2_2026-12-07.md), acumulados con el piloto en la PR 66. Quedan seis pendientes genéricos con trabajo en PR 44–46; conservar su trazabilidad y no integrar por arrastre. No se declaran fichas completamente verificadas y el despliegue requiere autorización expresa del head final.
+
+## Cierre de pendientes genéricos de situación jurídica — 2026-12-07
+
+[Últimas seis fichas](LEGAL_DOSSIER_LOT_3_2026-12-07.md) en el borrador acumulado #66: 31 fichas enriquecidas y las 48 con situación concreta o evidencia de alcance acotado. Mantener advertencias y pendientes específicos: no es una certificación jurídica integral. Las PR 44–46 no se integran ni cierran. Publicación solo con autorización expresa del head final validado.

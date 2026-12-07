@@ -40,3 +40,19 @@ test('el cese de la obligación de mascarilla no aparece como derogación del de
   await expect(area.getByText('Obligación extraordinaria finalizada',{exact:true})).toBeVisible();
   await expect(area.getByText('Derogada',{exact:true})).toHaveCount(0);
 });
+
+test('la ficha de jubilación no confunde el inicio del trámite con una reforma aprobada', async ({page})=>{
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260922-s199-v2');
+  await expect(page.locator('.vote-hero .vote-outcome')).toHaveText('Tramitación iniciada');
+  await expect(page.locator('[data-vote-effect]')).toContainText('no cambió las pensiones');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  await expect(page.getByRole('region',{name:'Situación jurídica de la medida'}).getByText('Propuesta caducada',{exact:true})).toBeVisible();
+});
+
+test('Formentera enlaza la convocatoria que aplicó la reforma', async ({page})=>{
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260210-s157-v1');
+  await expect(page.locator('[data-vote-effect]')).toContainText('29 de noviembre de 2026');
+  await page.getByText('Ver detalles',{exact:true}).click();
+  const area=page.getByRole('region',{name:'Situación jurídica de la medida'});
+  await expect(area.locator('a[href*="BOE-A-2026-20742"]')).toBeVisible();
+});

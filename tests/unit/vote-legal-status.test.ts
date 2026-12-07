@@ -9,11 +9,12 @@ const inventory = JSON.parse(readFileSync('public/data/parliamentary/2026-12-04.
 const votes = congressVotes([],inventory);
 const get = (id: string, data = inventory) => voteLegalStatus(votes.find(vote => vote.id === id)!,data)[0]!;
 describe('estado jurídico separado del resultado parlamentario', () => {
-  it('distingue devolución, derogación, aprobación sin vigencia confirmada y moción', () => {
+  it('distingue devolución, derogación, aprobación con alcance documentado y moción', () => {
     expect(get('congreso-xv-130-10').status).toBe('rejected');
     expect(get('congreso-xv-89-1').status).toBe('repealed');
     expect(get('congreso-xv-89-1').dates).toContainEqual({label:'Derogación',date:'2025-01-23'});
-    expect(get('congreso-xv-91-12').status).toBe('unknown');
+    expect(get('congreso-xv-91-12').status).toBe('scope-documented');
+    expect(get('congreso-xv-91-12').dates).toContainEqual({label:'Inicio de efectos económicos',date:'2025-01-01'});
     expect(get('congreso-xv-91-3').status).toBe('non-binding');
   });
   it('distingue convalidación y caducidad posterior del proyecto de autónomos', () => {
