@@ -2,6 +2,7 @@ import type { CongressVote } from './congress-votes';
 
 /** Formal vote outcome remains immutable. The public decision describes the act's consequence. */
 export const returnRuleSource = 'https://www.congreso.es/es/cem/tit5';
+export const projectReturnQuestion = 'Devolver el proyecto al Gobierno, no aprobarlo.';
 export const voteDecisionLabels = {
   approved: 'Aprobada', rejected: 'Rechazada', continues: 'Devolución rechazada (tramitación)',
   other: 'Otro resultado', unknown: 'Resultado pendiente de documentar',

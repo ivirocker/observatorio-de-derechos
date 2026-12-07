@@ -1,6 +1,7 @@
 import { expect, test } from './fixtures';
 
 const title = 'Reducción de la jornada laboral a 37,5 horas';
+const returnContext = 'Qué se votó: Devolver el proyecto al Gobierno, no aprobarlo.';
 const compareName = 'Comparar: cómo votan los grupos';
 const ballotUrl = './#/comparador?topic=laboral&year=2025&groups=grupo%3Apopular%2Cgrupo%3Asocialista';
 
@@ -25,6 +26,7 @@ test('compara grupos, conserva filtros, muestra datos exactos y vuelve a la comp
   const row = table.getByRole('row').filter({ hasText:title });
   await expect(table).toBeVisible();
   await expect(page.getByRole('list', { name:'Comparación de votaciones' })).toHaveCount(0);
+  await expect(row.getByRole('rowheader').locator('.comparison-ballot-context')).toHaveText(returnContext);
   const pp = row.getByRole('cell').nth(0);
   const psoe = row.getByRole('cell').nth(1);
   await expect(pp.locator('.comparison-position-label')).toHaveText('A favor');
@@ -108,6 +110,7 @@ for (const [width,scheme] of [[320,'dark'],[390,'light'],[600,'dark']] as const)
     await expect(cards).toBeVisible();
     await expect(page.getByRole('table',{name:'Votaciones por grupos seleccionados'})).toHaveCount(0);
     const card = cards.getByRole('article').filter({hasText:title});
+    await expect(card.locator('header .comparison-ballot-context')).toHaveText(returnContext);
     const groups = card.getByRole('list',{name:'Grupos parlamentarios seleccionados'}).getByRole('listitem');
     await expect(groups).toHaveCount(4);
     await expect(groups.filter({hasText:'Popular (PP)'}).getByText('A favor',{exact:true})).toBeVisible();

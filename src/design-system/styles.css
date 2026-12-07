@@ -874,6 +874,7 @@ summary:hover { text-decoration: underline; }
 .comparison-table tbody th { text-align: start; font-weight: 600; }
 .comparison-table tbody th :is(time,a,.comparison-stage) { display: block; margin-bottom: .35rem; }
 .comparison-table time, .comparison-stage { color: var(--muted); font-size: .78rem; font-weight: 400; }
+.comparison-ballot-context { margin: .25rem 0 0; color: var(--ink); font-size: .82rem; font-weight: 400; line-height: 1.4; }
 .comparison-table .vote-outcome { display: inline-block; font-size: .75rem; }
 .comparison-position-label { display: inline-block; justify-self: end; border-radius: .3rem; padding: .2rem .4rem; background: var(--sense-bg,var(--canvas)); color: var(--sense,var(--ink)); font-size: .8rem; line-height: 1.35; }
 .comparison-position-label[data-direction="split"] { background: var(--vote-panel); color: var(--vote-indigo); }

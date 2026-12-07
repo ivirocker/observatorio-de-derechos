@@ -1,4 +1,4 @@
-import { voteDecision, returnRuleSource } from '../data/vote-decision';
+import { projectReturnQuestion, voteDecision, returnRuleSource } from '../data/vote-decision';
 import { VoteTopicMark, LegalMilestoneTimeline, DetailSourceLink } from '../components/VoteDetailVisual';
 import { VoteActions } from '../components/PersonalActions';
 import type { PersonalLibrary } from '../data/personal-library';
@@ -151,7 +151,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed
-          context={decision.formalLabel ? 'Devolver el proyecto al Gobierno, no aprobarlo.' : citizenSummary.act} />}
+          context={decision.formalLabel ? projectReturnQuestion : citizenSummary.act} />}
       {registration && vote.outcome === 'unknown' && <p className="vote-source-note">Resultado formal pendiente de confirmar en el Diario de Sesiones.</p>}
       <CongressGroups groups={vote.groups} seats={vote.seats} identity={vote.identity} />
       <div className="vote-brief-sources">

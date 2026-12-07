@@ -5,6 +5,7 @@ import { comparisonGroups, compareCongressGroups, comparisonKinds, comparisonLab
 import { voteDirections, type VoteTallies } from '../data/vote-distribution';
 import type { CongressVote } from '../data/congress-votes';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
+import { isProjectReturn, projectReturnQuestion } from '../data/vote-decision';
 import { EmptyState, FilterSelect } from '../components/Interface';
 import { VoteOutcome } from '../components/CongressResult';
 import { formatNumber, shortDate } from '../design-system/format';
@@ -14,6 +15,11 @@ const pageSize = 15;
 const maxGroups = 4;
 const summaryColors = ['for','against','abstentions','split','zero'] as const;
 const positionLabels = { ...comparisonLabels, for:'A favor', against:'En contra', abstentions:'Abstención', missing:'Sin datos completos' } as const;
+
+function BallotContext({ vote }: { vote: CongressVote }) {
+  if (!isProjectReturn(vote)) return null;
+  return <p className="comparison-ballot-context"><strong>Qué se votó:</strong> {projectReturnQuestion}</p>;
+}
 
 function PositionLabel({ position }: { position: GroupPosition }) {
   return <strong className="comparison-position-label" data-direction={position.kind}>{positionLabels[position.kind]}</strong>;
@@ -154,7 +160,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
             <table className="comparison-table" aria-label="Votaciones por grupos seleccionados">
               <thead><tr><th scope="col">Votación</th>{selected.map(group => <th scope="col" key={group.key}>{group.label}</th>)}</tr></thead>
               <tbody>{pageRows.map(({ vote, positions }) => <tr key={vote.id}>
-                <th scope="row"><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a><time dateTime={vote.date}>{shortDate(vote.date)}</time><span className="comparison-stage">{vote.stage}</span><VoteOutcome vote={vote}/></th>
+                <th scope="row"><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a><time dateTime={vote.date}>{shortDate(vote.date)}</time><span className="comparison-stage">{vote.stage}</span><VoteOutcome vote={vote}/><BallotContext vote={vote}/></th>
                 {positions.map((position,index) => <td key={selected[index]!.key}>
                   <PositionLabel position={position}/>
                   {position.tallies && <details className="comparison-tally"><summary>Ver desglose<span className="primary-nav-sr"> · {selected[index]!.label}</span></summary><PositionNumbers tallies={position.tallies}/></details>}
@@ -169,6 +175,7 @@ export default function GroupComparisonPage({ votes, params }: { votes: readonly
                   <h3><a href={withParams(votePath(vote.id), { volver: back })}>{citizenVoteTitle(vote)}</a></h3>
                   <p className="comparison-card-meta"><time dateTime={vote.date}>{shortDate(vote.date)}</time><span className="comparison-stage">{vote.stage}</span></p>
                   <VoteOutcome vote={vote}/>
+                  <BallotContext vote={vote}/>
                 </header>
                 <ul className="comparison-mobile-groups" role="list" aria-label={groupTitle}>
                   {positions.map((position,index) => <li key={selected[index]!.key}><h4>{selected[index]!.label}</h4><PositionLabel position={position}/></li>)}

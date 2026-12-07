@@ -397,3 +397,7 @@ Run 47787842379, job 146522417689, scope lot-18, OBSERVATORIO_FRESH_SOURCES=0. I
 ## Caché del lote 18 verificada — 2026-12-07
 
 Auditoría completa [47788723892](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47788723892) cancelada. Repetición manual [47789245668](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47789245668) en `main` con `scope=lot-18`, `revision` vacía y `fresh_sources=false`: restauró la caché del lote anterior (47787842379), reutilizó seis documentos, redujo peticiones al Congreso de 9 a 3 (−66,7 %) y cotejó 1.049/1.049 filas sin errores ni cambios de huellas. No hubo ahorro de tiempo: el paso nominal pasó de 18,170 a 27,517 s, con casi toda la diferencia en la preparación de Poppler. Véase [medición y límites](PERFORMANCE_PHASES_1_2.md#repetición-nominal-con-caché-del-lote-18--2026-12-07-1023-madrid). Sigue pendiente una medición equivalente de adquisición diaria; esta prueba no la sustituye. Solo se actualiza memoria; sin cambios de código, datos, cuotas o reglas ni despliegue.
+
+## Contexto de las devoluciones en Comparar — 2026-12-07
+
+La comparación muestra «Qué se votó: Devolver el proyecto al Gobierno, no aprobarlo» junto a los sentidos del voto, únicamente si el acto es una enmienda de devolución expresamente identificada. Reutiliza el texto de la ficha y el criterio de identificación existente. Sin cambios en votos, recuentos, filtros ni datos. El recorrido de Comparar verifica el caso de las 37,5 horas en escritorio y móvil. Pendiente de publicación expresa.
