@@ -722,11 +722,30 @@
       "seccion": "Automatización y cobertura",
       "titulo": "Indicador documental por ficha",
       "estadoAnterior": "pendiente",
-      "estadoActual": "pendiente",
+      "estadoActual": "verificada",
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "Revisión previa; separar esenciales, no aplicables y complementos",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "Equivalente ya visible por PR 69; sin publicación propia.",
+      "descripcion": "Distinguir por ficha la información esencial verificada, pendiente o no aplicable y los complementos que no constan.",
+      "fechaSeleccion": "2026-12-07",
+      "alcanceAutorizado": "MEJ-002: comprobar utilidad no cubierta por 10/28; no añadir un indicador redundante.",
+      "resultado": "Propuesta de cierre por equivalencia comprobada con IDs 10 y 28; no requiere código ni despliegue.",
+      "cambios": "Memoria de la comprobación; sin código ni datos.",
+      "evidencias": [
+        "docs/MEJ_002_DOCUMENTARY_INDICATOR.md",
+        "src/components/VoteDocumentationStatus.tsx",
+        "docs/FICHA_POLICY.md"
+      ],
+      "pruebas": [
+        "tests/unit/vote-documentation-status.test.ts",
+        "tests/e2e/vote-documentation-status.spec.ts",
+        "tests/e2e/parliamentary.spec.ts"
+      ],
+      "pr": 69,
+      "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
+      "revisionPublica": "c7499094a51ceaf930c3cb0e6ed1958be1c13e73",
+      "bloqueos": []
     },
     {
       "id": 38,
