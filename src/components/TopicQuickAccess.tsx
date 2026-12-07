@@ -55,7 +55,7 @@ function TopicIcon({ id }: { id: TopicChoice }) {
 function TopicButton({ id, label, selected, counts, recent, total, onSelect }: TopicOptions & { id: TopicChoice; label: string }) {
   const count = id ? counts.get(id) ?? 0 : total;
   const newCount = id ? recent.get(id) ?? 0 : 0;
-  const description = (id ? voteTopics[id] : label) + ' (' + formatNumber(count) + ')' +
+  const description = (id ? voteTopics[id] : label) + ', ' + formatNumber(count) + (count === 1 ? ' votación' : ' votaciones') +
     (newCount ? ', ' + formatNumber(newCount) + ' recientes' : '');
   return <button type="button" className="topic-shortcut" aria-pressed={selected === id}
     aria-label={description} data-topic={id} onClick={() => onSelect(id)}>
@@ -67,7 +67,7 @@ function TopicButton({ id, label, selected, counts, recent, total, onSelect }: T
 }
 
 export function TopicDropdown(props: TopicOptions) {
-  const { selected, counts, total, onSelect } = props;
+  const { selected, onSelect } = props;
   const panel = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
   function choose(id: TopicChoice) {
@@ -80,10 +80,10 @@ export function TopicDropdown(props: TopicOptions) {
       <span className="topic-picker-current" data-topic-current={selected}>
         <TopicIcon id={selected}/>
         <span>{selected ? voteTopics[selected] : 'Todos los temas'}</span>
-        <span className="topic-picker-count">({formatNumber(selected ? counts.get(selected) ?? 0 : total)})</span>
       </span>
     </summary>
     <div className="topic-picker-content">
+      <p className="topic-count-guide">Cada número indica cuántas votaciones coinciden con ese tema y los demás filtros. Una votación puede aparecer en varios temas.</p>
       <section className="topic-shortcuts" aria-labelledby="topic-shortcuts-heading">
         <div className="topic-shortcuts-heading">
           <h2 id="topic-shortcuts-heading">Accesos rápidos</h2>
@@ -99,7 +99,6 @@ export function TopicDropdown(props: TopicOptions) {
           {otherTopics.map(([id,label]) => <TopicButton key={id} id={id} label={label} {...props} onSelect={choose}/>)}
         </div>
       </section>
-      <p className="topic-recent-guide">Los recuentos respetan los demás filtros. Una votación puede pertenecer a varios temas.</p>
       <p className="topic-recent-guide">Recientes: votaciones celebradas en los últimos 7 días (incluido hoy). No incluye actos antiguos incorporados ahora al catálogo.</p>
     </div>
   </details>;
