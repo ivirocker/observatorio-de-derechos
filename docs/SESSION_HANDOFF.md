@@ -439,3 +439,15 @@ No repetir la publicación. Para futuras modificaciones de interfaz, conservar C
 ## Correcciones de la revisión pública — 2026-12-07
 
 La revisión de las 48 fichas publicadas en la versión 9b59665 comprobó que no había rutas de ficha duplicadas y que su efecto coincidía con la tarjeta. Se corrige el alcance del IMV, las fechas del subsidio y las etiquetas de inicio de tramitación con evidencia ya disponible, sin afirmar efectos actuales no acreditados. Comparar conserva los totales oficiales y excluye las adscripciones desconocidas de la comparación, vuelve al inicio de los resultados al paginar y explica las devoluciones. Fuentes diferencia conectividad y disponibilidad; Metodología describe la comparación de grupos. Mi espacio destaca las secciones con datos y conserva las preferencias locales. El ajuste de la PR 62 queda incluido en el cambio, sin integrar ese borrador por separado. Sin cambios en adquisición, Auditor, cuotas ni recuentos.
+
+## Piloto de situaciones jurídicas — 2026-12-07
+
+[Diez expedientes y catorce fichas](LEGAL_DOSSIER_PILOT_2026-12-07.md), con alcance y fuentes por caso. Correcciones propuestas en borrador, sin adquisición ni publicación. Conservar evidencia parcial, recuentos y aplazamientos; no integrar sin autorización posterior.
+
+## Segundo lote de situaciones jurídicas — 2026-12-07
+
+[Diez expedientes adicionales, once fichas](LEGAL_DOSSIER_LOT_2_2026-12-07.md), acumulados con el piloto en la PR 66. Quedan seis pendientes genéricos con trabajo en PR 44–46; conservar su trazabilidad y no integrar por arrastre. No se declaran fichas completamente verificadas y el despliegue requiere autorización expresa del head final.
+
+## Cierre de pendientes genéricos de situación jurídica — 2026-12-07
+
+[Últimas seis fichas](LEGAL_DOSSIER_LOT_3_2026-12-07.md) en el borrador acumulado #66: 31 fichas enriquecidas y las 48 con situación concreta o evidencia de alcance acotado. Mantener advertencias y pendientes específicos: no es una certificación jurídica integral. Las PR 44–46 no se integran ni cierran. Publicación solo con autorización expresa del head final validado.
