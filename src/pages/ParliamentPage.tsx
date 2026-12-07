@@ -119,6 +119,11 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     { key: 'explained', label: explained ? 'Con explicación' : '' },
   ].filter(({ label }) => Boolean(label));
   const filtered = activeFilters.length > 0;
+  const showListTitle = !related && !filtered;
+  const resultLabel = showListTitle ? 'Votaciones' : formatNumber(visible.length) + ' ' + (
+    related ? visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'
+      : visible.length === 1 ? 'resultado' : 'resultados'
+  );
   const removeFilter = (key: string) => {
     set(key, '');
     resultCount.current?.focus({ preventScroll: true });
@@ -191,7 +196,7 @@ export function ParliamentPage({ votes, params, related, checkedOn, inventory, c
     {filtered && !related && <div className="personal-save-search"><button type="button" className="button" disabled={saved||personal.library.searches.length>=40} onClick={()=>personal.saveSearch(searchPath,searchTitle)}>{saved?'Búsqueda guardada':'Guardar búsqueda'}</button>{saved&&<a className="text-link" href={paths.following}>Ver búsquedas guardadas</a>}{!saved&&personal.library.searches.length>=40&&<p className="vote-source-note">Límite de 40 búsquedas. Elimina una desde Mi espacio.</p>}</div>}
     {!personal.persistent&&<p className="vote-source-note">Almacenamiento restringido: las selecciones solo duran esta sesión.</p>}
     <div className="vote-list-heading">
-      <p ref={resultCount} id="vote-results-count" className="result-count" role="status" tabIndex={-1}>{formatNumber(visible.length)} {visible.length === 1 ? 'votación documentada' : 'votaciones documentadas'}</p>
+      <p ref={resultCount} id="vote-results-count" className={showListTitle ? "result-count vote-results-title" : "result-count"} role="status" tabIndex={-1}>{resultLabel}</p>
       {filtered && <a className="text-link" href={resetPath} onClick={() => setFiltersExpanded(undefined)}>Borrar filtros</a>}
     </div>
     {filtered && <section className="vote-active-filters" aria-labelledby="vote-active-filters-heading">

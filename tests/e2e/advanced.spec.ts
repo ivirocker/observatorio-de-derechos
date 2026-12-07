@@ -8,7 +8,7 @@ test('conserva una búsqueda antigua por año y grupo y muestra la fuente del re
   await expect(groups).toHaveCount(0);
   await expect(page.locator('.vote-legacy-filter')).toContainText('Vasco (EAJ-PNV)');
   await expect(page.locator('select[name="direction"]')).toHaveCount(0);
-  await expect(page.getByRole('status')).toHaveText(/[1-9][0-9.]* votaci/);
+  await expect(page.getByRole('status')).toHaveText(/^[1-9][0-9.]* resultados?$/);
   await page.reload();
   await expect(page.locator('.vote-legacy-filter')).toContainText('Vasco (EAJ-PNV)');
   await expect(page.getByLabel('Año de votación')).toHaveValue('2020');
@@ -53,12 +53,12 @@ test('retira el selector de legislatura y permite limpiar el criterio de un enla
   await expect(filters).toHaveAttribute('open','');
   await expect(filters.locator('select[name="legislature"]')).toHaveCount(0);
   await expect(filters.getByText('Esta búsqueda antigua limita las votaciones a la legislatura XV.')).toBeVisible();
-  await expect(page.getByRole('status')).toHaveText('0 votaciones documentadas');
+  await expect(page.getByRole('status')).toHaveText('0 resultados');
   await filters.getByRole('button',{name:'Quitar filtro antiguo'}).click();
   await expect(page).toHaveURL(/#\/parlamento\?year=2020$/);
   await expect(filters.locator('.vote-legacy-filter')).toHaveCount(0);
   await expect(filters.getByLabel('Año de votación')).toHaveValue('2020');
-  await expect(page.getByRole('status')).toHaveText(/[1-9][0-9.]* votaci/);
+  await expect(page.getByRole('status')).toHaveText(/^[1-9][0-9.]* resultados?$/);
   await filters.getByLabel('Situación jurídica').selectOption('in-force');
   await expect(page).toHaveURL(/year=2020&legal=in-force$/);
   await expect(filters.getByLabel('Situación jurídica')).toHaveValue('in-force');

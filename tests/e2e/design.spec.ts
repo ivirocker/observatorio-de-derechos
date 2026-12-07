@@ -304,7 +304,7 @@ test('el botón bajo los filtros lleva a las fichas sin cambiar la búsqueda', a
     await jump.focus();
     await page.keyboard.press('Enter');
     await expect(results).toBeFocused();
-    await expect(results).toHaveText('1 votación documentada');
+    await expect(results).toHaveText('1 resultado');
     await expect.poll(() => results.evaluate(element => {
       const header = document.querySelector('.site-header')!.getBoundingClientRect();
       const bottom = document.querySelector('.primary-nav')!.getBoundingClientRect().top;
@@ -313,8 +313,15 @@ test('el botón bajo los filtros lleva a las fichas sin cambiar la búsqueda', a
     })).toBe(true);
     await expect(page).toHaveURL(before);
     await page.getByRole('searchbox').fill('sin coincidencias comprobables');
-    await expect(results).toHaveText('0 votaciones documentadas');
+    await expect(results).toHaveText('0 resultados');
     await expect(jump).toHaveCount(0);
+    await page.getByRole('link', { name: 'Borrar filtros', exact: true }).click();
+    await expect(results).toHaveText('Votaciones');
+    await expect(jump).toBeVisible();
+    await expect(page.locator('.vote-home-metrics dd').first()).toHaveText(/^[1-9][0-9.]*$/);
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(results).toBeFocused();
   }
 });
 

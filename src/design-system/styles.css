@@ -299,6 +299,7 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-coverage-placeholder { min-block-size: 2.9rem; }
 .vote-index > .vote-list-heading { margin-block: var(--vote-intro-gap) .55rem; }
 .vote-index .vote-list-heading > .result-count { margin-block: 0; }
+.vote-index .vote-results-title { color: var(--ink); font: 680 1rem/1.35 var(--sans); }
 .vote-index > .vote-list { margin-block-start: 0; }
 @media (min-width: 64rem) {
   .vote-index { --vote-intro-gap: .85rem; }

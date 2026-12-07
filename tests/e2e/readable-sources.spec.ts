@@ -5,7 +5,8 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('./#/parlamento');
   await expect(page.locator('.vote-card').first()).toBeVisible();
-  const declared=Number((await page.getByRole('status').textContent())?.match(/\d[\d.]*/)?.[0].replaceAll('.',''));
+  await expect(page.getByRole('status')).toHaveText('Votaciones');
+  const declared=Number((await page.locator('.vote-home-metrics dd').first().textContent())?.replaceAll('.',''));
   expect(declared).toBeGreaterThan(0);
   const links = new Map<string, { title: string; legal: string; effect: string }>();
   for (;;) {
