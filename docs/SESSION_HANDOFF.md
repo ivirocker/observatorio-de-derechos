@@ -397,3 +397,18 @@ Run 47787842379, job 146522417689, scope lot-18, OBSERVATORIO_FRESH_SOURCES=0. I
 ## Caché del lote 18 verificada — 2026-12-07
 
 Auditoría completa [47788723892](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47788723892) cancelada. Repetición manual [47789245668](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47789245668) en `main` con `scope=lot-18`, `revision` vacía y `fresh_sources=false`: restauró la caché del lote anterior (47787842379), reutilizó seis documentos, redujo peticiones al Congreso de 9 a 3 (−66,7 %) y cotejó 1.049/1.049 filas sin errores ni cambios de huellas. No hubo ahorro de tiempo: el paso nominal pasó de 18,170 a 27,517 s, con casi toda la diferencia en la preparación de Poppler. Véase [medición y límites](PERFORMANCE_PHASES_1_2.md#repetición-nominal-con-caché-del-lote-18--2026-12-07-1023-madrid). Sigue pendiente una medición equivalente de adquisición diaria; esta prueba no la sustituye. Solo se actualiza memoria; sin cambios de código, datos, cuotas o reglas ni despliegue.
+
+
+## Banco rápido aislado (propuesta sin publicar)
+
+Rama perf/rapid-cache-benchmark: workflow rapid-cache-benchmark.yml, pruebas unitarias sin red en PR, medición real exclusivamente manual. Mismo runner, Poppler una vez (si existe no instalar), caché temporal independiente con TTL y validación originales, lote 18 fijo, límite de 12 llamadas urlopen instrumentadas por prueba doble (no cuenta redirecciones HTTP internas), sin IA ni cambios en datos o reglas. Mide preparación, apertura de red (no lectura completa), lectura/escritura de caché, extracción PDF y total; coteja informes completos salvo procedencia y exige 1049 filas, seis aciertos y 9→3 peticiones. Alternativas: imagen preinstalada o contenedor fijado por digest requieren medir descarga y mantenimiento; caché de paquetes puede no compensar; runner propio añade coste y seguridad. No se adoptan sin evidencia. Pendiente CI y ejecución manual real; no fusionar ni desplegar sin autorización.
+
+
+### Revisión PR 61
+
+Head inicial b60de2fe19495562332d9bf26599b364a7c32108: 47792177305 correcto (4 pruebas unitarias sin red), 47792177007 memoria correcta, 47792176977 aplicación en curso al consultar; GitHub mergeable=true. Solo cuatro archivos de infraestructura y memoria. Revisión d2c7cd71e03348ccb033474d1878a24551c0480f añade tiempo de lectura de cuerpo HTTP separado de apertura y procesamiento residual, dos controles negativos (grupos y actos duplicados). Pendiente CI del nuevo head y prueba real manual; no afirmar ahorro medido. El límite de 12 llamadas de alto nivel no contabiliza redirecciones internas; no cambia políticas productivas. NO PUBLICAR.
+
+
+### Medición real PR 61 — 2026-12-07
+
+Ejecución 47794203917, head 859a0082c3d6f5352caa95836a9735307b97fc52, job 146543742617: éxito, seis pruebas unitarias, Poppler 24.02.0 preparado una vez, artefacto 16046629522. Aplicación 47794203876 y memoria 47794203881 correctas. Fría/caliente (s): total 9.419637434/1.085907527; apertura HTTP 8.389135859/0.117588905; lectura HTTP 0.118409880/0.061263951; lectura caché 0.001587922/0.003036372; escritura 0.004412720/0.000019897; PDF 0.050596973/0.042732737; residual 0.855494080/0.861265665. Ahorro 8.333729907 s (88.47%, 8.67x), 9→3 llamadas (66.67%), 0→6 aciertos, 1049 registros e integridad true; comparación completa salvo procedencia, hashes y totales iguales por control del script. Preparación fuera del total. Una pareja secuencial: latencia y calentamiento de red pueden influir, no extrapolar a producción. Disparador temporal retirado en a4690cab521942de3aacede63c6e2185adf1ff3d; CI posterior sin red pendiente. Sin fusión ni publicación, sin cambios de datos, cuotas o reglas. No repetir medición sin necesidad.
