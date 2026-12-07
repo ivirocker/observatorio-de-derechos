@@ -527,3 +527,7 @@ Se elimina el desplegable anidado y el total repetido. Votaciones presenta direc
 ## Cobertura en Fuentes, sin duplicado en portada (2026-12-07)
 
 Votaciones no monta el panel de cobertura ni reserva espacio para él. Todo el contenido sigue en [Acerca del Observatorio → Fuentes](https://ivirocker.github.io/observatorio-de-derechos/#/fuentes). Mantener la navegación desde el menú, el acceso por teclado y la carga de informes solo al abrir el panel. Sin cambios en fichas, datos ni Auditor.
+
+## Novedades por fecha y estado de lectura (2026-12-07)
+
+Se retiran controles de filtros, el literal de la zona y los dos avisos de la cabecera de Novedades. «Últimas votaciones» abre por defecto y se puede plegar sin ocultar el rango. La vista general ordena los hechos por su fecha acreditada y conserva los tipos, el rango, la paginación y el retorno. Los enlaces antiguos se mantienen. El estado local amplía el mismo registro con las visitas acreditadas para «Ya vista»; no presenta la referencia inicial como leída. Mantener [pruebas de cronología](../tests/e2e/news.spec.ts) y [lectura](../tests/e2e/unread-news.spec.ts). Sin cambios de adquisición, auditoría o datos.

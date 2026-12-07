@@ -186,11 +186,11 @@ Reutiliza la cabecera editorial de Votaciones y el resultado de sus tarjetas. La
 
 Votaciones, Novedades, Comparar y Mi espacio comparten `SectionHero`: fondo editorial de Votaciones, textos a dos tonos, tipografía, espaciado y un dibujo lineal por sección. Cada cabecera conserva su título funcional y sus avisos. Solo se muestran métricas de portada donde ya existen.
 
-## 2026-12-07 · Votaciones recientes primero en Novedades
+## 2026-12-07 · Cronología de Novedades
 
-- «Últimas votaciones» abre la pantalla: 30 días por defecto, con 7 y 90 como alternativas. Se muestran cinco actos por fecha de celebración, con carga progresiva. Si no hay actos en ese periodo sin filtros temáticos, se muestran las últimas fichas disponibles con un aviso explícito y sus fechas reales.
-- «Cambios legales recientes» aparece después, separado de los actos del Congreso. Las altas históricas, correcciones y actividad se consultan en desplegables. Los filtros se abren bajo demanda y conservan búsqueda, tipo y seguimiento.
-- «Nueva ficha» indica una incorporación al registro acreditada en los últimos siete días, no una votación reciente ni necesariamente la fecha en que apareció la ficha en la app. Se mantienen los enlaces a hechos fechados, las fuentes y el retorno a la ficha y posición del listado.
+- «Últimas votaciones» es un desplegable abierto inicialmente, que se puede plegar sin ocultar el rango. Contiene una lista en orden descendente por la fecha acreditada de cada novedad, con cinco hechos inicialmente y carga progresiva. Cada tarjeta distingue si es votación, hito legal, incorporación histórica o corrección. Si no hay novedades se pueden mostrar votaciones anteriores, señaladas expresamente.
+- La vista general no muestra filtros ni selectores de periodo. Mantiene el rango (30 días por defecto) sin texto de zona horaria. Los enlaces antiguos, personalizados y compartidos siguen respetando sus parámetros, incluida la página al volver de una ficha. El registro y la última consulta se explican solo en el panel de actividad, no en la cabecera.
+- «Nueva» conserva su significado y el recuento local. «Ya vista» identifica una ficha abierta o marcada como consultada en ese navegador; no se deduce de la referencia inicial ni de las visitas sin detalle de versiones anteriores.
 
 ## 2026-12-07 · Cómo votan los grupos
 

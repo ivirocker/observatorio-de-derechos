@@ -1365,37 +1365,20 @@ summary:hover { text-decoration: underline; }
 .news-weekly-latest a { text-decoration: none; color: var(--vote-indigo); font-weight: 650; }
 .news-weekly-latest a:hover { text-decoration: underline; }
 
-/* Novedades: editorial hierarchy with the latest documented votes first. */
+/* Novedades: rango visible y cronología sin barra de filtros. */
 .news-page .news-controls { margin-block: .4rem .8rem; }
-.news-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .45rem .7rem; }
-.news-periods { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; inline-size: min(100%, 19rem); min-inline-size: 0; }
-.news-periods .button {
-  display: flex; justify-content: center; text-align: center;
-  inline-size: 100%; min-inline-size: 0; min-block-size: 44px;
-  padding: .5rem .3rem; font-size: .88rem; line-height: 1.4; font-weight: 600;
-  color: var(--ink); background: var(--paper); border: 1px solid var(--control-line);
-  border-radius: .55rem; white-space: normal; scroll-margin-block: 5rem;
-}
-.news-periods .button:hover { border-color: var(--vote-indigo); background: var(--vote-panel); text-decoration: none; }
-.news-periods .button[aria-pressed="true"] { border-color: var(--vote-indigo); background: var(--vote-indigo); color: var(--paper); font-weight: 700; }
 .news-page .news-meta { display: block; margin-block: .35rem; line-height: 1.4; }
-.news-filter-panel { margin: 0; padding-inline: .65rem; }
-.news-filter-panel[open] { flex: 1 0 100%; }
-.news-filter-fields { padding-block: .35rem .65rem; }
-.news-filter-panel > summary, .news-archive > summary, .news-monitoring > summary { min-block-size: 44px; padding-block: .65rem; }
+.news-date-range { font-variant-numeric: tabular-nums; }
+.news-feature > summary, .news-archive > summary, .news-monitoring > summary { min-block-size: 44px; padding-block: .65rem; }
 .news-secondary, .news-monitoring { margin-block-start: 1.25rem; }
 section.news-secondary { border-block-start: 1px solid var(--line); padding-block-start: .35rem; }
 .news-archive > summary { overflow-wrap: anywhere; }
 .news-section-count { margin-inline-start: .5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .news-fallback-note { border-inline-start: 3px solid var(--vote-indigo); padding: .6rem .75rem; background: var(--vote-panel); font-size: .9rem; }
+.news-seen-entry { padding: .15rem .4rem; border: 1px solid var(--control-line); border-radius: .3rem; color: var(--ink); background: var(--paper); font-weight: 600; }
 .news-new-entry { padding: .15rem .4rem; border-radius: .3rem; color: var(--vote-indigo); background: var(--vote-panel); font-weight: 650; }
+.news-feature > summary h2 { margin: 0; font: inherit; }
 .news-feature > .button { margin-block-start: .6rem; }
-@media (max-width: 430px) {
-  .news-toolbar { gap: .25rem .4rem; }
-  .news-periods { flex: 1 1 9rem; max-inline-size: 17rem; gap: .25rem; }
-  .news-filter-panel { flex: 0 1 auto; }
-  .news-filter-panel > summary { font-size: .82rem; }
-}
 .news-feed-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; margin-block: .85rem .35rem; }
 .news-feed-heading h2 { font-size: clamp(1.25rem,2vw,1.55rem); margin: 0; }
 .news-feed-heading p { color: var(--muted); font-size: .85rem; margin: 0; }
@@ -1421,15 +1404,7 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 .news-source-group { margin: .4rem 0 .1rem; font-weight: 650; }
 
 /* Novedades, fase 3: búsqueda y filtros nativos con cronología. */
-.news-search { margin-block-end: .85rem; }
-.news-selects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
-.news-page .news-selects .news-types { display:grid; grid-template-columns:minmax(0,1fr); gap:.25rem; margin:0; }
-.news-selects select,.news-search input { border-radius:.55rem; min-inline-size:0; max-inline-size:100%; min-block-size:44px; }
-.news-followed-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .85rem; margin-block:.65rem .2rem; }
-.news-followed-controls label { display:flex; align-items:center; min-block-size:44px; gap:.5rem; font-size:.9rem; font-weight:600; }
-.news-followed-controls input { inline-size:1.15rem; block-size:1.15rem; accent-color:var(--vote-indigo); flex:none; }
-.news-followed-controls a { display:inline-flex; align-items:center; min-block-size:44px; font-size:.85rem; }
-.news-reset { font-size:.85rem; margin-block:.4rem 0; }
+
 .news-day { min-inline-size:0; margin-block:1rem 1.4rem; }
 .news-day-heading { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem; flex-wrap:wrap; border-block-end:1px solid var(--line); padding-block-end:.45rem; font-size:1.15rem; }
 .news-day-heading span { font-family:var(--sans); font-size:.8rem; color:var(--muted); font-weight:500; }
@@ -1442,7 +1417,6 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 .news-load-more { display:grid; justify-items:center; gap:.4rem; margin-block:1rem; }
 .news-load-more p { color:var(--muted); font-size:.85rem; margin:0; }
 .news-shared-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; padding:.7rem; background:var(--vote-panel); color:var(--vote-indigo); border-radius:.5rem; margin-block-end:.8rem; }
-@media(max-width:600px){.news-selects{grid-template-columns:minmax(0,1fr);}}
 
 /* Novedades, fase 4: trazabilidad y estado documental sin valoración política. */
 .news-verification { margin:.4rem 0; padding:.45rem .6rem; border-inline-start:3px solid var(--vote-indigo); background:var(--vote-panel); color:var(--ink); font-size:.84rem; line-height:1.45; }
@@ -1552,15 +1526,13 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 }
 
 .news-unread-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; }
-.news-unread-controls label { display: flex; align-items: flex-start; gap: .45rem; }
-.news-unread-controls input { flex: none; }
 .news-unread-controls button[aria-disabled=true] { opacity: .7; cursor: default; }
 
 /* Refuerzo visual de los controles solo en el tema claro. */
 :root:not([data-theme='dark']) .primary-nav-link[aria-current] {
   box-shadow: inset 0 -2px 0 var(--vote-indigo);
 }
-:root:not([data-theme='dark']) :is(.news-filter-panel, .news-periods .button, .comparison-options, .personal-data, .vote-more) {
+:root:not([data-theme='dark']) :is(.comparison-options, .personal-data, .vote-more) {
   border-color: var(--control-line);
 }
 

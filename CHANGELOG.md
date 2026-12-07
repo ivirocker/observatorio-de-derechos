@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-07 · Cronología y fichas vistas en Novedades
+
+- Novedades presenta un solo listado por fecha y conserva el rango sin barra de filtros. «Ya vista» se guarda en el navegador cuando se abre una ficha o se marca como consultada.
+
 ## 2026-12-07 · Novedades sin consultar (ID 15, publicado en la PR 77)
 
 - Etiqueta «Nueva», filtro y marcado masivo. La barra inferior cuenta fichas nuevas por identidad en este navegador, no eventos de los últimos siete días. El primer catálogo completo sirve de referencia y las correcciones no reabren fichas conocidas.

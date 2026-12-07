@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import NavigationNewsCount from '../../src/components/NavigationNewsCount';
-import { consultVotes, parseReadingState, unreadVoteIds } from '../../src/data/unread-news';
+import { consultVotes, parseReadingState, seenVoteIds, unreadVoteIds } from '../../src/data/unread-news';
 
 const vote = (id: string, identity = id, aliases: string[] = []) => ({ id, identity, aliases });
 
@@ -34,8 +34,22 @@ describe('estado local de las novedades', () => {
     const restored = parseReadingState(JSON.stringify(base));
     expect([...unreadVoteIds(restored, [])]).toEqual([]);
     expect([...unreadVoteIds(restored, [vote('retirada-temporal')])]).toEqual([]);
-    expect(parseReadingState('{')).toEqual({ initialized: false, consulted: [] });
+    expect(parseReadingState('{')).toEqual({ initialized: false, consulted: [], seen: [] });
     expect(parseReadingState('{"initialized":true,"consulted":["voto",null,"voto","no válido"]}').consulted).toEqual(['voto']);
+  });
+
+  it('distingue las visitas reales de la referencia inicial y de estados anteriores sin detalle de visitas', () => {
+    const original = vote('editorial');
+    const other = vote('no-vista');
+    const legacy = parseReadingState('{"initialized":true,"consulted":["editorial","no-vista"]}');
+    const baseline = consultVotes(parseReadingState(null), [original, other], true);
+    for (const state of [legacy, baseline]) {
+      expect([...seenVoteIds(state, [original, other])]).toEqual([]);
+      const after = consultVotes(state, [original]);
+      const rekeyed = vote('ruta-nueva', 'oficial', ['editorial']);
+      expect([...seenVoteIds(parseReadingState(JSON.stringify(after)), [rekeyed, other])]).toEqual(['ruta-nueva']);
+      expect([...unreadVoteIds(after, [rekeyed, other])]).toEqual([]);
+    }
   });
 
   it('limita el indicador visible a 99+ y mantiene el dato exacto y el aviso para el lector de pantalla', () => {

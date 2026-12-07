@@ -51,8 +51,10 @@ export function VoteCardSurface({ children }: { children: ReactNode }) {
     onClick={event => {
       if (event.defaultPrevented || event.detail === 0 || event.button !== 0 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (!(event.target instanceof Element) ||
-          event.target.closest('a,button,input,select,textarea,summary,details,label,[role="button"],[contenteditable]')) return;
+      if (!(event.target instanceof Element)) return;
+      const control = event.target.closest('a,button,input,select,textarea,summary,details,label,[role="button"],[contenteditable]');
+      // Only controls inside the card take precedence, not an outer disclosure that groups cards.
+      if (control && event.currentTarget.contains(control)) return;
       const selection = window.getSelection();
       // A previous drag may leave a selection until the next click finishes.
       // Only a new selection made by this gesture prevents opening.
@@ -123,8 +125,8 @@ export function StandaloneNewsCard({ item }: { item: NewsItem }) {
 }
 
 // News events keep their own title/date; outcome and tally describe the linked vote, not the event.
-export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry, outsideNewsPeriod, initiatives = [] }: {
-  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; newNewsEntry?: boolean; outsideNewsPeriod?: boolean; initiatives?: readonly ParliamentaryInitiative[];
+export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry, seenNewsEntry, outsideNewsPeriod, initiatives = [] }: {
+  vote: CongressVote; href: string; legalItems: readonly LegalStatusItem[]; personal: PersonalLibrary; news?: NewsItem; newNewsEntry?: boolean; seenNewsEntry?: boolean; outsideNewsPeriod?: boolean; initiatives?: readonly ParliamentaryInitiative[];
 }) {
   const reviewedOn = legalItems.length === 1 ? legalItems[0]?.reviewedOn : undefined;
   const summary = citizenVoteSummary(vote, initiatives);
@@ -146,7 +148,8 @@ export function VoteCard({ vote, href, legalItems, personal, news, newNewsEntry,
     <div className="card-meta">
       {news ? <span className="news-kind">{outsideNewsPeriod ? 'Votación anterior al periodo' : news.id.startsWith('unread:') ? 'Ficha del archivo · fecha de votación' : news.milestone ?? newsTypes[news.kind]}</span> : <span>{vote.stage}</span>}
       <CardDate date={news?.date ?? vote.date}/>
-      {newNewsEntry && <span className="news-new-entry" title="Ficha incorporada al catálogo disponible desde tu referencia local, aún sin consultar.">Nueva</span>}
+      {seenNewsEntry ? <span className="news-seen-entry" title="Ficha abierta o marcada como consultada en este navegador.">Ya vista</span> :
+        newNewsEntry && <span className="news-new-entry" title="Ficha incorporada al catálogo disponible desde tu referencia local, aún sin consultar.">Nueva</span>}
     </div>
     <CardTopic vote={vote}/>
     {news && content ? <NewsCardContent item={news} vote={vote} summary={content} showDescription={isVoteEvent}
