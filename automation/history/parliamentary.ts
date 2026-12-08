@@ -134,6 +134,13 @@ export async function acquireParliament(client: SourceClient, state: State, toda
   for (let index = 0; index < limit; index += 1) {
     queueDetails();
     const slot=dailySlot(index,today);
+    // Dentro del mismo carril, tipo, año e intentos, preferir documentos que
+    // pueden resolver la admisión o el contenido esencial de un acto pendiente.
+    const usefulDossiers = new Set(Object.values(state.jobs).flatMap(job => {
+      if (!job.vote || !job.dossier || registerScope(job.vote).state === 'excluded') return [];
+      return registerScope(job.vote).state === 'pending' || !job.vote.detailUrl || (!job.vote.initiativeObject && !job.vote.publicationExcerpt) ? [job.dossier] : [];
+    }));
+    const usefulDocument = (job: Checkpoint) => (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && job.dossier && usefulDossiers.has(job.dossier) ? 0 : 1;
     const next = Object.values(state.jobs).filter((job) => {
       if (!job.kind.startsWith('congress') || attempted.has(identity(job)) || (job.day && (job.day < SCOPE_START || job.day > today))) return false;
       if (job.attemptedOn === today) return false;
@@ -163,7 +170,7 @@ export async function acquireParliament(client: SourceClient, state: State, toda
       const aLane=dailyLane(a,today),bLane=dailyLane(b,today);
       return (documentsOnly?0:laneRank(a)-laneRank(b))||priority(a)-priority(b)||
         (aLane==='historical'&&bLane==='historical'?slot.yearRank(a.day)-slot.yearRank(b.day):0)||
-        a.attempts-b.attempts||
+        a.attempts-b.attempts||usefulDocument(a)-usefulDocument(b)||
         (aLane==='current'&&bLane==='current'?(b.day??'').localeCompare(a.day??''):(a.day??'').localeCompare(b.day??''))||
         identity(a).localeCompare(identity(b));
     })[0];
