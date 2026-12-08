@@ -232,10 +232,11 @@ for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'ligh
         return [...range.getClientRects()].every(r=>r.left>=bounds[i]!.left-1&&r.right<=bounds[i]!.right+1&&r.bottom<=bounds[i]!.bottom+1);
       });
       return {textFits, sameRow:bounds.every(b=>b.height>=44&&Math.round(b.top)===Math.round(bounds[0]!.top)),
+        equalWidth:bounds.every(b=>Math.abs(b.width-bounds[0]!.width)<1),
         emphasized:getComputedStyle(buttons[2]!).backgroundColor!==getComputedStyle(buttons[0]!).backgroundColor,
         rangeBelow:el.nextElementSibling!.getBoundingClientRect().top>=el.getBoundingClientRect().bottom};
     });
-    expect(layout).toEqual({textFits:true,sameRow:true,emphasized:true,rangeBelow:true});
+    expect(layout).toEqual({textFits:true,sameRow:true,equalWidth:true,emphasized:true,rangeBelow:true});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state','loading');
     await page.screenshot({path:info.outputPath('novedades-'+width+'-'+scheme+'.png')});
