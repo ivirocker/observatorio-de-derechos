@@ -137,6 +137,13 @@ jobs:
           npm run history:parliament -- 40
           npm run history:boe-review -- 20
           node -e 'const p = require("./public/data/congress/index.json"); console.log("Registro oficial: " + p.years.reduce((total, year) => total + year.count, 0) + " votaciones · Consulta del " + p.checkedOn);' >> "$GITHUB_STEP_SUMMARY"
+      - name: Planificar fichas y trabajo pendiente sin consultas adicionales
+        if: github.event_name == 'schedule' || inputs.operation == 'update' || inputs.operation == 'backfill'
+        timeout-minutes: 1
+        continue-on-error: true
+        run: |
+          npm --silent run ai -- plan-productivity > "$RUNNER_TEMP/productivity.json"
+          node -e 'const p=require(process.argv[1]); console.log("## Productividad editorial"); console.log(JSON.stringify(p.counts)); for(const c of p.candidates.filter(c=>c.action==="scope-review" && (c.auditor==="eligible-for-triage"||c.auditor==="possible-new-material")).slice(0,12)) console.log("- "+c.id+" · "+c.action+" · "+c.auditor);' "$RUNNER_TEMP/productivity.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Comprobar respuesta real de las fuentes de votación
         if: inputs.operation == 'backfill' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[backfill]'))
         run: |
@@ -149,7 +156,7 @@ jobs:
         continue-on-error: true
         run: |
           npm --silent run ai -- select-catalog > "$RUNNER_TEMP/catalog-review.json"
-          node -e 'const p=require(process.argv[1]); console.log("Sin comparaciones BOE elegibles; fichas elegibles: " + p.eligible + "; seleccionadas: " + p.ids.length);' "$RUNNER_TEMP/catalog-review.json" >> "$GITHUB_STEP_SUMMARY"
+          node -e 'const p=require(process.argv[1]); console.log("Sin comparaciones BOE elegibles; fichas elegibles: " + p.eligible + "; seleccionadas: " + p.ids.length + "; material idéntico aplazado: " + (p.deferredIdentical ?? 0));' "$RUNNER_TEMP/catalog-review.json" >> "$GITHUB_STEP_SUMMARY"
           if [[ $(jq '.ids | length' "$RUNNER_TEMP/catalog-review.json") -gt 0 ]]; then
             echo 'candidate=true' >> "$GITHUB_OUTPUT"
             echo "kind=$(jq -r '.kind' "$RUNNER_TEMP/catalog-review.json")" >> "$GITHUB_OUTPUT"

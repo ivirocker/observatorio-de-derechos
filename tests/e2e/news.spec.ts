@@ -444,3 +444,16 @@ test('Una votación reciente alinea su tarjeta y sus acciones, sin ampliar la p�
   await expect(page.locator('.news-other')).toHaveJSProperty('open',true);
   await expect(page.getByRole('button',{name:'Últimos 90 días',exact:true})).toHaveAttribute('aria-pressed','true');
 });
+
+test('Los dos desplegables de Novedades solo muestran el borde de su encabezado', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('./#/novedades');
+  for(const name of ['news-feature','news-other']){
+    const panel=page.locator('details.'+name);
+    const summary=panel.locator(':scope > summary');
+    await expect(summary).toBeVisible();
+    await expect(panel).toHaveCSS('border-top-width','0px');
+    await expect(summary).toHaveCSS('border-top-width','1px');
+    await expect(summary).toBeVisible();
+  }
+});

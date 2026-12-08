@@ -218,3 +218,4 @@ Usar filas con separadores, icono discreto y título como enlace. Distinguir «A
 El cuerpo del desplegable tiene un margen interior común para sus títulos, notas y líneas. Las dos fechas van en líneas propias hasta 460 px; el enlace a todas las correcciones se separa de la acción principal. Se conservan el orden, la etiqueta de lectura y las fuentes.
 
 El acceso «Otros cambios» se alinea con el selector de periodos; muestra su recuento en un distintivo y conserva foco, periodo y apertura. En el listado de votaciones recientes, el contenido y las acciones de fechas y compartir comparten borde y guía interior, sin modificar la navegación ni los datos.
+Los encabezados de ambos desplegables conservan su propio borde; no llevan un separador exterior pegado.
