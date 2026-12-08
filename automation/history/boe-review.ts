@@ -11,8 +11,11 @@ import { madridDay } from './period.ts';
 
 const directory = 'data/history';
 const file = 'boe-review.json';
-type Checkpoint = {
+export type Checkpoint = {
   attempts: number; attemptedOn: string; error?: string; consecutiveFailures?: number;
+  errorStage?: 'metadata' | 'analysis';
+  original?: { source: SourceReference; summarySource: SourceReference; title: string; published: string; rank: string | null };
+  originalError?: string;
   metadata?: { source: SourceReference; rank: string | null; published: string | null; consolidated: string | null };
   analysis?: { source: SourceReference; subjects: string[]; previous: string[]; following: string[] };
 };
@@ -50,6 +53,30 @@ async function inventory() {
   }
   if (!archivedThrough) throw new Error('No se encuentra el inventario histórico del BOE.');
   return { candidates, years, archivedThrough };
+}
+
+/** Reserve at most two of the existing logical slots for one eligible 404.
+ * Keep a slot for a new publication; preserve the consolidated-service error even after original recovery. */
+export function planBoeReview(ordered: readonly BoeCandidate[], items: Readonly<Record<string, Checkpoint>>, recent: ReadonlySet<string>, remaining: number) {
+  const fresh = ordered.find(({ id }) => recent.has(id) && !items[id]?.error);
+  const batch = fresh ? [fresh, ...ordered.filter(({ id }) => id !== fresh.id)] : [...ordered];
+  const recovery = remaining >= 3 ? batch.find(({ id }) => items[id]?.error === 'http-404' && !items[id]?.metadata && !items[id]?.original) : undefined;
+  return { normal: batch.filter(({id}) => id !== recovery?.id).slice(0, Math.max(0, remaining - (recovery ? 2 : 0))), recovery };
+}
+
+export async function recoverBoeOriginal(entry: Checkpoint, candidate: BoeCandidate, today: string, boe: Pick<ReturnType<typeof createBoeConnector>, 'original'>) {
+  entry.attempts += 1;
+  entry.attemptedOn = today;
+  try {
+    const { source, data } = await boe.original(candidate.day,candidate.id);
+    // This is a distinct original publication, not evidence that consolidated legislation exists or is in force.
+    entry.original = { source, summarySource: data.summarySource, title: data.metadata.title, published: candidate.day, rank: data.metadata.rank?.code ?? null };
+    delete entry.originalError;
+    // The existing 404 and consecutive failures still apply to the consolidated-service task.
+  } catch (error) {
+    entry.originalError = error instanceof SourceError ? error.category + (error.status ? '-' + error.status : '') : 'format';
+    entry.consecutiveFailures = (entry.consecutiveFailures ?? 1) + 1;
+  }
 }
 
 export async function reviewBoe(limit: number) {
@@ -95,9 +122,8 @@ export async function reviewBoe(limit: number) {
     return priority(b.id) - priority(a.id) || b.rank - a.rank || Number(b.amendment) - Number(a.amendment) || a.day.localeCompare(b.day);
   });
   const remaining = limit - spent;
-  const fresh = ordered.find(({ id }) => recent.has(id) && !items[id]?.error);
-  const batch = fresh ? [fresh, ...ordered.filter(({ id }) => id !== fresh.id)] : ordered;
-  for (const { id } of batch.slice(0, remaining)) {
+  const { normal, recovery } = planBoeReview(ordered,items,recent,remaining);
+  for (const { id } of normal) {
     const entry = items[id] ?? { attempts: 0, attemptedOn: today };
     entry.attempts += 1;
     entry.attemptedOn = today;
@@ -112,13 +138,26 @@ export async function reviewBoe(limit: number) {
           previous: references(data.previous), following: references(data.following) };
       }
       delete entry.error;
+      delete entry.errorStage;
       entry.consecutiveFailures = 0;
     } catch (error) {
       entry.consecutiveFailures = (entry.consecutiveFailures ?? 0) + 1;
       entry.error = error instanceof SourceError ? error.category + (error.status ? '-' + error.status : '') : 'format';
+      entry.errorStage = entry.metadata ? 'analysis' : 'metadata';
     }
     items[id] = entry;
   }
+  if (recovery) {
+    const entry = items[recovery.id];
+    if (!entry) throw Error('Punto de control de recuperación ausente.');
+    await recoverBoeOriginal(entry,recovery,today,boe);
+  }
+  console.error('BOE PRODUCTIVITY', JSON.stringify({
+    originalRecovered: Object.values(items).filter(entry=>entry.original).length,
+    consolidated404: Object.values(items).filter(entry=>entry.error==='http-404').length,
+    originalBlocked: Object.values(items).filter(entry=>entry.originalError).length,
+    formatPending: Object.values(items).filter(entry=>entry.error==='format').length,
+  }));
   const byYear = [...yearRows.values()].sort((a, b) => a.year.localeCompare(b.year)).map((row) => {
     const records = [...candidates.values()].filter(({ day }) => day.startsWith(row.year + '-')).flatMap(({ id }) => items[id] ?? []);
     return { ...row, metadata: records.filter(({ metadata }) => metadata).length, analyses: records.filter(({ analysis }) => analysis).length,
