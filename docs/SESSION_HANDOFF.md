@@ -543,3 +543,7 @@ Se retiran controles de filtros, el literal de la zona y los dos avisos de la ca
 ## Otros cambios y periodos legibles (2026-12-07)
 
 Novedades separa votaciones celebradas de «Otros cambios», cerrado inicialmente y con el mismo intervalo. Destaca correcciones solo con asuntos, enmiendas o recuentos documentados; conserva rutas de archivo, correcciones y hechos compartidos. Las fechas originales y de incorporación no se sustituyen. Fuentes agrupa actividad, horarios y cola; Metodología explica las fechas y etiquetas. Los periodos son filas en móvil con selección visible y pasan a tres columnas en pantallas amplias. No hubo cambios en catálogos, adquisición ni Auditor.
+
+## Selector de periodos en una fila (2026-12-08)
+
+En «Últimas votaciones», 7, 30 y 90 días tienen sus textos completos en una fila. Solo el rango seleccionado se muestra debajo, con sus fechas inclusivas. No cambia la selección de 30 días por defecto, el rango compartido con «Otros cambios», ni se modifica el catálogo o la adquisición.
