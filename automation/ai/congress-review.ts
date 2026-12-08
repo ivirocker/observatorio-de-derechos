@@ -47,9 +47,15 @@ export async function recordCongressReview(reportFile: string, directory: string
   const report = object(JSON.parse(await readFile(reportFile,'utf8')),'informe parlamentario');
   if (!Array.isArray(report.results) || report.results.length > 2) throw Error('Lote parlamentario inválido.');
   const results = new Map<string,string>();
+  const outcomes: Record<string,number> = {};
+  const countOutcome = (status: string) => { outcomes[status] = (outcomes[status] ?? 0) + 1; };
   for (const raw of report.results) {
     const item = object(raw,'resultado parlamentario');
-    if (item.status !== 'pending-editorial-review' && item.status !== 'cached') continue;
+    if (item.status !== 'pending-editorial-review' && item.status !== 'cached') {
+      const status = typeof item.status === 'string' && ['planned','pending-configuration','pending-quota','pending-provider','pending-source','pending-material','pending-validation','pending-lock'].includes(item.status) ? item.status : 'unknown-status';
+      countOutcome(status);
+      continue;
+    }
     if (typeof item.id !== 'string' || typeof item.cacheKey !== 'string' || !/^[a-f0-9]{64}$/.test(item.cacheKey) || results.has(item.id)) throw Error('Identidad del resultado incoherente.');
     results.set(item.id,item.cacheKey);
   }
@@ -63,8 +69,11 @@ export async function recordCongressReview(reportFile: string, directory: string
     if (record.taskId!==id || record.cacheKey!==cacheKey || record.revision!==editorialRevision ||
         record.draftHash!==createHash('sha256').update(JSON.stringify(record.draft)).digest('hex')) throw Error('Borrador incoherente.');
     const aiExcerpt = checkedCongressExcerpt(row,record.draft,today);
-    if (aiExcerpt) updated.push({...row,aiExcerpt});
+    if (aiExcerpt) { updated.push({...row,aiExcerpt}); countOutcome('excerpt-added'); }
+    else countOutcome('no-eligible-literal-excerpt');
   }
   if (updated.length) await publishCongressRegister(updated,today);
-  return {selected:report.results.length,documentaryExcerptsAdded:updated.length};
+  const accounted = Object.values(outcomes).reduce((sum,n)=>sum+n,0);
+  if (accounted < report.results.length) outcomes['identity-not-available'] = report.results.length-accounted;
+  return {selected:report.results.length,documentaryExcerptsAdded:updated.length,outcomes};
 }
