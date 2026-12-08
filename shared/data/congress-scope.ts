@@ -8,7 +8,7 @@ export const scopeReviewedOn='2026-12-05';
 export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
   "congreso-15-20260916-s198-v17": {
     "state": "included",
-    "reason": "Ayudas económicas y laborales en Ceuta: Establecer medidas extraordinarias de apoyo económico y laboral, entre ellas bonificaciones de cotizaciones del 75% en determinados sectores y prestación extraordinaria de cese de actividad del 70% de la base reguladora."
+    "reason": "Ayudas económicas y laborales en Ceuta: bonificaciones de cotización para determinados sectores de Ceuta y Melilla y prestación extraordinaria de cese de actividad para autónomos de Ceuta."
   },
   "congreso-15-20260916-s198-v20": {
     "state": "included",
@@ -32,7 +32,7 @@ export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
   },
   "congreso-15-20260910-s196-v3": {
     "state": "included",
-    "reason": "Nacionalidad española de personas saharauis: Establecer una vía de adquisición de la nacionalidad para personas saharauis nacidas bajo administración española y reducir a dos años el plazo de residencia para nacionales saharauis en el artículo 22 del Código Civil."
+    "reason": "Nacionalidad española de personas saharauis: vía de solicitud por carta de naturaleza para personas nacidas en el Sáhara Occidental antes del 29 de septiembre de 1977, con requisitos probatorios."
   },
   "congreso-15-20260910-s196-v16": {
     "state": "included",
