@@ -208,3 +208,7 @@ El selector de periodo mantiene los tres botones en una fila, con selección vis
 ## Reflujo con letra ampliada (publicado 2026-12-07)
 
 Los controles iconográficos de cabecera conservan blancos táctiles mínimos de 44 px y no duplican su caja al duplicar la letra. La marca y los márgenes estrechos se acotan, y el contador de novedades participa en el flujo de navegación para no cubrir el icono. La lectura puede replegarse sin recortar contenido. [Auditoría y límites](RESPONSIVE_AUDIT.md). Matriz de tres motores validada 180/180 y publicación HTTPS verificada mediante PR 64.
+
+## Otros cambios en filas compactas (2026-12-08)
+
+Usar filas con separadores, icono discreto y título como enlace. Distinguir «Añadida» de «Votada» con fechas semánticas. Mantener el cuerpo principal para votaciones recientes y ofrecer un acceso al bloque secundario sin desplazarlo. Reutiliza superficies y contraste de ambos temas, y se comprueba a 320 px con el texto al 200 %.
