@@ -1,4 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { editorialFingerprint, deferIdenticalEditorialAttempt, loadEditorialAttempts, saveEditorialAttempts } from '../../automation/ai/congress-attempts.ts';
+import type { EditorialTask } from '../../automation/ai/editorial-contract.ts';
 import { planBoeReview, recoverBoeOriginal, type Checkpoint } from '../../automation/history/boe-review.ts';
 import { auditorTriage, congressProductivity, materialEvidenceDay, prioritizeCongressAi, type ProductivityCandidate } from '../../automation/ai/productivity.ts';
 import { loadCongressRows } from '../../automation/ai/congress-review.ts';
@@ -71,6 +76,33 @@ describe('productividad sin ampliar cuotas', () => {
     expect(ids).not.toContain('d');
     expect(new Set(ids).size).toBe(2);
     expect(prioritizeCongressAi(items,today,dailyCatalogReviewIds,0)).toEqual([]);
+  });
+
+  it('aplaza siete días solo los intentos improductivos con evidencia idéntica', () => {
+    const task: EditorialTask = {id:'congreso-15-20261207-s1-v1',kind:'parliamentary',articles:[],collectives:[],sources:[],excerpts:[]};
+    const attempt = {fingerprint:editorialFingerprint(task),day:today,outcome:'pending-validation' as const};
+    expect(deferIdenticalEditorialAttempt(attempt,task,today)).toBe(true);
+    expect(deferIdenticalEditorialAttempt(attempt,task,'2026-12-14')).toBe(true);
+    expect(deferIdenticalEditorialAttempt(attempt,task,'2026-12-15')).toBe(false);
+    expect(deferIdenticalEditorialAttempt(attempt,{...task,articles:[{id:'texto',label:'Evidencia nueva'}]},today)).toBe(false);
+  });
+
+  it('persiste únicamente huella, fecha y estado sin modificar los trabajos de adquisición', async () => {
+    const folder = await mkdtemp(join(tmpdir(),'observatorio-productivity-'));
+    const file = join(folder,'acquisition.json');
+    const id = 'congreso-15-20261207-s1-v1';
+    const jobs = {a:{attempts:1}};
+    const attempt = {fingerprint:'a'.repeat(64),day:today,outcome:'no-eligible-literal-excerpt' as const};
+    try {
+      await writeFile(file,JSON.stringify({schemaVersion:1,jobs}));
+      expect(await loadEditorialAttempts(file)).toEqual({});
+      await saveEditorialAttempts(file,new Map([[id,attempt]]));
+      expect(await loadEditorialAttempts(file)).toEqual({[id]:attempt});
+      expect(JSON.parse(await readFile(file,'utf8')).jobs).toEqual(jobs);
+      await saveEditorialAttempts(file,new Map([[id,null]]));
+      expect(await loadEditorialAttempts(file)).toEqual({});
+      expect(JSON.parse(await readFile(file,'utf8')).jobs).toEqual(jobs);
+    } finally { await rm(folder,{recursive:true,force:true}); }
   });
 
   it('clasifica el registro real ya adquirido sin red ni admisión automática', async () => {
