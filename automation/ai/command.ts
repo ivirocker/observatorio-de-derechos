@@ -8,6 +8,7 @@ import { createBoeConnector } from '../sources/boe.ts';
 import { createSourceClient } from '../sources/http.ts';
 import { validatePublicData } from '../validation/public-data.ts';
 import { congressReviewTask, loadCongressRows, recordCongressReview } from './congress-review.ts';
+import { congressAcquisitionState, deferIdenticalEditorialAttempt, loadEditorialAttempts } from './congress-attempts.ts';
 import { congressProductivity, loadAuditStates, prioritizeCongressAi } from './productivity.ts';
 import { runEditorialBatch } from './batch.ts';
 import type { BatchResult } from './batch.ts';
@@ -29,21 +30,29 @@ export function dailyCatalogReviewIds(ids: readonly string[], day: string, limit
 }
 
 export async function aiCommand(args: string[]) {
-  if (args.length === 2 && args[0] === 'record-congress' && args[1]) return recordCongressReview(args[1],state);
+  if (args.length === 2 && args[0] === 'record-congress' && args[1]) return recordCongressReview(args[1],state,congressAcquisitionState);
   if (args.length === 1 && args[0] === 'plan-productivity') {
     return congressProductivity(await loadCongressRows(), madridDay(), await loadAuditStates());
   }
   if (args.length === 1 && args[0] === 'select-catalog') {
     const dataset = await validatePublicData();
     const day = new Date().toISOString().slice(0, 10);
-    const plan = congressProductivity(await loadCongressRows(), madridDay());
-    const parliament = plan.candidates.filter(item => item.aiEligible);
-    if (parliament.length) return {day,kind:'congress',ids:prioritizeCongressAi(parliament,madridDay(),(ids,_today,limit)=>dailyCatalogReviewIds(ids,day,limit)),eligible:parliament.length};
+    const today = madridDay();
+    const rows = await loadCongressRows();
+    const plan = congressProductivity(rows,today);
+    const attempts = await loadEditorialAttempts();
+    const tasks = new Map(rows.flatMap(row=>{const task=congressReviewTask(row);return task?[[task.id,task] as const]:[];}));
+    const parliament = plan.candidates.filter(item => {
+      const task = tasks.get(item.id);
+      return item.aiEligible && task && !deferIdenticalEditorialAttempt(attempts[item.id],task,today);
+    });
+    const deferredIdentical = tasks.size-parliament.length;
+    if (parliament.length) return {day,kind:'congress',ids:prioritizeCongressAi(parliament,today,(ids,_today,limit)=>dailyCatalogReviewIds(ids,day,limit)),eligible:parliament.length,deferredIdentical};
     const eligible = dataset.shards.flatMap(({ changes }) => changes).flatMap(({ id }) => {
       const task = catalogTask(dataset, id);
       return task && canSendMaterial(task) ? [id] : [];
     });
-    return { day, kind:'catalog', ids: dailyCatalogReviewIds(eligible, day), eligible: eligible.length };
+    return { day, kind:'catalog', ids: dailyCatalogReviewIds(eligible, day), eligible: eligible.length, deferredIdentical };
   }
   const { positionals, values } = parseArgs({
     args, allowPositionals: true, options: { live: { type: 'boolean' }, boe: { type: 'string' }, congress: { type: 'boolean' } },
