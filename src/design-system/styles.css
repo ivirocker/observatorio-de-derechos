@@ -78,7 +78,7 @@ body { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.55; }
 .initiative-states > section { background: var(--paper); border: 1px solid var(--line); border-block-start: 3px solid var(--control-line); padding: 1.15rem; }
 .initiative-states > section:last-child { border-block-start-color: var(--accent); background: var(--accent-wash); }
 .initiative-states h3, .record-effect h3 { margin-block-end: .6rem; }
-.record-disclosure { border-block-start: 1px solid var(--line); padding-block: .35rem; margin-block: .5rem; }
+.record-disclosure { margin-block: .85rem; min-inline-size: 0; }
 .record-disclosure summary { min-block-size: 2.75rem; padding: .6rem .15rem; color: var(--accent); font-weight: 650; }
 .record-disclosure caption { text-align: start; padding: .6rem; font-weight: 650; }
 .record-metadata, .record-vote-meaning {
@@ -284,8 +284,8 @@ main { flex: 1; min-block-size: calc(100dvh - 4.65rem); }
 .vote-search { background: var(--paper); border: 1px solid var(--line); padding: clamp(.85rem, 2.5vw, 1.65rem); margin-block: 1rem; border-radius: .45rem; }
 .vote-search-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .vote-search summary { min-height: 2.75rem; padding-block: .62rem; font-weight: 650; color: var(--accent); cursor: pointer; }
-.vote-more-filters { margin-top: .35rem; }
-.vote-more-filters .filter-grid { margin-top: .35rem; align-items: start; }
+.vote-more-filters { margin-block-start: .85rem; }
+.vote-more-filters .filter-grid { margin-block-start: .85rem; align-items: start; }
 .vote-filter-query { grid-column: 1 / -1; }
 .vote-filter-with-help { min-inline-size: 0; }
 .vote-filter-with-help .vote-topic-help { margin: .35rem 0 0; }
@@ -581,7 +581,8 @@ summary:hover { text-decoration: underline; }
 .right-stage h3 { margin-block-end: .55rem; }
 .right-stage p { margin: 0; }
 .right-section .source-links a, .right-detail .evidence-list li > a, .right-stage .source-links a { display: flex; align-items: center; min-block-size: 2.75rem; }
-.right-disclosure { border-block-start: 1px solid var(--line); padding: .15rem 0; }
+/* El encabezado del desplegable ya tiene su propio borde. */
+.right-disclosure { min-inline-size: 0; }
 .right-disclosure summary { min-block-size: 2.75rem; padding-inline: .1rem; }
 .right-disclosure p { max-inline-size: var(--measure); }
 .right-stage .right-disclosure, .right-summary .right-disclosure { margin-block-start: .65rem; font-size: .88rem; }
@@ -878,12 +879,12 @@ summary:hover { text-decoration: underline; }
 .comparison-share-button { min-block-size: 44px; margin-inline-start: auto; }
 .comparison-share-feedback input { min-inline-size: 0; text-overflow: ellipsis; font-size: 1rem; }
 .comparison-copy-feedback { color: var(--vote-indigo); font-size: .85rem; font-weight: 650; margin: .25rem 0; }
-.comparison-edit { align-items: flex-start; }
+.comparison-edit { align-items: flex-start; gap: .6rem .65rem; margin-block-start: .75rem; }
 .comparison-edit .comparison-control { margin: 0; padding: 0; min-inline-size: 0; }
 .comparison-control[open] { flex: 1 0 100%; }
 .comparison-control summary, .comparison-overview summary, .comparison-ballot-details summary, .comparison-tally summary { min-block-size: 44px; padding-block: .6rem; cursor: pointer; }
 .comparison-control summary { padding-inline: .5rem; }
-.comparison-filter-fields, .comparison-groups-picker { padding: .35rem .5rem .7rem; }
+.comparison-filter-fields, .comparison-groups-picker { padding: .7rem .5rem; }
 .comparison-active-criteria { align-self: center; color: var(--muted); font-size: .83rem; margin: 0; overflow-wrap: anywhere; }
 .comparison-filter-count { margin-inline-start: .4rem; padding: .12rem .34rem; border-radius: .3rem; background: var(--canvas); font-size: .75rem; font-variant-numeric: tabular-nums; color: var(--muted); }
 .comparison-groups-picker { min-inline-size: 0; border: 0; margin: .2rem 0 0; }
@@ -1024,8 +1025,10 @@ summary:hover { text-decoration: underline; }
 .personal-topic-note { font-size:.85rem; }
 .personal-topic-options { margin-block-start:.8rem; }
 .personal-data { margin-block-start:1.35rem; }
-.personal-data > summary { min-block-size:2.75rem; padding-block:.45rem; color:var(--vote-indigo); }
+.personal-data > summary { min-block-size:2.75rem; color:var(--vote-indigo); }
+.personal-data-body { margin-block-start: .7rem; padding: clamp(.85rem,2.1vw,1.2rem); }
 .personal-data-body > p { max-inline-size:65ch; }
+.personal-data-body > p:first-child { margin-block-start: 0; }
 .personal-delete { border-block-start:1px solid var(--line); margin-block-start:.85rem; padding-block-start:.65rem; }
 .personal-participation > h2 { margin-block-end:.6rem; }
 .personal-section { margin-block:1.4rem; }
@@ -1082,8 +1085,10 @@ summary:hover { text-decoration: underline; }
 .vote-brief .citizen-summary-facts dd{margin-inline:0}
 .vote-brief-sources{display:flex;flex-wrap:wrap;column-gap:1rem}
 .vote-brief-sources a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap:anywhere}
-.vote-detail .vote-more>summary{min-height:2.75rem;padding-block:.65rem;color:var(--vote-indigo);font-weight:700;cursor:pointer}
-.vote-more-body{margin-block-start:.65rem;min-width:0}
+.vote-detail .vote-more { margin-block-start: clamp(1.45rem, 3.5vw, 2rem); }
+.vote-detail .vote-more > summary { color: var(--vote-indigo); font-weight: 700; }
+.vote-more-body { margin-block-start: 1rem; min-inline-size: 0; }
+.vote-more-body > section:first-child > h2 { margin-block-start: 0; }
 .vote-audit-reading a,.vote-law-timeline a{overflow-wrap:anywhere}
 .vote-detail .vote-distribution-bar:not(.group-distribution-bar){height:1rem}
 .vote-law-timeline{margin-block:1.2rem;padding:.85rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper)}
@@ -1311,7 +1316,6 @@ summary:hover { text-decoration: underline; }
 .vote-card > *, .vote-detail :is(.vote-brief, .vote-more-body, .vote-result, .vote-legal-item, .vote-law-timeline, .congress-tally > div, .vote-legal-dates > div) { min-inline-size: 0; max-inline-size: 100%; }
 .vote-detail :is(.vote-brief-sources a, .vote-legal-label, .vote-decision, .vote-formal-outcome, .right-disclosure > summary) { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 .vote-detail .vote-topic-mark > :not(svg), .vote-card .card-meta > *, .vote-card .card-facts > * { min-inline-size: 0; }
-.vote-detail .vote-more > summary { padding-inline: .5rem; }
 .vote-detail .congress-tally > div { padding-inline: clamp(.45rem, 1.8vw, .9rem); }
 @media (max-width: 600px) {
   .vote-card { padding-inline: .95rem; }
@@ -1392,7 +1396,6 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 }
 .news-selected-range { margin: 0 auto .8rem; color: var(--muted); text-align: center; font-size: .86rem; font-variant-numeric: tabular-nums; }
 .news-period-empty { margin-block: .8rem; }
-.news-feature, .news-other { border-block-start: 0; padding-block-start: 0; }
 .news-feature { margin-block-start: .55rem; }
 .news-other { margin-block-start: 1.05rem; padding-block-end: 0; }
 .news-other > summary { min-block-size: 44px; }
@@ -1555,7 +1558,7 @@ section.news-secondary { border-block-start: 1px solid var(--line); padding-bloc
 :root:not([data-theme='dark']) .primary-nav-link[aria-current] {
   box-shadow: inset 0 -2px 0 var(--vote-indigo);
 }
-:root:not([data-theme='dark']) :is(.comparison-options, .personal-data, .vote-more) {
+:root:not([data-theme='dark']) :is(.comparison-options, .personal-data-body) {
   border-color: var(--control-line);
 }
 
@@ -1656,7 +1659,7 @@ main .field select:hover { border-color: var(--vote-indigo); }
 .news-vote-entry .news-card-sources { border-block-start: 0; margin-block-start: .45rem; }
 .news-vote-entry .news-card-cta { margin-block-start: 0; padding-block-start: .4rem; }
 .news-vote-actions {
-  display: grid; gap: .3rem; min-inline-size: 0; padding: .55rem var(--news-vote-inset) .65rem;
+  display: grid; gap: .5rem; min-inline-size: 0; padding: .55rem var(--news-vote-inset) .65rem;
   border-block-start: 1px solid var(--line);
 }
 .news-vote-actions .news-trace { margin: 0; padding: 0; border-block-start: 0; }
@@ -1665,7 +1668,7 @@ main .field select:hover { border-color: var(--vote-indigo); }
 .news-feature > .news-chronology .news-day-heading { margin-block: .9rem .5rem; padding-inline: .15rem; }
 
 .news-other-list { list-style: none; padding: 0; margin: .85rem 0 0; }
-.news-other-list > li { border-block-start: 1px solid var(--line); }
+.news-other-list > li + li { border-block-start: 1px solid var(--line); }
 .news-other-row { padding-block: .7rem; min-inline-size: 0; }
 .news-other-entry {
   display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start;
@@ -1705,7 +1708,7 @@ main .field select:hover { border-color: var(--vote-indigo); }
 }
 .vote-related-context h2 { margin: 0 0 .45rem; font-size: clamp(1.15rem,3vw,1.45rem); line-height: 1.3; }
 .vote-related-context ul { list-style: none; margin: 0; padding: 0; }
-.vote-related-context li + li { border-block-start: 1px solid var(--line); padding-block-start: .6rem; }
+.vote-related-context li + li { margin-block-start: .7rem; border-block-start: 1px solid var(--line); padding-block-start: .7rem; }
 .vote-related-context li p { margin: .45rem 0 0; line-height: 1.45; }
 .vote-related-context a {
   display: flex; flex-wrap: wrap; align-items: center; column-gap: .55rem; min-block-size: 44px;
