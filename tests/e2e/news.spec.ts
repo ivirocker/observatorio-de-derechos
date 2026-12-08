@@ -391,3 +391,25 @@ test('Otros cambios mantiene las fechas legibles en móvil oscuro con texto gran
     return [...text.getClientRects()].every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.bottom<=box.bottom+1);
   }))).toBe(true);
 });
+
+test('Otros cambios alinea las líneas dentro del panel y separa las fechas en móvil', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.clock.setFixedTime(new Date('2026-12-08T12:00:00Z'));
+  await page.goto('./#/novedades');
+  await page.getByRole('button',{name:/Ir a otros cambios/}).click();
+  const panel=page.locator('.news-other');
+  const group=panel.getByRole('region',{name:'Incorporaciones históricas'});
+  const first=group.locator('.news-other-list > li').first();
+  await expect(first.locator('time')).toHaveCount(2);
+  expect(await panel.evaluate(el=>{
+    const rect=(sel:string)=>el.querySelector(sel)!.getBoundingClientRect();
+    const card=rect('.news-other-body'),heading=rect('h3'),rule=rect('section li'),description=rect('section .news-meta');
+    const [added,voted]=[...el.querySelectorAll('li:first-child time')].map(e=>e.getBoundingClientRect());
+    const all=rect('.news-other-more button'), history=rect('.news-other-history');
+    return [heading.left-card.left>=12,heading.left===rule.left,rule.left===description.left,
+      heading.top-card.top>=12, voted.top>=added.bottom,history.top-all.bottom>=10];
+  })).toEqual([true,true,true,true,true,true]);
+  await page.getByRole('button',{name:'Últimos 7 días',exact:true}).click();
+  await expect(panel).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+});

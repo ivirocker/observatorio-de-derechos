@@ -293,16 +293,18 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
       if(event.target===event.currentTarget)setOtherOpen(event.currentTarget.open);
     }}>
       <summary ref={otherSummaryRef}><h2>Otros cambios</h2></summary>
-      {pending ? <p className="vote-source-note" role="status">Cargando otros cambios…</p> : otherItems.length===0 &&
-        <p>No hay otros cambios destacados publicados en este periodo.</p>}
-      {otherKinds.map(value=>otherItems.some(item=>item.kind===value) && <section key={value} aria-labelledby={'news-other-'+value}>
-        <h3 id={'news-other-'+value}>{value==='legal'?'Cambios legales documentados':value==='historical'?'Incorporaciones históricas':'Correcciones relevantes'}</h3>
-        {value==='historical'&&<p className="news-meta">Votaciones antiguas añadidas al Observatorio.</p>}
-        {value==='correction'&&<p className="news-meta">Aclaraciones del asunto, del texto votado o del recuento. No son cambios de ley.</p>}
-        {renderOther(value)}
-      </section>)}
-      {news.partial && !pending && <p className="vote-source-note">Pueden faltar incorporaciones o correcciones del historial.</p>}
-      {matching.some(item=>item.kind==='correction') && <a className="button" href={withParams(paths.news,{days:query.days,type:'correction'})}>Ver todas las correcciones</a>}
+      <div className="news-other-body">
+        {pending ? <p className="vote-source-note" role="status">Cargando otros cambios…</p> : otherItems.length===0 &&
+          <p className="news-other-note">No hay otros cambios destacados publicados en este periodo.</p>}
+        {otherKinds.map(value=>otherItems.some(item=>item.kind===value) && <section key={value} aria-labelledby={'news-other-'+value}>
+          <h3 id={'news-other-'+value}>{value==='legal'?'Cambios legales documentados':value==='historical'?'Incorporaciones históricas':'Correcciones relevantes'}</h3>
+          {value==='historical'&&<p className="news-meta">Votaciones antiguas añadidas al Observatorio.</p>}
+          {value==='correction'&&<p className="news-meta">Aclaraciones del asunto, del texto votado o del recuento. No son cambios de ley.</p>}
+          {renderOther(value)}
+        </section>)}
+        {news.partial && !pending && <p className="news-other-note">Pueden faltar incorporaciones o correcciones del historial.</p>}
+        {matching.some(item=>item.kind==='correction') && <a className="news-other-history" href={withParams(paths.news,{days:query.days,type:'correction'})}>Ver todas las correcciones</a>}
+      </div>
     </details>}
     <a className="news-sources-link" href={paths.sources}>Ver fuentes y cobertura</a>
   </section>;
