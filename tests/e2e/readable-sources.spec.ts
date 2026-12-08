@@ -54,14 +54,14 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     if (await group.getByRole('table').count()) await expect(group.getByRole('table')).toBeVisible();
     else await expect(group).toContainText('Aún no hay un recuento por grupo documentado');
     await more.locator(':scope > summary').click();
-    const legal = page.getByRole('region', { name: 'Situación jurídica de la medida' });
+    const legal = page.getByRole('region', { name: 'Qué pasó después' });
     await expect(legal).toBeVisible();
     const actualLegal = [...new Set(await legal.locator('.vote-legal-label').allTextContents())].join(' · ');
     expect(actualLegal, link + ' situación jurídica en listado y ficha').toBe(expectedLegal);
     await expect(page.getByText('Estado de la documentación', { exact: true })).toHaveCount(0);
     await expect(page.locator('.vote-topic-mark svg')).toBeVisible();
     if (await page.locator('.vote-audit-reading').count()) individual++;
-    if (await page.locator('.citizen-timeline').count()) await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
+    await expect(more.locator('.vote-related-context')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Resultado de la votación', exact: true })).toBeVisible();
     const layout = await page.locator('.vote-detail').evaluate(node => {
       const title = node.querySelector('h1')!;
@@ -98,7 +98,7 @@ test('el desglose es visible y los detalles se abren con teclado sin cambiar de 
   await expect(tally.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
   await expect(page.getByText('Ver votos por grupo', { exact: true })).toHaveCount(0);
   for (const [label, heading] of [
-    ['Ver detalles', 'Situación jurídica de la medida'],
+    ['Ver detalles', 'Qué pasó después'],
   ]) {
     const control = page.getByText(label!, { exact: true });
     const detailsHeading = page.getByRole('heading', { name: heading!, exact: true });

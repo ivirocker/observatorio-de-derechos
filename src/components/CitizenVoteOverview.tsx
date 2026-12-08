@@ -1,6 +1,6 @@
 import { DetailIcon } from './VoteDetailVisual';
 import type { CitizenVoteSummary, RelatedVote } from '../data/citizen-vote-summary';
-import { formatDate } from '../design-system/format';
+import { shortDate } from '../design-system/format';
 import { votePath, withParams } from '../navigation/routes';
 
 // Highlight only quantities with explicit units. Preserve the full documented sentence verbatim.
@@ -10,7 +10,7 @@ function HighlightedText({ value }: { value: string }) {
     ? <strong className="citizen-quantity" key={index}>{part}</strong> : part)}</>;
 }
 
-export function CitizenVoteOverview({ summary, legalStatus, effect, effectIncludesConsequence }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; effectIncludesConsequence?: boolean }) {
+export function CitizenVoteOverview({ summary, legalStatus, effect, effectIncludesConsequence, affectedSourceTitle }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; effectIncludesConsequence?: boolean; affectedSourceTitle?: string }) {
   return <section className="citizen-summary vote-brief" aria-labelledby="vote-explanation-heading">
     <h2 id="vote-explanation-heading">Qué pasó y qué cambia</h2>
     <p className="citizen-summary-act"><HighlightedText value={summary.outcome} /></p>
@@ -25,7 +25,7 @@ export function CitizenVoteOverview({ summary, legalStatus, effect, effectInclud
         <dt><DetailIcon name="people"/>¿A quién afecta?</dt>
         <dd>{summary.affected}
           {summary.context && <p className="vote-source-note">{summary.context}</p>}
-          {summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource}>Fuente sobre los colectivos</a></p>}
+          {summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource} title={affectedSourceTitle}>Fuente sobre los colectivos</a></p>}
         </dd>
       </div>
     </dl>
@@ -42,23 +42,19 @@ export function VoteExplanationDetails({ summary }: { summary: CitizenVoteSummar
       </div>
       {summary.comparison.result && <p><strong>Resultado:</strong> {summary.comparison.result}</p>}
       <p>{summary.comparison.basis}. La propuesta no equivale al resultado.</p>
-      {summary.comparison.sources?.length ? <ul>{summary.comparison.sources.map((url, index) => <li key={url}><a href={url}>Documento oficial {index + 1}</a></li>)}</ul> : null}
     </div>}
   </>;
 }
 
-type TimelineCurrent = Pick<RelatedVote, 'id' | 'title' | 'date' | 'stage' | 'outcome' | 'decisionLabel'>;
-const outcomeLabels = { approved: 'Acto aprobado', rejected: 'Acto rechazado', unknown: 'Resultado formal pendiente', other: 'Otro resultado' } as const;
-export function RelatedCitizenVotes({ rows, current, back }: { rows: readonly RelatedVote[]; current: TimelineCurrent; back: string }) {
+export function RelatedCitizenVotes({ rows, back }: { rows: readonly RelatedVote[]; back: string }) {
   if (!rows.length) return null;
-  const timeline = [...rows, { ...current, reason: 'Votación que estás consultando' }].sort((a,b) => a.date.localeCompare(b.date) || (a.id === current.id ? 0 : a.id.localeCompare(b.id)));
-  return <section className="citizen-related citizen-timeline" aria-labelledby="citizen-related-heading">
-    <h3 id="citizen-related-heading">Cronología de votaciones documentadas</h3>
-    <p className="vote-source-note">Solo actos vinculados acreditados en el catálogo; no es una cronología legislativa exhaustiva.</p>
-    <ol>{timeline.map(row => <li key={row.id} data-current={row.id === current.id || undefined}>
-      <time dateTime={row.date}>{formatDate(row.date)}</time>
-      {row.id === current.id ? <p className="citizen-timeline-current" aria-current="step">{row.title}</p> : <a href={withParams(votePath(row.id), { volver: back })}>{row.title}</a>}
-      <p>{row.stage} · {row.decisionLabel ?? outcomeLabels[row.outcome]} · {row.reason}</p>
-    </li>)}</ol>
+  return <section className="vote-related-context" aria-labelledby="citizen-related-heading">
+    <h2 id="citizen-related-heading">Votaciones relacionadas</h2>
+    <ul>{rows.map(row=><li key={row.id}>
+      <p>{row.reason}</p>
+      <a href={withParams(votePath(row.id), { volver: back })}>
+        <span>{row.label}</span><time dateTime={row.date}>{shortDate(row.date)}</time>
+      </a>
+    </li>)}</ul>
   </section>;
 }

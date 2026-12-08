@@ -31,11 +31,10 @@ test('abre el resultado de la devolución, su desglose y sus consecuencias legis
   await expect(page.getByRole('row', { name: /^Mixto/ })).toContainText('8');
   await expect(page.getByRole('link', { name: 'Consultar el acta oficial' })).toHaveAttribute('href', /^https:\/\/www\.congreso\.es\//);
   await page.getByText('Ver detalles', { exact: true }).click();
-  await page.locator('.vote-context > summary').click();
   await expect(page.locator('.vote-hero .vote-outcome')).toHaveText('Proyecto rechazado');
-  await expect(page.getByRole('region', { name: 'Impacto por colectivo' }).getByText('Sin efecto jurídico directo', { exact: true })).toBeVisible();
-  await page.getByText('Ver diferencias cuantificadas', { exact: true }).click();
-  await expect(page.getByText('-2,5 horas', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-vote-effect]')).toContainText('no redujo la jornada');
+  await expect(page.locator('.citizen-comparison')).toContainText('40 h');
+  await expect(page.locator('.citizen-comparison')).toContainText('37,5 h');
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Votaciones', exact: true }).click();
   await expect(page).toHaveURL(/#\/parlamento\?q=121%2F000058&group=congreso-xv-popular$/);
   await expect(page.locator('select[name="group"]')).toHaveCount(0);
@@ -166,8 +165,7 @@ for (const width of [320, 360, 390, 800, 1440]) {
     await expect(page.getByRole('heading', { name: 'Votos por grupo parlamentario' })).toBeVisible();
     await expect(page.getByRole('table', { name: 'Recuento por grupo parlamentario' })).toBeVisible();
     await page.getByText('Ver detalles', { exact: true }).click();
-    await page.locator('.vote-context > summary').click();
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.evaluate(async () => document.fonts.ready);
     expect(await page.locator('.congress-tally-panel dt').evaluateAll(labels => labels.map(label => {
       const range = document.createRange();
@@ -188,11 +186,10 @@ test('resumen ciudadano: pensiones y autónomos distinguen decisiones y permiten
   await expect(summary).toContainText('rechazó la convalidación');
   await expect(summary).toContainText('decreto-ley completo');
   await expect(summary.locator('.citizen-quantity').filter({ hasText: '2,8 %' }).first()).toBeVisible();
-  await page.getByText('Ver detalles', { exact: true }).click();
-  await page.getByRole('link', { name: /segundo decreto convalidado/ }).click();
+  await expect(page.locator('.vote-more')).toHaveJSProperty('open',false);
+  await page.getByRole('region',{name:'Votaciones relacionadas'}).getByRole('link', { name: /segundo decreto/ }).click();
   await expect(summary).toContainText('convalidó el real decreto-ley');
-  await page.getByText('Ver detalles', { exact: true }).click();
-  await expect(page.getByRole('link', { name: /primer decreto derogado/ })).toBeVisible();
+  await expect(page.getByRole('region',{name:'Votaciones relacionadas'}).getByRole('link', { name: /primer decreto/ })).toBeVisible();
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await expect(summary).toContainText('convalidó el real decreto-ley');
   await expect(summary).toContainText('1 de enero de 2023');
@@ -210,8 +207,8 @@ test('el trámite auxiliar de autónomos no reaparece mediante su ruta editorial
   await page.goto('./#/parlamento/votaciones/congreso-xiv-196-2');
   await page.getByText('Ver detalles', { exact: true }).click();
   await expect(page.getByText('Estado de la documentación', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('region',{name:'Situación jurídica de la medida'})).toBeVisible();
-  if (await page.locator('.citizen-timeline').count()) await expect(page.locator('.citizen-timeline [aria-current="step"]')).toBeVisible();
+  await expect(page.getByRole('region',{name:'Qué pasó después'})).toBeVisible();
+  await expect(page.locator('.vote-related-context')).toHaveCount(0);
 });
 
 test('la cobertura se consulta desde Acerca del Observatorio, no en la portada',async({page})=>{

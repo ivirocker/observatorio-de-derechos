@@ -29,7 +29,7 @@ for (const width of [320, 390, 1280]) {
           .toHaveAttribute('href', 'https://www.congreso.es/public_oficiales/L14/CONG/BOCG/D/BOCG-14-D-30.PDF#page=5');
       }
       await page.locator('.vote-more > summary').click();
-      await expect(page.getByRole('region', { name: 'Situación jurídica de la medida' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Qué pasó después' })).toBeVisible();
       // The essential-ficha policy permits omission of unsupported complementary comparisons.
       const comparison = page.locator('.citizen-comparison');
       if (await comparison.count()) await expect(comparison).toContainText('Resultado:');

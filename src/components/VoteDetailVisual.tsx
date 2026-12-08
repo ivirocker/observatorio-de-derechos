@@ -4,7 +4,6 @@ import type { LegalStatusItem } from '../data/vote-legal-status';
 import { voteTopics,type VoteTopic } from '../../shared/model/vote-topics.ts';
 import { voteReadingAid } from '../data/vote-reading-aids';
 import { formatDate } from '../design-system/format';
-import { sourceLabel } from '../data/readable-sources';
 
 const shapes={
  clock:'M12 6v6l4 2 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',
@@ -33,13 +32,20 @@ export function DetailIcon({name}:{name:IconName}) {
  return <svg className="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={shapes[name]}/></svg>;
 }
 export function VoteTopicMark({topic}:{topic:VoteTopic}){return <div className="vote-topic-mark"><DetailIcon name={topicIcons[topic]}/><span>{voteTopics[topic]}</span></div>;}
-export function LegalMilestoneTimeline({vote,items}:{vote:CongressVote;items:readonly LegalStatusItem[]}) {
- const date=vote.date;
- const base=items.flatMap(item=>item.dates.map(event=>({...event,title:item.title,sources:item.sources})));
- const extra=voteReadingAid(vote,items)?.milestones??[];
- const events=[...base,...extra.filter(event=>!base.some(item=>item.date===event.date&&item.label===event.label&&item.title===event.title)).map(({source,...event})=>({...event,sources:[source]}))];
+type DetailMilestone = { date: string; label: string; title: string };
+export function LegalMilestoneTimeline({vote,items,additional=[]}:{vote:CongressVote;items:readonly LegalStatusItem[];additional?:readonly DetailMilestone[]}) {
+ const dated = items.flatMap(item=>item.dates.map(event=>({...event,title:item.title})));
+ const extra = voteReadingAid(vote,items)?.milestones??[];
+ const events = [...new Map([...dated,...extra,...additional].map(event=>[event.date+'|'+event.label+'|'+event.title,event])).values()]
+   .filter(event=>!(event.date===vote.date&&/^(votación del congreso|acto de esta ficha)$/i.test(event.label)))
+   .sort((a,b)=>a.date.localeCompare(b.date)||a.label.localeCompare(b.label,'es'));
  if(!events.length)return null;
- const timeline=[{date,label:'Votación del Congreso',title:'Acto de esta ficha',sources:[]},...events].sort((a,b)=>a.date.localeCompare(b.date)||a.label.localeCompare(b.label,'es'));
- return <section className="vote-law-timeline" aria-labelledby="vote-milestones-heading"><h3 id="vote-milestones-heading">Hitos jurídicos acreditados</h3><p className="vote-source-note">Se distinguen la votación y los hitos de los instrumentos vinculados. La cronología no acredita su vigencia actual.</p><ol>{timeline.map((item,index)=><li key={item.date+item.label+index}><time dateTime={item.date}>{formatDate(item.date)}</time><div><strong>{item.label}</strong><p>{item.title}</p>{item.sources.length>0&&<details className="right-disclosure"><summary>Documentos vinculados</summary><ul>{item.sources.map((url,i)=><li key={url}><a href={url}>{sourceLabel(url)} · {i+1}</a></li>)}</ul></details>}</div></li>)}</ol></section>;
+ return <section className="vote-law-timeline" aria-labelledby="vote-milestones-heading">
+   <h3 id="vote-milestones-heading">Fechas clave</h3>
+   <ol>{events.map(item=><li key={item.date+item.label+item.title}>
+     <time dateTime={item.date}>{formatDate(item.date)}</time>
+     <div><strong>{item.label}</strong><p>{item.title}</p></div>
+   </li>)}</ol>
+ </section>;
 }
-export function DetailSourceLink({url,children}:{url:string;children:ReactNode}){return <a className="vote-document-link" href={url}><DetailIcon name="doc"/><span>{children}</span><DetailIcon name="arrow"/></a>;}
+export function DetailSourceLink({url,children,title}:{url:string;children:ReactNode;title?:string}){return <a className="vote-document-link" href={url} title={title}><DetailIcon name="doc"/><span>{children}</span><DetailIcon name="arrow"/></a>;}

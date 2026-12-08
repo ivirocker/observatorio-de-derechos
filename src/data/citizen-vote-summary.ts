@@ -1,6 +1,5 @@
 import { documentedInitiative } from './documented-initiative';
 import { isProjectReturn, voteDecision } from './vote-decision';
-import { citizenVoteTitle } from './citizen-vote-title';
 import type { CongressVote } from './congress-votes';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
 import type { ComparisonValue } from '../../shared/model/comparison.ts';
@@ -136,28 +135,4 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
   };
 }
 
-// Related acts are selected by stable identity or an explicitly shared dossier, never by topic alone.
-const documentedPairs = [
-  ['congreso-xv-89-1', 'congreso-xv-91-12'],
-  ['congreso-xv-15-3', 'congreso-xv-49-19'],
-] as const;
-export type RelatedVote = { id: string; title: string; date: string; reason: string; stage: string; outcome: CongressVote['outcome']; decisionLabel?: string };
-export function relatedCitizenVotes(vote: CongressVote, votes: readonly CongressVote[]): RelatedVote[] {
-  const ids = new Set([vote.id, ...vote.aliases]);
-  const paired = new Set<string>();
-  for (const pair of documentedPairs) if (pair.some(id => ids.has(id))) {
-    for (const id of pair) if (!ids.has(id)) paired.add(id);
-  }
-  return votes.flatMap(other => {
-    if (other.id === vote.id || other.aliases.some(id => ids.has(id))) return [];
-    const curated = [other.id, ...other.aliases].some(id => paired.has(id));
-    const shared = vote.initiativeIds.some(id => other.initiativeIds.includes(id));
-    const dossier = Boolean(vote.dossier && other.dossier === vote.dossier && other.legislature === vote.legislature);
-    if (!curated && !shared && !dossier) return [];
-    const record = 'inventory' in other.record ? other.record.inventory : undefined;
-    const title = record?.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)
-      ? citizenVoteTitle(other)
-      : record?.stage === 'ratification' ? 'Convalidación · ' + citizenVoteTitle(other) : citizenVoteTitle(other);
-    return [{ id: other.id, title, date: other.date, stage: other.stage, outcome: other.outcome, decisionLabel: voteDecision(other).formalLabel ? voteDecision(other).label : undefined, reason: curated ? 'Reforma posterior o antecedente documentado' : 'Mismo expediente o iniciativa vinculada' }];
-  }).sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'es'));
-}
+export { relatedCitizenVotes, type RelatedVote } from './related-vote-context';
