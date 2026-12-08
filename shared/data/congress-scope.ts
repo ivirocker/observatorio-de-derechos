@@ -6,6 +6,38 @@ export const scopeReviewedOn='2026-12-05';
 // Explicit editorial decisions refer to an official act, not to the party, vote result or general topic.
 // See the official records and documentary notes associated with each identity.
 export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
+  "congreso-15-20260916-s198-v17": {
+    "state": "included",
+    "reason": "Ayudas económicas y laborales en Ceuta: Establecer medidas extraordinarias de apoyo económico y laboral, entre ellas bonificaciones de cotizaciones del 75% en determinados sectores y prestación extraordinaria de cese de actividad del 70% de la base reguladora."
+  },
+  "congreso-15-20260916-s198-v20": {
+    "state": "included",
+    "reason": "Reconocimiento específico de la sordoceguera: Añadir a las definiciones legales una definición específica de sordoceguera, con sus necesidades particulares de apoyo."
+  },
+  "congreso-15-20260916-s198-v21": {
+    "state": "included",
+    "reason": "Adaptaciones en oposiciones y discapacidad: Incorporar medidas específicas de adaptación en pruebas de acceso a la función pública para personas que necesitan apoyos aunque no alcancen el grado de discapacidad requerido."
+  },
+  "congreso-15-20260916-s198-v23": {
+    "state": "included",
+    "reason": "Itinerarios educativos accesibles: Añadir un artículo 18 bis sobre acceso, permanencia y promoción en itinerarios educativos y formativos mediante adaptaciones y apoyos individualizados."
+  },
+  "congreso-15-20260916-s198-v24": {
+    "state": "included",
+    "reason": "Baños adaptados para personas con ostomía: Añadir al artículo 27 una garantía de baños adaptados para personas con ostomía en instalaciones de transporte de uso público."
+  },
+  "congreso-15-20260915-s197-v2": {
+    "state": "included",
+    "reason": "Reforma de la adquisición y transmisión de viviendas: Modificar el artículo 10 de la Ley 12/2023 y establecer reglas y excepciones para la adquisición y transmisión de viviendas por personas jurídicas."
+  },
+  "congreso-15-20260910-s196-v3": {
+    "state": "included",
+    "reason": "Nacionalidad española de personas saharauis: Establecer una vía de adquisición de la nacionalidad para personas saharauis nacidas bajo administración española y reducir a dos años el plazo de residencia para nacionales saharauis en el artículo 22 del Código Civil."
+  },
+  "congreso-15-20260910-s196-v16": {
+    "state": "included",
+    "reason": "Reconocimiento sanitario de biólogos y trabajadores sociales: Reconocer como profesiones sanitarias tituladas y reguladas la biología y el trabajo social ejercidos en el ámbito sanitario, con requisitos a desarrollar reglamentariamente."
+  },
   "congreso-15-20240130-s18-v1": {
     "state": "included",
     "reason": "Rechazo de dos enmiendas sustantivas sobre el alcance personal y la aplicación procesal de un proyecto, distinto de su votación de conjunto."
@@ -272,12 +304,12 @@ export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
     "reason": "Régimen fiscal especializado de entidades ZEC; falta delimitar alcance ciudadano directo."
   },
   "congreso-15-20260930-s202-v12": {
-    "state": "pending",
-    "reason": "Convenio internacional de reclamaciones: falta verificar derechos individuales y alcance para la ciudadanía."
+    "state": "included",
+    "reason": "Comisión de reclamaciones por daños en Ucrania: Crear una comisión internacional que examine reclamaciones por daños, pérdidas y perjuicios, determine su fundamento y cuantifique las indemnizaciones."
   },
   "congreso-15-20260930-s202-v15": {
-    "state": "pending",
-    "reason": "Protocolo de derechos de jóvenes: falta cotejar los cambios concretos y su alcance jurídico."
+    "state": "included",
+    "reason": "Derechos de jóvenes en el ámbito iberoamericano: Ampliar el ámbito personal de la convención a jóvenes migrantes y refugiados y reconocer garantías de acceso a tecnologías y de identidad cultural."
   },
   "congreso-15-20260212-s159-v2": {
     "state": "pending",
