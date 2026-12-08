@@ -458,3 +458,7 @@ La vista general mezcla los tipos documentales en orden inverso de fecha, conser
 ## ID 15 · Novedades sin consultar — 2026-12-07
 
 [PR 77](https://github.com/ivirocker/observatorio-de-derechos/pull/77) separada de otras mejoras, implementación `c3e1e7ee9c219299a29e2b1871cb7cbd516ec808`. [Alcance, decisión local y pruebas](ID15_NOVEDADES.md); [registro de 40 IDs](IMPROVEMENTS_CONTROL.json). Mantiene las 48 fichas de partida, el diseño de Novedades, enlaces y adquisición. Sin cuentas ni cambios del Auditor. Consulta el head de entrega y sus comprobaciones en la PR. No integrar, publicar ni desplegar sin autorización expresa posterior del head exacto.
+
+## Otros cambios en filas compactas (2026-12-08)
+
+Las incorporaciones históricas sustituyen las tarjetas por filas con título y dos fechas, sin repetirlas en la descripción. «Otros cambios» sigue plegado inicialmente, con enlace directo si hay elementos en el periodo. Los hitos legales van primero, las correcciones conservan el cambio acreditado y ambos mantienen fuentes oficiales. Sin cambios en datos, navegación general ni adquisición.

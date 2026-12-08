@@ -1610,3 +1610,37 @@ details.right-disclosure > summary, details.topic-picker > summary, details.vote
 .topic-picker-grid .topic-shortcut { align-content:start; }
 main .field select { border-radius: .6rem; }
 main .field select:hover { border-color: var(--vote-indigo); }
+
+/* El archivo histórico se hojea por filas, sin repetir la ficha completa. */
+.news-other-jump, .news-other-source {
+  display: inline-flex; align-items: center; gap: .45rem; min-block-size: 44px;
+  color: var(--vote-indigo); font: inherit; font-weight: 650; text-align: start;
+}
+.news-other-jump { padding: .3rem .2rem; background: none; border: 0; cursor: pointer; }
+.news-other-jump:hover { text-decoration: underline; }
+.news-other > summary { background: var(--vote-panel); }
+.news-other-list { list-style: none; padding: 0; margin: .55rem 0 0; }
+.news-other-list > li { border-block-start: 1px solid var(--line); }
+.news-other-row { padding-block: .35rem; min-inline-size: 0; }
+.news-other-entry {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start;
+  gap: .6rem; padding: .5rem .15rem; min-block-size: 44px;
+  color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+}
+.news-other-entry:hover strong { text-decoration: underline; }
+.news-other-icon {
+  display: grid; place-items: center; min-inline-size: 1.65rem; min-block-size: 1.65rem;
+  padding: .2rem; border-radius: .35rem; color: var(--vote-indigo); background: var(--vote-panel);
+}
+.news-other-icon svg, .news-other-chevron { inline-size: 1.05rem; block-size: 1.05rem; }
+.news-other-chevron { align-self: center; color: var(--vote-indigo); }
+.news-other-copy { display: grid; gap: .32rem; line-height: 1.35; }
+.news-other-dates { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; color: var(--muted); font-size: .82rem; }
+.news-other-dates > span:first-child:not(:last-child) + span:has(time)::before { content: '· '; }
+.news-other-description { margin: .1rem 0 0; font-size: .88rem; overflow-wrap: anywhere; }
+.news-other-source { font-size: .87rem; }
+.news-other-more .button { inline-size: 100%; margin-block: .3rem; white-space: normal; }
+@media (max-width: 360px) {
+  .news-other-entry { grid-template-columns: minmax(0,1fr) auto; }
+  .news-other-icon { display: none; }
+}

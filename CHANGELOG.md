@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-08 · Otros cambios en filas compactas
+
+- Novedades ofrece un acceso directo al panel plegado. Las incorporaciones históricas muestran las fechas de alta y votación, con tres entradas iniciales por bloque y acceso al resto. Los hitos y correcciones conservan la evidencia oficial.
+
 ## 2026-12-07 · Cronología y fichas vistas en Novedades
 
 - Novedades presenta un solo listado por fecha y conserva el rango sin barra de filtros. «Ya vista» se guarda en el navegador cuando se abre una ficha o se marca como consultada.

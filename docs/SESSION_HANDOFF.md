@@ -547,3 +547,7 @@ Novedades separa votaciones celebradas de «Otros cambios», cerrado inicialment
 ## Selector de periodos en una fila (2026-12-08)
 
 En «Últimas votaciones», 7, 30 y 90 días tienen sus textos completos en una fila. Solo el rango seleccionado se muestra debajo, con sus fechas inclusivas. No cambia la selección de 30 días por defecto, el rango compartido con «Otros cambios», ni se modifica el catálogo o la adquisición.
+
+## Otros cambios en filas compactas (2026-12-08)
+
+«Otros cambios» empieza cerrado. El atajo indica las novedades disponibles, mueve el foco al panel y lo abre sin alterar el periodo. Las secciones enseñan hasta tres filas al inicio y permiten expandir el resto sin perder el retorno a la ficha. Las rutas previas por tipo y las novedades compartidas conservan el detalle. Antes de desplegar, comprobar la PR exacta, sus controles y la autorización de Iván.

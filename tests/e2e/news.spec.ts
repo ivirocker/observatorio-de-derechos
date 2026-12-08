@@ -252,22 +252,35 @@ test('Otros cambios está cerrado, usa el mismo periodo y conserva el regreso a 
   await expect(title).toHaveText('Otros cambios');
   await expect(panel).toHaveJSProperty('open',false);
   await expect(page.locator('.news-source-status')).toHaveCount(0);
-  await title.click();
-  const archive=panel.getByRole('region',{name:'Fichas incorporadas del archivo'});
-  const card=archive.locator('.news-feed > li[data-news-id^="historical:"]').first();
+  const jump=page.getByRole('button',{name:/Ir a otros cambios/});
+  await jump.click();
+  await expect(title).toBeFocused();
+  await expect(panel).toHaveJSProperty('open',true);
+  const archive=panel.getByRole('region',{name:'Incorporaciones históricas'});
+  const rows=archive.locator('.news-other-list > li[data-news-id^="historical:"]');
+  await expect(rows).toHaveCount(3);
+  const card=rows.first();
   await expect(card).toBeVisible();
-  const incorporated=await card.locator('.card-meta time').getAttribute('datetime');
-  const original=await card.locator('.news-related-vote time').getAttribute('datetime');
+  const incorporated=await card.locator('time').first().getAttribute('datetime');
+  const original=await card.locator('time').last().getAttribute('datetime');
   expect(Boolean(original&&incorporated&&original<incorporated)).toBe(true);
-  await expect(panel.locator('.news-feed > li[data-news-id^="vote:"]')).toHaveCount(0);
-  await expect(panel.locator('.news-feed > li[data-news-id^="correction:review:"]')).toHaveCount(0);
+  await expect(panel.locator('.news-other-list > li[data-news-id^="vote:"]')).toHaveCount(0);
+  await expect(panel.locator('.news-other-list > li[data-news-id^="correction:review:"]')).toHaveCount(0);
   await page.getByRole('button',{name:'Últimos 7 días',exact:true}).click();
   await expect(panel.getByText('No hay otros cambios destacados publicados en este periodo.')).toBeVisible();
-  await expect(panel.locator('.news-feed > li')).toHaveCount(0);
+  await expect(panel.locator('.news-other-list > li')).toHaveCount(0);
+  await expect(jump).toHaveCount(0);
   await page.getByRole('button',{name:'Últimos 30 días',exact:true}).click();
   await expect(card).toBeVisible();
-  const id=await card.getAttribute('data-news-id');
-  await card.locator('h2 a').click();
+  const all=archive.getByRole('button',{name:/Ver las (\d+) incorporaciones/});
+  const count=Number((await all.innerText()).match(/\d+/)?.[0]);
+  expect(count).toBeGreaterThan(3);
+  await all.click();
+  await expect(rows).toHaveCount(count);
+  await expect(archive.getByRole('status')).toBeFocused();
+  const last=rows.last();
+  const id=await last.getAttribute('data-news-id');
+  await last.locator('.news-other-entry').click();
   await expect(page.locator('.vote-detail h1')).toBeVisible();
   await page.getByRole('link',{name:'Novedades: noticias y novedades'}).click();
   await expect(panel).toHaveJSProperty('open',true);
@@ -359,4 +372,22 @@ test('trazabilidad y estado de fuentes se muestran bajo demanda sin alterar los 
   await expect(status).toContainText('05:41');
   await expect(status).not.toContainText(/Último intento de cribado|Revisión jurídica|La cobertura desde 2020 sigue siendo parcial/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
+
+test('Otros cambios mantiene las fechas legibles en móvil oscuro con texto grande', async ({page})=>{
+  await page.setViewportSize({width:320,height:780});
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.clock.setFixedTime(new Date('2026-12-08T12:00:00Z'));
+  await page.goto('./#/novedades');
+  await page.evaluate(()=>{ document.documentElement.style.fontSize='200%'; });
+  await page.getByRole('button',{name:/Ir a otros cambios/}).click();
+  const panel=page.locator('.news-other');
+  await expect(panel.getByRole('region',{name:'Incorporaciones históricas'}).locator('.news-other-entry').first()).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+  expect(await panel.locator('.news-other-entry').evaluateAll(rows=>rows.every(row=>{
+    const box=row.getBoundingClientRect();
+    const text=document.createRange();text.selectNodeContents(row.querySelector('.news-other-copy')!);
+    return [...text.getClientRects()].every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.bottom<=box.bottom+1);
+  }))).toBe(true);
 });

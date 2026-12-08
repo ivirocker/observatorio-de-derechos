@@ -18,8 +18,12 @@ import { voteLegalStatus } from '../data/vote-legal-status';
 import type { PersonalLibrary } from '../data/personal-library';
 import { paths, replaceParams, votePath, withParams } from '../navigation/routes';
 import { relatedNews } from '../data/news-trace';
+import { compactNewsCopy } from '../data/news-citizen-summary';
+import { readableSourceUrls } from '../data/readable-sources';
 
 const pageSize = 5;
+const otherPageSize = 3;
+const otherLabels = {legal:'cambios legales',historical:'incorporaciones',correction:'correcciones'} as const;
 const votingPeriods = [7, 30, 90] as const;
 const newsKinds = ['vote', 'legal', 'historical', 'correction'] as const;
 const otherKinds = ['legal','historical','correction'] as const;
@@ -125,6 +129,7 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
   const restored=useRef(false);
   const rangeRef=useRef<HTMLParagraphElement>(null);
   const voteSummaryRef=useRef<HTMLElement>(null);
+  const otherSummaryRef=useRef<HTMLElement>(null);
   useEffect(()=>{
     if(pending||restored.current)return;
     try{
@@ -144,8 +149,8 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
     try{sessionStorage.setItem(scrollKey,JSON.stringify({path:back,y:window.scrollY,id:item.id,offset:el.getBoundingClientRect().top}));}catch{/* restricted storage */}
   };
   const dateLabel=(date:string)=>date===today?'Hoy':date===newsStart(today,2)?'Ayer':formatDate(date);
-  const renderFeed = (value: NewsKind | 'all', fromOther = false) => {
-    const items = value === 'all' ? mainItems : (fromOther?otherItems:matching).filter(item=>item.kind===value);
+  const renderFeed = (value: NewsKind | 'all') => {
+    const items = value === 'all' ? mainItems : matching.filter(item=>item.kind===value);
     const key = value === 'all' ? 'page' : pageKeys[value];
     const page = readPage(pageQuery[key] ?? null);
     const displayed = items.slice(0,page*pageSize);
@@ -169,6 +174,55 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
           if(items.length<=(page+1)*pageSize && status instanceof HTMLElement) status.focus();
           replaceParams({...query,...pageQuery,[key]:String(page+1)});
         }}>{value === 'all' ? onlyUnread?'Ver más fichas':'Ver más votaciones' : loadLabels[value]}</button>}
+      </div>}
+    </>;
+  };
+  const renderOther = (value: typeof otherKinds[number]) => {
+    const items = otherItems.filter(item=>item.kind===value);
+    const key = pageKeys[value];
+    const page = readPage(pageQuery[key] ?? null);
+    const displayed = page===100 ? items : items.slice(0,page*otherPageSize);
+    const count = formatNumber(items.length);
+    return <>
+      <ul className="news-other-list" role="list">{displayed.map(item=>{
+        const vote = item.voteId ? voteById.get(item.voteId) : undefined;
+        const copy = vote ? compactNewsCopy(item,[vote.identity??vote.id,vote.id,...vote.aliases],item.title,item.description) : item;
+        const historic = value==='historical';
+        const seen = Boolean(vote && unread.seen.has(vote.id));
+        const isNew = Boolean(historic && !seen && vote && unread.unread.has(vote.id));
+        const source = historic ? undefined : readableSourceUrls(item.sources).find(url=>!/(^|\.)senado\.es$/i.test(new URL(url).hostname));
+        const href = historic && vote ? withParams(votePath(vote.id),{volver:back}) : newsEventPath(item);
+        return <li key={item.id} data-news-id={item.id}>
+          <div className="news-other-row">
+            <a className="news-other-entry" href={href} onClick={event=>{
+              const row = event.currentTarget.closest('li');
+              if(historic && vote && row) remember(item,row);
+            }}>
+              <span className="news-other-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span>
+              <span className="news-other-copy">
+                <strong>{copy.title}</strong>
+                <span className="news-other-dates">
+                  <span>{historic ? 'Añadida el ' : value==='correction' ? 'Corregida el ' : (item.milestone??'Hito documentado')+' · '}<time dateTime={item.date}>{shortDate(item.date)}</time></span>
+                  {historic && vote && <span>Votada el <time dateTime={vote.date}>{shortDate(vote.date)}</time></span>}
+                  {isNew && <span className="news-new-entry">Nueva</span>}
+                  {historic && seen && <span className="news-seen-entry">Ya vista</span>}
+                </span>
+              </span>
+              <svg className="news-other-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+            {value==='correction' && <p className="news-other-description">{copy.description.replace(/^Mejora documental del Observatorio: /,'Se actualizó: ').replace(/ No implica un cambio legal nuevo\.$/,'')}</p>}
+            {source && <a className="news-other-source" href={source}>Ver fuente oficial<span className="visually-hidden">: {copy.title}</span></a>}
+          </div>
+        </li>;
+      })}</ul>
+      {items.length>otherPageSize && <div className="news-other-more">
+        <p className={displayed.length===items.length?'news-meta':'visually-hidden'} role="status" tabIndex={-1}>Mostrando {formatNumber(displayed.length)} de {count}</p>
+        {displayed.length<items.length && page<100 && <button className="button" type="button" onClick={event=>{
+          const status = event.currentTarget.previousElementSibling;
+          const allPage = Math.min(100,Math.ceil(items.length/otherPageSize));
+          if(status instanceof HTMLElement) status.focus();
+          replaceParams({...query,...pageQuery,[key]:String(allPage)});
+        }}>{'Ver '+(value==='legal'?'los ':'las ')+count+' '+otherLabels[value]}</button>}
       </div>}
     </>;
   };
@@ -208,6 +262,11 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
           <p className="news-selected-range" role="status" aria-atomic="true">
             Del <time dateTime={start}>{shortDate(start)}</time> al <time dateTime={end}>{shortDate(end)}</time>
           </p>
+          {!pending && otherItems.length>0 && <button className="news-other-jump" type="button" aria-controls="news-other-panel" aria-expanded={otherOpen} onClick={()=>{
+            setOtherOpen(true);
+            otherSummaryRef.current?.focus({preventScroll:true});
+            otherSummaryRef.current?.scrollIntoView({block:'start'});
+          }}><span aria-hidden="true">↓</span> Ir a otros cambios · {formatNumber(otherItems.length)}{news.partial ? ' (parcial)' : ''}</button>}
           {pending ? <p className="vote-source-note" role="status">Cargando votaciones…</p> :
             !counts.vote && <div className="news-period-empty">
               <p><strong>No hay votaciones publicadas {q||topic||followed?'con estos criterios':'en este periodo'}.</strong> Esto no significa que el Congreso no haya votado.</p>
@@ -230,17 +289,17 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
         {renderFeed(value)}
         {!counts[value]&&!pending&&<p className="vote-source-note">No hay incorporaciones de este tipo con estos criterios.</p>}
       </details>)}
-    {showOther && <details className="right-disclosure news-other" open={otherOpen} onToggle={event=>{
+    {showOther && <details id="news-other-panel" className="right-disclosure news-other" open={otherOpen} onToggle={event=>{
       if(event.target===event.currentTarget)setOtherOpen(event.currentTarget.open);
     }}>
-      <summary><h2>Otros cambios</h2></summary>
+      <summary ref={otherSummaryRef}><h2>Otros cambios</h2></summary>
       {pending ? <p className="vote-source-note" role="status">Cargando otros cambios…</p> : otherItems.length===0 &&
         <p>No hay otros cambios destacados publicados en este periodo.</p>}
       {otherKinds.map(value=>otherItems.some(item=>item.kind===value) && <section key={value} aria-labelledby={'news-other-'+value}>
-        <h3 id={'news-other-'+value}>{value==='legal'?'Cambios legales documentados':value==='historical'?'Fichas incorporadas del archivo':'Correcciones relevantes'}</h3>
-        {value==='historical'&&<p className="news-meta">Se incorporaron en este periodo. No son votaciones recientes.</p>}
+        <h3 id={'news-other-'+value}>{value==='legal'?'Cambios legales documentados':value==='historical'?'Incorporaciones históricas':'Correcciones relevantes'}</h3>
+        {value==='historical'&&<p className="news-meta">Votaciones antiguas añadidas al Observatorio.</p>}
         {value==='correction'&&<p className="news-meta">Aclaraciones del asunto, del texto votado o del recuento. No son cambios de ley.</p>}
-        {renderFeed(value,true)}
+        {renderOther(value)}
       </section>)}
       {news.partial && !pending && <p className="vote-source-note">Pueden faltar incorporaciones o correcciones del historial.</p>}
       {matching.some(item=>item.kind==='correction') && <a className="button" href={withParams(paths.news,{days:query.days,type:'correction'})}>Ver todas las correcciones</a>}
