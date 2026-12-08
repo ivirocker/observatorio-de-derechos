@@ -137,6 +137,14 @@ test('segundo lote de diez actos de 2026 con identidad, recuento y explicación 
     expect(vote.topics[0]).toBe(topic);
     expect(vote.outcome).toBe(outcome);
     expect(voteLegalStatus(vote)[0]?.status).toBe(id.endsWith('-v16')?'repealed':outcome==='rejected'?'rejected':'scope-documented');
+    if(id.endsWith('-v16')) {
+      const status=voteLegalStatus(vote)[0]!;
+      expect(status.reviewedOn).toBe('2026-12-08');
+      expect(status.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19419');
+      expect(status.dates).toContainEqual({label:'Acuerdo de derogación',date:'2026-09-16'});
+      expect(status.dates).toContainEqual({label:'Publicación de la resolución de derogación en el BOE',date:'2026-09-18'});
+      expect(status.dates).toContainEqual({label:'Entrada en vigor',date:'2026-08-27',verifiedInBoe:true});
+    }
     if(outcome==='approved') expect(voteLegalStatus(vote)[0]?.dates).toContainEqual({label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true});
     expect(relatedCitizenVotes(vote,votes).every(link=>link.id!==vote.id)).toBe(true);
     expect(vote.tallies).toEqual({for:yes,against:no,abstentions});

@@ -121,6 +121,20 @@ function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryIn
   const fact=vote.explanation?.fact;
   if(fact?.law && fact.outcome===vote.outcome) {
     const law=fact.law;
+    // Acuerdo parlamentario y publicación de la resolución son hitos distintos.
+    const repealResolution='https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19419';
+    if ((vote.identity ?? vote.id)==='congreso-15-20260916-s198-v16' && vote.dossier==='130/000052' && vote.legislature==='XV' &&
+        vote.outcome==='rejected' && law.repealedOn==='2026-09-16' && fact.sources.includes(repealResolution)) {
+      return [{status:'repealed',title:law.title,scope:'Derogación del Real Decreto-ley 21/2026',
+        reviewedOn:'2026-12-08',
+        dates:[{label:'Publicación del decreto en el BOE',date:'2026-08-26'},
+          {label:'Entrada en vigor',date:'2026-08-27',verifiedInBoe:true},
+          {label:'Acuerdo de derogación',date:'2026-09-16'},
+          {label:'Publicación de la resolución de derogación en el BOE',date:'2026-09-18'}],
+        sources:readableSourceUrls([law.source,repealResolution,fact.resultSource,...fact.sources]),
+        note:fact.consequence,effectSummary:fact.consequence,
+        uncertainties:['La derogación de este decreto no acredita el régimen posterior de cada medida ni la derogación de otras normas de transparencia.']}];
+    }
     return [{status:law.repealedOn?'repealed':'unknown',title:law.title,scope:'Instrumento vinculado al acto parlamentario',
       reviewedOn:congressFactsReviewedOn,dates:[{label:'Publicación en el BOE',date:law.publishedOn},...(law.repealedOn?[{label:'Derogación',date:law.repealedOn}]:[])],
       sources:readableSourceUrls([law.source,fact.resultSource]),note:fact.consequence,
