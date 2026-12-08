@@ -4,6 +4,8 @@ import { congressSourceKey, parseCongressYear } from '../../shared/data/congress
 import { registerScope } from '../../shared/data/congress-scope.ts';
 import { reviewedCongressFact } from '../../shared/data/reviewed-congress-facts.ts';
 import { readableSourceUrl } from '../../src/data/readable-sources';
+import { voteLegalStatus } from '../../src/data/vote-legal-status';
+import { relatedCitizenVotes } from '../../src/data/related-vote-context';
 import { publicCongressVotes } from '../../src/data/congress-votes';
 
 const receipts = [
@@ -34,6 +36,9 @@ test('diez actos de 2026 con identidad, recuento y explicación documental', () 
     expect(vote.dossier).toBe(dossier);
     expect(vote.topics[0]).toBe(topic);
     expect(vote.outcome).toBe(outcome);
+    expect(voteLegalStatus(vote)[0]?.status).toBe(outcome==='rejected'?'rejected':'scope-documented');
+    if(id.endsWith('-v20')||id.endsWith('-v24')) expect(voteLegalStatus(vote)[0]?.dates).toContainEqual({label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true});
+    expect(relatedCitizenVotes(vote,votes).every(link=>link.id!==vote.id)).toBe(true);
     expect(vote.tallies).toEqual({for:yes,against:no,abstentions});
     expect(vote.explanation?.fact?.consequence).toBeTruthy();
     for(const key of ['for','against','abstentions'] as const) {
