@@ -3,6 +3,8 @@ import type { VoteTopic } from './vote-topics.ts';
 // Revisión temática por identidad oficial de los 105 registros del corte de diciembre de 2026.
 // No altera los resultados ni acredita el contenido de una enmienda no documentada.
 export const reviewedVoteTopics: Readonly<Record<string, readonly VoteTopic[]>> = {
+  "congreso-15-20240110-s15-v1": ["justicia", "fiscales-y-economicos"],
+  "congreso-14-20230207-s231-v2": ["medioambientales"],
   "congreso-15-20260916-s198-v17": [
     "autonomos",
     "laboral",
