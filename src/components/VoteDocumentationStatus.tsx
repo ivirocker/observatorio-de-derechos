@@ -4,6 +4,7 @@ import type { LegalStatusItem } from '../data/vote-legal-status';
 import { congressGroupDisplayLabel } from '../data/congress-groups';
 import { reviewedVoteCollectives } from '../data/reviewed-vote-collectives';
 import { readableSourceUrl, readableSourceUrls } from '../data/readable-sources';
+import { voteActKind } from '../data/vote-decision';
 import { formatDate } from '../design-system/format';
 import { complementaryAvailability, type FieldAvailability } from '../../shared/model/ficha-policy.ts';
 
@@ -21,7 +22,8 @@ export function voteDocumentationStatus(vote: CongressVote, summary: CitizenVote
     congressGroupDisplayLabel(group.label) !== 'Grupo sin identificar' && amounts(group.tallies).every(value => value !== null));
   const fact = vote.explanation?.fact?.outcome === vote.outcome ? vote.explanation?.fact : undefined;
   const exactScope = fact?.proposal && readableSourceUrl(fact.resultSource) && !fact.contentPending;
-  const exactAct = !vote.explanation?.detailPending && Boolean(exactScope || (summary.verification.level === 'documented' && records.length));
+  const amendment = voteActKind(vote)==='amendment';
+  const exactAct = !vote.explanation?.detailPending && Boolean(exactScope || (!amendment && summary.verification.level === 'documented' && records.length));
   const collective = vote.identity ? reviewedVoteCollectives[vote.identity] : undefined;
   const groupReason = !vote.groups.length ? 'No consta un desglose por grupo.' : 'Hay cifras o adscripciones que la documentación disponible no acredita.';
   const fields: Field[] = [
@@ -30,7 +32,7 @@ export function voteDocumentationStatus(vote: CongressVote, summary: CitizenVote
     assent ? {label:'Recuento numérico y desglose',state:'not-applicable',reason:'El acto se aprobó por asentimiento, sin recuento numérico.'} :
       check('Recuento total', amounts(vote.tallies).every(value => value !== null), 'No constan todos los totales por sentido.'),
     ...(!assent ? [check('Recuento por grupo', byGroup, groupReason)] : []),
-    check('Texto exacto y explicación del acto', exactAct, vote.explanation?.detailReason || 'Falta una explicación cotejada con el texto o la decisión concreta de este acto.'),
+    check('Texto exacto y explicación del acto', exactAct, vote.explanation?.detailReason || (amendment ? 'No hemos podido confirmar el texto exacto de la enmienda o del bloque que se votó.' : 'Falta una explicación cotejada con el texto o la decisión concreta de este acto.')),
     collective?.scope === 'trámite' ? {label:'Colectivos del acto',state:'not-applicable',reason:'No tiene un efecto directo sobre un colectivo.'} :
       check('Colectivos del acto', Boolean(collective ? collective.scope !== 'enmienda' && collective.scope !== 'apartado' && records.length : summary.affectedSource), 'Falta confirmar el colectivo afectado por el acto exacto.'),
     check('Fuente oficial legible', records.length > 0, 'Falta una fuente oficial legible para el acto.'),

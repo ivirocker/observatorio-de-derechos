@@ -3,6 +3,7 @@ import type { CongressVote } from '../data/congress-votes';
 import type { LegalStatusItem } from '../data/vote-legal-status';
 import { voteTopics,type VoteTopic } from '../../shared/model/vote-topics.ts';
 import { voteReadingAid } from '../data/vote-reading-aids';
+import { readableSourceUrl, sourceLabel } from '../data/readable-sources';
 import { formatDate } from '../design-system/format';
 
 const shapes={
@@ -32,20 +33,47 @@ export function DetailIcon({name}:{name:IconName}) {
  return <svg className="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={shapes[name]}/></svg>;
 }
 export function VoteTopicMark({topic}:{topic:VoteTopic}){return <div className="vote-topic-mark"><DetailIcon name={topicIcons[topic]}/><span>{voteTopics[topic]}</span></div>;}
-type DetailMilestone = { date: string; label: string; title: string };
-export function LegalMilestoneTimeline({vote,items,additional=[]}:{vote:CongressVote;items:readonly LegalStatusItem[];additional?:readonly DetailMilestone[]}) {
+type DetailMilestone = { date: string; label: string; title: string; source?: string };
+
+/** Focus the one external link already printed for this exact document; the hash route stays intact. */
+function focusDocument(button: HTMLButtonElement, url: string) {
+ const detail = button.closest('.parliamentary-detail');
+ const link = [...(detail?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? [])].find(item => item.href === url);
+ if (!link) return;
+ for (let parent = link.parentElement; parent && parent !== detail; parent = parent.parentElement) {
+   if (parent instanceof HTMLDetailsElement) parent.open = true;
+ }
+ link.focus({preventScroll:true});
+ link.scrollIntoView({block:'center'});
+}
+export function SourcePointer({url,children,label}:{url:string;children:ReactNode;label:string}) {
+ return <button className="text-link vote-date-source" type="button" aria-label={label}
+   onClick={event=>focusDocument(event.currentTarget,url)}>{children}</button>;
+}
+export function LegalMilestoneTimeline({vote,items,additional=[],alreadyLinked=new Set<string>()}:{vote:CongressVote;items:readonly LegalStatusItem[];additional?:readonly DetailMilestone[];alreadyLinked?:ReadonlySet<string>}) {
  const dated = items.flatMap(item=>item.dates.map(event=>({...event,title:item.title})));
  const extra = voteReadingAid(vote,items)?.milestones??[];
- const events = [...new Map([...dated,...extra,...additional].map(event=>[event.date+'|'+event.label+'|'+event.title,event])).values()]
+ const events = [...new Map([...extra,...additional,...dated].map(event=>[event.date+'|'+event.label+'|'+event.title,event])).values()]
    .filter(event=>!(event.date===vote.date&&/^(votación del congreso|acto de esta ficha)$/i.test(event.label)))
    .sort((a,b)=>a.date.localeCompare(b.date)||a.label.localeCompare(b.label,'es'));
  if(!events.length)return null;
+ const linked = new Set(alreadyLinked);
  return <section className="vote-law-timeline" aria-labelledby="vote-milestones-heading">
    <h3 id="vote-milestones-heading">Fechas clave</h3>
-   <ol>{events.map(item=><li key={item.date+item.label+item.title}>
-     <time dateTime={item.date}>{formatDate(item.date)}</time>
-     <div><strong>{item.label}</strong><p>{item.title}</p></div>
-   </li>)}</ol>
+   <ol>{events.map(item=>{
+     const url = readableSourceUrl(item.source);
+     const reused = url && linked.has(url);
+     if (url) linked.add(url);
+     return <li key={item.date+item.label+item.title}>
+       <time dateTime={item.date}>{formatDate(item.date)}</time>
+       <div><strong>{item.label}</strong><p>{item.title}</p>
+         {url ? reused
+           ? <SourcePointer url={url} label={'Localizar fuente de ' + item.label.toLowerCase()}>{sourceLabel(url)}</SourcePointer>
+           : <a className="text-link" href={url}>{sourceLabel(url)}</a>
+           : <p className="vote-source-note">Referencia de esta fecha pendiente de enlazar.</p>}
+       </div>
+     </li>;
+   })}</ol>
  </section>;
 }
 export function DetailSourceLink({url,children,title}:{url:string;children:ReactNode;title?:string}){return <a className="vote-document-link" href={url} title={title}><DetailIcon name="doc"/><span>{children}</span><DetailIcon name="arrow"/></a>;}

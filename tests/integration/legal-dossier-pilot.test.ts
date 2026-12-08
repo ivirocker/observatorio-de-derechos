@@ -36,7 +36,7 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   const earlier = candidates.find(({vote})=>vote.identity==='congreso-15-20260929-s201-v2')!;
   expect(earlier.vote.outcome).toBe('approved');
   expect(earlier.checked.status).toBe('lapsed');
-  expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06'});
+  expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06',source:'https://www.boe.es/eli/es/rd/2026/10/05/806'});
   const additions = new Set(["congreso-15-20260930-s202-v12","congreso-15-20260930-s202-v15","congreso-15-20260916-s198-v17","congreso-15-20260916-s198-v20","congreso-15-20260916-s198-v21","congreso-15-20260916-s198-v23","congreso-15-20260916-s198-v24","congreso-15-20260915-s197-v2","congreso-15-20260910-s196-v3","congreso-15-20260910-s196-v16"]);
   expect(votes).toHaveLength(62);
   expect(votes.filter(vote=>additions.has(vote.identity ?? vote.id))).toHaveLength(10);
@@ -54,7 +54,7 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   const family = candidates.find(({vote})=>vote.dossier==='122/000247')!;
   expect(family.checked.status).toBe('lapsed');
   const formentera = candidates.find(({vote})=>vote.dossier==='101/000002')!;
-  expect(formentera.checked.dates).toContainEqual({label:'Fecha de las elecciones convocadas',date:'2026-11-29'});
+  expect(formentera.checked.dates).toContainEqual({label:'Fecha de las elecciones convocadas',date:'2026-11-29',source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20742'});
   expect(formentera.checked.sources.some(source=>source.includes('BOE-A-2026-20742'))).toBe(true);
   const euthanasia = candidates.filter(({vote})=>vote.dossier==='122/000020');
   expect(euthanasia.map(({checked})=>checked.dates[0]?.label)).toEqual(['Votación del bloque de enmiendas','Toma en consideración']);

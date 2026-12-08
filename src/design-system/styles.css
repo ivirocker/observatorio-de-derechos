@@ -1719,3 +1719,15 @@ main .field select:hover { border-color: var(--vote-indigo); }
 .vote-check-short ul { padding-inline-start: 1.25rem; line-height: 1.5; }
 .vote-more-body > .vote-law-timeline { margin-block-start: .85rem; }
 .vote-more-body .vote-documentation li > .vote-source-note { margin: 0 0 .5rem; }
+
+.vote-date-source {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--vote-indigo);
+  text-align: start;
+  text-decoration: underline;
+  font: inherit;
+  font-size: .86rem;
+  cursor: pointer;
+}

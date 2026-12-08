@@ -15,8 +15,8 @@ export const legalStatusLabels = {
   'not-enacted': 'Sin promulgación', 'non-binding': 'Iniciativa no vinculante', 'scope-documented': 'Hito o medida documentados', 'unknown': 'Pendiente de verificar',
 } as const;
 export type VoteLegalStatus = keyof typeof legalStatusLabels;
-type DateItem = { label: string; date: string; verifiedInBoe?: boolean };
-export type LegalStatusItem = { status: VoteLegalStatus; title: string; scope: string; reviewedOn?: string; dates: DateItem[]; sources: string[]; note: string; uncertainties?: string[]; displayLabel?: string; effectSummary?: string };
+type DateItem = { label: string; date: string; verifiedInBoe?: boolean; source?: string };
+export type LegalStatusItem = { status: VoteLegalStatus; title: string; scope: string; reviewedOn?: string; dates: DateItem[]; sources: string[]; note: string; uncertainties?: string[]; displayLabel?: string; effectSummary?: string; effectSource?: string };
 export const legalStatusDisplayLabel = (item: LegalStatusItem) => item.displayLabel ?? legalStatusLabels[item.status];
 const pending = (title: string, note: string): LegalStatusItem => ({
   status: 'unknown', title, scope: 'Vigencia de la medida', dates: [], sources: [], note,
@@ -34,7 +34,9 @@ function initiativeStatus(row: ParliamentaryInitiative, inventory: Parliamentary
   const review = row.verification.reviewedOn;
   const dates: DateItem[] = [];
   for (const [label, fact] of [['Publicación en el BOE',row.publication], ['Entrada en vigor',row.entryIntoForce], ['Derogación',row.repeal], ['Fin de vigencia',row.expiry]] as const) {
-    if (isKnown(fact) && dateSources(fact)) dates.push({label,date:fact.date,...(label === 'Entrada en vigor' && sourcesFor(fact.evidenceIds).some(officialBoe) ? {verifiedInBoe:true} : {})});
+    if (!isKnown(fact)) continue;
+    const source = sourcesFor(fact.evidenceIds).find(officialLegal);
+    if (source) dates.push({label,date:fact.date,source,...(label === 'Entrada en vigor' && officialBoe(source) ? {verifiedInBoe:true} : {})});
   }
   let status: VoteLegalStatus = 'unknown';
   if (row.verification.status === 'verified') {
@@ -60,9 +62,12 @@ function linkedLawStatus(change: Change, catalog: Catalog): LegalStatusItem {
   const sourcesFor = (ids: readonly string[]) => readableSourceUrls(catalog.release.evidence.filter(e => ids.includes(e.id)).map(e => e.url)).filter(officialLegal);
   const sourceIds = [...change.references, ...change.after.references, ...(change.milestones ?? []).flatMap(m => m.references)];
   const sources = sourcesFor(sourceIds);
-  const dates = (change.milestones ?? []).filter(m => m.kind !== 'approval' && sourcesFor(m.references).length > 0).map(m => ({
-    label: m.kind === 'publication' ? 'Publicación' : m.kind === 'entryIntoForce' ? 'Entrada en vigor' : 'Derogación', date:m.date, ...(m.kind === 'entryIntoForce' && sourcesFor(m.references).some(officialBoe) ? {verifiedInBoe:true} : {}),
-  }));
+  const dates = (change.milestones ?? []).flatMap(m => {
+    const source = sourcesFor(m.references)[0];
+    if (m.kind === 'approval' || !source) return [];
+    return [{label: m.kind === 'publication' ? 'Publicación' : m.kind === 'entryIntoForce' ? 'Entrada en vigor' : 'Derogación',
+      date:m.date, source, ...(m.kind === 'entryIntoForce' && officialBoe(source) ? {verifiedInBoe:true} : {})}];
+  });
   const has = (kind: 'publication' | 'entryIntoForce' | 'repeal', date: string) =>
     (change.milestones ?? []).some(m => m.kind === kind && m.date === date && sourcesFor(m.references).length > 0);
   let status: VoteLegalStatus = 'unknown';
@@ -79,6 +84,7 @@ const imvReplacement = 'El RDL 20/2020 creó la prestación. La Ley 19/2021 sust
 const imvDecreeSource = 'https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5493';
 const imvLawSource = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-21007';
 const subsidySource = 'BOE-A-2024-10235';
+const subsidyOfficial = 'https://www.boe.es/buscar/act.php?id=' + subsidySource + '#df-14';
 const subsidyEffect = 'Desde el 1 de noviembre de 2024, el nuevo régimen del subsidio suprimió el mes de espera tras agotar la prestación contributiva. El decreto entró en vigor con carácter general el 23 de mayo de 2024.';
 
 function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
@@ -90,9 +96,9 @@ function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryIn
     if (vote.id === 'congreso-xv-49-19' && item.status === 'in-force'
       && item.dates.some(date => date.label === 'Entrada en vigor' && date.date === '2024-05-23' && date.verifiedInBoe)
       && item.sources.some(url => url.includes(subsidySource))) {
-      return [{ ...item, effectSummary: subsidyEffect, note: subsidyEffect,
+      return [{ ...item, effectSummary: subsidyEffect, effectSource: subsidyOfficial, note: subsidyEffect,
         dates: item.dates.map(date => date.label === 'Entrada en vigor' ? { ...date, label: 'Entrada en vigor general del decreto' } : date)
-          .concat({ label: 'Aplicación del nuevo régimen del subsidio', date: '2024-11-01' }) }];
+          .concat({ label: 'Aplicación del nuevo régimen del subsidio', date: '2024-11-01', source:subsidyOfficial }) }];
     }
     return [item];
   }
@@ -121,8 +127,9 @@ function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryIn
   const fact=vote.explanation?.fact;
   if(fact?.law && fact.outcome===vote.outcome) {
     const law=fact.law;
+    const repeal = readableSourceUrls([fact.resultSource]).find(officialBoe);
     return [{status:law.repealedOn?'repealed':'unknown',title:law.title,scope:'Instrumento vinculado al acto parlamentario',
-      reviewedOn:congressFactsReviewedOn,dates:[{label:'Publicación en el BOE',date:law.publishedOn},...(law.repealedOn?[{label:'Derogación',date:law.repealedOn}]:[])],
+      reviewedOn:congressFactsReviewedOn,dates:[{label:'Publicación en el BOE',date:law.publishedOn,source:readableSourceUrls([law.source]).filter(officialBoe)[0]},...(law.repealedOn?[{label:'Derogación',date:law.repealedOn,source:fact.outcome==='rejected' ? repeal : undefined}]:[])],
       sources:readableSourceUrls([law.source,fact.resultSource]),note:fact.consequence,
       uncertainties:law.repealedOn?['El estado posterior de las medidas individualmente requiere revisar las normas que pudieron sustituirlas.']:['La decisión parlamentaria y la publicación no acreditan por sí solas la vigencia actual de cada artículo.']}];
   }
@@ -238,11 +245,12 @@ function reviewedDecemberStatus(vote: CongressVote): LegalStatusItem | undefined
   if (!entry || !fact || fact.outcome!==vote.outcome) return;
   const sources=readableSourceUrls(fact.sources);
   if (sources.length<2) return;
-  const dates: LegalStatusItem['dates']=[{label:entry.label,date:entry.date}];
+  const dateSource=readableSourceUrls([fact.resultSource]).find(officialCongress);
+  const dates: LegalStatusItem['dates']=[{label:entry.label,date:entry.date,source:dateSource}];
   if ((entry.id.endsWith('-v20') || entry.id.endsWith('-v24')) && sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528')) {
-    dates.push({label:'Publicación de la Ley 4/2026',date:'2026-10-03'},{label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true});
+    dates.push({label:'Publicación de la Ley 4/2026',date:'2026-10-03',source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528'},{label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true,source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528'});
   } else if (entry.id.endsWith('-s198-v17') && sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18429')) {
-    dates.unshift({label:'Publicación del decreto',date:'2026-09-02'});
+    dates.unshift({label:'Publicación del decreto',date:'2026-09-02',source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18429'});
   }
   return {status:entry.status,title:vote.title,scope:entry.scope,reviewedOn:'2026-12-08',dates,sources,note:fact.consequence,effectSummary:fact.consequence,uncertainties:[entry.uncertainty]};
 }
