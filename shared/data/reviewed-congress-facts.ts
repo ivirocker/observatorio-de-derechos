@@ -29,11 +29,11 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "El Congreso autorizó el convenio; este voto no acredita su entrada en vigor, la disponibilidad de fondos ni una indemnización individual.",
     "reviewedOn": "2026-12-08",
     "dossier": "110/000082",
-    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-CG-A-254.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=110%2F000082&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-CG-A-254.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-15-20260930-s202-v15": {
@@ -46,17 +46,16 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó la autorización parlamentaria del protocolo.",
-    "proposal": "Ampliar el ámbito personal de la convención a jóvenes migrantes y refugiados y reconocer garantías de acceso a tecnologías y de identidad cultural.",
+    "proposal": "Extender la protección de la convención a jóvenes migrantes y refugiados y actualizar garantías de participación, información ambiental y privación de libertad de menores.",
     "affected": "Personas jóvenes comprendidas en el protocolo, incluidas migrantes y refugiadas.",
     "consequence": "El Congreso autorizó el protocolo; el voto no acredita su ratificación, entrada en vigor ni exigibilidad actual.",
     "reviewedOn": "2026-12-08",
     "dossier": "110/000085",
-    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-CG-A-264.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-C-97-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=110%2F000085&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/ca/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-CG-A-264.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-15-20260916-s198-v17": {
@@ -69,17 +68,23 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso convalidó el Real Decreto-ley 22/2026.",
-    "proposal": "Establecer medidas extraordinarias de apoyo económico y laboral, entre ellas bonificaciones de cotizaciones del 75% en determinados sectores y prestación extraordinaria de cese de actividad del 70% de la base reguladora.",
-    "affected": "Autónomos, empresas y trabajadores de Ceuta que cumplan los requisitos de cada medida.",
-    "consequence": "La convalidación mantuvo el decreto; no acredita que las ayudas sigan abiertas hoy ni que una persona concreta reúna sus requisitos.",
+    "proposal": "Aumentar al 75 % las bonificaciones de cotización de determinados sectores en Ceuta y Melilla y establecer una prestación extraordinaria de cese de actividad para autónomos de Ceuta que cumplan los requisitos.",
+    "affected": "Autónomos, empresas y trabajadores de Ceuta y, para las bonificaciones de cotización previstas en los artículos 36 y 37, también de Melilla.",
+    "consequence": "El Congreso convalidó el decreto el 16 de septiembre. La resolución se publicó en el BOE; no acredita que todas las ayudas estén abiertas hoy ni el derecho de una persona concreta.",
     "reviewedOn": "2026-12-08",
     "dossier": "130/000053",
-    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52314&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
     "sources": [
-      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52314&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-115-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV"
-    ]
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000053&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19420",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18429"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 22/2026, de 1 de septiembre",
+      "publishedOn": "2026-09-02",
+      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18429"
+    }
   },
   "congreso-15-20260916-s198-v20": {
     "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
@@ -92,15 +97,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó la enmienda al artículo primero, apartado uno.",
-    "proposal": "Añadir a las definiciones legales una definición específica de sordoceguera, con sus necesidades particulares de apoyo.",
+    "proposal": "Incorporar al artículo 2 una definición específica de sordoceguera que reconoce las necesidades de apoyo en comunicación, movilidad, orientación y acceso a información.",
     "affected": "Personas con sordoceguera y profesionales responsables de apoyos y accesibilidad.",
-    "consequence": "La enmienda fue aceptada en este acto; no acredita por sí sola el texto promulgado ni la vigencia actual.",
+    "consequence": "La enmienda se aceptó y la Ley 4/2026 incorporó la definición en el artículo primero, apartado uno. Se publicó el 3 de octubre y entró en vigor el 23 de octubre de 2026.",
     "reviewedOn": "2026-12-08",
     "dossier": "121/000064",
     "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
     "sources": [
       "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52333&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-15-20260916-s198-v21": {
@@ -114,15 +122,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Congreso rechazó la enmienda relativa al nuevo apartado 7 del artículo 4.",
-    "proposal": "Incorporar medidas específicas de adaptación en pruebas de acceso a la función pública para personas que necesitan apoyos aunque no alcancen el grado de discapacidad requerido.",
+    "proposal": "Añadir al artículo 4 un apartado 7 para adaptar las pruebas de acceso libre al empleo público a personas que acrediten necesidad de apoyos sin reconocimiento oficial suficiente de discapacidad.",
     "affected": "Aspirantes a empleo público que necesitan adaptaciones y no alcanzan el porcentaje de discapacidad exigido.",
-    "consequence": "Esta propuesta concreta no se incorporó por este voto; no elimina por sí sola otras garantías de accesibilidad ni resuelve la vigencia de la ley.",
+    "consequence": "Se rechazó esa enmienda específica (111). La Ley 4/2026 no incorporó ese apartado 7; esto no suprime otras garantías de accesibilidad en procesos selectivos.",
     "reviewedOn": "2026-12-08",
     "dossier": "121/000064",
     "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
     "sources": [
       "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52333&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-15-20260916-s198-v23": {
@@ -136,15 +147,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "rejected",
     "resultText": "El Congreso rechazó la enmienda al artículo primero, apartado quince bis.",
-    "proposal": "Añadir un artículo 18 bis sobre acceso, permanencia y promoción en itinerarios educativos y formativos mediante adaptaciones y apoyos individualizados.",
+    "proposal": "Crear un artículo 18 bis sobre itinerarios educativos y formativos, con valoración individualizada y apoyos, mediante la enmienda 113.",
     "affected": "Estudiantes y personas con discapacidad en itinerarios educativos y formativos.",
-    "consequence": "El Congreso no aceptó este artículo adicional en esta votación; no implica que desaparezcan otras obligaciones de inclusión educativa.",
+    "consequence": "Se rechazó el artículo adicional. La Ley 4/2026 se publicó el 3 de octubre sin ese artículo 18 bis; no desaparecen por ello otras garantías de inclusión educativa.",
     "reviewedOn": "2026-12-08",
     "dossier": "121/000064",
     "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
     "sources": [
       "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52333&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-15-20260916-s198-v24": {
@@ -158,15 +172,18 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó la enmienda al artículo primero, apartado dieciocho bis.",
-    "proposal": "Añadir al artículo 27 una garantía de baños adaptados para personas con ostomía en instalaciones de transporte de uso público.",
+    "proposal": "Añadir al artículo 27 una garantía de baños adaptados para personas con ostomía en infraestructuras de transporte de uso público.",
     "affected": "Personas con ostomía usuarias de estaciones, aeropuertos, puertos y demás infraestructuras de transporte público.",
-    "consequence": "La enmienda se aceptó; el voto no acredita por sí solo el plazo de adaptación ni la disponibilidad de instalaciones concretas.",
+    "consequence": "La Ley 4/2026 incorporó esta garantía en el artículo 27.3. Se aplica a obras nuevas, reformas o rehabilitaciones de especial entidad desde la entrada en vigor el 23 de octubre de 2026; no exige que todas las instalaciones existentes estén ya adaptadas.",
     "reviewedOn": "2026-12-08",
     "dossier": "121/000064",
     "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
     "sources": [
       "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52333&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-15-20260915-s197-v2": {
@@ -184,12 +201,12 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "La propuesta no continuó su tramitación por este acto; no modificó la ley de vivienda.",
     "reviewedOn": "2026-12-08",
     "dossier": "122/000251",
-    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-204.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F09%2F2026&targetLegislatura=XV",
     "sources": [
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-204.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-300-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-300-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F09%2F2026&targetLegislatura=XV"
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=122%2F000251&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/eu/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-300-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/gl/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-300-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ]
   },
   "congreso-15-20260910-s196-v3": {
@@ -202,15 +219,16 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó el dictamen de la proposición de ley.",
-    "proposal": "Establecer una vía de adquisición de la nacionalidad para personas saharauis nacidas bajo administración española y reducir a dos años el plazo de residencia para nacionales saharauis en el artículo 22 del Código Civil.",
+    "proposal": "Crear una vía de solicitud de nacionalidad por carta de naturaleza para personas nacidas en el Sáhara Occidental antes del 29 de septiembre de 1977, con requisitos probatorios.",
     "affected": "Personas saharauis comprendidas en los requisitos de la propuesta.",
-    "consequence": "El Congreso aprobó el texto; esta votación no concedió nacionalidad individual ni acredita su promulgación o vigencia posterior.",
+    "consequence": "El Congreso aprobó el dictamen y remitió la propuesta al Senado. No concedió nacionalidad individual. No se acredita aquí la promulgación o vigencia posterior.",
     "reviewedOn": "2026-12-08",
     "dossier": "122/000072",
-    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-84-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52273&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-84-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-203.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52273&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=122%2F000072&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-84-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/opendata/votaciones?targetDate=10%2F09%2F2026&targetLegislatura=XV"
     ]
   },
@@ -229,11 +247,11 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "consequence": "Se inició la tramitación; este voto no modificó por sí solo la regulación de las profesiones sanitarias.",
     "reviewedOn": "2026-12-08",
     "dossier": "122/000297",
-    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-352-6.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52258&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
     "sources": [
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-352-6.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-352-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
-      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-203.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52258&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=122%2F000297&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/en/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-352-6.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
       "https://www.congreso.es/es/opendata/votaciones?targetDate=10%2F09%2F2026&targetLegislatura=XV"
     ]
   },
