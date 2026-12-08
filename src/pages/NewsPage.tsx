@@ -200,17 +200,14 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
         <summary ref={voteSummaryRef}><h2 id="news-latest-votes">{onlyUnread?'Fichas sin consultar':'Últimas votaciones'}</h2></summary>
         {showPeriods && <>
           <div className="news-periods" role="group" aria-label="Periodo de votación">
-            {votingPeriods.map(period=>{
-              const from = newsStart(today,period);
-              return <button key={period} className="button news-period-button" type="button" aria-pressed={days===period}
-                aria-label={'Últimos '+period+' días, del '+formatDate(from)+' al '+formatDate(today)}
-                onClick={()=>{if(days!==period)replaceParams({...query,days:period===defaultNewsPeriod?'':String(period)});}}>
-                <strong>{period} días</strong>
-                <span className="news-period-range"><time dateTime={from}>{shortDate(from)}</time><span aria-hidden="true">–</span><time dateTime={today}>{shortDate(today)}</time></span>
-                <svg className="news-period-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>
-              </button>;
-            })}
+            {votingPeriods.map(period=><button key={period} className="button news-period-button" type="button" aria-pressed={days===period}
+              onClick={()=>{if(days!==period)replaceParams({...query,days:period===defaultNewsPeriod?'':String(period)});}}>
+              <span>Últimos <span className="news-period-duration">{period} días</span></span>
+            </button>)}
           </div>
+          <p className="news-selected-range" role="status" aria-atomic="true">
+            Del <time dateTime={start}>{shortDate(start)}</time> al <time dateTime={end}>{shortDate(end)}</time>
+          </p>
           {pending ? <p className="vote-source-note" role="status">Cargando votaciones…</p> :
             !counts.vote && <div className="news-period-empty">
               <p><strong>No hay votaciones publicadas {q||topic||followed?'con estos criterios':'en este periodo'}.</strong> Esto no significa que el Congreso no haya votado.</p>

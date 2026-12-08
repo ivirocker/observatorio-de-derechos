@@ -4,7 +4,7 @@ test('solo aparecen votaciones dentro del periodo y se conserva la página al vo
   await page.setViewportSize({width:320,height:780});
   await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
   await page.goto('./#/novedades');
-  const range=page.locator('.news-period-button[aria-pressed="true"] time');
+  const range=page.locator('.news-selected-range time');
   await expect(range.nth(0)).toHaveAttribute('datetime','2026-09-02');
   await expect(range.nth(1)).toHaveAttribute('datetime','2026-10-01');
   await expect(page.getByText('hora de Madrid',{exact:false})).toHaveCount(0);
@@ -58,29 +58,32 @@ test('Últimas votaciones empieza abierto y oculta los botones de fecha al plega
   await expect(panel).toHaveJSProperty('open',true);
 });
 
-test('cada botón muestra su rango, reinicia la página y no mezcla correcciones ni archivo', async ({page}) => {
+test('el rango debajo cambia con la selección, reinicia la página y no mezcla correcciones ni archivo', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-12-07T21:59:00Z'));
   await page.goto('./#/novedades?page=4');
   const group=page.getByRole('group',{name:'Periodo de votación'});
   const entries=page.getByRole('region',{name:'Últimas votaciones'}).locator('.news-feed > li');
-  for(const [days,start] of [[7,'2026-12-01'],[30,'2026-11-08'],[90,'2026-09-09']] as const){
-    const button=group.getByRole('button',{name:new RegExp('^Últimos '+days+' días,')});
-    await expect(button.locator('time').nth(0)).toHaveAttribute('datetime',start);
-    await expect(button.locator('time').nth(1)).toHaveAttribute('datetime','2026-12-07');
-  }
-  await expect(group.getByRole('button',{name:/^Últimos 30 días,/})).toHaveAttribute('aria-pressed','true');
+  const range=page.locator('.news-selected-range time');
+  await expect(group.getByRole('button')).toHaveText(['Últimos 7 días','Últimos 30 días','Últimos 90 días']);
+  await expect(group.locator('time')).toHaveCount(0);
+  await expect(range).toHaveCount(2);
+  await expect(range.nth(0)).toHaveAttribute('datetime','2026-11-08');
+  await expect(range.nth(1)).toHaveAttribute('datetime','2026-12-07');
+  await expect(group.getByRole('button',{name:'Últimos 30 días',exact:true})).toHaveAttribute('aria-pressed','true');
   await expect(page.getByText('No hay votaciones publicadas en este periodo.',{exact:true})).toBeVisible();
-  const seven=group.getByRole('button',{name:/^Últimos 7 días,/});
+  const seven=group.getByRole('button',{name:'Últimos 7 días',exact:true});
   await seven.focus();
   await page.keyboard.press('Enter');
   await expect(seven).toHaveAttribute('aria-pressed','true');
+  await expect(range.nth(0)).toHaveAttribute('datetime','2026-12-01');
   await expect(page).toHaveURL(/#\/novedades\?days=7$/);
   await expect(entries).toHaveCount(0);
   await expect(page.getByText('No hay votaciones publicadas en este periodo.',{exact:true})).toBeVisible();
-  const ninety=group.getByRole('button',{name:/^Últimos 90 días,/});
+  const ninety=group.getByRole('button',{name:'Últimos 90 días',exact:true});
   await ninety.click();
   await expect(ninety).toBeFocused();
   await expect(ninety).toHaveAttribute('aria-pressed','true');
+  await expect(range.nth(0)).toHaveAttribute('datetime','2026-09-09');
   await expect(entries.first()).toBeVisible();
   const dates=await entries.locator('.card-meta time').evaluateAll(times=>times.map(t=>t.getAttribute('datetime')));
   expect(dates).toEqual([...dates].sort().reverse());
@@ -209,29 +212,32 @@ for (const [width,colorScheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,
 }
 
 for (const [width,scheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,'light'],[768,'dark'],[1024,'light'],[1440,'dark']] as const) {
-  test('rangos de votación legibles y sin otros filtros a '+width+' px en '+scheme, async ({page},info) => {
+  test('tres periodos en una fila con un solo rango a '+width+' px en '+scheme, async ({page},info) => {
     await page.setViewportSize({width,height:844});
     await page.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'});
     await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
     await page.goto('./#/novedades?days=90');
-    const range=page.locator('.news-period-button[aria-pressed="true"]');
+    const group=page.getByRole('group',{name:'Periodo de votación'});
+    const range=page.locator('.news-selected-range');
     await expect(range.locator('time').nth(0)).toHaveAttribute('datetime','2026-07-04');
     await expect(range.locator('time').nth(1)).toHaveAttribute('datetime','2026-10-01');
     await expect(page.locator('.news-filter-panel, .news-controls input, .news-controls select')).toHaveCount(0);
-    await expect(page.getByRole('group',{name:'Periodo de votación'}).getByRole('button')).toHaveCount(3);
-    const fits=await page.locator('.news-period-button').evaluateAll(buttons=>buttons.every(button=>{
-      const bounds=button.getBoundingClientRect();
-      return bounds.height>=44&&[...button.querySelectorAll('time')].every(time=>{
-        const r=time.getBoundingClientRect();
-        return r.width>0&&r.left>=bounds.left&&r.right<=bounds.right&&r.top>=bounds.top&&r.bottom<=bounds.bottom;
+    await expect(group.getByRole('button')).toHaveText(['Últimos 7 días','Últimos 30 días','Últimos 90 días']);
+    await expect(group.locator('time')).toHaveCount(0);
+    const layout=await group.evaluate(el=>{
+      const buttons=[...el.querySelectorAll('button')];
+      const bounds = buttons.map(button=>button.getBoundingClientRect());
+      const textFits = buttons.every((button,i)=>{
+        const range=document.createRange(); range.selectNodeContents(button);
+        return [...range.getClientRects()].every(r=>r.left>=bounds[i]!.left-1&&r.right<=bounds[i]!.right+1&&r.bottom<=bounds[i]!.bottom+1);
       });
-    }));
-    expect(fits).toBe(true);
-    await expect(range.locator('.news-period-check')).toBeVisible();
-    await expect(page.locator('.news-period-button[aria-pressed="false"] .news-period-check').first()).toBeHidden();
-    const positions=await page.locator('.news-period-button').evaluateAll(buttons=>buttons.map(button=>Math.round(button.getBoundingClientRect().top)));
-    expect(new Set(positions).size).toBe(width<760?3:1);
+      return {textFits, sameRow:bounds.every(b=>b.height>=44&&Math.round(b.top)===Math.round(bounds[0]!.top)),
+        emphasized:getComputedStyle(buttons[2]!).backgroundColor!==getComputedStyle(buttons[0]!).backgroundColor,
+        rangeBelow:el.nextElementSibling!.getBoundingClientRect().top>=el.getBoundingClientRect().bottom};
+    });
+    expect(layout).toEqual({textFits:true,sameRow:true,emphasized:true,rangeBelow:true});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+    await expect(page.locator('.news-page')).not.toHaveAttribute('data-news-state','loading');
     await page.screenshot({path:info.outputPath('novedades-'+width+'-'+scheme+'.png')});
   });
 }
@@ -254,10 +260,10 @@ test('Otros cambios está cerrado, usa el mismo periodo y conserva el regreso a 
   expect(Boolean(original&&incorporated&&original<incorporated)).toBe(true);
   await expect(panel.locator('.news-feed > li[data-news-id^="vote:"]')).toHaveCount(0);
   await expect(panel.locator('.news-feed > li[data-news-id^="correction:review:"]')).toHaveCount(0);
-  await page.getByRole('button',{name:/^Últimos 7 días,/}).click();
+  await page.getByRole('button',{name:'Últimos 7 días',exact:true}).click();
   await expect(panel.getByText('No hay otros cambios destacados publicados en este periodo.')).toBeVisible();
   await expect(panel.locator('.news-feed > li')).toHaveCount(0);
-  await page.getByRole('button',{name:/^Últimos 30 días,/}).click();
+  await page.getByRole('button',{name:'Últimos 30 días',exact:true}).click();
   await expect(card).toBeVisible();
   const id=await card.getAttribute('data-news-id');
   await card.locator('h2 a').click();
@@ -267,18 +273,22 @@ test('Otros cambios está cerrado, usa el mismo periodo y conserva el regreso a 
   await expect(panel.locator(`[data-news-id="${id}"]`).getByText('Ya vista',{exact:true})).toBeVisible();
 });
 
-test('los rangos no se desbordan con texto duplicado al 200 %', async ({page}) => {
+test('los botones y el intervalo entre dos años caben con texto al 200 %', async ({page}) => {
   await page.setViewportSize({width:320,height:780});
   await page.clock.setFixedTime(new Date('2027-01-03T12:00:00Z'));
   await page.goto('./#/novedades');
   await page.evaluate(()=>{ document.documentElement.style.fontSize='200%'; });
-  const dates=page.locator('.news-period-button time');
-  await expect(dates).toHaveCount(6);
+  const seven=page.getByRole('button',{name:'Últimos 7 días',exact:true});
+  await seven.click();
+  const dates=page.locator('.news-selected-range time');
+  await expect(dates).toHaveCount(2);
   await expect(dates.first()).toHaveAttribute('datetime','2026-12-28');
   await expect(dates.last()).toHaveAttribute('datetime','2027-01-03');
-  expect(await dates.evaluateAll(values=>values.every(el=>{
-    const button=el.closest('button')!.getBoundingClientRect(), range=el.getBoundingClientRect();
-    return range.left>=button.left && range.right<=button.right;
+  const buttons=page.locator('.news-period-button');
+  expect(await buttons.evaluateAll(values=>values.every(el=>{
+    const button=el.getBoundingClientRect();
+    const text=document.createRange();text.selectNodeContents(el);
+    return [...text.getClientRects()].every(r=>r.left>=button.left-1&&r.right<=button.right+1&&r.bottom<=button.bottom+1);
   }))).toBe(true);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
