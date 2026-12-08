@@ -560,3 +560,7 @@ En «Últimas votaciones», 7, 30 y 90 días tienen sus textos completos en una 
 ## Fichas: relaciones útiles y simplificación de detalles (2026-12-08)
 
 Encargo aprobado para implementación, pendiente autorización de publicación del head comprobado. El bloque abierto incluye las seis series cotejadas: pensiones 2025, subsidio 2024, eutanasia, ingreso mínimo vital, desahucios y ayudas de La Palma. La relación es direccional, con texto y evidencia primaria en `src/data/related-vote-context.ts`. Cliente financiero y enmiendas paralelas sobre clínicas no se enlazan solo por compartir expediente. No publicar fichas nuevas ni cambiar adquisición, datos, reglas del Auditor, enlaces de resultado o recuentos. «Qué pasó después» distingue fechas, dispone evidencia en Fuentes y omite huecos técnicos sin silenciar pendientes esenciales. Validar enlaces existentes, navegación y las 52 fichas antes de publicar.
+
+## Ajuste visual transversal (2026-12-08)
+
+Revisión de márgenes y líneas de los desplegables en fichas, Votaciones, Novedades, Comparar, Mi espacio y Fuentes; sin cambios en datos, navegación ni apertura inicial. El caso de la jornada de 37,5 horas, sin votaciones relacionadas, es la regresión principal: «Ver detalles» queda separado del recuento y conserva solo el borde de su encabezado. No integrar ni desplegar sin autorización del cambio exacto.

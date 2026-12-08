@@ -223,3 +223,7 @@ Los encabezados de ambos desplegables conservan su propio borde; no llevan un se
 ## Fichas: contexto visible y detalles breves (2026-12-08)
 
 Después del resultado se muestra «Votaciones relacionadas» solo si hay un vínculo editorial documentado con otra ficha pública; nunca queda dentro de un desplegable, no repite esta votación y no cruza todo un expediente por defecto. En «Ver detalles» se conservan el contenido adicional, fechas relevantes, advertencias esenciales y una lista de fuentes por URL. Se mantiene la fase y el recuento en su lugar original y no se confunde resultado parlamentario con vigencia. Se agrupan las fuentes repetidas sin fusionar referencias con páginas/anclas distintas.
+
+## Separadores de desplegables (2026-12-08)
+
+Si el encabezado del desplegable ya tiene borde, su contenedor no añade una segunda línea. «Ver detalles» mantiene un margen visible después del recuento o de las votaciones relacionadas. Los separadores de las listas marcan la transición entre elementos, no el inicio de la primera fila. El panel interno de «Gestionar mis datos» no encierra su encabezado.
