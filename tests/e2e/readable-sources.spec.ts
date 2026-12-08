@@ -57,7 +57,12 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     const legal = page.getByRole('region', { name: 'Qué pasó después' });
     await expect(legal).toBeVisible();
     const actualLegal = [...new Set(await legal.locator('.vote-legal-label').allTextContents())].join(' · ');
-    expect(actualLegal, link + ' situación jurídica en listado y ficha').toBe(expectedLegal);
+    // A single status is already visible in the summary; mixed statuses stay attached to each measure.
+    expect(actualLegal, link + ' estados jurídicos distintos en el detalle').toBe(expectedLegal.includes(' · ') ? expectedLegal : '');
+    const tallyContext = page.locator('.vote-tally-context');
+    if (/\/congreso-(xv-130-10|15-20260930-s202-v10)(?:\?|$)/.test(link)) {
+      await expect(tallyContext).toHaveText('Qué se votó: Devolver el proyecto al Gobierno, no aprobarlo.');
+    } else await expect(tallyContext).toHaveCount(0);
     await expect(page.getByText('Estado de la documentación', { exact: true })).toHaveCount(0);
     await expect(page.locator('.vote-topic-mark svg')).toBeVisible();
     if (await page.locator('.vote-audit-reading').count()) individual++;
@@ -77,7 +82,10 @@ test('todas las fichas del catálogo ofrecen solo fuentes documentales legibles'
     expect(layout.line / layout.size, link).toBeGreaterThanOrEqual(1.2);
     expect(layout.titleClipped, link).toBe(false);
     expect(layout.order, link).toBe(true);
+    await more.locator('details').evaluateAll(nodes => nodes.forEach(node => { (node as HTMLDetailsElement).open = true; }));
     const hrefs = await page.locator('main a[href]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')!));
+    const officialHrefs = hrefs.filter(href => href.startsWith('https://'));
+    expect(officialHrefs, link + ' fuentes oficiales sin enlaces duplicados').toEqual([...new Set(officialHrefs)]);
     for (const href of hrefs) {
       if (href.startsWith('#/')) continue;
       expect(readableSourceUrl(href), link + ' → ' + href).toBe(href);

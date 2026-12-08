@@ -577,3 +577,7 @@ Se añadieron estados jurídicos acotados por identidad, legislatura, expediente
 
 ### Compatibilidad de PR #96 con main
 El head 906ba608 carecía de nuevas ejecuciones y no era fusionable tras la integración de los ajustes visuales de PR #95 en main 00d1e0d. Comparación de cambios: único solapamiento docs/SESSION_HANDOFF.md, ambos añadidos al final. Se preservan ambas secciones y los cambios de diseño de main al sincronizar la rama. No se toca main, no se integra PR #96 y no se publica. Pendiente verificar CI del nuevo head.
+
+## Textos y fuentes sin duplicados en fichas (2026-12-08)
+
+Revisión de la interfaz de las 62 fichas de PR #96, con todos los desplegables abiertos: 60 repetían el objeto del voto junto al recuento, 49 duplicaban al menos un enlace dentro del resultado y cinco comparaciones reiteraban un resultado ya explicado. En adelante, el resultado conserva la precisión imprescindible de las dos devoluciones de proyecto; las comparaciones no repiten resultados ya visibles y la cronología no repite un estado jurídico único. No se suprimen fechas, colectivos, recuentos, fuentes distintas ni referencias a páginas específicas. En violencia vicaria se distingue la decisión de devolución rechazada de la caducidad posterior. Cambios de presentación, sin modificar datos, adquisición, cuotas, reglas del Auditor ni publicación.

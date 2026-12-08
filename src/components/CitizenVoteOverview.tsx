@@ -10,37 +10,62 @@ function HighlightedText({ value }: { value: string }) {
     ? <strong className="citizen-quantity" key={index}>{part}</strong> : part)}</>;
 }
 
-export function CitizenVoteOverview({ summary, legalStatus, effect, effectIncludesConsequence, affectedSourceTitle }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; effectIncludesConsequence?: boolean; affectedSourceTitle?: string }) {
+const normalizeCopy = (value: string) => value.trim().replace(/\s+/g,' ').replace(/\.$/,'');
+export function alreadyWorded(value: string, displayed: readonly string[]) {
+  const text = normalizeCopy(value);
+  // Only an exact sentence or paragraph; never discard a merely similar legal claim.
+  return Boolean(text) && displayed.some(item => {
+    const paragraph = normalizeCopy(item);
+    return paragraph === text || paragraph.startsWith(text + '. ') ||
+      paragraph.endsWith('. ' + text) || paragraph.includes('. ' + text + '. ');
+  });
+}
+
+export function citizenBriefCopy(summary: CitizenVoteSummary, effect: string, effectIncludesConsequence: boolean, conciseReturn: boolean) {
+  const displayed = [effect];
+  const outcome = !conciseReturn && !alreadyWorded(summary.outcome,displayed) ? summary.outcome : '';
+  if (outcome) displayed.push(outcome);
+  const paragraphs = [conciseReturn || summary.act === summary.proposal ? '' : summary.act,
+    summary.proposal, effectIncludesConsequence || conciseReturn ? '' : summary.consequence].filter(text=>{
+      if(!text || alreadyWorded(text,displayed)) return false;
+      displayed.push(text);
+      return true;
+    });
+  const context = conciseReturn && summary.context === 'El trámite no cambió por sí mismo los derechos de estos colectivos.' ? undefined : summary.context;
+  return {outcome,paragraphs,context,displayed};
+}
+
+export function CitizenVoteOverview({ summary, legalStatus, effect, copy, affectedSource, affectedSourceTitle }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; copy: ReturnType<typeof citizenBriefCopy>; affectedSource?: string; affectedSourceTitle?: string }) {
   return <section className="citizen-summary vote-brief" aria-labelledby="vote-explanation-heading">
     <h2 id="vote-explanation-heading">Qué pasó y qué cambia</h2>
-    <p className="citizen-summary-act"><HighlightedText value={summary.outcome} /></p>
+    {copy.outcome && <p className="citizen-summary-act"><HighlightedText value={copy.outcome} /></p>}
     <p className="vote-effect-preview" data-vote-effect><strong>Efecto documentado:</strong> <HighlightedText value={effect}/></p>
-    {summary.act !== summary.proposal && summary.act !== summary.outcome && <p><HighlightedText value={summary.act} /></p>}
-    {summary.proposal && summary.proposal !== summary.outcome && <p><HighlightedText value={summary.proposal} /></p>}
-    {!effectIncludesConsequence && effect !== summary.consequence && <p><HighlightedText value={summary.consequence} /></p>}
+    {copy.paragraphs.map(text=><p key={text}><HighlightedText value={text} /></p>)}
     <p className="vote-brief-status"><strong>Situación jurídica:</strong> {legalStatus}</p>
     {summary.scope && <p className="vote-source-note vote-scope">{summary.scope}</p>}
     <dl className="citizen-summary-facts">
       <div>
         <dt><DetailIcon name="people"/>¿A quién afecta?</dt>
         <dd>{summary.affected}
-          {summary.context && <p className="vote-source-note">{summary.context}</p>}
-          {summary.affectedSource && <p className="vote-source-note"><a href={summary.affectedSource} title={affectedSourceTitle}>Fuente sobre los colectivos</a></p>}
+          {copy.context && <p className="vote-source-note">{copy.context}</p>}
+          {affectedSource && <p className="vote-source-note"><a href={affectedSource} title={affectedSourceTitle}>Fuente sobre los colectivos</a></p>}
         </dd>
       </div>
     </dl>
   </section>;
 }
 
-export function VoteExplanationDetails({ summary }: { summary: CitizenVoteSummary }) {
+export function VoteExplanationDetails({ summary, alreadyShown }: { summary: CitizenVoteSummary; alreadyShown: readonly string[] }) {
+  const result = summary.comparison?.result;
+  const showResult = result && !alreadyWorded(result,alreadyShown);
   return <>
     {summary.comparison && <div className="citizen-comparison">
-      <h3>{summary.comparison.result ? 'Antes, propuesta y resultado' : 'Antes y propuesta'}</h3>
+      <h3>{showResult ? 'Antes, propuesta y resultado' : 'Antes y propuesta'}</h3>
       <div className="citizen-compare-values">
         <div><span>Situación anterior</span><strong>{summary.comparison.before}</strong></div>
         <div><span>Propuesta</span><strong>{summary.comparison.proposed}</strong></div>
       </div>
-      {summary.comparison.result && <p><strong>Resultado:</strong> {summary.comparison.result}</p>}
+      {showResult && <p><strong>Resultado:</strong> {result}</p>}
       <p>{summary.comparison.basis}. La propuesta no equivale al resultado.</p>
     </div>}
   </>;
