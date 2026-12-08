@@ -129,11 +129,129 @@ function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryIn
   return [pending('Medida sometida a votación', 'El recuento o el resultado parlamentario no acredita por sí solo la entrada en vigor, derogación ni el estado actual. Falta vincular evidencia jurídica suficiente.')];
 }
 
+// Hitos concretos comprobados el 8 de diciembre; no se generaliza su vigencia.
+const reviewedDecember2026 = [
+  {
+    "id": "congreso-15-20260930-s202-v12",
+    "dossier": "110/000082",
+    "outcome": "approved",
+    "scope": "Autorización parlamentaria del convenio",
+    "label": "Autorización del Congreso",
+    "date": "2026-09-30",
+    "status": "scope-documented",
+    "uncertainty": "Falta acreditar la ratificación, entrada en vigor y mecanismo de pago."
+  },
+  {
+    "id": "congreso-15-20260930-s202-v15",
+    "dossier": "110/000085",
+    "outcome": "approved",
+    "scope": "Autorización parlamentaria del protocolo",
+    "label": "Autorización del Congreso",
+    "date": "2026-09-30",
+    "status": "scope-documented",
+    "uncertainty": "Falta acreditar la ratificación y entrada en vigor."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v17",
+    "dossier": "130/000053",
+    "outcome": "approved",
+    "scope": "Medidas concretas del decreto de Ceuta",
+    "label": "Convalidación",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No se certifica la vigencia actual de todas las medidas ni la elegibilidad individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v20",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Definición de sordoceguera incorporada a la Ley 4/2026",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "Se acredita esta incorporación, no la aplicación individual de todos los apoyos."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v21",
+    "dossier": "121/000064",
+    "outcome": "rejected",
+    "scope": "Solo la enmienda al artículo 4.7",
+    "label": "Rechazo de la enmienda",
+    "date": "2026-09-16",
+    "status": "rejected",
+    "uncertainty": "No se atribuye el rechazo al conjunto de la ley ni a otras adaptaciones."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v23",
+    "dossier": "121/000064",
+    "outcome": "rejected",
+    "scope": "Solo la enmienda del artículo 18 bis",
+    "label": "Rechazo de la enmienda",
+    "date": "2026-09-16",
+    "status": "rejected",
+    "uncertainty": "No se atribuye el rechazo al conjunto de la ley ni a otros derechos educativos."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v24",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Baños adaptados en obras de transporte previstas por la Ley 4/2026",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No se acredita que una instalación concreta haya sido adaptada."
+  },
+  {
+    "id": "congreso-15-20260915-s197-v2",
+    "dossier": "122/000251",
+    "outcome": "rejected",
+    "scope": "Solo la propuesta de modificación de la Ley de vivienda",
+    "label": "Rechazo de la toma en consideración",
+    "date": "2026-09-15",
+    "status": "rejected",
+    "uncertainty": "No se modifica la Ley 12/2023 por esta votación."
+  },
+  {
+    "id": "congreso-15-20260910-s196-v3",
+    "dossier": "122/000072",
+    "outcome": "approved",
+    "scope": "Aprobación del dictamen por el Congreso",
+    "label": "Aprobación del dictamen",
+    "date": "2026-09-10",
+    "status": "scope-documented",
+    "uncertainty": "Falta acreditar el desenlace posterior y la eventual promulgación."
+  },
+  {
+    "id": "congreso-15-20260910-s196-v16",
+    "dossier": "122/000297",
+    "outcome": "approved",
+    "scope": "Inicio de la tramitación de la proposición",
+    "label": "Toma en consideración",
+    "date": "2026-09-10",
+    "status": "scope-documented",
+    "uncertainty": "Falta acreditar el desenlace posterior y la eventual promulgación."
+  }
+] as const;
+function reviewedDecemberStatus(vote: CongressVote): LegalStatusItem | undefined {
+  const entry = reviewedDecember2026.find(item=>item.id===(vote.identity ?? vote.id) && item.dossier===vote.dossier && item.outcome===vote.outcome && vote.legislature==='XV');
+  const fact=vote.explanation?.fact;
+  if (!entry || !fact || fact.outcome!==vote.outcome) return;
+  const sources=readableSourceUrls(fact.sources);
+  if (sources.length<2) return;
+  const dates: LegalStatusItem['dates']=[{label:entry.label,date:entry.date}];
+  if ((entry.id.endsWith('-v20') || entry.id.endsWith('-v24')) && sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528')) {
+    dates.push({label:'Publicación de la Ley 4/2026',date:'2026-10-03'},{label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true});
+  } else if (entry.id.endsWith('-s198-v17') && sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18429')) {
+    dates.unshift({label:'Publicación del decreto',date:'2026-09-02'});
+  }
+  return {status:entry.status,title:vote.title,scope:entry.scope,reviewedOn:'2026-12-08',dates,sources,note:fact.consequence,effectSummary:fact.consequence,uncertainties:[entry.uncertainty]};
+}
+
 export function voteLegalStatus(vote: CongressVote, inventory?: ParliamentaryInventory, catalog?: Catalog): LegalStatusItem[] {
   const items = existingVoteLegalStatus(vote,inventory,catalog);
   // A scoped pilot result must not displace a better documented status in later cuts.
   if (items.every(item=>item.status==='unknown')) {
-    const reviewed = reviewedDossierPilotStatus(vote) ?? reviewedHistoricalDossierStatus(vote);
+    const reviewed = reviewedDossierPilotStatus(vote) ?? reviewedHistoricalDossierStatus(vote) ?? reviewedDecemberStatus(vote);
     if (reviewed) return [reviewed];
   }
   return items;

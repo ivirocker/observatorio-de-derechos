@@ -1,4 +1,5 @@
 import { expect,test } from './fixtures';
+import { reviewedCongressFacts } from '../../shared/data/reviewed-congress-facts';
 
 test('solo aparecen votaciones dentro del periodo y se conserva la página al volver', async ({page}) => {
   await page.setViewportSize({width:320,height:780});
@@ -169,7 +170,13 @@ for (const [width,colorScheme] of [[320,'light'],[360,'dark'],[390,'dark'],[430,
     })).toBe(true);
     await expect(newsCard.locator('.vote-legal-preview')).toBeVisible();
     await expect(newsCard.locator('.news-affected')).toContainText('A quién afecta la propuesta');
-    await expect(newsCard.locator('.news-consequence')).toContainText('Qué supuso la votación');
+    // La primera tarjeta es la reclamación internacional de Ucrania, incorporada en PR 96.
+    // El efecto documentado contiene la consecuencia íntegra: no repetirla debajo.
+    await expect(newsCard.locator('h2 a')).toHaveAttribute('href',/congreso-15-20260930-s202-v12(?:\?|$)/);
+    const documented = reviewedCongressFacts['congreso-15-20260930-s202-v12']!.consequence;
+    await expect(newsCard.locator('[data-vote-effect]')).toBeVisible();
+    await expect(newsCard.locator('[data-vote-effect]')).toHaveText('Efecto documentado: '+documented);
+    await expect(newsCard.locator('.news-consequence')).toHaveCount(0);
     await expect(newsCard.locator('.news-card-description')).toContainText('Qué se proponía');
     await expect(newsCard.locator('h2 a')).toHaveCSS('text-decoration-line','none');
     expect(await newsCard.evaluate(el=>Boolean(el.querySelector('h2')!.compareDocumentPosition(el.querySelector('.card-facts')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);

@@ -298,6 +298,9 @@ test('la selección material es común a listados, enlaces antiguos, favoritos y
   await expect(page.getByRole('table',{name:'Votaciones por grupos seleccionados'})).toBeVisible();
   await expect(page.getByRole('table',{name:'Votaciones por grupos seleccionados'})).not.toContainText('Pacto de Toledo');
   await page.goto('./#/parlamento/votaciones/congreso-15-20260930-s202-v15');
+  await expect(page.locator('.vote-detail h1')).toHaveText('Protocolo iberoamericano de derechos de los jóvenes');
+  await expect(page.getByRole('region',{name:'Votos por grupo parlamentario'})).toBeVisible();
+  await page.goto('./#/parlamento/votaciones/congreso-15-20260916-s198-v19');
   await expect(page.getByRole('heading',{name:'Votación pendiente de revisión de alcance'})).toBeVisible();
 });
 

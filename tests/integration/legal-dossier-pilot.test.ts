@@ -8,6 +8,7 @@ import { reviewedDossierPilotStatus } from '../../src/data/legal-dossier-pilot';
 import { readableSourceUrl } from '../../src/data/readable-sources';
 import { validSearchValue } from '../../src/data/search-criteria';
 import { voteLegalStatus } from '../../src/data/vote-legal-status';
+import { relatedCitizenVotes } from '../../src/data/related-vote-context';
 
 const read = (path: string) => readFile(new URL('../../public/data/'+path,import.meta.url), 'utf8');
 it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar su resultado', async () => {
@@ -36,7 +37,19 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   expect(earlier.vote.outcome).toBe('approved');
   expect(earlier.checked.status).toBe('lapsed');
   expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06'});
-  expect(votes).toHaveLength(52);
+  const additions = new Set(["congreso-15-20260930-s202-v12","congreso-15-20260930-s202-v15","congreso-15-20260916-s198-v17","congreso-15-20260916-s198-v20","congreso-15-20260916-s198-v21","congreso-15-20260916-s198-v23","congreso-15-20260916-s198-v24","congreso-15-20260915-s197-v2","congreso-15-20260910-s196-v3","congreso-15-20260910-s196-v16"]);
+  expect(votes).toHaveLength(62);
+  expect(votes.filter(vote=>additions.has(vote.identity ?? vote.id))).toHaveLength(10);
+  expect(new Set(votes.map(vote=>vote.identity ?? vote.id)).size).toBe(votes.length);
+  const previous = votes.find(vote=>vote.identity==='congreso-14-20230214-s234-v2')!;
+  const current = votes.find(vote=>vote.identity==='congreso-15-20260910-s196-v3')!;
+  expect(relatedCitizenVotes(previous,votes).map(link=>link.id)).toContain(current.id);
+  expect(relatedCitizenVotes(current,votes).map(link=>link.id)).toContain(previous.id);
+  for(const vote of votes) {
+    const links=relatedCitizenVotes(vote,votes);
+    expect(new Set(links.map(link=>link.id)).size).toBe(links.length);
+    expect(links.every(link=>link.id!==vote.id && votes.some(target=>target.id===link.id) && link.evidence.every(url=>Boolean(readableSourceUrl(url))))).toBe(true);
+  }
   expect(votes.filter(vote=>voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown'))).toHaveLength(0);
   const family = candidates.find(({vote})=>vote.dossier==='122/000247')!;
   expect(family.checked.status).toBe('lapsed');
