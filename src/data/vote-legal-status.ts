@@ -121,6 +121,20 @@ function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryIn
   const fact=vote.explanation?.fact;
   if(fact?.law && fact.outcome===vote.outcome) {
     const law=fact.law;
+    // Acuerdo parlamentario y publicación de la resolución son hitos distintos.
+    const repealResolution='https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19419';
+    if ((vote.identity ?? vote.id)==='congreso-15-20260916-s198-v16' && vote.dossier==='130/000052' && vote.legislature==='XV' &&
+        vote.outcome==='rejected' && law.repealedOn==='2026-09-16' && fact.sources.includes(repealResolution)) {
+      return [{status:'repealed',title:law.title,scope:'Derogación del Real Decreto-ley 21/2026',
+        reviewedOn:'2026-12-08',
+        dates:[{label:'Publicación del decreto en el BOE',date:'2026-08-26'},
+          {label:'Entrada en vigor',date:'2026-08-27',verifiedInBoe:true},
+          {label:'Acuerdo de derogación',date:'2026-09-16'},
+          {label:'Publicación de la resolución de derogación en el BOE',date:'2026-09-18'}],
+        sources:readableSourceUrls([law.source,repealResolution,fact.resultSource,...fact.sources]),
+        note:fact.consequence,effectSummary:fact.consequence,
+        uncertainties:['La derogación de este decreto no acredita el régimen posterior de cada medida ni la derogación de otras normas de transparencia.']}];
+    }
     return [{status:law.repealedOn?'repealed':'unknown',title:law.title,scope:'Instrumento vinculado al acto parlamentario',
       reviewedOn:congressFactsReviewedOn,dates:[{label:'Publicación en el BOE',date:law.publishedOn},...(law.repealedOn?[{label:'Derogación',date:law.repealedOn}]:[])],
       sources:readableSourceUrls([law.source,fact.resultSource]),note:fact.consequence,
@@ -131,6 +145,96 @@ function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryIn
 
 // Hitos concretos comprobados el 8 de diciembre; no se generaliza su vigencia.
 const reviewedDecember2026 = [
+  {
+    "id": "congreso-15-20260916-s198-v37",
+    "dossier": "121/000064",
+    "outcome": "rejected",
+    "scope": "Solo la enmienda identificada: Dependencia: red asistencial para menores de 65 años",
+    "label": "Rechazo de la enmienda",
+    "date": "2026-09-16",
+    "status": "rejected",
+    "uncertainty": "El rechazo de esta enmienda no afecta por sí solo al conjunto de la ley."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v38",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Solo la enmienda identificada: Dependencia: tramitación electrónica e intercambio de información",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No acredita la ejecución administrativa ni la elegibilidad de un caso individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v39",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Solo la enmienda identificada: Apoyo a personas cuidadoras no profesionales",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No acredita la ejecución administrativa ni la elegibilidad de un caso individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v41",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Solo la enmienda identificada: Dependencia: adaptación de los sistemas de gestión",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No acredita la ejecución administrativa ni la elegibilidad de un caso individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v43",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Solo la enmienda identificada: Prioridad en empleo para quienes dejaron de trabajar por cuidados",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No acredita la ejecución administrativa ni la elegibilidad de un caso individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v44",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Solo la enmienda identificada: CUME: simplificación de los trámites de la prestación",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No acredita la ejecución administrativa ni la elegibilidad de un caso individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v45",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Solo la enmienda identificada: CUME: protección de autónomos que reducen su actividad",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No acredita la ejecución administrativa ni la elegibilidad de un caso individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v52",
+    "dossier": "121/000064",
+    "outcome": "approved",
+    "scope": "Solo la enmienda identificada: Pensiones no contributivas: indemnizaciones por daños personales",
+    "label": "Aprobación de la enmienda",
+    "date": "2026-09-16",
+    "status": "scope-documented",
+    "uncertainty": "No acredita la ejecución administrativa ni la elegibilidad de un caso individual."
+  },
+  {
+    "id": "congreso-15-20260916-s198-v53",
+    "dossier": "121/000064",
+    "outcome": "rejected",
+    "scope": "Solo la enmienda identificada: Asistencia personal: propuesta de relación laboral especial",
+    "label": "Rechazo de la enmienda",
+    "date": "2026-09-16",
+    "status": "rejected",
+    "uncertainty": "El rechazo de esta enmienda no afecta por sí solo al conjunto de la ley."
+  },
   {
     "id": "congreso-15-20260930-s202-v12",
     "dossier": "110/000082",
@@ -239,7 +343,7 @@ function reviewedDecemberStatus(vote: CongressVote): LegalStatusItem | undefined
   const sources=readableSourceUrls(fact.sources);
   if (sources.length<2) return;
   const dates: LegalStatusItem['dates']=[{label:entry.label,date:entry.date}];
-  if ((entry.id.endsWith('-v20') || entry.id.endsWith('-v24')) && sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528')) {
+  if ((['-v20','-v24','-v38','-v39','-v41','-v43','-v44','-v45','-v52'].some(suffix=>entry.id.endsWith(suffix)) && entry.outcome==='approved' && entry.dossier==='121/000064') && sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528')) {
     dates.push({label:'Publicación de la Ley 4/2026',date:'2026-10-03'},{label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true});
   } else if (entry.id.endsWith('-s198-v17') && sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18429')) {
     dates.unshift({label:'Publicación del decreto',date:'2026-09-02'});
