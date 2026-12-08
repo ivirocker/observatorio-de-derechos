@@ -6,6 +6,46 @@ export const scopeReviewedOn='2026-12-05';
 // Explicit editorial decisions refer to an official act, not to the party, vote result or general topic.
 // See the official records and documentary notes associated with each identity.
 export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
+  "congreso-15-20260916-s198-v16": {
+    "state": "included",
+    "reason": "Regular la actividad de influencia ante la Administración General del Estado mediante un registro público y obligaciones de información e integridad."
+  },
+  "congreso-15-20260916-s198-v37": {
+    "state": "included",
+    "reason": "Reforzar recursos públicos y concertados para personas dependientes menores de 65 años, incluidos servicios sanitarios, terapéuticos y de ocio."
+  },
+  "congreso-15-20260916-s198-v38": {
+    "state": "included",
+    "reason": "Coordinar los sistemas de información estatales, autonómicos y locales de dependencia e impulsar procedimientos telemáticos con garantías de protección de datos."
+  },
+  "congreso-15-20260916-s198-v39": {
+    "state": "included",
+    "reason": "Establecer criterios mínimos comunes para servicios de apoyo a familiares y convivientes que cuidan en el hogar, como orientación, apoyo psicológico, respiro y formación."
+  },
+  "congreso-15-20260916-s198-v41": {
+    "state": "included",
+    "reason": "Fijar un plazo máximo de seis meses para que comunidades autónomas e IMSERSO adapten los sistemas de gestión de dependencia al nuevo marco legal."
+  },
+  "congreso-15-20260916-s198-v43": {
+    "state": "included",
+    "reason": "Dar prioridad en las políticas de empleo a cuidadores que figuran en un Programa Individual de Atención y dejaron su actividad por atender a una persona dependiente."
+  },
+  "congreso-15-20260916-s198-v44": {
+    "state": "included",
+    "reason": "Reducir cargas documentales y agilizar el reconocimiento, la prórroga y el mantenimiento de la prestación por cuidado de menores con cáncer u otra enfermedad grave (CUME)."
+  },
+  "congreso-15-20260916-s198-v45": {
+    "state": "included",
+    "reason": "Revisar las reglas de cotización de autónomos beneficiarios de CUME para evitar pérdidas injustificadas de protección cuando disminuyan ingresos por los cuidados."
+  },
+  "congreso-15-20260916-s198-v52": {
+    "state": "included",
+    "reason": "Excluir del cálculo de carencia de rentas determinadas indemnizaciones por responsabilidad civil por daños personales, sin excluir rentas salariales, prestacionales ni rendimientos de las indemnizaciones."
+  },
+  "congreso-15-20260916-s198-v53": {
+    "state": "included",
+    "reason": "Añadir al Estatuto de los Trabajadores una disposición sobre regulación de una relación laboral especial de asistencia personal."
+  },
   "congreso-15-20260916-s198-v17": {
     "state": "included",
     "reason": "Ayudas económicas y laborales en Ceuta: bonificaciones de cotización para determinados sectores de Ceuta y Melilla y prestación extraordinaria de cese de actividad para autónomos de Ceuta."

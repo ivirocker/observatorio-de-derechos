@@ -2,6 +2,16 @@ import type { CongressVote } from './congress-votes';
 
 // Titulares editoriales contrastados con título y apartado oficiales por identidad del acto.
 const reviewedTitles: Readonly<Record<string, string>> = {
+  "congreso-15-20260916-s198-v16": "Transparencia de los grupos de interés: derogación del decreto",
+  "congreso-15-20260916-s198-v37": "Dependencia: red asistencial para menores de 65 años",
+  "congreso-15-20260916-s198-v38": "Dependencia: tramitación electrónica e intercambio de información",
+  "congreso-15-20260916-s198-v39": "Apoyo a personas cuidadoras no profesionales",
+  "congreso-15-20260916-s198-v41": "Dependencia: adaptación de los sistemas de gestión",
+  "congreso-15-20260916-s198-v43": "Prioridad en empleo para quienes dejaron de trabajar por cuidados",
+  "congreso-15-20260916-s198-v44": "CUME: simplificación de los trámites de la prestación",
+  "congreso-15-20260916-s198-v45": "CUME: protección de autónomos que reducen su actividad",
+  "congreso-15-20260916-s198-v52": "Pensiones no contributivas: indemnizaciones por daños personales",
+  "congreso-15-20260916-s198-v53": "Asistencia personal: propuesta de relación laboral especial",
   "congreso-14-20201015-s50-v16": "Esterilización sin consentimiento de personas con discapacidad: votación final",
   "congreso-14-20200211-s6-v1": "Comisión de seguimiento del Pacto de Toledo",
   "congreso-14-20200211-s6-v2": "Comisión de seguimiento del pacto contra la violencia de género",
