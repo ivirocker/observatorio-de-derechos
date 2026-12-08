@@ -140,9 +140,9 @@ export default function PersonalPage({votes,personal,outOfScope,catalog,inventor
       </label>)}
     </fieldset>
 
-    <details className="personal-section personal-panel right-disclosure personal-data">
+    <details className="personal-section right-disclosure personal-data">
       <summary>Gestionar mis datos</summary>
-      <div className="personal-data-body">
+      <div className="personal-panel personal-data-body">
         <p>Sin cuenta ni sincronización. Lo que guardas se queda en este navegador; se puede perder si borras sus datos.</p>
         <p>Para trasladarlo a otro navegador, descarga una copia. Puede revelar tus intereses: guárdala de forma privada. No se sube a ningún servidor.</p>
         <div className="personal-action-row"><button type="button" className="button" onClick={downloadBackup}>Exportar preferencias</button></div>
