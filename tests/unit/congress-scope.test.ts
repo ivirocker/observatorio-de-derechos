@@ -21,7 +21,8 @@ describe('alcance material del Observatorio',()=>{
     expect(selection.excluded.get('congreso-xv-91-3')?.state).toBe('excluded');
     expect(selection.votes.some(v=>v.id==='congreso-xv-130-10')).toBe(true);
     expect(selection.votes.some(v=>v.id==='congreso-xiv-196-2')).toBe(true);
-    expect(selection.excluded.get('congreso-15-20260930-s202-v15')?.state).toBe('pending');
+    expect(selection.votes.some(v=>v.identity==='congreso-15-20260930-s202-v15')).toBe(true);
+    expect(selection.excluded.get('congreso-15-20260916-s198-v19')?.state).toBe('pending');
     expect(raw.some(v=>v.id==='congreso-xv-91-3')).toBe(true);
     for(const vote of selection.votes) for(const id of [vote.id,...vote.aliases])expect(selection.excluded.has(id)).toBe(false);
   });
