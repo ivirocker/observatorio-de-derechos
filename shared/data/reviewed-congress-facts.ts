@@ -14,6 +14,251 @@ export type ReviewedCongressFact = {
 };
 export const congressFactsReviewedOn='2026-12-05';
 export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>> = {
+  "congreso-15-20260916-s198-v16": {
+    "subject": "Real Decreto-ley 21/2026, de 25 de agosto, de transparencia e integridad de las actividades de los grupos de interés.",
+    "heading": "Convalidación o derogación de Reales Decretos-leyes.",
+    "tallies": [
+      155,
+      179,
+      12
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó la convalidación del decreto.",
+    "proposal": "Regular la actividad de influencia ante la Administración General del Estado mediante un registro público y obligaciones de información e integridad.",
+    "affected": "Ciudadanía, grupos de interés y responsables públicos estatales.",
+    "consequence": "El Congreso rechazó la convalidación y acordó derogar el decreto el 16 de septiembre; la resolución se publicó el 18 de septiembre. No se afirma que otras normas de transparencia quedaran derogadas.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "130/000052",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=130%2F000052&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2026-18148",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19419"
+    ],
+    "law": {
+      "title": "Real Decreto-ley 21/2026, de 25 de agosto",
+      "publishedOn": "2026-08-26",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-18148",
+      "repealedOn": "2026-09-16"
+    }
+  },
+  "congreso-15-20260916-s198-v37": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda al artículo segundo cuarenta y seis bis.",
+    "tallies": [
+      162,
+      179,
+      6
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó la enmienda.",
+    "proposal": "Reforzar recursos públicos y concertados para personas dependientes menores de 65 años, incluidos servicios sanitarios, terapéuticos y de ocio.",
+    "affected": "Personas menores de 65 años en situación de dependencia y sus familias.",
+    "consequence": "Se rechazó la enmienda al artículo segundo cuarenta y seis bis; no se incorporó esa obligación específica mediante este voto. No elimina las demás prestaciones de dependencia.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v38": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda al artículo segundo cuarenta y seis ter.",
+    "tallies": [
+      338,
+      2,
+      6
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda.",
+    "proposal": "Coordinar los sistemas de información estatales, autonómicos y locales de dependencia e impulsar procedimientos telemáticos con garantías de protección de datos.",
+    "affected": "Solicitantes y beneficiarios de dependencia y administraciones gestoras.",
+    "consequence": "La Ley 4/2026 incorporó la medida en la disposición adicional vigesimosegunda de la Ley 39/2006. No acredita que todos los sistemas estén ya conectados.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v39": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda al artículo segundo cuarenta y ocho.",
+    "tallies": [
+      195,
+      150,
+      1
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda.",
+    "proposal": "Establecer criterios mínimos comunes para servicios de apoyo a familiares y convivientes que cuidan en el hogar, como orientación, apoyo psicológico, respiro y formación.",
+    "affected": "Personas cuidadoras no profesionales y personas dependientes atendidas en casa.",
+    "consequence": "La Ley 4/2026 incorpora el mandato en la disposición final cuarta bis de la Ley 39/2006, con seis meses para acordar criterios. No garantiza una prestación individual inmediata.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v41": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda a la disposición adicional vigesimosegunda (nueva).",
+    "tallies": [
+      174,
+      157,
+      15
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda.",
+    "proposal": "Fijar un plazo máximo de seis meses para que comunidades autónomas e IMSERSO adapten los sistemas de gestión de dependencia al nuevo marco legal.",
+    "affected": "Solicitantes y beneficiarios de dependencia y organismos gestores.",
+    "consequence": "La medida figura en la disposición adicional vigesimoprimera de la Ley 4/2026. El plazo no implica que la adaptación ya esté concluida.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v43": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda a la disposición adicional vigesimocuarta (nueva).",
+    "tallies": [
+      197,
+      149,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda.",
+    "proposal": "Dar prioridad en las políticas de empleo a cuidadores que figuran en un Programa Individual de Atención y dejaron su actividad por atender a una persona dependiente.",
+    "affected": "Personas cuidadoras que cumplen ambos requisitos.",
+    "consequence": "La disposición adicional vigesimotercera de la Ley 4/2026 recoge la prioridad. No concede automáticamente un empleo ni una nueva prestación económica.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v44": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda a la disposición adicional vigesimoquinta (nueva).",
+    "tallies": [
+      345,
+      0,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda.",
+    "proposal": "Reducir cargas documentales y agilizar el reconocimiento, la prórroga y el mantenimiento de la prestación por cuidado de menores con cáncer u otra enfermedad grave (CUME).",
+    "affected": "Familias solicitantes y beneficiarias de CUME.",
+    "consequence": "La disposición adicional vigesimocuarta de la Ley 4/2026 encarga la simplificación y mecanismos de tramitación especializada. No fija un plazo individual de resolución ni acredita su implantación.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v45": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda a la disposición adicional vigesimosexta (nueva).",
+    "tallies": [
+      345,
+      0,
+      0
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda.",
+    "proposal": "Revisar las reglas de cotización de autónomos beneficiarios de CUME para evitar pérdidas injustificadas de protección cuando disminuyan ingresos por los cuidados.",
+    "affected": "Autónomos beneficiarios de CUME que reducen actividad por cuidados.",
+    "consequence": "La disposición adicional vigesimoquinta de la Ley 4/2026 ordena revisar el régimen en seis meses y adoptar cambios reglamentarios. No equivale a una nueva cuantía ya aplicable.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v52": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda a la disposición final vigésimo tercera (nueva).",
+    "tallies": [
+      201,
+      144,
+      1
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda.",
+    "proposal": "Excluir del cálculo de carencia de rentas determinadas indemnizaciones por responsabilidad civil por daños personales, sin excluir rentas salariales, prestacionales ni rendimientos de las indemnizaciones.",
+    "affected": "Solicitantes y perceptores de prestaciones no contributivas que reciben indemnizaciones por daños personales.",
+    "consequence": "La Ley 4/2026 modificó el artículo 363.1.d de la Ley General de la Seguridad Social. La exclusión se limita a las indemnizaciones y cuantías legal o judicialmente reconocidas.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
+  "congreso-15-20260916-s198-v53": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda a la disposición final vigesimoséptima (nueva).",
+    "tallies": [
+      164,
+      182,
+      0
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó la enmienda.",
+    "proposal": "Añadir al Estatuto de los Trabajadores una disposición sobre regulación de una relación laboral especial de asistencia personal.",
+    "affected": "Profesionales de asistencia personal y personas que contratan sus apoyos.",
+    "consequence": "El Congreso rechazó la enmienda a la disposición final vigesimoséptima. No se incorporó esa regulación específica por este voto; se mantienen las demás previsiones de asistencia personal.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000064&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528"
+    ]
+  },
   "congreso-15-20260930-s202-v12": {
     "subject": "Convenio por el que se establece una Comisión Internacional de Reclamaciones para Ucrania, hecho en La Haya el 16 de diciembre de 2025.",
     "heading": "Dictámenes de la Comisión de Asuntos Exteriores sobre Convenios internacionales.",
