@@ -162,9 +162,11 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
           const vote=item.voteId?voteById.get(item.voteId):undefined;
           const seen = Boolean(vote && unread.seen.has(vote.id));
           const isNew = Boolean(!seen && vote && (item.kind === 'vote' || item.kind === 'historical') && unread.unread.has(vote.id));
-          return <li key={item.id} data-news-id={item.id} onClickCapture={event=>{
+          const featured = chronological && !onlyUnread && item.kind === 'vote';
+          const actions = !item.id.startsWith('unread:') && <><NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></>;
+          return <li key={item.id} className={featured ? 'news-vote-entry' : undefined} data-news-id={item.id} onClickCapture={event=>{
             if(event.target instanceof Element&&event.target.closest('h2 a'))remember(item,event.currentTarget);
-          }}>{vote?<VoteCard vote={vote} news={item} newNewsEntry={isNew} seenNewsEntry={seen} compactNews={chronological} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}{!item.id.startsWith('unread:') && <><NewsTrace item={item} events={traceEvents} onOpen={()=>setTraceRequested(true)}/><NewsShare item={item}/></>}</li>;
+          }}>{vote?<VoteCard vote={vote} news={item} newNewsEntry={isNew} seenNewsEntry={seen} compactNews={chronological} personal={personal} initiatives={inventory?.initiatives} legalItems={voteLegalStatus(vote,inventory,catalog)} href={withParams(votePath(vote.id),{volver:back})}/>:<StandaloneNewsCard item={item}/>}{featured ? <div className="news-vote-actions">{actions}</div> : actions}</li>;
         })}</ul>
       </section>)}</div>
       {(page>1 || items.length>displayed.length) && <div className="news-load-more">
@@ -266,7 +268,10 @@ export default function NewsPage({ news, votes, register, catalog, inventory, pa
             setOtherOpen(true);
             otherSummaryRef.current?.focus({preventScroll:true});
             otherSummaryRef.current?.scrollIntoView({block:'start'});
-          }}><span aria-hidden="true">↓</span> Ir a otros cambios · {formatNumber(otherItems.length)}{news.partial ? ' (parcial)' : ''}</button>}
+          }}><span className="news-other-jump-label">Otros cambios</span>
+            <span className="news-other-jump-count">{formatNumber(otherItems.length)}{news.partial ? ' · parcial' : ''}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
+          </button>}
           {pending ? <p className="vote-source-note" role="status">Cargando votaciones…</p> :
             !counts.vote && <div className="news-period-empty">
               <p><strong>No hay votaciones publicadas {q||topic||followed?'con estos criterios':'en este periodo'}.</strong> Esto no significa que el Congreso no haya votado.</p>

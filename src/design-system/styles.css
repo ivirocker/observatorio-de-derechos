@@ -1623,12 +1623,45 @@ main .field select:hover { border-color: var(--vote-indigo); }
 .news-other-body .news-meta { margin-block: .45rem 0; }
 .news-other-body > p { margin: 0; overflow-wrap: anywhere; }
 .news-other-note { color: var(--muted); line-height: 1.5; }
-.news-other-jump, .news-other-source, .news-other-history {
+.news-other-source, .news-other-history {
   display: inline-flex; align-items: center; gap: .45rem; min-block-size: 44px;
   color: var(--vote-indigo); font: inherit; font-weight: 650; text-align: start;
 }
-.news-other-jump { padding: .3rem .2rem; background: none; border: 0; cursor: pointer; }
-.news-other-jump:hover { text-decoration: underline; }
+/* El atajo comparte la guía del selector, sin competir con el período activo. */
+.news-other-jump {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: .55rem;
+  inline-size: min(100%, 28rem); min-block-size: 44px; margin: .25rem auto 1rem; padding: .32rem .75rem;
+  border: 1px solid var(--control-line); border-radius: .55rem;
+  background: var(--paper); color: var(--vote-indigo); font: inherit; font-size: .9rem;
+  font-weight: 650; text-align: start; overflow-wrap: anywhere; cursor: pointer;
+}
+.news-other-jump:hover, .news-other-jump:focus-visible { background: var(--vote-panel); }
+.news-other-jump-count { padding: .12em .45em; border-radius: .3rem; background: var(--vote-panel); font-size: .8em; }
+.news-other-jump svg { inline-size: 1.05rem; block-size: 1.05rem; }
+
+/* El cuerpo y sus acciones forman una tarjeta, con una sola guía interior. */
+.news-day .news-feed > .news-vote-entry {
+  --news-vote-inset: clamp(.78rem, 3vw, 1.15rem);
+  border: 1px solid var(--line); border-radius: .65rem; background: var(--paper);
+}
+.news-vote-entry:focus-within { border-color: var(--vote-indigo); }
+.news-day .news-vote-entry > .vote-card {
+  height: auto; padding: var(--news-vote-inset) var(--news-vote-inset) .65rem;
+  border: 0; border-radius: .65rem .65rem 0 0; background: transparent; gap: .28rem;
+}
+.news-vote-entry .vote-card h2 a { padding-inline-end: 0; hyphens: none; }
+.news-vote-entry .vote-card h2 a::after { display: none; }
+.news-vote-entry .news-card-sources { border-block-start: 0; margin-block-start: .45rem; }
+.news-vote-entry .news-card-cta { margin-block-start: 0; padding-block-start: .4rem; }
+.news-vote-actions {
+  display: grid; gap: .3rem; min-inline-size: 0; padding: .55rem var(--news-vote-inset) .65rem;
+  border-block-start: 1px solid var(--line);
+}
+.news-vote-actions .news-trace { margin: 0; padding: 0; border-block-start: 0; }
+.news-vote-actions .news-share { padding: 0; }
+.news-vote-actions .news-share .button { margin: 0; }
+.news-feature > .news-chronology .news-day-heading { margin-block: .9rem .5rem; padding-inline: .15rem; }
+
 .news-other-list { list-style: none; padding: 0; margin: .85rem 0 0; }
 .news-other-list > li { border-block-start: 1px solid var(--line); }
 .news-other-row { padding-block: .7rem; min-inline-size: 0; }

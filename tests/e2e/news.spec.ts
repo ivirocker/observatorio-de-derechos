@@ -252,7 +252,7 @@ test('Otros cambios está cerrado, usa el mismo periodo y conserva el regreso a 
   await expect(title).toHaveText('Otros cambios');
   await expect(panel).toHaveJSProperty('open',false);
   await expect(page.locator('.news-source-status')).toHaveCount(0);
-  const jump=page.getByRole('button',{name:/Ir a otros cambios/});
+  const jump=page.getByRole('button',{name:/^Otros cambios/});
   await jump.click();
   await expect(title).toBeFocused();
   await expect(panel).toHaveJSProperty('open',true);
@@ -381,7 +381,7 @@ test('Otros cambios mantiene las fechas legibles en móvil oscuro con texto gran
   await page.clock.setFixedTime(new Date('2026-12-08T12:00:00Z'));
   await page.goto('./#/novedades');
   await page.evaluate(()=>{ document.documentElement.style.fontSize='200%'; });
-  await page.getByRole('button',{name:/Ir a otros cambios/}).click();
+  await page.getByRole('button',{name:/^Otros cambios/}).click();
   const panel=page.locator('.news-other');
   await expect(panel.getByRole('region',{name:'Incorporaciones históricas'}).locator('.news-other-entry').first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
@@ -396,7 +396,7 @@ test('Otros cambios alinea las líneas dentro del panel y separa las fechas en m
   await page.setViewportSize({width:390,height:844});
   await page.clock.setFixedTime(new Date('2026-12-08T12:00:00Z'));
   await page.goto('./#/novedades');
-  await page.getByRole('button',{name:/Ir a otros cambios/}).click();
+  await page.getByRole('button',{name:/^Otros cambios/}).click();
   const panel=page.locator('.news-other');
   const group=panel.getByRole('region',{name:'Incorporaciones históricas'});
   const first=group.locator('.news-other-list > li').first();
@@ -407,9 +407,40 @@ test('Otros cambios alinea las líneas dentro del panel y separa las fechas en m
     const [added,voted]=[...el.querySelectorAll('li:first-child time')].map(e=>e.getBoundingClientRect());
     const all=rect('.news-other-more button'), history=rect('.news-other-history');
     return [heading.left-card.left>=12,heading.left===rule.left,rule.left===description.left,
-      heading.top-card.top>=12, voted.top>=added.bottom,history.top-all.bottom>=10];
+      heading.top-card.top>=12, Boolean(added && voted && voted.top>=added.bottom),history.top-all.bottom>=10];
   })).toEqual([true,true,true,true,true,true]);
   await page.getByRole('button',{name:'Últimos 7 días',exact:true}).click();
   await expect(panel).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('Una votación reciente alinea su tarjeta y sus acciones, sin ampliar la página', async ({page})=>{
+  await page.setViewportSize({width:320,height:780});
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.clock.setFixedTime(new Date('2026-12-07T21:59:00Z'));
+  await page.goto('./#/novedades');
+  await page.evaluate(()=>{ document.documentElement.style.fontSize='200%'; });
+  await page.getByRole('button',{name:'Últimos 90 días',exact:true}).click();
+  const jump=page.getByRole('button',{name:/^Otros cambios/});
+  await expect(jump).toBeVisible();
+  expect(await jump.evaluate(el=>{
+    const button=el.getBoundingClientRect();
+    const periods=document.querySelector('.news-periods')!.getBoundingClientRect();
+    return Math.abs(button.left-periods.left)<1 && Math.abs(button.right-periods.right)<1 && button.height>=44;
+  })).toBe(true);
+  const recent=page.locator('.news-vote-entry').first();
+  const actions=recent.locator('.news-vote-actions');
+  await expect(actions).toBeVisible();
+  expect(await recent.evaluate(el=>{
+    const inset=(s:string)=>Math.round(el.querySelector(s)!.getBoundingClientRect().left);
+    return inset('article .card-title-row')===inset('.news-trace') && inset('.news-trace')===inset('.news-share');
+  })).toBe(true);
+  await actions.locator('.news-trace summary').click();
+  await expect(actions.locator('.news-trace')).toHaveJSProperty('open',true);
+  await expect(recent.locator('.vote-card h2 a')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+  await jump.click();
+  await expect(page.locator('.news-other > summary')).toBeFocused();
+  await expect(page.locator('.news-other')).toHaveJSProperty('open',true);
+  await expect(page.getByRole('button',{name:'Últimos 90 días',exact:true})).toHaveAttribute('aria-pressed','true');
 });
