@@ -6,7 +6,7 @@ import { congressReviewTask } from './congress-review.ts';
 
 type ReviewState = { reviewState?: string; nextEligibleOn?: string | null; lastReviewedOn?: string | null; lastCountedOn?: string | null };
 export type AuditStates = Readonly<Record<string, ReviewState>>;
-export type ProductivityCandidate = { id: string; date: string; scope: 'included' | 'pending' | 'excluded'; action: 'scope-review' | 'source-needed' | 'enrich' | 'no-essential-detail-task' | 'excluded'; aiEligible: boolean; newEvidenceOn: string | null; auditor: 'eligible-for-triage' | 'deferred' | 'already-reviewed-today' | 'possible-new-material' | 'not-applicable' };
+export type ProductivityCandidate = { id: string; date: string; scope: 'included' | 'pending' | 'excluded'; action: 'scope-review' | 'source-needed' | 'enrich' | 'no-essential-detail-task' | 'excluded'; aiEligible: boolean; scopeReason: string; documentarySources: string[]; newEvidenceOn: string | null; auditor: 'eligible-for-triage' | 'deferred' | 'already-reviewed-today' | 'possible-new-material' | 'not-applicable' };
 
 export async function loadAuditStates(): Promise<AuditStates> {
   const value = JSON.parse(await readFile('docs/DAILY_AUDIT_STATE.json','utf8'));
@@ -33,13 +33,15 @@ export function congressProductivity(rows: readonly CongressRegisterVote[], toda
   for (const row of rows) {
     const id = congressSourceKey(row.url)?.id;
     if (!id) throw Error('Identidad oficial ausente.');
-    const scope = registerScope(row).state;
+    const decision = registerScope(row);
+    const scope = decision.state;
     const aiEligible = scope === 'included' && Boolean(congressReviewTask(row));
     const material = Boolean(row.publicationExcerpt || (row.initiativeObject && row.initiativeUrl && !row.subsection.length));
     const action = scope === 'excluded' ? 'excluded' : scope === 'pending' ? (material ? 'scope-review' : 'source-needed') :
       explainCongressRecord(row).detailPending && !row.aiExcerpt ? (aiEligible ? 'enrich' : 'source-needed') : 'no-essential-detail-task';
     const newEvidenceOn = materialEvidenceDay(row);
-    candidates.push({ id, date: row.date, scope, action, aiEligible, newEvidenceOn,
+    candidates.push({ id, date: row.date, scope, action, aiEligible, scopeReason: decision.reason,
+      documentarySources: [...new Set([row.detailUrl,row.initiativeUrl,row.publicationExcerpt?.url,...(row.publicationUrls ?? [])].filter((url): url is string => Boolean(url)))], newEvidenceOn,
       auditor: scope === 'excluded' ? 'not-applicable' : auditorTriage(states[id],today,newEvidenceOn) });
   }
   candidates.sort((a,b) => (b.newEvidenceOn ?? '').localeCompare(a.newEvidenceOn ?? '') || b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
