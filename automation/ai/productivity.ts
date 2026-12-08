@@ -4,14 +4,25 @@ import { registerScope } from '../../shared/data/congress-scope.ts';
 import { explainCongressRecord } from '../../shared/data/congress-explanations.ts';
 import { congressReviewTask } from './congress-review.ts';
 
-type ReviewState = { reviewState?: string; nextEligibleOn?: string | null; lastReviewedOn?: string | null; lastCountedOn?: string | null };
+type ReviewState = { reviewState?: string; nextEligibleOn?: string | null; lastReviewedOn?: string | null; lastCountedOn?: string | null; sourceDeferralUntil?: string; activePending?: boolean };
 export type AuditStates = Readonly<Record<string, ReviewState>>;
-export type ProductivityCandidate = { id: string; date: string; title: string; dossier: string | null; scope: 'included' | 'pending' | 'excluded'; action: 'scope-review' | 'source-needed' | 'enrich' | 'no-essential-detail-task' | 'excluded'; aiEligible: boolean; scopeReason: string; documentarySources: string[]; newEvidenceOn: string | null; auditor: 'eligible-for-triage' | 'deferred' | 'already-reviewed-today' | 'possible-new-material' | 'not-applicable' };
+export type ProductivityCandidate = { id: string; date: string; title: string; dossier: string | null; scope: 'included' | 'pending' | 'excluded'; action: 'scope-review' | 'source-needed' | 'enrich' | 'no-essential-detail-task' | 'excluded'; aiEligible: boolean; scopeReason: string; documentarySources: string[]; sourceDeferralUntil: string | null; activeAuditPending: boolean; checklist: string[]; voteEvidence: {sha256:string; tallies:CongressRegisterVote['tallies']; groups:CongressRegisterVote['groups']; byAssent:CongressRegisterVote['byAssent']}; newEvidenceOn: string | null; auditor: 'eligible-for-triage' | 'deferred' | 'already-reviewed-today' | 'possible-new-material' | 'not-applicable' };
 
 export async function loadAuditStates(): Promise<AuditStates> {
   const value = JSON.parse(await readFile('docs/DAILY_AUDIT_STATE.json','utf8'));
   if (value.schemaVersion !== 1 || !value.reviewStateByIdentity || typeof value.reviewStateByIdentity !== 'object' || Array.isArray(value.reviewStateByIdentity)) throw Error('Memoria del Auditor incompatible.');
-  return value.reviewStateByIdentity as AuditStates;
+  const states: Record<string, ReviewState> = {...value.reviewStateByIdentity};
+  const sourceDeferrals: unknown = value.acquisitionCandidateQueue?.candidates;
+  if (Array.isArray(sourceDeferrals)) for (const candidate of sourceDeferrals) {
+    if (typeof candidate?.identity !== 'string' || !/^congreso-\d+-\d{8}-s\d+-v\d+$/.test(candidate.identity)) continue;
+    const date = candidate.blockedSourceRetry?.nextEligibleOn;
+    if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) states[candidate.identity] = {...states[candidate.identity],sourceDeferralUntil:date};
+  }
+  const pending: unknown = value.fichaPolicyMigration?.activePending;
+  if (Array.isArray(pending)) for (const candidate of pending) {
+    if (typeof candidate?.identity === 'string' && /^congreso-\d+-\d{8}-s\d+-v\d+$/.test(candidate.identity)) states[candidate.identity] = {...states[candidate.identity],activePending:true};
+  }
+  return states;
 }
 
 // Dates of actual additions only; a re-download or timestamp alone is not material evidence.
@@ -42,9 +53,21 @@ export function congressProductivity(rows: readonly CongressRegisterVote[], toda
     const action = scope === 'excluded' ? 'excluded' : scope === 'pending' ? (material ? 'scope-review' : 'source-needed') :
       explainCongressRecord(row).detailPending && !row.aiExcerpt ? (aiEligible ? 'enrich' : 'source-needed') : 'no-essential-detail-task';
     const newEvidenceOn = materialEvidenceDay(row);
+    const checklist: string[] = [];
+    if (scope === 'pending') checklist.push('confirmar-relevancia-y-acto-exacto','cotejar-situacion-juridica','preparar-explicacion-y-colectivos');
+    if (scope !== 'excluded' && row.byAssent !== 'yes') {
+      if (Object.values(row.tallies).some(value=>value===null)) checklist.push('cotejar-recuento');
+      if (!row.groups.length) checklist.push('cotejar-grupos');
+    }
+    if (action === 'source-needed') checklist.push('recuperar-documento-esencial');
+    if (action === 'enrich') checklist.push('validar-extracto-documental');
+    const state = states[id];
     candidates.push({ id, date: row.date, title: row.title, dossier: row.dossier, scope, action, aiEligible, scopeReason: decision.reason,
       documentarySources: [...new Set([row.detailUrl,row.initiativeUrl,row.publicationExcerpt?.url,...(row.publicationUrls ?? [])].filter((url): url is string => Boolean(url)))], newEvidenceOn,
-      auditor: scope === 'excluded' ? 'not-applicable' : auditorTriage(states[id],today,newEvidenceOn) });
+      sourceDeferralUntil: state?.sourceDeferralUntil && state.sourceDeferralUntil > today ? state.sourceDeferralUntil : null,
+      activeAuditPending: Boolean(state?.activePending), checklist,
+      voteEvidence: {sha256:row.sha256,tallies:row.tallies,groups:row.groups,byAssent:row.byAssent},
+      auditor: scope === 'excluded' ? 'not-applicable' : auditorTriage(state,today,newEvidenceOn) });
   }
   candidates.sort((a,b) => (b.newEvidenceOn ?? '').localeCompare(a.newEvidenceOn ?? '') || b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   const counts = { included: 0, pending: 0, excluded: 0, scopeReview: 0, sourceNeeded: 0, enrich: 0, deferred: 0, possibleNewMaterial: 0 };
