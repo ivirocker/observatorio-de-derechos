@@ -61,7 +61,8 @@ export function LegalMilestoneTimeline({vote,items,additional=[],alreadyLinked=n
  return <section className="vote-law-timeline" aria-labelledby="vote-milestones-heading">
    <h3 id="vote-milestones-heading">Fechas clave</h3>
    <ol>{events.map(item=>{
-     const url = readableSourceUrl(item.source);
+     const candidate = readableSourceUrl(item.source);
+     const url = candidate && !/(^|\.)senado\.es$/i.test(new URL(candidate).hostname) ? candidate : undefined;
      const reused = url && linked.has(url);
      if (url) linked.add(url);
      return <li key={item.date+item.label+item.title}>
