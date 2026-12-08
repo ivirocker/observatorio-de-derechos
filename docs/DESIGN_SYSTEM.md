@@ -212,3 +212,10 @@ Los controles iconográficos de cabecera conservan blancos táctiles mínimos de
 ## Otros cambios en filas compactas (2026-12-08)
 
 Usar filas con separadores, icono discreto y título como enlace. Distinguir «Añadida» de «Votada» con fechas semánticas. Mantener el cuerpo principal para votaciones recientes y ofrecer un acceso al bloque secundario sin desplazarlo. Reutiliza superficies y contraste de ambos temas, y se comprueba a 320 px con el texto al 200 %.
+
+## Legibilidad de «Otros cambios» en móvil (2026-12-08)
+
+El cuerpo del desplegable tiene un margen interior común para sus títulos, notas y líneas. Las dos fechas van en líneas propias hasta 460 px; el enlace a todas las correcciones se separa de la acción principal. Se conservan el orden, la etiqueta de lectura y las fuentes.
+
+El acceso «Otros cambios» se alinea con el selector de periodos; muestra su recuento en un distintivo y conserva foco, periodo y apertura. En el listado de votaciones recientes, el contenido y las acciones de fechas y compartir comparten borde y guía interior, sin modificar la navegación ni los datos.
+Los encabezados de ambos desplegables conservan su propio borde; no llevan un separador exterior pegado.
