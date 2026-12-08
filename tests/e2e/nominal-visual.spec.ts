@@ -32,7 +32,11 @@ for (const width of [320, 390, 1280]) {
       await expect(page.getByRole('region', { name: 'Qué pasó después' })).toBeVisible();
       // The essential-ficha policy permits omission of unsupported complementary comparisons.
       const comparison = page.locator('.citizen-comparison');
-      if (await comparison.count()) await expect(comparison).toContainText('Resultado:');
+      if (await comparison.count()) {
+        await expect(comparison).toContainText('Situación anterior');
+        await expect(comparison.getByText('Resultado:',{exact:true})).toHaveCount(0);
+        await expect(page.locator('[data-vote-effect]')).toBeVisible();
+      }
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await page.screenshot({ path: info.outputPath(id + '-' + width + '.png'), fullPage: true });
     }

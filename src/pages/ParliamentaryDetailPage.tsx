@@ -8,13 +8,13 @@ import { VoteDocumentationStatus } from '../components/VoteDocumentationStatus';
 import { LegalStatusOverview } from '../components/LegalStatusOverview';
 import { legalStatusDisplayLabel, voteLegalStatus } from '../data/vote-legal-status';
 import { citizenVoteTitle } from '../data/citizen-vote-title';
-import { CitizenVoteOverview, VoteExplanationDetails, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
+import { alreadyWorded, citizenBriefCopy, CitizenVoteOverview, VoteExplanationDetails, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
 import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
 import { voteReadingAid } from '../data/vote-reading-aids';
 import { readableSourceUrl, readableSourceUrls, voteDocumentLabel } from '../data/readable-sources';
 import { useEffect } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
-import { CongressGroups, CongressTally, VoteOutcome } from '../components/CongressResult';
+import { congressGroupGuide, CongressGroups, CongressTally, VoteOutcome } from '../components/CongressResult';
 import type { CongressVote } from '../data/congress-votes';
 import type { ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
 import { RecordSources } from '../components/ParliamentaryRecord';
@@ -66,8 +66,12 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const labelDocument = (url: string) => voteDocumentLabel(url, sourceMetadata);
   const boe = readableSourceUrls([...legalItems.flatMap(item => item.sources), ...documents])
     .find(url => ['www.boe.es', 'boe.es'].includes(new URL(url).hostname));
-  const briefText = [citizenSummary.outcome,citizenSummary.act,citizenSummary.proposal,citizenSummary.consequence,
-    citizenSummary.scope??'',citizenSummary.affected,citizenSummary.context??'',effect];
+  const conciseReturn = Boolean(decision.formalLabel && sourceMetadata &&
+    (vote.identity==='congreso-15-20260930-s202-v10' || vote.identity==='congreso-xv-130-10' || vote.id==='congreso-xv-130-10'));
+  const copy = citizenBriefCopy(citizenSummary,effect,summarizedEffect,conciseReturn);
+  const briefText = [...copy.displayed,citizenSummary.scope??'',citizenSummary.affected,copy.context??''];
+  const tallyContext = decision.formalLabel ? projectReturnQuestion
+    : alreadyWorded(citizenSummary.act,briefText) ? undefined : citizenSummary.act;
   const shown = new Set(briefText.map(normalizedText));
   const newText = (text: string) => {
     const key=normalizedText(text);
@@ -75,10 +79,11 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
     shown.add(key);
     return true;
   };
-  const aidText = aid ? [aid.point,aid.limit].filter(newText) : [];
+  const isVicaria = conciseReturn && decision.outcome==='continues';
+  const aidText = aid && !isVicaria ? [aid.point,aid.limit].filter(newText) : [];
   const metric = aid?.metric && ![...briefText,...aidText].some(text=>text.includes(aid.metric!.value))
     && !citizenSummary.comparison ? aid.metric : undefined;
-  const scopeNote = explanation && !citizenSummary.scope &&
+  const scopeNote = explanation && !citizenSummary.scope && !conciseReturn &&
     !explanation.scope.startsWith('Se ha importado') && newText(explanation.scope) ? explanation.scope : undefined;
   const conditions = [
     ...initiatives.flatMap(row=>row.effects.flatMap(item=>item.conditions?.evidenceIds.length
@@ -106,7 +111,22 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
     ...change.documentedActions?.filter(item=>item.role==='implementation'&&proven(item.references))
       .map(item=>({date:item.eventOn,label:'Aplicación documentada',title:item.actor+': '+item.text}))??[],
   ]);
-  const resultLinks=new Set(readableSourceUrls([officialUrl,resultSource,boe,citizenSummary.affectedSource,...groupSources].filter((u):u is string=>Boolean(u))));
+  const guideSources=congressGroupGuide(vote).urls;
+  const resultSourceRows: {url:string;label:string}[]=[];
+  const resultLinks=new Set([...guideSources,...groupSources]);
+  // Where a link is shared, keep its most specific role; exact anchors remain distinct.
+  const appendResult=(url: string|undefined,label:string,preferFormal=false)=>{
+    if(!url || guideSources.includes(url) || (!preferFormal && resultLinks.has(url)) ||
+      resultSourceRows.some(row=>row.url===url)) return;
+    resultLinks.add(url);
+    resultSourceRows.push({url,label});
+  };
+  appendResult(resultSource,'Consultar fuente del resultado formal',true);
+  appendResult(officialUrl,registration?'Consultar el registro oficial':'Consultar el acta oficial');
+  appendResult(boe,'Consultar el BOE');
+  const affectedSource=readableSourceUrl(citizenSummary.affectedSource);
+  const separateAffected=affectedSource && !resultLinks.has(affectedSource) ? affectedSource : undefined;
+  if(separateAffected) resultLinks.add(separateAffected);
   const documentaryLinks=new Map<string,Set<string>>();
   const gather=(label:string, urls:readonly string[])=>{
     for(const url of readableSourceUrls(urls)){
@@ -133,21 +153,19 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <VoteTopicMark topic={vote.topics[0]} />
       <div className="vote-hero-meta"><time dateTime={vote.date}>{formatDate(vote.date)}</time><span>{vote.stage}</span></div>
       <h1>{citizenTitle}</h1>
-      <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
+      <div className="vote-hero-meta"><VoteOutcome vote={vote} showFormalLabel={decision.outcome!=='continues'} /></div>
     </header>
-    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} effectIncludesConsequence={summarizedEffect} affectedSourceTitle={citizenSummary.affectedSource ? labelDocument(citizenSummary.affectedSource) : undefined} />
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} copy={copy} affectedSource={separateAffected} affectedSourceTitle={separateAffected ? labelDocument(separateAffected) : undefined} />
     <FollowInitiativeButton vote={vote} initiatives={initiatives} personal={personal} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
       {registration?.byAssent === 'yes' && Object.values(vote.tallies).every((count) => !count)
         ? <p className="vote-assent">Aprobada por asentimiento.</p> : <CongressTally tallies={vote.tallies} detailed
-          context={decision.formalLabel ? projectReturnQuestion : citizenSummary.act} />}
-      <CongressGroups groups={vote.groups} seats={vote.seats} identity={vote.identity} />
-      <div className="vote-brief-sources">
-        {resultSource && <DetailSourceLink url={resultSource} title={labelDocument(resultSource)}>Consultar fuente del resultado formal</DetailSourceLink>}
-        {officialUrl && officialUrl !== resultSource && <DetailSourceLink url={officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</DetailSourceLink>}
-        {boe && <DetailSourceLink url={boe} title={labelDocument(boe)}>Consultar el BOE</DetailSourceLink>}
-      </div>
+          context={tallyContext} />}
+      <CongressGroups groups={vote.groups} seats={vote.seats} identity={vote.identity} otherSources={resultSourceRows.map(row=>row.url)} />
+      {resultSourceRows.length>0 && <div className="vote-brief-sources">
+        {resultSourceRows.map(({url,label})=><DetailSourceLink key={url} url={url} title={labelDocument(url)}>{label}</DetailSourceLink>)}
+      </div>}
     </section>
     <RelatedCitizenVotes rows={related} back={back} />
     <details className="right-disclosure vote-more">
@@ -155,7 +173,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <div className="vote-more-body">
         {(citizenSummary.comparison||metric||aidText.length>0||scopeNote||conditions.length>0) && <section className="vote-explainer" aria-labelledby="vote-scope-heading">
           <h2 id="vote-scope-heading">Qué se votó con más detalle</h2>
-          <VoteExplanationDetails summary={citizenSummary} />
+          <VoteExplanationDetails summary={citizenSummary} alreadyShown={briefText} />
           {scopeNote && <p className="vote-source-note">{scopeNote}</p>}
           {(metric||aidText.length>0) && <div className="vote-audit-reading">
             {metric && <p><strong>{metric.value}</strong> · {metric.label}</p>}
@@ -167,7 +185,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
             <ul>{conditions.map(({label,text})=><li key={text}><strong>{label}:</strong> {text}</li>)}</ul>
           </section>}
         </section>}
-        <LegalStatusOverview items={legalItems} alreadyShown={briefText}>
+        <LegalStatusOverview items={legalItems} alreadyShown={briefText} summaryStatus={legalStatus}>
           <LegalMilestoneTimeline vote={vote} items={legalItems} additional={subsequent} />
         </LegalStatusOverview>
         <VoteDocumentationStatus vote={vote} summary={citizenSummary} legal={legalItems} />
