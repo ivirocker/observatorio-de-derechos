@@ -2,6 +2,10 @@ import type { CongressVote } from './congress-votes';
 
 // Titulares editoriales contrastados con título y apartado oficiales por identidad del acto.
 const reviewedTitles: Readonly<Record<string, string>> = {
+  "congreso-15-20260916-s198-v20": "Enmienda sobre la definición de sordoceguera",
+  "congreso-15-20260916-s198-v21": "Enmienda sobre adaptaciones en las pruebas de empleo público",
+  "congreso-15-20260916-s198-v23": "Enmienda sobre itinerarios educativos con apoyos",
+  "congreso-15-20260916-s198-v24": "Enmienda sobre baños adaptados para personas con ostomía",
   "congreso-14-20201015-s50-v16": "Esterilización sin consentimiento de personas con discapacidad: votación final",
   "congreso-14-20200211-s6-v1": "Comisión de seguimiento del Pacto de Toledo",
   "congreso-14-20200211-s6-v2": "Comisión de seguimiento del pacto contra la violencia de género",
