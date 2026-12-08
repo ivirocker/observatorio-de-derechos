@@ -2,6 +2,10 @@ import type { CongressVote } from './congress-votes';
 
 // Titulares editoriales contrastados con título y apartado oficiales por identidad del acto.
 const reviewedTitles: Readonly<Record<string, string>> = {
+  "congreso-15-20260916-s198-v20": "Enmienda sobre la definición de sordoceguera",
+  "congreso-15-20260916-s198-v21": "Enmienda sobre adaptaciones en las pruebas de empleo público",
+  "congreso-15-20260916-s198-v23": "Enmienda sobre itinerarios educativos con apoyos",
+  "congreso-15-20260916-s198-v24": "Enmienda sobre baños adaptados para personas con ostomía",
   "congreso-15-20260916-s198-v16": "Transparencia de los grupos de interés: derogación del decreto",
   "congreso-15-20260916-s198-v37": "Dependencia: red asistencial para menores de 65 años",
   "congreso-15-20260916-s198-v38": "Dependencia: tramitación electrónica e intercambio de información",

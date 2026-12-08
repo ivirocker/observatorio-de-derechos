@@ -8,24 +8,52 @@ type Input = Omit<Parameters<typeof buildNews>[0], 'editions'> & { end?: string;
 // Archived version paths are immutable. Cache bounded raw responses locally and validate again on every read.
 const archiveResponses = new Map<string,unknown>();
 const archiveCacheName='observatorio-news-archive-v1';
-async function readArchive(path:string,signal:AbortSignal){
+function archiveUrl(path: string) {
+  return new URL(import.meta.env.BASE_URL + 'data/' + path, location.origin).href;
+}
+
+async function invalidateArchive(path: string) {
+  archiveResponses.delete(path);
+  try { await (await caches.open(archiveCacheName)).delete(archiveUrl(path)); }
+  catch { /* Almacenamiento local no disponible. */ }
+}
+
+async function readArchive(path: string, signal: AbortSignal) {
   signal.throwIfAborted();
-  if(archiveResponses.has(path))return archiveResponses.get(path);
-  const url=new URL(import.meta.env.BASE_URL+'data/'+path,location.origin).href;
-  let cache:Cache|undefined;
-  try{cache=await caches.open(archiveCacheName);}catch{/* unavailable storage */}
+  if (archiveResponses.has(path)) return archiveResponses.get(path);
+  const url = archiveUrl(path);
+  let cache: Cache | undefined;
+  try { cache = await caches.open(archiveCacheName); } catch { /* Almacenamiento local no disponible. */ }
   signal.throwIfAborted();
-  let response:Response|undefined;
-  try{response=await cache?.match(url);}catch{/* unavailable storage */}
-  if(!response){
-    response=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(8000)]),cache:'no-cache'});
-    if(!response.ok)throw new Error('Historial no disponible');
-    if(cache){try{const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-99)))await cache.delete(key);await cache.put(url,response.clone());}catch{/* unavailable storage */}}
+  let response: Response | undefined;
+  try { response = await cache?.match(url); } catch { /* Almacenamiento local no disponible. */ }
+  const fromCache = Boolean(response);
+  if (!response) {
+    response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(8_000)]), cache: 'no-cache' });
+    if (!response.ok) throw new Error('Historial no disponible');
   }
-  const value:unknown=await response.json();
+  const cacheable = fromCache ? undefined : response.clone();
+  let value: unknown;
+  try { value = await response.json(); }
+  catch (error) {
+    signal.throwIfAborted();
+    if (fromCache && error instanceof SyntaxError) await invalidateArchive(path);
+    throw error;
+  }
   signal.throwIfAborted();
-  if(archiveResponses.size>=100)archiveResponses.delete(archiveResponses.keys().next().value!);
-  archiveResponses.set(path,value);
+  if (cache && cacheable) {
+    try {
+      const keys = await cache.keys();
+      for (const key of keys.slice(0, Math.max(0, keys.length - 99))) await cache.delete(key);
+      await cache.put(url, cacheable);
+    } catch { /* Almacenamiento local no disponible. */ }
+  }
+  signal.throwIfAborted();
+  if (archiveResponses.size >= 100) {
+    const oldest = archiveResponses.keys().next();
+    if (!oldest.done) archiveResponses.delete(oldest.value);
+  }
+  archiveResponses.set(path, value);
   return value;
 }
 type NewsBuilder = typeof buildNews;
@@ -46,7 +74,21 @@ export function useDocumentedNews(input: Input) {
     const abort = new AbortController();
     const active = catalog?.history ? [{version:catalog.manifest.dataVersion,...catalog.history}] : [];
     setHistory({catalog,start,editions:active,state:catalog ? 'loading':'partial'});
-    if (catalog) void import('./editorial-history').then(({readEditorialHistory})=>readEditorialHistory(catalog,path=>readArchive(path,abort.signal),start)).then(editions=>{if(!abort.signal.aborted)setHistory({catalog,start,editions,state:'ready'});},()=>{if(!abort.signal.aborted){archiveResponses.clear();if(typeof caches!=='undefined')void caches.delete(archiveCacheName).catch(()=>undefined);setHistory({catalog,start,editions:active,state:'partial'});}});
+    if (catalog) void (async () => {
+      try {
+        const { readEditorialHistory, InvalidArchiveFile } = await import('./editorial-history');
+        try {
+          const editions = await readEditorialHistory(catalog, path => readArchive(path, abort.signal), start);
+          if (!abort.signal.aborted) setHistory({ catalog, start, editions, state: 'ready' });
+        } catch (error) {
+          // A temporary network error does not invalidate the other immutable editions.
+          if (!abort.signal.aborted && error instanceof InvalidArchiveFile) await invalidateArchive(error.path);
+          throw error;
+        }
+      } catch {
+        if (!abort.signal.aborted) setHistory({ catalog, start, editions: active, state: 'partial' });
+      }
+    })();
     return ()=>abort.abort();
   },[catalog,enabled,start]);
   const current = history.catalog === catalog && history.start === start;
