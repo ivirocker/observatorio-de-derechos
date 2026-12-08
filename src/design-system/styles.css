@@ -1618,7 +1618,6 @@ main .field select:hover { border-color: var(--vote-indigo); }
 }
 .news-other-jump { padding: .3rem .2rem; background: none; border: 0; cursor: pointer; }
 .news-other-jump:hover { text-decoration: underline; }
-.news-other > summary { background: var(--vote-panel); }
 .news-other-list { list-style: none; padding: 0; margin: .55rem 0 0; }
 .news-other-list > li { border-block-start: 1px solid var(--line); }
 .news-other-row { padding-block: .35rem; min-inline-size: 0; }
