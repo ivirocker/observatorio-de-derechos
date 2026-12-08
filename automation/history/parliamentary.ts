@@ -137,10 +137,12 @@ export async function acquireParliament(client: SourceClient, state: State, toda
     // Dentro del mismo carril, tipo, año e intentos, preferir documentos que
     // pueden resolver la admisión o el contenido esencial de un acto pendiente.
     const usefulDossiers = new Set(Object.values(state.jobs).flatMap(job => {
-      if (!job.vote || !job.dossier || registerScope(job.vote).state === 'excluded') return [];
-      return registerScope(job.vote).state === 'pending' || !job.vote.detailUrl || (!job.vote.initiativeObject && !job.vote.publicationExcerpt) ? [job.dossier] : [];
+      if (!job.vote || !job.dossier) return [];
+      const scope = registerScope(job.vote).state;
+      if (scope === 'excluded') return [];
+      return scope === 'pending' || (!job.detailUrl && !job.vote.detailUrl) || (!job.vote.initiativeObject && !job.vote.publicationExcerpt) ? [job.legislature + ':' + job.dossier] : [];
     }));
-    const usefulDocument = (job: Checkpoint) => (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && job.dossier && usefulDossiers.has(job.dossier) ? 0 : 1;
+    const usefulDocument = (job: Checkpoint) => (job.kind === 'congress-initiative-detail' || job.kind === 'congress-publication') && job.dossier && usefulDossiers.has(job.legislature + ':' + job.dossier) ? 0 : 1;
     const next = Object.values(state.jobs).filter((job) => {
       if (!job.kind.startsWith('congress') || attempted.has(identity(job)) || (job.day && (job.day < SCOPE_START || job.day > today))) return false;
       if (job.attemptedOn === today) return false;
