@@ -82,5 +82,76 @@
       "assessment": "Trabajo concurrente separado. Candidato de diez fichas que no forman parte del corte de 62; no modificar ni autorizar vía esta auditoría."
     }
   ],
-  "congressIndexSha256": "80e47906fa5f83de99ded6814f6d4bc1cb9f189317e2d30715e9578da3e23a82"
+  "congressIndexSha256": "80e47906fa5f83de99ded6814f6d4bc1cb9f189317e2d30715e9578da3e23a82",
+  "reconciliationAfter98": {
+    "observedOn": "2026-12-08",
+    "main": "c71197df62598cc9b29e936bdd4b0982b29ddb40",
+    "previousSnapshot": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+    "expectedPublicVotes": 72,
+    "publicationOf98": "Integrada en main; ejecución 48133752228 correcta; comprobar HTTPS exacto antes de afirmar revisión servida.",
+    "openPullRequests": [
+      {
+        "number": 104,
+        "head": "6ec77e595c803d4149b13fbedf56ce8978b122bd",
+        "draft": true
+      },
+      {
+        "number": 103,
+        "head": "a50dd9ddcdeef00fec75379e999f82bbbf3d9ab5",
+        "draft": true
+      },
+      {
+        "number": 102,
+        "head": "dbe08905f8e36a9bdd358f88c9c8b3c3344890e4",
+        "draft": true
+      },
+      {
+        "number": 101,
+        "head": "10aa4fcfcbc318f537e97c44a7c348b36d1450a4",
+        "draft": true
+      },
+      {
+        "number": 100,
+        "head": "dbda2bbfeb9f8b96043b6894aeb58873565b81fd",
+        "draft": true
+      },
+      {
+        "number": 99,
+        "head": "cf879bb4b280343aaf6ac450004fbd5d1bde09fc",
+        "draft": true
+      },
+      {
+        "number": 76,
+        "head": "e8adbce0844ca3c8399cf7a0f4fdcb9ca5e41b0e",
+        "draft": true
+      },
+      {
+        "number": 72,
+        "head": "d5616821f8d24172c3582c5a424fff937252f832",
+        "draft": true
+      },
+      {
+        "number": 71,
+        "head": "d509230f97557619975dc6193a47276cfd838d4b",
+        "draft": true
+      },
+      {
+        "number": 70,
+        "head": "7e11894397b4a0b6050ca63fd0aa933556b730ae",
+        "draft": true
+      },
+      {
+        "number": 68,
+        "head": "f870a26b50843ed84e087ef930e5746786d5e472",
+        "draft": true
+      },
+      {
+        "number": 62,
+        "head": "44589e6d181489ae1a1092397d5b50a8aec13be2",
+        "draft": true
+      }
+    ],
+    "reconciliationStatus": "Pendiente de ejecutar selector sobre el nuevo head. Se conservan las cifras y triaje históricos del corte de 62 hasta disponer del resultado real.",
+    "authorization": "Solo resolver ramas #99, #100, #103 y #104; no integrar, publicar ni adquirir."
+  }
 }
