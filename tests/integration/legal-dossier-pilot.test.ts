@@ -40,7 +40,7 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   expect(votes).toHaveLength(62);
   expect(votes.filter(vote=>additions.has(vote.identity ?? vote.id))).toHaveLength(10);
   expect(new Set(votes.map(vote=>vote.identity ?? vote.id)).size).toBe(votes.length);
-  expect(votes.filter(vote=>!additions.has(vote.identity ?? vote.id) && voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown'))).toHaveLength(0);
+  expect(votes.filter(vote=>voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown'))).toHaveLength(0);
   const family = candidates.find(({vote})=>vote.dossier==='122/000247')!;
   expect(family.checked.status).toBe('lapsed');
   const formentera = candidates.find(({vote})=>vote.dossier==='101/000002')!;
