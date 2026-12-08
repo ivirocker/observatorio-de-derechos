@@ -14,6 +14,229 @@ export type ReviewedCongressFact = {
 };
 export const congressFactsReviewedOn='2026-12-05';
 export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>> = {
+  "congreso-15-20260930-s202-v12": {
+    "subject": "Convenio por el que se establece una Comisión Internacional de Reclamaciones para Ucrania, hecho en La Haya el 16 de diciembre de 2025.",
+    "heading": "Dictámenes de la Comisión de Asuntos Exteriores sobre Convenios internacionales.",
+    "tallies": [
+      272,
+      4,
+      63
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la autorización parlamentaria del convenio.",
+    "proposal": "Crear una comisión internacional que examine reclamaciones por daños, pérdidas y perjuicios, determine su fundamento y cuantifique las indemnizaciones.",
+    "affected": "Personas físicas y jurídicas afectadas y el Estado de Ucrania, dentro del ámbito del convenio.",
+    "consequence": "El Congreso autorizó el convenio; este voto no acredita su entrada en vigor, la disponibilidad de fondos ni una indemnización individual.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "110/000082",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-CG-A-254.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+    ]
+  },
+  "congreso-15-20260930-s202-v15": {
+    "subject": "Protocolo Adicional a la Convención Iberoamericana de Derechos de los Jóvenes, hecho ad referendum en Cartagena de Indias el 25 de octubre de 2016.",
+    "heading": "Dictámenes de la Comisión de Asuntos Exteriores sobre Convenios internacionales.",
+    "tallies": [
+      301,
+      33,
+      12
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la autorización parlamentaria del protocolo.",
+    "proposal": "Ampliar el ámbito personal de la convención a jóvenes migrantes y refugiados y reconocer garantías de acceso a tecnologías y de identidad cultural.",
+    "affected": "Personas jóvenes comprendidas en el protocolo, incluidas migrantes y refugiadas.",
+    "consequence": "El Congreso autorizó el protocolo; el voto no acredita su ratificación, entrada en vigor ni exigibilidad actual.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "110/000085",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52420&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-CG-A-264.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-C-97-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=30%2F09%2F2026&targetLegislatura=XV"
+    ]
+  },
+  "congreso-15-20260916-s198-v17": {
+    "subject": "Real Decreto-ley 22/2026, de 1 de septiembre, por el que se aprueban medidas urgentes de carácter social y económico de apoyo a la ciudad de Ceuta.",
+    "heading": "Convalidación o derogación de Reales Decretos-leyes.",
+    "tallies": [
+      304,
+      33,
+      7
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso convalidó el Real Decreto-ley 22/2026.",
+    "proposal": "Establecer medidas extraordinarias de apoyo económico y laboral, entre ellas bonificaciones de cotizaciones del 75% en determinados sectores y prestación extraordinaria de cese de actividad del 70% de la base reguladora.",
+    "affected": "Autónomos, empresas y trabajadores de Ceuta que cumplan los requisitos de cada medida.",
+    "consequence": "La convalidación mantuvo el decreto; no acredita que las ayudas sigan abiertas hoy ni que una persona concreta reúna sus requisitos.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "130/000053",
+    "resultSource": "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52314&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52314&p_p_id=notasprensa&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-115-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV"
+    ]
+  },
+  "congreso-15-20260916-s198-v20": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda al artículo primero uno.",
+    "tallies": [
+      164,
+      150,
+      33
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda al artículo primero, apartado uno.",
+    "proposal": "Añadir a las definiciones legales una definición específica de sordoceguera, con sus necesidades particulares de apoyo.",
+    "affected": "Personas con sordoceguera y profesionales responsables de apoyos y accesibilidad.",
+    "consequence": "La enmienda fue aceptada en este acto; no acredita por sí sola el texto promulgado ni la vigencia actual.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
+  },
+  "congreso-15-20260916-s198-v21": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda al artículo primero dos, en lo que afecta a la adición de un nuevo apartado 7 al Texto Refundido de la Ley General de Derechos de Personas con Discapacidad y de su inclusión social.",
+    "tallies": [
+      143,
+      157,
+      47
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó la enmienda relativa al nuevo apartado 7 del artículo 4.",
+    "proposal": "Incorporar medidas específicas de adaptación en pruebas de acceso a la función pública para personas que necesitan apoyos aunque no alcancen el grado de discapacidad requerido.",
+    "affected": "Aspirantes a empleo público que necesitan adaptaciones y no alcanzan el porcentaje de discapacidad exigido.",
+    "consequence": "Esta propuesta concreta no se incorporó por este voto; no elimina por sí sola otras garantías de accesibilidad ni resuelve la vigencia de la ley.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
+  },
+  "congreso-15-20260916-s198-v23": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda al artículo primero quince bis.",
+    "tallies": [
+      138,
+      169,
+      40
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó la enmienda al artículo primero, apartado quince bis.",
+    "proposal": "Añadir un artículo 18 bis sobre acceso, permanencia y promoción en itinerarios educativos y formativos mediante adaptaciones y apoyos individualizados.",
+    "affected": "Estudiantes y personas con discapacidad en itinerarios educativos y formativos.",
+    "consequence": "El Congreso no aceptó este artículo adicional en esta votación; no implica que desaparezcan otras obligaciones de inclusión educativa.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
+  },
+  "congreso-15-20260916-s198-v24": {
+    "subject": "Proyecto de Ley por la que se modifican el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, aprobado por el Real Decreto Legislativo 1/2013, de 29 de noviembre, y la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, para la extensión y refuerzo de los derechos de las personas con discapacidad a la inclusión, la autonomía y la accesibilidad universal conforme al artículo 49 de la Constitución Española.",
+    "heading": "Enmiendas del Senado.",
+    "part": "Votación separada de las enmiendas. Enmienda al artículo primero dieciocho bis.",
+    "tallies": [
+      196,
+      145,
+      6
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la enmienda al artículo primero, apartado dieciocho bis.",
+    "proposal": "Añadir al artículo 27 una garantía de baños adaptados para personas con ostomía en instalaciones de transporte de uso público.",
+    "affected": "Personas con ostomía usuarias de estaciones, aeropuertos, puertos y demás infraestructuras de transporte público.",
+    "consequence": "La enmienda se aceptó; el voto no acredita por sí solo el plazo de adaptación ni la disponibilidad de instalaciones concretas.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "121/000064",
+    "resultSource": "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+    "sources": [
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-A-64-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
+    ]
+  },
+  "congreso-15-20260915-s197-v2": {
+    "subject": "Proposición de Ley del Grupo Parlamentario Plurinacional SUMAR, para la modificación de la Ley 12/2023, de 24 de mayo, por el derecho a la vivienda.",
+    "heading": "Toma en consideración de Proposiciones de Ley.",
+    "tallies": [
+      44,
+      175,
+      127
+    ],
+    "outcome": "rejected",
+    "resultText": "El Congreso rechazó la toma en consideración de la proposición.",
+    "proposal": "Modificar el artículo 10 de la Ley 12/2023 y establecer reglas y excepciones para la adquisición y transmisión de viviendas por personas jurídicas.",
+    "affected": "Personas físicas y jurídicas que adquieren o transmiten viviendas y personas que buscan acceder a una vivienda.",
+    "consequence": "La propuesta no continuó su tramitación por este acto; no modificó la ley de vivienda.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "122/000251",
+    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-204.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-204.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-300-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-300-2.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=15%2F09%2F2026&targetLegislatura=XV"
+    ]
+  },
+  "congreso-15-20260910-s196-v3": {
+    "subject": "Votación del dictamen de la Proposición de Ley sobre concesión de nacionalidad española a las y los saharauis nacidos bajo la administración española.",
+    "heading": "Dictámenes de Comisiones sobre iniciativas legislativas.",
+    "tallies": [
+      168,
+      31,
+      145
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó el dictamen de la proposición de ley.",
+    "proposal": "Establecer una vía de adquisición de la nacionalidad para personas saharauis nacidas bajo administración española y reducir a dos años el plazo de residencia para nacionales saharauis en el artículo 22 del Código Civil.",
+    "affected": "Personas saharauis comprendidas en los requisitos de la propuesta.",
+    "consequence": "El Congreso aprobó el texto; esta votación no concedió nacionalidad individual ni acredita su promulgación o vigencia posterior.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "122/000072",
+    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-84-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-84-9.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-203.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=10%2F09%2F2026&targetLegislatura=XV"
+    ]
+  },
+  "congreso-15-20260910-s196-v16": {
+    "subject": "Proposición de Ley del Grupo Parlamentario Socialista, sobre el reconocimiento de la profesión de biólogo y trabajador social como profesión sanitaria.",
+    "heading": "Toma en consideración de Proposiciones de Ley.",
+    "tallies": [
+      165,
+      32,
+      148
+    ],
+    "outcome": "approved",
+    "resultText": "El Congreso aprobó la toma en consideración de la proposición.",
+    "proposal": "Reconocer como profesiones sanitarias tituladas y reguladas la biología y el trabajo social ejercidos en el ámbito sanitario, con requisitos a desarrollar reglamentariamente.",
+    "affected": "Profesionales de biología y trabajo social del ámbito sanitario y usuarios de sus servicios.",
+    "consequence": "Se inició la tramitación; este voto no modificó por sí solo la regulación de las profesiones sanitarias.",
+    "reviewedOn": "2026-12-08",
+    "dossier": "122/000297",
+    "resultSource": "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-352-6.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+    "sources": [
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-352-6.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-15-B-352-1.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-15-PL-203.CODI.%29&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/es/opendata/votaciones?targetDate=10%2F09%2F2026&targetLegislatura=XV"
+    ]
+  },
   "congreso-15-20240130-s18-v1": {
     "subject": "Proposición de Ley Orgánica de amnistía para la normalización institucional, política y social en Cataluña",
     "heading": "Dictámenes de Comisiones sobre iniciativas legislativas",
