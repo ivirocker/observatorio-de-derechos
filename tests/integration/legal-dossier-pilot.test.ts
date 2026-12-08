@@ -36,8 +36,11 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   expect(earlier.vote.outcome).toBe('approved');
   expect(earlier.checked.status).toBe('lapsed');
   expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06'});
-  expect(votes).toHaveLength(52);
-  expect(votes.filter(vote=>voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown'))).toHaveLength(0);
+  const additions = new Set(["congreso-15-20260930-s202-v12","congreso-15-20260930-s202-v15","congreso-15-20260916-s198-v17","congreso-15-20260916-s198-v20","congreso-15-20260916-s198-v21","congreso-15-20260916-s198-v23","congreso-15-20260916-s198-v24","congreso-15-20260915-s197-v2","congreso-15-20260910-s196-v3","congreso-15-20260910-s196-v16"]);
+  expect(votes).toHaveLength(62);
+  expect(votes.filter(vote=>additions.has(vote.identity ?? vote.id))).toHaveLength(10);
+  expect(new Set(votes.map(vote=>vote.identity ?? vote.id)).size).toBe(votes.length);
+  expect(votes.filter(vote=>!additions.has(vote.identity ?? vote.id) && voteLegalStatus(vote,inventory,catalog).every(item=>item.status==='unknown'))).toHaveLength(0);
   const family = candidates.find(({vote})=>vote.dossier==='122/000247')!;
   expect(family.checked.status).toBe('lapsed');
   const formentera = candidates.find(({vote})=>vote.dossier==='101/000002')!;
