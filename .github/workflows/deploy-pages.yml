@@ -156,7 +156,7 @@ jobs:
         continue-on-error: true
         run: |
           npm --silent run ai -- select-catalog > "$RUNNER_TEMP/catalog-review.json"
-          node -e 'const p=require(process.argv[1]); console.log("Sin comparaciones BOE elegibles; fichas elegibles: " + p.eligible + "; seleccionadas: " + p.ids.length);' "$RUNNER_TEMP/catalog-review.json" >> "$GITHUB_STEP_SUMMARY"
+          node -e 'const p=require(process.argv[1]); console.log("Sin comparaciones BOE elegibles; fichas elegibles: " + p.eligible + "; seleccionadas: " + p.ids.length + "; material idéntico aplazado: " + (p.deferredIdentical ?? 0));' "$RUNNER_TEMP/catalog-review.json" >> "$GITHUB_STEP_SUMMARY"
           if [[ $(jq '.ids | length' "$RUNNER_TEMP/catalog-review.json") -gt 0 ]]; then
             echo 'candidate=true' >> "$GITHUB_OUTPUT"
             echo "kind=$(jq -r '.kind' "$RUNNER_TEMP/catalog-review.json")" >> "$GITHUB_OUTPUT"
