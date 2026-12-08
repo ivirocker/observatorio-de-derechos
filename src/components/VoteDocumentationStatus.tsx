@@ -7,10 +7,6 @@ import { readableSourceUrl, readableSourceUrls } from '../data/readable-sources'
 import { formatDate } from '../design-system/format';
 import { complementaryAvailability, type FieldAvailability } from '../../shared/model/ficha-policy.ts';
 
-const labels: Record<FieldAvailability, string> = {
-  verified: 'Verificado para esta ficha', pending: 'Pendiente', 'not-applicable': 'No aplicable',
-  'complementary-unavailable': 'Complementario no disponible',
-};
 type Field = { label: string; state: FieldAvailability; reason?: string };
 const check = (label: string, known: boolean, reason: string): Field => known ? {label,state:'verified'} : {label,state:'pending',reason};
 const amounts = (tallies: CongressVote['tallies']) => [tallies.for,tallies.against,tallies.abstentions];
@@ -51,25 +47,18 @@ export function voteDocumentationStatus(vote: CongressVote, summary: CitizenVote
 }
 
 export function VoteDocumentationStatus({vote,summary,legal}: {vote:CongressVote;summary:CitizenVoteSummary;legal:readonly LegalStatusItem[]}) {
-  const {fields,checked,published,updated,noPublication}=voteDocumentationStatus(vote,summary,legal);
-  const pending=fields.filter(field=>field.state==='pending');
-  const others=fields.filter(field=>field.state!=='pending');
-  const dateList=(rows: readonly { label:string; date:string }[], empty:string)=> rows.length
-    ? <ul>{[...new Map(rows.map(row=>[row.label+row.date,row])).values()].map(row=><li key={row.label+row.date}>{row.label}: <time dateTime={row.date}>{formatDate(row.date)}</time></li>)}</ul>
-    : empty;
-  const fieldList=(rows: readonly Field[])=><ul>{rows.map(field=><li key={field.label}><strong>{field.label}:</strong> {labels[field.state]}{field.reason ? ' · '+field.reason : ''}</li>)}</ul>;
-  return <section className="document-section" aria-labelledby="vote-document-check-heading">
+  const {fields,checked,updated}=voteDocumentationStatus(vote,summary,legal);
+  // The missing-table warning is already next to the result. Keep partial group data explained here.
+  const pending=fields.filter(field=>field.state==='pending'&&(field.label!=='Recuento por grupo'||vote.groups.length>0));
+  const reviews=[...new Map(checked.map(row=>[row.label+'|'+row.date,row])).values()];
+  if (!pending.length && !reviews.length && !updated) return null;
+  return <section className="document-section vote-check-short" aria-labelledby="vote-document-check-heading">
     <h2 id="vote-document-check-heading">Comprobación de la ficha</h2>
-    {pending.length > 0 && <><h3>Información esencial pendiente</h3>{fieldList(pending)}</>}
-    <details className="right-disclosure"><summary>Fechas y demás comprobaciones</summary>
-      <dl className="right-dates">
-        <div><dt>Fecha de votación</dt><dd><time dateTime={vote.date}>{formatDate(vote.date)}</time></dd></div>
-        <div><dt>Publicación oficial vinculada</dt><dd>{dateList(published,noPublication ? 'No corresponde una publicación normativa de este expediente.' : 'No consta una fecha de publicación vinculada en la evidencia de esta ficha.')}</dd></div>
-        <div><dt>Comprobación documental</dt><dd>{dateList(checked,'No consta una fecha de comprobación específica; la consulta automática no equivale a una revisión.')}</dd></div>
-        <div><dt>Actualización documentada de la ficha</dt><dd>{updated ? <time dateTime={updated}>{formatDate(updated)}</time> : 'No consta una fecha de actualización individual.'}</dd></div>
-      </dl>
-      <p className="vote-source-note">Estas comprobaciones se refieren a los campos indicados; no certifican la vigencia íntegra de las normas.</p>
-      {fieldList(others)}
-    </details>
+    {pending.length > 0 && <ul>{pending.map(field=>
+      <li key={field.label}><strong>{field.label}: Pendiente.</strong> {field.reason}</li>)}</ul>}
+    {(reviews.length>0 || updated) && <details className="right-disclosure"><summary>Fechas de revisión</summary>
+      {reviews.length>0 && <ul>{reviews.map(row=><li key={row.label+row.date}>{row.label}: <time dateTime={row.date}>{formatDate(row.date)}</time></li>)}</ul>}
+      {updated && <p>Actualización documentada: <time dateTime={updated}>{formatDate(updated)}</time>.</p>}
+    </details>}
   </section>;
 }

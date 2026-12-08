@@ -1,39 +1,27 @@
 import { expect, test } from './fixtures';
 
-test('el contexto de la votación conserva la comparación, la corrección histórica y las fuentes de la norma', async ({ page }) => {
+test('el artículo 49 conserva colectivos, resultado y BOE en bloques breves', async ({ page }) => {
   await page.goto('./#/parlamento/votaciones/voto-congreso-2024-01-18-articulo-49');
-  const context = page.locator('.vote-context');
+  await expect(page.locator('.citizen-summary-facts')).toContainText(/personas con discapacidad/i);
   await page.getByText('Ver detalles', { exact: true }).click();
-  await context.locator(':scope > summary').click();
-  await expect(context.getByRole('region', { name: '¿A quién afecta esta medida?' })).toContainText(/personas con discapacidad/i);
-  const proposal = context.getByRole('region', { name: 'Propuesta', exact: true });
-  await expect(proposal.getByText('Contenido de la propuesta pendiente de documentación.', { exact: false })).toBeVisible();
-  await expect(context.getByRole('region', { name: 'Historial de correcciones' })).toHaveCount(0);
-  await context.getByText('Consultar fuentes y localizadores', { exact: false }).click();
-  await expect(context.getByRole('region', { name: 'Fuentes oficiales' }).locator('a[href*="BOE-A-2024-3099"]')).toBeVisible();
-  await context.getByText('Consultar hitos y actuaciones', { exact: true }).click();
-  await expect(context.locator('a[href*="senado.es"]')).toHaveCount(0);
-  const approval = context.locator('.right-timeline li').filter({ has: page.locator('time[datetime="2024-01-25"]') });
-  await expect(approval).toHaveCount(1);
-  await expect(approval).toContainText('Aprobación de la disposición');
-  await expect(page.getByText(/Cómo me afecta|Votos individuales|Votos por partido/)).toHaveCount(0);
+  await expect(page.getByRole('region',{name:'Qué pasó después'})).toBeVisible();
+  await expect(page.locator('.vote-detail a[href*="BOE-A-2024-3099"]').first()).toHaveAttribute('href',/BOE-A-2024-3099/);
+  const dates=page.locator('.vote-law-timeline');
+  await expect(dates.getByText('25 de enero de 2024',{exact:true})).toBeVisible();
+  await expect(dates.getByText('Aprobación de la disposición',{exact:true})).toBeVisible();
+  await expect(page.locator('.vote-more a[href*="senado.es"]')).toHaveCount(0);
+  await expect(page.getByText(/Historial de correcciones|Cómo me afecta|Votos individuales|Votos por partido/)).toHaveCount(0);
 });
 
-test('distingue el voto del Congreso de los hitos de iniciativa, aprobación y ejecución', async ({ page }) => {
+test('el voto exterior conserva los hitos de aprobación y aplicación documentada', async ({ page }) => {
   await page.goto('./#/parlamento/votaciones/congreso-xiv-voto-exterior-sesion-186-068');
   await expect(page.getByText('339', { exact: true })).toBeVisible();
   await page.getByText('Ver detalles', { exact: true }).click();
-  await page.locator('.vote-context > summary').click();
-  await page.getByText('Consultar hitos y actuaciones', { exact: true }).click();
-  const acts = page.getByRole('region', { name: 'Actuaciones documentadas' });
-  await expect(acts.getByText('Iniciativa legislativa', { exact: true })).toBeVisible();
-  await expect(acts.getByText('Aprobación de la disposición', { exact: true })).toBeVisible();
-  await expect(acts.getByText('Ejecución', { exact: true })).toBeVisible();
-  await expect(acts.getByText('Junta Electoral Central', { exact: false }).first()).toBeVisible();
-  await expect(acts.locator('a[href*="BOE-A-2023-8463"]')).toBeVisible();
-  const approval = page.locator('.right-timeline li').filter({ has: page.locator('time[datetime="2022-09-21"]') });
-  await expect(approval).toHaveCount(1);
-  await expect(approval).toContainText('Aprobación de la disposición');
+  const dates=page.locator('.vote-law-timeline');
+  await expect(dates.getByText('Aprobación de la disposición',{exact:true})).toBeVisible();
+  await expect(dates.getByText('Aplicación documentada',{exact:true})).toBeVisible();
+  await expect(dates.getByText(/Junta Electoral Central/)).toBeVisible();
+  await expect(page.locator('.vote-detail a[href*="BOE-A-2023-8463"]').first()).toHaveAttribute('href',/BOE-A-2023-8463/);
 });
 
 test('la ficha móvil muestra el colectivo de la enmienda y su fuente, sin heredarlo del tema', async ({ page }) => {
@@ -57,5 +45,5 @@ test('las fichas explican el alcance de las medidas posteriores sin confundir ba
   const reading = page.locator('.vote-audit-reading');
   await expect(reading.getByText('La base sirve para calcular la cuota', { exact: false })).toBeVisible();
   await expect(reading).toContainText('2023–2025');
-  await expect(reading.locator('a[href*="BOE-A-2026-7296"]')).toBeVisible();
+  await expect(page.getByRole('region',{name:'Fuentes oficiales'}).locator('a[href*="BOE-A-2026-7296"]').first()).toBeVisible();
 });

@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-08 · Fichas más breves y votaciones relacionadas
+
+- Los vínculos que explican una votación aparecen tras el recuento, con motivo y fecha. «Ver detalles» reúne alcance, hitos relevantes y fuentes sin repetir los mismos enlaces. El catálogo y la actualización automática no cambian.
+
 ## 2026-12-08 · Otros cambios en filas compactas
 
 - Novedades ofrece un acceso directo al panel plegado. Las incorporaciones históricas muestran las fechas de alta y votación, con tres entradas iniciales por bloque y acceso al resto. Los hitos y correcciones conservan la evidencia oficial.

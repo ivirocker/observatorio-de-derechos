@@ -11,21 +11,15 @@ import { citizenVoteTitle } from '../data/citizen-vote-title';
 import { CitizenVoteOverview, VoteExplanationDetails, RelatedCitizenVotes } from '../components/CitizenVoteOverview';
 import { citizenVoteSummary, relatedCitizenVotes } from '../data/citizen-vote-summary';
 import { voteReadingAid } from '../data/vote-reading-aids';
-import { voteTopics } from '../../shared/model/vote-topics.ts';
 import { readableSourceUrl, readableSourceUrls, voteDocumentLabel } from '../data/readable-sources';
-import { useEffect, useId } from 'react';
+import { useEffect } from 'react';
 import type { Catalog } from '../../shared/model/catalog.ts';
-import { classifyInitiative } from '../../shared/analysis/initiative-assessment.ts';
 import { CongressGroups, CongressTally, VoteOutcome } from '../components/CongressResult';
 import type { CongressVote } from '../data/congress-votes';
 import type { ParliamentaryInitiative, ParliamentaryInventory } from '../../shared/model/parliamentary-inventory.ts';
-import { InitiativeComparison, RecordSources, RecordStatement } from '../components/ParliamentaryRecord';
-import { RightDates, RightSources } from '../components/RightDetailParts';
-import { impactTone } from '../components/ImpactAssessment';
-import { categoryLabel, collectiveLabel, effectLabel, initiativeStatus, legalLabel, proposalLabel, typeLabel,
-  verificationLabel } from '../data/parliamentary';
+import { RecordSources } from '../components/ParliamentaryRecord';
+import { describeComparisonValue } from '../components/ImpactAssessment';
 import { formatDate } from '../design-system/format';
-import { LinkedLaw } from './DetailPage';
 
 const milestones = {
   presentation: 'Presentación', debate: 'Debate', vote: 'Votación', approval: 'Aprobación', publication: 'Publicación',
@@ -44,79 +38,8 @@ export function InitiativeChronology({ row, sources }: { row: ParliamentaryIniti
   </ol> : <p>Sin hitos documentados.</p>;
 }
 
-function LinkedInitiative({ row, inventory }: { row: ParliamentaryInitiative; inventory: ParliamentaryInventory }) {
-  const sectionId = useId();
-  const excluded = new Set(inventory.votes.filter(({ chamber }) => chamber === 'senate').map(({ officialEvidenceId }) => officialEvidenceId));
-  const sourceIds = new Set([...row.evidenceIds,
-    ...row.corrections.flatMap(({ evidenceIds }) => evidenceIds)]);
-  const sources = inventory.evidence.filter(({ id }) => sourceIds.has(id) && !excluded.has(id));
-  const chronology = row.chronology.filter(({ kind, evidenceIds }) => kind !== 'vote' || !evidenceIds.some((id) => excluded.has(id)));
-  const categories = row.categories.map(({ categoryId }) => categoryLabel(categoryId));
-  const { materialEffect, proposalResult } = classifyInitiative(row);
-  const impact = effectLabel[materialEffect];
-  const conditions = row.effects.filter(({ conditions }) => conditions !== null);
-  const dates = [
-    ['Aprobación', row.approval], ['Publicación en el BOE', row.publication], ['Entrada en vigor', row.entryIntoForce],
-    ['Derogación', row.repeal], ['Fin de vigencia', row.expiry],
-  ] as const;
-  return <details className="right-disclosure vote-context">
-    <summary>{row.title}</summary>
-    <div className="vote-context-body">
-    <p>{row.dossier} · {categories.join(' / ')}</p>
-    <div className="right-badges">
-      <span className="right-badge">{initiativeStatus(row)}</span>
-      <span className="right-badge" data-tone={impactTone(materialEffect)}>{impact}</span>
-    </div>
-    <RecordStatement value={row.summary} sources={sources} />
-    <InitiativeComparison row={row} sources={sources} detailed />
-    <section className="right-section" aria-labelledby={sectionId + '-collectives'}>
-      <h2 id={sectionId + '-collectives'}>Impacto por colectivo</h2>
-      <p>{row.collectiveIds.map(collectiveLabel).join(', ') || 'Colectivos pendientes de documentación.'}</p>
-      {row.effects.length ? <ul className="right-effect-list">{row.effects.map((effect, index) => <li key={index}>
-        <strong>{effect.collectiveIds.map(collectiveLabel).join(', ') || 'Ámbito pendiente de documentación'}</strong>
-        <span className="right-badge" data-tone={impactTone(effect.materialEffect)}>{effectLabel[effect.materialEffect]}</span>
-        <RecordStatement value={effect.resulting} sources={sources} />
-      </li>)}</ul> : <p>Evaluación por colectivo pendiente de documentación.</p>}
-    </section>
-    {conditions.length > 0 && <section className="right-section" aria-labelledby={sectionId + '-limits'}>
-      <h2 id={sectionId + '-limits'}>Requisitos, excepciones y límites</h2>
-      {conditions.length ? <details className="right-disclosure"><summary>Consultar condiciones documentadas</summary>
-        {row.legalStatus === 'not-enacted' && <p>Estas condiciones pertenecen al expediente de la propuesta.</p>}
-        <ul className="evidence-list">{conditions.map((effect, index) => <li key={index}>
-          <strong>{effect.collectiveIds.map(collectiveLabel).join(', ') || 'Condiciones de la iniciativa'}</strong>
-          <RecordStatement value={effect.conditions} sources={sources} />
-        </li>)}</ul>
-      </details> : <p>Pendientes de documentación.</p>}
-    </section>}
-    {chronology.length > 0 && <section className="right-section" aria-labelledby={sectionId + '-chronology'}>
-      <h2 id={sectionId + '-chronology'}>Cronología legislativa</h2>
-      <details className="right-disclosure"><summary>Consultar hitos del expediente</summary>
-        <InitiativeChronology row={{ ...row, chronology }} sources={sources} />
-      </details>
-    </section>}
-    <RightDates entries={dates.map(([label, fact]) => ({ label, date: fact.date, references: fact.evidenceIds, reason: fact.reason }))} sources={sources} />
-    <RightSources sources={sources} />
-    <section className="right-section" aria-label="Estado y contexto de la ficha">
-      <h2>Vigencia, verificación e incertidumbres</h2>
-      <dl className="right-dates">
-        <div><dt>Vigencia</dt><dd>{legalLabel[row.legalStatus]}</dd></div>
-        <div><dt>Verificación documental</dt><dd>{verificationLabel[row.verification.status]}</dd></div>
-        <div><dt>Última revisión</dt><dd><time dateTime={row.verification.reviewedOn}>{formatDate(row.verification.reviewedOn)}</time></dd></div>
-        <div><dt>Tipo de iniciativa</dt><dd>{typeLabel[row.type]}</dd></div>
-        <div><dt>Alcance de la propuesta</dt><dd>{proposalLabel[proposalResult]}</dd></div>
-        <div><dt>Proponente</dt><dd>{row.proposer?.text ?? 'Pendiente de documentación'}</dd></div>
-        <div><dt>Ámbito territorial</dt><dd>{row.jurisdiction === 'es' ? 'España' : row.jurisdiction}</dd></div>
-      </dl>
-      {row.verification.uncertainties.length > 0 ? <ul>{row.verification.uncertainties.map((note) => <li key={note}>{note}</li>)}</ul> :
-        <p className="right-note">El corte carece de incertidumbres registradas para este expediente.</p>}
-      <details className="right-disclosure"><summary>Denominación oficial y alcance del expediente</summary>
-        <p>{row.officialTitle}</p>
-        <RecordStatement value={row.description} sources={sources} />
-      </details>
-    </section>
-    </div>
-  </details>;
-}
+const comparisonDimensions = new Set(['access-requirements','deadline','restrictions','exceptions','obligations']);
+const normalizedText = (value: string) => value.trim().replace(/\s+/g,' ');
 
 export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal, onConsult }: {
   vote: CongressVote; votes: readonly CongressVote[]; catalog?: Catalog; inventory?: ParliamentaryInventory; back: string; personal: PersonalLibrary; onConsult?: (vote: CongressVote) => void;
@@ -133,7 +56,6 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const groupSources = readableSourceUrls(vote.groups.flatMap(group => group.sources ?? []));
   const documents = readableSourceUrls(vote.sourceUrls).filter(url => url !== officialUrl && url !== sessionUrl && !groupSources.includes(url));
   const legalItems=voteLegalStatus(vote,inventory,catalog);
-  const hasDocuments=Boolean(sessionUrl||officialUrl||documents.length);
   const legalStatus = [...new Set(legalItems.map(legalStatusDisplayLabel))].join(' · ');
   const effect = voteEffectPreview(vote,legalItems);
   const summarizedEffect = legalItems.length === 1 && legalItems[0]?.effectSummary === effect;
@@ -144,6 +66,68 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   const labelDocument = (url: string) => voteDocumentLabel(url, sourceMetadata);
   const boe = readableSourceUrls([...legalItems.flatMap(item => item.sources), ...documents])
     .find(url => ['www.boe.es', 'boe.es'].includes(new URL(url).hostname));
+  const briefText = [citizenSummary.outcome,citizenSummary.act,citizenSummary.proposal,citizenSummary.consequence,
+    citizenSummary.scope??'',citizenSummary.affected,citizenSummary.context??'',effect];
+  const shown = new Set(briefText.map(normalizedText));
+  const newText = (text: string) => {
+    const key=normalizedText(text);
+    if (!key || shown.has(key)) return false;
+    shown.add(key);
+    return true;
+  };
+  const aidText = aid ? [aid.point,aid.limit].filter(newText) : [];
+  const metric = aid?.metric && ![...briefText,...aidText].some(text=>text.includes(aid.metric!.value))
+    && !citizenSummary.comparison ? aid.metric : undefined;
+  const scopeNote = explanation && !citizenSummary.scope &&
+    !explanation.scope.startsWith('Se ha importado') && newText(explanation.scope) ? explanation.scope : undefined;
+  const conditions = [
+    ...initiatives.flatMap(row=>row.effects.flatMap(item=>item.conditions?.evidenceIds.length
+      ? [{text:item.conditions.text,label:row.legalStatus==='not-enacted'?'Condición de la propuesta':row.title}] : [])),
+    ...vote.changes.flatMap(change=>change.scopedImpacts?.flatMap(item=>{
+      const c=item.comparison;
+      return item.documentaryStatus==='verified' && c?.after?.evidenceIds.length && comparisonDimensions.has(c.dimension)
+        ? [{text:describeComparisonValue(c.after.value)+' · '+c.scope,label:change.title}] : [];
+    })??[]),
+  ].filter(item=>newText(item.text));
+  const initiativeSources=inventory?.evidence.filter(e=>initiatives.some(row=>row.evidenceIds.includes(e.id) ||
+    row.effects.some(item=>item.conditions?.evidenceIds.includes(e.id)))).map(e=>e.url)??[];
+  const catalogRefs=new Set(vote.changes.flatMap(change=>[
+    ...change.references,...change.approvalReferences??[],...change.milestones?.flatMap(item=>item.references)??[],
+    ...change.documentedActions?.flatMap(item=>item.references)??[],
+    ...change.scopedImpacts?.flatMap(item=>item.comparison?.after?.evidenceIds??[])??[],
+  ]));
+  const evidenceById=new Map(catalog?.release.evidence.map(e=>[e.id,e.url])??[]);
+  const catalogSources=[...catalogRefs].flatMap(id=>evidenceById.get(id)??[]);
+  const proven=(ids:readonly string[])=>readableSourceUrls(ids.flatMap(id=>evidenceById.get(id)??[])).length>0;
+  // These are dates of a named disposition or its implementation, not extra votes.
+  const subsequent=vote.changes.flatMap(change=>[
+    ...change.milestones?.filter(item=>item.kind==='approval'&&proven(item.references))
+      .map(item=>({date:item.date,label:'Aprobación de la disposición',title:change.title}))??[],
+    ...change.documentedActions?.filter(item=>item.role==='implementation'&&proven(item.references))
+      .map(item=>({date:item.eventOn,label:'Aplicación documentada',title:item.actor+': '+item.text}))??[],
+  ]);
+  const resultLinks=new Set(readableSourceUrls([officialUrl,resultSource,boe,citizenSummary.affectedSource,...groupSources].filter((u):u is string=>Boolean(u))));
+  const documentaryLinks=new Map<string,Set<string>>();
+  const gather=(label:string, urls:readonly string[])=>{
+    for(const url of readableSourceUrls(urls)){
+      if (resultLinks.has(url)||/(^|\.)senado\.es$/i.test(new URL(url).hostname)) continue;
+      const kinds=documentaryLinks.get(url)??new Set<string>();
+      kinds.add(label);
+      documentaryLinks.set(url,kinds);
+    }
+  };
+  gather('Texto o expediente',documents);
+  if(sessionUrl && !resultLinks.has(sessionUrl)) gather('Sesión del Congreso',[sessionUrl]);
+  if(decision.formalLabel) gather('Regla de devolución',[returnRuleSource]);
+  gather('Alcance de la votación',[...aid?.sources??[],...citizenSummary.comparison?.sources??[]]);
+  gather('Situación jurídica y fechas',[...legalItems.flatMap(item=>item.sources),...aid?.milestones?.map(item=>item.source)??[]]);
+  gather('Votaciones relacionadas',related.flatMap(item=>item.evidence));
+  gather('Documentación del expediente',[...initiativeSources,...catalogSources]);
+  const sourceRows=[...documentaryLinks];
+  const sourceList=(rows:typeof sourceRows)=><ul>{rows.map(([url,kinds])=><li key={url}>
+    <DetailSourceLink url={url}>{labelDocument(url)}</DetailSourceLink>
+    <p className="vote-source-note">{[...kinds].join(' · ')}</p>
+  </li>)}</ul>;
   return <article key={vote.id} className="shell page content-section parliamentary-detail vote-detail">
     <header className="vote-hero">
       <VoteTopicMark topic={vote.topics[0]} />
@@ -151,7 +135,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <h1>{citizenTitle}</h1>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} /></div>
     </header>
-    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} effectIncludesConsequence={summarizedEffect} />
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} effectIncludesConsequence={summarizedEffect} affectedSourceTitle={citizenSummary.affectedSource ? labelDocument(citizenSummary.affectedSource) : undefined} />
     <FollowInitiativeButton vote={vote} initiatives={initiatives} personal={personal} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
@@ -160,49 +144,44 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
           context={decision.formalLabel ? projectReturnQuestion : citizenSummary.act} />}
       <CongressGroups groups={vote.groups} seats={vote.seats} identity={vote.identity} />
       <div className="vote-brief-sources">
-        {resultSource && <DetailSourceLink url={resultSource}>Consultar fuente del resultado formal</DetailSourceLink>}
+        {resultSource && <DetailSourceLink url={resultSource} title={labelDocument(resultSource)}>Consultar fuente del resultado formal</DetailSourceLink>}
         {officialUrl && officialUrl !== resultSource && <DetailSourceLink url={officialUrl}>{registration ? 'Consultar el registro oficial' : 'Consultar el acta oficial'}</DetailSourceLink>}
-        {boe && <DetailSourceLink url={boe}>Consultar el BOE</DetailSourceLink>}
+        {boe && <DetailSourceLink url={boe} title={labelDocument(boe)}>Consultar el BOE</DetailSourceLink>}
       </div>
     </section>
+    <RelatedCitizenVotes rows={related} back={back} />
     <details className="right-disclosure vote-more">
       <summary>Ver detalles</summary>
       <div className="vote-more-body">
-        <section className="vote-explainer" aria-labelledby="vote-scope-heading">
-          <h2 id="vote-scope-heading">Alcance de la votación</h2>
+        {(citizenSummary.comparison||metric||aidText.length>0||scopeNote||conditions.length>0) && <section className="vote-explainer" aria-labelledby="vote-scope-heading">
+          <h2 id="vote-scope-heading">Qué se votó con más detalle</h2>
           <VoteExplanationDetails summary={citizenSummary} />
-          {explanation && !citizenSummary.scope && <p className="vote-source-note">{explanation.scope}</p>}
-          {decision.formalLabel && <p><a href={returnRuleSource}>Reglamento del Congreso · artículo 112</a></p>}
-          {(citizenTitle !== vote.title || vote.subject !== citizenTitle) && <details className="right-disclosure vote-technical">
-            <summary>Denominación y objeto oficiales</summary><p>{vote.title}</p>
-            {vote.subject && vote.subject !== vote.title && <p>{vote.subject}</p>}
-          </details>}
-          {aid && <div className="vote-audit-reading">
-            <h3>{aid.headline}</h3>
-            {aid.metric && <p><strong>{aid.metric.value}</strong> · {aid.metric.label}</p>}
-            <p>{aid.point}</p><p>{aid.limit}</p>
-            {aid.sources.length > 0 && <ul>{aid.sources.map((url) => <li key={url}><a href={url}>{labelDocument(url)}</a></li>)}</ul>}
+          {scopeNote && <p className="vote-source-note">{scopeNote}</p>}
+          {(metric||aidText.length>0) && <div className="vote-audit-reading">
+            {metric && <p><strong>{metric.value}</strong> · {metric.label}</p>}
+            {aidText.map(text=><p key={text}>{text}</p>)}
           </div>}
-        </section>
+          {conditions.length>0 && <section aria-labelledby="vote-conditions-heading">
+            <h3 id="vote-conditions-heading">Requisitos y excepciones documentados</h3>
+            <p className="vote-source-note">Se refieren al texto indicado, no acreditan por sí solos su aplicación actual.</p>
+            <ul>{conditions.map(({label,text})=><li key={text}><strong>{label}:</strong> {text}</li>)}</ul>
+          </section>}
+        </section>}
+        <LegalStatusOverview items={legalItems} alreadyShown={briefText}>
+          <LegalMilestoneTimeline vote={vote} items={legalItems} additional={subsequent} />
+        </LegalStatusOverview>
         <VoteDocumentationStatus vote={vote} summary={citizenSummary} legal={legalItems} />
-        <LegalStatusOverview items={legalItems} />
-        {(legalItems.some(item => item.dates.length > 0) || aid?.milestones?.length || related.length || initiatives.length || vote.changes.length) ? <section className="document-section vote-legislation" aria-labelledby="vote-context-heading">
-          <h2 id="vote-context-heading">Cronología y contexto</h2>
-          <LegalMilestoneTimeline vote={vote} items={legalItems} />
-          <RelatedCitizenVotes rows={related} current={{ id: vote.id, date: vote.date, title: citizenTitle, stage: vote.stage, outcome: vote.outcome, decisionLabel: decision.formalLabel ? decision.label : undefined }} back={back} />
-          {inventory && initiatives.map((row) => <LinkedInitiative key={row.id} row={row} inventory={inventory} />)}
-          {catalog && vote.changes.map((change) => <LinkedLaw key={change.id} change={change} catalog={catalog} />)}
-        </section> : null}
-        {hasDocuments && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
-          <h2 id="vote-documents-heading">Documentación oficial</h2>
-        {sessionUrl && sessionUrl !== officialUrl && sessionUrl !== resultSource && <p className="vote-source"><a href={sessionUrl}>Consultar las votaciones de la sesión en el Congreso</a>
-          {vote.identity && <span> · Votación {vote.identity.match(/-v(\d+)$/)?.[1]}</span>}</p>}
-
-        {documents.length > 0 && <>
-          <p className="vote-source-note">Si un enlace externo no responde, utiliza el expediente, la fecha y el número de votación indicados en esta ficha. El recuento y las referencias documentales se conservan en el Observatorio.</p>
-          <ul>{documents.map((url) => <li key={url}><DetailSourceLink url={url}>{labelDocument(url)}</DetailSourceLink></li>)}</ul>
-        </>}
-          {vote.topics.length > 1 && <p className="vote-source-note">Temas relacionados: {vote.topics.slice(1).map(id => voteTopics[id]).join(', ')}</p>}
+        {(resultLinks.size>0||sourceRows.length>0||Boolean(vote.dossier)) && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
+          <h2 id="vote-documents-heading">Fuentes oficiales</h2>
+          {vote.dossier && <p className="vote-source-note">Expediente {vote.dossier}{vote.legislature ? ' · Legislatura '+vote.legislature : ''}</p>}
+          {(citizenTitle !== vote.title || (vote.subject && vote.subject !== citizenTitle)) &&
+            <details className="right-disclosure vote-technical"><summary>Denominación oficial</summary>
+              {citizenTitle!==vote.title && <p>{vote.title}</p>}
+              {vote.subject && vote.subject!==vote.title && vote.subject!==citizenTitle && <p>{vote.subject}</p>}
+            </details>}
+          {sourceRows.length>0 && sourceList(sourceRows.slice(0,5))}
+          {sourceRows.length>5 && <details className="right-disclosure"><summary>Más documentos oficiales ({sourceRows.length-5})</summary>{sourceList(sourceRows.slice(5))}</details>}
+          {resultLinks.size>0 && <p className="vote-source-note">El acta y las fuentes del recuento están en «Resultado de la votación» cuando constan.</p>}
         </section>}
       </div>
     </details>

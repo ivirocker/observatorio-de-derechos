@@ -219,3 +219,7 @@ El cuerpo del desplegable tiene un margen interior común para sus títulos, not
 
 El acceso «Otros cambios» se alinea con el selector de periodos; muestra su recuento en un distintivo y conserva foco, periodo y apertura. En el listado de votaciones recientes, el contenido y las acciones de fechas y compartir comparten borde y guía interior, sin modificar la navegación ni los datos.
 Los encabezados de ambos desplegables conservan su propio borde; no llevan un separador exterior pegado.
+
+## Fichas: contexto visible y detalles breves (2026-12-08)
+
+Después del resultado se muestra «Votaciones relacionadas» solo si hay un vínculo editorial documentado con otra ficha pública; nunca queda dentro de un desplegable, no repite esta votación y no cruza todo un expediente por defecto. En «Ver detalles» se conservan el contenido adicional, fechas relevantes, advertencias esenciales y una lista de fuentes por URL. Se mantiene la fase y el recuento en su lugar original y no se confunde resultado parlamentario con vigencia. Se agrupan las fuentes repetidas sin fusionar referencias con páginas/anclas distintas.

@@ -14,7 +14,6 @@ test('el histórico mantiene separados acto, resultado, efecto y fuente oficial 
     await expect(page.getByRole('link',{name:'Consultar fuente del resultado formal'}))
       .toHaveAttribute('href',expect.stringContaining(source));
     await page.getByText('Ver detalles',{exact:true}).click();
-    await page.getByText('Alcance y cuestiones pendientes',{exact:true}).click();
     await expect(page.getByText(limit,{exact:false}).first()).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
   }

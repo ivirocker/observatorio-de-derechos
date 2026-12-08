@@ -67,7 +67,7 @@ describe('refinamiento del resumen ciudadano', () => {
     expect(citizenVoteSummary(second, inventory.initiatives).scope).toContain('decreto-ley completo');
     expect(relatedCitizenVotes(first, votes).map(row => row.id)).toContain(second.id);
     expect(relatedCitizenVotes(second, votes).map(row => row.id)).toContain(first.id);
-    expect(relatedCitizenVotes(find('congreso-xiv-196-2'), votes).map(row => row.id)).toContain('congreso-xiv-196-3');
+    expect(relatedCitizenVotes(find('congreso-xiv-196-2'), votes)).toEqual([]);
     expect(relatedCitizenVotes(first, votes).map(row => row.id)).not.toContain('congreso-xv-130-10');
   });
 });
@@ -304,4 +304,28 @@ it('separa cuantías históricas de pensiones y aumentos salariales condicionado
   expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('no a cada nómina');
   expect(fact('congreso-14-20200204-s5-v4')?.consequence).toContain('no se activaba el incremento adicional ligado al PIB');
   expect(fact('congreso-14-20200204-s5-v4')?.sources).toContain('https://ine.es/daco/daco42/daco4214/cntr0419a.pdf#page=1');
+});
+
+it('solo devuelve relaciones editoriales presentes en el catálogo, con motivo y fuente', async()=>{
+  const { readCatalog }=await import('../../shared/data/read-catalog.ts');
+  const { publicCongressVotes }=await import('../../src/data/congress-votes');
+  const { readableSourceUrl }=await import('../../src/data/readable-sources');
+  const { documentedVoteContext }=await import('../../src/data/related-vote-context');
+  const catalog=await readCatalog(async path=>JSON.parse(readFileSync('public/data/'+path,'utf8')));
+  const records=Array.from({length:7},(_,i)=>String(2020+i)).flatMap(year=>parseCongressYear(JSON.parse(readFileSync('public/data/congress/'+year+'.json','utf8')),year));
+  const {votes}=publicCongressVotes(catalog.release.changes,inventory,records,catalog.release.evidence);
+  expect(new Set(documentedVoteContext.map(x=>x.from+'|'+x.to)).size).toBe(documentedVoteContext.length);
+  for(const entry of documentedVoteContext){
+    const from=votes.find(v=>[v.id,v.identity,...v.aliases].includes(entry.from));
+    const to=votes.find(v=>[v.id,v.identity,...v.aliases].includes(entry.to));
+    expect(from,entry.from).toBeDefined();
+    expect(to,entry.to).toBeDefined();
+    const found=relatedCitizenVotes(from!,votes).find(v=>v.id===to!.id);
+    expect(found?.reason).toBe(entry.reason);
+    expect(found?.date).toBe(to!.date);
+    expect(entry.evidence.every(url=>readableSourceUrl(url) && /(^|\.)(congreso|boe)\.es$/.test(new URL(url).hostname))).toBe(true);
+    expect(relatedCitizenVotes(from!,votes.filter(v=>v.id!==to!.id)).some(v=>v.id===to!.id)).toBe(false);
+  }
+  expect(relatedCitizenVotes(votes.find(v=>v.id==='congreso-14-20230518-s262-v1')!,votes)).toEqual([]);
+  expect(relatedCitizenVotes(votes.find(v=>v.id==='congreso-14-20220203-s149-v2')!,votes)).toEqual([]);
 });

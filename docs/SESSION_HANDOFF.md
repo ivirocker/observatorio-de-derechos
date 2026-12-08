@@ -556,3 +556,7 @@ En «Últimas votaciones», 7, 30 y 90 días tienen sus textos completos en una 
 ## Otros cambios en filas compactas (2026-12-08)
 
 «Otros cambios» empieza cerrado. El atajo indica las novedades disponibles, mueve el foco al panel y lo abre sin alterar el periodo. Las secciones enseñan hasta tres filas al inicio y permiten expandir el resto sin perder el retorno a la ficha. Las rutas previas por tipo y las novedades compartidas conservan el detalle. Antes de desplegar, comprobar la PR exacta, sus controles y la autorización de Iván.
+
+## Fichas: relaciones útiles y simplificación de detalles (2026-12-08)
+
+Encargo aprobado para implementación, pendiente autorización de publicación del head comprobado. El bloque abierto incluye las seis series cotejadas: pensiones 2025, subsidio 2024, eutanasia, ingreso mínimo vital, desahucios y ayudas de La Palma. La relación es direccional, con texto y evidencia primaria en `src/data/related-vote-context.ts`. Cliente financiero y enmiendas paralelas sobre clínicas no se enlazan solo por compartir expediente. No publicar fichas nuevas ni cambiar adquisición, datos, reglas del Auditor, enlaces de resultado o recuentos. «Qué pasó después» distingue fechas, dispone evidencia en Fuentes y omite huecos técnicos sin silenciar pendientes esenciales. Validar enlaces existentes, navegación y las 52 fichas antes de publicar.
