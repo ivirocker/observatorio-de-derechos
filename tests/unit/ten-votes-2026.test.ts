@@ -3,6 +3,7 @@ import { expect,test } from 'vitest';
 import { congressSourceKey, parseCongressYear } from '../../shared/data/congress-register.ts';
 import { registerScope } from '../../shared/data/congress-scope.ts';
 import { reviewedCongressFact } from '../../shared/data/reviewed-congress-facts.ts';
+import { readableSourceUrl } from '../../src/data/readable-sources';
 import { publicCongressVotes } from '../../src/data/congress-votes';
 
 const receipts = [
@@ -28,6 +29,7 @@ test('diez actos de 2026 con identidad, recuento y explicación documental', () 
     const row=selected.find(x=>congressSourceKey(x.url)?.id===id)!;
     expect(registerScope(row).state).toBe('included');
     expect(reviewedCongressFact(row)?.sources.length).toBeGreaterThan(1);
+    expect(reviewedCongressFact(row)?.sources.every(url=>Boolean(readableSourceUrl(url)))).toBe(true);
     const vote=votes.find(x=>x.id===id)!;
     expect(vote.dossier).toBe(dossier);
     expect(vote.topics[0]).toBe(topic);
