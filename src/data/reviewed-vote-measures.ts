@@ -20,15 +20,18 @@ const reviewed: Readonly<Record<string, ReviewedMeasure>> = {
       "dates": [
         {
           "label": "Efectos económicos",
-          "date": "2020-01-01"
+          "date": "2020-01-01",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
         },
         {
           "label": "Publicación en el BOE",
-          "date": "2020-01-15"
+          "date": "2020-01-15",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
         },
         {
           "label": "Entrada en vigor",
-          "date": "2020-01-16"
+          "date": "2020-01-16",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-501"
         }
       ],
       "note": "El porcentaje y las cuantías regulan el ejercicio 2020. No son la regla de revalorización actual ni se afirma una derogación íntegra del decreto. Los importes históricos pueden integrar la base de cálculos posteriores."
@@ -50,11 +53,13 @@ const reviewed: Readonly<Record<string, ReviewedMeasure>> = {
       "dates": [
         {
           "label": "Publicación en el BOE",
-          "date": "2020-01-22"
+          "date": "2020-01-22",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-909"
         },
         {
           "label": "Entrada en vigor",
-          "date": "2020-01-23"
+          "date": "2020-01-23",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-909"
         }
       ],
       "note": "El límite general se refería a 2020. No acredita la subida efectiva de cada empleado ni el porcentaje aplicable a ejercicios posteriores; no se afirma una derogación íntegra."
@@ -77,11 +82,13 @@ const reviewed: Readonly<Record<string, ReviewedMeasure>> = {
       "dates": [
         {
           "label": "Publicación de la Ley 2/2020",
-          "date": "2020-07-28"
+          "date": "2020-07-28",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633"
         },
         {
           "label": "Entrada en vigor",
-          "date": "2020-07-29"
+          "date": "2020-07-29",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-8633"
         }
       ],
       "note": "El texto consolidado consultado mantiene el plazo ordinario de doce meses y las prórrogas judiciales motivadas. La aplicación a procedimientos concretos depende de sus circunstancias."
@@ -104,11 +111,13 @@ const reviewed: Readonly<Record<string, ReviewedMeasure>> = {
       "dates": [
         {
           "label": "Publicación de la LO 2/2020",
-          "date": "2020-12-17"
+          "date": "2020-12-17",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345"
         },
         {
           "label": "Entrada en vigor",
-          "date": "2020-12-18"
+          "date": "2020-12-18",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-16345"
         }
       ],
       "note": "El artículo 156 consolidado conserva la supresión. La disposición transitoria dejó sin efecto los procedimientos de autorización pendientes o no ejecutados. No implica una revisión exhaustiva de todas las normas sanitarias relacionadas."
@@ -130,15 +139,18 @@ const reviewed: Readonly<Record<string, ReviewedMeasure>> = {
       "dates": [
         {
           "label": "Publicación de la LO 3/2021",
-          "date": "2021-03-25"
+          "date": "2021-03-25",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-4628"
         },
         {
           "label": "Entrada en vigor del artículo 17",
-          "date": "2021-03-26"
+          "date": "2021-03-26",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-4628"
         },
         {
           "label": "Entrada en vigor general",
-          "date": "2021-06-25"
+          "date": "2021-06-25",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-4628"
         }
       ],
       "note": "La prestación continúa prevista en la ley consultada y la excepción penal exige su cumplimiento. No constituye una autorización general; las condiciones y garantías se aplican individualmente."

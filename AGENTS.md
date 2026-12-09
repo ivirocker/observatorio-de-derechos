@@ -5,8 +5,8 @@ Este archivo es el punto de entrada para Codex, ChatGPT y cualquier agente autor
 ## Inicio de sesión
 
 1. Identifica la rama, el commit y los cambios locales si tienes acceso a Git. Si recibes una copia de lectura, identifica el commit o la rama que se te ha proporcionado.
-2. Lee el [contexto](docs/PROJECT_CONTEXT.md), las [reglas](docs/PROJECT_RULES.md), el [estado](docs/PROJECT_STATUS.md) y el [relevo](docs/SESSION_HANDOFF.md).
-3. Antes de editar, delimita el cambio y comprueba el estado actual, las entradas afectadas y sus dependencias. Abre solo los documentos de la tabla pertinentes a la tarea y consulta sus referencias cuando necesites más detalle o evidencia.
+2. Carga [estado maestro](docs/PROJECT_STATE.json) y [reglas vigentes](docs/PROJECT_RULES.md). Verifica su fecha y el remoto; si son distintos, el registro describe su corte, no el presente. El [relevo](docs/SESSION_HANDOFF.md) guía la sesión.
+3. Abre únicamente la parte aplicable de [operación de memoria](docs/MEMORY_OPERATIONS.md). Consulta los JSON grandes por clave o identidad y los archivos históricos solo para obtener evidencia. No tomar prompts ni estados archivados como autorización actual.
 
 | Para trabajar en | Consulta |
 | --- | --- |

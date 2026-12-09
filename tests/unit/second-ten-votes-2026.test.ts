@@ -141,11 +141,11 @@ test('segundo lote de diez actos de 2026 con identidad, recuento y explicación 
       const status=voteLegalStatus(vote)[0]!;
       expect(status.reviewedOn).toBe('2026-12-08');
       expect(status.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19419');
-      expect(status.dates).toContainEqual({label:'Acuerdo de derogación',date:'2026-09-16'});
-      expect(status.dates).toContainEqual({label:'Publicación de la resolución de derogación en el BOE',date:'2026-09-18'});
-      expect(status.dates).toContainEqual({label:'Entrada en vigor',date:'2026-08-27',verifiedInBoe:true});
+      expect(status.dates).toContainEqual({label:'Acuerdo de derogación',date:'2026-09-16',source:'https://www.congreso.es/es/opendata/votaciones?targetDate=16%2F09%2F2026&targetLegislatura=XV'});
+      expect(status.dates).toContainEqual({label:'Publicación de la resolución de derogación en el BOE',date:'2026-09-18',source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19419'});
+      expect(status.dates).toContainEqual({label:'Entrada en vigor',date:'2026-08-27',verifiedInBoe:true,source:'https://www.boe.es/buscar/act.php?id=BOE-A-2026-18148'});
     }
-    if(outcome==='approved') expect(voteLegalStatus(vote)[0]?.dates).toContainEqual({label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true});
+    if(outcome==='approved') expect(voteLegalStatus(vote)[0]?.dates).toContainEqual({label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true,source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528'});
     expect(relatedCitizenVotes(vote,votes).every(link=>link.id!==vote.id)).toBe(true);
     expect(vote.tallies).toEqual({for:yes,against:no,abstentions});
     expect(vote.explanation?.fact?.consequence).toBeTruthy();
