@@ -40,7 +40,7 @@ test('las secciones retiradas quedan fuera de la navegación y solo se recuperan
 test('la lista conserva los votos del Congreso cuando falla el inventario parlamentario', async ({ page }) => {
   await page.route('**/data/parliamentary/index.json', (route) => route.fulfill({ status: 503 }));
   await page.goto('./#/parlamento?q=articulo+49');
-  await expect(page.getByText('Una de las fuentes de datos no está disponible.', { exact: false })).toBeVisible();
+  await expect(page.getByText('No se pudo cargar: inventario parlamentario.', { exact: false })).toBeVisible();
   await page.getByRole('link', { name: 'Reforma del artículo 49 de la Constitución' }).click();
   await expect(page.getByRole('heading', { name: 'Resultado de la votación' })).toBeVisible();
   await expect(page.getByText('312', { exact: true })).toBeVisible();

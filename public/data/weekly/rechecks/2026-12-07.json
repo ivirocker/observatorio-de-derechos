@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "from": "2026-12-07",
+  "to": "2026-12-07",
+  "days": [
+    {
+      "day": "2026-12-07",
+      "outcome": "edition",
+      "source": {
+        "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261207",
+        "sha256": "582fbb48a95ec02d1b96882a0f1cf90504b9317590d162aa41d7e347fb77276f",
+        "consultedAt": "2026-12-09T06:18:52.896Z",
+        "mediaType": "application/json"
+      },
+      "documents": 120,
+      "candidates": [
+        "BOE-A-2026-25635",
+        "BOE-A-2026-25636",
+        "BOE-A-2026-25637",
+        "BOE-A-2026-25638",
+        "BOE-A-2026-25660",
+        "BOE-A-2026-25661",
+        "BOE-A-2026-25662",
+        "BOE-A-2026-25663",
+        "BOE-A-2026-25664",
+        "BOE-A-2026-25695",
+        "BOE-A-2026-25697",
+        "BOE-A-2026-25698",
+        "BOE-A-2026-25704",
+        "BOE-A-2026-25717",
+        "BOE-A-2026-25724",
+        "BOE-A-2026-25725",
+        "BOE-A-2026-25731"
+      ]
+    }
+  ],
+  "sampled": [],
+  "comparisons": [],
+  "congress": {
+    "status": "pending",
+    "links": 0,
+    "votes": []
+  },
+  "senate": {
+    "status": "pending",
+    "entries": 0,
+    "sources": []
+  },
+  "capturedAt": "2026-12-09T06:18:52.901Z",
+  "pendingBoe": []
+}

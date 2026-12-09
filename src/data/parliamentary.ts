@@ -5,10 +5,11 @@ import type { IndependentVote, ParliamentaryInitiative, ParliamentaryInventory }
 import { generalCollectives, isRightsCategory, rightsTaxonomy } from '../../shared/model/rights-taxonomy.ts';
 import { normalized } from './views';
 
-type Result = { state: 'loading' | 'failed'; data?: undefined } | { state: 'ready'; data: ParliamentaryInventory; copy: boolean };
+type Result = { state: 'loading' | 'failed'; data?: undefined } | { state: 'ready'; data: ParliamentaryInventory; copy: boolean; at: number };
 const copyKey = 'observatorio-parliamentary-v1';
 const maxAge = 7 * 86_400_000;
 const maxBytes = 2_000_000;
+const validTime = (at: number) => Number.isFinite(at) && at <= Date.now() && Date.now() - at < maxAge;
 let pending: Promise<Result> | undefined;
 let latest: { value: Result; time: number } | undefined;
 
@@ -23,24 +24,25 @@ async function readCut(): Promise<Result> {
       bodies[path] = body;
       return body;
     });
-    try { localStorage.setItem(copyKey, JSON.stringify({ at: Date.now(), bodies })); } catch { /* Almacenamiento opcional. */ }
-    return { state: 'ready', data, copy: false };
+    const at = Date.now();
+    try { localStorage.setItem(copyKey, JSON.stringify({ at, bodies })); } catch { /* Almacenamiento opcional. */ }
+    return { state: 'ready', data, copy: false, at };
   } catch {
     try {
       const copy = JSON.parse(localStorage.getItem(copyKey) ?? 'null') as { at: number; bodies: Record<string, string> } | null;
-      if (!copy || !Number.isFinite(copy.at) || copy.at > Date.now() || Date.now() - copy.at >= maxAge) return { state: 'failed' };
+      if (!copy || !validTime(copy.at)) return { state: 'failed' };
       const data = await readParliamentaryCut(async (path) => {
         const body = copy.bodies[path];
         if (typeof body !== 'string' || body.length > maxBytes) throw new Error('Copia incompleta.');
         return body;
       });
-      return { state: 'ready', data, copy: true };
+      return { state: 'ready', data, copy: true, at: copy.at };
     } catch { return { state: 'failed' }; }
   }
 }
 
-function load() {
-  if (latest && Date.now() - latest.time < 60_000) return Promise.resolve(latest.value);
+function load(force: boolean) {
+  if (!force && latest && Date.now() - latest.time < 60_000) return Promise.resolve(latest.value);
   pending ??= readCut().then((value) => {
     if (value.state === 'ready') latest = { value, time: Date.now() };
     return value;
@@ -48,17 +50,31 @@ function load() {
   return pending;
 }
 
-export function useParliamentaryCut(): Result {
-  const [result, setResult] = useState<Result>({ state: 'loading' });
+export function useParliamentaryCut(attempt = 0): Result & { refreshing: boolean } {
+  const [settled, setSettled] = useState<{ result: Result; attempt: number }>();
   useEffect(() => {
     let active = true;
-    const update = () => { void load().then((value) => { if (active) setResult(value); }); };
-    const reconnect = () => { latest = undefined; update(); };
-    update();
+    const update = (force: boolean) => {
+      const current = load(force);
+      void current.then(value => {
+        if (active) setSettled(previous => ({
+          attempt,
+          result: value.state !== 'ready' && previous?.result.state === 'ready' && validTime(previous.result.at)
+            ? { ...previous.result, copy: true } : value,
+        }));
+      });
+      return current;
+    };
+    const reconnect = () => {
+      // If the previous attempt started offline, refresh once it releases the shared request.
+      if (pending) void pending.finally(() => { if (active) void update(true); });
+      else void update(true);
+    };
+    void update(attempt > 0);
     window.addEventListener('online', reconnect);
     return () => { active = false; window.removeEventListener('online', reconnect); };
-  }, []);
-  return result;
+  }, [attempt]);
+  return { ...(settled?.result ?? { state: 'loading' }), refreshing: Boolean(settled && settled.attempt !== attempt) };
 }
 
 export const chamberLabel = { congress: 'Congreso', senate: 'Senado' };
