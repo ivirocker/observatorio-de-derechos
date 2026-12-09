@@ -282,7 +282,7 @@ El corte parlamentario usa un manifiesto propio para conservar la identidad y lo
 
 La portada y los enlaces directos usan la misma selección de votaciones del Congreso. La selección combina el inventario parlamentario y el catálogo jurídico. Cuando ambos comparten un identificador, la ficha usa el acta del inventario y conserva las normas vinculadas. Los enlaces históricos de normas e iniciativas abren la lista de votaciones relacionadas.
 
-La ficha reúne el contexto legislativo y el recuento por grupo. Los cortes versionados, sus esquemas y la recopilación de fuentes siguen siendo la base del trabajo editorial. La instrucción se aplica a la interfaz y sus rutas. Los resultados de aceptación figuran en el [estado](PROJECT_STATUS.md#votaciones-del-congreso).
+La ficha reúne el contexto legislativo y el recuento por grupo. Los cortes versionados, sus esquemas y la recopilación de fuentes siguen siendo la base del trabajo editorial. La instrucción se aplica a la interfaz y sus rutas. Los resultados de aceptación figuran en el [estado](HISTORY_PROJECT_STATUS_2026-12-08.md#votaciones-del-congreso).
 
 ## Identidad documental compartida de las votaciones (2026-12-05)
 
