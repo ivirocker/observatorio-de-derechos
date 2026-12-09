@@ -2,11 +2,19 @@
 
 1. Confirma la rama, el SHA remoto de main, las PR concurrentes, sus cambios y la revisión servida por HTTPS. Un commit de documentación no tiene por qué desplegar.
 2. Lee el [registro maestro](PROJECT_STATE.json). Para la auditoría en curso, consulta únicamente sus entradas abiertas y el checkpoint en [INTEGRAL_AUDIT.json](INTEGRAL_AUDIT.json), sin crear un segundo trabajo para el mismo defecto.
-3. Protocolo del cron posterior a la PR 92: aplica [la comparación programada](PERFORMANCE_PHASES_1_2.md#propuesta-de-fase-7-y-control-programado--2026-12-08). No adelantar ni repetir adquisiciones para fabricar una comparación.
+3. El primer cron ordinario posterior a #92 del 09/12 ya está comprobado ([48242721746](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/48242721746)); consulta [rendimiento](PERFORMANCE_PHASES_1_2.md) para sus resultados y la propuesta editorial. No repetir adquisiciones para fabricar comparaciones.
 4. Si cambia el catálogo, ejecuta el diagnóstico [de reconciliación](MEMORY_OPERATIONS.md) antes de consultar documentos o modificar el registro del Auditor.
 5. Cada PR requiere controles del head exacto y una autorización posterior antes de integrar o desplegar. La autorización no se hereda de una PR anterior.
 
 Historial íntegro a 2026-12-08: [versión archivada](HISTORY_SESSION_HANDOFF_2026-12-08.md). Sus cifras y estados corresponden a su propio corte.
+
+## Estado operativo posterior a R1
+
+PR 99, 101, 102, 100, 103 y 104 publicadas; última evidencia [48293674907](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/48293674907). Consulta [PROJECT_STATE.json](PROJECT_STATE.json) para cifras y revisión observada. R1 cerrado, no repetir. Reanudar en PM-03/04 según el [registro maestro de planificación](https://github.com/ivirocker/observatorio-de-derechos/blob/planning/master-backlog-20261208/docs/MASTER_PLAN.md), con autorización separada. No fusionar bancos #105/#106/#107.
+
+## Evidencia histórica del 08/12/2026
+
+Los siguientes bloques conservan literalmente su contenido histórico. Sus instrucciones, pendientes y autorizaciones describen el momento de redacción; no ordenan nuevas pruebas, adquisiciones, integración ni publicación.
 
 ## Continuidad posterior a la PR #98
 

@@ -2,7 +2,7 @@
 
 Sitio en español para consultar las votaciones documentadas del Congreso de los Diputados desde 2020. Cada ficha reúne el resultado, el recuento por grupo parlamentario cuando está acreditado, el acta y el contexto legislativo disponible. La cobertura pública corresponde a las votaciones de los cortes disponibles.
 
-Abre el [Observatorio del Congreso](https://ivirocker.github.io/observatorio-de-derechos/) como sitio estático o [PWA instalable](docs/PWA.md). La actualización se ejecuta en GitHub Actions y el catálogo está disponible con Workers AI desactivado. Consulta el [estado de entrega](INFORME_FINAL.md).
+Abre el [Observatorio del Congreso](https://ivirocker.github.io/observatorio-de-derechos/) como sitio estático o [PWA instalable](docs/PWA.md). La actualización se ejecuta en GitHub Actions y el catálogo está disponible con Workers AI desactivado. Consulta el [estado operativo](docs/PROJECT_STATE.json) y el [informe histórico de entrega](INFORME_FINAL.md).
 
 ## Ejecutar la aplicación en Windows
 
@@ -39,7 +39,7 @@ npm.cmd run test:e2e
 | `run test:e2e:prepared -- pwa.spec.ts` | Ejecuta el recorrido PWA sobre el `dist/` ya compilado. Recompila tras editar código o datos. |
 | `run build` y `run preview` | Compilan y sirven el artefacto con la ruta base local. |
 | `run update:check` | Comprueba localmente el corte y el estado de configuración de IA. |
-| `run update:weekly` | Adquiere fuentes y prepara los JSON del tablón. Sigue la [actualización manual](docs/UPDATE_PIPELINE.md#actualización-manual). |
+| `run update:weekly` | Solo bajo autorización de adquisición: adquiere fuentes y prepara los JSON del tablón. Sigue la [actualización manual](docs/UPDATE_PIPELINE.md#actualización-manual). |
 
 ## Guías
 
