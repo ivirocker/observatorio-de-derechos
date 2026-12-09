@@ -37,7 +37,7 @@ test('diez actos de 2026 con identidad, recuento y explicación documental', () 
     expect(vote.topics[0]).toBe(topic);
     expect(vote.outcome).toBe(outcome);
     expect(voteLegalStatus(vote)[0]?.status).toBe(outcome==='rejected'?'rejected':'scope-documented');
-    if(id.endsWith('-v20')||id.endsWith('-v24')) expect(voteLegalStatus(vote)[0]?.dates).toContainEqual({label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true});
+    if(id.endsWith('-v20')||id.endsWith('-v24')) expect(voteLegalStatus(vote)[0]?.dates).toContainEqual({label:'Entrada en vigor',date:'2026-10-23',verifiedInBoe:true,source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20528'});
     expect(relatedCitizenVotes(vote,votes).every(link=>link.id!==vote.id)).toBe(true);
     expect(vote.tallies).toEqual({for:yes,against:no,abstentions});
     expect(vote.explanation?.fact?.consequence).toBeTruthy();

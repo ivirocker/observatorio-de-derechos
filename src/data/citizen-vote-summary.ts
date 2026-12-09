@@ -1,5 +1,5 @@
 import { documentedInitiative } from './documented-initiative';
-import { isProjectReturn, voteDecision } from './vote-decision';
+import { isProjectReturn, voteActKind, voteDecision } from './vote-decision';
 import type { CongressVote } from './congress-votes';
 import type { ParliamentaryInitiative } from '../../shared/model/parliamentary-inventory.ts';
 import type { ComparisonValue } from '../../shared/model/comparison.ts';
@@ -7,6 +7,7 @@ import { collectiveLabel } from './parliamentary';
 import { readableSourceUrl } from './readable-sources';
 import { reviewedVoteCollectives } from './reviewed-vote-collectives';
 import { reviewedVoteMeasure } from './reviewed-vote-measures';
+import { reviewedReadingAids } from './vote-reading-aids';
 
 type Quantity = Extract<ComparisonValue, { kind: 'quantity' }>;
 type Comparison = { before: string; proposed: string; basis: string; result?: string; sources?: readonly string[] };
@@ -40,10 +41,32 @@ function comparison(row: ParliamentaryInitiative): Comparison | undefined {
 }
 
 
+// These legacy acts retain their official Congress reference and a separately verified
+// linked BOE measure. Reuse the published, scoped reading; do not promote the
+// act to fully verified or imply an independent nominal check.
+const legacyActsWithReviewedMeasure = new Set([
+  'congreso-xv-s148-v006-dependencia',
+  'congreso-xv-eficiencia-justicia-exp-121-000016',
+  'voto-congreso-2024-01-18-articulo-49',
+  'congreso-xiv-rdl-32-2021-convalidacion',
+  'congreso-xiv-imv-convalidacion-2020',
+]);
+
+function legacyDocumentedMeasure(vote: CongressVote) {
+  if (!('legacy' in vote.record) || !legacyActsWithReviewedMeasure.has(vote.id)
+    || vote.outcome !== 'approved' || vote.record.legacy.outcome !== vote.outcome
+    || !vote.officialUrl || !readableSourceUrl(vote.officialUrl)
+    || !/^https:\/\/(?:www\.)?congreso\.es\//.test(vote.officialUrl)
+    || !vote.sourceUrls.some(url => /^https:\/\/(?:www\.)?boe\.es\//.test(url) && readableSourceUrl(url))
+    || !vote.changes.some(change => change.verification === 'verificado-documentalmente')) return undefined;
+  return reviewedReadingAids[vote.id];
+}
+
 export function citizenExplanationLevel(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]): CitizenVoteSummary['verification']['level'] {
   const row = documentedInitiative(vote,initiatives);
   if (row && row.proposed && row.resulting && vote.outcome !== 'unknown') return 'documented';
-  return vote.explanation && (vote.explanation.fact?.outcome === vote.outcome || !vote.explanation.detailPending) ? 'partial' : 'pending';
+  return legacyDocumentedMeasure(vote) || (vote.explanation && (vote.explanation.fact?.outcome === vote.outcome || !vote.explanation.detailPending))
+    ? 'partial' : 'pending';
 }
 
 export function citizenVoteSummary(vote: CongressVote, initiatives: readonly ParliamentaryInitiative[]): CitizenVoteSummary {
@@ -53,8 +76,9 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
   const explanation = vote.explanation;
   const fact = explanation?.fact?.outcome === vote.outcome ? explanation?.fact : undefined;
   const scope = explanation?.scope ?? '';
+  const legacyMeasure = !row && !fact ? legacyDocumentedMeasure(vote) : undefined;
   const isReturn = isProjectReturn(vote);
-  const isRatification = record?.stage === 'ratification' || scope.startsWith('Convalidación de un decreto-ley');
+  const isRatification = voteActKind(vote) === 'ratification';
   const isBillProcedure = (record?.stage === 'procedural' && /tramitaci[oó]n como proyecto de ley/i.test(record.subject)) || scope.startsWith('Tramitación urgente como ley');
   const isMotion = row?.binding === 'non-binding' || scope.includes('no modifica por sí sola una ley');
   const isConsideration = scope.startsWith('Inicio de tramitación');
@@ -66,6 +90,8 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : !decided ? vote.outcome === 'other' ? 'El acto tiene otro resultado documentado.'
       : 'Consta el recuento disponible; la decisión formal requiere confirmación documental.'
     : isReturn ? 'El Congreso ' + verb + ' la devolución del proyecto.'
+    : legacyMeasure && 'legacy' in vote.record && vote.record.legacy.stage === 'veto-override'
+      ? 'El Congreso levantó el veto al proyecto completo.'
     : isRatification ? approved ? 'El Congreso convalidó el real decreto-ley.' : 'El Congreso rechazó la convalidación del real decreto-ley.'
     : isBillProcedure ? 'El Congreso ' + verb + ' tramitar el decreto-ley como proyecto de ley.'
     : isMotion ? 'El Congreso ' + verb + ' la petición sometida a votación.'
@@ -97,7 +123,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : row && isBillProcedure ? 'Se votó abrir una tramitación legislativa urgente, distinta de la convalidación del decreto.'
     : row && isMotion ? 'Se votó una petición parlamentaria no vinculante.'
     : explanation?.summary ?? row?.summary?.text ?? vote.changes[0]?.summary ?? (vote.subject || vote.title);
-  const proposal = row?.proposed?.text ?? fact?.proposal ?? (explanation && !explanation.detailPending
+  const proposal = row?.proposed?.text ?? fact?.proposal ?? (legacyMeasure ? act : undefined) ?? (explanation && !explanation.detailPending
     ? explanation.summary
     : explanation?.aiExcerpt
       ? 'Cita literal seleccionada por IA y cotejada con '+(explanation.aiExcerpt.source==='publication'?'la enmienda oficial':'el objeto oficial del expediente')+': «'+explanation.aiExcerpt.quote+'». El alcance completo sigue pendiente de revisión.'
@@ -114,7 +140,7 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     : returnDecision.outcome === 'continues'
       ? 'El proyecto pudo seguir su tramitación. Esta votación no lo convirtió en ley.'
       : undefined;
-  const consequence = (returnConsequence ? returnConsequence + (!row && !fact ? ' No se puede determinar el cambio efectivo de derechos ni la situación jurídica de otras medidas sin evidencia adicional.' : '') : undefined) ?? row?.resulting?.text ?? fact?.consequence ??
+  const consequence = (returnConsequence ? returnConsequence + (!row && !fact ? ' No se puede determinar el cambio efectivo de derechos ni la situación jurídica de otras medidas sin evidencia adicional.' : '') : undefined) ?? row?.resulting?.text ?? fact?.consequence ?? legacyMeasure?.point ??
     (isMotion ? 'Esta petición parlamentaria no modifica por sí sola una ley. Su ejecución requiere comprobación independiente.'
       : isBillProcedure ? 'Este trámite no sustituye la convalidación ni modifica por sí solo el régimen del decreto. Falta documentar los hitos posteriores.'
       : 'No se puede determinar el cambio efectivo de derechos ni su vigencia solo a partir de este acto.');
@@ -123,9 +149,9 @@ export function citizenVoteSummary(vote: CongressVote, initiatives: readonly Par
     verification: citizenExplanationLevel(vote,initiatives) === 'documented'
       ? { level: 'documented', label: 'Resumen con respaldo documental', detail: 'Propuesta y consecuencia acreditadas en el expediente revisado. No garantiza una revisión de todas las medidas ni de su vigencia actual.' }
       : citizenExplanationLevel(vote,initiatives) === 'partial'
-        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: fact ? fact.contentPending ? 'El resultado formal está acreditado, pero falta completar el contenido de la propuesta. Consulta el apartado de documentación pendiente.' : 'El resultado formal y el alcance histórico descrito están acreditados; la revisión de todos los artículos y de su vigencia actual puede estar pendiente.' : 'El asunto cuenta con una explicación editorial; puede faltar documentación sobre el alcance, el resultado formal o los efectos jurídicos.' }
+        ? { level: 'partial', label: 'Explicación parcialmente documentada', detail: fact ? fact.contentPending ? 'El resultado formal está acreditado, pero falta completar el contenido de la propuesta. Consulta el apartado de documentación pendiente.' : 'El resultado formal y el alcance histórico descrito están acreditados; la revisión de todos los artículos y de su vigencia actual puede estar pendiente.' : legacyMeasure ? 'La fuente del Congreso identifica el acto y el BOE documenta la medida descrita. No acredita la vigencia de todas las medidas ni un cotejo nominal independiente.' : 'El asunto cuenta con una explicación editorial; puede faltar documentación sobre el alcance, el resultado formal o los efectos jurídicos.' }
         : { level: 'pending', label: 'Resumen pendiente de completar', detail: 'La información disponible identifica el acto, pero faltan comprobaciones de su contenido o efectos.' },
-    scope: (row || fact) && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
+    scope: (row || fact || legacyMeasure) && isRatification ? 'La votación corresponde al decreto-ley completo. Este resumen se centra en la medida destacada en la ficha; los recuentos no son votos separados sobre esa medida.'
       : row && isBillProcedure ? 'El resultado se refiere al trámite del proyecto, no a una nueva aprobación del decreto.'
       : undefined,
     context: explanation?.aiExcerpt && (row?.proposed || fact || !explanation.detailPending)

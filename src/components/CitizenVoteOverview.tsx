@@ -1,4 +1,4 @@
-import { DetailIcon } from './VoteDetailVisual';
+import { SourcePointer, DetailIcon } from './VoteDetailVisual';
 import type { CitizenVoteSummary, RelatedVote } from '../data/citizen-vote-summary';
 import { shortDate } from '../design-system/format';
 import { votePath, withParams } from '../navigation/routes';
@@ -35,11 +35,14 @@ export function citizenBriefCopy(summary: CitizenVoteSummary, effect: string, ef
   return {outcome,paragraphs,context,displayed};
 }
 
-export function CitizenVoteOverview({ summary, legalStatus, effect, copy, affectedSource, affectedSourceTitle }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; copy: ReturnType<typeof citizenBriefCopy>; affectedSource?: string; affectedSourceTitle?: string }) {
+export function CitizenVoteOverview({ summary, legalStatus, effect, copy, affectedSource, affectedSourceTitle, effectSource, effectSourceTitle, effectNote, actSource }: { summary: CitizenVoteSummary; legalStatus: string; effect: string; copy: ReturnType<typeof citizenBriefCopy>; affectedSource?: string; affectedSourceTitle?: string; effectSource?: string; effectSourceTitle?: string; effectNote?: string; actSource?: string }) {
   return <section className="citizen-summary vote-brief" aria-labelledby="vote-explanation-heading">
     <h2 id="vote-explanation-heading">Qué pasó y qué cambia</h2>
     {copy.outcome && <p className="citizen-summary-act"><HighlightedText value={copy.outcome} /></p>}
+    {actSource && <p className="vote-source-note"><SourcePointer url={actSource} label="Localizar fuente de lo votado">Fuente de lo votado</SourcePointer></p>}
     <p className="vote-effect-preview" data-vote-effect><strong>Efecto documentado:</strong> <HighlightedText value={effect}/></p>
+    {effectSource && <p className="vote-source-note"><a href={effectSource} title={effectSourceTitle}>Fuente oficial del efecto documentado</a></p>}
+    {effectNote && <p className="vote-source-note">{effectNote}</p>}
     {copy.paragraphs.map(text=><p key={text}><HighlightedText value={text} /></p>)}
     <p className="vote-brief-status"><strong>Situación jurídica:</strong> {legalStatus}</p>
     {summary.scope && <p className="vote-source-note vote-scope">{summary.scope}</p>}

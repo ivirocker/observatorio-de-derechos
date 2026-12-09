@@ -12,9 +12,9 @@ describe('estado jurídico separado del resultado parlamentario', () => {
   it('distingue devolución, derogación, aprobación con alcance documentado y moción', () => {
     expect(get('congreso-xv-130-10').status).toBe('rejected');
     expect(get('congreso-xv-89-1').status).toBe('repealed');
-    expect(get('congreso-xv-89-1').dates).toContainEqual({label:'Derogación',date:'2025-01-23'});
+    expect(get('congreso-xv-89-1').dates).toContainEqual({label:'Derogación',date:'2025-01-23',source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1136'});
     expect(get('congreso-xv-91-12').status).toBe('scope-documented');
-    expect(get('congreso-xv-91-12').dates).toContainEqual({label:'Inicio de efectos económicos',date:'2025-01-01'});
+    expect(get('congreso-xv-91-12').dates).toContainEqual({label:'Inicio de efectos económicos',date:'2025-01-01',source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560'});
     expect(get('congreso-xv-91-3').status).toBe('non-binding');
   });
   it('distingue convalidación y caducidad posterior del proyecto de autónomos', () => {
