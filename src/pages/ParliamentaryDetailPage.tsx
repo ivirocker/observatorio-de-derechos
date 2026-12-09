@@ -103,13 +103,13 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   ]));
   const evidenceById=new Map(catalog?.release.evidence.map(e=>[e.id,e.url])??[]);
   const catalogSources=[...catalogRefs].flatMap(id=>evidenceById.get(id)??[]);
-  const proven=(ids:readonly string[])=>readableSourceUrls(ids.flatMap(id=>evidenceById.get(id)??[])).length>0;
+  const proofFor=(ids:readonly string[])=>readableSourceUrls(ids.flatMap(id=>evidenceById.get(id)??[]))[0];
   // These are dates of a named disposition or its implementation, not extra votes.
   const subsequent=vote.changes.flatMap(change=>[
-    ...change.milestones?.filter(item=>item.kind==='approval'&&proven(item.references))
-      .map(item=>({date:item.date,label:'Aprobación de la disposición',title:change.title}))??[],
-    ...change.documentedActions?.filter(item=>item.role==='implementation'&&proven(item.references))
-      .map(item=>({date:item.eventOn,label:'Aplicación documentada',title:item.actor+': '+item.text}))??[],
+    ...change.milestones?.filter(item=>item.kind==='approval'&&proofFor(item.references))
+      .map(item=>({date:item.date,label:'Aprobación de la disposición',title:change.title,source:proofFor(item.references)}))??[],
+    ...change.documentedActions?.filter(item=>item.role==='implementation'&&proofFor(item.references))
+      .map(item=>({date:item.eventOn,label:'Aplicación documentada',title:item.actor+': '+item.text,source:proofFor(item.references)}))??[],
   ]);
   const guideSources=congressGroupGuide(vote).urls;
   const resultSourceRows: {url:string;label:string}[]=[];
@@ -123,7 +123,14 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   };
   appendResult(resultSource,'Consultar fuente del resultado formal',true);
   appendResult(officialUrl,registration?'Consultar el registro oficial':'Consultar el acta oficial');
+  const effectItem = summarizedEffect && legalItems[0]?.status !== 'unknown' ? legalItems[0] : undefined;
+  const effectUrl = readableSourceUrl(effectItem?.effectSource);
+  const separateEffect = effectUrl && !resultLinks.has(effectUrl) ? effectUrl : undefined;
+  if (separateEffect) resultLinks.add(separateEffect);
   appendResult(boe,'Consultar el BOE');
+  const actProof = resultSource ?? (decision.formalLabel ? officialUrl : undefined);
+  const effectNote = legalItems.length && legalItems.every(item => item.status === 'unknown')
+    ? 'No se ha podido confirmar la situación jurídica posterior con las fuentes consultadas.' : undefined;
   const affectedSource=readableSourceUrl(citizenSummary.affectedSource);
   const separateAffected=affectedSource && !resultLinks.has(affectedSource) ? affectedSource : undefined;
   if(separateAffected) resultLinks.add(separateAffected);
@@ -140,7 +147,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
   if(sessionUrl && !resultLinks.has(sessionUrl)) gather('Sesión del Congreso',[sessionUrl]);
   if(decision.formalLabel) gather('Regla de devolución',[returnRuleSource]);
   gather('Alcance de la votación',[...aid?.sources??[],...citizenSummary.comparison?.sources??[]]);
-  gather('Situación jurídica y fechas',[...legalItems.flatMap(item=>item.sources),...aid?.milestones?.map(item=>item.source)??[]]);
+  gather('Situación jurídica y fechas',[...legalItems.flatMap(item=>[...item.sources,...item.dates.flatMap(date=>date.source??[])]),...aid?.milestones?.map(item=>item.source)??[]]);
   gather('Votaciones relacionadas',related.flatMap(item=>item.evidence));
   gather('Documentación del expediente',[...initiativeSources,...catalogSources]);
   const sourceRows=[...documentaryLinks];
@@ -155,7 +162,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
       <h1>{citizenTitle}</h1>
       <div className="vote-hero-meta"><VoteOutcome vote={vote} showFormalLabel={decision.outcome!=='continues'} /></div>
     </header>
-    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} copy={copy} affectedSource={separateAffected} affectedSourceTitle={separateAffected ? labelDocument(separateAffected) : undefined} />
+    <CitizenVoteOverview summary={citizenSummary} legalStatus={legalStatus} effect={effect} copy={copy} actSource={actProof && resultLinks.has(actProof) ? actProof : undefined} effectSource={separateEffect} effectSourceTitle={separateEffect ? labelDocument(separateEffect) : undefined} effectNote={effectNote} affectedSource={separateAffected} affectedSourceTitle={separateAffected ? labelDocument(separateAffected) : undefined} />
     <FollowInitiativeButton vote={vote} initiatives={initiatives} personal={personal} />
     <section className="vote-result" aria-labelledby="vote-result-heading">
       <h2 id="vote-result-heading">Resultado de la votación</h2>
@@ -186,7 +193,7 @@ export function VoteDetailPage({ vote, votes, catalog, inventory, back, personal
           </section>}
         </section>}
         <LegalStatusOverview items={legalItems} alreadyShown={briefText} summaryStatus={legalStatus}>
-          <LegalMilestoneTimeline vote={vote} items={legalItems} additional={subsequent} />
+          <LegalMilestoneTimeline vote={vote} items={legalItems} additional={subsequent} alreadyLinked={new Set([...resultLinks,...sourceRows.map(([url])=>url)])} />
         </LegalStatusOverview>
         <VoteDocumentationStatus vote={vote} summary={citizenSummary} legal={legalItems} />
         {(resultLinks.size>0||sourceRows.length>0||Boolean(vote.dossier)) && <section className="vote-documentation" aria-labelledby="vote-documents-heading">
