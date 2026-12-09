@@ -11,7 +11,7 @@
 
 ## Puerta de control — 09/12/2026 08:00 Madrid
 
-**PENDIENTE.** Cron ordinario previsto 05:41; tarea existente «Productividad del Observatorio» activa a las 08:00 (no crear otra, no cambiar horario). Resultado de tarea: pendiente. ID run cron: pendiente. SHA anterior/posterior: pendiente. Fichas antes/después, IA, BOE, cobertura, errores, trabajos, caché y minutos: pendientes. Evidencia HTTPS: pendiente si procede. Comparar con línea de rendimiento anterior de 52 fichas/260 actos/84 pendientes/140 errores BOE (133 HTTP404 y 7 formato)/0 originales/1120 trabajos/93 de 317 sesiones; separar altas manuales #96/#98, usar 72/260/64 como corte de catálogo previo a cron cuando corresponda. Si no terminó, no fabricar medición ni lanzar adquisiciones. Decisión fase 7 frente a 4: pendiente. Autorización de integración/publicación: no concedida.
+**CORTE HISTÓRICO (resuelto en actualización del 09/12 al final de este documento).** Cron ordinario previsto 05:41; tarea existente «Productividad del Observatorio» activa a las 08:00 (no crear otra, no cambiar horario). Resultado de tarea: pendiente. ID run cron: pendiente. SHA anterior/posterior: pendiente. Fichas antes/después, IA, BOE, cobertura, errores, trabajos, caché y minutos: pendientes. Evidencia HTTPS: pendiente si procede. Comparar con línea de rendimiento anterior de 52 fichas/260 actos/84 pendientes/140 errores BOE (133 HTTP404 y 7 formato)/0 originales/1120 trabajos/93 de 317 sesiones; separar altas manuales #96/#98, usar 72/260/64 como corte de catálogo previo a cron cuando corresponda. Si no terminó, no fabricar medición ni lanzar adquisiciones. Decisión fase 7 frente a 4: pendiente. Autorización de integración/publicación: no concedida.
 
 ## Bloques propietarios y dependencias
 
@@ -19,7 +19,7 @@ P0 puerta/entrega; P1 impacto principal; P2 mejoras posteriores; P3 aplazado. De
 
 ### PM-01 · P0 · Control ordinario y productividad
 
-- Estado: Programado; no ejecutado.
+- Estado: Control del 09/12 realizado; E5 pendiente de autorización.
 - Depende de: ninguno.
 - Propietario MEJ: 39; AUD: AUD-21, AUD-24; fases rendimiento: 1, 2, 3, 5, 6.
 - Alcance: Recuperar cron del 9/12 posterior a #92, logs, SHA, revisión pública si procede y resultado de tarea de las 08:00 Madrid. Comparar fichas verificadas, IA, originales BOE, cobertura, errores, trabajos resueltos, red/caché y minutos. Separar altas manuales #96/#98 de productividad automática; no confundir mecanismos publicados con beneficios medidos.
@@ -59,7 +59,7 @@ P0 puerta/entrega; P1 impacto principal; P2 mejoras posteriores; P3 aplazado. De
 
 ### PM-06 · P1 · Fase 7: decisión sobre modo intensivo
 
-- Estado: Propuesta condicionada al cron.
+- Estado: Prioridad condicionada al embudo editorial; ver dependencias E1–E5.
 - Depende de: PM-01, PM-02, PM-05.
 - Propietario MEJ: —; AUD: —; fases rendimiento: 7.
 - Alcance: Evaluar redistribución de capacidad en modalidad nuevas fichas, histórico o documental. Analizar embudo real de selección/enriquecimiento y bloqueos; coordinar diseño legislativo. No elevar cuotas, coste u horarios, no desplazar actualidad; publicación manual Auditor.
@@ -277,4 +277,29 @@ Evaluaciones recuperadas de memoria #99 y títulos/heads actuales; no nueva comp
 
 Asignación exhaustiva y exclusiva de 40/40 mejoras, 48/48 controles y 7/7 fases a 15 bloques PM; dependencias PM existentes y acíclicas comprobadas antes de guardar. La asignación no afirma que todos los trabajos estén pendientes ni que el diseño esté implementado. Estados origen: 27 mejoras publicadas, 3 en ejecución, 10 pendientes; AUD 7 verificadas, 7 corregidas, 21 parciales, 8 pendientes, 3 bloqueadas, 2 descartadas. Reconciliación provisional con #99–104 pendientes de integrar. Conservar lista de PR antiguas y registrar decisiones solo al cotejarlas.
 
-Próxima intervención permitida: leer resultado PM-01 después de las 08:00 y actualizar este plan documental; no ejecutar adquisiciones, no integrar, no publicar. Mantener publicación manual del Auditor, coste adicional cero, neutralidad y fuentes oficiales. Este plan no cambia datos, reglas, cuotas ni flujos.
+Próxima intervención permitida: seleccionar diagnóstico E1 de solo lectura o revalidación PM-02 con autorización expresa; no ejecutar adquisiciones, no integrar, no publicar. Mantener publicación manual del Auditor, coste adicional cero, neutralidad y fuentes oficiales. Este plan no cambia datos, reglas, cuotas ni flujos.
+
+
+## Actualización 09/12/2026 — puerta PM-01 y reconciliación E1–E5
+
+Control ordinario documentado en [memoria de rendimiento](https://github.com/ivirocker/observatorio-de-derechos/blob/5371f9ca599c3c1757d44f7f1fd4cfaf817481ee/docs/PERFORMANCE_PHASES_1_2.md), [cron 48242721746](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/48242721746): success, base c71197df62598cc9b29e936bdd4b0982b29ddb40, revisión persistida/HTTPS 6a4d9f6703ed0fa0ea9b2655dca5008b6d5e94a0. 72 fichas antes/después, 260→287 registros, 0 fichas automáticas, 83 pendientes en inventario postcron, 156 errores BOE (147 HTTP404/9 formato), 0 originales recuperados, 1183 trabajos pendientes, 101/317 sesiones, 40/40 trabajos Congreso, IA 1 seleccionada/0 extractos. No comparar directamente 64 pendientes del candidato #105 con 83 del cron de main: universos distintos. HTTPS acreditada por Actions. Puerta PM-01 de observación satisfecha; PM-02 requiere revalidación independiente de heads/main y autorización; no se autoriza integración. Diagnóstico estructural: plan-productivity es solo lectura y congress-review solo enriquece actos incluidos; no existe conversión completa de pendientes. Desglose individual aún no acreditado.
+
+### Índice único de propuestas editoriales (subtareas, no nuevos bloques PM)
+
+| ID | Propietario único | Prioridad | Estado | Dependencias específicas |
+|---|---|---|---|---|
+| E1 | PM-09 | P1 | Pendiente de autorización | Corte PM-01; diagnóstico de solo lectura puede preceder a PM-05/08 |
+| E2 | PM-03 | P1 | Pendiente de autorización | E1; compatibilidad #99 y diseño PM-05 antes de implementar |
+| E3 | PM-05 | P1 | Pendiente de autorización | E1, E2, diseño PM-05 aprobado; contratos PM-10 |
+| E4 | PM-10 | P1 | Pendiente de autorización | E3 para validar borradores; criterios PM-10 definidos antes de E3 |
+| E5 | PM-01 | P0 | Pendiente de autorización | E1 para línea base; instrumentación completa coordinada con E2–E4 |
+
+E1: comparar 27 altas de registro y 83 pendientes sin sumar universos; identidad oficial, relevancia, documento exacto, estado jurídico, duplicidad, motivo y elegibilidad. Reutiliza MEJ26/38/40 y AUD20/22/33/36; no repetir adquisición ni Auditor. Aceptación: inventario individual y totales reconciliados, sin inferir datos faltantes.
+E2: extender estado operativo existente, no crear segunda cola ni alterar DAILY_AUDIT_STATE o contadores por triaje. Reutilizar fase 3/6 #92, #99, AUD03–09/42/46/47 y PM-08. Aceptación: estado, motivo, evidencia, próxima acción, fecha elegible, reanudación idempotente.
+E3: generador determinista de borradores con datos oficiales existentes, clave de acto y expediente, preservar votos intermedios sin presentarlos como desenlace; coordinar modelo PM-05 y #100/#103. IA opcional, no fuente; no repetir planificador #92. Aceptación: borradores reproducibles, sin duplicados, sin publicación ni inferencia jurídica no acreditada.
+E4: reutilizar PM-10, #100/#103/#104 y controles AUD12–18/34/35/45; no duplicar cotejos válidos. Bloquear carencias esenciales, advertir complementarias, verificar recuentos, fuentes, estado jurídico, neutralidad y autorización manual Auditor. Aceptación: pruebas positivas y negativas, trazabilidad por campo, revisión separada.
+E5: ampliar métricas PM-01 y fase 3/5 #92 sin duplicar MEJ39/AUD21/24; contar propuestas, verificadas, publicadas, exclusiones justificadas, carencias resueltas, originales y enriquecimientos; distinguir registros y fichas, sin objetivo mínimo que fuerce admisiones. Aceptación: conciliación por etapa y comparación de cortes, no medir éxito por velocidad sola.
+
+Orden de subtareas acíclico: E1 → E2 → E3 → E4 → E5 (línea base E5 puede prepararse tras E1); criterios E4 se definen como contrato previo de PM-10, no ejecución E4 ni dependencia circular. PM-05 diseño y PM-03/04 entrega conservan sus puertas originales; excepción solo para diagnóstico E1 de lectura. PM-06 fase 7: decisión favorable condicionada a E1/E2 y diseño E3/E4/E5; no activar hasta demostrar circuito editorial útil y autorizar expresamente. PM-07 fase 4 después de PM-06 y conversión demostrada. Proteger novedades, 40 Congreso/20 BOE, máximo 2 IA y reserva, descansos 7/90 y tres revisiones/90 días, coste adicional cero, política esencial y publicación manual Auditor.
+
+Validación documental: se conservan 15 bloques PM, 40 MEJ, 48 AUD, 7 fases y 12 PR del corte original; E1–E5 tienen propietario único, no reasignan IDs originales. Estados de PR no revalidados en esta intervención. Solo planificación autorizada; no implementación, adquisiciones, auditorías, integración ni publicación. Actualizar exclusivamente esta rama documental.
