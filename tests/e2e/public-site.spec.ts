@@ -203,7 +203,7 @@ test('la pérdida exclusiva del registro automático informa del corte parcial',
   await page.route('**/data/congress/index.json',route=>route.fulfill({status:503}));
   await page.goto('./');
   await expect(page.getByRole('heading',{name:'Votaciones del Congreso'})).toBeVisible();
-  await expect(page.getByText('No se ha podido cargar el registro automático del Congreso.',{exact:false})).toBeVisible();
+  await expect(page.getByText('No se pudo cargar: registro automático del Congreso.',{exact:false})).toBeVisible();
   await expect(page.locator('.vote-card').first()).toBeVisible();
   await page.goto('./#/parlamento/votaciones/no-disponible');
   await expect(page.getByRole('heading',{name:'Votación no disponible'})).toBeVisible();
