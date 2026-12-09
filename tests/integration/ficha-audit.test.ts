@@ -157,3 +157,40 @@ it('separa la recuperación de pensiones de 2026, las bases de autónomos y la r
     expect(vote?.explanation?.fact?.sources, item.id).toContain(item.source);
   }
 });
+
+it('clasifica las fichas públicas documentadas sobre justicia y parques nacionales', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  expect(votes.find(vote => vote.identity === 'congreso-15-20240110-s15-v1')?.topics).toEqual(['justicia', 'fiscales-y-economicos']);
+  expect(votes.find(vote => vote.identity === 'congreso-14-20230207-s231-v2')?.topics).toEqual(['medioambientales']);
+});
+
+it('muestra la medida acreditada de las cinco fichas heredadas sin afirmar un cotejo nominal', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const { votes } = publicCongressVotes(catalog.release.changes, inventory, register.votes, catalog.release.evidence);
+  const known = [
+    ['congreso-xv-s148-v006-dependencia', 'grado III+', 'convalidó'],
+    ['congreso-xv-eficiencia-justicia-exp-121-000016', 'artículos 63 a 67', 'levantó el veto al proyecto completo'],
+    ['voto-congreso-2024-01-18-articulo-49', 'igualdad real y efectiva', 'aprobó'],
+    ['congreso-xiv-rdl-32-2021-convalidacion', 'limita la contratación temporal', 'convalidó'],
+    ['congreso-xiv-imv-convalidacion-2020', 'Ley 19/2021', 'convalidó'],
+  ] as const;
+  for (const [id, effect, result] of known) {
+    const vote = votes.find(candidate => candidate.id === id);
+    if (!vote) throw new Error('Falta la ficha pública ' + id);
+    const summary = citizenVoteSummary(vote, inventory.initiatives);
+    expect(summary.consequence, id).toContain(effect);
+    expect(summary.outcome, id).toContain(result);
+    expect(summary.proposal, id).not.toContain('pendiente de cotejo');
+    expect(summary.verification.level, id).toBe('partial');
+    expect(summary.verification.detail, id).toContain('No acredita');
+    expect(vote.groups, id).toHaveLength(0);
+    const withoutBoe = { ...vote, sourceUrls: vote.sourceUrls.filter(url => !url.includes('boe.es')) };
+    expect(citizenVoteSummary(withoutBoe, inventory.initiatives).verification.level, id).toBe('pending');
+    expect(citizenVoteSummary({ ...vote, outcome: 'unknown' }, inventory.initiatives).consequence, id).toContain('No se puede determinar');
+  }
+});
