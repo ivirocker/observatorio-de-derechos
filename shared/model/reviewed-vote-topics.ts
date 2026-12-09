@@ -3,6 +3,48 @@ import type { VoteTopic } from './vote-topics.ts';
 // Revisión temática por identidad oficial de los 105 registros del corte de diciembre de 2026.
 // No altera los resultados ni acredita el contenido de una enmienda no documentada.
 export const reviewedVoteTopics: Readonly<Record<string, readonly VoteTopic[]>> = {
+  "congreso-15-20260916-s198-v16": [
+    "transparencia",
+    "derechos-ciudadanos"
+  ],
+  "congreso-15-20260916-s198-v37": [
+    "proteccion-social",
+    "igualdad-y-no-discriminacion"
+  ],
+  "congreso-15-20260916-s198-v38": [
+    "proteccion-social",
+    "digitales"
+  ],
+  "congreso-15-20260916-s198-v39": [
+    "proteccion-social",
+    "familia-y-conciliacion"
+  ],
+  "congreso-15-20260916-s198-v41": [
+    "proteccion-social",
+    "digitales"
+  ],
+  "congreso-15-20260916-s198-v43": [
+    "laboral",
+    "familia-y-conciliacion",
+    "proteccion-social"
+  ],
+  "congreso-15-20260916-s198-v44": [
+    "familia-y-conciliacion",
+    "proteccion-social"
+  ],
+  "congreso-15-20260916-s198-v45": [
+    "autonomos",
+    "familia-y-conciliacion",
+    "proteccion-social"
+  ],
+  "congreso-15-20260916-s198-v52": [
+    "pensiones",
+    "proteccion-social"
+  ],
+  "congreso-15-20260916-s198-v53": [
+    "laboral",
+    "igualdad-y-no-discriminacion"
+  ],
   "congreso-15-20260916-s198-v17": [
     "autonomos",
     "laboral",

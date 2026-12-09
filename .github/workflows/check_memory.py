@@ -7,6 +7,8 @@ import sys
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
+from check_memory_semantics import semantic_checks
+
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = {
@@ -17,6 +19,9 @@ REQUIRED = {
         "CHANGELOG.md",
         ".gitignore",
         "docs/PROJECT_CONTEXT.md",
+        "docs/PROJECT_STATE.json",
+        "docs/INTEGRAL_AUDIT.json",
+        "docs/MEMORY_OPERATIONS.md",
         "docs/PROJECT_RULES.md",
         "docs/REQUIREMENTS.md",
         "docs/ARCHITECTURE.md",
@@ -134,6 +139,16 @@ def main():
     targets = paths | {parent for path in paths for parent in path.parents}
     for path in documents:
         problems.extend(check_document(path, targets))
+
+    if not (REQUIRED - paths):
+        try:
+            errors, warnings = semantic_checks(ROOT, paths)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+            problems.append(f"Memoria estructurada inválida: {error}")
+        else:
+            problems.extend(errors)
+            for warning in warnings:
+                print(f"AVISO: {warning}")
 
     if problems:
         for problem in problems:
