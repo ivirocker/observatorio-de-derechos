@@ -2,18 +2,19 @@
   "schemaVersion": 1,
   "audit": "integral-2026-12-08",
   "numbering": "No se recuperó la lista original 01–48. SOFTWARE_AUDIT.md conserva nueve IDs AUD de una auditoría anterior y otro alcance; no se renumeran ni se equiparan. Los IDs de esta auditoría se asignan por fase (1–4, 5–9, 10–20, 21–25, 26–32, 33–36, 37–41, 42–45, 46–47 y 48); improvementIds referencia el catálogo original, no lo duplica.",
-  "authorization": "solo investigación, implementación, pruebas y PR; no integrar, publicar ni desplegar",
+  "authorization": "Solo planificación y diagnóstico; no implementar, integrar, publicar, adquirir ni ejecutar Auditor sin autorización separada.",
   "checkpoint": {
     "next": [
-      "Comprobar evidencia de fase 3 y correcciones con la misma selección pública",
-      "Validar corte candidato del bloque de memoria",
-      "Tras el cron ordinario ya programado, comparar productividad con 47995662372 antes de modificar el circuito"
+      "D03-01: candidato documental; pendiente de validación y autorización separada de integración",
+      "PM-04: comparar seis PR después de PM-03",
+      "R0/M0-E1: inventario residual",
+      "R2/PM-05/WA01: diseño"
     ],
     "auditorTriageEvidence": {
-      "acquired": 260,
-      "included": 62,
-      "excluded": 131,
-      "pending": 74,
+      "acquired": 287,
+      "included": 72,
+      "excluded": 139,
+      "pending": 83,
       "registered": 48,
       "needsTriage": [
         "congreso-14-20210128-s70-v7",
@@ -23,20 +24,31 @@
         "congreso-15-20260910-s196-v16",
         "congreso-15-20260910-s196-v3",
         "congreso-15-20260915-s197-v2",
+        "congreso-15-20260916-s198-v16",
         "congreso-15-20260916-s198-v17",
         "congreso-15-20260916-s198-v20",
         "congreso-15-20260916-s198-v21",
         "congreso-15-20260916-s198-v23",
         "congreso-15-20260916-s198-v24",
+        "congreso-15-20260916-s198-v37",
+        "congreso-15-20260916-s198-v38",
+        "congreso-15-20260916-s198-v39",
+        "congreso-15-20260916-s198-v41",
+        "congreso-15-20260916-s198-v43",
+        "congreso-15-20260916-s198-v44",
+        "congreso-15-20260916-s198-v45",
+        "congreso-15-20260916-s198-v52",
+        "congreso-15-20260916-s198-v53",
         "congreso-15-20260930-s202-v12",
         "congreso-15-20260930-s202-v15"
       ],
       "deferredUnregistered": []
     },
-    "reconciliationAfter98": {
-      "main": "c71197df62598cc9b29e936bdd4b0982b29ddb40",
-      "expectedPublicVotes": 72,
-      "next": "Ejecutar diagnóstico sin escritura, comprobar las nuevas identidades, recuentos y aplazamientos; actualizar las cifras solo con evidencia. No alterar los contadores ni el cron ordinario."
+    "reconciliationAfterR1": {
+      "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+      "deployRun": 48293674907,
+      "evidence": "Inventario y reconciliación sin escritura del selector en CI de publicación #104; 286 Vitest, 184 Playwright, 197 Markdown; HTTPS por workflow. No acredita revisión individual ni vigencia jurídica.",
+      "limitations": "No nuevas consultas oficiales, Auditor ni comprobación jurídica independiente. Los controles no actualizados conservan su corte histórico; AUD09 sigue parcial."
     }
   },
   "items": [
@@ -47,14 +59,21 @@
       "priority": "alta",
       "improvementIds": [],
       "status": "verificada",
-      "evidence": "Main ddfc032; HTTPS b0e4e20; 48060465561 success. La diferencia es documental.",
+      "evidence": "Main y HTTPS exactos 5a283d0702a8d153a770a3f877364f80e5744f8d; 48293674907 success. HTTPS comprobado por el workflow, no navegación independiente.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": null,
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "verificada",
+        "evidence": "Main ddfc032; HTTPS b0e4e20; 48060465561 success. La diferencia es documental.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-02",
@@ -70,14 +89,21 @@
         40
       ],
       "status": "verificada",
-      "evidence": "Ver PROJECT_STATE.json; seis borradores con conflictos, #98 es concurrente.",
+      "evidence": "Ocho PR abiertas observadas antes de D03-01: seis antiguas #62/68/70/71/72/76, dos bancos #106/107. Comparación de hunks PM-04 pendiente.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": null,
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "verificada",
+        "evidence": "Ver PROJECT_STATE.json; seis borradores con conflictos, #98 es concurrente.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-03",
@@ -86,14 +112,21 @@
       "priority": "media",
       "improvementIds": [],
       "status": "verificada",
-      "evidence": "IMPROVEMENTS_CONTROL.json: 27 publicadas, 3 en ejecución, 10 pendientes.",
+      "evidence": "40 IDs conservados: 27 publicadas, 3 en ejecución, 10 pendientes; estados de aceptación, no porcentaje global.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": null,
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "verificada",
+        "evidence": "IMPROVEMENTS_CONTROL.json: 27 publicadas, 3 en ejecución, 10 pendientes.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-04",
@@ -138,14 +171,21 @@
         34
       ],
       "status": "corregida",
-      "evidence": "PROJECT_STATE.json y este registro delimitan origen, fecha, PR y evidencia.",
+      "evidence": "R1 cerrado; nuevo punto de reentrada D03-01. Aceptación documental aún pendiente.",
       "solution": "PROJECT_STATE.json y este registro delimitan origen, fecha, PR y evidencia.",
       "tests": [],
       "pr": null,
-      "sha": null,
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": null,
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "corregida",
+        "evidence": "PROJECT_STATE.json y este registro delimitan origen, fecha, PR y evidencia.",
+        "sha": null,
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-07",
@@ -154,19 +194,26 @@
       "priority": "alta",
       "improvementIds": [],
       "status": "parcial",
-      "evidence": "Diagnóstico automático por selector, identidades y alias. Registradas 48 de 62; 14 sin contador, en triaje. No altera descansos ni el cron.",
+      "evidence": "Selector CI 48293674907: 48/72 operativas, 24 sin contador, sin escritura; PM-08 pendiente.",
       "solution": null,
       "tests": [
         "npm test -- tests/integration/audit-memory.test.ts --silent=false"
       ],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-05",
         "AUD-10"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Diagnóstico automático por selector, identidades y alias. Registradas 48 de 62; 14 sin contador, en triaje. No altera descansos ni el cron.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-08",
@@ -191,17 +238,24 @@
       "priority": "media",
       "improvementIds": [],
       "status": "parcial",
-      "evidence": "Cifras reproducibles desde el selector y control de procedencia; actualizar evidencia GitHub/HTTPS requiere observación, no fecha automática.",
+      "evidence": "Selector y procedencia reproducibles; actualización remota manual, automatización integral no demostrada.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-06",
         "AUD-10"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Cifras reproducibles desde el selector y control de procedencia; actualizar evidencia GitHub/HTTPS requiere observación, no fecha automática.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-10",
@@ -210,16 +264,23 @@
       "priority": "media",
       "improvementIds": [],
       "status": "verificada",
-      "evidence": "260 filas adquiridas y 267 reconciliadas; 62 visibles, 131 excluidas y 74 pendientes, sin alias compartidos.",
+      "evidence": "Inventario 294 reconciliadas: 72 incluidas, 139 excluidas, 83 pendientes; no certifica correspondencias individuales E1/M0.",
       "solution": null,
       "tests": [
         "npm test -- tests/integration/audit-memory.test.ts --silent=false"
       ],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": null,
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "verificada",
+        "evidence": "260 filas adquiridas y 267 reconciliadas; 62 visibles, 131 excluidas y 74 pendientes, sin alias compartidos.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-11",
@@ -247,14 +308,21 @@
         19
       ],
       "status": "parcial",
-      "evidence": "57 fichas con grupos y suma correcta por sentido; cinco sin desglose en los datos guardados; falta cotejo documental elegible.",
+      "evidence": "67 desgloses completos, 5 pendientes, 0 descuadres; PM-10 pendiente.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "57 fichas con grupos y suma correcta por sentido; cinco sin desglose en los datos guardados; falta cotejo documental elegible.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-13",
@@ -302,16 +370,23 @@
         11
       ],
       "status": "parcial",
-      "evidence": "Conservar el subconjunto #84 y pruebas #71. Falta cotejo material donde no existe texto acreditado.",
+      "evidence": "#84/#104 conservan evidencias; faltantes #71 no reconciliados, no nueva revisión.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-18"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Conservar el subconjunto #84 y pruebas #71. Falta cotejo material donde no existe texto acreditado.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-16",
@@ -323,16 +398,23 @@
         10
       ],
       "status": "parcial",
-      "evidence": "Debilidades de redacción en cinco fichas heredadas; dos colectivos de enmiendas siguen sin precisión suficiente.",
+      "evidence": "#100 mejora cinco ayudas heredadas y #103 cuatro titulares; no resolución global de colectivos.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-15"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Debilidades de redacción en cinco fichas heredadas; dos colectivos de enmiendas siguen sin precisión suficiente.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-17",
@@ -345,16 +427,23 @@
         28
       ],
       "status": "parcial",
-      "evidence": "26 estados son documentados con alcance limitado, no vigencia plena; recotejo jurídico independiente pendiente.",
+      "evidence": "#104: 164 fechas citadas, 0 sin cita; regresión RDL 21/2026 correcta; vigencia independiente pendiente.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-15"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "26 estados son documentados con alcance limitado, no vigencia plena; recotejo jurídico independiente pendiente.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-18",
@@ -366,14 +455,21 @@
         35
       ],
       "status": "parcial",
-      "evidence": "62 con enlace legible proyectado del Congreso; no acredita HTTP de todos. No repetir fuentes aplazadas.",
+      "evidence": "Legibilidad de citas #104; no comprobación HTTP global.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "62 con enlace legible proyectado del Congreso; no acredita HTTP de todos. No repetir fuentes aplazadas.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-19",
@@ -385,14 +481,21 @@
         5
       ],
       "status": "parcial",
-      "evidence": "PR #97 corrigió repeticiones acreditadas; queda lectura editorial transversal en las 62 fichas.",
+      "evidence": "Se conserva evidencia #97; residual por expediente M0, sin nueva lectura transversal.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "PR #97 corrigió repeticiones acreditadas; queda lectura editorial transversal en las 62 fichas.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-20",
@@ -403,14 +506,21 @@
         38
       ],
       "status": "parcial",
-      "evidence": "Población 62/131/74 por selector. Falta juzgar los casos límite por documentos, no por el título.",
+      "evidence": "Corte 72/139/83; casos límite por documentos aún pendientes.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Población 62/131/74 por selector. Falta juzgar los casos límite por documentos, no por el título.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-21",
@@ -420,15 +530,22 @@
       "improvementIds": [
         39
       ],
-      "status": "bloqueada",
-      "evidence": "47995662372 es anterior a #92. Control existente 09/12 a las 08:00 Madrid; no disparar una ejecución extraordinaria.",
+      "status": "verificada",
+      "evidence": "Cron ordinario 48242721746 success, primer pos-#92. Véase docs/PERFORMANCE_PHASES_1_2.md.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "bloqueada",
+        "evidence": "47995662372 es anterior a #92. Control existente 09/12 a las 08:00 Madrid; no disparar una ejecución extraordinaria.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-22",
@@ -476,17 +593,24 @@
       "improvementIds": [
         39
       ],
-      "status": "bloqueada",
-      "evidence": "Base: 61 llamadas, un hit efectivo, cero extractos añadidos; falta el primer cron ordinario posterior.",
+      "status": "parcial",
+      "evidence": "Cron 48242721746: 260→287 actos, 72→72 fichas, 0 originales, 156 errores BOE, IA selected=1/extractos=0. Métricas incompletas; no causalidad de un día ni coste real.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-21"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "bloqueada",
+        "evidence": "Base: 61 llamadas, un hit efectivo, cero extractos añadidos; falta el primer cron ordinario posterior.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-25",
@@ -495,17 +619,24 @@
       "priority": "alta",
       "improvementIds": [],
       "status": "parcial",
-      "evidence": "Control semántico de reglas y triage sin escritura. Falta evaluar trabajo del primer cron, no alterar configuración.",
+      "evidence": "Cron observado, reglas preservadas; triaje no ejecutado.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-07",
         "AUD-21"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Control semántico de reglas y triage sin escritura. Falta evaluar trabajo del primer cron, no alterar configuración.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-26",
@@ -618,16 +749,23 @@
         36
       ],
       "status": "parcial",
-      "evidence": "Cargar en frío mostró 57/62 una vez; recarga mostró las 62. Ver investigación y pruebas del proveedor de Congreso.",
+      "evidence": "#101: pruebas 503, reintento selectivo, copia válida, Mi espacio/avisos; aceptación residual PM-11.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-27"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Cargar en frío mostró 57/62 una vez; recarga mostró las 62. Ver investigación y pruebas del proveedor de Congreso.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-32",
@@ -697,14 +835,21 @@
         7
       ],
       "status": "parcial",
-      "evidence": "Detectados mensajes de incertidumbre demasiado generales en fichas heredadas. No generalizar a todas.",
+      "evidence": "#100/#103/#104 mejoran neutralidad, contexto y evidencia; el título de #102 menciona AUD-35 pero el fix corresponde materialmente a AUD-40.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Detectados mensajes de incertidumbre demasiado generales en fichas heredadas. No generalizar a todas.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-36",
@@ -716,16 +861,23 @@
         38
       ],
       "status": "parcial",
-      "evidence": "Recuento 8/7/9/9/6/4/19 (2020–26); dos temas pendientes pese a evidencia disponible.",
+      "evidence": "#100 corrigió dos clasificaciones; no recalcular distribución sin evidencia nueva.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-10"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Recuento 8/7/9/9/6/4/19 (2020–26); dos temas pendientes pese a evidencia disponible.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-37",
@@ -768,14 +920,21 @@
       "priority": "alta",
       "improvementIds": [],
       "status": "parcial",
-      "evidence": "Nombre de artefacto de transferencia fijo en deploy-pages; comprobar invariantes de reintento sin tocar cron.",
+      "evidence": "deploy-pages.yml usa nombre github-pages-${GITHUB_RUN_ATTEMPT} y salida prepare; ejecución normal success, sin nuevo ensayo de reintento.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Nombre de artefacto de transferencia fijo en deploy-pages; comprobar invariantes de reintento sin tocar cron.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-40",
@@ -788,14 +947,21 @@
         39
       ],
       "status": "parcial",
-      "evidence": "use-documented-news elimina archivos históricos validados ante cualquier fallo; corregir en bloque de recuperación.",
+      "evidence": "#102 conserva documentos válidos frente a 503/JSON defectuoso; news-archive-cache.spec.ts y CI 48293674907. Residual PM-11, no repetir fix; el título de #102 usa AUD-35.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "use-documented-news elimina archivos históricos validados ante cualquier fallo; corregir en bloque de recuperación.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-41",
@@ -840,18 +1006,25 @@
       "priority": "media",
       "improvementIds": [],
       "status": "corregida",
-      "evidence": "Prueba Vitest de reconciliación sin escritura, con caso de regresión de alias y aplazamientos.",
+      "evidence": "CI 48293674907: reconciliación sin escritura, 24 sin contador.",
       "solution": "Prueba Vitest de reconciliación sin escritura, con caso de regresión de alias y aplazamientos.",
       "tests": [
         "npm test -- tests/integration/audit-memory.test.ts --silent=false"
       ],
       "pr": null,
-      "sha": null,
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-07"
       ],
       "limitations": null,
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "corregida",
+        "evidence": "Prueba Vitest de reconciliación sin escritura, con caso de regresión de alias y aplazamientos.",
+        "sha": null,
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-44",
@@ -860,17 +1033,24 @@
       "priority": "media",
       "improvementIds": [],
       "status": "parcial",
-      "evidence": "Comparación del corte y snapshot PR; CI no realiza consultas remotas por credenciales, coste y reproducibilidad.",
+      "evidence": "Snapshot de ocho PR y HTTPS revalidados; contraste por hunks pendiente.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-02",
         "AUD-42"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "Comparación del corte y snapshot PR; CI no realiza consultas remotas por credenciales, coste y reproducibilidad.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-45",
@@ -882,19 +1062,26 @@
         11,
         35
       ],
-      "status": "pendiente",
-      "evidence": "Pruebas deterministas por corrección acreditada; no equivalen a recotejo oficial por sí solas.",
+      "status": "parcial",
+      "evidence": "CI 48293674907: ficha-reliability 2/2, RDL 21/2026, discapacidad, 286 Vitest/184 Playwright; no recotejo oficial completo.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-15",
         "AUD-17",
         "AUD-18"
       ],
       "limitations": null,
-      "reviewedOn": null
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "pendiente",
+        "evidence": "Pruebas deterministas por corrección acreditada; no equivalen a recotejo oficial por sí solas.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": null
+      }
     },
     {
       "id": "AUD-46",
@@ -919,16 +1106,23 @@
       "priority": "media",
       "improvementIds": [],
       "status": "corregida",
-      "evidence": "Checkpoint, prioridades, dependencias y separación de antiguas autorizaciones.",
+      "evidence": "Checkpoint pos-R1; D03-01 en preparación, autorizaciones separadas.",
       "solution": "Checkpoint, prioridades, dependencias y separación de antiguas autorizaciones.",
       "tests": [],
       "pr": null,
-      "sha": null,
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-46"
       ],
       "limitations": null,
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "corregida",
+        "evidence": "Checkpoint, prioridades, dependencias y separación de antiguas autorizaciones.",
+        "sha": null,
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     },
     {
       "id": "AUD-48",
@@ -937,16 +1131,63 @@
       "priority": "media",
       "improvementIds": [],
       "status": "parcial",
-      "evidence": "No integrar ni publicar. Ver cada PR y sus controles exactos antes de pedir autorización.",
+      "evidence": "R1: 6/6 publicadas con autorizaciones exactas consumidas. No cierre global ni nueva autorización.",
       "solution": null,
       "tests": [],
       "pr": null,
-      "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+      "sha": "5a283d0702a8d153a770a3f877364f80e5744f8d",
       "dependencies": [
         "AUD-47"
       ],
       "limitations": "Ver alcance y pasos en evidencia; sin validación de campo o editorial donde corresponda.",
-      "reviewedOn": "2026-12-08"
+      "reviewedOn": "2026-12-09",
+      "previousEvidenceBeforeD0301": {
+        "status": "parcial",
+        "evidence": "No integrar ni publicar. Ver cada PR y sus controles exactos antes de pedir autorización.",
+        "sha": "ddfc032b691e9aee8ec4c7b0003c6b3dbcffb176",
+        "pr": null,
+        "reviewedOn": "2026-12-08"
+      }
     }
-  ]
+  ],
+  "historicalBeforeD0301": {
+    "observedOn": "2026-12-08",
+    "authorization": "solo investigación, implementación, pruebas y PR; no integrar, publicar ni desplegar",
+    "checkpoint": {
+      "next": [
+        "Comprobar evidencia de fase 3 y correcciones con la misma selección pública",
+        "Validar corte candidato del bloque de memoria",
+        "Tras el cron ordinario ya programado, comparar productividad con 47995662372 antes de modificar el circuito"
+      ],
+      "auditorTriageEvidence": {
+        "acquired": 260,
+        "included": 62,
+        "excluded": 131,
+        "pending": 74,
+        "registered": 48,
+        "needsTriage": [
+          "congreso-14-20210128-s70-v7",
+          "congreso-14-20210128-s70-v9",
+          "congreso-14-20230214-s234-v2",
+          "congreso-15-20240130-s18-v1",
+          "congreso-15-20260910-s196-v16",
+          "congreso-15-20260910-s196-v3",
+          "congreso-15-20260915-s197-v2",
+          "congreso-15-20260916-s198-v17",
+          "congreso-15-20260916-s198-v20",
+          "congreso-15-20260916-s198-v21",
+          "congreso-15-20260916-s198-v23",
+          "congreso-15-20260916-s198-v24",
+          "congreso-15-20260930-s202-v12",
+          "congreso-15-20260930-s202-v15"
+        ],
+        "deferredUnregistered": []
+      },
+      "reconciliationAfter98": {
+        "main": "c71197df62598cc9b29e936bdd4b0982b29ddb40",
+        "expectedPublicVotes": 72,
+        "next": "Ejecutar diagnóstico sin escritura, comprobar las nuevas identidades, recuentos y aplazamientos; actualizar las cifras solo con evidencia. No alterar los contadores ni el cron ordinario."
+      }
+    }
+  }
 }

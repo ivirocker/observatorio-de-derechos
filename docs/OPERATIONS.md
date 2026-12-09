@@ -1,6 +1,6 @@
 # Manual de administración
 
-Consulta el [informe de entrega](../INFORME_FINAL.md) para confirmar la revisión local, la URL pública y las autorizaciones pendientes. Para usar la aplicación visita el [manual de usuario](USER_GUIDE.md). Para continuar el desarrollo desde otro equipo sigue el [README](../README.md) y la [guía de mantenimiento](MAINTENANCE.md).
+Consulta [PROJECT_STATE.json](PROJECT_STATE.json) para el corte observado y contrasta main y `observatorio-release.json`; el [informe de entrega](../INFORME_FINAL.md) conserva la evidencia histórica. Para usar la aplicación visita el [manual de usuario](USER_GUIDE.md). Para continuar el desarrollo desde otro equipo sigue el [README](../README.md) y la [guía de mantenimiento](MAINTENANCE.md).
 
 ## Comprobar el artefacto de publicación
 
@@ -9,6 +9,8 @@ Ejecuta `npm.cmd run deploy:prepare` y `npm.cmd run preview:pages`. La compilaci
 Las fichas y los filtros se comparten por fragmento de URL. El navegador recarga ese enlace en la portada de Pages. Una ruta HTTP inexistente usa la página `404.html`, que enlaza al inicio y al catálogo sin JavaScript. El sitemap enumera la única URL HTTP de la aplicación.
 
 ## Activar el entorno autorizado
+
+Los pasos siguientes son de preparación inicial o recuperación, no órdenes vigentes. No repetir preview/update/backfill ni publicar por consultar este manual. Los comandos que adquieren fuentes o despliegan necesitan autorización correspondiente; para publicación ya acreditada, reutiliza evidencia del workflow exacto.
 
 1. Con autorización, compara la rama remota y la revisión que se va a publicar. Audita la visibilidad y el historial antes de cambiar el repositorio a público. Verifica los presupuestos y límites de la cuenta según la [política de costes](COST_POLICY.md). El proyecto prevé Pages con repositorio público bajo GitHub Free.
 2. Habilita GitHub Actions y, en **Settings → Pages**, elige **GitHub Actions** como origen. Asegúrate de que `main` sea la rama predeterminada. Restringe a `main` el entorno `github-pages` y coteja que las reglas de rama permitan al workflow guardar el commit validado con `GITHUB_TOKEN`. Comprueba sin autorizar reglas de gasto facturable. [Configurar el origen de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
@@ -25,6 +27,8 @@ Las fichas y los filtros se comparten por fragmento de URL. El navegador recarga
 | `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` | Secretos de repositorio que consume exclusivamente el paso de inferencia del trabajo `prepare`. Configúralos solo para la cuenta y el token autorizados. [Guía de Workers AI](WORKERS_AI.md) · [Secretos de Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) |
 
 ## Verificar la primera ejecución alojada
+
+Una actualización documental sin cambio de código o datos puede no desplegar. Distingue main observado de la revisión HTTPS: no exijas su igualdad tras un commit solo documental.
 
 Comprueba **Settings → Pages** para obtener la URL efectiva. Abre esa URL desde una sesión sin autenticación, pulsa un enlace de ficha y recárgalo en escritorio y móvil. Verifica protocolo HTTPS y redirección desde HTTP. Sobre la revisión publicada puedes repetir las pruebas focalizadas en PowerShell.
 

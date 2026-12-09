@@ -1,5 +1,11 @@
 # Citas y controles de fiabilidad de las fichas
 
+**Estado de entrega:** #104 integrada y publicada el 09/12/2026, revisión `5a283d0702a8d153a770a3f877364f80e5744f8d`, [workflow 48293674907](https://github.com/ivirocker/observatorio-de-derechos/actions/runs/48293674907). 72 fichas, 67 desgloses coherentes, 5 pendientes, 0 descuadres, 67 resultados, 2 devoluciones, 164 fechas con cita individual, 0 sin cita. Evidencia mecánica del catálogo, no nueva certificación jurídica ni acceso HTTP de todas las fuentes.
+
+## Antecedentes históricos de la intervención (08/12/2026)
+
+Se conserva el texto de preparación original y la reconciliación con #98. Sus pendientes y restricciones de borrador corresponden a aquel corte y no son instrucciones operativas vigentes.
+
 Intervención de la auditoría integral del 8 de diciembre de 2026. Aplican los IDs 5, 8, 10, 11, 28 y 35 de [mejoras](IMPROVEMENTS_CONTROL.json) y AUD-12, 15, 17 y 45. No crea una segunda cola de tareas ni sustituye la [política de fichas esenciales](FICHA_POLICY.md).
 
 - En la ficha se conserva el contraste entre acto parlamentario, efecto documentado y situación jurídica posterior. El enlace del resultado solo prueba el acto que identifica; no certifica que una enmienda se convirtiera en ley. Una norma posterior no se atribuye de forma automática a la votación anterior.

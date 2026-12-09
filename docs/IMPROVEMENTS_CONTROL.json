@@ -12,17 +12,9 @@
   ],
   "additionalCostEUR": 0,
   "authorization": {
-    "selected": [
-      10,
-      11,
-      20,
-      21,
-      26,
-      28,
-      35
-    ],
-    "implement": true,
-    "test": true,
+    "selected": [],
+    "implement": false,
+    "test": false,
     "merge": false,
     "publication": false,
     "deploy": false
@@ -220,6 +212,43 @@
       "e2ePassed": 157,
       "publicCatalogCount": 52,
       "acquiredRegisterCount": 234
+    },
+    {
+      "id": "PM-03/D03-01",
+      "dateMadrid": "2026-12-09",
+      "scope": "Reconciliación documental pos-R1; no nueva implementación ni aceptación global de IDs. Candidato sin integrar. baseline/candidate/publication anteriores son evidencia histórica de sus entregas, no estado global.",
+      "mainObserved": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+      "mergedPullRequests": [
+        {
+          "number": 99,
+          "merge": "912bfec8927c0bfc812333c7b8af131ade1128f3"
+        },
+        {
+          "number": 101,
+          "merge": "69fa95f2b0a70829f1775805c254548bad8b8fa7"
+        },
+        {
+          "number": 102,
+          "merge": "4582b874b4f6bdd94d9a869c784a669a569f3362"
+        },
+        {
+          "number": 100,
+          "merge": "cf91f0bcc67fc9a809e7bd72db2a3fbb1208307d"
+        },
+        {
+          "number": 103,
+          "merge": "975cfc53a982d1ee232109421b5fb3705487d69d"
+        },
+        {
+          "number": 104,
+          "merge": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      ],
+      "deployRun": 48293674907,
+      "httpsVerifiedByWorkflow": true,
+      "authorization": "Preparar PR documental y CI automática excepcional; no integrar ni publicar. MEJ34 pendiente de aceptación.",
+      "selectedIds": [],
+      "publication": "no autorizada para D03-01"
     }
   ],
   "items": [
@@ -276,7 +305,18 @@
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "PR 63",
-      "publicacion": "publicada según registro de partida"
+      "publicacion": "publicada según registro de partida",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Separación acto parlamentario, efecto documentado y vigencia; no inferir promulgación.",
+        "refs": "#100/#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "100": "cf91f0bcc67fc9a809e7bd72db2a3fbb1208307d",
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 6,
@@ -287,7 +327,17 @@
       "prioridad": "Alta",
       "dificultad": "Alta",
       "evidenciaAnterior": "PR 66; no certifica vigencia integral",
-      "publicacion": "publicada según registro de partida"
+      "publicacion": "publicada según registro de partida",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "RDL 21/2026 mantiene estado y distinción de fechas; no certificación jurídica nueva.",
+        "refs": "#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 7,
@@ -298,7 +348,18 @@
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "PR 65",
-      "publicacion": "publicada según registro de partida"
+      "publicacion": "publicada según registro de partida",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Precisiones de convalidación, levantamiento de veto, fuentes por hito y límites de aplicación.",
+        "refs": "#100/#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "100": "cf91f0bcc67fc9a809e7bd72db2a3fbb1208307d",
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 8,
@@ -309,7 +370,17 @@
       "prioridad": "Alta",
       "dificultad": "Baja",
       "evidenciaAnterior": "PR 56",
-      "publicacion": "publicada según registro de partida"
+      "publicacion": "publicada según registro de partida",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "67 desgloses completos coherentes, 5 pendientes; sin descuadres en completos.",
+        "refs": "#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 9,
@@ -362,7 +433,17 @@
       ],
       "pr": 69,
       "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
-      "bloqueos": []
+      "bloqueos": [],
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Avisos de evidencia material faltante y citas exactas; no completar por inferencia.",
+        "refs": "#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 11,
@@ -377,7 +458,7 @@
       "descripcion": "Cotejo del texto exacto de iniciativas, enmiendas y decisiones con su evidencia oficial.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
-      "resultado": "En ejecución. Existe un avance parcial en la PR 71, no autorizado para publicar.",
+      "resultado": "Avance parcial publicado en #84 y mejoras de fiabilidad #104; #71 sigue como evidencia de faltantes no reconciliados. No autoriza recotejos ni cierre.",
       "preexistente": "El registro ya distingue resultado, documentos y alcance de la ficha; hay una cola de textos exactos pendientes.",
       "cambios": "Contextualiza las tres enmiendas de devolución de jornada y añade el ejemplo cotejado de la enmienda 245 de eutanasia, manteniendo explícito el resto del bloque pendiente. En el seguimiento se cotejó la redacción exacta y el umbral de la enmienda 86 del expediente XIV 121/000134.",
       "evidencias": [
@@ -418,6 +499,17 @@
           "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507343"
         ],
         "publicacion": "no autorizada"
+      },
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Avance parcial publicado en #84 y mejoras de fiabilidad #104; #71 sigue como evidencia de faltantes no reconciliados. No autoriza recotejos ni cierre.",
+        "refs": "#84/#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        },
+        "previousResult": "En ejecución. Existe un avance parcial en la PR 71, no autorizado para publicar."
       }
     },
     {
@@ -531,7 +623,19 @@
       "prioridad": "Alta",
       "dificultad": "Baja",
       "evidenciaAnterior": "PR 65 incluye PR 62",
-      "publicacion": "publicada según registro de partida"
+      "publicacion": "publicada según registro de partida",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Diferenciación de cuatro enmiendas y dos devoluciones; título no equivale a aprobación de ley.",
+        "refs": "#100/#103/#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "100": "cf91f0bcc67fc9a809e7bd72db2a3fbb1208307d",
+          "103": "975cfc53a982d1ee232109421b5fb3705487d69d",
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 19,
@@ -659,7 +763,21 @@
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "Revisión previa recuperada",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "sin cambios en esta intervención",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Corrección implementada y publicada en #101/#102; aceptación residual a comprobar PM-11; no repetir implementación.",
+        "refs": "#101",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "101": "69fa95f2b0a70829f1775805c254548bad8b8fa7"
+        },
+        "tests": [
+          "tests/e2e/catalog-recovery.spec.ts",
+          "tests/e2e/news-archive-cache.spec.ts"
+        ]
+      }
     },
     {
       "id": 25,
@@ -670,7 +788,17 @@
       "prioridad": "Alta",
       "dificultad": "Baja",
       "evidenciaAnterior": "PR 58; mejora acotada a casos y fallback",
-      "publicacion": "publicada según registro de partida"
+      "publicacion": "publicada según registro de partida",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Citas legibles por acto y efecto; enfoque de enlace existente; no comprobación HTTP global.",
+        "refs": "#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 26,
@@ -766,7 +894,17 @@
       ],
       "pr": 69,
       "shaExacto": "3061018c597ff2e95e09563f95efeefc7fcf6404",
-      "bloqueos": []
+      "bloqueos": [],
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "164 fechas jurídicas con cita individual, cero sin cita; distinguir ausencia de evidencia.",
+        "refs": "#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 29,
@@ -880,7 +1018,21 @@
       "prioridad": "Media",
       "dificultad": "Media",
       "evidenciaAnterior": "Revisión previa; no activar buzón",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "sin cambios en esta intervención",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Corrección implementada y publicada en #101/#102; aceptación residual a comprobar PM-11; no repetir implementación.",
+        "refs": "#101",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "101": "69fa95f2b0a70829f1775805c254548bad8b8fa7"
+        },
+        "tests": [
+          "tests/e2e/catalog-recovery.spec.ts",
+          "tests/e2e/news-archive-cache.spec.ts"
+        ]
+      }
     },
     {
       "id": 34,
@@ -891,7 +1043,15 @@
       "prioridad": "Media",
       "dificultad": "Baja",
       "evidenciaAnterior": "PROJECT_STATUS.md y SESSION_HANDOFF.md rezagados en cabecera",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "sin cambios en esta intervención",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Propuesta de actualización documental en preparación; pendiente de validación y entrega autorizada.",
+        "refs": "D03-01",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {}
+      }
     },
     {
       "id": 35,
@@ -906,7 +1066,7 @@
       "descripcion": "Revisa la pertinencia y legibilidad de fuentes oficiales, sin agotar cuotas ni repetir controles acreditados.",
       "fechaSeleccion": "2026-12-07",
       "alcanceAutorizado": "Implementación y pruebas de MEJ-001 exclusivamente",
-      "resultado": "En ejecución. Existe un avance parcial en la PR 71, no autorizado para publicar.",
+      "resultado": "Avance parcial publicado en #84 y mejoras de fiabilidad #104; #71 sigue como evidencia de faltantes no reconciliados. No autoriza recotejos ni cierre.",
       "preexistente": "Ya existían control de enlaces legibles, cotejos de red anteriores y distinción entre bloqueo, falta y fallo temporal.",
       "cambios": "Añade localizadores oficiales precisos de las enmiendas de jornada y una versión oficial legible alternativa del mismo BOCG 46-8, sin retirar el PDF. Verifica los enlaces renderizados sin peticiones al Congreso ni al BOE desde la app. Se ancló el PDF original a la página 62 de las enmiendas del expediente de Cliente Financiero y se añadió el texto íntegro oficial equivalente.",
       "evidencias": [
@@ -947,6 +1107,17 @@
           "https://github.com/ivirocker/observatorio-de-derechos/actions/runs/47857507343"
         ],
         "publicacion": "no autorizada"
+      },
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Avance parcial publicado en #84 y mejoras de fiabilidad #104; #71 sigue como evidencia de faltantes no reconciliados. No autoriza recotejos ni cierre.",
+        "refs": "#84/#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        },
+        "previousResult": "En ejecución. Existe un avance parcial en la PR 71, no autorizado para publicar."
       }
     },
     {
@@ -958,7 +1129,22 @@
       "prioridad": "Alta",
       "dificultad": "Media",
       "evidenciaAnterior": "PR 65 mejora Fuentes; comprobar resto",
-      "publicacion": "sin cambios en esta intervención"
+      "publicacion": "sin cambios en esta intervención",
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Corrección implementada y publicada en #101/#102; aceptación residual a comprobar PM-11; no repetir implementación.",
+        "refs": "#101/#102",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "101": "69fa95f2b0a70829f1775805c254548bad8b8fa7",
+          "102": "4582b874b4f6bdd94d9a869c784a669a569f3362"
+        },
+        "tests": [
+          "tests/e2e/catalog-recovery.spec.ts",
+          "tests/e2e/news-archive-cache.spec.ts"
+        ]
+      }
     },
     {
       "id": 37,
@@ -975,6 +1161,16 @@
         "resultado": "Equivalencia con los IDs 10 y 28 ya publicados en la PR 69. Se propone no añadir un indicador redundante. No es una certificación de vigencia.",
         "evidencia": "docs/MEJ_002_DOCUMENTARY_INDICATOR.md",
         "decision": "Propuesta, no cierra el ID ni cambia la app."
+      },
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Equivalencia propuesta #78, #104 añade avisos/citas; decisión PM-04/PR70 pendiente. No crear indicador.",
+        "refs": "#78/#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
       }
     },
     {
@@ -1006,7 +1202,17 @@
       "checks": [
         47882948746,
         47882948663
-      ]
+      ],
+      "reconciliationAfterR1": {
+        "dateMadrid": "2026-12-09",
+        "assessment": "Corte observado 72 fichas/287 actos; no atribuirlos al lote #75 ni afirmar cobertura completa. PM-09.",
+        "refs": "#75/#104",
+        "main": "5a283d0702a8d153a770a3f877364f80e5744f8d",
+        "deployRun": 48293674907,
+        "merges": {
+          "104": "5a283d0702a8d153a770a3f877364f80e5744f8d"
+        }
+      }
     },
     {
       "id": 39,
@@ -1115,5 +1321,25 @@
     "unitIntegrationPassed": 258,
     "e2ePassed": 150,
     "publicCatalogCount": 48
+  },
+  "historicalAuthorization": {
+    "dateMadrid": "2026-12-07",
+    "authorization": {
+      "selected": [
+        10,
+        11,
+        20,
+        21,
+        26,
+        28,
+        35
+      ],
+      "implement": true,
+      "test": true,
+      "merge": false,
+      "publication": false,
+      "deploy": false
+    },
+    "assessment": "Autorización histórica de MEJ-001/002; consumida o fuera del alcance actual. No habilita nuevas actuaciones."
   }
 }
