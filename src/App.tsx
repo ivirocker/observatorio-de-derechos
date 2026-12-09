@@ -66,10 +66,13 @@ export function App() {
   const previousPath = useRef(pathname);
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  const [catalogSettled, setCatalogSettled] = useState(0);
+  const [parliamentAttempt, setParliamentAttempt] = useState(0);
+  const [registerAttempt, setRegisterAttempt] = useState(0);
   const online = useConnectivity();
   const pwa = usePwa();
-  const parliament = useParliamentaryCut();
-  const register = useCongressRegister();
+  const parliament = useParliamentaryCut(parliamentAttempt);
+  const register = useCongressRegister(registerAttempt);
   const legacy = catalog.status === 'ready' ? catalog.catalog : undefined;
   const [buildVotes, setBuildVotes] = useState<VoteBuilder>();
   const [builderFailed, setBuilderFailed] = useState(false);
@@ -108,6 +111,21 @@ export function App() {
   const partial = available && (catalog.status !== 'ready' || parliament.state === 'failed' || registerUnavailable);
   const catalogNotice = catalog.status === 'ready' && (!online || catalog.source === 'copy' || !catalog.offlineAvailable);
   const parliamentCopy = parliament.state === 'ready' && parliament.copy;
+  const refreshing = attempt !== catalogSettled || parliament.refreshing || register.refreshing;
+  const missingSources = [
+    catalog.status === 'failed' || catalog.status === 'expired' ? 'catálogo normativo' : null,
+    parliament.state === 'failed' ? 'inventario parlamentario' : null,
+    registerUnavailable ? 'registro automático del Congreso' : null,
+  ].filter(Boolean);
+  const showDataNotice = !loading && (partial || parliamentCopy || registerCopy || (!available &&
+    (route.page === 'following' || route.page === 'feedback' || informationPage)));
+  const showRetry = !loading && (showDataNotice || (catalog.status === 'ready' && catalog.source === 'copy'));
+  function retryData() {
+    if (!online || refreshing) return;
+    if (catalog.status !== 'ready' || catalog.source === 'copy') setAttempt(value => value + 1);
+    if (parliament.state === 'failed' || parliamentCopy) setParliamentAttempt(value => value + 1);
+    if (registerUnavailable || registerCopy) setRegisterAttempt(value => value + 1);
+  }
   const unread = useUnreadNews(votes, Boolean(selection && !builderFailed && !loading && !register.loading && !partial &&
     available && online && !registerCopy && !parliamentCopy && catalog.status === 'ready' && catalog.source !== 'copy'));
   const updateInfo = {
@@ -128,14 +146,19 @@ export function App() {
     async function synchronize(canRetry: boolean) {
       const value = await loadCatalog(controller.signal);
       if (controller.signal.aborted) return;
-      setCatalog((current) => value.status === 'failed' && current.status === 'ready' &&
+      setCatalog((current) => value.status !== 'ready' && current.status === 'ready' &&
         isCatalogCopyCurrent(current.syncedAt, Date.now()) ? { ...current, source: 'copy' } : value);
+      setCatalogSettled(attempt);
       if (canRetry && value.status === 'ready' && value.source === 'copy' && navigator.onLine) {
         reconnectRetry = window.setTimeout(() => { void synchronize(false).catch(() => undefined); }, 1_000);
       }
     }
     void synchronize(true).catch(() => {
-      if (!controller.signal.aborted) setCatalog({ status: 'failed' });
+      if (!controller.signal.aborted) {
+        setCatalog(current => current.status === 'ready' && isCatalogCopyCurrent(current.syncedAt, Date.now())
+          ? { ...current, source: 'copy' } : { status: 'failed' });
+        setCatalogSettled(attempt);
+      }
     });
     return () => {
       window.clearTimeout(reconnectRetry);
@@ -187,14 +210,15 @@ export function App() {
     if (!showList && route.page !== 'vote' && route.page !== 'compare' && route.page !== 'news' && route.page !== 'following' && route.page !== 'feedback') return <section className="shell content-section page">
       <h1>Página no encontrada</h1>
     </section>;
+    if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} outOfScope={selection?.excluded} catalog={legacy} inventory={parliament.data}
+      catalogState={builderFailed || (!available && !loading) ? 'unavailable' : loading ? 'loading' : partial ? 'partial' : 'ready'} />;
+    if (route.page === 'feedback') { const requested = params.get('vote'); const reported = votes.find(vote=>vote.id===requested||vote.aliases.includes(requested??'')); return <VoteFeedbackPage vote={reported} requestedUnavailable={Boolean(requested && !reported && (builderFailed || !loading))} version={legacy?.manifest.dataVersion??parliament.data?.dataVersion??'No disponible'} />; }
     if (builderFailed) return <section className="shell content-section page"><h1>No se pudieron cargar las votaciones</h1><p role="alert">No se pudo cargar el módulo de documentación. No se mostrarán resultados incompletos por este fallo.</p><button className="button" type="button" onClick={() => window.location.reload()}>Reintentar</button></section>;
     if (loading) return <BrandedLoading>Cargando las votaciones…</BrandedLoading>;
-    if (route.page === 'following') return <PersonalPage votes={votes} personal={personal} outOfScope={selection?.excluded} catalog={legacy} inventory={parliament.data} />;
-    if (route.page === 'feedback') { const requested = params.get('vote'); const reported = votes.find(vote=>vote.id===requested||vote.aliases.includes(requested??'')); return <VoteFeedbackPage vote={reported} version={legacy?.manifest.dataVersion??parliament.data?.dataVersion??'No disponible'} />; }
     if (!available) return <section className="shell content-section page">
       <h1>No se pudieron cargar las votaciones</h1>
       <p role="alert">{unavailable}</p>
-      <button type="button" className="button" onClick={() => window.location.reload()}>Reintentar</button>
+      <button type="button" className="button" disabled={!online || refreshing} onClick={retryData}>{refreshing ? 'Reintentando…' : 'Reintentar'}</button>
     </section>;
     if (route.page === 'news') return <NewsPage news={news} votes={votes} register={register.data?.votes} catalog={legacy} inventory={parliament.data} params={params} personal={personal} unread={unread} />;
     if (route.page === 'compare') return <GroupComparisonPage votes={votes} params={params} />;
@@ -218,15 +242,19 @@ export function App() {
       <SiteHeader atIndex={atIndex} readingKey={route.page === 'vote' && vote ? pathname : undefined} updateInfo={updateInfo} pwa={pwa} />
       <PrimaryNavigation route={route} hash={hash} params={params} newsCount={unread.initialized && available && !loading && !builderFailed ? unread.unread.size : 0} newsPartial={unread.partial} />
       <main id="contenido" tabIndex={-1}>
-        {(catalogNotice || (partial && !loading) || parliamentCopy || registerCopy || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
+        {(catalogNotice || showDataNotice || pwa.canInstall || pwa.updateAvailable) && <div className="pwa-bar">
           <div className="shell pwa-bar-inner">
             {catalogNotice && <div>
               {(!online || catalog.source === 'copy') && <p role="status">{online ? 'El catálogo en línea no está disponible.' : 'Sin conexión.'}
                 {' '}La información corresponde a la última sincronización disponible.</p>}
               {!catalog.offlineAvailable && <p role="status">El navegador no pudo guardar el catálogo para consultarlo sin conexión.</p>}
             </div>}
-            {partial && !loading &&
-              <p role="status">Una de las fuentes de datos no está disponible. Se muestran las votaciones recuperadas.{registerUnavailable && ' No se ha podido cargar el registro automático del Congreso.'}</p>}
+            {showDataNotice && missingSources.length > 0 &&
+              <p role="status">{available ? 'Datos parciales. Se muestran las votaciones recuperadas.' : 'Las votaciones no están disponibles en esta sesión.'}
+                {' '}No se pudo cargar: {missingSources.join(', ')}.</p>}
+            {showRetry && online && <button className="button" type="button" disabled={refreshing} onClick={retryData}>
+              {refreshing ? 'Reintentando…' : 'Reintentar carga de datos'}
+            </button>}
             {parliamentCopy && <p role="status">Copia parlamentaria sin conexión · Corte del {formatDate(parliament.data.reviewedOn)}</p>}
             {registerCopy && <p role="status">Copia del registro del Congreso · Última consulta documentada del {formatDate(registerCopy.index.checkedOn)}. No se pudo recuperar el registro en línea.</p>}
             {pwa.canInstall && <button className="button" type="button" onClick={pwa.install}>Instalar Observatorio</button>}

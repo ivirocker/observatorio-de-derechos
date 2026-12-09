@@ -5,7 +5,7 @@ import { correctionDraft } from '../data/corrections';
 import { readableSourceUrl } from '../data/readable-sources';
 import { votePath } from '../navigation/routes';
 
-export default function VoteFeedbackPage({vote,version}:{vote?:CongressVote;version:string}) {
+export default function VoteFeedbackPage({vote,version,requestedUnavailable}:{vote?:CongressVote;version:string;requestedUnavailable:boolean}) {
   const [result,setResult]=useState<{draft:ReturnType<typeof correctionDraft>}|{error:string}|null>(null);
   const [copy,setCopy]=useState('');
   const [publicConsent,setPublicConsent]=useState(false);
@@ -29,6 +29,7 @@ export default function VoteFeedbackPage({vote,version}:{vote?:CongressVote;vers
   return <section className="shell content-section page feedback-page">
     <h1>Comunicar un error o aportar una fuente</h1>
     <p className="lead">Ayuda a mejorar la precisión del Observatorio con documentación oficial.</p>
+    {requestedUnavailable && <p className="vote-source-note">No se ha podido identificar la ficha. Puedes describir el error y preparar un aviso sin vincularlo a una ficha.</p>}
     {vote&&<p>Ficha: <a href={votePath(vote.id)}>{citizenVoteTitle(vote)}</a></p>}
     <aside className="editorial-pending" aria-label="Estado del buzón editorial">
       <strong>Buzón editorial · Mejora en proceso</strong>
