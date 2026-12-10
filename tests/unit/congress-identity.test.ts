@@ -58,3 +58,18 @@ describe('identidad única de las votaciones del Congreso', () => {
     expect(congressVotes([change], undefined, [record, second])).toEqual(rows);
   });
 });
+
+it('solo acredita v20 para el legado de la reforma laboral y rechaza claves contradictorias', () => {
+  const vote = { id: 'congreso-xiv-rdl-32-2021-convalidacion', date: '2022-02-03',
+    legislature: 'XIV', session: 'sesion-149', number: 'convalidacion-130-000072' };
+  const canonical = 'congreso-14-20220203-s149-v20';
+  expect(congressIdentity(vote)).toBe(canonical);
+  expect(congressIdentity({ ...vote, number: 'votacion-020' })).toBe(canonical);
+  expect(congressIdentity({ ...vote, id: 'otro' })).toBeUndefined();
+  expect(() => congressIdentity({ ...vote, number: 'votacion-021' })).toThrow('Identidad oficial incompatible');
+  expect(() => congressIdentity({ ...vote, session: 'sesion-148', number: '20' })).toThrow('Identidad oficial incompatible');
+  expect(() => congressIdentity({ ...vote, date: '2022-02-04' })).toThrow('Identidad oficial incompatible');
+  expect(() => congressIdentity({ ...vote, urls: [
+    'https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion149/20220203/Votacion021/VOT_20230303100601.json',
+  ] })).toThrow('Identidad oficial incompatible');
+});

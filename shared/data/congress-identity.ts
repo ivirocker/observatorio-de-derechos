@@ -22,6 +22,21 @@ export function congressIdentity({ id, date, legislature, session, number, urls 
   const leg = legislatureNumber(legislature);
   const s = /^(?:sesion-)?(\d+)$/.exec(session ?? '');
   const n = /^(?:votacion-)?(\d+)$/.exec(number ?? '');
+  // Correspondencia acreditada por el JSON oficial v20 (sesión 149, 03/02/2022).
+  // La v21, aunque comparte expediente, es la votación distinta sobre la tramitación.
+  if (id === 'congreso-xiv-rdl-32-2021-convalidacion') {
+    const canonical = 'congreso-14-20220203-s149-v20';
+    if (leg !== 14 || date !== '2022-02-03' ||
+      (session && Number(s?.[1]) !== 149) ||
+      (number && number !== 'convalidacion-130-000072' && Number(n?.[1]) !== 20) ||
+      urls.some((url) => {
+        const source = congressSourceKey(url);
+        return source && source.id !== canonical;
+      })) {
+      throw new Error('Identidad oficial incompatible para ' + id);
+    }
+    return canonical;
+  }
   if (leg && s && n) return 'congreso-' + leg + '-' + date.replaceAll('-', '') + '-s' + Number(s[1]) + '-v' + Number(n[1]);
   const keys = [...new Set(urls.flatMap((url) => {
     const source = congressSourceKey(url);
