@@ -163,6 +163,8 @@ it('admite solo la convalidación del RDL 36/2020 y bloquea contradicciones esen
   expect(registerScope({...row,date:'2021-01-29'}).state).toBe('pending');
   expect(registerScope({...row,tallies:{...row.tallies,for:171}}).state).toBe('pending');
   expect(registerScope({...row,groups:row.groups.slice(1)}).state).toBe('pending');
+  expect(registerScope({...row,groups:row.groups.map((group,index)=>index===0 ? {...group,tallies:{...group.tallies,for:null}} : group)}).state).toBe('pending');
+  expect(registerScope({...row,groups:row.groups.map((group,index)=>index===0 ? {...group,tallies:{...group.tallies,for:-1}} : group)}).state).toBe('pending');
   expect(registerScope({...row,subject:procedure.subject}).state).toBe('excluded');
   const selection=publicCongressVotes([],undefined,rows);
   const vote=selection.votes.find(item=>item.identity==='congreso-14-20210128-s70-v3')!;

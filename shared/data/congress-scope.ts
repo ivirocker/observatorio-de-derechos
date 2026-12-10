@@ -398,8 +398,15 @@ export function registerScope(row:CongressRegisterVote):ScopeDecision {
     const directions=['for','against','abstentions'] as const;
     if(!fact || fact.outcome!=='approved' || fact.contentPending || row.dossier!=='130/000040' ||
       row.groups.length!==10 || new Set(row.groups.map(group=>group.label)).size!==10 ||
-      !directions.every(key=>row.groups.every(group=>Number.isInteger(group.tallies[key]) && group.tallies[key]>=0) &&
-        row.groups.reduce((sum,group)=>sum+group.tallies[key],0)===row.tallies[key]))
+      !directions.every(key=>{
+        let sum=0;
+        for(const group of row.groups) {
+          const value=group.tallies[key];
+          if(typeof value!=='number' || !Number.isInteger(value) || value<0) return false;
+          sum+=value;
+        }
+        return sum===row.tallies[key];
+      }))
       return pending('El acto RDL 36/2020 requiere resolver una discrepancia de identidad, contenido o recuento.');
   }
   const manual=identity&&reviewedScope[identity.id];
