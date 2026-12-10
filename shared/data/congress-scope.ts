@@ -317,7 +317,7 @@ export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
   },
   "congreso-14-20210128-s70-v3": {
     "state": "pending",
-    "reason": "Marco de ejecución del Plan de Recuperación; falta identificar condiciones materiales para destinatarios."
+    "reason": "El artículo 63 acredita condiciones materiales para beneficiarios de subvenciones estatales vinculadas a fondos europeos; queda pendiente la decisión editorial de alta y la revisión de la ficha completa."
   },
   "congreso-14-20220201-s147-v1": {
     "state": "pending",
