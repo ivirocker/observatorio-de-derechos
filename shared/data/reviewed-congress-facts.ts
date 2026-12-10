@@ -849,7 +849,7 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Adaptar los procedimientos de ejecución del Plan de Recuperación. En la redacción convalidada, el artículo 63 estableció reglas específicas de justificación de subvenciones vinculadas a fondos europeos en la Administración General del Estado y el sector público institucional estatal: elevó a 100.000 euros el umbral de la cuenta justificativa simplificada y a 10.000 euros el umbral para acreditar el cumplimiento de obligaciones tributarias y con la Seguridad Social.",
+    "proposal": "Se votó mantener el Real Decreto-ley 36/2020 en su conjunto, no el artículo 63 por separado. Entre sus medidas, el artículo 63 estableció reglas específicas de justificación de subvenciones vinculadas a fondos europeos en la Administración General del Estado y el sector público institucional estatal: elevó a 100.000 euros el umbral de la cuenta justificativa simplificada y a 10.000 euros el umbral para acreditar el cumplimiento de obligaciones tributarias y con la Seguridad Social.",
     "affected": "Personas y entidades beneficiarias de subvenciones vinculadas a fondos europeos en el ámbito estatal del artículo 63.",
     "consequence": "El decreto se publicó el 31 de diciembre de 2020, entró en vigor el 1 de enero de 2021 y fue convalidado el 28 de enero de 2021; el acuerdo se publicó el 4 de febrero. No concede por sí mismo una subvención individual ni exime del cumplimiento de obligaciones tributarias o de Seguridad Social. Los umbrales descritos corresponden al artículo 63 en su redacción originaria; su letra e) se añadió en noviembre de 2022, no por esta votación. La aplicación concreta depende de los requisitos de las ayudas y del ámbito estatal. No se certifica aquí la vigencia de todas las medidas del decreto.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1613",
@@ -857,7 +857,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17340",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1613",
       "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17340#a6-5",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-19403"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-19403",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28DSCD-14-PL-74.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "law": {
       "title": "Real Decreto-ley 36/2020",
@@ -871,8 +872,8 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "dossier": "130/000040",
     "reviewedOn": "2026-12-10",
-    "contentPending": true,
-    "detailReason": "Acreditada una medida material del artículo 63 y el acuerdo de convalidación; falta la decisión editorial de alta y el contraste de la ficha completa, sin atribuir a este voto modificaciones posteriores."
+    "contentPending": false,
+    "detailReason": "Está documentada la medida original del artículo 63, no la vigencia actual ni la aplicación individual de todos los artículos del decreto. La comparación histórica completa no está acreditada."
   },
   "congreso-14-20220201-s147-v3": {
     "subject": "Real Decreto-ley 30/2021,",

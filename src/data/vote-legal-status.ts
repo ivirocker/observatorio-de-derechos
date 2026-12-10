@@ -127,6 +127,23 @@ function existingVoteLegalStatus(vote: CongressVote, inventory?: ParliamentaryIn
   const fact=vote.explanation?.fact;
   if(fact?.law && fact.outcome===vote.outcome) {
     const law=fact.law;
+    // PM09-02: documented historical measure, not a finding of current applicability of the whole decree.
+    if ((vote.identity ?? vote.id)==='congreso-14-20210128-s70-v3' && vote.legislature==='XIV' &&
+        vote.date==='2021-01-28' && vote.dossier==='130/000040' && vote.outcome==='approved' &&
+        !fact.contentPending && law.source==='https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17340' &&
+        fact.resultSource==='https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1613' && fact.sources.includes('https://www.boe.es/buscar/doc.php?id=BOE-A-2022-19403') &&
+        fact.sources.includes('https://www.boe.es/buscar/act.php?id=BOE-A-2020-17340#a6-5')) {
+      return [{status:'scope-documented',title:'Real Decreto-ley 36/2020: justificación de subvenciones europeas',
+        displayLabel:'Medida original documentada',scope:'Artículo 63 y ámbito estatal; no todo el decreto',reviewedOn:'2026-12-10',
+        dates:[{label:'Publicación en el BOE',date:'2020-12-31',source:law.source},
+          {label:'Entrada en vigor del decreto',date:'2021-01-01',verifiedInBoe:true,source:law.source},
+          {label:'Convalidación por el Congreso',date:'2021-01-28',source:fact.resultSource},
+          {label:'Publicación del acuerdo de convalidación',date:'2021-02-04',source:fact.resultSource},
+          {label:'Entrada en vigor de la modificación posterior del artículo 63',date:'2022-11-24',verifiedInBoe:true,source:'https://www.boe.es/buscar/doc.php?id=BOE-A-2022-19403'}],
+        sources:readableSourceUrls([law.source,fact.resultSource,...fact.sources]),
+        note:fact.consequence,effectSummary:fact.consequence,effectSource:law.source,
+        uncertainties:['La letra e) se añadió en 2022, no por esta votación. No se acredita la vigencia íntegra del decreto ni la aplicación de una subvención concreta.']}];
+    }
     // Acuerdo parlamentario y publicación de la resolución son hitos distintos.
     const repealResolution='https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19419';
     if ((vote.identity ?? vote.id)==='congreso-15-20260916-s198-v16' && vote.dossier==='130/000052' && vote.legislature==='XV' &&

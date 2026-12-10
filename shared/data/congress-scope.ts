@@ -1,4 +1,5 @@
 import { congressSourceKey,type CongressRegisterVote } from './congress-register.ts';
+import { reviewedCongressFact } from './reviewed-congress-facts.ts';
 
 export type ScopeDecision = {state:'included'|'excluded'|'pending';reason:string};
 export type ScopeCounts = {included:number;excluded:number;pending:number};
@@ -316,8 +317,8 @@ export const reviewedScope:Readonly<Record<string,ScopeDecision>> = {
     "reason": "El alcance concreto del Estatuto requiere cotejo para identificar una reforma material."
   },
   "congreso-14-20210128-s70-v3": {
-    "state": "pending",
-    "reason": "El artículo 63 acredita condiciones materiales para beneficiarios de subvenciones estatales vinculadas a fondos europeos; queda pendiente la decisión editorial de alta y la revisión de la ficha completa."
+    "state": "included",
+    "reason": "Convalidación del decreto que establece condiciones específicas de justificación para beneficiarios de subvenciones estatales vinculadas a fondos europeos (artículo 63 y disposición final primera); no se admite el trámite posterior."
   },
   "congreso-14-20220201-s147-v1": {
     "state": "pending",
@@ -390,6 +391,24 @@ export function registerScope(row:CongressRegisterVote):ScopeDecision {
   const part=row.subsection.join(' ');
   const hard=nonMaterialAct(heading,subject,part);
   if(hard)return hard;
+  // PM09-02: the approved scope belongs to the exact convalidation, not just its URL.
+  // Contradictory or incomplete data must remain pending, even with a reviewed identity.
+  if(identity?.id==='congreso-14-20210128-s70-v3') {
+    const fact=reviewedCongressFact(row);
+    const directions=['for','against','abstentions'] as const;
+    if(!fact || fact.outcome!=='approved' || fact.contentPending || row.dossier!=='130/000040' ||
+      row.groups.length!==10 || new Set(row.groups.map(group=>group.label)).size!==10 ||
+      !directions.every(key=>{
+        let sum=0;
+        for(const group of row.groups) {
+          const value=group.tallies[key];
+          if(typeof value!=='number' || !Number.isInteger(value) || value<0) return false;
+          sum+=value;
+        }
+        return sum===row.tallies[key];
+      }))
+      return pending('El acto RDL 36/2020 requiere resolver una discrepancia de identidad, contenido o recuento.');
+  }
   const manual=identity&&reviewedScope[identity.id];
   if(manual)return manual;
   const h=norm(heading),s=norm(subject),p=norm(part);

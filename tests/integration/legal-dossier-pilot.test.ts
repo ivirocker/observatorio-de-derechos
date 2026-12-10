@@ -38,7 +38,10 @@ it('vincula el los tres lotes de 26 expedientes a 31 actos distintos sin alterar
   expect(earlier.checked.status).toBe('lapsed');
   expect(earlier.checked.dates[0]).toEqual({label:'Caducidad por disolución',date:'2026-10-06',source:'https://www.boe.es/eli/es/rd/2026/10/05/806'});
   const additions = new Set(["congreso-15-20260930-s202-v12","congreso-15-20260930-s202-v15","congreso-15-20260916-s198-v17","congreso-15-20260916-s198-v20","congreso-15-20260916-s198-v21","congreso-15-20260916-s198-v23","congreso-15-20260916-s198-v24","congreso-15-20260915-s197-v2","congreso-15-20260910-s196-v3","congreso-15-20260910-s196-v16"]);
-  expect(votes).toHaveLength(72);
+  // PM09-02: single documented admission after PR113, not a change to the historical dossier batches.
+  expect(votes).toHaveLength(73);
+  expect(votes.filter(vote=>vote.identity==='congreso-14-20210128-s70-v3')).toHaveLength(1);
+  expect(votes.some(vote=>vote.identity==='congreso-14-20210128-s70-v4')).toBe(false);
   const batch2 = new Set(["congreso-15-20260916-s198-v16","congreso-15-20260916-s198-v37","congreso-15-20260916-s198-v38","congreso-15-20260916-s198-v39","congreso-15-20260916-s198-v41","congreso-15-20260916-s198-v43","congreso-15-20260916-s198-v44","congreso-15-20260916-s198-v45","congreso-15-20260916-s198-v52","congreso-15-20260916-s198-v53"]);
   expect(votes.filter(vote=>batch2.has(vote.identity ?? vote.id))).toHaveLength(10);
   for(const [a,b] of [["congreso-15-20260916-s198-v38","congreso-15-20260916-s198-v41"],["congreso-15-20260916-s198-v44","congreso-15-20260916-s198-v45"]]) {
