@@ -849,19 +849,30 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     "heading": "Convalidación o derogación",
     "outcome": "approved",
     "resultText": "El Congreso acordó convalidar el real decreto-ley.",
-    "proposal": "Adaptar procedimientos administrativos, presupuestarios y de contratación para ejecutar el Plan de Recuperación.",
-    "affected": "Administraciones y entidades o beneficiarios que intervienen en los proyectos del Plan de Recuperación.",
-    "consequence": "Se mantuvo el marco de ejecución del plan; la convalidación no concede por sí misma una subvención individual.",
+    "proposal": "Adaptar los procedimientos de ejecución del Plan de Recuperación. En la redacción convalidada, el artículo 63 estableció reglas específicas de justificación de subvenciones vinculadas a fondos europeos en la Administración General del Estado y el sector público institucional estatal: elevó a 100.000 euros el umbral de la cuenta justificativa simplificada y a 10.000 euros el umbral para acreditar el cumplimiento de obligaciones tributarias y con la Seguridad Social.",
+    "affected": "Personas y entidades beneficiarias de subvenciones vinculadas a fondos europeos en el ámbito estatal del artículo 63.",
+    "consequence": "El decreto se publicó el 31 de diciembre de 2020, entró en vigor el 1 de enero de 2021 y fue convalidado el 28 de enero de 2021; el acuerdo se publicó el 4 de febrero. No concede por sí mismo una subvención individual ni exime del cumplimiento de obligaciones tributarias o de Seguridad Social. Los umbrales descritos corresponden al artículo 63 en su redacción originaria; su letra e) se añadió en noviembre de 2022, no por esta votación. La aplicación concreta depende de los requisitos de las ayudas y del ámbito estatal. No se certifica aquí la vigencia de todas las medidas del decreto.",
     "resultSource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1613",
     "sources": [
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17340",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1613"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1613",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17340#a6-5",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-19403"
     ],
     "law": {
       "title": "Real Decreto-ley 36/2020",
       "publishedOn": "2020-12-31",
       "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17340"
-    }
+    },
+    "tallies": [
+      170,
+      126,
+      52
+    ],
+    "dossier": "130/000040",
+    "reviewedOn": "2026-12-10",
+    "contentPending": true,
+    "detailReason": "Acreditada una medida material del artículo 63 y el acuerdo de convalidación; falta la decisión editorial de alta y el contraste de la ficha completa, sin atribuir a este voto modificaciones posteriores."
   },
   "congreso-14-20220201-s147-v3": {
     "subject": "Real Decreto-ley 30/2021,",
@@ -1249,20 +1260,24 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
     ],
     "outcome": "approved",
     "resultText": "El Congreso aprobó el acto sometido a votación.",
-    "proposal": "Modificar la iniciativa de eutanasia mediante las enmiendas llegadas al Congreso, entre ellas la precisión del acceso a las instrucciones previas del paciente.",
+    "proposal": "Se votó el bloque de enmiendas del Senado a la proposición de eutanasia. Entre los cambios documentados, el artículo 6.4 precisó el acceso a las instrucciones previas por los cauces previstos cuando el médico que trata al paciente presenta la solicitud en los supuestos legales. El artículo 7.2 estableció un máximo de diez días naturales desde la primera solicitud para la denegación. El artículo 8.3 precisó los plazos del médico consultor: diez días naturales desde la segunda solicitud y comunicación al paciente de sus conclusiones en un máximo de 24 horas.",
     "affected": "Pacientes y profesionales sanitarios.",
     "consequence": "Se aprobó el bloque de cambios, pero la aprobación final de conjunto fue otra votación de la sesión. La posterior LO 3/2021 entró en vigor con carácter general el 25 de junio de 2021, salvo el artículo 17. Sigue pendiente el cotejo individual de las enmiendas: no atribuir a este bloque por sí solo todos los efectos de la ley.",
     "resultSource": "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF#page=22",
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-4628",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-46-8.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=2",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-9.PDF#page=7"
     ],
     "part": "Votación en bloque de las enmiendas",
     "dossier": "122/000020",
     "contentPending": true,
-    "detailReason": "Falta cotejar por separado la redacción y el alcance de todas las enmiendas.",
-    "reviewedOn": "2026-12-06"
+    "detailReason": "Se han contrastado los artículos 6.4, 7.2 y 8.3; falta cotejar individualmente la redacción y el alcance de las demás enmiendas del bloque.",
+    "reviewedOn": "2026-12-10"
   },
   "congreso-14-20210318-s85-v3": {
     "subject": "sobre el cumplimiento del artículo 27.1 y 27.2",
@@ -2108,7 +2123,9 @@ export const reviewedCongressFacts:Readonly<Record<string,ReviewedCongressFact>>
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664",
       "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
-      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945"
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12945",
+      "https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-16.PDF#page=111",
+      "https://www.congreso.es/es/publicaciones-organo?_publicaciones_id_texto=DSCD-15-PL-16.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&_publicaciones_texto=&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal"
     ],
     "law": {
       "title": "Real Decreto-ley 7/2023",

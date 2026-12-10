@@ -101,3 +101,48 @@ it('distingue la devolución conjunta, el decreto completo y las enmiendas prese
   const financiero = votes.find(vote => vote.identity === 'congreso-14-20230518-s262-v2')!;
   expect(financiero.explanation?.detailPending).toBe(true);
 });
+
+
+it('recupera precisiones de eutanasia sin cerrar el bloque ni confundirlo con la votación final', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2021.json', 'utf8')), '2021');
+  const votes = congressVotes([], undefined, rows);
+  const block = votes.find(vote => vote.identity === 'congreso-14-20210318-s85-v1')!;
+  const finalVote = votes.find(vote => vote.identity === 'congreso-14-20210318-s85-v12')!;
+  expect(block.tallies).toMatchObject({ for: 198, against: 142, abstentions: 2 });
+  expect(finalVote.tallies).toMatchObject({ for: 202, against: 141, abstentions: 2 });
+  expect(block.explanation?.fact?.proposal).toContain('artículo 6.4');
+  expect(block.explanation?.fact?.proposal).toContain('desde la primera solicitud');
+  expect(block.explanation?.fact?.proposal).toContain('desde la segunda solicitud');
+  expect(block.explanation?.fact?.proposal).toContain('24 horas');
+  expect(block.explanation?.detailPending).toBe(true);
+  expect(block.explanation?.fact?.contentPending).toBe(true);
+  expect(block.explanation?.sources).toContain('https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=2');
+  expect(block.explanation?.fact?.consequence).toContain('otra votación');
+});
+
+it('añade el localizador de la convalidación del RDL 7/2023 y mantiene el BOE y las carencias', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2024.json', 'utf8')), '2024');
+  const vote = congressVotes([], undefined, rows).find(v => v.identity === 'congreso-15-20240110-s15-v3')!;
+  expect(vote.explanation?.fact?.resultSource).toBe('https://www.boe.es/buscar/doc.php?id=BOE-A-2024-664');
+  expect(vote.explanation?.sources).toContain('https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-16.PDF#page=111');
+  expect(vote.explanation?.fact?.proposal).toContain('en su conjunto');
+  expect(vote.explanation?.fact?.consequence).toContain('norma posterior');
+  expect(vote.explanation?.detailPending).toBe(true);
+});
+
+it('prepara el alcance estatal del RDL 36/2020 sin confundirlo con el trámite posterior', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2021.json', 'utf8')), '2021');
+  const votes = congressVotes([], undefined, rows);
+  const vote = votes.find(v => v.identity === 'congreso-14-20210128-s70-v3')!;
+  const procedure = votes.find(v => v.identity === 'congreso-14-20210128-s70-v4')!;
+  expect(vote.tallies).toMatchObject({ for: 170, against: 126, abstentions: 52 });
+  expect(procedure.identity).not.toBe(vote.identity);
+  const fact = vote.explanation?.fact;
+  expect(fact?.proposal).toContain('sector público institucional estatal');
+  expect(fact?.proposal).toContain('100.000 euros');
+  expect(fact?.proposal).toContain('10.000 euros');
+  expect(fact?.consequence).toContain('no por esta votación');
+  expect(fact?.consequence).toContain('ni exime');
+  expect(fact?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2022-19403');
+  expect(vote.explanation?.detailPending).toBe(true);
+});

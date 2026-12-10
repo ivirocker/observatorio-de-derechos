@@ -23,15 +23,19 @@ export const reviewedCongressNotes: Record<string, CongressNote> = {
     ]
   },
   "congreso-14-20210318-s85-v1": {
-    "summary": "Se votó el bloque de cambios que el Senado había introducido en la proposición de eutanasia. Entre ellos, la precisión del acceso del médico a las instrucciones previas del paciente. El bloque fue aprobado, por separado de la votación final de conjunto.",
+    "summary": "Se votó el bloque de cambios que el Senado había introducido en la proposición de eutanasia. Entre ellos, precisiones sobre el acceso del médico a las instrucciones previas del paciente y los plazos de denegación y consulta. El bloque fue aprobado, por separado de la votación final de conjunto.",
     "detailPending": true,
     "dossier": "122/000020",
     "locator": "BOCG 46-8, enmiendas del Senado; Diario de Sesiones 89, votación en bloque.",
     "sources": [
       "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF",
-      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF"
+      "https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-89-C1.PDF",
+      "https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=%28BOCG-14-B-46-8.CODI.%29&_publicaciones_legislatura=XIV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=1",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-8.PDF#page=2",
+      "https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-46-9.PDF#page=7"
     ],
-    "detailReason": "Se acredita la aprobación del bloque; no se ha cotejado individualmente toda la redacción de las enmiendas."
+    "detailReason": "Se acredita la aprobación del bloque y se han contrastado los artículos 6.4, 7.2 y 8.3; no se ha cotejado individualmente toda la redacción de las demás enmiendas."
   },
   "congreso-14-20210318-s85-v2": {
     "summary": "Se votó una propuesta transaccional para considerar el medio rural en las políticas públicas. El Diario de Sesiones corregido declara aprobada la propuesta, pero el número de abstenciones difiere del registro agregado.",
