@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { reviewedCongressFact,reviewedCongressFacts } from '../../shared/data/reviewed-congress-facts.ts';
-import { congressVotes } from '../../src/data/congress-votes';
+import { congressVotes, publicCongressVotes } from '../../src/data/congress-votes';
+import { registerScope } from '../../shared/data/congress-scope.ts';
+import { voteLegalStatus } from '../../src/data/vote-legal-status';
+import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
+import { citizenVoteTitle } from '../../src/data/citizen-vote-title';
 import { describe, expect, it } from 'vitest';
 import { congressSessionUrl, explainCongressRecord } from '../../shared/data/congress-explanations.ts';
 import { extractCongressPublications, extractInitiativeObject, canonicalCongressInitiative } from '../../automation/history/parliamentary.ts';
@@ -144,5 +148,35 @@ it('prepara el alcance estatal del RDL 36/2020 sin confundirlo con el trámite p
   expect(fact?.consequence).toContain('no por esta votación');
   expect(fact?.consequence).toContain('ni exime');
   expect(fact?.sources).toContain('https://www.boe.es/buscar/doc.php?id=BOE-A-2022-19403');
-  expect(vote.explanation?.detailPending).toBe(true);
+  expect(vote.explanation?.detailPending).toBe(false);
+  expect(fact?.proposal).toContain('no el artículo 63 por separado');
+  expect(fact?.consequence).toContain('No se certifica aquí la vigencia');
+});
+
+it('admite solo la convalidación del RDL 36/2020 y bloquea contradicciones esenciales', () => {
+  const rows = parseCongressYear(JSON.parse(readFileSync('public/data/congress/2021.json','utf8')), '2021');
+  const row = rows.find(item => item.url.includes('/Sesion070/20210128/Votacion003/'))!;
+  const procedure = rows.find(item => item.url.includes('/Sesion070/20210128/Votacion004/'))!;
+  expect(registerScope(row).state).toBe('included');
+  expect(registerScope(procedure).state).toBe('excluded');
+  expect(registerScope({...row,dossier:'130/000041'}).state).toBe('pending');
+  expect(registerScope({...row,date:'2021-01-29'}).state).toBe('pending');
+  expect(registerScope({...row,tallies:{...row.tallies,for:171}}).state).toBe('pending');
+  expect(registerScope({...row,groups:row.groups.slice(1)}).state).toBe('pending');
+  expect(registerScope({...row,subject:procedure.subject}).state).toBe('excluded');
+  const selection=publicCongressVotes([],undefined,rows);
+  const vote=selection.votes.find(item=>item.identity==='congreso-14-20210128-s70-v3')!;
+  expect(vote.id).toBe('congreso-14-20210128-s70-v3');
+  expect(vote.aliases).toEqual(['congreso-14-20210128-s70-v3']);
+  expect(vote.groups).toHaveLength(10);
+  expect(selection.excluded.get('congreso-14-20210128-s70-v4')?.state).toBe('excluded');
+  expect(citizenVoteTitle(vote)).toContain('Convalidación');
+  expect(vote.topics).toContain('fiscales-y-economicos');
+  expect(citizenVoteSummary(vote,[]).affected).toContain('beneficiarias');
+  const legal=voteLegalStatus(vote)[0]!;
+  expect(legal.status).toBe('scope-documented');
+  expect(legal.dates.map(item=>item.date)).toEqual(['2020-12-31','2021-01-01','2021-01-28','2021-02-04','2022-11-24']);
+  expect(legal.dates.every(item=>item.source?.startsWith('https://www.boe.es/'))).toBe(true);
+  expect(legal.uncertainties?.join(' ')).toContain('no por esta votación');
+  expect(voteLegalStatus({...vote,dossier:'130/000041'})[0]?.status).toBe('unknown');
 });

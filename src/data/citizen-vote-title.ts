@@ -49,7 +49,7 @@ const reviewedTitles: Readonly<Record<string, string>> = {
   "congreso-14-20210318-s85-v12": "Regulación de la eutanasia: votación de conjunto",
   "congreso-14-20210128-s70-v1": "Adaptación al Brexit: decreto de medidas",
   "congreso-14-20210128-s70-v2": "Tramitación como ley del decreto sobre el Brexit",
-  "congreso-14-20210128-s70-v3": "Modernización administrativa y plan de recuperación",
+  "congreso-14-20210128-s70-v3": "Convalidación del RDL 36/2020: subvenciones europeas",
   "congreso-14-20220609-s186-v68": "Derecho de voto de españoles residentes en el extranjero: texto de conjunto",
   "congreso-14-20220203-s149-v1": "Acoso en clínicas de aborto: enmienda 7 del PNV",
   "congreso-14-20220203-s149-v2": "Acoso en clínicas de aborto: bloque de enmiendas del PP",
