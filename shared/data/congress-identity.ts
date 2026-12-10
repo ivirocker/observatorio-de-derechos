@@ -22,6 +22,22 @@ export function congressIdentity({ id, date, legislature, session, number, urls 
   const leg = legislatureNumber(legislature);
   const s = /^(?:sesion-)?(\d+)$/.exec(session ?? '');
   const n = /^(?:votacion-)?(\d+)$/.exec(number ?? '');
+  // Correspondencia acreditada P0 (03/02/2022, sesión 149, votación 20).
+  // JSON oficial VOT_20230303100559.json; cotejo y SHA-256 en docs/MASTER_PLAN.md.
+  // La votación 21 del mismo expediente es otro acto: tramitación como proyecto de ley.
+  if (id === 'congreso-xiv-rdl-32-2021-convalidacion') {
+    const expected = 'congreso-14-20220203-s149-v20';
+    const explicitKeys = urls.flatMap((url) => {
+      const source = congressSourceKey(url);
+      return source ? [source.id] : [];
+    });
+    if (date !== '2022-02-03' || leg !== 14 || !s || Number(s[1]) !== 149 ||
+        (number && number !== 'convalidacion-130-000072' && (!n || Number(n[1]) !== 20)) ||
+        explicitKeys.some((key) => key !== expected)) {
+      throw new Error('Identidad parlamentaria contradictoria: ' + id);
+    }
+    return expected;
+  }
   if (leg && s && n) return 'congreso-' + leg + '-' + date.replaceAll('-', '') + '-s' + Number(s[1]) + '-v' + Number(n[1]);
   const keys = [...new Set(urls.flatMap((url) => {
     const source = congressSourceKey(url);
