@@ -8,11 +8,13 @@ import { congressVotes } from '../../src/data/congress-votes';
 import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
 import { voteLegalStatus } from '../../src/data/vote-legal-status';
 import { editorialRevision } from '../ai/editorial-contract.ts';
-import { readEditorialPilot } from './editorial-pilot.ts';
+import { projectEditorialPilot, readEditorialPilot } from './editorial-pilot.ts';
+import { loadAuditStates, type AuditStates } from '../ai/productivity.ts';
+import { fichaPolicy } from '../../shared/model/ficha-policy.ts';
 
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 const fingerprint = (value: unknown) => digest(JSON.stringify(value));
-export const reconstructionRevision = 'r4-reconstruction-v1';
+export const reconstructionRevision = 'r4-reconstruction-v2';
 export const originalRevision = '1b375d0d13abb8e78979e687b8360139c9806800';
 type Pilot = Awaited<ReturnType<typeof readEditorialPilot>>;
 type PilotRow = Pilot['rows'][number];
@@ -33,6 +35,7 @@ const sample = [
 ] as const;
 
 type Check = {
+  id: string;
   gate: 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8';
   subject: string;
   field: string;
@@ -46,7 +49,7 @@ type Check = {
 
 function check(gate: Check['gate'], subject: string, field: string, status: Check['status'],
   severity: Check['severity'], reason: string, evidenceRefs: readonly string[] = []): Check {
-  return { gate, subject, field, applicability: 'applicable', status, severity, reason, evidenceRefs, validatorRevision: reconstructionRevision };
+  return { id: [gate, subject, field].join(':'), gate, subject, field, applicability: 'applicable', status, severity, reason, evidenceRefs, validatorRevision: reconstructionRevision };
 }
 
 // Only the missing-field signals that R3 actually exposes. Not the complete W01–W27 engine.
@@ -60,6 +63,8 @@ function warnings(row: PilotRow, amendment: boolean) {
     const code = mapping[field];
     return code ? [{ code, subjectId: row.identity, fieldPath: field, scope: row.identity,
       severity: 'blocking' as const, catalogRevision: 'WA01-rev1',
+      evidenceRefs: [],
+      checkedOn: null, // El aviso es una señal de carencia, no una revisión de fuente.
       reason: 'Carencia detectada por R3; requiere cotejo, no certificación del documento.' }] : [];
   });
 }
@@ -68,7 +73,8 @@ function snapshot(vote: ReturnType<typeof congressVotes>[number], row: PilotRow,
   const summary = citizenVoteSummary(vote, inventory.initiatives);
   // No new wording, inference or attributed literal quote: reproduce the existing reader.
   const claim = (field: string, value: unknown, evidenceRefs: readonly string[]) => ({
-    field, value, evidenceRefs, provenance: 'existing-reader' as const, semanticStatus: 'pending' as const,
+    field, value, evidenceRefs, evidenceRole: 'candidate-locators' as const,
+    provenance: 'existing-reader' as const, semanticStatus: 'pending' as const,
   });
   return [
     claim('title', vote.title, row.evidence.act),
@@ -88,7 +94,7 @@ function snapshot(vote: ReturnType<typeof congressVotes>[number], row: PilotRow,
   ];
 }
 
-export function projectReconstructedReview(pilot: Pilot, catalog: Catalog, inventory: Inventory, register: Register) {
+export function projectReconstructedReview(pilot: Pilot, catalog: Catalog, inventory: Inventory, register: Register, states: AuditStates) {
   const votes = congressVotes(catalog.release.changes, inventory, register, catalog.release.evidence);
   const byId = new Map(votes.map(vote => [vote.identity ?? vote.id, vote]));
   const rows = new Map(pilot.rows.map(row => [row.identity, row]));
@@ -101,12 +107,19 @@ export function projectReconstructedReview(pilot: Pilot, catalog: Catalog, inven
         JSON.stringify([...new Set([id, vote.id, ...vote.aliases])].sort()) !== JSON.stringify(row.aliases) ||
         fingerprint(row.evidence) !== row.evidenceFingerprint) throw Error('Identidad, alias o huella R3 incompatible: ' + id);
   }
+  // A self-consistent hash is not proof of authenticity: derive the complete R3
+  // projection again from the same pinned data and operational state.
+  const { schemaVersion, sourceCut, ...observed } = pilot;
+  if (schemaVersion !== 1 || sourceCut.policy !== fichaPolicy.revision ||
+      fingerprint(observed) !== fingerprint(projectEditorialPilot(catalog, inventory, register, states, sourceCut.day))) {
+    throw Error('Proyección R3 incompatible con datos o estados de origen.');
+  }
   const proposals = sample.map(item => {
     const acts = item.identities.map(identity => {
       const row = rows.get(identity);
       const vote = byId.get(identity);
       if (!row || !vote) throw Error('Muestra histórica ausente del corte: ' + identity);
-      const eligible = row.scope === 'included' && row.readyForPilot && !row.eligibility.deferred;
+      const eligible = row.scope === 'included' && row.readyForPilot && !row.eligibility.deferred && row.missingEssential.length === 0;
       return {
         identity, route: row.route, aliases: row.aliases, dossierKey: row.dossierKey, scope: row.scope,
         selectorReason: row.reason, eligibility: row.eligibility, missingEssential: row.missingEssential,
@@ -122,6 +135,7 @@ export function projectReconstructedReview(pilot: Pilot, catalog: Catalog, inven
       schemaVersion: 1, revision: reconstructionRevision, originalRevision, originalArtifactsRecovered: false,
       caseId: item.id, historicalDecision: item.historicalDecision, kind: 'review-sample',
       sourceCut: pilot.sourceCut, editorialContract: editorialRevision,
+      warningCatalogRevision: 'WA01-rev1', projectionRevision: 'R3',
       evidenceFingerprint: fingerprint(acts.map(act => [act.identity, act.evidenceFingerprint])),
       acts,
       authorization: null,
@@ -138,13 +152,19 @@ export function projectReconstructedReview(pilot: Pilot, catalog: Catalog, inven
       ...['formal-result', 'tallies', 'group-tallies'].map(field => check('G3', act.identity, field, 'pending', 'blocking',
         act.missingEssential.includes(field) ? 'Carencia detectada por R3.' : 'Pendiente de cotejo semántico; no basta con el recuento almacenado.',
         field === 'group-tallies' ? act.evidence.groups : act.evidence.result)),
+      check('G4', act.identity, 'title', 'pending', 'blocking', 'La denominación del lector debe cotejarse con el acto exacto.', act.evidence.act),
+      check('G4', act.identity, 'date', 'pending', 'blocking', 'Comprobar fecha del acto y referencia exacta.', act.evidence.result),
+      check('G4', act.identity, 'readable-source', 'pending', 'blocking', 'Una referencia legible no acredita contenido ni disponibilidad.', Object.values(act.evidence).flat()),
       check('G4', act.identity, 'exact-act-and-citations', 'pending', 'blocking', 'Originales del piloto R4 no recuperados; referencias no prueban el texto exacto.', act.evidence.act),
       check('G5', act.identity, 'legal-status', 'pending', 'blocking', 'Revisar ámbito, versión y fechas por separado.', act.evidence.legal),
       check('G6', act.identity, 'citizen-explanation', 'pending', 'blocking', 'Cotejo semántico de explicación, colectivos y condiciones pendiente.', act.evidence.act),
+      check('G5', act.identity, 'effect', 'pending', 'blocking', 'No inferir un efecto jurídico del resultado parlamentario.', act.evidence.legal),
+      check('G6', act.identity, 'conditions', 'pending', 'review', 'Determinar si las condiciones o excepciones cambian el sentido del acto.', act.evidence.act),
       check('G6', act.identity, 'collectives', 'pending', 'blocking', 'Comprobar el alcance del acto exacto.', act.evidence.collectives),
       check('G7', act.identity, 'regression', 'pending', 'review', 'La evidencia CI debe asociarse a la revisión exacta por separado.'),
       check('G8', act.identity, 'authorization', 'pending', 'blocking', 'No existe aprobación de contenido, autorización de entrega ni publicación.'),
     ]);
+    if (new Set(checks.map(item => item.id)).size !== checks.length) throw Error('Control R4 duplicado.');
     const blocked = proposal.acts.some(act => act.scope !== 'included' || act.missingEssential.length > 0);
     const deferred = proposal.acts.some(act => act.eligibility.deferred);
     const data = {
@@ -155,7 +175,9 @@ export function projectReconstructedReview(pilot: Pilot, catalog: Catalog, inven
       limitations: ['Reconstrucción nueva, no originales de R4.', 'No se ha efectuado cotejo semántico independiente.',
         'Los avisos son un subconjunto derivado de R3, no implementación exhaustiva de WA01.',
         'No se ha validado una cita literal nueva ni se ha invocado IA.'],
-      nextActions: proposal.acts.map(act => ({ identity: act.identity, action: act.action, eligibility: act.eligibility })),
+      nextActions: proposal.acts.map(act => ({ identity: act.identity, sourceAction: act.action, eligibility: act.eligibility,
+        action: act.eligibility.deferred ? null : act.scope !== 'included' || act.missingEssential.length > 0
+          ? act.action : { code: 'semantic-review', owner: 'PM-10' } })),
       authorization: null,
     };
     return { ...data, reportHash: fingerprint(data) };
@@ -184,11 +206,12 @@ export async function readReconstructedReview(day?: string) {
     return text;
   }
   const readData = (path: string) => read('public/data/' + path);
-  const [catalog, register, inventory] = await Promise.all([
+  const [catalog, register, inventory, states] = await Promise.all([
     readCatalog(async path => JSON.parse(await readData(path))),
     readCongressRegister(readData), readParliamentaryCut(readData),
+    loadAuditStates(() => read('docs/DAILY_AUDIT_STATE.json')),
   ]);
-  const result = projectReconstructedReview(pilot, catalog, inventory, register.votes);
+  const result = projectReconstructedReview(pilot, catalog, inventory, register.votes, states);
   await Promise.all(Object.keys(inputs).map(read));
   if (head() !== pilot.sourceCut.revision) throw Error('Revisión R4 distinta de R3.');
   return result;

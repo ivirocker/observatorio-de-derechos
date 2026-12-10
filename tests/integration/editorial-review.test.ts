@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, it, vi } from 'vitest';
 import { readReconstructedReview, originalRevision, reconstructionRevision, projectReconstructedReview } from '../../automation/validation/editorial-review.ts';
 import { readEditorialPilot } from '../../automation/validation/editorial-pilot.ts';
+import { loadAuditStates } from '../../automation/ai/productivity.ts';
 import { readCatalog } from '../../shared/data/read-catalog.ts';
 import { readCongressRegister } from '../../shared/data/congress-register.ts';
 import { readParliamentaryCut } from '../../shared/data/parliamentary.ts';
@@ -36,7 +37,7 @@ it('reconstruye siete casos sin red, altas, cambios de estado ni aprobación her
           expect(act.claims).toEqual([]);
           expect(act.draft).toBeNull();
         }
-        expect(act.claims.every(claim => claim.semanticStatus === 'pending')).toBe(true);
+        expect(act.claims.every(claim => claim.semanticStatus === 'pending' && claim.evidenceRole === 'candidate-locators')).toBe(true);
       }
     }
     for (const item of report.reports) {
@@ -44,10 +45,13 @@ it('reconstruye siete casos sin red, altas, cambios de estado ni aprobación her
       expect(reportHash).toBe(hash(payload));
       expect(report.proposals.some(p => p.proposalHash === item.proposalHash)).toBe(true);
       expect(new Set(item.checks.map(check => check.gate)).size).toBe(8);
+      expect(new Set(item.checks.map(check => check.id)).size).toBe(item.checks.length);
+      expect(item.checks.filter(check => ['date', 'title', 'readable-source', 'effect', 'conditions'].includes(check.field)).every(check => check.status === 'pending')).toBe(true);
       expect(item.authorization).toBeNull();
       expect(item.checks.filter(check => ['G4', 'G8'].includes(check.gate)).every(check => check.status === 'pending')).toBe(true);
       expect(item.reviewerKind).toBe('automatic-structural-only');
     }
+    expect(report.reports.filter(r => r.decision === 'pending-semantic-review').every(r => r.nextActions.every(next => next.action?.code === 'semantic-review' && next.action.owner === 'PM-10'))).toBe(true);
     const eutanasia = report.proposals.find(p => p.caseId === 'eutanasia');
     expect(eutanasia?.historicalDecision).toBe('accepted-with-limitations');
     expect(report.reports.find(r => r.proposalHash === eutanasia?.proposalHash)?.decision).not.toContain('accepted');
@@ -73,13 +77,23 @@ it('reconstruye siete casos sin red, altas, cambios de estado ni aprobación her
 
 it('bloquea un corte incompatible o una huella de evidencia alterada', async () => {
   const read = (path: string) => readFile('public/data/' + path, 'utf8');
-  const [pilot, catalog, register, inventory] = await Promise.all([
+  const [pilot, catalog, register, inventory, states] = await Promise.all([
     readEditorialPilot('2026-12-10'), readCatalog(async path => JSON.parse(await read(path))),
-    readCongressRegister(read), readParliamentaryCut(read),
+    readCongressRegister(read), readParliamentaryCut(read), loadAuditStates(() => readFile('docs/DAILY_AUDIT_STATE.json', 'utf8')),
   ]);
-  expect(() => projectReconstructedReview({ ...pilot, rows: pilot.rows.slice(1) }, catalog, inventory, register.votes))
+  expect(() => projectReconstructedReview({ ...pilot, rows: pilot.rows.slice(1) }, catalog, inventory, register.votes, states))
     .toThrow('Universo R4 incompatible');
   expect(() => projectReconstructedReview({ ...pilot, rows: pilot.rows.map((row, i) => i === 0 ?
-    { ...row, evidenceFingerprint: 'alterada' } : row) }, catalog, inventory, register.votes))
+    { ...row, evidenceFingerprint: 'alterada' } : row) }, catalog, inventory, register.votes, states))
     .toThrow('huella R3 incompatible');
+  const tampered = { ...pilot, rows: pilot.rows.map((row, i) => {
+    if (i !== 0) return row;
+    const evidence = { ...row.evidence, act: ['https://www.congreso.es/referencia-no-acreditada'] };
+    return { ...row, evidence, evidenceFingerprint: hash(evidence) };
+  }) };
+  expect(() => projectReconstructedReview(tampered, catalog, inventory, register.votes, states))
+    .toThrow('Proyección R3 incompatible');
+  const scope = { ...pilot, rows: pilot.rows.map((row, i) => i === 0 ? { ...row, readyForPilot: !row.readyForPilot } : row) };
+  expect(() => projectReconstructedReview(scope, catalog, inventory, register.votes, states))
+    .toThrow('Proyección R3 incompatible');
 });
