@@ -8,10 +8,18 @@ type ReviewState = { reviewState?: string; nextEligibleOn?: string | null; lastR
 export type AuditStates = Readonly<Record<string, ReviewState>>;
 export type ProductivityCandidate = { id: string; date: string; title: string; dossier: string | null; scope: 'included' | 'pending' | 'excluded'; action: 'scope-review' | 'source-needed' | 'enrich' | 'no-essential-detail-task' | 'excluded'; aiEligible: boolean; scopeReason: string; documentarySources: string[]; sourceDeferralUntil: string | null; activeAuditPending: boolean; checklist: string[]; voteEvidence: {sha256:string; tallies:CongressRegisterVote['tallies']; groups:CongressRegisterVote['groups']; byAssent:CongressRegisterVote['byAssent']}; newEvidenceOn: string | null; auditor: 'eligible-for-triage' | 'deferred' | 'already-reviewed-today' | 'possible-new-material' | 'not-applicable' };
 
-export async function loadAuditStates(): Promise<AuditStates> {
-  const value = JSON.parse(await readFile('docs/DAILY_AUDIT_STATE.json','utf8'));
-  if (value.schemaVersion !== 1 || !value.reviewStateByIdentity || typeof value.reviewStateByIdentity !== 'object' || Array.isArray(value.reviewStateByIdentity)) throw Error('Memoria del Auditor incompatible.');
+export async function loadAuditStates(read = () => readFile('docs/DAILY_AUDIT_STATE.json','utf8')): Promise<AuditStates> {
+  const value = JSON.parse(await read());
+  if (value?.schemaVersion !== 1 || !value.reviewStateByIdentity || typeof value.reviewStateByIdentity !== 'object' || Array.isArray(value.reviewStateByIdentity)) throw Error('Memoria del Auditor incompatible.');
   const states: Record<string, ReviewState> = {...value.reviewStateByIdentity};
+  for (const [id, state] of Object.entries(states)) {
+    if (!state || typeof state !== 'object' || Array.isArray(state) ||
+      (state.reviewState !== undefined && typeof state.reviewState !== 'string') ||
+      [state.nextEligibleOn, state.lastReviewedOn, state.lastCountedOn].some(date =>
+        date != null && (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)))) {
+      throw new Error('Estado operativo incompatible: ' + id);
+    }
+  }
   const sourceDeferrals: unknown = value.acquisitionCandidateQueue?.candidates;
   if (Array.isArray(sourceDeferrals)) for (const candidate of sourceDeferrals) {
     if (typeof candidate?.identity !== 'string' || !/^congreso-\d+-\d{8}-s\d+-v\d+$/.test(candidate.identity)) continue;

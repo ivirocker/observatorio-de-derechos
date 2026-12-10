@@ -15,6 +15,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "preview:pages": "vite preview --mode pages --host 127.0.0.1",
     "validate:data": "node automation/cli.ts validate",
+    "editorial:pilot": "node automation/validation/editorial-pilot-command.mjs",
     "validate:pages": "node automation/validation/pages-artifact.ts",
     "validate": "npm run lint && npm run typecheck && npm run validate:data",
     "update:check": "node --env-file-if-exists=.env automation/cli.ts check",
