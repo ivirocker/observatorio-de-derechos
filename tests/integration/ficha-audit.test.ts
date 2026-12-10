@@ -2,12 +2,14 @@ import { complementaryAvailability } from '../../shared/model/ficha-policy.ts';
 import { readFile } from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import { readCatalog } from '../../shared/data/read-catalog.ts';
-import { readCongressRegister } from '../../shared/data/congress-register.ts';
+import { readCongressRegister, type CongressRegisterVote } from '../../shared/data/congress-register.ts';
 import { readParliamentaryCut } from '../../shared/data/parliamentary.ts';
-import { publicCongressVotes } from '../../src/data/congress-votes';
+import { congressVotes, publicCongressVotes } from '../../src/data/congress-votes';
 import { citizenVoteSummary } from '../../src/data/citizen-vote-summary';
 import { voteLegalStatus } from '../../src/data/vote-legal-status';
 import { voteReadingAid } from '../../src/data/vote-reading-aids';
+import { validateCongressIdentities } from '../../shared/data/congress-identity.ts';
+import { parseDatasetManifest, readDataset } from '../../shared/validation/dataset.ts';
 import { readableSourceUrls } from '../../src/data/readable-sources';
 
 const read = (path: string) => readFile(new URL('../../public/data/' + path, import.meta.url), 'utf8');
@@ -193,4 +195,54 @@ it('muestra la medida acreditada de las cinco fichas heredadas sin afirmar un co
     expect(citizenVoteSummary(withoutBoe, inventory.initiatives).verification.level, id).toBe('pending');
     expect(citizenVoteSummary({ ...vote, outcome: 'unknown' }, inventory.initiatives).consequence, id).toContain('No se puede determinar');
   }
+});
+
+it('reconcilia solo la convalidación de la reforma laboral y conserva la ruta de la ficha', async () => {
+  const [catalog, register, inventory] = await Promise.all([
+    readCatalog(async path => JSON.parse(await read(path))), readCongressRegister(read), readParliamentaryCut(read),
+  ]);
+  const legacyId = 'congreso-xiv-rdl-32-2021-convalidacion';
+  const date = '2022-02-03';
+  const original = 'https://www.congreso.es/webpublica/opendata/votaciones/Leg14/Sesion149/20220203/';
+  const v20: CongressRegisterVote = {
+    url: original + 'Votacion020/VOT_20230303100559.json',
+    sha256: '531a0f763eb34551aeeebbba486e307c99d5108ab68ff3a4de85e63226bc5d3b',
+    date, title: 'Convalidación o derogación de Reales Decretos-leyes.',
+    subject: 'Real Decreto-ley 32/2021, de 28 de diciembre, de medidas urgentes para la reforma laboral',
+    heading: null, subsection: [], dossier: '130/000072', byAssent: 'no', retrievedOn: '2026-12-10',
+    tallies: { for: 175, against: 174, abstentions: 0 }, groups: [],
+  };
+  const v21: CongressRegisterVote = {
+    ...v20, url: original + 'Votacion021/VOT_20230303100601.json',
+    sha256: '812d0741a98b8e0a4f561a2440211e35425738af72c32f27a27938b93c0f7f56',
+    subject: 'Tramitación urgente como proyecto de ley del Real Decreto-ley 32/2021',
+    tallies: { for: 174, against: 175, abstentions: 0 },
+  };
+  const input = catalog.release;
+  const before = publicCongressVotes(input.changes, inventory, register.votes, input.evidence);
+  expect(before.votes.find(row => row.id === legacyId)?.aliases).toContain(legacyId);
+
+  const rows = congressVotes(input.changes, inventory, [...register.votes, v20, v21], input.evidence);
+  const convalidation = rows.filter(row => row.identity === 'congreso-14-20220203-s149-v20');
+  expect(convalidation).toHaveLength(1);
+  expect(convalidation[0]).toMatchObject({ id: legacyId, tallies: v20.tallies });
+  expect(convalidation[0]?.aliases).toEqual(expect.arrayContaining([legacyId, 'congreso-14-20220203-s149-v20']));
+  expect(convalidation[0]?.sourceUrls).toContain(v20.url);
+  expect(convalidation[0]?.sourceUrls).not.toContain(v21.url);
+  const urgent = rows.find(row => row.id === 'congreso-14-20220203-s149-v21');
+  expect(urgent?.tallies).toMatchObject(v21.tallies);
+  expect(urgent?.aliases).not.toContain(legacyId);
+  const after = publicCongressVotes(input.changes, inventory, [...register.votes, v20, v21], input.evidence);
+  expect(after.votes.filter(row => row.aliases.includes(legacyId)).map(row => row.id)).toEqual([legacyId]);
+
+  const dataset = await readDataset(parseDatasetManifest(JSON.parse(await read('manifest.json'))),
+    async path => JSON.parse(await read(path)));
+  expect(() => validateCongressIdentities(dataset, inventory, [...register.votes, v20, v21])).not.toThrow();
+  expect(() => validateCongressIdentities(dataset, inventory, [...register.votes, v20, v20])).toThrow('duplicada');
+  expect(() => validateCongressIdentities(dataset, inventory, [...register.votes, { ...v20, tallies: v21.tallies }]))
+    .toThrow('Recuentos incompatibles');
+  const unknown = { ...dataset, tables: { ...dataset.tables, votes: dataset.tables.votes.map(vote =>
+    vote.id === legacyId ? { ...vote, id: 'legado-sin-cotejo' } : vote) } };
+  expect(() => validateCongressIdentities(unknown, inventory, [...register.votes, v20]))
+    .toThrow('Identidad parlamentaria pendiente de cotejo');
 });

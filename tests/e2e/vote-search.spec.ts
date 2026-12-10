@@ -28,3 +28,16 @@ test('distingue un filtro sin coincidencias de una búsqueda sin fichas en el ca
   await expect(page.getByText('El catálogo aún no tiene fichas que coincidan con esta búsqueda.', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Quitar filtros y mantener la búsqueda' })).toHaveCount(0);
 });
+
+test('la reforma laboral conserva su enlace histórico y se abre por su alias oficial', async ({ page }) => {
+  const historical = 'congreso-xiv-rdl-32-2021-convalidacion';
+  await page.goto('./#/parlamento?q=reforma%20laboral');
+  const results = page.locator('a[href*="/votaciones/' + historical + '?"]');
+  await expect(results).toHaveCount(1);
+  await results.click();
+  const heading = page.getByRole('heading', { level: 1, name: 'Limitación de las causas del contrato de duración determinada', exact: true });
+  await expect(heading).toBeVisible();
+  expect(new URL(page.url()).hash).toContain(historical);
+  await page.goto('./#/parlamento/votaciones/congreso-14-20220203-s149-v20');
+  await expect(heading).toBeVisible();
+});
