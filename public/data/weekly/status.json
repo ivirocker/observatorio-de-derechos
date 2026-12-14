@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-09T06:18:52.901Z",
-  "runId": "48242721746",
+  "recordedAt": "2026-12-14T08:50:58.190Z",
+  "runId": "49247978325",
   "rechecks": [
     {
       "end": "2026-12-02",
-      "attemptedAt": "2026-12-06T05:36:37.716Z",
+      "attemptedAt": "2026-12-14T08:50:58.189Z",
       "result": "partial",
-      "snapshotAt": "2026-12-06T05:36:37.716Z"
+      "snapshotAt": "2026-12-14T08:50:58.189Z",
+      "consecutiveUnresolved": 1
     },
     {
       "end": "2026-12-04",

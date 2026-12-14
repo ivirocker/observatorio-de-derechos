@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "from": "2026-12-09",
+  "to": "2026-12-13",
+  "days": [
+    {
+      "day": "2026-12-09",
+      "outcome": "edition",
+      "source": {
+        "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261209",
+        "sha256": "846f31fb9d67359b60ffa53bbdc4409ef850c9c2ebff44ec0615d63d671f3a69",
+        "consultedAt": "2026-12-14T08:50:34.718Z",
+        "mediaType": "application/json"
+      },
+      "documents": 102,
+      "candidates": [
+        "BOE-A-2026-25890",
+        "BOE-A-2026-25915",
+        "BOE-A-2026-25918",
+        "BOE-A-2026-25923"
+      ]
+    },
+    {
+      "day": "2026-12-10",
+      "outcome": "edition",
+      "source": {
+        "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261210",
+        "sha256": "7421b7ca077f85745bcd3a660ad440d7b9201f0964958898439417222791b52a",
+        "consultedAt": "2026-12-14T08:50:35.132Z",
+        "mediaType": "application/json"
+      },
+      "documents": 84,
+      "candidates": [
+        "BOE-A-2026-25972",
+        "BOE-A-2026-25973",
+        "BOE-A-2026-25991",
+        "BOE-A-2026-25994",
+        "BOE-A-2026-25995",
+        "BOE-A-2026-25996"
+      ]
+    },
+    {
+      "day": "2026-12-11",
+      "outcome": "edition",
+      "source": {
+        "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261211",
+        "sha256": "aa767f59b7143a224360c9d49650984b341886ca69bcd7abed0e0250e79325f2",
+        "consultedAt": "2026-12-14T08:50:36.141Z",
+        "mediaType": "application/json"
+      },
+      "documents": 90,
+      "candidates": [
+        "BOE-A-2026-26021",
+        "BOE-A-2026-26023",
+        "BOE-A-2026-26025",
+        "BOE-A-2026-26027",
+        "BOE-A-2026-26028",
+        "BOE-A-2026-26029",
+        "BOE-A-2026-26058",
+        "BOE-A-2026-26059",
+        "BOE-A-2026-26071",
+        "BOE-A-2026-26075",
+        "BOE-A-2026-26077",
+        "BOE-A-2026-26080",
+        "BOE-A-2026-26081",
+        "BOE-A-2026-26082",
+        "BOE-A-2026-26083",
+        "BOE-A-2026-26084",
+        "BOE-A-2026-26085",
+        "BOE-A-2026-26086",
+        "BOE-A-2026-26087",
+        "BOE-A-2026-26088",
+        "BOE-A-2026-26090",
+        "BOE-A-2026-26091",
+        "BOE-A-2026-26093"
+      ]
+    },
+    {
+      "day": "2026-12-12",
+      "outcome": "edition",
+      "source": {
+        "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261212",
+        "sha256": "53e7c5de5dbde62cf1b68fca51e6b1a82128119a03e13856e0b47004f9c79cdf",
+        "consultedAt": "2026-12-14T08:50:37.131Z",
+        "mediaType": "application/json"
+      },
+      "documents": 66,
+      "candidates": [
+        "BOE-A-2026-26110",
+        "BOE-A-2026-26114",
+        "BOE-A-2026-26115",
+        "BOE-A-2026-26116",
+        "BOE-A-2026-26125",
+        "BOE-A-2026-26149",
+        "BOE-A-2026-26150",
+        "BOE-A-2026-26167",
+        "BOE-A-2026-26172"
+      ]
+    },
+    {
+      "day": "2026-12-13",
+      "outcome": "no-edition",
+      "source": {
+        "url": "https://www.boe.es/diario_boe/calendarios.php?a=2026",
+        "sha256": "7149c4ab900fc736e86b78dbb1365e2a4b34ab7207bf2437f4c7fce0325a5bf5",
+        "consultedAt": "2026-12-14T08:50:39.131Z",
+        "mediaType": "text/html"
+      },
+      "documents": 0,
+      "candidates": []
+    }
+  ],
+  "sampled": [
+    {
+      "id": "BOE-A-2026-26115",
+      "day": "2026-12-12",
+      "source": {
+        "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-26115",
+        "sha256": "a3a59f2006a34bd2576d9c673f8c487dea45cc817d998989a5653159be3df66d",
+        "consultedAt": "2026-12-14T08:50:39.886Z",
+        "mediaType": "application/xml"
+      }
+    }
+  ],
+  "comparisons": [],
+  "congress": {
+    "status": "pending",
+    "links": 0,
+    "votes": []
+  },
+  "senate": {
+    "status": "pending",
+    "entries": 0,
+    "sources": []
+  },
+  "capturedAt": "2026-12-14T08:50:39.896Z",
+  "pendingBoe": []
+}
